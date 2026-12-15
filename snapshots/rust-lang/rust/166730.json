@@ -1,0 +1,61 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 166730,
+  "title": "Allow precise closure captures indirectly containing a packed field",
+  "kind": "pull_request",
+  "state": "open",
+  "author": "Jules-Bertholet",
+  "created_at": "2026-11-29T00:02:43Z",
+  "closed_at": null,
+  "labels": [
+    "A-closures",
+    "A-repr-packed",
+    "I-lang-nominated",
+    "I-lang-radar",
+    "P-lang-drag-1",
+    "S-waiting-on-t-lang",
+    "T-compiler",
+    "T-lang",
+    "T-rust-analyzer",
+    "disposition-merge",
+    "needs-reference-pr",
+    "proposed-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 7561393912,
+      "author": "traviscross",
+      "created_at": "2026-12-09T18:21:23Z",
+      "updated_at": "2026-12-09T18:21:23Z",
+      "body": "Overall, makes sense to me.  Thanks @Jules-Bertholet.\n\n@rfcbot fcp merge lang\n"
+    },
+    {
+      "id": 7561395809,
+      "author": "rust-rfcbot",
+      "created_at": "2026-12-09T18:21:27Z",
+      "updated_at": "2026-12-09T18:26:42Z",
+      "body": "@traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [ ] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nConcerns:\n\n* wait until the reference PR is up (https://github.com/rust-lang/rust/pull/166730#issuecomment-7561486224)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 7561444590,
+      "author": "tmandry",
+      "created_at": "2026-12-09T18:23:17Z",
+      "updated_at": "2026-12-09T18:23:26Z",
+      "body": "This makes sense and I think we should do it, under the understanding that\n\n1. This makes closure capture of `#[repr(packed)]` structs more consistent with non-`#[repr(packed)]` structs\n2. There were no ecosystem regressions in Crater\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 7561486224,
+      "author": "tmandry",
+      "created_at": "2026-12-09T18:24:50Z",
+      "updated_at": "2026-12-09T18:24:50Z",
+      "body": "@rfcbot concern wait until the reference PR is up\n\nI'd like to double check the point (1) above once there's a reference PR."
+    },
+    {
+      "id": 7561529729,
+      "author": "joshtriplett",
+      "created_at": "2026-12-09T18:26:29Z",
+      "updated_at": "2026-12-09T18:26:29Z",
+      "body": "This narrow, focused change seems reasonable to me. We don't have to evaluate the apparent rationale of \"packed struct might un-align an aligned field in the future\", to agree that if you read an aligned field, get a reference out of it, and then take a reference to the thing that reference points to, that seems fine.\n\n@rfcbot reviewed"
+    }
+  ]
+}

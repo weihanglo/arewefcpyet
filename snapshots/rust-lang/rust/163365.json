@@ -1,0 +1,40 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 163365,
+  "title": "Register wf obligation for closure's return type",
+  "kind": "pull_request",
+  "state": "open",
+  "author": "mu001999",
+  "created_at": "2026-09-26T07:02:55Z",
+  "closed_at": null,
+  "labels": [
+    "S-waiting-on-review",
+    "T-compiler",
+    "T-types",
+    "disposition-merge",
+    "final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 7740082455,
+      "author": "lcnr",
+      "created_at": "2026-12-15T15:27:05Z",
+      "updated_at": "2026-12-15T15:28:44Z",
+      "body": "This PR adds an WF check for closure return types in HIR typeck. There's no known breakage. In theory there's code out there where the return type is currently not WF but which didn't cause any ICE, so its a theoretical breaking change :shrug: see the PR description\n\n@rfcbot fcp merge types"
+    },
+    {
+      "id": 7740085634,
+      "author": "rust-rfcbot",
+      "created_at": "2026-12-15T15:27:11Z",
+      "updated_at": "2026-12-15T18:32:26Z",
+      "body": "@lcnr has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @BoxyUwU\n* [x] @jackh726\n* [x] @lcnr\n* [x] @oli-obk\n* [ ] @spastorino\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 7740618889,
+      "author": "rust-rfcbot",
+      "created_at": "2026-12-15T15:43:51Z",
+      "updated_at": "2026-12-15T15:43:51Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/163365#issuecomment-7740085634). :bell:"
+    }
+  ]
+}
