@@ -1,0 +1,68 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 1624,
+  "title": "loop-break-value (issue #961)",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "dhardy",
+  "created_at": "2016-05-20T18:28:22Z",
+  "closed_at": "2016-10-22T03:05:48Z",
+  "labels": [
+    "A-control-flow",
+    "A-expressions",
+    "A-syntax",
+    "T-lang",
+    "final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 250598861,
+      "author": "nikomatsakis",
+      "created_at": "2016-09-29T21:38:14Z",
+      "updated_at": "2016-09-29T21:38:14Z",
+      "body": "So I was just about to approve this RFC, but @aturon mentioned he has some concerns. Therefore, I want to try and move this onto the RFC-bot process and start the FCP over. =)\n\n@rfcbot fcp merge\n"
+    },
+    {
+      "id": 250600471,
+      "author": "rfcbot",
+      "created_at": "2016-09-29T21:45:43Z",
+      "updated_at": "2016-10-04T20:57:36Z",
+      "body": "FCP proposed with disposition to merge. Review requested from:\n- [x] @aturon\n- [x] @eddyb\n- [x] @nikomatsakis\n- [x] @nrc\n- [x] @pnkfelix\n\nConcerns:\n- ~~Cost/benefit and tail calls~~ resolved by https://github.com/rust-lang/rfcs/issues/1624#issuecomment-251503680\n\nSee [this document](https://github.com/dikaiosune/rust-dashboard/blob/master/RFCBOT.md) for info about what commands tagged team members can give me.\n"
+    },
+    {
+      "id": 250601045,
+      "author": "nikomatsakis",
+      "created_at": "2016-09-29T21:48:17Z",
+      "updated_at": "2016-09-29T21:48:32Z",
+      "body": "@rfcbot I ❤️ you.\n\nEDIT: sorry, couldn't resist. \n"
+    },
+    {
+      "id": 250951646,
+      "author": "aturon",
+      "created_at": "2016-10-02T03:35:10Z",
+      "updated_at": "2016-10-02T03:35:10Z",
+      "body": "@rfcbot concern Cost/benefit and tail calls\n\nAs I've chewed on this RFC over time, I've gotten increasingly uneasy. While in general I'm open to syntactic sugar and conveniences, they do come at some complexity cost for the language, and thus should be justified by fairly widespread benefit (and should fit into the language as smoothly as possible).\n\nMy specific concerns here are:\n- There's a very reasonable encoding in terms of delayed `let` binding, as others have pointed out. While this encoding is _slightly_ harder to follow, the `let x;` form gives a very clear heads up. I'm just not 100% sure this bit of sugar winds up helping that much.\n- While I agree with @nikomatsakis that the RFC moves us further in the direction of expression-orientation, it feels like an \"incomplete\" move, since the change only applies to `loop` and not our other looping constructs. This is also a source of complexity with the sugar, making the feature somewhat more obscure and introducing edges for its use.\n- This sort of loop is very naturally encoded via tail recursion; if we ever get tail call optimization, I would _probably_ prefer to right such loops via tail recursion -- making this feature perhaps even more niche?\n\nOverall, I'm sympathetic, but I worry that we have a limited total budget for syntactic sugar, and there are a lot of purchases [we might want to make](https://internals.rust-lang.org/t/roadmap-2017-productivity-learning-curve-and-expressiveness/4097/27).\n"
+    },
+    {
+      "id": 251503680,
+      "author": "aturon",
+      "created_at": "2016-10-04T20:29:55Z",
+      "updated_at": "2016-10-04T20:29:55Z",
+      "body": "@rfcbot resolved Cost/benefit and tail calls\n\nI've been persuaded that, on the whole, this RFC moves the language toward greater uniformity, and that in particular proper tall calls are not necessarily a better choice. Let's do it!\n"
+    },
+    {
+      "id": 251511304,
+      "author": "rfcbot",
+      "created_at": "2016-10-04T20:57:36Z",
+      "updated_at": "2016-10-04T20:57:36Z",
+      "body": "All relevant subteam members have reviewed. No concerns remain.\n"
+    },
+    {
+      "id": 253045841,
+      "author": "rfcbot",
+      "created_at": "2016-10-11T21:04:52Z",
+      "updated_at": "2016-10-11T21:04:52Z",
+      "body": "It has been one week since all blocks to the FCP were resolved.\n"
+    }
+  ]
+}

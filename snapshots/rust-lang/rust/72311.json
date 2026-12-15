@@ -1,0 +1,31 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 72311,
+  "title": "Implement reentrance detection for std::sync::Once",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "nbdd0121",
+  "created_at": "2020-05-18T00:29:31Z",
+  "closed_at": "2020-10-16T01:06:48Z",
+  "labels": [
+    "S-inactive",
+    "T-libs",
+    "T-libs-api"
+  ],
+  "comments": [
+    {
+      "id": 649239975,
+      "author": "dtolnay",
+      "created_at": "2020-06-25T06:06:26Z",
+      "updated_at": "2020-06-25T06:06:26Z",
+      "body": "I am not immediately sold on this change, but let me check if others feel we should do this.\n\n@rfcbot poll libs Make std::sync::Once panic instead of deadlock on re-entrant initialization at the expense of complicating the implementation\n\n```rust\nuse std::sync::Once;\n\nstatic ONCE: Once = Once::new();\n\nfn main() {\n    ONCE.call_once(|| ONCE.call_once(|| {}));\n}\n```\n\n```console\nthread 'main' panicked at 'Once instance cannot be recursively initialized', src/libstd/sync/once.rs:417:39\n```"
+    },
+    {
+      "id": 649239986,
+      "author": "rfcbot",
+      "created_at": "2020-06-25T06:06:27Z",
+      "updated_at": "2020-06-26T22:37:10Z",
+      "body": "Team member @dtolnay has asked teams: T-libs, for consensus on: \n > Make std::sync::Once panic instead of deadlock on re-entrant initialization at the expense of complicating the implementation\n\n* [x] @Amanieu\n* [ ] @SimonSapin\n* [x] @dtolnay\n* [ ] @sfackler\n* [ ] @withoutboats\n"
+    }
+  ]
+}

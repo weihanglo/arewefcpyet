@@ -1,0 +1,51 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 1872,
+  "title": "Fix the handling of uninhabited types in pattern matching.",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "canndrew",
+  "created_at": "2017-01-25T13:03:26Z",
+  "closed_at": "2018-02-14T06:48:51Z",
+  "labels": [
+    "T-lang",
+    "final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 358795038,
+      "author": "nikomatsakis",
+      "created_at": "2018-01-18T21:57:32Z",
+      "updated_at": "2018-01-18T21:57:32Z",
+      "body": "@rfcbot fcp postpone\n\nWe discussed this in the @rust-lang/lang meeting today. We would very much like to see progress towards stabilizing `!` in general, but this **particular point** -- the question about the meaning of matching on an uninhabited type -- remains contentious and tied in with unsafe code. I move that we **postpone** this RFC, basically trying to move it into the unsafe code guidelines area. (Hopefully, we will also be trying to \"reboot\" progress in that department.)"
+    },
+    {
+      "id": 358795041,
+      "author": "rfcbot",
+      "created_at": "2018-01-18T21:57:33Z",
+      "updated_at": "2018-01-31T21:00:09Z",
+      "body": "Team member @nikomatsakis has proposed to postpone this. The next step is review by the rest of the tagged teams:\n\n* [x] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [x] @nikomatsakis\n* [x] @nrc\n* [x] @pnkfelix\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/RFCBOT.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 362068778,
+      "author": "rfcbot",
+      "created_at": "2018-01-31T21:00:12Z",
+      "updated_at": "2018-01-31T21:00:12Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/1872#issuecomment-358795041). :bell:"
+    },
+    {
+      "id": 362068779,
+      "author": "rfcbot",
+      "created_at": "2018-01-31T21:00:12Z",
+      "updated_at": "2018-01-31T21:00:12Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/1872#issuecomment-358795041). :bell:"
+    },
+    {
+      "id": 364692785,
+      "author": "rfcbot",
+      "created_at": "2018-02-10T21:13:06Z",
+      "updated_at": "2018-02-10T21:13:06Z",
+      "body": "The final comment period is now complete."
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 34303,
+  "title": "Tracking issue for adding a `lifetime` specifier to `macro_rules!`",
+  "kind": "issue",
+  "state": "closed",
+  "author": "nikomatsakis",
+  "created_at": "2016-06-16T12:51:33Z",
+  "closed_at": "2018-09-15T09:26:37Z",
+  "labels": [
+    "B-RFC-approved",
+    "B-unstable",
+    "C-tracking-issue",
+    "E-help-wanted",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 371979409,
+      "author": "cramertj",
+      "created_at": "2018-03-09T23:59:27Z",
+      "updated_at": "2018-03-09T23:59:27Z",
+      "body": "@rfcbot fcp merge\n\nAFAIK this feature has gone relatively without-incident since its implementation, and it adds key functionality to macros. Tests can be found [here](https://github.com/ricochet1k/rust/blob/8b4bdc2f3f753e0d0b00ecc892a813e9786621e9/src/test/run-pass/macro-lifetime-used-with-bound.rs), [here](https://github.com/ricochet1k/rust/blob/8b4bdc2f3f753e0d0b00ecc892a813e9786621e9/src/test/run-pass/macro-lifetime-used-with-labels.rs), [here](https://github.com/ricochet1k/rust/blob/8b4bdc2f3f753e0d0b00ecc892a813e9786621e9/src/test/run-pass/macro-lifetime-used-with-static.rs), and [here](https://github.com/ricochet1k/rust/blob/8b4bdc2f3f753e0d0b00ecc892a813e9786621e9/src/test/run-pass/macro-lifetime.rs)."
+    },
+    {
+      "id": 371988999,
+      "author": "cramertj",
+      "created_at": "2018-03-10T01:11:50Z",
+      "updated_at": "2018-03-10T01:11:50Z",
+      "body": "@rfcbot fcp merge\n\ntrying again"
+    },
+    {
+      "id": 372358710,
+      "author": "nikomatsakis",
+      "created_at": "2018-03-12T15:50:27Z",
+      "updated_at": "2018-03-12T15:50:27Z",
+      "body": "@rfcbot fcp merge\n\nSee @cramertj's [brief summary here](https://github.com/rust-lang/rust/issues/34303#issuecomment-371979409). "
+    },
+    {
+      "id": 372358716,
+      "author": "rfcbot",
+      "created_at": "2018-03-12T15:50:28Z",
+      "updated_at": "2018-05-03T11:23:04Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [x] @nikomatsakis\n* [x] @nrc\n* [x] @pnkfelix\n* [ ] @withoutboats\n\nConcerns:\n\n* ~~underscore-lifetime~~ resolved by https://github.com/rust-lang/rust/issues/34303#issuecomment-374656102\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 373439161,
+      "author": "nikomatsakis",
+      "created_at": "2018-03-15T16:31:10Z",
+      "updated_at": "2018-03-15T16:31:10Z",
+      "body": "@rfcbot fcp concern\n\n@petrochenkov recently [brought it to my attention] that `'_` matches the `lifetime` fragment (whereas `_` -- rightly, to my mind -- does not match `ident`). I believe this is incorrect, or at least worth debating. =) `'_` is not a lifetime name, it is rather a token used to control elision rules.\n\n*On the other hand,* I can see an argument that not supporting `'_` means we can't \"forward\" lifetimes in some cases where we would like to. (I suppose a similar argument would apply to `_` and `ident`.)\n\n[brought it to my attention]: https://github.com/rust-lang/rust/pull/48842#issuecomment-373213412"
+    },
+    {
+      "id": 373439495,
+      "author": "nikomatsakis",
+      "created_at": "2018-03-15T16:32:10Z",
+      "updated_at": "2018-03-15T16:32:10Z",
+      "body": "@rfcbot concern underscore-lifetime"
+    },
+    {
+      "id": 373753130,
+      "author": "nikomatsakis",
+      "created_at": "2018-03-16T15:40:14Z",
+      "updated_at": "2018-03-16T15:40:14Z",
+      "body": "@durka right, that's precisely what I was thinking when I wrote the \"on the other hand\" part. I think I'm going to resolve my concern -- otherwise I guess we need a bunch more matchers.\n\n@rfcbot resolve underscore-lifetime"
+    },
+    {
+      "id": 374656102,
+      "author": "nikomatsakis",
+      "created_at": "2018-03-20T16:08:17Z",
+      "updated_at": "2018-03-20T16:08:17Z",
+      "body": "@rfcbot resolved underscore-lifetime\n\nSigh."
+    },
+    {
+      "id": 374656120,
+      "author": "rfcbot",
+      "created_at": "2018-03-20T16:08:19Z",
+      "updated_at": "2018-03-20T16:08:19Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/34303#issuecomment-372358716). :bell:"
+    },
+    {
+      "id": 377559416,
+      "author": "rfcbot",
+      "created_at": "2018-03-30T16:11:19Z",
+      "updated_at": "2018-03-30T16:11:19Z",
+      "body": "The final comment period is now complete."
+    }
+  ]
+}

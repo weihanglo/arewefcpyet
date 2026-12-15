@@ -1,0 +1,127 @@
+{
+  "repo": "rust-lang/reference",
+  "number": 2337,
+  "title": "nail down the final validity rules: references and unions",
+  "kind": "pull_request",
+  "state": "open",
+  "author": "RalfJung",
+  "created_at": "2026-08-23T21:28:23Z",
+  "closed_at": null,
+  "labels": [
+    "I-lang-docs-nominated",
+    "I-lang-radar",
+    "S-waiting-on-review",
+    "T-lang",
+    "T-opsem",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 5513448834,
+      "author": "traviscross",
+      "created_at": "2026-09-02T17:14:25Z",
+      "updated_at": "2026-09-02T17:14:25Z",
+      "body": "Thanks @RalfJung.  We talked about this in the lang meeting and agreed we'd expect a lang FCP here if we're changing the language.\n\n@rfcbot fcp merge lang\n\n(Eliding opsem here as it's already been FCPed by the opsem team.)\n"
+    },
+    {
+      "id": 5513449505,
+      "author": "rust-rfcbot",
+      "created_at": "2026-09-02T17:14:28Z",
+      "updated_at": "2026-09-30T15:43:54Z",
+      "body": "@traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @scottmcm\n* [ ] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 5513453977,
+      "author": "joshtriplett",
+      "created_at": "2026-09-02T17:14:50Z",
+      "updated_at": "2026-09-02T17:14:50Z",
+      "body": "I reviewed the proposed rules both for unions and for references, and this looks reasonable to me.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 5513489627,
+      "author": "scottmcm",
+      "created_at": "2026-09-02T17:17:40Z",
+      "updated_at": "2026-09-02T17:17:40Z",
+      "body": "This makes me want a separate language construct for \"no, I'm not doing partial overwrite silliness\" because this rule has meant that unions are not usable for the cases I wanted, but if this is the right answer for FFI unions and such then so be it.\n\n@rfcbot reviewed "
+    },
+    {
+      "id": 5513491912,
+      "author": "rust-rfcbot",
+      "created_at": "2026-09-02T17:17:50Z",
+      "updated_at": "2026-09-02T17:17:50Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/reference/pull/2337#issuecomment-5513449505). :bell:"
+    },
+    {
+      "id": 5516127001,
+      "author": "traviscross",
+      "created_at": "2026-09-02T20:43:17Z",
+      "updated_at": "2026-09-02T20:43:17Z",
+      "body": "@rfcbot fcp cancel"
+    },
+    {
+      "id": 5516127523,
+      "author": "rust-rfcbot",
+      "created_at": "2026-09-02T20:43:19Z",
+      "updated_at": "2026-09-02T20:43:19Z",
+      "body": "@traviscross proposal cancelled."
+    },
+    {
+      "id": 5516144848,
+      "author": "traviscross",
+      "created_at": "2026-09-02T20:44:47Z",
+      "updated_at": "2026-09-02T20:44:47Z",
+      "body": "Thanks @RalfJung.\n\n@rfcbot fcp merge lang,opsem\n\n(In addition to what was previously FCPed by opsem, opsem is signing off here on what RalfJ mentions in https://github.com/rust-lang/reference/pull/2337#discussion_r3842179202.)\n"
+    },
+    {
+      "id": 5516145490,
+      "author": "rust-rfcbot",
+      "created_at": "2026-09-02T20:44:50Z",
+      "updated_at": "2026-10-07T15:02:25Z",
+      "body": "@traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @CAD97\n* [x] @RalfJung\n* [ ] @digama0\n* [ ] @joshlf\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @saethlin\n* [x] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 5516219514,
+      "author": "RalfJung",
+      "created_at": "2026-09-02T20:51:01Z",
+      "updated_at": "2026-09-02T20:51:01Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 5559937640,
+      "author": "saethlin",
+      "created_at": "2026-09-06T14:37:22Z",
+      "updated_at": "2026-09-06T14:37:22Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 5797498778,
+      "author": "CAD97",
+      "created_at": "2026-09-23T15:17:40Z",
+      "updated_at": "2026-09-23T15:17:40Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 6040760394,
+      "author": "tmandry",
+      "created_at": "2026-10-07T15:02:14Z",
+      "updated_at": "2026-10-07T15:37:27Z",
+      "body": "@rfcbot reviewed\n\nThe most we are giving up here is the ability to tag unions as `noundef`. That can be recovered with the same feature we use to recover niches in unions, like a `#[storage]` attribute ([link](https://hackmd.io/ju3azawDR3aW3xNOnfeJ0w?view)). This step seems sensible.\n\nThanks to @RalfJung and the opsem team for moving this forward."
+    },
+    {
+      "id": 6040764925,
+      "author": "rust-rfcbot",
+      "created_at": "2026-10-07T15:02:28Z",
+      "updated_at": "2026-10-07T15:02:28Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/reference/pull/2337#issuecomment-5516145490). :bell:"
+    },
+    {
+      "id": 6235446875,
+      "author": "rust-rfcbot",
+      "created_at": "2026-10-17T15:02:45Z",
+      "updated_at": "2026-10-17T15:02:45Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/reference/pull/2337#issuecomment-5516145490), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 77339,
+  "title": "Implement TryFrom between NonZero types.",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "m-ou-se",
+  "created_at": "2020-09-29T14:39:52Z",
+  "closed_at": "2020-10-23T12:02:30Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "needs-fcp"
+  ],
+  "comments": [
+    {
+      "id": 709537977,
+      "author": "dtolnay",
+      "created_at": "2020-10-15T19:16:49Z",
+      "updated_at": "2020-10-15T19:16:49Z",
+      "body": "@rust-lang/libs: This PR adds all the appropriate nonzero\\->nonzero TryFrom impls, e.g.:\n\n```rust\nimpl TryFrom<NonZeroU64> for NonZeroI32\n```\n\nThe Error associated type of the TryFrom impl is the same one that we use for all int-\\>int, int-\\>nonzero, nonzero-\\>int TryFrom impls already.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 709537986,
+      "author": "rfcbot",
+      "created_at": "2020-10-15T19:16:51Z",
+      "updated_at": "2020-10-23T03:39:38Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @KodrAus\n* [x] @dtolnay\n* [ ] @sfackler\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 714889493,
+      "author": "rfcbot",
+      "created_at": "2020-10-23T03:41:44Z",
+      "updated_at": "2020-10-23T03:41:44Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/77339#issuecomment-709537986). :bell:"
+    }
+  ]
+}

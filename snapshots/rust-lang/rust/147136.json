@@ -1,0 +1,107 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 147136,
+  "title": "Add warn-by-default lint for visibility on `const _` declarations",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "Jules-Bertholet",
+  "created_at": "2025-09-28T22:22:05Z",
+  "closed_at": "2025-12-07T13:42:53Z",
+  "labels": [
+    "A-lints",
+    "A-visibility",
+    "I-lang-radar",
+    "S-waiting-on-bors",
+    "T-clippy",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "needs-fcp"
+  ],
+  "comments": [
+    {
+      "id": 3357050934,
+      "author": "scottmcm",
+      "created_at": "2025-10-01T15:49:41Z",
+      "updated_at": "2025-10-02T00:00:28Z",
+      "body": "I think this seems fine to warn on from the perspective of \"don't write things that you don't need\", though probably with the usual \"well if it came from a macro it's fine\" kinds of limits because if the `vis` or `ident` was passed-in then complaining about it might not be worth it.\n\n@rfcbot fcp merge\n\n---\n\nPersonally I don't know that I'd want to FCW this.  For me it's not the \"we don't want to define a meaning for this\" case where turning things into hard errors is most valuable; it's more the \"well, you don't need to do this but what it does is clear (even if what it does is functionally nothing)\".\n\nBut that's not something we need to decide in *this* issue and that decision isn't part of the FCP.\n"
+    },
+    {
+      "id": 3357051042,
+      "author": "rust-rfcbot",
+      "created_at": "2025-10-01T15:49:43Z",
+      "updated_at": "2025-10-01T16:55:44Z",
+      "body": "Team member @scottmcm has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Mark-Simulacrum\n* [ ] @Noratrieb\n* [ ] @SparrowLii\n* [x] @cjgillot\n* [ ] @davidtwco\n* [ ] @estebank\n* [ ] @jieyouxu\n* [ ] @joshtriplett\n* [ ] @matthewjasper\n* [ ] @nagisa\n* [ ] @nikomatsakis\n* [ ] @oli-obk\n* [ ] @petrochenkov\n* [x] @scottmcm\n* [ ] @spastorino\n* [ ] @tmandry\n* [ ] @traviscross\n* [ ] @wesleywiser\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3357274937,
+      "author": "Noratrieb",
+      "created_at": "2025-10-01T16:54:29Z",
+      "updated_at": "2025-10-02T00:00:40Z",
+      "body": "@rfcbot fcp cancel"
+    },
+    {
+      "id": 3358556122,
+      "author": "scottmcm",
+      "created_at": "2025-10-01T23:59:23Z",
+      "updated_at": "2025-10-02T00:01:04Z",
+      "body": "Doh!  One day I'll remember to check tags ahead of time...\n\nSorry, random pinged folks.\n\n@rfcbot cancel "
+    },
+    {
+      "id": 3358556214,
+      "author": "rust-rfcbot",
+      "created_at": "2025-10-01T23:59:25Z",
+      "updated_at": "2025-10-02T00:01:08Z",
+      "body": "@scottmcm proposal cancelled."
+    },
+    {
+      "id": 3358557003,
+      "author": "scottmcm",
+      "created_at": "2025-10-02T00:00:01Z",
+      "updated_at": "2025-10-02T00:00:01Z",
+      "body": "I think this seems fine to warn on from the perspective of \"don't write things that you don't need\", though probably with the usual \"well if it came from a macro it's fine\" kinds of limits because if the `vis` or `ident` was passed-in then complaining about it might not be worth it.\n\n@rfcbot fcp merge\n\n---\n\nPersonally I don't know that I'd want to FCW this.  For me it's not the \"we don't want to define a meaning for this\" case where turning things into hard errors is most valuable; it's more the \"well, you don't need to do this but what it does is clear (even if what it does is functionally nothing)\".\n\nBut that's not something we need to decide in *this* issue and that decision isn't part of the FCP."
+    },
+    {
+      "id": 3358557050,
+      "author": "rust-rfcbot",
+      "created_at": "2025-10-02T00:00:03Z",
+      "updated_at": "2025-10-22T16:33:28Z",
+      "body": "Team member @scottmcm has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3358707396,
+      "author": "traviscross",
+      "created_at": "2025-10-02T01:39:05Z",
+      "updated_at": "2025-10-02T07:06:35Z",
+      "body": "Agree with @scottmcm here, including the analysis of whether an FCW is warranted (which we're not deciding here).\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 3407171937,
+      "author": "tmandry",
+      "created_at": "2025-10-15T15:56:57Z",
+      "updated_at": "2025-10-15T15:56:57Z",
+      "body": "Agreed with @scottmcm's analysis as well.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 3407172792,
+      "author": "rust-rfcbot",
+      "created_at": "2025-10-15T15:57:06Z",
+      "updated_at": "2025-10-15T15:57:06Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/147136#issuecomment-3358557050). :bell:"
+    },
+    {
+      "id": 3433122026,
+      "author": "nikomatsakis",
+      "created_at": "2025-10-22T15:55:02Z",
+      "updated_at": "2025-10-22T15:55:02Z",
+      "body": "@rfcbot reviewed\n\nNo strong opinion on this."
+    },
+    {
+      "id": 3446865471,
+      "author": "rust-rfcbot",
+      "created_at": "2025-10-25T16:02:41Z",
+      "updated_at": "2025-10-25T16:02:41Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/147136#issuecomment-3358557050), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

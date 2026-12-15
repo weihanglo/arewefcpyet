@@ -1,0 +1,65 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 147841,
+  "title": "Fix ICE when applying test macro to crate root",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "jdonszelmann",
+  "created_at": "2025-10-18T10:28:10Z",
+  "closed_at": "2025-12-04T11:27:07Z",
+  "labels": [
+    "I-lang-radar",
+    "S-waiting-on-bors",
+    "T-compiler",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "proposed-final-comment-period",
+    "relnotes",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 3462871886,
+      "author": "traviscross",
+      "created_at": "2025-10-29T17:52:41Z",
+      "updated_at": "2025-10-29T17:53:26Z",
+      "body": "Sounds right.  Thanks @jdonszelmann, @Noratrieb.\n\nThis brings us closer in line with what the Reference says in:\n\nhttps://doc.rust-lang.org/1.90.0/reference/attributes/testing.html#r-attributes.testing.test.allowed-positions\n\n@rfcbot fcp merge\n"
+    },
+    {
+      "id": 3462871997,
+      "author": "rust-rfcbot",
+      "created_at": "2025-10-29T17:52:43Z",
+      "updated_at": "2025-10-29T17:54:03Z",
+      "body": "Team member @traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3462873586,
+      "author": "tmandry",
+      "created_at": "2025-10-29T17:53:15Z",
+      "updated_at": "2025-10-29T17:53:15Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 3462875605,
+      "author": "nikomatsakis",
+      "created_at": "2025-10-29T17:53:56Z",
+      "updated_at": "2025-10-29T17:53:56Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 3462876029,
+      "author": "rust-rfcbot",
+      "created_at": "2025-10-29T17:54:05Z",
+      "updated_at": "2025-10-29T17:54:05Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/147841#issuecomment-3462871997). :bell:"
+    },
+    {
+      "id": 3506766547,
+      "author": "rust-rfcbot",
+      "created_at": "2025-11-08T18:09:13Z",
+      "updated_at": "2025-11-08T18:09:13Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/147841#issuecomment-3462871997), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 87467,
+  "title": "Implement `RefUnwindSafe` for `Rc<T>`",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "inquisitivecrystal",
+  "created_at": "2021-07-26T02:28:22Z",
+  "closed_at": "2021-11-04T09:40:33Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "needs-fcp",
+    "perf-regression",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 932849991,
+      "author": "dtolnay",
+      "created_at": "2021-10-03T02:17:01Z",
+      "updated_at": "2021-10-03T02:17:01Z",
+      "body": "This LGTM. `Rc` contains a `Cell` for the strong and weak reference counts which does not implement `RefUnwindSafe`, but all the public APIs on `Rc` are atomic w.r.t. panicking. There is no possibility that a panic during some operation on the `Rc` would leave the reference counts in an unintended state.\n\n@rust-lang/libs-api\n@rfcbot fcp merge"
+    },
+    {
+      "id": 932853226,
+      "author": "dtolnay",
+      "created_at": "2021-10-03T02:58:53Z",
+      "updated_at": "2021-10-03T02:58:53Z",
+      "body": "Rfcbot needed redeploy: https://rust-lang.zulipchat.com/#narrow/stream/242791-t-infra/topic/rfcbot.20needs.20kick\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 932853233,
+      "author": "rfcbot",
+      "created_at": "2021-10-03T02:58:56Z",
+      "updated_at": "2021-10-07T12:26:04Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [ ] @m-ou-se\n* [x] @yaahc\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 937744273,
+      "author": "rfcbot",
+      "created_at": "2021-10-07T12:27:46Z",
+      "updated_at": "2021-10-07T12:27:46Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/87467#issuecomment-932853233). :bell:"
+    },
+    {
+      "id": 945108419,
+      "author": "rfcbot",
+      "created_at": "2021-10-17T12:27:53Z",
+      "updated_at": "2021-10-17T12:27:53Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/87467#issuecomment-932853233), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

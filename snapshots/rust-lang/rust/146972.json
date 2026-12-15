@@ -1,0 +1,129 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 146972,
+  "title": "Support importing path-segment keyword with renaming",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "mu001999",
+  "created_at": "2025-09-24T11:54:17Z",
+  "closed_at": "2026-02-21T06:43:53Z",
+  "labels": [
+    "I-lang-radar",
+    "P-lang-drag-1",
+    "S-waiting-on-bors",
+    "T-compiler",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "needs-fcp",
+    "relnotes",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 3666229233,
+      "author": "traviscross",
+      "created_at": "2025-12-17T16:48:00Z",
+      "updated_at": "2025-12-17T16:48:00Z",
+      "body": "Thanks to @mu001999 for putting this forward and to @petrochenkov for supporting this.  This makes sense to me.  I propose that we do it, and I'll then file a concern we discussed in the meeting (thanks @Nadrieril) about documentation.\n\n@rfcbot fcp merge lang"
+    },
+    {
+      "id": 3666229367,
+      "author": "rust-rfcbot",
+      "created_at": "2025-12-17T16:48:02Z",
+      "updated_at": "2026-02-06T00:49:23Z",
+      "body": "Team member @traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nConcerns:\n\n* ~~consistent-axioms~~ resolved by https://github.com/rust-lang/rust/pull/146972#issuecomment-3781509064\n* ~~documentation~~ resolved by https://github.com/rust-lang/rust/pull/146972#issuecomment-3781167826\n* ~~self-super-behavior~~ resolved by https://github.com/rust-lang/rust/pull/146972#issuecomment-3857176390\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3666233920,
+      "author": "traviscross",
+      "created_at": "2025-12-17T16:48:53Z",
+      "updated_at": "2025-12-17T16:48:53Z",
+      "body": "@rfcbot concern documentation\n\nThe linked Reference PR (https://github.com/rust-lang/reference/pull/2010) is a minor clarification.  Let's please go ahead and also make a Reference PR documenting the rules described in this stabilization report."
+    },
+    {
+      "id": 3666235054,
+      "author": "tmandry",
+      "created_at": "2025-12-17T16:49:05Z",
+      "updated_at": "2025-12-17T16:49:05Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 3666303278,
+      "author": "nikomatsakis",
+      "created_at": "2025-12-17T17:03:33Z",
+      "updated_at": "2025-12-17T17:04:24Z",
+      "body": "@rfcbot concern consistent-axioms\n\nI am a bit confused by why we would make errors in some of these cases and also the overall philosophical approach.\n\nIn particular I expect as an \"axiom\" that, for all `$path`, the following should EITHER both work OR both error:\n\n```rust\nuse $path::{self};\nuse $path::self;\n```\n\n...but the PR description suggests that where `use foo::{self}` would work but `use foo::self` would not. I understand why the latter would be *discouraged* (with a lint) but I think it should be *allowed*. I can imagine code generators or macros wanting to add `self` or wanting to be able to simplify a `{identifier}` to `identifier` without having to special-case self.\n\nMy rule of thumb is that the language should accept things that have only one obvious meaning but, if they seem \"redundant\" or may suggest a broken mental model for users, issue a lint.\n\nThinking over my model for how this works, I think of it like this...\n\n* an import path has two things: (a) the absolute path and (b) optionally, a name;\n* something like `use foo::bar` has (a) the absolute path `foo::bar` with (b) the name `bar`\n* `$path::self` is \"identity\", it preserves both\n* `self`, `super`, `crate`, and `$crat`, when used as the prefix of a path, expand to (a) the absolute path you'd expect but (b) no name.\n* it is an error to import something with no name without a `use`.\n\nThis implies that e.g. `use super` is an error but `use super as X`, `use super::{self as X}` and `use super::self as X` should all work."
+    },
+    {
+      "id": 3779551431,
+      "author": "joshtriplett",
+      "created_at": "2026-01-21T16:43:23Z",
+      "updated_at": "2026-01-21T16:43:23Z",
+      "body": "Based on the summary\nhttps://github.com/rust-lang/rust/pull/146972#issuecomment-3760497831 (and the previously linked summary in https://github.com/rust-lang/rust/pull/146972#issuecomment-3637894109 ), this seems reasonable, so I'm starting an FCP.\n\n@rfcbot merge lang"
+    },
+    {
+      "id": 3779573888,
+      "author": "nikomatsakis",
+      "created_at": "2026-01-21T16:46:15Z",
+      "updated_at": "2026-01-21T16:46:15Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 3779757163,
+      "author": "joshtriplett",
+      "created_at": "2026-01-21T17:07:19Z",
+      "updated_at": "2026-01-21T17:07:19Z",
+      "body": "Trying again:\n\n@rfcbot merge lang"
+    },
+    {
+      "id": 3781167826,
+      "author": "traviscross",
+      "created_at": "2026-01-21T21:07:23Z",
+      "updated_at": "2026-01-21T21:08:42Z",
+      "body": "The FCP situation here is that we have an open proposed FCP from December with all boxes checked and two concerns.\n\nOne was mine, about the absence of a corresponding Reference PR.  There now is one:\n\n- https://github.com/rust-lang/reference/pull/2136\n\nIt'll need to be approved by @rust-lang/lang-docs before we merge this PR:\n\n@rustbot labels +S-waiting-on-documentation\n\nBut we can resolve the concern:\n\n@rfcbot resolve documentation\n\nThe other concern, `consistent-axioms`, was filed by @nikomatsakis.  That's probably resolved now, but he'll have to resolve that."
+    },
+    {
+      "id": 3781509064,
+      "author": "nikomatsakis",
+      "created_at": "2026-01-21T22:53:40Z",
+      "updated_at": "2026-01-21T22:53:40Z",
+      "body": "@rfcbot resolve consistent-axioms"
+    },
+    {
+      "id": 3781509362,
+      "author": "rust-rfcbot",
+      "created_at": "2026-01-21T22:53:46Z",
+      "updated_at": "2026-01-21T22:53:46Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/146972#issuecomment-3666229367). :bell:"
+    },
+    {
+      "id": 3808391770,
+      "author": "traviscross",
+      "created_at": "2026-01-28T01:08:57Z",
+      "updated_at": "2026-01-28T01:11:53Z",
+      "body": "@rfcbot concern self-super-behavior\n\nIt seems there are somewhat diverging answers here; let's hold this for a moment and review this question.  I've renominated.\n\n> I haven't seen it mentioned here, but I just wanted to note a confusing inconsistency with `super` after `self` in a path. Usually `super` is allowed after `self` when referring to non-module items. However, it seems like it isn't allowed for a module. I'm not entirely certain that is the rule.\n> \n> ```rust\n> mod m {\n>     fn f() {}\n>     mod inner {\n>         // OK: imports f\n>         use self::super::f;\n>         // Ok\n>         use super as m_alias;\n>         // Error: `super` in paths can only be used in start position or after another `super`\n>         // Error message is confusing, because `self::super::f` was allowed.\n>         use self::super as m_alias2;\n>         // Same error as above.\n>         use self::super;\n>     }\n> }\n> ```\n\nLet's also explicitly consider the edition change for Rust 2015 that's part of this:\n\n> Not mentioned in the description is that the following is now allowed in 2015:\n> \n> ```rust\n> use ::{self as other}; // imports the crate root as other\n> ```\n> \n> Before this PR it was an error (`` error[E0431]: `self` import can only appear in an import list with a non-empty prefix ``)\n"
+    },
+    {
+      "id": 3857176390,
+      "author": "traviscross",
+      "created_at": "2026-02-06T00:49:18Z",
+      "updated_at": "2026-02-06T00:49:18Z",
+      "body": "Thanks for the update.\n\n@rfcbot resolve self-super-behavior\n\nNote that in the Reference PR, we need to somehow capture what @ehuss said here:\n\n> What would be the rules after this PR? Given the PR as it is now, I'm thinking adding a new restriction like:\n> \n> * `::` as the extern prelude cannot be imported.\n\n"
+    },
+    {
+      "id": 3857176700,
+      "author": "rust-rfcbot",
+      "created_at": "2026-02-06T00:49:26Z",
+      "updated_at": "2026-02-06T00:49:26Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/146972#issuecomment-3666229367). :bell:"
+    },
+    {
+      "id": 3905886611,
+      "author": "rust-rfcbot",
+      "created_at": "2026-02-16T01:00:44Z",
+      "updated_at": "2026-02-16T01:00:44Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/146972#issuecomment-3666229367), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

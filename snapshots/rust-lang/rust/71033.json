@@ -1,0 +1,54 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 71033,
+  "title": "remove language-level UB for non-UTF-8 str",
+  "kind": "issue",
+  "state": "closed",
+  "author": "RalfJung",
+  "created_at": "2020-04-11T16:11:21Z",
+  "closed_at": "2020-05-11T18:13:53Z",
+  "labels": [
+    "A-Unicode",
+    "C-enhancement",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 612481973,
+      "author": "Centril",
+      "created_at": "2020-04-11T18:17:19Z",
+      "updated_at": "2020-04-11T18:17:19Z",
+      "body": "Dear community and language team.\n\nAs Ralf notes, there are no compelling reasons to keep this Undefined Behavior (UB) at the level of the abstract machine in terms of the validity invariant of `str`. Therefore, keeping it UB at this level only complicates the language definition instead with no notable benefits.\n\nInstead, we can make this a library invariant, and leave it as \"library UB\" or \"unspecified behavior\". Indeed, this is probably what we always meant by the note in the reference. I hereby propose that we accept that new definition:\n\n@rfcbot merge"
+    },
+    {
+      "id": 612481978,
+      "author": "rfcbot",
+      "created_at": "2020-04-11T18:17:20Z",
+      "updated_at": "2020-04-22T16:35:58Z",
+      "body": "Team member @Centril has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Centril\n* [x] @cramertj\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @pnkfelix\n* [x] @scottmcm\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 614843337,
+      "author": "scottmcm",
+      "created_at": "2020-04-16T19:11:44Z",
+      "updated_at": "2020-04-16T19:36:54Z",
+      "body": "I assume this would also be a stepping-stone to allowing `str` to become just `struct str([u8]);`?\n\n~~@rfcbot reviewed~~"
+    },
+    {
+      "id": 617892393,
+      "author": "rfcbot",
+      "created_at": "2020-04-22T16:38:08Z",
+      "updated_at": "2020-04-22T16:38:08Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/71033#issuecomment-612481978). :bell:"
+    },
+    {
+      "id": 622981592,
+      "author": "rfcbot",
+      "created_at": "2020-05-02T16:44:44Z",
+      "updated_at": "2020-05-02T16:44:44Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/71033#issuecomment-612481978), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

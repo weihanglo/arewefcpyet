@@ -1,0 +1,102 @@
+{
+  "repo": "rust-lang/lang-team",
+  "number": 365,
+  "title": "Resolution: \"Recursive block\" concern",
+  "kind": "issue",
+  "state": "closed",
+  "author": "nikomatsakis",
+  "created_at": "2026-01-06T01:08:12Z",
+  "closed_at": "2026-02-14T20:14:16Z",
+  "labels": [
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 3712687039,
+      "author": "nikomatsakis",
+      "created_at": "2026-01-06T01:08:23Z",
+      "updated_at": "2026-01-06T01:11:44Z",
+      "body": "@rust-rfcbot merge"
+    },
+    {
+      "id": 3712689450,
+      "author": "nikomatsakis",
+      "created_at": "2026-01-06T01:09:07Z",
+      "updated_at": "2026-01-06T01:11:47Z",
+      "body": "@rfcbot merge "
+    },
+    {
+      "id": 3712689567,
+      "author": "rust-rfcbot",
+      "created_at": "2026-01-06T01:09:09Z",
+      "updated_at": "2026-01-06T01:11:51Z",
+      "body": "Error encounted:\nProvided team `` is invalid"
+    },
+    {
+      "id": 3712696451,
+      "author": "nikomatsakis",
+      "created_at": "2026-01-06T01:11:29Z",
+      "updated_at": "2026-01-06T01:11:29Z",
+      "body": "@rfcbot merge lang"
+    },
+    {
+      "id": 3712696562,
+      "author": "rust-rfcbot",
+      "created_at": "2026-01-06T01:11:32Z",
+      "updated_at": "2026-02-05T01:40:58Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @joshtriplett\n* [x] @nikomatsakis\n* [x] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nConcerns:\n\n* ~~hear-from-josh~~ resolved by https://github.com/rust-lang/lang-team/issues/365#issuecomment-3748038057\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3716103556,
+      "author": "traviscross",
+      "created_at": "2026-01-06T19:57:15Z",
+      "updated_at": "2026-01-06T19:57:15Z",
+      "body": "@rfcbot concern hear-from-josh\n\nThis issue proposes to resolve a concern formally raised by @nikomatsakis in https://github.com/rust-lang/lang-team/pull/360#issuecomment-3638666865, but the underlying concern is one that @joshtriplett holds.  I want to hear from Josh that, in his view, @nikomatsakis' statement of the concern matches the actual concern (or what the diff is if not) and that @nikomatsakis' analysis of the tradeoffs fully comprises those considerations that Josh would raise (and again, if not, what should be added or reframed).\n"
+    },
+    {
+      "id": 3717660721,
+      "author": "tmandry",
+      "created_at": "2026-01-07T07:32:47Z",
+      "updated_at": "2026-01-07T07:32:47Z",
+      "body": "Looking at the resolution and the context shared by @nikomatsakis, I think he has engaged with the concern earnestly. I appreciate the effort that evidently went into that, both from him and from @joshtriplett in explaining his position. The document seems written deliberately to bring out the best of each side and weigh them honestly, and I hope to use it as an example going forward.\n\nAs for my vibe check, I am in favor of the resolution. To me, this is about taking the existing social norms of the team when it is operating in a healthy way and formalizing them, making the process more fair and transparent for everyone who participates.\n\nI don't think this will fix all problems with the way we make decisions. But it will provide an important correction mechanism for when one person on the team is missing perspective. And I want to emphasize that this is *an expected condition we should plan for, rather than a personal failing*.\n\nI deeply respect my colleagues on the lang team and I think they all have stellar judgment. I also think none of us is perfect, and we all lack perspective at times. Sometimes the way to gain that perspective and share our own is through further discussion. At other times, protracted discussion imposes a serious cost on other participants and the project as a whole, and the right decision is to move on.\n\nWhen discussions are challenging, I trust that the team will collectively make an effort to engage each others' concerns earnestly. I expect that at least one person in the majority will have the self-awareness to correct when they are not. While this is by no means guaranteed, risk and uncertainty are unavoidable in any case. I am more willing to rely on that collective judgment than I am willing to rely on every dissenting individual having self-awareness of when their dissent has run its course.\n\n For me, that's really what's at the heart of this resolution: It admits fallibility of both the team *and* the individual, creating a balanced correction mechanism for each.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 3748038057,
+      "author": "traviscross",
+      "created_at": "2026-01-14T06:42:34Z",
+      "updated_at": "2026-01-14T06:42:34Z",
+      "body": "(Thanks @joshtriplett.)\n\n@rfcbot resolve hear-from-josh\n"
+    },
+    {
+      "id": 3848413856,
+      "author": "scottmcm",
+      "created_at": "2026-02-04T16:21:21Z",
+      "updated_at": "2026-02-04T16:21:21Z",
+      "body": "I think my overall feeling here is that *some* kind of release valve is useful, since (as it says) there's always been one *de jure* and I do think it'd be good to have something other than \"wait a few years until the team composition changes\".\n\nThus I'm good to accept this, trusting that it won't be used lightly.\n\n@rfcbot reviewed\n\nThis definitely makes me come back to the \"50% + 1\" vs \"supermajority\" thing in the bot.  If we had a bigger team, 6/11 (½) to merge then 6/11 (½) to override a block feels too weak.  But we could tune to 8/11 (⅔) to override or something later."
+    },
+    {
+      "id": 3848414461,
+      "author": "rust-rfcbot",
+      "created_at": "2026-02-04T16:21:27Z",
+      "updated_at": "2026-02-04T16:21:27Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/lang-team/issues/365#issuecomment-3712696562). :bell:"
+    },
+    {
+      "id": 3850608327,
+      "author": "traviscross",
+      "created_at": "2026-02-05T01:40:45Z",
+      "updated_at": "2026-02-05T01:40:45Z",
+      "body": "Similarly, this makes sense to me.  As I described in https://github.com/rust-lang/lang-team/issues/365#issuecomment-3815997806, I do see merit in the core point that @joshtriplett makes.  It was valuable, I think, to reflect on that.  But at the end of the day, I agree with @nikomatsakis that:\n\n> I trust the team to respect when others on the team have a strong opinion and give that opinion the benefit of the doubt.\n\nThat's really it.  We do well to give each other the benefit of the doubt.  Sometimes, though, after working to remove as much doubt as we can, there needs to be a way to move forward.\n\n@rfcbot reviewed\n\n\n"
+    },
+    {
+      "id": 3902127212,
+      "author": "rust-rfcbot",
+      "created_at": "2026-02-14T16:22:28Z",
+      "updated_at": "2026-02-14T16:22:28Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/lang-team/issues/365#issuecomment-3712696562), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 55766,
+  "title": "[Stabilization] Pin APIs",
+  "kind": "issue",
+  "state": "closed",
+  "author": "withoutboats",
+  "created_at": "2018-11-07T18:39:12Z",
+  "closed_at": "2019-04-15T14:21:31Z",
+  "labels": [
+    "T-libs-api",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 436734194,
+      "author": "withoutboats",
+      "created_at": "2018-11-07T18:46:24Z",
+      "updated_at": "2018-11-07T18:46:24Z",
+      "body": "@rfcbot fcp merge"
+    },
+    {
+      "id": 436734198,
+      "author": "rfcbot",
+      "created_at": "2018-11-07T18:46:25Z",
+      "updated_at": "2019-02-22T14:33:05Z",
+      "body": "Team member @withoutboats has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Kimundi\n* [ ] @SimonSapin\n* [x] @alexcrichton\n* [x] @dtolnay\n* [ ] @sfackler\n* [x] @withoutboats\n\nConcerns:\n\n* box-pinnned-vs-box-pin (https://github.com/rust-lang/rust/issues/55766#issuecomment-443371976)\n* improving-the-documentation (https://github.com/rust-lang/rust/issues/55766#issuecomment-443367737)\n* ~~naming-of-Unpin~~ resolved by https://github.com/rust-lang/rust/issues/55766#issuecomment-445074980\n* self-methods (https://github.com/rust-lang/rust/issues/55766#issuecomment-443368794)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 439177261,
+      "author": "rfcbot",
+      "created_at": "2018-11-15T20:22:02Z",
+      "updated_at": "2018-11-15T20:22:02Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/55766#issuecomment-436734198). :bell:"
+    },
+    {
+      "id": 441470203,
+      "author": "rfcbot",
+      "created_at": "2018-11-25T20:27:11Z",
+      "updated_at": "2018-11-25T20:27:11Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/55766#issuecomment-436734198), is now **complete**."
+    },
+    {
+      "id": 442632528,
+      "author": "alexcrichton",
+      "created_at": "2018-11-28T22:39:09Z",
+      "updated_at": "2018-11-28T22:39:09Z",
+      "body": "@rfcbot concern naming-of-Unpin\n\nI'm not sure if this works really once FCP is entered, but I'd like to place a formal blocking concern on the naming of the `Unpin` trait. The `Unpin` trait looks to be pretty crucial to the API, and the \"double negative\" (as discussed above) throws me for a spin every time I read it.\n\nThere's been a whole bunch of comments about various names, but unfortunately I'm not overly thrilled with any yet. My \"favorite\" is still along the lines of `MoveFromPin` or `Relocate` (my god there are so many comments here I have no idea how to review this). \n\nI'm personally ok with the naming of `Pin` itself as well as `Pinned` for a ZST that doesn't implement the `Unpin` trait."
+    },
+    {
+      "id": 443367737,
+      "author": "alexcrichton",
+      "created_at": "2018-11-30T23:11:36Z",
+      "updated_at": "2018-11-30T23:11:36Z",
+      "body": "I'd also like to go ahead and formally block stabilization on improved documentation, as it feels especially critical for this issue.\n\n@rfcbot concern improving-the-documentation\n\nConcretely what I feel needs better documentation is:\n\n* More prose on each method about why it is safe and/or why it is unsafe. For example the contract of `P`'s `DerefMut` implementation \"behaving reasonably\" isn't documented on `Pin::new_unchecked`.\n* Each `unsafe` function should have a code example of why it is unsafe, or at least a clear explanation of a sequence of steps that can go wrong.\n* I feel the module docs can go into more detail beyond simply what a `Pin` is and what it means. I think they'd benefit from information like \"how this isn't general immovable types but a form of that\" or \"how is `Pin` used in practice, for example with futures\". \n* I'd like to see an example with generics and `Unpin` in either the documentation or code examples. For example it sounds like many combinators in futures have to handle this, and similarly some combinators specifically *require* this. Some example use cases of how one works with generics and how they play out might help understanding `Unpin` quite a bit.\n\nI'm also curious if others have concrete actionable items to add to the documentation too!"
+    },
+    {
+      "id": 443368794,
+      "author": "alexcrichton",
+      "created_at": "2018-11-30T23:17:22Z",
+      "updated_at": "2018-11-30T23:17:22Z",
+      "body": "Next I'd also like to formally block on the `self`-question with `as_ref`, but I suspect this will be quick to resolve. (again sorry for not remembering to bring this up sooner)\n\n@rfcbot concern self-methods\n\nThis proposes `as_ref`, `as_mut`, `get_ref`, `get_mut`, `into_ref`, and `set` to all be methods on the `Pin` type. The proposal mentions that we don't do this for smart pointers because of method clashes, but cites that experience shows  today's implemented `Pin` API isn't consistent and it ends up often just getting in the way. \n\nThese method names, however, are very short and sweet names and are quite common to find throughout the ecosystem. The libs team has run into a never ending series of bugs in the past where we add trait implementations and such and it causes clashes with existing trait methods in various crates. These methods seems especially high risk because of their names. Additionally, it's unclear whether we could ever add more methods to `Pin` in the future as even if the names now end up working out any future name added has a high risk of collision.\n\nI'd like to just be sure that we rethink this divergence from convention, I'm personally particularly worried about the consequences and I think it'd be great if we could find a middle-ground which would avoid these hazards."
+    },
+    {
+      "id": 443371976,
+      "author": "alexcrichton",
+      "created_at": "2018-11-30T23:35:13Z",
+      "updated_at": "2018-11-30T23:35:13Z",
+      "body": "And while I'm at it, one last thing I've noticed, and again I think this'll be pretty quick to resolve\n\n@rfcbot concern box-pinnned-vs-box-pin\n\nHas the name `Box::pin` been considered for `Box::pinned`? With the existence of `Pinned` and/or `PhantomPinned` it seems like it'd be neat if the name could match the return type!"
+    },
+    {
+      "id": 445074980,
+      "author": "alexcrichton",
+      "created_at": "2018-12-07T00:02:09Z",
+      "updated_at": "2018-12-07T00:02:09Z",
+      "body": "@rfcbot resolve naming-of-Unpin\n\nOk I've been stewing for awhile now and have also talked with @withoutboats in person about this. I've come around that I'm now personally comfortable at least with the name `Unpin` as the marker trait. As a result, I'm going to remove a blocking objection (although if others on the libs team feel differently, please let us know!)\n\nThe main reason that I've come around to `Unpin` is basically what @cramertj [already said above](https://github.com/rust-lang/rust/issues/55766#issuecomment-444966515), it's the most idiomatic name for this trait that we've been able to come up with. All other trait names I've seen proposed don't meet the idiomatic bar that `Unpin` lives up to (or at least in my opinion). \n\nWhile I still believe there are better names for \"I just saw the name of this trait and I want to know what it does\", I don't think that's the right problem to solve here. It's clear to me at this point that we can't, at this time at least, figure out a different name for this trait which is *also* idiomatic, but rather we're switching around on trait names that solve a different problem. Understanding `Unpin` is just like `Send` and `Sync`, the documentation needs to be read to understand fully what's going on.\n\n---\n\nAs another clarifying point, I listed a few \"blocking objections\" but they're moreso TODO items than blocking objections per se. I just don't have a great way of otherwise navigating such a long thread! In that vein I think it's fine for a stabilization PR to be posted at any time now with FCP lapsed for a week or so now. The final points about self/pin/pinned can be briefly discussed there (if even necessary, they could be left as the proposal above). \n\nDocumentation I think especially is not a prerequisite for stabilization in this case. We've got a full cycle (6 weeks) to add docs before these types hit stable and we've got even longer to shore up the documentation here before the full async/await story hits stable. That's loads of time to improve what's there now, and what's there now is already quite useful!"
+    },
+    {
+      "id": 458396708,
+      "author": "Centril",
+      "created_at": "2019-01-29T03:45:31Z",
+      "updated_at": "2019-01-29T03:45:31Z",
+      "body": "Now that the stabilization has gone through, the point of the PFCP seems moot, so therefore:\n\n@rfcbot cancel"
+    }
+  ]
+}

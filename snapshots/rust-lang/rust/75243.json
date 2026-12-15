@@ -1,0 +1,49 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 75243,
+  "title": "Tracking Issue for `array_map`",
+  "kind": "issue",
+  "state": "closed",
+  "author": "JulianKnodt",
+  "created_at": "2020-08-07T06:00:12Z",
+  "closed_at": "2021-07-16T21:54:46Z",
+  "labels": [
+    "A-const-generics",
+    "A-slice-vec",
+    "C-tracking-issue",
+    "I-libs-radar",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 866045313,
+      "author": "m-ou-se",
+      "created_at": "2021-06-22T14:43:08Z",
+      "updated_at": "2021-06-23T16:41:41Z",
+      "body": "> I like the idea of iter_fixed, but I think this shouldn't really block stabilization of array::map. map is such a fundamental function that is useful in a lot of situations. \n\nAgreed!\n\n>  Regarding the order in which the closure is called: I think it is safe to specify the obvious order \n\nAgreed. We already guarantee this for other similar functions. And even in all the cases where we don't guarantee it, people already rely on the obvious order. As you already said, we don't gain anything by leaving it unspecified.\n\n>  And I don't really see any other blockers, so I would like to – again – propose to stabilize array::map.\n\nThe generated code isn't always optimal right now, but that doesn't have to block stabilization. We can always keep improving the implementation.\n\n---\n\nProposing to stabilize this and add the ordering guarantee.\n\n@rfcbot merge"
+    },
+    {
+      "id": 866045324,
+      "author": "rfcbot",
+      "created_at": "2021-06-22T14:43:09Z",
+      "updated_at": "2021-07-02T17:00:17Z",
+      "body": "Team member @m-ou-se has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [x] @m-ou-se\n* [x] @sfackler\n* [ ] @yaahc\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 873140110,
+      "author": "rfcbot",
+      "created_at": "2021-07-02T17:07:32Z",
+      "updated_at": "2021-07-02T17:07:32Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/75243#issuecomment-866045324). :bell:"
+    },
+    {
+      "id": 878448138,
+      "author": "rfcbot",
+      "created_at": "2021-07-12T17:10:48Z",
+      "updated_at": "2021-07-12T17:10:48Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/75243#issuecomment-866045324), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

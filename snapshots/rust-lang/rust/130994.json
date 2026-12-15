@@ -1,0 +1,74 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 130994,
+  "title": "Tracking Issue for File lock API",
+  "kind": "issue",
+  "state": "closed",
+  "author": "cberner",
+  "created_at": "2024-09-28T20:59:31Z",
+  "closed_at": "2025-06-16T17:24:26Z",
+  "labels": [
+    "C-tracking-issue",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 2614265203,
+      "author": "joshtriplett",
+      "created_at": "2025-01-26T08:06:41Z",
+      "updated_at": "2025-01-26T08:06:41Z",
+      "body": "While there are more features we may want to add to this in the future, the current state of this seems useful, and works. Stabilizing it would let people who encounter the warnings about a future conflict switch to the new API.\n\nShall we stabilize the current File locking APIs?\n\n@rfcbot merge"
+    },
+    {
+      "id": 2614265215,
+      "author": "rfcbot",
+      "created_at": "2025-01-26T08:06:43Z",
+      "updated_at": "2025-05-27T14:19:45Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Amanieu\n* [ ] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [x] @m-ou-se\n\nConcerns:\n\n* ~~api-is-unergonomic~~ resolved by https://github.com/rust-lang/rust/issues/130994#issuecomment-2912700055\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2624043373,
+      "author": "rfcbot",
+      "created_at": "2025-01-30T10:05:40Z",
+      "updated_at": "2025-01-30T10:05:40Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/130994#issuecomment--1680702081). :bell:"
+    },
+    {
+      "id": 2646158607,
+      "author": "rfcbot",
+      "created_at": "2025-02-09T10:07:09Z",
+      "updated_at": "2025-02-09T10:07:09Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/130994#issuecomment--1680702081), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    },
+    {
+      "id": 2855495196,
+      "author": "joshtriplett",
+      "created_at": "2025-05-06T18:12:33Z",
+      "updated_at": "2025-05-06T18:12:33Z",
+      "body": "@rfcbot concern api-is-unergonomic"
+    },
+    {
+      "id": 2912700055,
+      "author": "joshtriplett",
+      "created_at": "2025-05-27T14:19:40Z",
+      "updated_at": "2025-05-27T14:19:40Z",
+      "body": "@rfcbot resolved api-is-unergonomic"
+    },
+    {
+      "id": 2912700446,
+      "author": "rfcbot",
+      "created_at": "2025-05-27T14:19:47Z",
+      "updated_at": "2025-05-27T14:19:47Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/130994#issuecomment-2614265215). :bell:"
+    },
+    {
+      "id": 2949806006,
+      "author": "cberner",
+      "created_at": "2025-06-06T16:28:40Z",
+      "updated_at": "2025-06-06T16:28:40Z",
+      "body": "@joshtriplett it has been 10 days since the FCP started, but it seems like @rfcbot is stuck. Maybe due to [this issue](https://github.com/rust-lang/rfcbot-rs/issues/302)\n\nAlright if I submit the stabilization PR?"
+    }
+  ]
+}

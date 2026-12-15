@@ -1,0 +1,48 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 2089,
+  "title": "Implied bounds",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "scalexm",
+  "created_at": "2017-07-28T21:53:25Z",
+  "closed_at": "2017-09-11T16:00:34Z",
+  "labels": [
+    "A-inference",
+    "A-traits",
+    "A-typesystem",
+    "Ergonomics Initiative",
+    "T-lang",
+    "final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 324185173,
+      "author": "nikomatsakis",
+      "created_at": "2017-08-23T00:10:47Z",
+      "updated_at": "2017-08-23T00:10:47Z",
+      "body": "@rfcbot fcp merge\n\nThis RFC has been open for 25 days and so far the comments seem uniformly positive. The one major question is precisely *where* bounds to permit implied bounds (as I [outlined here](https://github.com/rust-lang/rfcs/pull/2089#issuecomment-319265950). There hasn't been much commentary on that point, but honestly I think it's the sort of thing that would be best \"discovered\" by gaining some real-life experience from the stabilization process.\n\nTherefore, I propose that we merge this RFC, but add an **unresolved question** indicating whether we should try to limit the range of implied bounds to be crate-local (or module-local, etc). This just means we will revisit this question prior to stabilization and make sure we're happy with the result."
+    },
+    {
+      "id": 324185175,
+      "author": "rfcbot",
+      "created_at": "2017-08-23T00:10:48Z",
+      "updated_at": "2017-08-30T22:54:08Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @aturon\n* [x] @eddyb\n* [x] @nikomatsakis\n* [x] @nrc\n* [x] @pnkfelix\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/dikaiosune/rust-dashboard/blob/master/RFCBOT.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 326145050,
+      "author": "rfcbot",
+      "created_at": "2017-08-30T23:15:46Z",
+      "updated_at": "2017-08-30T23:15:46Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2089#issuecomment-324185175). :bell:"
+    },
+    {
+      "id": 328310015,
+      "author": "rfcbot",
+      "created_at": "2017-09-09T23:41:21Z",
+      "updated_at": "2017-09-09T23:41:21Z",
+      "body": "The final comment period is now complete."
+    }
+  ]
+}

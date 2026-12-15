@@ -1,0 +1,46 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 17533,
+  "title": "feat: stabilize `-Cembed-metadata=no` as rlib default behavior",
+  "kind": "pull_request",
+  "state": "open",
+  "author": "weihanglo",
+  "created_at": "2026-09-29T02:50:34Z",
+  "closed_at": null,
+  "labels": [
+    "A-build-execution",
+    "A-cfg-expr",
+    "A-documenting-cargo-itself",
+    "A-rebuild-detection",
+    "A-unstable",
+    "S-waiting-on-author",
+    "S-waiting-on-review",
+    "T-cargo",
+    "disposition-merge",
+    "final-comment-period",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 7313501970,
+      "author": "weihanglo",
+      "created_at": "2026-12-01T13:58:58Z",
+      "updated_at": "2026-12-01T14:00:41Z",
+      "body": "@rfcbot fcp merge cargo\n\nThis is targeting 1.103, and the PR is written as if 1.101 has got released.\nOne major change is that we only pass `-Cembed-metadata=no` for rlib\nsince we have stopped uplifting rlib.\ndylib handling is deferred.\n\nSee the PR description for more."
+    },
+    {
+      "id": 7313504694,
+      "author": "rust-rfcbot",
+      "created_at": "2026-12-01T13:59:03Z",
+      "updated_at": "2026-12-08T20:48:03Z",
+      "body": "@weihanglo has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @0xPoe\n* [x] @Eh2406\n* [x] @Muscraft\n* [x] @arlosi\n* [x] @epage\n* [ ] @joshtriplett\n* [x] @ranger-ross\n* [x] @weihanglo\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 7530795790,
+      "author": "rust-rfcbot",
+      "created_at": "2026-12-08T20:48:07Z",
+      "updated_at": "2026-12-08T20:48:07Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/cargo/pull/17533#issuecomment-7313504694). :bell:"
+    }
+  ]
+}

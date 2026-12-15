@@ -1,0 +1,68 @@
+{
+  "repo": "rust-lang/reference",
+  "number": 2262,
+  "title": "Structs with no fields or all-ZST fields are ZSTs",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "DanielEScherzer",
+  "created_at": "2026-05-05T19:15:14Z",
+  "closed_at": "2026-07-07T19:23:05Z",
+  "labels": [
+    "I-lang-radar",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 4389535332,
+      "author": "traviscross",
+      "created_at": "2026-05-06T15:20:35Z",
+      "updated_at": "2026-05-06T15:21:26Z",
+      "body": "We talked about this in the lang call today.  Let's propose to do this with the correction that, for enums, we mean those `repr(Rust)` enums without a primitive representation specified and that have a single field-struct-like variant, a single unit-struct-like variant, or a single tuple-struct-like variant where the struct-like thing has no fields or where all of the fields are zero-sized.\n\n@rfcbot fcp merge lang"
+    },
+    {
+      "id": 4389535601,
+      "author": "rust-rfcbot",
+      "created_at": "2026-05-06T15:20:37Z",
+      "updated_at": "2026-06-17T07:16:00Z",
+      "body": "@traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [ ] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nConcerns:\n\n* ~~check-randomize-layout~~ resolved by https://github.com/rust-lang/reference/pull/2262#issuecomment-4727106611\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 4389565801,
+      "author": "traviscross",
+      "created_at": "2026-05-06T15:24:14Z",
+      "updated_at": "2026-05-06T15:24:14Z",
+      "body": "@rfcbot concern check-randomize-layout"
+    },
+    {
+      "id": 4389575632,
+      "author": "tmandry",
+      "created_at": "2026-05-06T15:25:22Z",
+      "updated_at": "2026-05-06T15:25:22Z",
+      "body": "This seems stronger than what we guarantee for non-ZST structs, which require `#[repr(transparent)]` to have the same representation as the inner type. In the lang meeting, @steffahn pointed out that the non-ZST case is harder because certain types get passed in registers, etc.\n\nI don't see a reason *not* to make this guarantee, and it seems like a useful one, so let's do it.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 4727106611,
+      "author": "traviscross",
+      "created_at": "2026-06-17T07:15:55Z",
+      "updated_at": "2026-06-17T07:15:55Z",
+      "body": "@rfcbot resolve check-randomize-layout\n\nThanks @zachs18.  I looked into this and concur.\n\n> Should we also guarantee that zero-variant `repr(Rust)` enums are ZSTs? They currently are in practice.\n\nProbably.  Let's do that in a separate Reference PR.\n"
+    },
+    {
+      "id": 4727107465,
+      "author": "rust-rfcbot",
+      "created_at": "2026-06-17T07:16:02Z",
+      "updated_at": "2026-06-17T07:16:02Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/reference/pull/2262#issuecomment-4389535601). :bell:"
+    },
+    {
+      "id": 4815794032,
+      "author": "rust-rfcbot",
+      "created_at": "2026-06-27T07:19:43Z",
+      "updated_at": "2026-06-27T07:19:43Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/reference/pull/2262#issuecomment-4389535601), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

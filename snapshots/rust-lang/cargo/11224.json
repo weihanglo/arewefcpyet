@@ -1,0 +1,55 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 11224,
+  "title": "Stabilize sparse-registry",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "arlosi",
+  "created_at": "2022-10-12T20:34:07Z",
+  "closed_at": "2023-01-20T15:40:05Z",
+  "labels": [
+    "A-sparse-registry",
+    "S-waiting-on-bors",
+    "T-cargo",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 1276715353,
+      "author": "arlosi",
+      "created_at": "2022-10-12T20:41:17Z",
+      "updated_at": "2022-10-12T20:41:17Z",
+      "body": "@rfcbot fcp merge"
+    },
+    {
+      "id": 1371266126,
+      "author": "ehuss",
+      "created_at": "2023-01-04T18:18:26Z",
+      "updated_at": "2023-01-04T18:18:26Z",
+      "body": "@rust-lang/cargo This is a proposal to stabilize sparse-registry support.\nIn summary:\n\n* **The protocol**: The sparse protocol exposes the index via HTTP, with the same structure as a git index.\n* **crates.io opt-in**: The `registries.crates-io.protocol = \"sparse\"` config option is added to opt-in to the sparse protocol for crates.io.\n    * **Future opt-out**: At some point in the future, we may consider changing this to be the default (and a user can set this to `\"git\"` to opt-out). A risk factor here is that users may have networking configurations that prevent them from accessing index.crates.io. Additionally we are uncertain about the reliability of `cargo publish` (discussed below).\n    * **crates.io infrastructure**: The crates.io index is now available at https://index.crates.io/, which is backed by CloudFront.\n* **Alternate registry URLs**: Other registries can use the `sparse+` prefix in the URL to refer to a sparse registry, such as `sparse+https://example.com/index`.\n* **Alternate registry transitions**: The transition plan for alternate registries is not complete, and is tracked in #10964. In particular, since the URL is embedded in `Cargo.toml`, `Cargo.lock`, `.crate` files, and the index itself, Cargo will need to gain the ability to canonically map URLs to support transitioning from an existing git index (or to support both git and sparse concurrently). This mapping for crates.io is built-in to Cargo since it knows both URLs and knows they should be treated identically. In the meantime, alternate registries can use source replacement (which handles this mapping) to work around this limitation.\n* **Publish timeouts**: A risk factor is if a user opts-in to the sparse index and uses `cargo publish` to publish a package. It can sometimes take longer for the sparse index to update due to caching issues. `cargo publish` will wait up to 1 minute for the index to be updated, which may not be long enough. In our testing so far, it seems to be fine, but if there is a backlog or other hiccup, it can make it more challenging for users to publish multiple packages that depend on one another. The unstable `-Zpublish-timeout` option is available to adjust that 1 minute timeout, though our plans around that are currently uncertain.\n* **Future design**: A future direction is to use a new structure, perhaps something like a Merkle tree, which provides improved properties such as atomic updates, automatic cache-busting, and more. This is tracked in #10928. We have decided to proceed with the current design because we think a new index structure will present a implementation complexity hurdle that will significantly delay the rollout, and also make it harder for alternate registries.\n* **Current issues**: Current open issues are tracked in [Z-sparse-registry](https://github.com/rust-lang/cargo/labels/Z-sparse-registry). None of these appear to be blockers to me.\n\nThis PR contains documentation for how it works, please see that if you want more details.\n\n@rfcbot fcp merge\n"
+    },
+    {
+      "id": 1371266142,
+      "author": "rfcbot",
+      "created_at": "2023-01-04T18:18:28Z",
+      "updated_at": "2023-01-17T18:43:38Z",
+      "body": "Team member @ehuss has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Eh2406\n* [x] @ehuss\n* [x] @epage\n* [x] @joshtriplett\n* [x] @weihanglo\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1371332200,
+      "author": "rfcbot",
+      "created_at": "2023-01-04T19:29:04Z",
+      "updated_at": "2023-01-04T19:29:04Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/cargo/pull/11224#issuecomment-1371266142). :bell:"
+    },
+    {
+      "id": 1382896713,
+      "author": "rfcbot",
+      "created_at": "2023-01-14T19:36:12Z",
+      "updated_at": "2023-01-14T19:36:12Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/cargo/pull/11224#issuecomment-1371266142), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

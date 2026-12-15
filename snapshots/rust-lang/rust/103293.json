@@ -1,0 +1,91 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 103293,
+  "title": "Remove drop order twist of && and || and make them associative",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "est31",
+  "created_at": "2022-10-20T08:52:48Z",
+  "closed_at": "2022-12-04T16:32:25Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "needs-fcp",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 1293410294,
+      "author": "joshtriplett",
+      "created_at": "2022-10-27T11:50:32Z",
+      "updated_at": "2022-10-27T11:50:32Z",
+      "body": "I think this is ready to consider for merging:\n\n@rfcbot merge\n\n@rfcbot concern consistency-with-if-let\n(Per my comment above.)"
+    },
+    {
+      "id": 1293410327,
+      "author": "rfcbot",
+      "created_at": "2022-10-27T11:50:33Z",
+      "updated_at": "2022-11-02T17:32:33Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Aaron1011\n* [ ] @cjgillot\n* [ ] @cramertj\n* [ ] @davidtwco\n* [x] @eddyb\n* [ ] @estebank\n* [x] @joshtriplett\n* [ ] @lcnr\n* [ ] @matthewjasper\n* [ ] @michaelwoerister\n* [ ] @nagisa\n* [ ] @nikomatsakis\n* [ ] @oli-obk\n* [ ] @petrochenkov\n* [ ] @pnkfelix\n* [ ] @scottmcm\n* [ ] @wesleywiser\n\nConcerns:\n\n* consistency-with-if-let (https://github.com/rust-lang/rust/pull/103293#issuecomment-1293410294)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1293410593,
+      "author": "joshtriplett",
+      "created_at": "2022-10-27T11:50:48Z",
+      "updated_at": "2022-10-27T11:50:48Z",
+      "body": "Gah.\n\n@rfcbot cancel"
+    },
+    {
+      "id": 1293410619,
+      "author": "rfcbot",
+      "created_at": "2022-10-27T11:50:50Z",
+      "updated_at": "2022-10-27T11:50:50Z",
+      "body": "@joshtriplett proposal cancelled."
+    },
+    {
+      "id": 1293411326,
+      "author": "joshtriplett",
+      "created_at": "2022-10-27T11:51:29Z",
+      "updated_at": "2022-10-27T11:51:29Z",
+      "body": "@rfcbot merge\n\n@rfcbot concern consistency-with-if-let\nPer https://github.com/rust-lang/rust/pull/103293#issuecomment-1293408574"
+    },
+    {
+      "id": 1293411354,
+      "author": "rfcbot",
+      "created_at": "2022-10-27T11:51:30Z",
+      "updated_at": "2022-11-15T19:43:12Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @cramertj\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n\nConcerns:\n\n* ~~consistency-with-if-let~~ resolved by https://github.com/rust-lang/rust/pull/103293#issuecomment-1293451766\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1293451766,
+      "author": "joshtriplett",
+      "created_at": "2022-10-27T12:27:19Z",
+      "updated_at": "2022-10-27T12:27:19Z",
+      "body": "@rfcbot resolved consistency-with-if-let"
+    },
+    {
+      "id": 1307727687,
+      "author": "rfcbot",
+      "created_at": "2022-11-08T19:29:44Z",
+      "updated_at": "2022-11-08T19:29:44Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/103293#issuecomment-1293411354). :bell:"
+    },
+    {
+      "id": 1307731377,
+      "author": "nikomatsakis",
+      "created_at": "2022-11-08T19:33:29Z",
+      "updated_at": "2022-11-08T19:33:29Z",
+      "body": "@rfcbot reviewed\n\nThe crater run doesn't give evidence that we aren't changing runtime semantics, but it seems equally likely to me that this change fixes latent bugs as causes them."
+    },
+    {
+      "id": 1320448633,
+      "author": "rfcbot",
+      "created_at": "2022-11-18T19:36:45Z",
+      "updated_at": "2022-11-18T19:36:45Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/103293#issuecomment-1293411354), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

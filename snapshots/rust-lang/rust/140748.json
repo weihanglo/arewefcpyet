@@ -1,0 +1,89 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 140748,
+  "title": " Allow storing `format_args!()` in a variable",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "m-ou-se",
+  "created_at": "2025-05-07T16:01:52Z",
+  "closed_at": "2025-06-19T22:18:12Z",
+  "labels": [
+    "A-fmt",
+    "A-tidy",
+    "S-waiting-on-bors",
+    "T-bootstrap",
+    "T-lang",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "needs-fcp",
+    "perf-regression",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 2940122778,
+      "author": "m-ou-se",
+      "created_at": "2025-06-04T13:50:33Z",
+      "updated_at": "2025-06-04T13:51:11Z",
+      "body": "@rfcbot merge\n\nThis change allows:\n\n```rust\nlet name = \"world\";\nlet f = format_args!(\"hello {name}!\"); // New: Store format_args!() for later!\n\nprintln!(\"{f}\");\n```\n\nIt uses 'super let' in the format_args expansion to make temporary lifetime extension apply to the temporaries borrowed by the resulting fmt::Arguments.\n\nWhile ['super let' is unstable](https://github.com/rust-lang/rust/issues/139076) and unlikely to stabilize in its current form, it seems acceptable to assume we'll always have a way to express temporary lifetime extension for temporaries like this, since `pin!()` needs this too. (The implementation of `pin!()` uses 'super let', and is not expressable today in Rust 2024 without it.)"
+    },
+    {
+      "id": 2940122901,
+      "author": "rfcbot",
+      "created_at": "2025-06-04T13:50:36Z",
+      "updated_at": "2025-06-04T16:43:04Z",
+      "body": "Team member @m-ou-se has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [x] @m-ou-se\n* [x] @nikomatsakis\n* [x] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2940465818,
+      "author": "nikomatsakis",
+      "created_at": "2025-06-04T15:27:55Z",
+      "updated_at": "2025-06-04T15:27:55Z",
+      "body": "@rfcbot reviewed\n\nExciting!"
+    },
+    {
+      "id": 2940466844,
+      "author": "traviscross",
+      "created_at": "2025-06-04T15:28:15Z",
+      "updated_at": "2025-06-04T15:28:15Z",
+      "body": "This seems right.  Thanks to @m-ou-se for pushing this forward.\n\n@rfcbot reviewed\n"
+    },
+    {
+      "id": 2940478601,
+      "author": "joshtriplett",
+      "created_at": "2025-06-04T15:31:16Z",
+      "updated_at": "2025-06-04T15:31:16Z",
+      "body": "I'm `super` excited to `let` `format_args!` work better!\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 2940495830,
+      "author": "tmandry",
+      "created_at": "2025-06-04T15:35:02Z",
+      "updated_at": "2025-06-04T15:35:02Z",
+      "body": "I'm really happy we get to support this. Sounds like the extended lifetime behavior is straightforward and supported by all proposals for super let-like functionality.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 2940498772,
+      "author": "scottmcm",
+      "created_at": "2025-06-04T15:35:54Z",
+      "updated_at": "2025-06-04T15:35:54Z",
+      "body": "I was potentially worried about whether there's any specific details of `super let` that we might get locked into by this (maybe how far outside a scope it could go in tail position or something), but the conversation in the lang meeting sounded like there probably isn't, and we're already probably stuck with any of those from `pin!` anyway, so seems fine.\n\n@rfcbot reviewed "
+    },
+    {
+      "id": 2940499157,
+      "author": "rfcbot",
+      "created_at": "2025-06-04T15:36:01Z",
+      "updated_at": "2025-06-04T15:36:01Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/140748#issuecomment-2940122901). :bell:"
+    },
+    {
+      "id": 2972839146,
+      "author": "rfcbot",
+      "created_at": "2025-06-14T15:41:41Z",
+      "updated_at": "2025-06-14T15:41:41Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/140748#issuecomment-2940122901), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

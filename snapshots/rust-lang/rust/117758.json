@@ -1,0 +1,62 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 117758,
+  "title": "Add lint against ambiguous wide pointer comparisons",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "Urgau",
+  "created_at": "2023-11-09T16:54:58Z",
+  "closed_at": "2023-12-11T16:53:33Z",
+  "labels": [
+    "A-raw-pointers",
+    "S-waiting-on-bors",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors"
+  ],
+  "comments": [
+    {
+      "id": 1823115164,
+      "author": "scottmcm",
+      "created_at": "2023-11-22T16:41:21Z",
+      "updated_at": "2023-11-22T16:41:21Z",
+      "body": "I was hoping to do this with something lower overhead, but sounds like people want an FCP.\n\n---\n\nNew lint: `unclear_fat_pointer_comparisons`\n\nThe goal of this lint is to ensure that people aren't accidentally comparing fat pointers -- and thus vtables or slice lengths -- when they expected to be comparing only [thin](https://doc.rust-lang.org/core/ptr/traitalias.Thin.html) pointer addresses.\n\nWhen this lint detects an `==` or `!=` or `PartialEq::{eq,ne}` on a fat pointer (including pointers to `?Sized` generic types), the lint will suggest that the code be clarified to do one of the following:\n- call [`ptr::eq`](https://doc.rust-lang.org/nightly/std/ptr/fn.eq.html) to acknowledge that the metadata part will be compared as well, including all the existing gotchas about vtable comparison\n- call [`ptr::addr_eq`](https://doc.rust-lang.org/nightly/std/ptr/fn.addr_eq.html), which is in FCP at https://github.com/rust-lang/rust/issues/116324#issuecomment-1813073167, to compare *only* the addresses, not the metadata.\n\nThe lint will not lint on comparison of thin pointers (including pointers to `Sized` and extern types).\n\n@rfcbot fcp merge \n"
+    },
+    {
+      "id": 1823115237,
+      "author": "rfcbot",
+      "created_at": "2023-11-22T16:41:23Z",
+      "updated_at": "2023-11-29T16:48:36Z",
+      "body": "Team member @scottmcm has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n* [ ] @tmandry\n\nConcerns:\n\n* ~~naming~~ resolved by https://github.com/rust-lang/rust/pull/117758#issuecomment-1832210856\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1823318172,
+      "author": "joshtriplett",
+      "created_at": "2023-11-22T18:57:51Z",
+      "updated_at": "2023-11-22T19:00:39Z",
+      "body": "Two bikesheds:\n\n- Could we change \"unclear\" to \"ambiguous\"? I think that's more specific: it's *ambiguous* whether you want to include or exclude the metadata (for dyn) or the length (for slice), so you should use a method (`addr_eq` or `eq`) that makes that explicit.\n- Could we call this `ambiguous_wide_pointer_comparison`, please? We use both terms (inconsistently) in the compiler and its documentation, but AFAICT neither appears in any API surface yet, and I think we should settle on using \"wide\" consistently.\n\n@rfcbot concern naming\n@rfcbot reviewed"
+    },
+    {
+      "id": 1832210856,
+      "author": "joshtriplett",
+      "created_at": "2023-11-29T16:09:15Z",
+      "updated_at": "2023-11-29T16:09:15Z",
+      "body": "I'm resolving my concern on the basis of the rename to `wide`.\n\n@rfcbot resolved naming\n\nWe can, separately, consider if we want to determine a single unified term for systematic use. But that doesn't need to be a blocker here."
+    },
+    {
+      "id": 1832323681,
+      "author": "rfcbot",
+      "created_at": "2023-11-29T16:50:39Z",
+      "updated_at": "2023-11-29T16:50:39Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/117758#issuecomment-1823115237). :bell:"
+    },
+    {
+      "id": 1848576566,
+      "author": "rfcbot",
+      "created_at": "2023-12-09T16:51:20Z",
+      "updated_at": "2023-12-09T16:51:20Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/117758#issuecomment-1823115237), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

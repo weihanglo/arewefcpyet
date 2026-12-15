@@ -1,0 +1,57 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 44844,
+  "title": "Move `compile-fail` tests to `ui`",
+  "kind": "issue",
+  "state": "closed",
+  "author": "estebank",
+  "created_at": "2017-09-25T17:57:06Z",
+  "closed_at": "2018-08-14T15:34:11Z",
+  "labels": [
+    "A-diagnostics",
+    "C-tracking-issue",
+    "E-easy",
+    "E-mentor",
+    "T-compiler",
+    "WG-diagnostics",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 338029332,
+      "author": "nikomatsakis",
+      "created_at": "2017-10-19T20:32:22Z",
+      "updated_at": "2017-10-19T20:32:22Z",
+      "body": "@rfcbot fcp merge\n\nI'd like to propose transition compile-fail (and eventually run-pass) to UI tests, subject to the [conditions that I described here](https://github.com/rust-lang/rust/issues/44844#issuecomment-335594142). In particular, subject to the conditions that `//~ ERROR` annotations are checked in some fashion, and perhaps that we rewrite the \"update reference files\" tool in pure Rust so that it can be used across platforms.\n\nI've made my \"positive\" case before, in [this internals thread]. It is very similar to what @estebank had to say. \n\n@rust-lang/compiler, feel free to tell me why this is such a terrible idea. =)"
+    },
+    {
+      "id": 338032789,
+      "author": "rfcbot",
+      "created_at": "2017-10-19T20:46:36Z",
+      "updated_at": "2018-02-16T21:11:08Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @Aatch\n* [ ] @arielb1\n* [x] @eddyb\n* [x] @estebank\n* [x] @jseyfried\n* [x] @michaelwoerister\n* [x] @nikomatsakis\n* [x] @nrc\n* [x] @petrochenkov\n* [x] @pnkfelix\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 366359379,
+      "author": "rfcbot",
+      "created_at": "2018-02-16T21:11:09Z",
+      "updated_at": "2018-02-16T21:11:09Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/44844#issuecomment-338032789). :bell:"
+    },
+    {
+      "id": 366359383,
+      "author": "rfcbot",
+      "created_at": "2018-02-16T21:11:09Z",
+      "updated_at": "2018-02-16T21:11:09Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/44844#issuecomment-338032789). :bell:"
+    },
+    {
+      "id": 368651937,
+      "author": "rfcbot",
+      "created_at": "2018-02-26T21:11:46Z",
+      "updated_at": "2018-02-26T21:11:46Z",
+      "body": "The final comment period is now complete."
+    }
+  ]
+}

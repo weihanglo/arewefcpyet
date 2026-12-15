@@ -1,0 +1,46 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 44971,
+  "title": "Tracking issue for std::process::id",
+  "kind": "issue",
+  "state": "closed",
+  "author": "tmccombs",
+  "created_at": "2017-10-02T07:16:30Z",
+  "closed_at": "2018-04-02T08:07:35Z",
+  "labels": [
+    "B-unstable",
+    "C-enhancement",
+    "T-libs-api",
+    "final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 373930379,
+      "author": "SimonSapin",
+      "created_at": "2018-03-17T15:51:29Z",
+      "updated_at": "2018-03-17T15:51:29Z",
+      "body": "Given this:\n\n> That said, almost all of the other functions provided by this module are also broken on CloudABI. The traditional fork()/execve() model doesn't lend well to sandboxing. Maybe it makes more sense to disable std::process on CloudABI entirely.\n\nand this:\n\n> the ship has already sailed here due to Child::id\n\nI’m inclined to stabilize `std::process::id` as-is. (Returning `u32`.)\n\n@rfcbot fcp merge\n\nHopefully the [portability lint](https://github.com/rust-lang/rfcs/pull/1868) can eventually help a CloudABI port to \"cleanly\" implement this differently, or not at all."
+    },
+    {
+      "id": 373930381,
+      "author": "rfcbot",
+      "created_at": "2018-03-17T15:51:30Z",
+      "updated_at": "2018-03-19T16:53:22Z",
+      "body": "Team member @SimonSapin has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @Kimundi\n* [x] @SimonSapin\n* [x] @alexcrichton\n* [x] @aturon\n* [x] @dtolnay\n* [x] @sfackler\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 374224891,
+      "author": "rfcbot",
+      "created_at": "2018-03-19T14:10:38Z",
+      "updated_at": "2018-03-19T14:10:38Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/44971#issuecomment-373930381). :bell:"
+    },
+    {
+      "id": 377247772,
+      "author": "rfcbot",
+      "created_at": "2018-03-29T14:11:10Z",
+      "updated_at": "2018-03-29T14:11:10Z",
+      "body": "The final comment period is now complete."
+    }
+  ]
+}

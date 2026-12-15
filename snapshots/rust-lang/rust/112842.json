@@ -1,0 +1,50 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 112842,
+  "title": "check for non-defining uses of RPIT",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "lcnr",
+  "created_at": "2023-06-20T13:52:38Z",
+  "closed_at": "2023-08-14T15:24:43Z",
+  "labels": [
+    "A-impl-trait",
+    "S-waiting-on-bors",
+    "T-types",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "needs-fcp",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 1647794202,
+      "author": "lcnr",
+      "created_at": "2023-07-24T12:12:34Z",
+      "updated_at": "2023-07-24T12:14:38Z",
+      "body": "This PR requires defining uses of RPIT and the async functions return type to use unique generic parameters as type and const arguments, (mostly) fixing #111935. This changes the following snippet to an error (it compiled since 1.62):\n```rust\nfn foo<T>() -> impl Sized {\n    let _: () = foo::<u8>(); //~ ERROR non-defining use of `impl Sized`\n}\n```\nSince 1.62 we only checked that the generic arguments of opaque types are unique parameters for TAIT and ignored RPITs, so this PR changes the behavior here to be consistent.\n\nFor defining uses which do not have unique params as arguments it is unclear how the hidden type should map to the generic params of the opaque. In the following snippet, should the hidden type of `foo<T>::opaque` be `T` or `u32`.\n```rust\nfn foo<T>() -> impl Sized {\n    let _: u32 = foo::<u32>();\n    foo::<T>()\n}\n```\nThere are no crater regressions caused by this change.\n\n---\n\nThe same issue exists for lifetime arguments which is not fixed by this PR, currently resulting in an ICE in mir borrowck (I wasn't able to get an example which didn't ICE, it might be possible):\n```rust\nfn foo<'a: 'a>() -> impl Sized {\n    let _: &'static () = foo::<'static>();\n    //~^ ICE opaque type with non-universal region substs\n    foo::<'a>()\n}\n```\nFixing this for lifetimes as well is blocked on https://github.com/rust-lang/rust/issues/113916. Due to this issue, functions returning an RPIT with lifetime parameters equal in the region constraint graph would always result in an error, resulting in breakage found via crater: https://github.com/rust-lang/rust/pull/112842#issuecomment-1610057887\n```rust\ntrait Trait<'a, 'b> {}\nimpl Trait<'_, '_> for () {}\n\nstruct Type<'a>(&'a ());\nimpl<'a> Type<'a> {\n    // `'b == 'a`\n    fn do_stuff<'b: 'a>(&'b self) -> impl Trait<'a, 'b> {\n        // This fails as long there is something in the body\n        // which adds the outlives constraints to the constraint graph.\n        //\n        // This is the case for nested closures.\n        (|| ())() \n    \n    }\n}\n```\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 1647794250,
+      "author": "rfcbot",
+      "created_at": "2023-07-24T12:12:35Z",
+      "updated_at": "2023-07-29T15:16:47Z",
+      "body": "Team member @lcnr has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @BoxyUwU\n* [x] @aliemjay\n* [x] @compiler-errors\n* [x] @jackh726\n* [x] @lcnr\n* [ ] @nikomatsakis\n* [x] @oli-obk\n* [x] @spastorino\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1655675964,
+      "author": "rfcbot",
+      "created_at": "2023-07-28T13:21:28Z",
+      "updated_at": "2023-07-28T13:21:28Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/112842#issuecomment-1647794250). :bell:"
+    },
+    {
+      "id": 1667849167,
+      "author": "rfcbot",
+      "created_at": "2023-08-07T13:21:51Z",
+      "updated_at": "2023-08-07T13:21:51Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/112842#issuecomment-1647794250), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

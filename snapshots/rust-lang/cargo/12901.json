@@ -1,0 +1,45 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 12901,
+  "title": "Does the Cargo team accept  RFC: Packages as (optional) namespaces #3243 ",
+  "kind": "issue",
+  "state": "closed",
+  "author": "epage",
+  "created_at": "2023-10-31T15:33:18Z",
+  "closed_at": "2023-11-17T17:05:39Z",
+  "labels": [
+    "T-cargo",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1787463746,
+      "author": "epage",
+      "created_at": "2023-10-31T15:33:30Z",
+      "updated_at": "2023-11-11T20:04:03Z",
+      "body": "@rfcbot fcp merge\n\nMain effects on cargo\n- Support `::` in the middle of a package name, once\n  - Including `dep:` feature syntax\n- Ramifications for implicit feature names (do we support it for those?)\n  - Decide during implementation/stabilization?\n- What should the lib name be?\n  - Decide during implementation/stabilization?\n- Should we support renaming a package into a namespace?\n  - Decide during implementation/stabilization?\n- What should the generated `.crate` file names be?\n- What should be used for `::` in the index file paths?\n\nThis is assuming that namespace participation is only enforced within a registry when a package is published to it."
+    },
+    {
+      "id": 1787463809,
+      "author": "rfcbot",
+      "created_at": "2023-10-31T15:33:33Z",
+      "updated_at": "2023-11-14T15:06:12Z",
+      "body": "Team member @epage has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Eh2406\n* [x] @Muscraft\n* [x] @arlosi\n* [x] @ehuss\n* [x] @epage\n* [x] @joshtriplett\n* [x] @weihanglo\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1798942098,
+      "author": "rfcbot",
+      "created_at": "2023-11-07T15:43:03Z",
+      "updated_at": "2023-11-07T15:43:03Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/cargo/issues/12901#issuecomment-1787463809). :bell:"
+    },
+    {
+      "id": 1816665579,
+      "author": "rfcbot",
+      "created_at": "2023-11-17T15:47:28Z",
+      "updated_at": "2023-11-17T15:47:28Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/cargo/issues/12901#issuecomment-1787463809), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 50170,
+  "title": "Implement From for more types on Cow",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "burtonageo",
+  "created_at": "2018-04-22T22:00:07Z",
+  "closed_at": "2018-05-17T04:52:17Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 385820578,
+      "author": "KodrAus",
+      "created_at": "2018-05-01T23:31:30Z",
+      "updated_at": "2018-05-01T23:31:30Z",
+      "body": "Thanks @burtonageo! This looks good to me.\n\n@rfcbot fcp merge\n\nThese conversions are insta-stable, but I don't think they're contentious. We now have a pattern with our `From` conversions for `Cow` between `T` and `T::Owned`:\n\n```\nimpl<'a, T> From<Cow<'a, T>> for T::Owned\nimpl<'a, T> From<&'a T> for Cow<'a, T> \nimpl<'a, T> From<T::Owned> for Cow<'a, T> \nimpl<'a, T> From<&'a T::Owned> for Cow<'a, T>\n```\n\nThis brings our set of `From` conversions to:\n\n```diff\n  impl<'a, T> From<Cow<'a, [T]>> for Vec<T>\n  impl<'a, T> From<&'a [T]> for Cow<'a, [T]> \n  impl<'a, T> From<Vec<T>> for Cow<'a, [T]> \n+ impl<'a, T> From<&'a Vec<T>> for Cow<'a, [T]>\n\n  impl<'a> From<Cow<'a, str>> for String\n  impl<'a> From<&'a str> for Cow<'a, str>\n  impl<'a> From<String> for Cow<'a, str>\n+ impl<'a> From<&'a String> for Cow<'a, str>\n\n+ impl<'a> From<Cow<'a, Path>> for PathBuf\n  impl<'a> From<&'a Path> for Cow<'a, Path>\n  impl<'a> From<PathBuf> for Cow<'a, Path>\n+ impl<'a> From<&'a PathBuf> for Cow<'a, Path>\n\n+ impl<'a> From<Cow<'a, CStr>> for CString\n+ impl<'a> From<&'a CStr> for Cow<'a, CStr>\n+ impl<'a> From<CString> for Cow<'a, CStr>\n+ impl<'a> From<&'a CString> for Cow<'a, CStr>\n\n+ impl<'a> From<Cow<'a, OsStr>> for OsString\n+ impl<'a> From<&'a OsStr> for Cow<'a, OsStr>\n+ impl<'a> From<OsString> for Cow<'a, OsStr>\n+ impl<'a> From<&'a OsString> for Cow<'a, OsStr>\n```"
+    },
+    {
+      "id": 386858709,
+      "author": "KodrAus",
+      "created_at": "2018-05-06T06:57:54Z",
+      "updated_at": "2018-05-06T06:57:54Z",
+      "body": "@rfcbot fcp merge"
+    },
+    {
+      "id": 386858765,
+      "author": "KodrAus",
+      "created_at": "2018-05-06T06:59:27Z",
+      "updated_at": "2018-05-06T06:59:27Z",
+      "body": "One more time...\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 386858912,
+      "author": "KodrAus",
+      "created_at": "2018-05-06T07:02:32Z",
+      "updated_at": "2018-05-06T07:02:32Z",
+      "body": "@rfcbot we are no longer friends.\n\nI could just r+ this but figured I'd use rfcbot since these impls won't have an unstable period.\n\ncc @rust-lang/libs"
+    },
+    {
+      "id": 386860482,
+      "author": "SimonSapin",
+      "created_at": "2018-05-06T07:37:42Z",
+      "updated_at": "2018-05-06T07:37:42Z",
+      "body": "@rfcbot fcp merge"
+    },
+    {
+      "id": 386860483,
+      "author": "rfcbot",
+      "created_at": "2018-05-06T07:37:42Z",
+      "updated_at": "2018-05-16T17:32:11Z",
+      "body": "Team member @SimonSapin has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @Kimundi\n* [x] @SimonSapin\n* [x] @alexcrichton\n* [ ] @aturon\n* [x] @dtolnay\n* [x] @sfackler\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 389603844,
+      "author": "rfcbot",
+      "created_at": "2018-05-16T17:37:46Z",
+      "updated_at": "2018-05-16T17:37:46Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/50170#issuecomment-386860483). :bell:"
+    }
+  ]
+}

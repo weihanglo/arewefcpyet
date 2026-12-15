@@ -1,0 +1,46 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 57565,
+  "title": "syntax: Remove warning for unnecessary path disambiguators",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "petrochenkov",
+  "created_at": "2019-01-13T02:09:06Z",
+  "closed_at": "2019-03-28T05:44:00Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 454457112,
+      "author": "nikomatsakis",
+      "created_at": "2019-01-15T16:31:12Z",
+      "updated_at": "2019-01-15T16:31:12Z",
+      "body": "@rfcbot fcp merge\n\nThere used to be a hard-coded warning for unnecessary `::` in a path (e.g., `Vec::<u32>` as a type). As @petrochenkov notes, this is no longer needed, since rustfmt will silently normalize this. In general, I favor using rustfmt over warnings to try and push minor stylistic nits -- far less annoying. But in this particular case, it would also be good, because this warning appears so early we can't easily use the standard lint system, so it cannot be \"allowed\" or \"denied\" etc. Therefore, I am in favor of merging this PR and removing the warning.\n\n"
+    },
+    {
+      "id": 454457114,
+      "author": "rfcbot",
+      "created_at": "2019-01-15T16:31:13Z",
+      "updated_at": "2019-01-26T11:44:11Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Centril\n* [x] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @pnkfelix\n* [ ] @scottmcm\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 457825072,
+      "author": "rfcbot",
+      "created_at": "2019-01-26T11:51:51Z",
+      "updated_at": "2019-01-26T11:51:51Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/57565#issuecomment-454457114). :bell:"
+    },
+    {
+      "id": 460610382,
+      "author": "rfcbot",
+      "created_at": "2019-02-05T11:52:04Z",
+      "updated_at": "2019-02-05T11:52:04Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/57565#issuecomment-454457114), is now **complete**."
+    }
+  ]
+}

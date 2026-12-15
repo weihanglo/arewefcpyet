@@ -1,0 +1,83 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 70904,
+  "title": "Stabilize `Seek::stream_position` (feature `seek_convenience`)",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "LukasKalbertodt",
+  "created_at": "2020-04-07T21:42:07Z",
+  "closed_at": "2021-01-28T12:09:59Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "needs-fcp",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 635060556,
+      "author": "dtolnay",
+      "created_at": "2020-05-28T02:41:17Z",
+      "updated_at": "2020-05-28T02:41:17Z",
+      "body": "@rust-lang/libs:\nI don't have a strong opinion either way on this one, but I am open to accepting these methods. I would be interested what you all think. Some of us weighed in previously in https://github.com/rust-lang/rust/pull/58422#issuecomment-463651951 when these were originally implemented.\n\n- https://doc.rust-lang.org/1.43.0/std/io/trait.Seek.html#method.stream_len\n- https://doc.rust-lang.org/1.43.0/std/io/trait.Seek.html#method.stream_position\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 635060567,
+      "author": "rfcbot",
+      "created_at": "2020-05-28T02:41:18Z",
+      "updated_at": "2020-12-09T12:47:33Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @SimonSapin\n* [x] @dtolnay\n* [ ] @sfackler\n* [ ] @withoutboats\n\nConcerns:\n\n* non-atomic-tell (https://github.com/rust-lang/rust/pull/70904#issuecomment-635280410)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 635280410,
+      "author": "sfackler",
+      "created_at": "2020-05-28T11:23:20Z",
+      "updated_at": "2020-05-28T11:23:20Z",
+      "body": "@rfcbot concern non-atomic-tell\n\nstream_position seems totally reasonable to me (maybe modulo a rename), but I'm not really a huge fan of stream_position being implemented by 3 seeks. It's unfortunately non-atomic and (almost?) every seekable construct of finite length should have a more \"proper\" method to return its length."
+    },
+    {
+      "id": 752647911,
+      "author": "m-ou-se",
+      "created_at": "2020-12-30T14:50:17Z",
+      "updated_at": "2020-12-30T14:50:17Z",
+      "body": "Thanks! Restarting the FCP.\n\n@rfcbot cancel"
+    },
+    {
+      "id": 752647918,
+      "author": "rfcbot",
+      "created_at": "2020-12-30T14:50:18Z",
+      "updated_at": "2020-12-30T14:50:18Z",
+      "body": "@m-ou-se proposal cancelled."
+    },
+    {
+      "id": 752648003,
+      "author": "m-ou-se",
+      "created_at": "2020-12-30T14:50:30Z",
+      "updated_at": "2020-12-30T14:50:30Z",
+      "body": "@rfcbot merge"
+    },
+    {
+      "id": 752648012,
+      "author": "rfcbot",
+      "created_at": "2020-12-30T14:50:31Z",
+      "updated_at": "2021-01-17T01:29:51Z",
+      "body": "Team member @m-ou-se has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [ ] @KodrAus\n* [x] @dtolnay\n* [x] @m-ou-se\n* [x] @sfackler\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 761713785,
+      "author": "rfcbot",
+      "created_at": "2021-01-17T01:51:24Z",
+      "updated_at": "2021-01-17T01:51:24Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/70904#issuecomment-752648012). :bell:"
+    },
+    {
+      "id": 767958069,
+      "author": "rfcbot",
+      "created_at": "2021-01-27T02:00:47Z",
+      "updated_at": "2021-01-27T02:00:47Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/70904#issuecomment-752648012), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

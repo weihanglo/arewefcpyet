@@ -1,0 +1,66 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 132078,
+  "title": "Decide whether blocks inside `asm` goto should default to safe",
+  "kind": "issue",
+  "state": "closed",
+  "author": "joshtriplett",
+  "created_at": "2024-10-23T18:53:49Z",
+  "closed_at": "2024-11-21T18:58:42Z",
+  "labels": [
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 2433178707,
+      "author": "joshtriplett",
+      "created_at": "2024-10-23T18:53:57Z",
+      "updated_at": "2024-10-23T18:53:57Z",
+      "body": "@rfcbot merge"
+    },
+    {
+      "id": 2433178805,
+      "author": "rfcbot",
+      "created_at": "2024-10-23T18:53:59Z",
+      "updated_at": "2024-10-23T19:03:04Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @pnkfelix\n* [ ] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2433183118,
+      "author": "tmandry",
+      "created_at": "2024-10-23T18:56:24Z",
+      "updated_at": "2024-10-23T18:56:24Z",
+      "body": "I don't have a strong preference on defaulting to safe vs making you pick safe vs unsafe. If we add safe blocks later in an upcoming edition we can always require explicitness in the same edition.\n\nI like the idea of avoiding an extra set of braces.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 2433204020,
+      "author": "nikomatsakis",
+      "created_at": "2024-10-23T19:02:43Z",
+      "updated_at": "2024-10-23T19:02:43Z",
+      "body": "@rfcbot reviewed\n\nThis makes sense to me.\n\nThe ability to have safe blocks makes sense for folks building control-flow abstractions on top of inline-assembly. I am indifferent about whether or not it is the default, but if there is to be a default, I prefer safe (\"fails open\", as Josh said).\n\n\n\n"
+    },
+    {
+      "id": 2433204516,
+      "author": "traviscross",
+      "created_at": "2024-10-23T19:02:57Z",
+      "updated_at": "2024-10-23T19:02:57Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 2433205323,
+      "author": "rfcbot",
+      "created_at": "2024-10-23T19:03:06Z",
+      "updated_at": "2024-10-23T19:03:06Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/132078#issuecomment--1861788491). :bell:"
+    },
+    {
+      "id": 2453096882,
+      "author": "rfcbot",
+      "created_at": "2024-11-02T19:03:09Z",
+      "updated_at": "2024-11-02T19:03:09Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/132078#issuecomment--1861788491), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

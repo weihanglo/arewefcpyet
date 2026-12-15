@@ -1,0 +1,43 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 14176,
+  "title": "cargo-fix: --allow-dirty to imply --allow-staged?",
+  "kind": "issue",
+  "state": "closed",
+  "author": "kornelski",
+  "created_at": "2024-07-01T16:44:15Z",
+  "closed_at": "2025-01-21T21:39:37Z",
+  "labels": [
+    "A-git",
+    "C-feature-request",
+    "Command-fix",
+    "S-triage",
+    "T-cargo",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 2571346407,
+      "author": "weihanglo",
+      "created_at": "2025-01-04T16:18:59Z",
+      "updated_at": "2025-01-04T16:18:59Z",
+      "body": "> Keep in mind that we have over 500 issues that need triage and over 100 asking for team input.\n\nWhile we do have problems with the huge backlog, I think whoever comes and contributes reasonably should get some rewards. To me, it is a way to prevent the project from drowning in issue backlog and still get helps from old and new friends.\n\nI may be wrong but this proposal seems small enough, so I'll give it a nudge and start an async FCP. No pressure though.\n\n---\n\n@rfcbot fcp merge\n\nThis proposes `cargo fix --allow-dirty` implies `cargo fix --allow-staged`.\n\nArguments:\n\n* The current behavior is that you need to pass both flags if you have changes in both staging area and working directory in a Git repo. Inconvenient.\n* Before #5943, `--allow-dirty` in `cargo fix` implies `--allow-staged`.\n* In `cargo package`, `--allow-dirty` implies all changes including in staging area.\n* `--allow-dirty` without `--allow-staged` is an odd usecase. See the issue description.\n\nCounterarguments:\n\n* It may break somebody's workflow that specifically wants to fix changes in working directory only (the `--allow-dirty` without `--allow-staged` use case).\n  * `cargo fix`, especially with `--allow-*` flags, as a destructive command, is generally used in interactive sessions. It should be extremely rare to break somebody's CI with this change.\n\n"
+    },
+    {
+      "id": 2571346417,
+      "author": "rfcbot",
+      "created_at": "2025-01-04T16:19:01Z",
+      "updated_at": "2025-01-20T14:14:50Z",
+      "body": "Team member @weihanglo has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Eh2406\n* [x] @Muscraft\n* [x] @Rustin170506\n* [x] @arlosi\n* [x] @ehuss\n* [x] @epage\n* [ ] @joshtriplett\n* [x] @weihanglo\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2602537441,
+      "author": "rfcbot",
+      "created_at": "2025-01-20T14:15:27Z",
+      "updated_at": "2025-01-20T14:15:27Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/cargo/issues/14176#issuecomment--1723620879). :bell:"
+    }
+  ]
+}

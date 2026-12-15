@@ -1,0 +1,61 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 101720,
+  "title": "Change default level of INVALID_HTML_TAGS to warning and stabilize it",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "GuillaumeGomez",
+  "created_at": "2022-09-12T13:04:48Z",
+  "closed_at": "2022-10-11T00:36:48Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-rustdoc",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors"
+  ],
+  "comments": [
+    {
+      "id": 1245186841,
+      "author": "GuillaumeGomez",
+      "created_at": "2022-09-13T10:04:59Z",
+      "updated_at": "2022-09-13T10:04:59Z",
+      "body": "Then let's start the FCP process to hear everyone's opinion about this. I think it should be at warn level by default before the stabilization because after would finally be the same problem as the new warning would appear from nowhere for users.\n\nNominating for discussion. Also kicking off an FCP: shall we make it a warning before or after stabilization?\n\n@rfcbot merge"
+    },
+    {
+      "id": 1245186896,
+      "author": "rfcbot",
+      "created_at": "2022-09-13T10:05:01Z",
+      "updated_at": "2022-09-27T23:19:29Z",
+      "body": "Team member @GuillaumeGomez has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @CraftSpider\n* [x] @GuillaumeGomez\n* [x] @Manishearth\n* [ ] @Nemo157\n* [x] @camelid\n* [x] @jsha\n* [x] @notriddle\n\nConcerns:\n\n* ~~intra-doc link suggestion~~ resolved by https://github.com/rust-lang/rust/pull/101720#issuecomment-1260171519\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1247260318,
+      "author": "camelid",
+      "created_at": "2022-09-14T20:20:24Z",
+      "updated_at": "2022-09-14T20:20:24Z",
+      "body": "@rfcbot concern intra-doc link suggestion\n\nSee https://github.com/rust-lang/rust/pull/101720#discussion_r971258140."
+    },
+    {
+      "id": 1260171519,
+      "author": "camelid",
+      "created_at": "2022-09-27T23:19:23Z",
+      "updated_at": "2022-09-27T23:19:23Z",
+      "body": "@rfcbot resolve intra-doc link suggestion"
+    },
+    {
+      "id": 1260171605,
+      "author": "rfcbot",
+      "created_at": "2022-09-27T23:19:31Z",
+      "updated_at": "2022-09-27T23:19:31Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/101720#issuecomment-1245186896). :bell:"
+    },
+    {
+      "id": 1272156154,
+      "author": "rfcbot",
+      "created_at": "2022-10-07T23:23:12Z",
+      "updated_at": "2022-10-07T23:23:12Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/101720#issuecomment-1245186896), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

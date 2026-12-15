@@ -1,0 +1,71 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 113902,
+  "title": "Make `unconditional_recursion` warning detect recursive drops",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "Enselic",
+  "created_at": "2023-07-20T20:07:29Z",
+  "closed_at": "2023-08-07T15:29:17Z",
+  "labels": [
+    "A-lints",
+    "C-enhancement",
+    "S-waiting-on-bors",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "needs-fcp"
+  ],
+  "comments": [
+    {
+      "id": 1650375284,
+      "author": "joshtriplett",
+      "created_at": "2023-07-25T19:00:47Z",
+      "updated_at": "2023-07-25T19:00:47Z",
+      "body": "@rfcbot merge"
+    },
+    {
+      "id": 1650375291,
+      "author": "nikomatsakis",
+      "created_at": "2023-07-25T19:00:47Z",
+      "updated_at": "2023-07-25T19:00:47Z",
+      "body": "@rfcbot fcp merge\n\nSounds good, starting FCP!"
+    },
+    {
+      "id": 1650377444,
+      "author": "pnkfelix",
+      "created_at": "2023-07-25T19:02:25Z",
+      "updated_at": "2023-07-25T19:02:25Z",
+      "body": "@rfcbot fcp merge\n\n(see above, I'm just making it happen)"
+    },
+    {
+      "id": 1650377474,
+      "author": "rfcbot",
+      "created_at": "2023-07-25T19:02:27Z",
+      "updated_at": "2023-07-28T08:09:37Z",
+      "body": "Team member @pnkfelix has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n* [ ] @tmandry\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1650382507,
+      "author": "scottmcm",
+      "created_at": "2023-07-25T19:06:07Z",
+      "updated_at": "2023-07-25T19:06:07Z",
+      "body": "Personally, I'm happy for the lint to detect all cases of unconditional recursion, wherever or whenever, without extra lang confirmation.  (I see lang as saying \"yes, unconditional recursion is worth linting about, and compiler reviewers as sufficient for expanding that to catch more places of the same thing.)\n\nThe check/build difference is a shame, but false negatives are normal for lints, so I don't see it as a big issue.  (Unlike for *error*s.)\n\n@rfcbot reviewed\n"
+    },
+    {
+      "id": 1655242430,
+      "author": "rfcbot",
+      "created_at": "2023-07-28T08:10:10Z",
+      "updated_at": "2023-07-28T08:10:10Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/113902#issuecomment-1650377474). :bell:"
+    },
+    {
+      "id": 1667402270,
+      "author": "rfcbot",
+      "created_at": "2023-08-07T08:13:31Z",
+      "updated_at": "2023-08-07T08:13:31Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/113902#issuecomment-1650377474), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

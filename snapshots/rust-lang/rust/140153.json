@@ -1,0 +1,47 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 140153,
+  "title": "Implement `Debug` for `EncodeWide`",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "thaliaarchi",
+  "created_at": "2025-04-22T08:29:11Z",
+  "closed_at": "2025-10-18T09:28:48Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "needs-fcp"
+  ],
+  "comments": [
+    {
+      "id": 3024542097,
+      "author": "Amanieu",
+      "created_at": "2025-07-01T15:33:53Z",
+      "updated_at": "2025-07-01T15:33:53Z",
+      "body": "We discussed this in the @rust-lang/libs-api meeting. We definitely agree that `EncodeWide` needs a `Debug` impl, although we don't have stable guarantees on the exact output of a `Debug` impl. We're happy with option 4 that you have chosen.\n\n@rfcbot merge"
+    },
+    {
+      "id": 3024542205,
+      "author": "rfcbot",
+      "created_at": "2025-07-01T15:33:55Z",
+      "updated_at": "2025-07-01T15:44:21Z",
+      "body": "Team member @Amanieu has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @BurntSushi\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [x] @m-ou-se\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3024587992,
+      "author": "rfcbot",
+      "created_at": "2025-07-01T15:47:20Z",
+      "updated_at": "2025-07-01T15:47:20Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/140153#issuecomment-3024542205). :bell:"
+    },
+    {
+      "id": 3062824514,
+      "author": "rfcbot",
+      "created_at": "2025-07-11T15:51:15Z",
+      "updated_at": "2025-07-11T15:51:15Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/140153#issuecomment-3024542205), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

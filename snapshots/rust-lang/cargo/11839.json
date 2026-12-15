@@ -1,0 +1,41 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 11839,
+  "title": "Accurately show status when downgrading dependencies",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "djc",
+  "created_at": "2023-03-13T09:37:17Z",
+  "closed_at": "2023-03-14T01:50:32Z",
+  "labels": [
+    "A-testing-cargo-itself",
+    "Command-generate-lockfile",
+    "S-waiting-on-bors",
+    "T-cargo",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1465911816,
+      "author": "weihanglo",
+      "created_at": "2023-03-13T10:50:50Z",
+      "updated_at": "2023-03-13T10:50:50Z",
+      "body": "Looks pretty good! I am totally fine with the yellow color. People usually bikeshed on UI-related stuff, so let's do a quick FCP here.\n\n@rfcbot fcp merge\n\nThis is relatively small in terms of code changes, but a big help in console output. The graph below shows the UI change. Feel free to block this if you have any thought.\n\n<img width=\"610\" alt=\"image\" src=\"https://user-images.githubusercontent.com/14314532/224678911-526cffd6-1c10-4c2d-8b85-be6c6847ecc0.png\">"
+    },
+    {
+      "id": 1465911857,
+      "author": "rfcbot",
+      "created_at": "2023-03-13T10:50:52Z",
+      "updated_at": "2023-03-13T23:25:56Z",
+      "body": "Team member @weihanglo has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Eh2406\n* [ ] @Muscraft\n* [x] @arlosi\n* [x] @ehuss\n* [x] @epage\n* [ ] @joshtriplett\n* [x] @weihanglo\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1467120254,
+      "author": "rfcbot",
+      "created_at": "2023-03-13T23:33:17Z",
+      "updated_at": "2023-03-13T23:33:17Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/cargo/pull/11839#issuecomment-1465911857). :bell:"
+    }
+  ]
+}

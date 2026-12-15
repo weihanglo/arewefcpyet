@@ -1,0 +1,53 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 85655,
+  "title": "Change `Ipv6Addr::is_loopback` to include IPv4-mapped loopback addresses",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "CDirkx",
+  "created_at": "2021-05-25T02:50:44Z",
+  "closed_at": "2021-07-21T19:21:17Z",
+  "labels": [
+    "A-io",
+    "S-waiting-on-review",
+    "T-libs-api",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 851174977,
+      "author": "joshtriplett",
+      "created_at": "2021-05-31T05:04:12Z",
+      "updated_at": "2021-05-31T05:04:12Z",
+      "body": "This seems entirely reasonable to me, and has plenty of precedent from the standard libraries of other languages.\n\n@rfcbot merge"
+    },
+    {
+      "id": 851174984,
+      "author": "rfcbot",
+      "created_at": "2021-05-31T05:04:13Z",
+      "updated_at": "2021-07-21T19:19:03Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @BurntSushi\n* [ ] @dtolnay\n* [x] @joshtriplett\n* [ ] @m-ou-se\n* [x] @sfackler\n* [ ] @yaahc\n\nConcerns:\n\n* expected-behavior (https://github.com/rust-lang/rust/pull/85655#issuecomment-851679579)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 851679579,
+      "author": "joshtriplett",
+      "created_at": "2021-05-31T20:56:42Z",
+      "updated_at": "2021-05-31T20:56:42Z",
+      "body": "@rfcbot concern expected-behavior\n\nRegistering a concern to evaluate whether this is the expected behavior and semantics, or whether a different behavior would work better in practice."
+    },
+    {
+      "id": 884434087,
+      "author": "joshtriplett",
+      "created_at": "2021-07-21T19:19:47Z",
+      "updated_at": "2021-07-21T19:19:47Z",
+      "body": "@rfcbot cancel\n\nClosing this in favor of #86335."
+    },
+    {
+      "id": 884434094,
+      "author": "rfcbot",
+      "created_at": "2021-07-21T19:19:48Z",
+      "updated_at": "2021-07-21T19:19:48Z",
+      "body": "@joshtriplett proposal cancelled."
+    }
+  ]
+}

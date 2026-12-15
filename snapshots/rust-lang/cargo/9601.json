@@ -1,0 +1,53 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 9601,
+  "title": "Inform build scripts of rustc compiler context",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "jonhoo",
+  "created_at": "2021-06-18T18:49:55Z",
+  "closed_at": "2021-07-20T21:55:48Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-cargo",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 879126411,
+      "author": "alexcrichton",
+      "created_at": "2021-07-13T14:14:41Z",
+      "updated_at": "2021-07-13T14:14:41Z",
+      "body": "Personally I think this is good to merge, so I'd like to canvas others\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 879126426,
+      "author": "rfcbot",
+      "created_at": "2021-07-13T14:14:42Z",
+      "updated_at": "2021-07-20T20:34:14Z",
+      "body": "Team member @alexcrichton has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Eh2406\n* [x] @alexcrichton\n* [ ] @ehuss\n* [x] @joshtriplett\n\nConcerns:\n\n* ~~TARGET~~ resolved by https://github.com/rust-lang/cargo/pull/9601#issuecomment-883685692\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 883655682,
+      "author": "joshtriplett",
+      "created_at": "2021-07-20T19:58:23Z",
+      "updated_at": "2021-07-20T19:58:23Z",
+      "body": "We discussed this in today's @rust-lang/cargo meeting. We were fine with all of this approach, including the use of `0x1f` as a delimiter.\n\nOne concern that arose: to avoid ambiguity and to allow for the possibility of host rustflags in the future, we'd like to see `CARGO_ENCODED_RUSTFLAGS` renamed to include `TARGET` (e.g. `CARGO_TARGET_RUSTFLAGS_ENCODED`).\n\n@rfcbot concern TARGET"
+    },
+    {
+      "id": 883685692,
+      "author": "joshtriplett",
+      "created_at": "2021-07-20T20:34:12Z",
+      "updated_at": "2021-07-20T20:34:12Z",
+      "body": "Further discussion turned up the point that `CARGO_ENCODED_RUSTFLAGS`, like `RUSTFLAGS`, is currently used on both host and target; there's no behavior change here. Given that, this concern doesn't apply.\n\n@rfcbot resolved TARGET\n@rfcbot reviewed"
+    },
+    {
+      "id": 883685779,
+      "author": "rfcbot",
+      "created_at": "2021-07-20T20:34:15Z",
+      "updated_at": "2021-07-20T20:34:15Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/cargo/pull/9601#issuecomment-879126426). :bell:"
+    }
+  ]
+}

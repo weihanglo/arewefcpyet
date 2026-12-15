@@ -1,0 +1,60 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 86845,
+  "title": "Tracking Issue for owned locked stdio handles",
+  "kind": "issue",
+  "state": "closed",
+  "author": "tlyu",
+  "created_at": "2021-07-03T16:27:28Z",
+  "closed_at": "2022-03-04T05:15:13Z",
+  "labels": [
+    "A-io",
+    "C-tracking-issue",
+    "D-newcomer-roadblock",
+    "T-libs-api"
+  ],
+  "comments": [
+    {
+      "id": 950843075,
+      "author": "joshtriplett",
+      "created_at": "2021-10-25T11:50:14Z",
+      "updated_at": "2021-10-25T11:50:14Z",
+      "body": "This method has been around for a while, and it seems reasonable. I think it'd be appropriate to consider stabilizing it.\n\n@rfcbot merge"
+    },
+    {
+      "id": 950843091,
+      "author": "rfcbot",
+      "created_at": "2021-10-25T11:50:15Z",
+      "updated_at": "2022-01-05T20:05:17Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @BurntSushi\n* [ ] @dtolnay\n* [x] @joshtriplett\n* [ ] @m-ou-se\n* [ ] @yaahc\n\nConcerns:\n\n* can `lock` just do this (https://github.com/rust-lang/rust/issues/86845#issuecomment-952320176)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 952320176,
+      "author": "dtolnay",
+      "created_at": "2021-10-26T20:58:17Z",
+      "updated_at": "2021-10-26T20:58:17Z",
+      "body": "> > change the signature of `fn lock` to return `StdinLock<'static>` directly\n>\n> I think when I brought up this possibility a while ago, there were objections that doing so would preclude certain future changes to the API.\n\nWould someone be able to dig up a link to this discussion? It seems like a better solution than introducing many new functions as long as the team is now willing to commit to the required API constraints.\n\n@rfcbot concern can `lock` just do this"
+    },
+    {
+      "id": 956760574,
+      "author": "tlyu",
+      "created_at": "2021-11-01T22:28:56Z",
+      "updated_at": "2021-11-01T22:28:56Z",
+      "body": "> > > change the signature of `fn lock` to return `StdinLock<'static>` directly\n> > \n> > \n> > I think when I brought up this possibility a while ago, there were objections that doing so would preclude certain future changes to the API.\n> \n> Would someone be able to dig up a link to this discussion? It seems like a better solution than introducing many new functions as long as the team is now willing to commit to the required API constraints.\n> \n> @rfcbot concern can `lock` just do this\n\nI can try to locate the discussion; it might have been a Zulip thread or two. It was also a while ago (May or June 2021?), so it might take substantial digging."
+    },
+    {
+      "id": 1049176160,
+      "author": "joshtriplett",
+      "created_at": "2022-02-23T20:17:09Z",
+      "updated_at": "2022-02-23T20:17:09Z",
+      "body": "Cancelling in favor of #93965 \n\n@rfcbot cancel"
+    },
+    {
+      "id": 1049176174,
+      "author": "rfcbot",
+      "created_at": "2022-02-23T20:17:10Z",
+      "updated_at": "2022-02-23T20:17:10Z",
+      "body": "@joshtriplett proposal cancelled."
+    }
+  ]
+}

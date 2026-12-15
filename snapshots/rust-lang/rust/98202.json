@@ -1,0 +1,46 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 98202,
+  "title": "Implement `TryFrom<&OsStr>` for `&str`",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "aticu",
+  "created_at": "2022-06-17T15:14:10Z",
+  "closed_at": "2023-06-14T20:21:13Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1568847702,
+      "author": "Amanieu",
+      "created_at": "2023-05-30T17:59:10Z",
+      "updated_at": "2023-05-30T17:59:10Z",
+      "body": "We discussed this in the libs-api meeting today. We're happy to just use `Utf8Error` as the error type. Restarting FCP since this is a (minor) API change.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 1568847733,
+      "author": "rfcbot",
+      "created_at": "2023-05-30T17:59:11Z",
+      "updated_at": "2023-06-04T12:13:37Z",
+      "body": "Team member @Amanieu has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [ ] @m-ou-se\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1575551747,
+      "author": "rfcbot",
+      "created_at": "2023-06-04T12:31:24Z",
+      "updated_at": "2023-06-04T12:31:24Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/98202#issuecomment-1568847733). :bell:"
+    },
+    {
+      "id": 1591107634,
+      "author": "rfcbot",
+      "created_at": "2023-06-14T12:34:30Z",
+      "updated_at": "2023-06-14T12:34:30Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/98202#issuecomment-1568847733), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

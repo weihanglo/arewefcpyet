@@ -1,0 +1,38 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 2021,
+  "title": "Allow comparisons between integers of different types",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "VFLashM",
+  "created_at": "2017-06-07T03:46:15Z",
+  "closed_at": "2017-09-19T22:11:28Z",
+  "labels": [
+    "Ergonomics Initiative",
+    "T-libs-api",
+    "final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 326416667,
+      "author": "aturon",
+      "created_at": "2017-08-31T20:49:16Z",
+      "updated_at": "2017-08-31T20:49:16Z",
+      "body": "Thanks @VFLashM for the RFC and @scottmcm, for the [summary](https://github.com/rust-lang/rfcs/pull/2021#issuecomment-325895399), and others for adding their thoughts!\n\nWe discussed this RFC in the lang team meeting, and while there's continued interest in improving ergonomics around numerics (without sacrificing reliability), the key pitfall here is unknowns around type inference. In particular, it seems *feasible* that we could implement something like this RFC with some kind of inference fallback scheme, but such schemes in the past have caused headaches.\n\nDuring the impl period, we will continue ongoing work overhauling the way type inference and the trait system work, one component of which is better support for \"suggestions\" as a general mechanism for fallback. At that point, we could experiment with adding more comparison impls with a designated \"default\" one to apply. Until then, though, we're really not in a position to make the proposed change.\n\nIn the meantime, in the interest of keeping our tracker clear, I'm going to:\n\n@rfcbot fcp postpone"
+    },
+    {
+      "id": 326416670,
+      "author": "rfcbot",
+      "created_at": "2017-08-31T20:49:17Z",
+      "updated_at": "2017-09-12T20:33:55Z",
+      "body": "Team member @aturon has proposed to postpone this. The next step is review by the rest of the tagged teams:\n\n* [x] @BurntSushi\n* [x] @Kimundi\n* [x] @alexcrichton\n* [x] @aturon\n* [x] @dtolnay\n* [x] @sfackler\n\nNo concerns currently listed.\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/dikaiosune/rust-dashboard/blob/master/RFCBOT.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 328976834,
+      "author": "rfcbot",
+      "created_at": "2017-09-12T20:36:22Z",
+      "updated_at": "2017-09-12T20:36:22Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2021#issuecomment-326416670). :bell:"
+    }
+  ]
+}

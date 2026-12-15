@@ -1,0 +1,48 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 104163,
+  "title": "Don't derive Debug for `OnceWith` & `RepeatWith`",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "ghost",
+  "created_at": "2022-11-08T18:48:56Z",
+  "closed_at": "2023-01-09T08:07:43Z",
+  "labels": [
+    "A-iterators",
+    "S-waiting-on-bors",
+    "S-waiting-on-fcp",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1366777370,
+      "author": "m-ou-se",
+      "created_at": "2022-12-28T16:33:48Z",
+      "updated_at": "2022-12-28T16:33:48Z",
+      "body": "@rfcbot merge\n\nThis PR removes the `F: Debug` bound from `Debug for OnceWith<F>` and `Debug for RepeatWith<F>`, such that they still implement Debug when used with a closure or function.\n\nThis is consistent with e.g. `Map<I, F>` and `Filter<I, F>`, which only require `I: Debug` but not `F: Debug` for their own Debug impls."
+    },
+    {
+      "id": 1366777383,
+      "author": "rfcbot",
+      "created_at": "2022-12-28T16:33:49Z",
+      "updated_at": "2022-12-28T18:39:37Z",
+      "body": "Team member @m-ou-se has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [x] @m-ou-se\n* [x] @yaahc\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1366849644,
+      "author": "rfcbot",
+      "created_at": "2022-12-28T18:43:46Z",
+      "updated_at": "2022-12-28T18:43:46Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/104163#issuecomment-1366777383). :bell:"
+    },
+    {
+      "id": 1374574975,
+      "author": "rfcbot",
+      "created_at": "2023-01-07T18:58:25Z",
+      "updated_at": "2023-01-07T18:58:25Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/104163#issuecomment-1366777383), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

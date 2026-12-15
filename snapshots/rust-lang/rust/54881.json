@@ -1,0 +1,49 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 54881,
+  "title": "Tracking issue for RFC 2539, \"#[cfg_attr] expanding to multiple attributes\"",
+  "kind": "issue",
+  "state": "closed",
+  "author": "Centril",
+  "created_at": "2018-10-07T02:45:43Z",
+  "closed_at": "2019-06-23T03:09:45Z",
+  "labels": [
+    "B-RFC-approved",
+    "B-RFC-implemented",
+    "B-unstable",
+    "C-tracking-issue",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 441442173,
+      "author": "Centril",
+      "created_at": "2018-11-25T13:55:26Z",
+      "updated_at": "2018-11-25T13:55:26Z",
+      "body": "## Stabilization proposal\n\n@rfcbot merge\n\nOriginally proposed in RFC https://github.com/rust-lang/rfcs/pull/2539, implemented in https://github.com/rust-lang/rust/pull/54862/, and in nightly since ~ the 12th October, `cfg_attr_multi` allows users to specify multiple attributes in `cfg_attr(condition, foo, bar)` where `foo` and `bar` are the attributes to expand should `condition` hold. The benefit of `cfg_attr_multi` is ergonomics but also readability and maintainability; you avoid having to specify `condition` several times. This can be particularly beneficial if `condition` is long and non-trivial.\n\n### Version target\n\nThe next version is 1.32 which goes into beta the 7th of December; It is quite possible that this will slip into 1.33 however depending on how long the review process takes.\n\n### What is stabilized\n\n- [Unstable book](https://github.com/Havvy/rust/blob/bbe832d570e826b2012c09869aa77d6201932730/src/doc/unstable-book/src/language-features/cfg-attr-multi.md)\n- [Feature gate](https://github.com/Havvy/rust/blob/bbe832d570e826b2012c09869aa77d6201932730/src/libsyntax/feature_gate.rs#L520)\n   - [/src/test/ui/feature-gates/feature-gate-cfg-attr-multi-1.{rs,stderr}](https://github.com/Havvy/rust/blob/bbe832d570e826b2012c09869aa77d6201932730/src/test/ui/feature-gates/feature-gate-cfg-attr-multi-1.rs)\n   - [/src/test/ui/feature-gates/feature-gate-cfg-attr-multi-2.{rs,stderr}](https://github.com/Havvy/rust/blob/bbe832d570e826b2012c09869aa77d6201932730/src/test/ui/feature-gates/feature-gate-cfg-attr-multi-2.rs)\n   - [/src/test/ui/feature-gates/feature-gate-cfg-attr-multi-bootstrap-1.rs](https://github.com/Havvy/rust/blob/bbe832d570e826b2012c09869aa77d6201932730/src/test/ui/feature-gates/feature-gate-cfg-attr-multi-bootstrap-1.rs)\n   - [/src/test/ui/feature-gates/feature-gate-cfg-attr-multi-bootstrap-2.rs](https://github.com/Havvy/rust/blob/bbe832d570e826b2012c09869aa77d6201932730/src/test/ui/feature-gates/feature-gate-cfg-attr-multi-bootstrap-2.rs)\n- Tests\n   - [/src/test/ui/conditional-compilation/cfg-attr-parse.{rs,stderr}](https://github.com/Havvy/rust/blob/bbe832d570e826b2012c09869aa77d6201932730/src/test/ui/conditional-compilation/cfg-attr-parse.rs)\n   - [/src/test/ui/conditional-compilation/cfg-attr-multi-true.{rs,stderr}](https://github.com/Havvy/rust/blob/bbe832d570e826b2012c09869aa77d6201932730/src/test/ui/conditional-compilation/cfg-attr-multi-true.rs)\n   - [/src/test/ui/conditional-compilation/cfg-attr-multi-false.{rs,stderr}](https://github.com/Havvy/rust/blob/bbe832d570e826b2012c09869aa77d6201932730/src/test/ui/conditional-compilation/cfg-attr-multi-false.rs)\n   - [/src/test/ui/conditional-compilation/cfg-attr-multi-invalid-2.{rs,stderr}](https://github.com/Havvy/rust/blob/bbe832d570e826b2012c09869aa77d6201932730/src/test/ui/conditional-compilation/cfg-attr-multi-invalid-2.rs)\n   - [/src/test/ui/conditional-compilation/cfg-attr-multi-invalid-1.{rs,stderr}](https://github.com/Havvy/rust/blob/bbe832d570e826b2012c09869aa77d6201932730/src/test/ui/conditional-compilation/cfg-attr-multi-invalid-1.rs)\n\nUsers are now permitted to write for example:\n\n```rust\n#[cfg_attr(all(),)] struct A; // trailing comma permitted as well as zero items.\n#[cfg_attr(all(), must_use)] struct A;\n#[cfg_attr(all(), must_use,)] struct A; // trailing permitted.\n#[cfg_attr(foo, must_use, deprecated)] struct A;\n#[cfg_attr(all(), must_use, deprecated,)] struct A; // trailing permitted.\n```\n\nThe semantics of these are to expand to for example `#[must_use] #[deprecated]` on `struct A` if `foo` should hold (4th example).\n\nIf zero attributes are given, e.g. `#[cfg_attr(all(),)]` then `unused_attributes` the lint will be emitted. This behaviour is not witnessed in the current nightly compiler; that is OK since it's a minor issue but it will need to be fixed in the stabilization PR. See https://github.com/rust-lang/rust/blob/master/src/libsyntax/config.rs#L145.\n\n### What is not\n\nUsers are not permitted to write:\n\n- More than one trailing comma, e.g. `#[cfg_attr(all(), must_use, deprecated,,)]`\n- Zero attributes and no comma, e.g. `#[cfg_attr(all())]`\n- An empty `cfg_attr`, e.g. `#[cfg_attr()]`\n- `#[foo, bar]`; this is proposed in https://github.com/rust-lang/rfcs/pull/2600.\n  This stabilization is forward compatible with that RFC.\n\n### Divergences from RFC\n\nNone\n\n------------------------\n\ncc @Havvy can you make the stabilization PR + resolve the minor FIXME in it?\nAlso cc @petrochenkov who reviewed the implementation."
+    },
+    {
+      "id": 441442175,
+      "author": "rfcbot",
+      "created_at": "2018-11-25T13:55:27Z",
+      "updated_at": "2018-12-13T06:24:44Z",
+      "body": "Team member @Centril has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @Centril\n* [x] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [x] @nrc\n* [x] @pnkfelix\n* [x] @scottmcm\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 445870014,
+      "author": "rfcbot",
+      "created_at": "2018-12-10T16:06:19Z",
+      "updated_at": "2018-12-10T16:06:19Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/54881#issuecomment-441442175). :bell:"
+    },
+    {
+      "id": 449048600,
+      "author": "rfcbot",
+      "created_at": "2018-12-20T16:06:42Z",
+      "updated_at": "2018-12-20T16:06:42Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/54881#issuecomment-441442175), is now **complete**."
+    }
+  ]
+}

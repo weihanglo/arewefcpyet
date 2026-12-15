@@ -1,0 +1,47 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 97406,
+  "title": "Make outlives::{components,verify} agree",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "aliemjay",
+  "created_at": "2022-05-25T18:39:01Z",
+  "closed_at": "2022-07-15T06:15:04Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-types",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors"
+  ],
+  "comments": [
+    {
+      "id": 1160416585,
+      "author": "oli-obk",
+      "created_at": "2022-06-20T12:57:59Z",
+      "updated_at": "2022-06-20T12:57:59Z",
+      "body": "@rfcbot merge\n\n```rust\nfn opaque<F>(_: F) -> impl Iterator { b\"\".iter() }\nfn assert_static<T: 'static>(_: T) {}\n\nfn good_generic_fn<T>() {\n    // proving `<OpaqueTy<type_of(async {})> as Iterator>::Item: 'static`\n    // somehow requires `T: 'static`.\n    assert_static(opaque(async {}).next());\n    assert_static(opaque(|| {}).next());\n    assert_static(opaque(opaque(async {}).next()).next());\n}\n```\n\ndoes not compile right now, because the `T` of `good_generic_fn` is inherited by generators and closures, even if they do not capture any types that relate to `T`.\n\nThis PR does not change that, but it instead adjusts the algorithm figuring out which types and lifetimes must be considered for an outlives bound to only look at captured things in the generators or closures.\n\nThis scheme already works on stable for simpler cases, but in associated types it breaks down. Thus I nominate for T-types instead of T-lang, since imo this is just-an-impl-bug and the behaviour intended by the lang team."
+    },
+    {
+      "id": 1160416606,
+      "author": "rfcbot",
+      "created_at": "2022-06-20T12:58:00Z",
+      "updated_at": "2022-07-02T21:15:45Z",
+      "body": "Team member @oli-obk has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @compiler-errors\n* [x] @jackh726\n* [x] @lcnr\n* [ ] @nikomatsakis\n* [x] @oli-obk\n* [x] @spastorino\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1172962239,
+      "author": "rfcbot",
+      "created_at": "2022-07-02T21:15:57Z",
+      "updated_at": "2022-07-02T21:15:57Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/97406#issuecomment-1160416606). :bell:"
+    },
+    {
+      "id": 1182511268,
+      "author": "rfcbot",
+      "created_at": "2022-07-12T21:20:34Z",
+      "updated_at": "2022-07-12T21:20:34Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/97406#issuecomment-1160416606), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 149926,
+  "title": "Do not deduplicate captured args while expanding `format_args!`",
+  "kind": "pull_request",
+  "state": "open",
+  "author": "ShoyuVanilla",
+  "created_at": "2025-12-12T18:26:16Z",
+  "closed_at": null,
+  "labels": [
+    "I-lang-nominated",
+    "I-lang-radar",
+    "P-lang-drag-3",
+    "S-waiting-on-review",
+    "T-clippy",
+    "T-compiler",
+    "T-lang",
+    "disposition-merge",
+    "proposed-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 3650769072,
+      "author": "traviscross",
+      "created_at": "2025-12-14T11:50:06Z",
+      "updated_at": "2025-12-14T11:50:53Z",
+      "body": "Given that this makes more sense for the language, along with the clean crater results and the intuition that it'd be surprising if anything actually leaned on this, I propose:\n\n@rfcbot fcp merge lang\n"
+    },
+    {
+      "id": 3650769355,
+      "author": "rust-rfcbot",
+      "created_at": "2025-12-14T11:50:08Z",
+      "updated_at": "2025-12-22T23:11:59Z",
+      "body": "Team member @traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [ ] @scottmcm\n* [ ] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3689487042,
+      "author": "m-ou-se",
+      "created_at": "2025-12-24T11:03:30Z",
+      "updated_at": "2025-12-24T11:03:30Z",
+      "body": "I don't think we should do this. It will make the generated code for `println!(\"{x} {x}\");` [less efficient](https://godbolt.org/z/vKKoqj4Yd), as it will get two separate arguments instead of one.\n\nI don't want to end up in a situation where it would make sense for Clippy to suggest something like:\n\n```\nwarning: using the same placeholder multiple times is inefficient as of Rust 1.94.0\n --> src/main.rs:3:5\n  |\n3 |     println!(\"{x} {x}\");\n  |     ^^^^^^^^^^^^^^^^^^^\n  |\nhelp: change this to\n  |\n3 -     println!(\"{x} {x}\");\n3 +     println!(\"{x} {x}\", x = x);\n  |\n```\n\nAdding `, x = x` shouldn't make a difference. If adding that makes the resulting code more efficient, I strongly feel like we've done something wrong.\n\n@rust-rfcbot concern equivalence"
+    },
+    {
+      "id": 3780290668,
+      "author": "traviscross",
+      "created_at": "2026-01-21T18:13:35Z",
+      "updated_at": "2026-01-21T18:13:35Z",
+      "body": "@rfcbot fcp cancel"
+    },
+    {
+      "id": 3780291075,
+      "author": "rust-rfcbot",
+      "created_at": "2026-01-21T18:13:38Z",
+      "updated_at": "2026-01-21T18:13:38Z",
+      "body": "@traviscross proposal cancelled."
+    },
+    {
+      "id": 3780293468,
+      "author": "traviscross",
+      "created_at": "2026-01-21T18:13:59Z",
+      "updated_at": "2026-01-21T18:13:59Z",
+      "body": "@rfcbot fcp merge lang,libs-api"
+    },
+    {
+      "id": 3780293852,
+      "author": "rust-rfcbot",
+      "created_at": "2026-01-21T18:14:01Z",
+      "updated_at": "2026-09-21T02:38:18Z",
+      "body": "@traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @scottmcm\n* [ ] @the8472\n* [x] @tmandry\n* [x] @traviscross\n\nConcerns:\n\n* ~~equivalence~~ resolved by https://github.com/rust-lang/rust/pull/149926#issuecomment-3812958108\n* just-does-not-seem-worth-it (https://github.com/rust-lang/rust/pull/149926#issuecomment-3961172170)\n* ~~lets-see-the-optimization~~ resolved by https://github.com/rust-lang/rust/pull/149926#issuecomment-3961099841\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3780378381,
+      "author": "BurntSushi",
+      "created_at": "2026-01-21T18:25:17Z",
+      "updated_at": "2026-01-21T18:25:17Z",
+      "body": "I shared @m-ou-se's concern from above:\n\n> I don't think we should do this. It will make the generated code for `println!(\"{x} {x}\");` [less efficient](https://godbolt.org/z/vKKoqj4Yd), as it will get two separate arguments instead of one.\n> \n> I don't want to end up in a situation where it would make sense for Clippy to suggest something like:\n> \n> ```\n> warning: using the same placeholder multiple times is inefficient as of Rust 1.94.0\n>  --> src/main.rs:3:5\n>   |\n> 3 |     println!(\"{x} {x}\");\n>   |     ^^^^^^^^^^^^^^^^^^^\n>   |\n> help: change this to\n>   |\n> 3 -     println!(\"{x} {x}\");\n> 3 +     println!(\"{x} {x}\", x = x);\n>   |\n> ```\n> \n> Adding `, x = x` shouldn't make a difference. If adding that makes the resulting code more efficient, I strongly feel like we've done something wrong.\n\n@rfcbot concern equivalence"
+    },
+    {
+      "id": 3781938642,
+      "author": "tmandry",
+      "created_at": "2026-01-22T01:04:25Z",
+      "updated_at": "2026-01-22T01:04:25Z",
+      "body": "First, I think @m-ou-se's [concern](https://github.com/rust-lang/rust/pull/149926#issuecomment-3689487042) above is worth considering. It's not uncommon to use a variable multiple times in a format string, and it would be unfortunate if we were forced to include the same reference multiple times, since you would never do that with hand-written assembly.\n\nWith that said, @dianne's [suggestion](https://github.com/rust-lang/rust/pull/149926#issuecomment-3752159708) resolves the concern for me. We can optimize away the common case of taking a reference to the same variable multiple times.\n\nWhat pushes me over the edge toward thinking we should do this is not the const example by itself; it's an odd edge case for sure. What I find more motivating is to think about what should happen in a generalization of the current behavior. For example, if we ever accept expressions with function calls, I would _not_ expect `println!(\"{foo()}, {foo()}\")` to deduplicate the call to foo. I would also say that the [LoudDrop example](https://github.com/rust-lang/rust/issues/145739#issuecomment-3212903012) is closer to this and therefore more motivating than the const example.\n\nRegarding the wording in the RFC, it's useful as a fallback option, but the only reason I would find it persuasive is if we had discussed this case explicitly and decided to go with the current behavior. We could still change our minds with an FCP, but knowing that would be important context.\n\nWith all that said,\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 3812958108,
+      "author": "BurntSushi",
+      "created_at": "2026-01-28T18:07:38Z",
+      "updated_at": "2026-01-28T18:07:38Z",
+      "body": "I think I've personally been swayed by the arguments in favor of _not_ deduplicating captured arguments. In particular, even if we end up with a Clippy lint that fires for `println!(\"{x} {x}\")`, I think we can live with that. I'm also swayed by the arguments about future language evolution and general consistency with how the rest of the language works.\n\n@rfcbot resolve equivalence"
+    },
+    {
+      "id": 3848463149,
+      "author": "nikomatsakis",
+      "created_at": "2026-02-04T16:30:21Z",
+      "updated_at": "2026-02-04T16:30:21Z",
+      "body": "@rfcbot fcp reviewed"
+    },
+    {
+      "id": 3848464052,
+      "author": "rust-rfcbot",
+      "created_at": "2026-02-04T16:30:32Z",
+      "updated_at": "2026-02-04T16:30:32Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/149926#issuecomment-3780293852). :bell:"
+    },
+    {
+      "id": 3848513976,
+      "author": "scottmcm",
+      "created_at": "2026-02-04T16:39:52Z",
+      "updated_at": "2026-02-04T16:39:52Z",
+      "body": "I like the simplification of not trying to dedup things.  I was glad to read the conversation about the concern, though -- that was insightful.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 3879224245,
+      "author": "joshtriplett",
+      "created_at": "2026-02-10T16:41:11Z",
+      "updated_at": "2026-02-10T16:41:11Z",
+      "body": "We discussed this in today's @rust-lang/libs-api meeting. This issue has been going back and forth for a while. At this point, rather than arguing over the feasibility or non-feasibility of an optimization, we felt like we'd like to see the code of the optimization and evaluate that. Knowing that it's possible, seeing whether it looks maintainable, and knowing how much or how little code it takes, would affect our decision on this.\n\n@rfcbot concern lets-see-the-optimization\n\n@dianne, would you be able to show us a PR for the optimization?"
+    },
+    {
+      "id": 3961099841,
+      "author": "joshtriplett",
+      "created_at": "2026-02-25T18:14:09Z",
+      "updated_at": "2026-02-25T18:14:09Z",
+      "body": "So, I filed the concern `lets-see-the-optimization` for exactly the reason it says on the tin: libs-api wanted to see and consider the optimization before deciding this, to evaluate the maintainability concerns.\n\nWe've now seen the optimization. I no longer have this concern *myself*, and don't want to maintain this concern by proxy. If someone else wishes to file a concern, they should do so.\n\n@rfcbot resolve lets-see-the-optimization"
+    },
+    {
+      "id": 3961100972,
+      "author": "rust-rfcbot",
+      "created_at": "2026-02-25T18:14:20Z",
+      "updated_at": "2026-02-25T18:14:20Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/149926#issuecomment-3780293852). :bell:"
+    },
+    {
+      "id": 3961172170,
+      "author": "nikomatsakis",
+      "created_at": "2026-02-25T18:26:27Z",
+      "updated_at": "2026-02-25T18:32:34Z",
+      "body": "@rfcbot concern just-does-not-seem-worth-it\n\nSo I've been kind of sitting this out, and I hate to do this, but I am going to raise a concern for a bit more discussion. The bottom line is that I don't really buy the \"consistency\" motivation for this change. I see no reason to expect that `format!(\"{X}, {X}\")` could be consistent with `foo(X, X)`. In fact, I would much more expect consistency between `format!(\"{X}, {X}\")` and `format!(\"{X}, {X}\", X=X)`. \n\nIt seems like the consistency concern comes up when you look at something like `format!(\"{expr()}, {expr()}\")`?\n\nBut I see a rather consistent mental model which is that embedded `{}` blocks introduce an argument which can be named (in the case of `X` or a field chain like `x.y.z`) or anonymous (all other kinds of expressions).\n\nI gather that the main argument in FAVOR of this chang is that it'd be simpler if the embedded `{}` blocks desugared to always a fresh argument. And this is rather stronger with `f` strings, i.e., `f\"foo({X},{X})\"` doesn't have that \"desugars to `X=X`\" to lean on, rather you must explain in terms of `format!`.\n\nI have a kind of internal heuristic which is like: don't break compatibility if you don't have to. Right now, if this were a fresh design, I suppose I'd be on the fence because of `f` strings, but given that (a) there is code in the wild; (b) the desugaring is still easy to understand either way; and (c) it has real-world impact on performance and code-size, I don't understand why we would make this change. \n\nAm I missing something? Is there a more complex argument?\n\nIf I do have this right, can somebody summarize the perf/cost hit and point me at the comments about the complexity of the proposed optimization?\n\n(The optimization smacks to me \"sufficiently smart compiler\" when a rather \"dumb compiler hack\" would do the trick...)\n\nEDIT: I read over more the comments. I can see that the `f\"\"` strings and the case with more fields does make the desugaring more complex to think about. I'll ponder a bit."
+    }
+  ]
+}

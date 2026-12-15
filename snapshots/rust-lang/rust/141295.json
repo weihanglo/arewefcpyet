@@ -1,0 +1,87 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 141295,
+  "title": "Stabilize `if let` guards (`feature(if_let_guard)`)",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "Kivooeo",
+  "created_at": "2025-05-20T15:29:00Z",
+  "closed_at": "2026-02-19T01:03:47Z",
+  "labels": [
+    "A-LLVM",
+    "A-attributes",
+    "A-meta",
+    "A-rustc-dev-guide",
+    "A-testsuite",
+    "A-tidy",
+    "I-lang-radar",
+    "T-bootstrap",
+    "T-clippy",
+    "T-infra",
+    "T-lang",
+    "WG-trait-system-refactor",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "needs-fcp",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 2907007171,
+      "author": "traviscross",
+      "created_at": "2025-05-24T20:22:10Z",
+      "updated_at": "2025-05-24T20:22:10Z",
+      "body": "> what's the next step?\n\nThe next step is someone on the lang team proposing that we do this via FCP.\n\nAs it happens, having reviewed the tests and being satisfied that the behavior is what we'd expect, particularly with respect to the drop order, and being satisfied with the answers above about the likely interaction between this and guard patterns, I propose that we accept this stabilization.\n\n@rfcbot fcp merge\n\nIn doing this, I'll mention that I'd probably prefer for us to later change aspects of the `if let` drop order over an edition.  E.g., I'd like for `if let Some(_) = ..` to drop the value immediately as with other `_` non-bindings.  I might even prefer for temporaries to be dropped before entering the consequent block (perhaps with some explicit syntax to extend these).  So I do have some reservations about, via this stabilization, increasing the surface area of what would be affected by these possible later changes.  But I feel like we shouldn't let that sort of thing stop us from improving the language as it is today by adding desirable features such as this, and I have confidence in our ability to use editions to make these kind of later improvements regardless.\n\n"
+    },
+    {
+      "id": 2907007183,
+      "author": "rfcbot",
+      "created_at": "2025-05-24T20:22:12Z",
+      "updated_at": "2026-01-28T16:32:44Z",
+      "body": "Team member @traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [x] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nConcerns:\n\n* ~~drop-order-bug-found-by-dianne~~ resolved by https://github.com/rust-lang/rust/pull/141295#issuecomment-3808626575\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2916733567,
+      "author": "tmandry",
+      "created_at": "2025-05-28T15:18:13Z",
+      "updated_at": "2025-05-28T15:18:13Z",
+      "body": "I'm happy to stabilize this feature, and it looks ready now. A big thanks to @Kivooeo for the diligent and thorough stabilization work, and to @est31 for their mentorship.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 2916733836,
+      "author": "rfcbot",
+      "created_at": "2025-05-28T15:18:19Z",
+      "updated_at": "2025-05-28T15:18:19Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/141295#issuecomment-2907007183). :bell:"
+    },
+    {
+      "id": 2952646134,
+      "author": "rfcbot",
+      "created_at": "2025-06-07T15:19:09Z",
+      "updated_at": "2025-06-07T15:19:09Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/141295#issuecomment-2907007183), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    },
+    {
+      "id": 2969067797,
+      "author": "traviscross",
+      "created_at": "2025-06-13T05:18:39Z",
+      "updated_at": "2025-07-03T17:52:02Z",
+      "body": "Great catch.  That does violate my expectations.  Thanks @dianne for bringing that to our attention.\n\n@rfcbot concern drop-order-bug-found-by-dianne\n\nHere are some tests about this:\n\n[Playground link](https://play.rust-lang.org/?version=nightly&mode=debug&edition=2024&gist=56d8863c6e41361883e66ef4e8d0319f)\n"
+    },
+    {
+      "id": 3808626575,
+      "author": "traviscross",
+      "created_at": "2026-01-28T02:38:28Z",
+      "updated_at": "2026-01-28T02:38:28Z",
+      "body": "> And as for tests for [this](https://github.com/rust-lang/rust/issues/145237) and [this](https://github.com/rust-lang/rust/pull/141295#issuecomment-3173059821) I will add them later on if noone else will do this before, and point them in unresolved issues as non blocking\n\nI think I was waiting on the above tests to be added, but on re-reviewing those linked items, this doesn't need to wait on that.\n\n@ehuss and I have also reviewed the Reference PR (https://github.com/rust-lang/reference/pull/1957).  It looks good.  Thanks for that.\n\nI've now also re-reviewed the drop order tests in this PR.  Looks as I would expect.  Thanks to everyone for the work on this and the patience.\n\n@rfcbot resolve drop-order-bug-found-by-dianne\n\nSince it's been awhile, let's also nominate to give everyone a heads-up that this is moving.\n\n@rustbot labels +I-lang-nominated"
+    },
+    {
+      "id": 3808626803,
+      "author": "rust-rfcbot",
+      "created_at": "2026-01-28T02:38:34Z",
+      "updated_at": "2026-01-28T02:38:34Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/141295#issuecomment-2907007183). :bell:"
+    }
+  ]
+}

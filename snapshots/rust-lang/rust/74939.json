@@ -1,0 +1,62 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 74939,
+  "title": "Tracking issue for const `<*const T>::is_null`",
+  "kind": "issue",
+  "state": "closed",
+  "author": "oli-obk",
+  "created_at": "2020-07-30T09:36:27Z",
+  "closed_at": "2024-11-17T19:27:29Z",
+  "labels": [
+    "A-const-eval",
+    "C-tracking-issue",
+    "T-lang",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 2417290310,
+      "author": "scottmcm",
+      "created_at": "2024-10-16T16:11:51Z",
+      "updated_at": "2024-10-16T16:11:51Z",
+      "body": "We discussed this in the lang triage meeting today, and are happy with the \"compiler error in odd cases\" as proposed by the two bullets in https://github.com/rust-lang/rust/issues/74939#issuecomment-2381628703\n\nSo let's lang+libs-api stabilize this!\n\n@rfcbot fcp merge\n\n---\n\nAs I understood the discussion, we liked this for a couple reasons:\n\n- A compiler error gives us flexibility to tweak those in future if we really did need to, since making those compilation failures start \"working\" later is allowed\n- The cases of checking `is_null` for outside-of-symbolic-allocation pointers seem likely to be rare anyway, as that's typically runtime non-deterministic anyway.  The cases that jump to mind for extensive `wrapping_offset` outside those bounds are things like the old slice iterator implementation -- which never needed to check `is_null` and was typically a without-provenance pointer anyway -- and doing pointer math like the internals of `with_addr` -- but that already doesn't work in const eval because it needs the pointer's address as an integer.\n- Any difference in const that's *not* a compiler error felt particularly difficult to track down here\n- We could always add additional methods that *don't* fail in const for these cases if needed (albeit that might be awkward in that it could imply additional variants of `NonNull::new` and such as well)\n- Defaulting either to `true` or to `false` from this felt sketchy, since getting it wrong could plausibly immediately lead to validity invariant problems anyway.\n"
+    },
+    {
+      "id": 2417290390,
+      "author": "rfcbot",
+      "created_at": "2024-10-16T16:11:53Z",
+      "updated_at": "2024-11-08T19:09:14Z",
+      "body": "Team member @scottmcm has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [x] @m-ou-se\n* [x] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2417306597,
+      "author": "traviscross",
+      "created_at": "2024-10-16T16:19:09Z",
+      "updated_at": "2024-10-16T16:19:09Z",
+      "body": "@rfcbot reviewed\n\n@rustbot labels -I-lang-nominated\n"
+    },
+    {
+      "id": 2460292532,
+      "author": "nikomatsakis",
+      "created_at": "2024-11-06T16:49:58Z",
+      "updated_at": "2024-11-06T16:49:58Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 2460292790,
+      "author": "rfcbot",
+      "created_at": "2024-11-06T16:50:04Z",
+      "updated_at": "2024-11-06T16:50:04Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/74939#issuecomment--1877676906). :bell:"
+    },
+    {
+      "id": 2480661986,
+      "author": "rfcbot",
+      "created_at": "2024-11-16T16:50:47Z",
+      "updated_at": "2024-11-16T16:50:47Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/74939#issuecomment--1877676906), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

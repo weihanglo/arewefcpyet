@@ -1,0 +1,59 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 100390,
+  "title": "Implement `From<bool>` for f32, f64",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "jhpratt",
+  "created_at": "2022-08-10T22:38:37Z",
+  "closed_at": "2022-12-21T17:22:48Z",
+  "labels": [
+    "A-floating-point",
+    "C-feature-request",
+    "S-waiting-on-bors",
+    "S-waiting-on-fcp",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "needs-fcp",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 1214357730,
+      "author": "m-ou-se",
+      "created_at": "2022-08-14T12:14:00Z",
+      "updated_at": "2022-08-14T12:14:00Z",
+      "body": "@rfcbot merge"
+    },
+    {
+      "id": 1214357734,
+      "author": "rfcbot",
+      "created_at": "2022-08-14T12:14:02Z",
+      "updated_at": "2022-12-21T11:46:12Z",
+      "body": "Team member @m-ou-se has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [x] @m-ou-se\n* [x] @yaahc\n\nConcerns:\n\n* ~~needs use case~~ resolved by https://github.com/rust-lang/rust/pull/100390#issuecomment-1352089944\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1345715842,
+      "author": "dtolnay",
+      "created_at": "2022-12-12T00:41:09Z",
+      "updated_at": "2022-12-12T00:41:09Z",
+      "body": "I am having some trouble envisioning the intended use of this impl in real code. Would anyone be able to point out code where using this impl would be the most desirable way to express what is meant?\n\n@rfcbot concern needs use case"
+    },
+    {
+      "id": 1352089944,
+      "author": "dtolnay",
+      "created_at": "2022-12-14T20:06:17Z",
+      "updated_at": "2022-12-14T20:06:17Z",
+      "body": "Thanks!\n@rfcbot resolve needs use case"
+    },
+    {
+      "id": 1360100999,
+      "author": "rfcbot",
+      "created_at": "2022-12-20T20:12:26Z",
+      "updated_at": "2022-12-20T20:12:26Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/100390#issuecomment-1214357734). :bell:"
+    }
+  ]
+}

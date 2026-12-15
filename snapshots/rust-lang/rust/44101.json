@@ -1,0 +1,53 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 44101,
+  "title": "Tracking issue for RFC 1925: Allow an optional vert at the beginning of a match branch ",
+  "kind": "issue",
+  "state": "closed",
+  "author": "aturon",
+  "created_at": "2017-08-26T18:24:42Z",
+  "closed_at": "2018-02-05T01:45:48Z",
+  "labels": [
+    "B-RFC-approved",
+    "C-tracking-issue",
+    "T-lang",
+    "final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 336895567,
+      "author": "nikomatsakis",
+      "created_at": "2017-10-16T13:59:15Z",
+      "updated_at": "2017-10-16T13:59:15Z",
+      "body": "@rfcbot fcp merge\n\nI propose that we **stabilize** this (rather small) feature. The implementation has been done for some time now. At present, there is only one test:\n\n- [feature-gate-match_beginning_vert](https://github.com/rust-lang/rust/blob/master/src/test/compile-fail/feature-gate-match_beginning_vert.rs) shows that we parse the `|` in the right spot (and, in this case, issue an error as there is no feature-gate)\n\nI think I'd prefer some \"positive\" tests showing it doing the right thing if the feature gate is enabled, but in this case the feature is so simple that is probably not necessary."
+    },
+    {
+      "id": 336900123,
+      "author": "rfcbot",
+      "created_at": "2017-10-16T14:14:52Z",
+      "updated_at": "2018-01-18T20:08:39Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [x] @nikomatsakis\n* [x] @nrc\n* [x] @pnkfelix\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/RFCBOT.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 338788409,
+      "author": "cramertj",
+      "created_at": "2017-10-23T20:35:25Z",
+      "updated_at": "2017-10-23T20:35:25Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 358768214,
+      "author": "rfcbot",
+      "created_at": "2018-01-18T20:14:54Z",
+      "updated_at": "2018-01-18T20:14:54Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/44101#issuecomment-336900123). :bell:"
+    },
+    {
+      "id": 361092274,
+      "author": "rfcbot",
+      "created_at": "2018-01-28T20:17:01Z",
+      "updated_at": "2018-01-28T20:17:01Z",
+      "body": "The final comment period is now complete."
+    }
+  ]
+}

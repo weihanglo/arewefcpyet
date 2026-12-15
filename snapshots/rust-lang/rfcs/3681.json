@@ -1,0 +1,67 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 3681,
+  "title": "[RFC] Default field values",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "estebank",
+  "created_at": "2024-08-22T23:46:12Z",
+  "closed_at": "2024-11-03T21:13:06Z",
+  "labels": [
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 2344330061,
+      "author": "scottmcm",
+      "created_at": "2024-09-11T17:55:50Z",
+      "updated_at": "2024-09-11T17:55:50Z",
+      "body": "I've wanted something like this for [ages](https://rust-lang.zulipchat.com/#narrow/stream/213817-t-lang/topic/Revisiting.20default.20struct.20field.20values/near/214260348).  I took a fresh read through here after the updates, and other than what looks like a [vestigial section](https://github.com/rust-lang/rfcs/pull/3681#discussion_r1755045300), it looks good to go to me!  Let's see what the rest of the team thinks.\n\n@rfcbot fcp merge "
+    },
+    {
+      "id": 2344330129,
+      "author": "rfcbot",
+      "created_at": "2024-09-11T17:55:52Z",
+      "updated_at": "2024-10-22T23:01:43Z",
+      "body": "Team member @scottmcm has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @joshtriplett\n* [x] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2359735316,
+      "author": "tmandry",
+      "created_at": "2024-09-19T01:31:56Z",
+      "updated_at": "2024-09-19T01:31:56Z",
+      "body": "@rfcbot reviewed\n\nI'm okay with const-only initializers to start because we can always choose to relax this restriction later,[^relax] and there are several mitigating possibilities (described below) that can make this feature work better with `Default`. The only thing that would make me hesitate to accept this RFC is if we decided to do _none_ of these, which I think is unlikely.\n\n[^relax]: I have to keep reminding myself why this is, so this is a note to my future self. If we do relax the const restriction we will allow more types to be used with `..` initializers, but only in non-const contexts. This won't break any existing usages in const contexts, of course, since those types were always const to begin with. For struct authors it does present the possibility of accidentally breaking uses of `..` by adding non-const initializer exprs, which we could mitigate with a lint or by requiring more explicit syntax like braces. \\\n\\\nIn the cases where `..` will invoke `#[derive(Default)]`, we would of course have to allow it without a lint on the struct. This is fine; there's a slight chance of semver breakage in going from all `= constexpr` to `#[derive(Default)]` but that could be easily fixed with `#[derive(const Default)]`. We can allow using `..` which invokes `Default` in non-const contexts, and optionally lint on uses which invoke a manual non-const impl, since as the argument goes, people won't expect `Foo { .. }` to have side effects.\n\nThere are several future possibilities I would like to see mentioned in the RFC. But this is a non-normative section and I don't want to block this RFC from going forward.\n\n- Options for making `#[non_exhaustive]` and/or private fields work, as I laid out in the [above comment](https://github.com/rust-lang/rfcs/pull/3681#issuecomment-2359685895)\n  - Looking at the current sections, there's not much I said that isn't allowed for there, though I prefer to restrict the set of options somewhat and consider the two features together. I also like the motivating use case I provided, but it's admittedly one I'm close to.\n- Working with `#[derive(const Default)]`, as [elaborated here](https://github.com/rust-lang/rfcs/pull/3681#discussion_r1755335664).\n  - And possibly any struct with an `impl const Default for T`, though that feels a bit more magic.\n  - Alternatively, if we don't make these work together but do have `const Default` and [RFC 3591](https://github.com/rust-lang/rfcs/pull/3591), specifying a default value for every field can be done more concisely as `field: Ty = default()`.\n  - This is arguably an elaboration of the \"Default implementations are not currently ~const\" point.\n- A \"splat operator\" for using fields as named values in function signatures, as [described here](https://rust-lang.zulipchat.com/#narrow/stream/213817-t-lang/topic/making.20.60.23.5Bnon_exhaustive.5D.60.20work.20with.20.60Default.3A.3Adefault.28.29.60/near/463277293)."
+    },
+    {
+      "id": 2430054267,
+      "author": "nikomatsakis",
+      "created_at": "2024-10-22T19:14:41Z",
+      "updated_at": "2024-10-22T19:15:25Z",
+      "body": "@rfcbot reviewed\n\nWe discussed this in a design meeting and I am in favor of the big picture. Much of our discussion centered around the `Default` trait and whether it was ok to have fields that don't have defaults for types that *do* implement `Default` (there is a certain inconsistency there). My feeling is that most of the types I work with have multiple \"levels\" of abstraction, with `Foo {}` syntax being an \"internal constructor\" where I might like to have more explicit values to ensure I use the right things, but then to have `::new` or `::default` methods that use the most commonly needed values or set things up with a good initial value. So to me there is a big difference between the *public defaults* and the *private defaults*, in other words, with the the former being a superset of the latter but not necessarily equal.\n\n(I also tend to feel that `Default` is used for \"just gimme some value, probably an empty or 0 one\", which is itself a pretty aggressive default.)\n\n"
+    },
+    {
+      "id": 2430054878,
+      "author": "rfcbot",
+      "created_at": "2024-10-22T19:14:54Z",
+      "updated_at": "2024-10-22T19:14:54Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3681#issuecomment--1950637167). :bell:"
+    },
+    {
+      "id": 2430469019,
+      "author": "traviscross",
+      "created_at": "2024-10-22T23:00:56Z",
+      "updated_at": "2024-10-22T23:02:34Z",
+      "body": "@rfcbot reviewed\n\nIn the meeting, we talked about the question of \"what are we suggesting that people do?\".  I.e., are we suggesting, when we stabilize this, that people should go out of their way to write syntactic defaults for non-mandatory fields even when those match the `Default::default()` on the field?\n\nI.e., should it be considered best practice to write this...\n\n```rust\n#[derive(Default)]\npub struct ElevatedPoint {\n    pub x: u8 = 0,\n    pub y: u8 = 0,\n    pub z: NonZero<u8> = unsafe { NonZero::new_unchecked(1) },\n}\n```\n\n...since it will allow using the new pretty syntax?\n\nTo answer that question, we laid this out:\n\n> NM: What are the patterns we want people to be using? I think it is:\n>\n> 1. Bucket of optional things (no mandatory fields):\n>     - Your users write `Foo { .. }` or `Foo::default()` or `Foo { option1, .. }`\n>     - You want to be able to add more options later (but not more mandatory fields)\n>     - Implementation guidance:\n>         - to specify default values for every field\n>         - derive default\n>         - use non-exhaustive\n>     - Deriving `Default` is a SemVer commitment to not later having mandatory fields.\n> 2. Builder with mandatory fields:\n>     - Your users write `Foo { mandatory1, mandatory2, optional1, .. }`\n>     - You want to be able to add more options later (but not more mandatory fields)\n>     - Implementation guidance:\n>         - to specify values for some fields\n>         - do not implement default (which would be a commitment to having no mandatory)\n>         - use non-exhaustive with some way to say \"all future values with have defaults\"\n> 3. Private constructors (with some defaults) but publicly opaque\n>     - Public users are expected to use `default` or other public constructor methods\n>     - Internally you use `Foo { }` to specify things precisely but wish to use `..` to avoid typing all the fields all the time\n>     - Implementation guidance:\n>         - Fields are all private, some of which may have default values\n>         - You implement `Default::default` as a \"constructor\" (similar to `new`)\n> 4. Just give me a damn value\n>     - Need something to store\n>\n> Antipatterns to be avoided at all costs:\n>\n> 1. `Foo::default() != Foo { .. }` compiles (i.e., both are valid, but you get different values)\n>\n> Implications of the patterns 1-4:\n>\n> * Lint or error if you derive with *some* public fields that lack defaults (but others that have them)\n>     * This ensures you are either in \"bucket of optional things\" or \"private constructors\"\n>\n> Things I would expect to improve over time:\n>\n> * Some lighterweight way to get \"give me the type's default\" -- people will add proc macros for this, but there should be a way to say it\n> * A way to use non-exhaustive to say \"all future values will have defaults\"\n\nThat makes sense to me as a story and as a plan."
+    },
+    {
+      "id": 2452454329,
+      "author": "rfcbot",
+      "created_at": "2024-11-01T19:19:15Z",
+      "updated_at": "2024-11-01T19:19:15Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3681#issuecomment--1950637167), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

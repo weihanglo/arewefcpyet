@@ -1,0 +1,61 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 2672,
+  "title": "Re-export Cow from prelude",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "sgrif",
+  "created_at": "2019-04-01T00:37:38Z",
+  "closed_at": "2019-04-02T01:17:46Z",
+  "labels": [
+    "A-non-ascii-idents",
+    "A-prelude",
+    "T-lang",
+    "T-libs-api",
+    "april-1st"
+  ],
+  "comments": [
+    {
+      "id": 478402150,
+      "author": "Manishearth",
+      "created_at": "2019-04-01T00:49:39Z",
+      "updated_at": "2019-04-01T00:49:39Z",
+      "body": "@rfcbot concern potential-cheese-extension\n\nIt occurs to me that eventually we may want to extend 🐄 to support 🥛, 🧀, and eventually 🍕. These are all delicious and it feels reasonable to assume that the community will feel a need for such delectable goods.\n\nIs it possible to future-proof this RFC for these designs?\n\nFurthermore, do we need to resolve whether 🍕 would be compatible with 🍍? It feels like this will be an issue down the road.\n\nI'm reluctant to expand the scope of this RFC so broadly, however, I'd like us to get this right with a holistic design so we don't paint ourselves into a corner in the future."
+    },
+    {
+      "id": 478467601,
+      "author": "Centril",
+      "created_at": "2019-04-01T07:31:01Z",
+      "updated_at": "2019-04-01T07:31:01Z",
+      "body": "In the [2019 roadmap RFC](https://github.com/rust-lang/rfcs/pull/2657) we said that we would work to achieve:\n\n> Key ergonomic improvements\n\nBy reexporting 🐄 to the prelude, this clearly happens. As such, let's @rfcbot merge !\n\nHowever...\n\n> Cow::Borrowed would be exported as U+262D HAMMER AND SICKLE, ☭. This is because ownership is theft. No further explanation is required.\n\nThis does not feel very readable. Can we use Ⓐ instead?"
+    },
+    {
+      "id": 478478352,
+      "author": "Centril",
+      "created_at": "2019-04-01T08:07:03Z",
+      "updated_at": "2019-04-01T08:07:03Z",
+      "body": "> As such, let's @rfcbot merge !\n\nIt feels like @rfcbot has a bug or something... let's try this again.\n\n@rfcbot merge"
+    },
+    {
+      "id": 478478355,
+      "author": "rfcbot",
+      "created_at": "2019-04-01T08:07:04Z",
+      "updated_at": "2019-04-01T22:27:37Z",
+      "body": "Team member @Centril has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Amanieu\n* [ ] @BurntSushi\n* [x] @Centril\n* [ ] @Kimundi\n* [ ] @KodrAus\n* [ ] @SimonSapin\n* [ ] @alexcrichton\n* [ ] @aturon\n* [x] @cramertj\n* [ ] @dtolnay\n* [ ] @eddyb\n* [ ] @joshtriplett\n* [ ] @nikomatsakis\n* [ ] @pnkfelix\n* [ ] @scottmcm\n* [ ] @sfackler\n* [ ] @withoutboats\n\nConcerns:\n\n* potential-cheese-extension (https://github.com/rust-lang/rfcs/issues/2672#issuecomment-478484256)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 478484256,
+      "author": "Centril",
+      "created_at": "2019-04-01T08:25:41Z",
+      "updated_at": "2019-04-01T08:25:41Z",
+      "body": "@rfcbot concern potential-cheese-extension\n\non behalf of @Manishearth."
+    },
+    {
+      "id": 478794504,
+      "author": "nagisa",
+      "created_at": "2019-04-02T00:21:14Z",
+      "updated_at": "2019-04-02T00:21:14Z",
+      "body": "@rfcbot concern no-chance-to-have-this-considered-seriously??!"
+    }
+  ]
+}

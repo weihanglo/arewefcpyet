@@ -1,0 +1,87 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 115746,
+  "title": "Print thread ID in panic message",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "tgross35",
+  "created_at": "2023-09-11T05:19:01Z",
+  "closed_at": "2025-08-07T06:00:33Z",
+  "labels": [
+    "A-compiletest",
+    "A-panic",
+    "A-run-make",
+    "A-testsuite",
+    "O-SGX",
+    "O-hermit",
+    "O-itron",
+    "O-unix",
+    "O-wasi",
+    "O-windows",
+    "S-waiting-on-bors",
+    "T-bootstrap",
+    "T-libs",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "rla-silenced"
+  ],
+  "comments": [
+    {
+      "id": 1835556680,
+      "author": "thomcc",
+      "created_at": "2023-12-01T06:45:47Z",
+      "updated_at": "2023-12-01T06:45:47Z",
+      "body": "That said, I guess just kicking off an FCP is more direct than waiting to find out if anybody else on the team feels strongly that there needs to be an FCP.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 1835585315,
+      "author": "thomcc",
+      "created_at": "2023-12-01T07:15:08Z",
+      "updated_at": "2023-12-01T07:15:08Z",
+      "body": "> Thanks for the follow up. @thomcc did you mean to change the labels to T-libs before FCP?\n\nUhhh, yes 😅 \n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 1835585841,
+      "author": "rfcbot",
+      "created_at": "2023-12-01T07:15:40Z",
+      "updated_at": "2025-06-25T21:13:24Z",
+      "body": "Team member @thomcc has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @cuviper\n* [ ] @joshtriplett\n* [ ] @m-ou-se\n* [x] @the8472\n* [x] @thomcc\n\nConcerns:\n\n* ~~ambiguous-non-os-thread-id~~ resolved by https://github.com/rust-lang/rust/pull/115746#issuecomment-3006164734\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2179096354,
+      "author": "joshtriplett",
+      "created_at": "2024-06-19T16:32:34Z",
+      "updated_at": "2024-06-19T16:32:34Z",
+      "body": "@rfcbot concern ambiguous-non-os-thread-id\n\nIdeally, I think this should be displaying an OS thread ID, which is more useful. If we have to display a Rust thread ID instead, and we don't make those match OS thread IDs, then I think we need to unambiguously identify it as such so people don't get surprised when it isn't an OS thread ID.\n\nHow easily could we use the OS thread ID here? If we can do so easily, I think we should."
+    },
+    {
+      "id": 2179423405,
+      "author": "tgross35",
+      "created_at": "2024-06-19T20:31:54Z",
+      "updated_at": "2024-06-19T20:31:54Z",
+      "body": "> @rfcbot concern ambiguous-non-os-thread-id\n> \n> Ideally, I think this should be displaying an OS thread ID, which is more useful. If we have to display a Rust thread ID instead, and we don't make those match OS thread IDs, then I think we need to unambiguously identify it as such so people don't get surprised when it isn't an OS thread ID.\n> \n> How easily could we use the OS thread ID here? If we can do so easily, I think we should.\n\nUnfortunately, it turns out this isn't very easy for a running thread. Either we need to store the OS TID when we create the thread, or we need to do a bit of a hack to get it from libc via the handle (see the [Zulip thread](https://rust-lang.zulipchat.com/#narrow/stream/219381-t-libs/topic/Printing.20thread.20ID.20on.20panic.20bikeshed), I also reached out to the glibc maintainers).\n\nI think everyone agrees that using the OS TID would be better, but doing that doesn't seem to make sense if we don't also expose that API to the user. It wouldn't be as useful to print OS TID in panic messages if you don't also have a (straightforward) way to print it in log messages.\n\nSo regarding the concern, my proposal is:\n\n1. Make this PR's change, keeping the \"Rust TID\"\n2. Orthogonality figure out how to provide a user API to get the OS TID\n3. Once that is available, evaluate changing panic messages to use OS TID\n\n> is thread ID useful to print even on named threads?\n\nI think most people have been answering yes to this one, and I generally agree"
+    },
+    {
+      "id": 3006164734,
+      "author": "joshtriplett",
+      "created_at": "2025-06-25T21:13:22Z",
+      "updated_at": "2025-06-25T21:13:22Z",
+      "body": "@rfcbot resolved ambiguous-non-os-thread-id"
+    },
+    {
+      "id": 3006164866,
+      "author": "rfcbot",
+      "created_at": "2025-06-25T21:13:26Z",
+      "updated_at": "2025-06-25T21:13:26Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/115746#issuecomment-1835585841). :bell:"
+    },
+    {
+      "id": 3040251499,
+      "author": "rfcbot",
+      "created_at": "2025-07-05T21:15:22Z",
+      "updated_at": "2025-07-05T21:15:22Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/115746#issuecomment-1835585841), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

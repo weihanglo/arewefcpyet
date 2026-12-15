@@ -1,0 +1,75 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 3958,
+  "title": "Rustdoc LaTeX math",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "notriddle",
+  "created_at": "2026-05-01T06:02:01Z",
+  "closed_at": "2026-09-06T10:48:36Z",
+  "labels": [
+    "S-waiting-on-review",
+    "T-rustdoc",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 5164840886,
+      "author": "Urgau",
+      "created_at": "2026-08-03T09:50:19Z",
+      "updated_at": "2026-08-03T09:50:19Z",
+      "body": "There has been plenty of community push towards adding LaTex math in rustdoc, and this RFC found a extensible, reusable and backwards compatible way of enabling it for all the current editions (as to not break the existing workarounds) as well as enabling it cross-crate and with the hope we can enable it by default in the next editions.\n\nHappy to see this RFC and it's implementation move forward!\n\n@rfcbot merge rustdoc-internals,rustdoc-frontend"
+    },
+    {
+      "id": 5164842890,
+      "author": "rust-rfcbot",
+      "created_at": "2026-08-03T09:50:31Z",
+      "updated_at": "2026-08-26T20:52:37Z",
+      "body": "@Urgau has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @GuillaumeGomez\n* [x] @Manishearth\n* [x] @Urgau\n* [ ] @camelid\n* [x] @fmease\n* [ ] @lolbinarycat\n* [x] @notriddle\n* [x] @yotamofek\n\nConcerns:\n\n* ~~attribute syntax~~ resolved by https://github.com/rust-lang/rfcs/pull/3958#issuecomment-5183874482\n* ~~attribute_syntax~~ resolved by https://github.com/rust-lang/rfcs/pull/3958#issuecomment-5166483510\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 5166467309,
+      "author": "GuillaumeGomez",
+      "created_at": "2026-08-03T12:45:53Z",
+      "updated_at": "2026-08-03T12:45:53Z",
+      "body": "@rfcbot concern attribute syntax"
+    },
+    {
+      "id": 5166476168,
+      "author": "GuillaumeGomez",
+      "created_at": "2026-08-03T12:46:48Z",
+      "updated_at": "2026-08-03T12:50:28Z",
+      "body": "@rfcbot concern attribute_syntax"
+    },
+    {
+      "id": 5166483510,
+      "author": "GuillaumeGomez",
+      "created_at": "2026-08-03T12:47:33Z",
+      "updated_at": "2026-08-03T12:50:37Z",
+      "body": "Ah, it doesn't write a message, it just updates the FCP message. Sorry for the noise.\n\n@rfcbot resolve attribute_syntax"
+    },
+    {
+      "id": 5183874482,
+      "author": "GuillaumeGomez",
+      "created_at": "2026-08-04T19:51:08Z",
+      "updated_at": "2026-08-04T19:51:08Z",
+      "body": "@rfcbot resolve attribute syntax"
+    },
+    {
+      "id": 5430978086,
+      "author": "rust-rfcbot",
+      "created_at": "2026-08-26T20:52:55Z",
+      "updated_at": "2026-08-26T20:52:55Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3958#issuecomment-5164842890). :bell:"
+    },
+    {
+      "id": 5554755912,
+      "author": "rust-rfcbot",
+      "created_at": "2026-09-05T21:01:27Z",
+      "updated_at": "2026-09-05T21:01:27Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3958#issuecomment-5164842890), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

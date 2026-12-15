@@ -1,0 +1,73 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 74990,
+  "title": "Tracking Issue for \"C-unwind ABI\", RFC 2945",
+  "kind": "issue",
+  "state": "closed",
+  "author": "nikomatsakis",
+  "created_at": "2020-07-31T21:11:17Z",
+  "closed_at": "2024-06-20T13:36:25Z",
+  "labels": [
+    "A-ABI",
+    "A-FFI",
+    "B-RFC-approved",
+    "C-tracking-issue",
+    "F-c_unwind",
+    "S-tracking-impl-incomplete",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 1363474832,
+      "author": "joshtriplett",
+      "created_at": "2022-12-23T00:42:17Z",
+      "updated_at": "2022-12-23T00:42:17Z",
+      "body": "Shall we stabilize the `extern \"C-unwind\"` and other `-unwind` calling conventions? This change will leave `extern \"C\"` unchanged for now, but have the existing feature gate continue to opt into the new behavior on nightly. We'll do a separate change later to make `extern \"C\"` and similar not permit unwinding.\n\n@rfcbot merge"
+    },
+    {
+      "id": 1363474839,
+      "author": "rfcbot",
+      "created_at": "2022-12-23T00:42:18Z",
+      "updated_at": "2023-03-21T18:16:53Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @pnkfelix\n* [x] @scottmcm\n* [x] @tmandry\n\nConcerns:\n\n* ~~docs~~ resolved by https://github.com/rust-lang/rust/issues/74990#issuecomment-1478379991\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1364528436,
+      "author": "nikomatsakis",
+      "created_at": "2022-12-24T13:11:16Z",
+      "updated_at": "2022-12-24T13:11:16Z",
+      "body": "@rfcbot fcp reviewed\n\nI want to give a huge shout-out to @BatmanAoD for stewarding this work for so long. Also to @cratelyn, @Amanieu, @nbdd0121, @alexcrichton and others who participated in the implementation. It's been a slog!\n"
+    },
+    {
+      "id": 1364528477,
+      "author": "nikomatsakis",
+      "created_at": "2022-12-24T13:11:39Z",
+      "updated_at": "2022-12-24T13:11:54Z",
+      "body": "@rfcbot concern docs\n\nI did an initial read of the [documentation and left some comments](https://github.com/rust-lang/reference/pull/1226#pullrequestreview-1229631065). I'm filing a concern until we have approved the docs PR."
+    },
+    {
+      "id": 1478379991,
+      "author": "nikomatsakis",
+      "created_at": "2023-03-21T18:16:50Z",
+      "updated_at": "2023-03-21T18:16:50Z",
+      "body": "@rfcbot resolve docs\n\nThanks @BatmanAoD !"
+    },
+    {
+      "id": 1478380102,
+      "author": "rfcbot",
+      "created_at": "2023-03-21T18:16:56Z",
+      "updated_at": "2023-03-21T18:16:56Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/74990#issuecomment-1363474839). :bell:"
+    },
+    {
+      "id": 1492428995,
+      "author": "rfcbot",
+      "created_at": "2023-03-31T18:37:04Z",
+      "updated_at": "2023-03-31T18:37:04Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/74990#issuecomment-1363474839), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

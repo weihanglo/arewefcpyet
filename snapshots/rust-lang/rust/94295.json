@@ -1,0 +1,55 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 94295,
+  "title": "Always evaluate all cfg predicate in all() and any()",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "Urgau",
+  "created_at": "2022-02-23T15:01:49Z",
+  "closed_at": "2022-03-19T00:51:58Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "needs-fcp",
+    "perf-regression"
+  ],
+  "comments": [
+    {
+      "id": 1055866420,
+      "author": "joshtriplett",
+      "created_at": "2022-03-01T21:17:19Z",
+      "updated_at": "2022-03-01T21:17:19Z",
+      "body": "We discussed this at length in today's @rust-lang/lang meeting.\n\nWe're in favor of making this change. We want to see warnings about issues on subsequent arguments of all/any even if not necessary to determine the value. And we're fine with requiring all arguments to use syntax understood by rustc.\n\nWe agreed that the issues identified by crater are all bugs, and it's better that we catch those.\n\nThis isn't necessarily a long-term commitment that we always have to do full-evaluation, if we can detect and warn about issues in the subsequent arguments without actually doing full evaluation. If we changed back to short-circuiting, that could only make *more* programs work, not less.\n\nSo: @rust-lang/lang, do we have a consensus to evaluate all arguments to `all` and `any`?\n\n@rfcbot merge"
+    },
+    {
+      "id": 1055866431,
+      "author": "rfcbot",
+      "created_at": "2022-03-01T21:17:20Z",
+      "updated_at": "2022-03-08T18:45:01Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @cramertj\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1062084903,
+      "author": "nikomatsakis",
+      "created_at": "2022-03-08T18:36:39Z",
+      "updated_at": "2022-03-08T18:36:39Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 1062084970,
+      "author": "rfcbot",
+      "created_at": "2022-03-08T18:36:43Z",
+      "updated_at": "2022-03-08T18:36:43Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/94295#issuecomment-1055866431). :bell:"
+    },
+    {
+      "id": 1072695627,
+      "author": "rfcbot",
+      "created_at": "2022-03-18T18:36:51Z",
+      "updated_at": "2022-03-18T18:36:51Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/94295#issuecomment-1055866431), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

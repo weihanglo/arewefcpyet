@@ -1,0 +1,50 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 42133,
+  "title": "Add conversions from File and Child* handles to Stdio",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "cuviper",
+  "created_at": "2017-05-21T07:22:07Z",
+  "closed_at": "2017-06-07T04:24:21Z",
+  "labels": [
+    "T-libs-api"
+  ],
+  "comments": [
+    {
+      "id": 302942599,
+      "author": "alexcrichton",
+      "created_at": "2017-05-21T15:09:55Z",
+      "updated_at": "2017-05-21T15:09:55Z",
+      "body": "This sounds like a great idea to me! Now I'm surprised we didn't do this earlier...\n\n@droundy you're right that this is technically backwards-incompatible. For changes like this we typically run them through crater/cargobomb, automated systems to determine the amount of breakage in the ecosystem for a proposed change. I'll both tag this as needs-crater and also...\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 302942739,
+      "author": "rfcbot",
+      "created_at": "2017-05-21T15:12:25Z",
+      "updated_at": "2017-06-06T20:21:41Z",
+      "body": "Team member @alexcrichton has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @BurntSushi\n* [x] @Kimundi\n* [x] @alexcrichton\n* [x] @aturon\n* [x] @brson\n* [x] @dtolnay\n* [x] @sfackler\n\nConcerns:\n\n* into (https://github.com/rust-lang/rust/issues/42133#issuecomment-302944413)\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/dikaiosune/rust-dashboard/blob/master/RFCBOT.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 302944413,
+      "author": "BurntSushi",
+      "created_at": "2017-05-21T15:40:31Z",
+      "updated_at": "2017-05-21T15:40:35Z",
+      "body": "Even if the crater run passes, I feel like the added generics are not pulling their weight. They make the signature more complex.\n\n@rfcbot concern into"
+    },
+    {
+      "id": 304412398,
+      "author": "BurntSushi",
+      "created_at": "2017-05-27T00:12:47Z",
+      "updated_at": "2017-05-27T00:12:47Z",
+      "body": "@rfcbot resolve into"
+    },
+    {
+      "id": 306641572,
+      "author": "cuviper",
+      "created_at": "2017-06-06T23:01:50Z",
+      "updated_at": "2017-06-06T23:01:50Z",
+      "body": "Rebased, squashed, and bumped to 1.20.0.\n\nIt looks like everyone has checked off -- does @rfcbot need a nudge?"
+    }
+  ]
+}

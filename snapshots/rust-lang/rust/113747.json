@@ -1,0 +1,62 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 113747,
+  "title": "impl Not, Bit{And,Or}{,Assign} for IP addresses",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "clarfonthey",
+  "created_at": "2023-07-16T03:12:13Z",
+  "closed_at": "2023-10-16T00:59:45Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "needs-fcp"
+  ],
+  "comments": [
+    {
+      "id": 1738229388,
+      "author": "dtolnay",
+      "created_at": "2023-09-27T23:18:15Z",
+      "updated_at": "2023-09-27T23:18:15Z",
+      "body": "@rust-lang/libs-api:\n@rfcbot fcp merge\n\nThe following 28 impls, per ACP in https://github.com/rust-lang/libs-team/issues/235:\n\n```rust\nimpl Not for Ipv4Addr\nimpl Not for &Ipv4Addr\n\nimpl BitAnd<Ipv4Addr> for Ipv4Addr\nimpl BitAnd<&Ipv4Addr> for Ipv4Addr\nimpl BitAnd<Ipv4Addr> for &Ipv4Addr\nimpl BitAnd<&Ipv4Addr> for &Ipv4Addr\n\nimpl BitAndAssign<Ipv4Addr> for Ipv4Addr\nimpl BitAndAssign<&Ipv4Addr> for Ipv4Addr\n\nimpl BitOr<Ipv4Addr> for Ipv4Addr\nimpl BitOr<&Ipv4Addr> for Ipv4Addr\nimpl BitOr<Ipv4Addr> for &Ipv4Addr\nimpl BitOr<&Ipv4Addr> for &Ipv4Addr\n\nimpl BitOrAssign<Ipv4Addr> for Ipv4Addr\nimpl BitOrAssign<&Ipv4Addr> for Ipv4Addr\n\n// and s/Ipv4Addr/Ipv6Addr/g all of the above.\n```\n\nThe quadruplication of `BitAnd` and `BitOr`, and duplication of `Not`, `BitAndAssign`, `BitOrAssign`, appears to be standard. We have the same for all of the integer primitives.\n\nThe other parts of the same ACP are in https://github.com/rust-lang/rust/pull/113748 (insta-stable in 1.74) and https://github.com/rust-lang/rust/pull/113746 (unstable)."
+    },
+    {
+      "id": 1738229407,
+      "author": "rfcbot",
+      "created_at": "2023-09-27T23:18:17Z",
+      "updated_at": "2023-10-05T16:39:59Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [x] @m-ou-se\n\nConcerns:\n\n* ~~for IpAddr~~ resolved by https://github.com/rust-lang/rust/pull/113747#issuecomment-1741851813\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1738230298,
+      "author": "dtolnay",
+      "created_at": "2023-09-27T23:19:25Z",
+      "updated_at": "2023-09-27T23:19:25Z",
+      "body": "@rfcbot concern for IpAddr\n\nLet's cut `impl Not for IpAddr` and `impl Not for &IpAddr`. I don't understand the use case for those."
+    },
+    {
+      "id": 1741851813,
+      "author": "dtolnay",
+      "created_at": "2023-09-30T20:20:16Z",
+      "updated_at": "2023-09-30T20:20:16Z",
+      "body": "@rfcbot resolve for IpAddr"
+    },
+    {
+      "id": 1749286267,
+      "author": "rfcbot",
+      "created_at": "2023-10-05T16:40:13Z",
+      "updated_at": "2023-10-05T16:40:13Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/113747#issuecomment-1738229407). :bell:"
+    },
+    {
+      "id": 1763443313,
+      "author": "rfcbot",
+      "created_at": "2023-10-15T16:41:23Z",
+      "updated_at": "2023-10-15T16:41:23Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/113747#issuecomment-1738229407), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

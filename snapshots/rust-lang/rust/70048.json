@@ -1,0 +1,47 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 70048,
+  "title": "Allow obtaining &mut OsStr",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "TyPR124",
+  "created_at": "2020-03-16T17:21:27Z",
+  "closed_at": "2020-03-27T03:27:37Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 599669785,
+      "author": "dtolnay",
+      "created_at": "2020-03-16T17:36:44Z",
+      "updated_at": "2020-03-16T17:36:44Z",
+      "body": "@rust-lang/libs: This PR adds **stable** impls for:\n\n```rust\nimpl DerefMut for OsString {...}              // type Target = OsStr\nimpl IndexMut<RangeFull> for OsString {...}   // type Output = OsStr\n```\n\nThe behavior matches the existing `Deref` and `Index` impls for OsString. Currently a &amp;mut OsStr is not very useful but this change will allow introducing (unstable, in a separate PR) things like `make_ascii_uppercase(&mut self)` on OsStr and having it be callable on OsString through derefmut.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 599669791,
+      "author": "rfcbot",
+      "created_at": "2020-03-16T17:36:45Z",
+      "updated_at": "2020-03-16T20:56:11Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @KodrAus\n* [x] @SimonSapin\n* [x] @dtolnay\n* [x] @sfackler\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 599755347,
+      "author": "rfcbot",
+      "created_at": "2020-03-16T20:58:10Z",
+      "updated_at": "2020-03-16T20:58:10Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/70048#issuecomment-599669791). :bell:"
+    },
+    {
+      "id": 604685134,
+      "author": "rfcbot",
+      "created_at": "2020-03-26T21:04:25Z",
+      "updated_at": "2020-03-26T21:04:25Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/70048#issuecomment-599669791), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

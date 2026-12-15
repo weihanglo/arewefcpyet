@@ -1,0 +1,44 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 46830,
+  "title": "Implement `Write` for `Cursor<&mut Vec<u8>>`",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "Diggsey",
+  "created_at": "2017-12-18T22:11:56Z",
+  "closed_at": "2018-01-10T09:28:27Z",
+  "labels": [
+    "T-libs-api",
+    "final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 353889886,
+      "author": "dtolnay",
+      "created_at": "2017-12-25T20:42:15Z",
+      "updated_at": "2017-12-25T20:42:15Z",
+      "body": "@rust-lang/libs this adds the following impl. This is important for being able to write to a Vec owned by a Mutex or similar.\n\n```rust\nimpl<'a> Write for Cursor<&'a mut Vec<u8>>\n```\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 353889887,
+      "author": "rfcbot",
+      "created_at": "2017-12-25T20:42:15Z",
+      "updated_at": "2018-01-09T21:07:03Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @BurntSushi\n* [x] @Kimundi\n* [x] @alexcrichton\n* [x] @aturon\n* [x] @dtolnay\n* [x] @sfackler\n\nNo concerns currently listed.\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/RFCBOT.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 356415047,
+      "author": "rfcbot",
+      "created_at": "2018-01-09T21:10:24Z",
+      "updated_at": "2018-01-09T21:10:24Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/46830#issuecomment-353889887). :bell:"
+    },
+    {
+      "id": 356415049,
+      "author": "rfcbot",
+      "created_at": "2018-01-09T21:10:24Z",
+      "updated_at": "2018-01-09T21:10:24Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/46830#issuecomment-353889887). :bell:"
+    }
+  ]
+}

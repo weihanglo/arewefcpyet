@@ -1,0 +1,63 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 2944,
+  "title": "RFC: add the Freeze trait to libcore/libstd",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "mtak-",
+  "created_at": "2020-06-13T01:25:43Z",
+  "closed_at": "2021-02-20T21:40:02Z",
+  "labels": [
+    "A-traits-libstd",
+    "Libs-Tracked",
+    "T-lang",
+    "T-libs-api",
+    "closed",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 714795928,
+      "author": "cramertj",
+      "created_at": "2020-10-22T22:24:27Z",
+      "updated_at": "2020-10-22T22:24:27Z",
+      "body": "The lang team discussed this in our most recent meeting and has a handful of thoughts. For one, we agreed that the name `Freeze` isn't super clear, and for how rare it would be to name, we'd prefer something more descriptive like `NoInteriorMutability`.\n\nHowever, our most significant concern was around backwards compatibility. This RFC proposes to expose a new auto trait which makes it backwards-incompatible to add a field with interior mutability to an existing type which previously had no interior mutability. This proposal would require library authors who may want to add interior mutability in the future to mark their types with `PhantomData<UnsafeCell<()>>`. The RFC further addresses this restriction in two places:\n\nUnder [\"drawbacks\"](https://github.com/mtak-/rfcs/blob/freeze/text/0000-freeze.md#drawbacks):\n> Crate owners have to now commit to an interior mutability story, or risk breaking changes in the future.\"\n\nUnder [\"rationale and alternatives\"](https://github.com/mtak-/rfcs/blob/freeze/text/0000-freeze.md#rationale-and-alternatives):\n> Crate owners who incidentally have Freeze types in their API, and wish to add in interior mutability at a later date, can do so by simply adding any pointer based indirection (e.g. Box) to any parts of their type which may be modified through an immutable reference to avoid breaking changes. Moreover, adding interior mutability is often already a breaking change. UnsafeCell<T> is not Sync nor RefUnwindSafe, and is invariant over T.\n\nThe team felt hesitant about the idea of adding yet another backwards compatibility footgun to library authors. Adding new types with interior mutability to a structure is a common operation, and requiring library authors to stick `UnsafeCell<PhantomData<()>>` everywhere or add runtime penalties via `Box` feels more burdensome than is justified in order to unblock the relatively more niche use-case this RFC enables.\n\nPersonally, I think the best way forward here would be to start with an external crate which offers such a trait, implements it for common types, an unsafe wrapper type, and perhaps includes a `derive` macro. This is less ergonomic and possibly more error-prone than the auto-trait solution proposed by this RFC, but I believe it is the correct trade-off in this case. With that in mind:\n\n@rfcbot fcp close"
+    },
+    {
+      "id": 714795934,
+      "author": "rfcbot",
+      "created_at": "2020-10-22T22:24:28Z",
+      "updated_at": "2021-02-10T21:39:23Z",
+      "body": "Team member @cramertj has proposed to close this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @BurntSushi\n* [x] @KodrAus\n* [x] @cramertj\n* [x] @dtolnay\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @pnkfelix\n* [x] @scottmcm\n* [x] @sfackler\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 717544780,
+      "author": "dtolnay",
+      "created_at": "2020-10-27T21:15:59Z",
+      "updated_at": "2020-10-27T21:15:59Z",
+      "body": "@rfcbot reviewed\n\nIf this RFC is reopened in the future, I would want it to discuss PhantomData in more detail. Specifically: PhantomData\\<T\\> has impl Send if T is Send, impl Sync if T is Sync, impl Unpin if T is Unpin, impl UnwindSafe if T is UnwindSafe. But, libcore's current Freeze trait has an impl for PhantomData\\<T\\> regardless of whether T is Freeze. Before stabilizing we'd want to evaluate the rationale of that."
+    },
+    {
+      "id": 720486749,
+      "author": "nikomatsakis",
+      "created_at": "2020-11-02T13:55:43Z",
+      "updated_at": "2020-11-02T13:55:43Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 777054136,
+      "author": "rfcbot",
+      "created_at": "2021-02-10T21:39:39Z",
+      "updated_at": "2021-02-10T21:39:39Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/2944#issuecomment-714795934). :bell:"
+    },
+    {
+      "id": 782753507,
+      "author": "rfcbot",
+      "created_at": "2021-02-20T21:40:01Z",
+      "updated_at": "2021-02-20T21:40:01Z",
+      "body": "The final comment period, with a disposition to **close**, as per the [review above](https://github.com/rust-lang/rfcs/pull/2944#issuecomment-714795934), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC is now closed."
+    }
+  ]
+}

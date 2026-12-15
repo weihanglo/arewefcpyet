@@ -1,0 +1,38 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 68761,
+  "title": "Impl From between Option<NonZeroInt> <-> Int",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "Riey",
+  "created_at": "2020-02-02T07:40:39Z",
+  "closed_at": "2020-02-29T00:59:24Z",
+  "labels": [
+    "S-waiting-on-review",
+    "T-libs-api",
+    "needs-fcp"
+  ],
+  "comments": [
+    {
+      "id": 590108590,
+      "author": "sfackler",
+      "created_at": "2020-02-23T19:50:41Z",
+      "updated_at": "2020-02-23T19:50:41Z",
+      "body": "@rfcbot fcp merge"
+    },
+    {
+      "id": 590108594,
+      "author": "rfcbot",
+      "created_at": "2020-02-23T19:50:42Z",
+      "updated_at": "2020-02-23T20:59:46Z",
+      "body": "Team member @sfackler has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Amanieu\n* [ ] @KodrAus\n* [ ] @SimonSapin\n* [x] @dtolnay\n* [x] @sfackler\n* [ ] @withoutboats\n\nConcerns:\n\n* too-much-magic (https://github.com/rust-lang/rust/pull/68761#issuecomment-590115404)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 590115404,
+      "author": "Amanieu",
+      "created_at": "2020-02-23T20:59:43Z",
+      "updated_at": "2020-02-23T20:59:43Z",
+      "body": "I'm a bit concerned by the `Option<NonZeroInt>` to `Int` conversion, it feels a bit too implicit in that it picks 0 as the default value for a `None`. I feel that this might become a potential footgun because `None` might mean something completely different than just 0 (for example \"value is missing\") and the `impl Into` conversion would silently hide this.\n\n@rfcbot concern too-much-magic\n\nI don't have any objection for the `Int` to `Option<NonZero>` conversion though."
+    }
+  ]
+}

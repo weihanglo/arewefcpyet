@@ -1,0 +1,71 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 80527,
+  "title": "Make rustdoc lints a tool lint instead of built-in",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "jyn514",
+  "created_at": "2020-12-30T19:26:44Z",
+  "closed_at": "2021-03-04T14:00:50Z",
+  "labels": [
+    "A-lints",
+    "S-waiting-on-bors",
+    "T-lang",
+    "T-rustdoc",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "needs-fcp",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 761934249,
+      "author": "jyn514",
+      "created_at": "2021-01-18T02:11:13Z",
+      "updated_at": "2021-01-23T19:45:10Z",
+      "body": "@rfcbot fcp merge\n\nThis changes the following lints to have a `rustdoc::` prefix:\n\n- broken_intra_doc_links\n- private_intra_doc_links\n- missing_doc_code_examples\n- missing_crate_level_docs\n- private_doc_tests\n- invalid_codeblock_attributes\n- invalid_html_tags\n- non_autolinks\n\nThe old names warn about changing to use `rustdoc::`. They still have an effect when running rustdoc, but, as previously, have no effect when running rustc directly.\n\n## Potential alternatives\n\n- Don't ever change the names. However, several compiler team members have expressed dissatisfaction with the status quo, and I personally think that having a `rustdoc::` prefix makes it more clear that the lint will only appear when running rustdoc, not the compiler directly."
+    },
+    {
+      "id": 761934254,
+      "author": "rfcbot",
+      "created_at": "2021-01-18T02:11:13Z",
+      "updated_at": "2021-02-15T20:18:00Z",
+      "body": "Team member @jyn514 has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @GuillaumeGomez\n* [x] @Manishearth\n* [x] @cramertj\n* [x] @joshtriplett\n* [x] @jyn514\n* [x] @nikomatsakis\n* [ ] @ollie27\n* [ ] @pnkfelix\n* [x] @scottmcm\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 761957649,
+      "author": "scottmcm",
+      "created_at": "2021-01-18T03:34:42Z",
+      "updated_at": "2021-01-18T03:34:42Z",
+      "body": "Makes sense to have the rustdoc lints be scoped to `rustdoc::`, like the clippy ones are scoped now.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 766175162,
+      "author": "joshtriplett",
+      "created_at": "2021-01-23T20:35:37Z",
+      "updated_at": "2021-01-23T20:35:37Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 779430190,
+      "author": "nikomatsakis",
+      "created_at": "2021-02-15T20:17:48Z",
+      "updated_at": "2021-02-15T20:17:48Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 779430377,
+      "author": "rfcbot",
+      "created_at": "2021-02-15T20:18:18Z",
+      "updated_at": "2021-02-15T20:18:18Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/80527#issuecomment-761934254). :bell:"
+    },
+    {
+      "id": 786174450,
+      "author": "rfcbot",
+      "created_at": "2021-02-25T20:18:18Z",
+      "updated_at": "2021-02-25T20:18:18Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/80527#issuecomment-761934254), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

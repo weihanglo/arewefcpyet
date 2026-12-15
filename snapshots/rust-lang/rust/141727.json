@@ -1,0 +1,120 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 141727,
+  "title": "Tracking Issue for NUL-terminated file names with `#[track_caller]`",
+  "kind": "issue",
+  "state": "closed",
+  "author": "Darksonn",
+  "created_at": "2025-05-29T09:38:16Z",
+  "closed_at": "2025-09-21T07:50:41Z",
+  "labels": [
+    "A-panic",
+    "A-rust-for-linux",
+    "C-tracking-issue",
+    "I-lang-radar",
+    "P-lang-drag-1",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 3201327815,
+      "author": "joshtriplett",
+      "created_at": "2025-08-19T15:58:38Z",
+      "updated_at": "2025-08-19T15:58:38Z",
+      "body": "@rfcbot merge"
+    },
+    {
+      "id": 3201327942,
+      "author": "rfcbot",
+      "created_at": "2025-08-19T15:58:41Z",
+      "updated_at": "2025-08-20T13:52:20Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [x] @m-ou-se\n* [ ] @the8472\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3206449830,
+      "author": "rfcbot",
+      "created_at": "2025-08-20T13:54:06Z",
+      "updated_at": "2025-08-20T13:54:06Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/141727#issuecomment-3201327942). :bell:"
+    },
+    {
+      "id": 3228015758,
+      "author": "Amanieu",
+      "created_at": "2025-08-27T12:30:10Z",
+      "updated_at": "2025-08-27T12:30:10Z",
+      "body": "We discussed this in the @rust-lang/libs-api meeting and while people didn't feel too strongly about it, `file_as_c_str` is a better match for our existing naming conventions. Restarting the FCP for `file_as_c_str`.\n\n@rfcbot cancel\n\n> I think it's worth considering relaxing the lifetime from\n\nThis has already been done on master."
+    },
+    {
+      "id": 3228015885,
+      "author": "rust-rfcbot",
+      "created_at": "2025-08-27T12:30:13Z",
+      "updated_at": "2025-08-27T12:30:13Z",
+      "body": "@Amanieu proposal cancelled."
+    },
+    {
+      "id": 3228016226,
+      "author": "Amanieu",
+      "created_at": "2025-08-27T12:30:17Z",
+      "updated_at": "2025-08-27T12:30:17Z",
+      "body": "@rfcbot merge"
+    },
+    {
+      "id": 3228016708,
+      "author": "rust-rfcbot",
+      "created_at": "2025-08-27T12:30:26Z",
+      "updated_at": "2025-08-27T15:33:28Z",
+      "body": "Team member @Amanieu has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [ ] @dtolnay\n* [x] @joshtriplett\n* [ ] @m-ou-se\n* [x] @nikomatsakis\n* [ ] @scottmcm\n* [ ] @the8472\n* [ ] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3228700062,
+      "author": "nikomatsakis",
+      "created_at": "2025-08-27T15:33:21Z",
+      "updated_at": "2025-08-27T15:33:21Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 3228703856,
+      "author": "joshtriplett",
+      "created_at": "2025-08-27T15:34:29Z",
+      "updated_at": "2025-08-27T15:34:29Z",
+      "body": "Removing lang from this FCP, as we did the previous time; lang isn't gating.\n\n@rfcbot cancel"
+    },
+    {
+      "id": 3228703978,
+      "author": "rust-rfcbot",
+      "created_at": "2025-08-27T15:34:31Z",
+      "updated_at": "2025-08-27T15:34:31Z",
+      "body": "@joshtriplett proposal cancelled."
+    },
+    {
+      "id": 3228704189,
+      "author": "joshtriplett",
+      "created_at": "2025-08-27T15:34:35Z",
+      "updated_at": "2025-08-27T15:34:35Z",
+      "body": "@rfcbot merge"
+    },
+    {
+      "id": 3228704636,
+      "author": "rust-rfcbot",
+      "created_at": "2025-08-27T15:34:42Z",
+      "updated_at": "2025-09-08T10:41:07Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [ ] @dtolnay\n* [x] @joshtriplett\n* [x] @m-ou-se\n* [ ] @the8472\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3265710816,
+      "author": "rust-rfcbot",
+      "created_at": "2025-09-08T10:46:06Z",
+      "updated_at": "2025-09-08T10:46:06Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/141727#issuecomment-3228704636). :bell:"
+    },
+    {
+      "id": 3306785179,
+      "author": "rust-rfcbot",
+      "created_at": "2025-09-18T10:50:46Z",
+      "updated_at": "2025-09-18T10:50:46Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/141727#issuecomment-3228704636), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

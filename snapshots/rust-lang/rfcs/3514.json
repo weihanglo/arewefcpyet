@@ -1,0 +1,53 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 3514,
+  "title": "add float semantics RFC",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "RalfJung",
+  "created_at": "2023-10-14T07:52:34Z",
+  "closed_at": "2024-07-27T21:24:08Z",
+  "labels": [
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 1778348966,
+      "author": "tmandry",
+      "created_at": "2023-10-25T01:49:40Z",
+      "updated_at": "2023-10-25T01:49:40Z",
+      "body": "It seems like this RFC just documents current behavior while leaving open the possibility of supporting alternative floating-point environments in the future. It doesn't close doors to doing that, other than saying that we should be able to run optimizations on Rust code _today_ that assume the default floating point environment.\n\nI like that there was an effort to document LLVM's behavior ahead of this. The resulting specification seems like a good mix of pragmatism while guaranteeing what we can.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 1778348989,
+      "author": "rfcbot",
+      "created_at": "2023-10-25T01:49:41Z",
+      "updated_at": "2024-07-17T17:42:57Z",
+      "body": "Team member @tmandry has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @pnkfelix\n* [x] @scottmcm\n* [x] @tmandry\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2233850643,
+      "author": "nikomatsakis",
+      "created_at": "2024-07-17T17:39:54Z",
+      "updated_at": "2024-07-17T17:39:54Z",
+      "body": "@rfcbot reviewed\n\nThis is a complex space, big thanks to @RalfJung for laying it out so clearly."
+    },
+    {
+      "id": 2233850823,
+      "author": "rfcbot",
+      "created_at": "2024-07-17T17:40:00Z",
+      "updated_at": "2024-07-17T17:40:00Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3514#issuecomment-1778348989). :bell:"
+    },
+    {
+      "id": 2254210160,
+      "author": "rfcbot",
+      "created_at": "2024-07-27T17:40:24Z",
+      "updated_at": "2024-07-27T17:40:24Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3514#issuecomment-1778348989), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

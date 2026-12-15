@@ -1,0 +1,49 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 163315,
+  "title": "s390x: replace -Ctarget-feature=+backchain with -Cforce-frame-pointers",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "fneddy",
+  "created_at": "2026-09-25T09:52:35Z",
+  "closed_at": "2026-11-22T23:52:19Z",
+  "labels": [
+    "A-LLVM",
+    "S-waiting-on-bors",
+    "T-compiler",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "perf-regression",
+    "perf-regression-triaged"
+  ],
+  "comments": [
+    {
+      "id": 6195791724,
+      "author": "RalfJung",
+      "created_at": "2026-10-15T15:28:46Z",
+      "updated_at": "2026-10-15T15:28:46Z",
+      "body": "@rfcbot merge compiler\nThis changes the behavior of `-Cforce-frame-pointers` on s390x to mean \"enable 'backchain'\". See the PR description and https://github.com/rust-lang/compiler-team/issues/1027 for context."
+    },
+    {
+      "id": 6195793268,
+      "author": "rust-rfcbot",
+      "created_at": "2026-10-15T15:28:51Z",
+      "updated_at": "2026-11-08T03:16:36Z",
+      "body": "@RalfJung has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Mark-Simulacrum\n* [x] @TaKO8Ki\n* [ ] @davidtwco\n* [x] @estebank\n* [x] @jdonszelmann\n* [x] @jieyouxu\n* [x] @nnethercote\n* [x] @oli-obk\n* [x] @petrochenkov\n* [x] @spastorino\n* [x] @wesleywiser\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 6646840393,
+      "author": "rust-rfcbot",
+      "created_at": "2026-11-05T01:12:48Z",
+      "updated_at": "2026-11-05T01:12:48Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/163315#issuecomment-6195793268). :bell:"
+    },
+    {
+      "id": 6887372787,
+      "author": "rust-rfcbot",
+      "created_at": "2026-11-15T01:34:40Z",
+      "updated_at": "2026-11-15T01:34:40Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/163315#issuecomment-6195793268), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

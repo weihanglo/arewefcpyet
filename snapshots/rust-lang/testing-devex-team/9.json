@@ -1,0 +1,74 @@
+{
+  "repo": "rust-lang/testing-devex-team",
+  "number": 9,
+  "title": "Export machine-readable test results to a file",
+  "kind": "issue",
+  "state": "closed",
+  "author": "aspotashev",
+  "created_at": "2024-07-03T10:24:31Z",
+  "closed_at": "2025-01-27T08:30:25Z",
+  "labels": [
+    "T-testing-devex",
+    "disposition-close",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 2460290443,
+      "author": "epage",
+      "created_at": "2024-11-06T16:49:04Z",
+      "updated_at": "2024-11-06T16:49:18Z",
+      "body": "We talked about this in yesterday's T-testing-devex meeting.  We did not have everyone so I'm going to attempt an FCP to get confirmation from the team on our proposal.\n\n@rfcbot fcp close\n\nWe propose that, instead of changing `--logfile`, we deprecate it.  We would post a PR that would mark it as deprecated in the help and print out a warning on use (maybe gated by `--format pretty` or something).\n\nThe proposal lists two reasons for changing the behavior of `--logfile`\n\n(1) Bazel can't programmatically process stdout.  This seems like a limitation in Bazel and we recommend focusing on that.  If we look at the wider Rust ecosystem, Rustc and Cargo don't support any such mechanism and the Cargo team rejected having one.  Expecting this in libtest when its not supported elsewhere seems too specialized.\n\n(2) Tests that leak out non-programmatic output that intermixes with programmatic output.  We acknowledge this is a problem to be evaluated but we need to make sure we are stepping back and gathering requirements, rather than assuming `--logfile` will fit the needs.\n\nIndependent of the motive, regarding using or changing  `--logfile`\n\n(1) Most ways to do it would be a breaking change, like if we respect any stable `--format`.  As suggested above, we could specialize this to new `--format` values but that would be confusing for some values to apply but not others.\n\n(2) Other ways of solving this add new features to lib`test` when we are instead wanting to limit the feature set it has to minimize the compatibility surface that has to be maintained and the burden it would put on third party harnesses which are a focus area.  Examples include `--format compact` or a `--log-format` flag\n\n(3) The existence of `--logfile` dates back quite a ways (https://github.com/rust-lang/rust/commit/5cc050b265509c19717e11e12dd785d8c73f5b11, https://github.com/rust-lang/rust/pull/2127) and the history gives the impression this more of slipped through rather than being an intended feature (see also https://github.com/rust-lang/rust/pull/82350#discussion_r579732071).  Deprecation would better match to how it has been treated.  Deprecation would also further reduce the burden on third party harnesses"
+    },
+    {
+      "id": 2460291022,
+      "author": "rfcbot",
+      "created_at": "2024-11-06T16:49:16Z",
+      "updated_at": "2024-11-06T16:50:22Z",
+      "body": "Team member @epage has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Muscraft\n* [ ] @calebcartwright\n* [x] @epage\n* [ ] @thomcc\n* [ ] @weihanglo\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2460292282,
+      "author": "epage",
+      "created_at": "2024-11-06T16:49:51Z",
+      "updated_at": "2024-11-06T16:50:26Z",
+      "body": "@rfcbot fcp cancel"
+    },
+    {
+      "id": 2460292354,
+      "author": "rfcbot",
+      "created_at": "2024-11-06T16:49:53Z",
+      "updated_at": "2024-11-06T16:50:29Z",
+      "body": "@epage proposal cancelled."
+    },
+    {
+      "id": 2460292911,
+      "author": "epage",
+      "created_at": "2024-11-06T16:50:08Z",
+      "updated_at": "2024-11-06T16:50:08Z",
+      "body": "@rfcbot fcp close"
+    },
+    {
+      "id": 2460295074,
+      "author": "rfcbot",
+      "created_at": "2024-11-06T16:51:04Z",
+      "updated_at": "2024-11-19T22:01:57Z",
+      "body": "Team member @epage has proposed to close this. The next step is review by the rest of the tagged team members:\n\n* [x] @Muscraft\n* [x] @calebcartwright\n* [x] @epage\n* [ ] @thomcc\n* [x] @weihanglo\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2486745166,
+      "author": "rfcbot",
+      "created_at": "2024-11-19T21:01:49Z",
+      "updated_at": "2024-11-19T21:01:49Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/testing-devex-team/issues/9#issuecomment--1834672222). :bell:"
+    },
+    {
+      "id": 2508665902,
+      "author": "rfcbot",
+      "created_at": "2024-11-29T21:08:23Z",
+      "updated_at": "2024-11-29T21:08:23Z",
+      "body": "The final comment period, with a disposition to **close**, as per the [review above](https://github.com/rust-lang/testing-devex-team/issues/9#issuecomment--1834672222), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

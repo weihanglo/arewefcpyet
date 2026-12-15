@@ -1,0 +1,63 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 146098,
+  "title": "Temporary lifetime extension for blocks",
+  "kind": "pull_request",
+  "state": "open",
+  "author": "dianne",
+  "created_at": "2025-09-01T17:32:34Z",
+  "closed_at": null,
+  "labels": [
+    "I-lang-radar",
+    "S-blocked",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "needs-fcp",
+    "perf-regression"
+  ],
+  "comments": [
+    {
+      "id": 3382072449,
+      "author": "traviscross",
+      "created_at": "2025-10-08T15:20:17Z",
+      "updated_at": "2025-10-08T15:20:17Z",
+      "body": "The crater run results seem to be nearly the best we could expect, so, I propose, let's do this.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 3382072843,
+      "author": "rust-rfcbot",
+      "created_at": "2025-10-08T15:20:23Z",
+      "updated_at": "2025-10-08T15:22:31Z",
+      "body": "Team member @traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @scottmcm\n* [ ] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3382075461,
+      "author": "joshtriplett",
+      "created_at": "2025-10-08T15:20:54Z",
+      "updated_at": "2025-10-08T15:20:54Z",
+      "body": "@rfcbot reviewed\n\nCould someone report that non-determinism issue to `purse`, mentioning that it causes spurious test failures and we're observing them in crater?"
+    },
+    {
+      "id": 3382083598,
+      "author": "nikomatsakis",
+      "created_at": "2025-10-08T15:22:27Z",
+      "updated_at": "2025-10-08T15:22:27Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 3382084084,
+      "author": "rust-rfcbot",
+      "created_at": "2025-10-08T15:22:34Z",
+      "updated_at": "2025-10-08T15:22:34Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/146098#issuecomment-3382072843). :bell:"
+    },
+    {
+      "id": 3418577658,
+      "author": "rust-rfcbot",
+      "created_at": "2025-10-18T15:23:33Z",
+      "updated_at": "2025-10-18T15:23:33Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/146098#issuecomment-3382072843), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 111544,
+  "title": "Tracking Issue for os_str_bytes",
+  "kind": "issue",
+  "state": "closed",
+  "author": "epage",
+  "created_at": "2023-05-13T20:21:46Z",
+  "closed_at": "2023-09-02T08:25:47Z",
+  "labels": [
+    "C-tracking-issue",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1672144696,
+      "author": "Amanieu",
+      "created_at": "2023-08-09T21:02:12Z",
+      "updated_at": "2023-08-09T21:02:12Z",
+      "body": "We discussed this in the libs-api meeting yesterday. We prefer the `as_encoded_bytes` name since `as_os_str_bytes` is confusing (it's not clear what `os_str` means in this context, it's already a method on `OsStr`). `encoded` will at least encourage people to read the documentation of this method to find out what the encoding is.\n\nWe're also happy to stabilize this along with the name change.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 1672144724,
+      "author": "rfcbot",
+      "created_at": "2023-08-09T21:02:14Z",
+      "updated_at": "2023-08-22T13:23:06Z",
+      "body": "Team member @Amanieu has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [ ] @m-ou-se\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1688184205,
+      "author": "rfcbot",
+      "created_at": "2023-08-22T13:24:47Z",
+      "updated_at": "2023-08-22T13:24:47Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/111544#issuecomment-1672144724). :bell:"
+    },
+    {
+      "id": 1702752160,
+      "author": "rfcbot",
+      "created_at": "2023-09-01T13:29:14Z",
+      "updated_at": "2023-09-01T13:29:14Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/111544#issuecomment-1672144724), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

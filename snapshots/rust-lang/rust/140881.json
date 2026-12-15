@@ -1,0 +1,47 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 140881,
+  "title": "Tracking Issue for duration_constructors_lite",
+  "kind": "issue",
+  "state": "closed",
+  "author": "Dietr1ch",
+  "created_at": "2025-05-10T00:27:52Z",
+  "closed_at": "2025-08-10T17:43:38Z",
+  "labels": [
+    "C-tracking-issue",
+    "S-tracking-unimplemented",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 2876931967,
+      "author": "BurntSushi",
+      "created_at": "2025-05-13T15:13:44Z",
+      "updated_at": "2025-05-13T15:16:03Z",
+      "body": "@rfcbot fcp merge\n\nThis feature is new, but they represent a less controversial subset of `duration_constructors` (from #120301) that has been on nightly for quite some time. These routines allow constructing durations from hours or minutes, where as #120301 allows the same but from days or weeks.\n\nOne concern that has been raised about the hour/minute constructors is that of leap seconds (since some minutes have 61 seconds and in theory some minutes could have 59 seconds, although a negative leap second has never occurred). In my experience, there is no widespread practice for interpreting an hour as anything different from 60 minutes and interpreting a minute as anything different from 60 seconds, despite the presence of leap seconds. Moreover, our `SystemTime` type already ignores leap seconds.\n\nAs for why these were split out of `duration_constructors`, see #120301 for a fair bit of discussion."
+    },
+    {
+      "id": 2876933056,
+      "author": "rfcbot",
+      "created_at": "2025-05-13T15:14:06Z",
+      "updated_at": "2025-06-25T17:21:42Z",
+      "body": "Team member @BurntSushi has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [ ] @m-ou-se\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3005583399,
+      "author": "rfcbot",
+      "created_at": "2025-06-25T17:22:39Z",
+      "updated_at": "2025-06-25T17:22:39Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/140881#issuecomment-2876933056). :bell:"
+    },
+    {
+      "id": 3039452261,
+      "author": "rfcbot",
+      "created_at": "2025-07-05T17:27:58Z",
+      "updated_at": "2025-07-05T17:27:58Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/140881#issuecomment-2876933056), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

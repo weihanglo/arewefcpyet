@@ -1,0 +1,70 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 156379,
+  "title": "lint on `core::ffi::c_void` as a return type",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "euclio",
+  "created_at": "2026-05-10T02:24:27Z",
+  "closed_at": "2026-07-01T03:04:02Z",
+  "labels": [
+    "I-lang-radar",
+    "S-waiting-on-bors",
+    "T-compiler",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 4442489499,
+      "author": "joshtriplett",
+      "created_at": "2026-05-13T15:14:07Z",
+      "updated_at": "2026-05-13T15:14:07Z",
+      "body": "Looks reasonable. We'd like to start with warn at first, and ramp up to deny after a couple of releases.\n\n@rfcbot merge lang"
+    },
+    {
+      "id": 4442489879,
+      "author": "rust-rfcbot",
+      "created_at": "2026-05-13T15:14:09Z",
+      "updated_at": "2026-06-28T20:59:34Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [x] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 4442496841,
+      "author": "traviscross",
+      "created_at": "2026-05-13T15:14:59Z",
+      "updated_at": "2026-05-13T15:14:59Z",
+      "body": "Thanks @euclio.\n\n@rfcbot reviewed\n"
+    },
+    {
+      "id": 4442508519,
+      "author": "tmandry",
+      "created_at": "2026-05-13T15:16:23Z",
+      "updated_at": "2026-05-13T15:16:23Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 4442512928,
+      "author": "rust-rfcbot",
+      "created_at": "2026-05-13T15:16:49Z",
+      "updated_at": "2026-05-13T15:16:49Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/156379#issuecomment-4442489879). :bell:"
+    },
+    {
+      "id": 4442534651,
+      "author": "nikomatsakis",
+      "created_at": "2026-05-13T15:19:20Z",
+      "updated_at": "2026-05-13T15:19:20Z",
+      "body": "@rfcbot reviewed\n\nI agreed with @steffahn in the meeting that the wording would be improved by emphasizing \"c_void return types are not the correct way to translate a `void c()` function, use `()`.\""
+    },
+    {
+      "id": 4525784226,
+      "author": "rust-rfcbot",
+      "created_at": "2026-05-23T15:19:05Z",
+      "updated_at": "2026-05-23T15:19:05Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/156379#issuecomment-4442489879), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 13051,
+  "title": "Add `target=\"host\"` meaning the current host",
+  "kind": "issue",
+  "state": "closed",
+  "author": "kpreid",
+  "created_at": "2023-11-26T21:59:57Z",
+  "closed_at": "2025-10-10T20:07:07Z",
+  "labels": [
+    "A-configuration",
+    "A-cross-compiling",
+    "C-feature-request",
+    "E-easy",
+    "S-accepted",
+    "T-cargo",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 3312929131,
+      "author": "weihanglo",
+      "created_at": "2025-09-19T16:47:35Z",
+      "updated_at": "2025-09-19T17:03:11Z",
+      "body": "While we had dicussed this during a weekly cargo meeting, we should still do a formal FCP before it hits stable (it is on 1.91.0 beta right now).\n\n@rfcbot fcp merge\n\n> The `--target` flag and the `build.target` configuration can now take literal \"host\" string, which will internally be substituted by the host machine's target triple\n\nSee\n* https://github.com/rust-lang/cargo/pull/15838\n* https://github.com/rust-lang/cargo/pull/15986/files#r2363405738"
+    },
+    {
+      "id": 3312988731,
+      "author": "weihanglo",
+      "created_at": "2025-09-19T17:03:27Z",
+      "updated_at": "2025-09-19T17:03:27Z",
+      "body": "@rfcbot fcp merge"
+    },
+    {
+      "id": 3312988872,
+      "author": "rust-rfcbot",
+      "created_at": "2025-09-19T17:03:29Z",
+      "updated_at": "2025-10-08T17:53:07Z",
+      "body": "Team member @weihanglo has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @0xPoe\n* [ ] @Eh2406\n* [x] @Muscraft\n* [x] @arlosi\n* [x] @ehuss\n* [x] @epage\n* [x] @joshtriplett\n* [x] @weihanglo\n\nConcerns:\n\n* ~~target-applies-to-host~~ resolved by https://github.com/rust-lang/cargo/issues/13051#issuecomment-3352454032\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3330655899,
+      "author": "epage",
+      "created_at": "2025-09-24T20:45:50Z",
+      "updated_at": "2025-09-24T20:45:50Z",
+      "body": "@rfcbot concern target-applies-to-host\n\nI recently re-reviwed target-applies-to-host when looking through our PR backlog and two things stick out to me\n- Would we ever want a way to explicitly opt-in to \"build for host\".  In this issue, `--target host` opts-out and we get permanent separate host/target compilation with `build.target`, but if `build.target = \"host\"`, how can I go back to default on the command-line?\n  - In that context, `--target host` sounds more like Cargo's default behavior.  We had mentioned maybe variable substitution.  The thing that helps with is it makes it explicit that we aren't building for the host but we are building using the host.\n- `host-config` sounds like a reasonable idea but that is using `host` to mean \"the host build\" and not \"the host platform\", creating an inconsistency"
+    },
+    {
+      "id": 3352454032,
+      "author": "epage",
+      "created_at": "2025-09-30T14:22:54Z",
+      "updated_at": "2025-09-30T14:22:54Z",
+      "body": "@rfcbot resolve target-applies-to-host"
+    },
+    {
+      "id": 3353347812,
+      "author": "rust-rfcbot",
+      "created_at": "2025-09-30T18:33:00Z",
+      "updated_at": "2025-09-30T18:33:00Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/cargo/issues/13051#issuecomment-3312988872). :bell:"
+    },
+    {
+      "id": 3391764536,
+      "author": "rust-rfcbot",
+      "created_at": "2025-10-10T18:37:20Z",
+      "updated_at": "2025-10-10T18:37:20Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/cargo/issues/13051#issuecomment-3312988872), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

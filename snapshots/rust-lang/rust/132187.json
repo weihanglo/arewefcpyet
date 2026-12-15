@@ -1,0 +1,76 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 132187,
+  "title": "Add Extend impls for tuples of arity 1 through 12",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "shahn",
+  "created_at": "2024-10-26T15:29:45Z",
+  "closed_at": "2024-12-07T12:20:19Z",
+  "labels": [
+    "A-iterators",
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "needs-fcp"
+  ],
+  "comments": [
+    {
+      "id": 2448257404,
+      "author": "dtolnay",
+      "created_at": "2024-10-30T20:02:48Z",
+      "updated_at": "2024-10-30T20:04:30Z",
+      "body": "@rust-lang/libs-api:\n@rfcbot fcp merge\n\nAmong other things, this feature makes `unzip` work for larger (and smaller) tuples.\n\n```diff\n  fn main() {\n      let iter = std::iter::repeat_n(('a', 'b', 'c'), 3);\n-     let (va, (vb, vc)): (Vec<_>, (Vec<_>, Vec<_>)) = iter.map(|(a, b, c)| (a, (b, c))).unzip();\n+     let (va, vb, vc): (Vec<_>, Vec<_>, Vec<_>) = iter.unzip();\n      println!(\"{:?}\\n{:?}\\n{:?}\", va, vb, vc);\n  }\n  ```"
+    },
+    {
+      "id": 2448257905,
+      "author": "rfcbot",
+      "created_at": "2024-10-30T20:03:04Z",
+      "updated_at": "2024-10-30T20:04:35Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Amanieu\n* [ ] @BurntSushi\n* [ ] @cuviper\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [ ] @m-ou-se\n* [ ] @the8472\n* [ ] @thomcc\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2448258519,
+      "author": "dtolnay",
+      "created_at": "2024-10-30T20:03:25Z",
+      "updated_at": "2024-10-30T20:04:41Z",
+      "body": "@rfcbot fcp cancel"
+    },
+    {
+      "id": 2448259103,
+      "author": "rfcbot",
+      "created_at": "2024-10-30T20:03:42Z",
+      "updated_at": "2024-10-30T20:04:50Z",
+      "body": "@dtolnay proposal cancelled."
+    },
+    {
+      "id": 2448260120,
+      "author": "dtolnay",
+      "created_at": "2024-10-30T20:04:17Z",
+      "updated_at": "2024-10-30T20:29:22Z",
+      "body": "@rust-lang/libs-api:\n@rfcbot fcp merge\n\n~~Among other things, this feature makes `unzip` work for larger (and smaller) tuples.~~\nAmong other things, this feature makes `collect_into` (which is still unstable) work for larger tuples.\n\n```diff\n  fn main() {\n      let iter = std::iter::repeat_n(('a', 'b', 'c'), 3);\n\n-     let mut collection = (Vec::new(), (Vec::new(), Vec::new()));\n-     iter.map(|(a, b, c)| (a, (b, c))).collect_into(&mut collection);\n-     let (va, (vb, vc)) = collection;\n+     let mut collections = (Vec::new(), Vec::new(), Vec::new());\n+     iter.collect_into(&mut collections);\n+     let (va, vb, vc) = collections;\n      println!(\"{:?}\\n{:?}\\n{:?}\", va, vb, vc);\n}\n  ```"
+    },
+    {
+      "id": 2448260186,
+      "author": "rfcbot",
+      "created_at": "2024-10-30T20:04:19Z",
+      "updated_at": "2024-11-26T19:05:50Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [ ] @m-ou-se\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2501721249,
+      "author": "rfcbot",
+      "created_at": "2024-11-26T19:07:29Z",
+      "updated_at": "2024-11-26T19:07:29Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/132187#issuecomment--1846707110). :bell:"
+    },
+    {
+      "id": 2523982187,
+      "author": "rfcbot",
+      "created_at": "2024-12-06T19:11:20Z",
+      "updated_at": "2024-12-06T19:11:20Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/132187#issuecomment--1846707110), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

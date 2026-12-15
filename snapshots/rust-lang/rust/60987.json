@@ -1,0 +1,75 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 60987,
+  "title": "Tracking issue for unstable `--json-rendered` flag",
+  "kind": "issue",
+  "state": "closed",
+  "author": "alexcrichton",
+  "created_at": "2019-05-20T22:04:33Z",
+  "closed_at": "2019-07-30T12:26:57Z",
+  "labels": [
+    "A-diagnostics",
+    "B-unstable",
+    "T-compiler",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 509298630,
+      "author": "nikomatsakis",
+      "created_at": "2019-07-08T16:33:19Z",
+      "updated_at": "2019-07-08T16:34:04Z",
+      "body": "@rfcbot fcp merge\n\nI am going to propose that we stabilize @alexcrichton's proposal, where `--color=always` affects the rendering of JSON output:\n\n> If `--color=always` is passed to the compiler and `--error-format=json` is also specified then the rendered field of the JSON blob for error message will embed ANSI color codes.\n\nWe are going however to need:\n\n- [ ] Implementation\n- [ ] Tweaks to the documentation for `--color=always`\n- [ ] Ideally an update to the rustc documentation\n"
+    },
+    {
+      "id": 509298635,
+      "author": "rfcbot",
+      "created_at": "2019-07-08T16:33:19Z",
+      "updated_at": "2019-07-14T11:37:10Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Zoxc\n* [x] @cramertj\n* [ ] @eddyb\n* [ ] @estebank\n* [ ] @michaelwoerister\n* [ ] @nagisa\n* [x] @nikomatsakis\n* [x] @oli-obk\n* [ ] @petrochenkov\n* [ ] @pnkfelix\n* [ ] @varkor\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 509308117,
+      "author": "nikomatsakis",
+      "created_at": "2019-07-08T16:59:54Z",
+      "updated_at": "2019-07-08T16:59:54Z",
+      "body": "@rfcbot fcp cancel\n\nOn second though, I'm going to cancel this proposal because I feel like it is mildly backwards incompatible, since `--color` and JSON output can already be combined."
+    },
+    {
+      "id": 509308123,
+      "author": "rfcbot",
+      "created_at": "2019-07-08T16:59:55Z",
+      "updated_at": "2019-07-08T16:59:55Z",
+      "body": "@nikomatsakis proposal cancelled."
+    },
+    {
+      "id": 509310492,
+      "author": "nikomatsakis",
+      "created_at": "2019-07-08T17:05:53Z",
+      "updated_at": "2019-07-08T17:05:53Z",
+      "body": "@rfcbot fcp merge\n\nInstead I am going to propose the we stabilize @alexcrichton's [original proposal](https://github.com/rust-lang/rust/issues/60987#issuecomment-502228452). \n\nKey points:\n\n- `--json-rendered` is the flag for controlling details of how json output is rendered. It is not expected to be encountered by most users.\n- It accepts a small set of strings initially, as described by @alexcrichton, but may be extended in the future to support a comma separated list. [This could also be used to describe other kinds of JSON output in the future, as @Zoxc describes here.](https://github.com/rust-lang/rust/issues/60419#issuecomment-508217889)\n\nThere was a [short discussion on Zulip][z] between @oli-obk and @Zoxc and I in which we discuss a few mild variations. I would be happy with any of these but I'm going to propose that we go forward with what we have today in the interests of expediency, and because all of these changes seem \"backwards compatible\" or just not especially important. Still, I think if somebody opened a PR for one of the changes below, we could accept that and still stabilize.\n\n- Rename to `--json` instead of `--json-rendered`\n- Possibly tweak initial values to begin with `diagnostic-foo` instead of just `foo` (e.g., `diagnostic-plain` instead of `plain`). This would leave room for future values that are unrelated to diagnostics (e.g., to emit json artifacts of another kind).\n- Error if `--json-rendered` is combined with `--color`.\n\n[z]: https://rust-lang.zulipchat.com/#narrow/stream/131828-t-compiler/topic/json-rendered.20flag"
+    },
+    {
+      "id": 509310499,
+      "author": "rfcbot",
+      "created_at": "2019-07-08T17:05:54Z",
+      "updated_at": "2019-07-17T21:24:38Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Zoxc\n* [x] @cramertj\n* [x] @eddyb\n* [x] @estebank\n* [x] @michaelwoerister\n* [x] @nagisa\n* [x] @nikomatsakis\n* [x] @oli-obk\n* [x] @petrochenkov\n* [x] @pnkfelix\n* [x] @varkor\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 511576932,
+      "author": "rfcbot",
+      "created_at": "2019-07-15T21:28:09Z",
+      "updated_at": "2019-07-15T21:28:09Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/60987#issuecomment-509310499). :bell:"
+    },
+    {
+      "id": 515222809,
+      "author": "rfcbot",
+      "created_at": "2019-07-25T21:33:19Z",
+      "updated_at": "2019-07-25T21:33:19Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/60987#issuecomment-509310499), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

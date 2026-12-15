@@ -1,0 +1,77 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 129103,
+  "title": "Don't warn empty branches unreachable for now",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "Nadrieril",
+  "created_at": "2024-08-14T17:47:47Z",
+  "closed_at": "2024-09-12T01:59:52Z",
+  "labels": [
+    "F-min_exhaustive_patterns",
+    "S-waiting-on-bors",
+    "T-compiler",
+    "T-lang",
+    "beta-accepted",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 2303043793,
+      "author": "joshtriplett",
+      "created_at": "2024-08-21T21:28:24Z",
+      "updated_at": "2024-08-21T21:28:24Z",
+      "body": "Let's see if we have consensus to go ahead with this:\n\n@rfcbot merge"
+    },
+    {
+      "id": 2303043848,
+      "author": "rfcbot",
+      "created_at": "2024-08-21T21:28:26Z",
+      "updated_at": "2024-08-28T19:25:38Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nConcerns:\n\n* ~~split-lint~~ resolved by https://github.com/rust-lang/rust/pull/129103#issuecomment--1990997483\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2303078283,
+      "author": "traviscross",
+      "created_at": "2024-08-21T21:57:25Z",
+      "updated_at": "2024-08-21T21:57:25Z",
+      "body": "CE said:\n\n> I'd prefer if this were implemented as splitting the lint into two as I've mentioned several times before.\n\n@rfcbot concern split-lint\n\nI'd like to see this change done by making `unreachable_patterns` into a lint group and then adding an `impossible_patterns` lint to it that's `allow-by-default` (and fires in all editions) and then make that lint `warn-by-default` in Rust 2024.  This is closer to what we decided earlier [here](https://github.com/rust-lang/rust/issues/129031#issuecomment-2289357551).\n\nThis concern is to confirm that's what we're deciding here, as that's not what this PR implements.\n"
+    },
+    {
+      "id": 2303280897,
+      "author": "tmandry",
+      "created_at": "2024-08-21T23:18:59Z",
+      "updated_at": "2024-08-21T23:20:51Z",
+      "body": "@rfcbot reviewed\n\nI support splitting the lint, or reverting to its old behavior and reintroducing as a separate lint later. I particularly agree with what @compiler-errors said in https://github.com/rust-lang/rust/issues/129031#issuecomment-2289392432:\n\n> I find the unreachable patterns lint to be very high signal towards there being an underlying problem with the code, and impossible patterns to be useful for signaling \"hey, this code is dead\" but not necessarily at the same severity level as the former, especially because we required users to include these dead arms previously.\n\nGoing forward, I would like to separate such cases whenever possible. I think it is tempting to collapse the cases into one because they fit nicely under a succinct description. But the combination of\n\n- aggressive churn (going from enforcing one way to linting against that way) and\n- a different risk profile for churned code\n\nis a clear signal to separate them. (cc #122759)\n\nedit: Changing the default from allow to warn on the new lint in edition 2024 seems like a good rollout strategy; we can always move to warn in all editions later."
+    },
+    {
+      "id": 2303969813,
+      "author": "traviscross",
+      "created_at": "2024-08-22T07:26:57Z",
+      "updated_at": "2024-08-22T07:28:51Z",
+      "body": "> I propose for FCP to remove the linting of empty patterns entirely as a stopgap. (to be precise I mean revert linting to what it was prior to stabilizing min_exhaustuve_patterns).\n> \n> I will amend the PR to do that early next week.\n\nOn the basis of that being clarified...\n\n@rfcbot resolve split-lint\n"
+    },
+    {
+      "id": 2315901051,
+      "author": "rfcbot",
+      "created_at": "2024-08-28T17:27:40Z",
+      "updated_at": "2024-08-28T17:27:40Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/129103#issuecomment--1991923448). :bell:"
+    },
+    {
+      "id": 2315901138,
+      "author": "nikomatsakis",
+      "created_at": "2024-08-28T17:27:42Z",
+      "updated_at": "2024-08-28T17:27:42Z",
+      "body": "@rfcbot reviewed\n\nI agree we should eventually have a lint for this scenario (possibly with a different name), but deferring for now seems user-friendly."
+    },
+    {
+      "id": 2336133084,
+      "author": "rfcbot",
+      "created_at": "2024-09-07T17:28:08Z",
+      "updated_at": "2024-09-07T17:28:08Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/129103#issuecomment--1991923448), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 95098,
+  "title": "impl From<&[T; N]> and From<&mut [T; N]> for Vec<T>",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "shepmaster",
+  "created_at": "2022-03-19T00:34:23Z",
+  "closed_at": "2022-03-28T05:09:52Z",
+  "labels": [
+    "A-slice-vec",
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "needs-fcp"
+  ],
+  "comments": [
+    {
+      "id": 1073073397,
+      "author": "dtolnay",
+      "created_at": "2022-03-19T20:04:44Z",
+      "updated_at": "2022-03-19T20:04:44Z",
+      "body": "@rust-lang/libs-api:\n@rfcbot fcp merge\n\n```rust\nimpl<T: Clone, const N: usize> From<&[T; N]> for Vec<T> {…}\nimpl<T: Clone, const N: usize> From<&mut [T; N]> for Vec<T> {…}\n```\n\nThese are array versions of the already-stable conversions from slice to vec.\n\n```rust\nimpl<T: Clone> From<&[T]> for Vec<T> {…}  // since 1.0.0\nimpl<T: Clone> From<&mut [T]> for Vec<T> {…}  // since 1.19.0\n```\n\nArray support is useful for methods that use `Into<Vec<u8>>`, such as https://doc.rust-lang.org/std/ffi/struct.CString.html#method.new.\n\n```console\nerror[E0277]: the trait bound `Vec<u8>: From<&[u8; 3]>` is not satisfied\n   --> src/main.rs:2:36\n    |\n2   |     let _ = std::ffi::CString::new(b\"+\\xff+\");\n    |             ---------------------- ^^^^^^^^^ the trait `From<&[u8; 3]>` is not implemented for `Vec<u8>`\n    |             |\n    |             required by a bound introduced by this call\n    |\n    = help: the following implementations were found:\n              <Vec<u8> as From<&str>>\n              <Vec<u8> as From<CString>>\n              <Vec<u8> as From<String>>\n              <Vec<T, A> as From<Box<[T], A>>>\n            and 6 others\n    = note: required because of the requirements on the impl of `Into<Vec<u8>>` for `&[u8; 3]`\nnote: required by a bound in `CString::new`\n```"
+    },
+    {
+      "id": 1073073401,
+      "author": "rfcbot",
+      "created_at": "2022-03-19T20:04:45Z",
+      "updated_at": "2022-03-22T13:00:09Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [x] @m-ou-se\n* [x] @yaahc\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1074501870,
+      "author": "rfcbot",
+      "created_at": "2022-03-21T22:57:25Z",
+      "updated_at": "2022-03-21T22:57:25Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/95098#issuecomment-1073073401). :bell:"
+    }
+  ]
+}

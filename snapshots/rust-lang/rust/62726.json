@@ -1,0 +1,49 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 62726,
+  "title": "Tracking issue for io_slice_advance",
+  "kind": "issue",
+  "state": "closed",
+  "author": "Thomasdezeeuw",
+  "created_at": "2019-07-16T17:02:17Z",
+  "closed_at": "2024-07-13T08:24:15Z",
+  "labels": [
+    "A-io",
+    "B-unstable",
+    "C-tracking-issue",
+    "I-libs-radar",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1638109690,
+      "author": "Amanieu",
+      "created_at": "2023-07-17T13:08:57Z",
+      "updated_at": "2023-07-17T13:08:57Z",
+      "body": "This is a generally useful API for working with vectored I/O.\n\n@rfcbot fcp merge\n\n---\n\n> I do have one quick question prior to it stabilizing: do you want to require people to do `if bufs.is_empty()`/`if buf.is_empty()`, or should both methods return booleans, returning `true` if the buffer is non-empty and `false` otherwise? The latter would be make calling code a little easier to follow IMHO, since you can just use it as the `while` condition in most loops:\n\nI think making `advance`/`advance_slices` return a bool would be confusing, it isn't immediately clear from the function name what the return value means. Code is much clearer if it explicitly queries `is_empty` on the slice instead.\n"
+    },
+    {
+      "id": 1638109736,
+      "author": "rfcbot",
+      "created_at": "2023-07-17T13:08:58Z",
+      "updated_at": "2024-07-02T15:10:02Z",
+      "body": "Team member @Amanieu has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [ ] @m-ou-se\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2203486047,
+      "author": "rfcbot",
+      "created_at": "2024-07-02T15:10:35Z",
+      "updated_at": "2024-07-02T15:10:35Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/62726#issuecomment-1638109736). :bell:"
+    },
+    {
+      "id": 2225797494,
+      "author": "rfcbot",
+      "created_at": "2024-07-12T15:10:41Z",
+      "updated_at": "2024-07-12T15:10:41Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/62726#issuecomment-1638109736), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

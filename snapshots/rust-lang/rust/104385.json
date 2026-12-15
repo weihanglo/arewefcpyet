@@ -1,0 +1,107 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 104385,
+  "title": "Raise minimum supported Apple OS versions",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "BlackHoleFox",
+  "created_at": "2022-11-14T00:18:58Z",
+  "closed_at": "2023-09-24T04:23:01Z",
+  "labels": [
+    "A-meta",
+    "A-testsuite",
+    "A-thread",
+    "O-ios",
+    "O-macos",
+    "O-unix",
+    "S-waiting-on-bors",
+    "T-bootstrap",
+    "T-compiler",
+    "T-infra",
+    "T-libs",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "needs-fcp",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 1313325578,
+      "author": "petrochenkov",
+      "created_at": "2022-11-14T09:02:48Z",
+      "updated_at": "2022-11-14T09:02:48Z",
+      "body": "@rfcbot fcp merge"
+    },
+    {
+      "id": 1313325638,
+      "author": "rfcbot",
+      "created_at": "2022-11-14T09:02:51Z",
+      "updated_at": "2023-08-21T16:31:46Z",
+      "body": "Team member @petrochenkov has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Aaron1011\n* [x] @Amanieu\n* [ ] @Mark-Simulacrum\n* [ ] @aidanhs\n* [x] @cjgillot\n* [x] @cuviper\n* [x] @davidtwco\n* [x] @eddyb\n* [x] @estebank\n* [x] @jdno\n* [x] @joshtriplett\n* [x] @jyn514\n* [ ] @kennytm\n* [x] @lcnr\n* [x] @m-ou-se\n* [x] @matthewjasper\n* [x] @michaelwoerister\n* [x] @nagisa\n* [ ] @nikomatsakis\n* [x] @oli-obk\n* [x] @petrochenkov\n* [x] @pietroalbini\n* [x] @pnkfelix\n* [ ] @rylev\n* [ ] @shepmaster\n* [x] @the8472\n* [x] @wesleywiser\n* [x] @yaahc\n\nConcerns:\n\n* needs-blog-post (https://github.com/rust-lang/rust/pull/104385#issuecomment-1313695003)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1313695003,
+      "author": "Mark-Simulacrum",
+      "created_at": "2022-11-14T13:22:40Z",
+      "updated_at": "2022-11-14T13:22:40Z",
+      "body": "The relevant MCP has some discussion of not matching Swift's support for macOS 10.9+, but it doesn't have discussion of Python 3 and Julia both supporting that same level. Can we have more discussion of the differences in Rust's story vs. those languages? Is there something that's uniquely hard about what we're doing, or want to do, that makes keeping support for longer more difficult? It seems to me that Julia at least should be in a relatively similar position to our standard library.\n\nLooking at the MCP, it seems like we're justifying the increase for iOS due to usage statistics -- I'd be curious to see similar statistics for macOS. My own sense is that people much more readily update to new iOS versions (and new phone hardware in general) in comparison to the macOS market, which can be retained for much longer.\n\nNot raising a concern here yet, but I personally don't think we ought to be moving the version up for macOS without a clearer story around what Python 3 and Julia are doing in this space. I think this for me is mostly about looking forward to the *next* bump -- it seems fairly clear we'll be able to write a similar list of desired APIs for some future macOS version (or, say, because we want to drop x86_64 macOS support) -- I think something stronger than just a set of desired APIs would be good.\n\n---\n\nI think we should also see a post like https://blog.rust-lang.org/2022/08/01/Increasing-glibc-kernel-requirements.html for this to pre-announce the change.\n\n@rfcbot concern needs-blog-post"
+    },
+    {
+      "id": 1686655015,
+      "author": "pnkfelix",
+      "created_at": "2023-08-21T16:33:06Z",
+      "updated_at": "2023-08-21T16:33:06Z",
+      "body": "@rfcbot fcp cancel\n\nwe should reattempt a fresh fcp against a more narrowly tagged PR"
+    },
+    {
+      "id": 1686655050,
+      "author": "rfcbot",
+      "created_at": "2023-08-21T16:33:08Z",
+      "updated_at": "2023-08-21T16:33:08Z",
+      "body": "@pnkfelix proposal cancelled."
+    },
+    {
+      "id": 1686657193,
+      "author": "compiler-errors",
+      "created_at": "2023-08-21T16:34:41Z",
+      "updated_at": "2023-08-21T16:34:41Z",
+      "body": "@rfcbot fcp merge"
+    },
+    {
+      "id": 1686657259,
+      "author": "rfcbot",
+      "created_at": "2023-08-21T16:34:43Z",
+      "updated_at": "2023-09-08T18:36:24Z",
+      "body": "Team member @compiler-errors has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Aaron1011\n* [x] @Amanieu\n* [x] @cjgillot\n* [x] @compiler-errors\n* [x] @cuviper\n* [x] @davidtwco\n* [x] @eddyb\n* [x] @estebank\n* [x] @jackh726\n* [x] @joshtriplett\n* [x] @lcnr\n* [x] @m-ou-se\n* [x] @matthewjasper\n* [x] @michaelwoerister\n* [x] @nagisa\n* [x] @oli-obk\n* [x] @petrochenkov\n* [x] @pnkfelix\n* [x] @the8472\n* [x] @thomcc\n* [x] @wesleywiser\n\nConcerns:\n\n* ~~needs-blog-post~~ resolved by https://github.com/rust-lang/rust/pull/104385#issuecomment-1712077676\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1686660557,
+      "author": "compiler-errors",
+      "created_at": "2023-08-21T16:36:41Z",
+      "updated_at": "2023-08-21T16:36:41Z",
+      "body": "https://github.com/rust-lang/rust/pull/104385#issuecomment-1313695003\n\n@rfcbot concern needs-blog-post"
+    },
+    {
+      "id": 1712077676,
+      "author": "compiler-errors",
+      "created_at": "2023-09-08T18:35:56Z",
+      "updated_at": "2023-09-08T18:37:43Z",
+      "body": "@rfcbot resolve needs-blog-post\n\nResolving concern because PR is up, and will likely not need much revision to land."
+    },
+    {
+      "id": 1712078177,
+      "author": "rfcbot",
+      "created_at": "2023-09-08T18:36:27Z",
+      "updated_at": "2023-09-08T18:36:27Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/104385#issuecomment-1686657259). :bell:"
+    },
+    {
+      "id": 1724168183,
+      "author": "rfcbot",
+      "created_at": "2023-09-18T18:38:20Z",
+      "updated_at": "2023-09-18T18:38:20Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/104385#issuecomment-1686657259), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

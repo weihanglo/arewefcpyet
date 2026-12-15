@@ -1,0 +1,47 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 61884,
+  "title": "Stablize Euclidean Modulo (feature euclidean_division)",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "crlf0710",
+  "created_at": "2019-06-16T03:36:58Z",
+  "closed_at": "2019-07-26T02:18:08Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 510740911,
+      "author": "dtolnay",
+      "created_at": "2019-07-12T04:33:28Z",
+      "updated_at": "2019-07-12T04:33:28Z",
+      "body": "```rust\n// in libcore\nimpl {i8, i16, i32, i64, i128, isize, u8, u16, u32, u64, u128, usize} {\n    pub fn div_euclid(self, rhs: Self) -> Self;\n    pub fn rem_euclid(self, rhs: Self) -> Self;\n    pub fn wrapping_div_euclid(self, rhs: Self) -> Self;\n    pub fn wrapping_rem_euclid(self, rhs: Self) -> Self;\n    pub fn checked_div_euclid(self, rhs: Self) -> Option<Self>;\n    pub fn checked_rem_euclid(self, rhs: Self) -> Option<Self>;\n    pub fn overflowing_div_euclid(self, rhs: Self) -> (Self, bool);\n    pub fn overflowing_rem_euclid(self, rhs: Self) -> (Self, bool);\n}\n\n// in libstd\nimpl {f32, f64} {\n    pub fn div_euclid(self, rhs: Self) -> Self;\n    pub fn rem_euclid(self, rhs: Self) -> Self;\n}\n```\n\nNotes:\n\n- Check out the documentation of [div_euclid](https://doc.rust-lang.org/std/primitive.i32.html#method.div_euclid) and [rem_euclid](https://doc.rust-lang.org/std/primitive.i32.html#method.rem_euclid) for an explanation of the behavior of Euclidean division.\n- The wrapping / checked / overflowing methods have the same signatures as the non-`_euclid` versions.\n- The float methods being only available in libstd is discussed in https://github.com/rust-lang/rust/pull/49389#issuecomment-377067213. It seems to do with f32::trunc being in libstd only. We can move to libcore later on but nobody has needed that so far; mostly people care about the integer methods.\n\n@rust-lang/libs\n@rfcbot fcp merge"
+    },
+    {
+      "id": 510740917,
+      "author": "rfcbot",
+      "created_at": "2019-07-12T04:33:29Z",
+      "updated_at": "2019-07-15T11:41:56Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @Kimundi\n* [x] @SimonSapin\n* [x] @alexcrichton\n* [x] @dtolnay\n* [x] @sfackler\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 511369147,
+      "author": "rfcbot",
+      "created_at": "2019-07-15T11:43:14Z",
+      "updated_at": "2019-07-15T11:43:14Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/61884#issuecomment-510740917). :bell:"
+    },
+    {
+      "id": 515011965,
+      "author": "rfcbot",
+      "created_at": "2019-07-25T11:45:59Z",
+      "updated_at": "2019-07-25T11:45:59Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/61884#issuecomment-510740917), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

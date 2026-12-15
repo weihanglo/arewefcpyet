@@ -1,0 +1,37 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 46281,
+  "title": "Add low-level APIs for converting integers to strings",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "SimonSapin",
+  "created_at": "2017-11-26T20:07:59Z",
+  "closed_at": "2017-12-23T13:08:58Z",
+  "labels": [
+    "T-libs-api",
+    "final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 350057233,
+      "author": "dtolnay",
+      "created_at": "2017-12-07T18:42:01Z",
+      "updated_at": "2017-12-07T18:42:01Z",
+      "body": "It would be neat to explore how `typenum` could work for specifying the radix, similar to what https://github.com/rust-lang/rust/pull/46281#issuecomment-347138520 suggested.\n\nI am sympathetic to these being the inverse of `from_str_radix` and not the inverse of `LowerHex` etc. I think that is the right choice for what to expose.\n\n```rust\nprintln!(\"{}\", <i16>::from_str_radix(\"-ff\", 16).unwrap());\nprintln!(\"{}\", <i16>::from_str_radix(\"ffff\", 16).unwrap_err());\n```\n\nOverall I would prefer to have these bake in a high-quality integer formatting library on crates.io first. Let's run it by the rest of the team in case someone wants to justify why these need to be exposed by std.\n\n@rfcbot fcp close"
+    },
+    {
+      "id": 350057243,
+      "author": "rfcbot",
+      "created_at": "2017-12-07T18:42:03Z",
+      "updated_at": "2017-12-19T21:05:50Z",
+      "body": "Team member @dtolnay has proposed to close this. The next step is review by the rest of the tagged teams:\n\n* [x] @BurntSushi\n* [x] @Kimundi\n* [x] @alexcrichton\n* [x] @aturon\n* [x] @dtolnay\n* [x] @sfackler\n\nNo concerns currently listed.\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/dikaiosune/rfcbot-rs/blob/master/RFCBOT.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 352886153,
+      "author": "rfcbot",
+      "created_at": "2017-12-19T21:05:53Z",
+      "updated_at": "2017-12-19T21:05:53Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/46281#issuecomment-350057243). :bell:"
+    }
+  ]
+}

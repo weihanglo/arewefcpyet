@@ -1,0 +1,40 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 9525,
+  "title": "Scrape code examples from examples/ directory for Rustdoc",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "willcrichton",
+  "created_at": "2021-05-30T16:48:27Z",
+  "closed_at": "2021-10-28T17:38:55Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-cargo",
+    "Z-scrape-examples",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 952020146,
+      "author": "alexcrichton",
+      "created_at": "2021-10-26T14:51:18Z",
+      "updated_at": "2021-10-26T14:51:18Z",
+      "body": "Ok nah this seems reasonable to me. I'm going to tag the rest of the Cargo team here for approval since this is a somewhat invasive change to Cargo, so I think it'll be worthwhile to get a few more eyes on this.\n\n@rfcbot fcp merge\n\nFor @rust-lang/cargo, this change is the Cargo half of https://github.com/rust-lang/rfcs/pull/3123 where the rustdoc changes have been merged in https://github.com/rust-lang/rust/pull/85833. This is adding a new `--scrape-examples` option to `cargo doc` (gated behind `-Zunstable-options`) which will do the appropriate business under the hood for rustdoc. This involves running `rustdoc --scrape-examples` before running the final rustdoc, and this is all done right now through the unit graph by structuring it accordingly.\n\nPersonally I do not think we'll want to stabilize this as-is due to the UI concerns I mentioned in https://github.com/rust-lang/cargo/pull/9525#discussion_r728470927 but I'm also ok landing this in the meantime despite that to get more testing of this in the wild and iterate on this in-tree."
+    },
+    {
+      "id": 952020170,
+      "author": "rfcbot",
+      "created_at": "2021-10-26T14:51:19Z",
+      "updated_at": "2021-10-26T19:34:00Z",
+      "body": "Team member @alexcrichton has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Eh2406\n* [x] @alexcrichton\n* [x] @ehuss\n* [ ] @joshtriplett\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 952252018,
+      "author": "rfcbot",
+      "created_at": "2021-10-26T19:34:03Z",
+      "updated_at": "2021-10-26T19:34:03Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/cargo/pull/9525#issuecomment-952020170). :bell:"
+    }
+  ]
+}

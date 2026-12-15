@@ -1,0 +1,54 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 58717,
+  "title": "Add FromStr impl for NonZero types",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "hellow554",
+  "created_at": "2019-02-25T06:13:48Z",
+  "closed_at": "2019-03-29T01:17:22Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 467516804,
+      "author": "SimonSapin",
+      "created_at": "2019-02-26T16:46:45Z",
+      "updated_at": "2019-02-26T16:46:45Z",
+      "body": "`#[unstable]` unfortunately doesn’t work on trait impls. Since both the type and trait are stable, the impl will be immediately usable.\n\n@rfcbot fcp merge\n\n> Please see the annotations on the code for more details.\n\nI couldn’t find those."
+    },
+    {
+      "id": 467522247,
+      "author": "SimonSapin",
+      "created_at": "2019-02-26T16:59:58Z",
+      "updated_at": "2019-02-26T16:59:58Z",
+      "body": "@rfcbot fcp merge"
+    },
+    {
+      "id": 467522252,
+      "author": "rfcbot",
+      "created_at": "2019-02-26T16:59:58Z",
+      "updated_at": "2019-02-26T18:35:16Z",
+      "body": "Team member @SimonSapin has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @Kimundi\n* [x] @SimonSapin\n* [x] @alexcrichton\n* [x] @dtolnay\n* [x] @sfackler\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 467560284,
+      "author": "rfcbot",
+      "created_at": "2019-02-26T18:40:26Z",
+      "updated_at": "2019-02-26T18:40:26Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/58717#issuecomment-467522252). :bell:"
+    },
+    {
+      "id": 471032515,
+      "author": "rfcbot",
+      "created_at": "2019-03-08T18:41:54Z",
+      "updated_at": "2019-03-08T18:41:54Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/58717#issuecomment-467522252), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

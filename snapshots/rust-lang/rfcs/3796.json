@@ -1,0 +1,73 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 3796,
+  "title": "Allow `&&`, `||`, and `!` in `cfg`",
+  "kind": "pull_request",
+  "state": "open",
+  "author": "jhpratt",
+  "created_at": "2025-03-30T22:48:29Z",
+  "closed_at": null,
+  "labels": [
+    "I-lang-nominated",
+    "P-lang-drag-3",
+    "T-lang"
+  ],
+  "comments": [
+    {
+      "id": 2916944772,
+      "author": "joshtriplett",
+      "created_at": "2025-05-28T16:29:55Z",
+      "updated_at": "2025-05-28T16:29:55Z",
+      "body": "@rust-lang/lang, shall we accept the RFC as currently proposed, for adding `&&`, `||`, and `!` to `cfg` syntax?\n\nAs currently written, the RFC defers all other potential additions to future proposals.\n\n@rfcbot merge"
+    },
+    {
+      "id": 2916944842,
+      "author": "rfcbot",
+      "created_at": "2025-05-28T16:29:57Z",
+      "updated_at": "2025-11-04T05:43:45Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [ ] @scottmcm\n* [ ] @tmandry\n* [ ] @traviscross\n\nConcerns:\n\n* ~~discuss-effect-on-macro-fragment-specifiers~~ resolved by https://github.com/rust-lang/rfcs/pull/3796#issuecomment-3319661359\n* ~~uncomfortable-with-precedence-carve-out~~ resolved by https://github.com/rust-lang/rfcs/pull/3796#issuecomment-3484005933\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2993831077,
+      "author": "traviscross",
+      "created_at": "2025-06-22T00:09:47Z",
+      "updated_at": "2025-06-22T00:09:47Z",
+      "body": "First, thanks to @jhpratt for putting this together.  The current syntax of `cfg` overall does seem less than ideal, and there's appeal in trying to do better.\n\nSome thoughts:\n\n**One**, I agree with @m-ou-se that, on its own, the degree of improvement here is somewhat limited, with @RalfJung that `any(..)` has some virtues, and with @kpreid that infix is often going to result in worse formatting.\n\n**Two**, I'm certain that `S = e` is a flawed way to represent `e ∈ S`, but I'm uncertain about representing that as `S(e)` here for user-specified `cfg` options (like `feature`, which is just a convention as far as the language is concerned).  Maybe.  But it would mean that later adding any new operator would be a breaking change.  And if we're touching it, it does seem that we should also consider having a concise way to represent \"the set `X` contains at least one element of the set `Y` (i.e., `X ∩ Y ≠ ∅`)\", as @m-ou-se suggested, and correspondingly \"the set `X` contains every element of the set `Y` (i.e. `X ⊇ Y`)\".  It seems worth exploring some options for how best to encode those.\n\nThat's not directly part of this RFC, of course, but I think probably this RFC makes less sense if we're not headed in a direction like that, so I do maybe want to consider more of this together.\n\n**Three**, this RFC specifies an alternate precedence for `=` in this context.  I understand why it does that, but our story around precedence is already something I'd like to see us try to simplify (with editions) as we go about specifying the language, and so adding a little carve-out here raises a concern for me, including for the reasons that @m-ou-se mentioned.  If we were to otherwise accept this RFC, I'd rather keep normal precedence and require the parens.\n\n@rfcbot concern uncomfortable-with-precedence-carve-out\n"
+    },
+    {
+      "id": 3315434053,
+      "author": "traviscross",
+      "created_at": "2025-09-21T02:07:33Z",
+      "updated_at": "2025-09-21T02:07:33Z",
+      "body": "> It would be nice if this RFC also specified a new `macro_rules!` fragment specifier to match an arbitrary `cfg` predicate, for use by macros like `cfg_if`. Currently, you can use `meta`, which excludes only `true` and `false`, but with this RFC, that would become completely inadequate.\n\nThat's a good point.  This document should, I think, discuss the effect of this on macro fragment specifiers and propose solutions, perhaps using our guidance in https://github.com/rust-lang/rfcs/pull/3531, if appropriate.\n\n@rfcbot concern discuss-effect-on-macro-fragment-specifiers\n"
+    },
+    {
+      "id": 3319661359,
+      "author": "traviscross",
+      "created_at": "2025-09-22T15:13:48Z",
+      "updated_at": "2025-09-22T15:13:48Z",
+      "body": "@rfcbot resolve discuss-effect-on-macro-fragment-specifiers"
+    },
+    {
+      "id": 3484005933,
+      "author": "traviscross",
+      "created_at": "2025-11-04T05:43:41Z",
+      "updated_at": "2025-11-04T05:43:41Z",
+      "body": "Thanks.  That resolves this concern:\n\n@rfcbot resolve uncomfortable-with-precedence-carve-out"
+    },
+    {
+      "id": 3484014102,
+      "author": "traviscross",
+      "created_at": "2025-11-04T05:46:28Z",
+      "updated_at": "2025-11-04T05:47:44Z",
+      "body": "Since the proposal has now changed, and as there are no outstanding filed concerns to track, for procedural reasons, I'm going to cancel the proposed FCP.\n\n@rfcbot fcp cancel\n\nI'm not going to restart immediately, since I personally want to see other work, such as @tmandry's upcoming `cfg_version` RFC, play out a bit first, but anyone else on the team who wants to propose a new FCP can of course do so.\n"
+    },
+    {
+      "id": 3484014160,
+      "author": "rust-rfcbot",
+      "created_at": "2025-11-04T05:46:30Z",
+      "updated_at": "2025-11-04T05:46:30Z",
+      "body": "@traviscross proposal cancelled."
+    }
+  ]
+}

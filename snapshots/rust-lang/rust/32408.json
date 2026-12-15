@@ -1,0 +1,57 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 32408,
+  "title": "Tracking issue for naked fns (RFC #1201)",
+  "kind": "issue",
+  "state": "closed",
+  "author": "nikomatsakis",
+  "created_at": "2016-03-21T19:38:24Z",
+  "closed_at": "2022-02-15T16:12:20Z",
+  "labels": [
+    "A-naked",
+    "B-RFC-implemented",
+    "B-unstable",
+    "C-tracking-issue",
+    "S-tracking-design-concerns",
+    "T-lang",
+    "disposition-close",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1016931986,
+      "author": "joshtriplett",
+      "created_at": "2022-01-19T22:30:52Z",
+      "updated_at": "2022-01-19T22:30:52Z",
+      "body": "With constrained naked functions now accepted and merged ([tracking issue](https://github.com/rust-lang/rust/issues/90957)), the @rust-lang/lang team meeting today discussed \"unconstrained\" naked functions, and we're generally in favor of closing this (and un-accepting RFC 1201) in favor of constrained naked functions.\n\nHowever, we'd like to give time for folks who are following this issue to confirm that constrained naked functions meets their use cases. To give that time, and to confirm the in-meeting consensus:\n\n@rfcbot close"
+    },
+    {
+      "id": 1016931998,
+      "author": "rfcbot",
+      "created_at": "2022-01-19T22:30:53Z",
+      "updated_at": "2022-02-04T16:59:00Z",
+      "body": "Team member @joshtriplett has proposed to close this. The next step is review by the rest of the tagged team members:\n\n* [ ] @cramertj\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @pnkfelix\n* [x] @scottmcm\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1030171435,
+      "author": "nikomatsakis",
+      "created_at": "2022-02-04T16:58:58Z",
+      "updated_at": "2022-02-04T16:58:58Z",
+      "body": "@rfcbot reviewed\n\nI am in favor of NOT doing \"extended naked functions\" and just doing the constrained version."
+    },
+    {
+      "id": 1030171484,
+      "author": "rfcbot",
+      "created_at": "2022-02-04T16:59:02Z",
+      "updated_at": "2022-02-04T16:59:02Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/32408#issuecomment-1016931998). :bell:"
+    },
+    {
+      "id": 1039323574,
+      "author": "rfcbot",
+      "created_at": "2022-02-14T16:59:03Z",
+      "updated_at": "2022-02-14T16:59:03Z",
+      "body": "The final comment period, with a disposition to **close**, as per the [review above](https://github.com/rust-lang/rust/issues/32408#issuecomment-1016931998), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

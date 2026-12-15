@@ -1,0 +1,45 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 100453,
+  "title": "Loosen shadowing check inside macro contexts (attempt 2).",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "davidv1992",
+  "created_at": "2022-08-12T12:27:39Z",
+  "closed_at": "2022-09-22T06:39:02Z",
+  "labels": [
+    "T-lang",
+    "disposition-close",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1238539409,
+      "author": "nikomatsakis",
+      "created_at": "2022-09-06T19:02:21Z",
+      "updated_at": "2022-09-06T19:02:21Z",
+      "body": "We discussed this in today's @rust-lang/lang meeting. We agreed with the author of the PR that there is a problem here, but also agreed with @petrochenkov that we're reluctant to make 'one-off' changes to hygiene without a more holistic plan in place. Therefore, we are inclined to close the PR -- though if there are folks interested in driving a larger hygiene effort, I'd personally be interested to talk about what that would look like.\n\n@rfcbot fcp close"
+    },
+    {
+      "id": 1238539434,
+      "author": "rfcbot",
+      "created_at": "2022-09-06T19:02:23Z",
+      "updated_at": "2022-09-13T18:43:07Z",
+      "body": "Team member @nikomatsakis has proposed to close this. The next step is review by the rest of the tagged team members:\n\n* [ ] @cramertj\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1239398891,
+      "author": "rfcbot",
+      "created_at": "2022-09-07T13:34:40Z",
+      "updated_at": "2022-09-07T13:34:40Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/100453#issuecomment-1238539434). :bell:"
+    },
+    {
+      "id": 1250073399,
+      "author": "rfcbot",
+      "created_at": "2022-09-17T13:37:47Z",
+      "updated_at": "2022-09-17T13:37:47Z",
+      "body": "The final comment period, with a disposition to **close**, as per the [review above](https://github.com/rust-lang/rust/pull/100453#issuecomment-1238539434), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "repo": "rust-lang/lang-team",
+  "number": 97,
+  "title": "Never allow unwinding from Drop impls",
+  "kind": "issue",
+  "state": "closed",
+  "author": "joshtriplett",
+  "created_at": "2021-06-09T20:22:59Z",
+  "closed_at": "2022-10-12T17:19:30Z",
+  "labels": [
+    "T-lang",
+    "meeting-proposal",
+    "meeting-scheduled"
+  ],
+  "comments": [
+    {
+      "id": 1152698760,
+      "author": "joshtriplett",
+      "created_at": "2022-06-10T20:05:36Z",
+      "updated_at": "2022-06-10T20:05:36Z",
+      "body": "I had previously raised the question of adding documentation for what patterns people should use to allow handling errors when closing a resource. @Amanieu discovered that apparently we have that documentation already: https://rust-lang.github.io/api-guidelines/dependability.html#destructors-never-fail-c-dtor-fail\n\nGiven that documentation, I'd like to gauge team consensus on the following narrow question:\n\nDo we want to switch the default over to `panic-in-drop=abort`?\n\nNote that this is *not* yet asking the question of whether we want to remove panic-in-drop=unwind, or add a stable option for it, or any other aspect of this change, only whether we want to switch the default.\n\n@rfcbot merge"
+    },
+    {
+      "id": 1152706219,
+      "author": "rfcbot",
+      "created_at": "2022-06-10T20:17:16Z",
+      "updated_at": "2022-06-10T20:17:18Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @cramertj\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [ ] @pnkfelix\n* [ ] @scottmcm\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1162114631,
+      "author": "joshtriplett",
+      "created_at": "2022-06-21T18:00:28Z",
+      "updated_at": "2022-06-21T18:00:28Z",
+      "body": "@rfcbot cancel"
+    },
+    {
+      "id": 1162196003,
+      "author": "rfcbot",
+      "created_at": "2022-06-21T18:56:04Z",
+      "updated_at": "2022-06-21T18:56:04Z",
+      "body": "@joshtriplett proposal cancelled."
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 94063,
+  "title": "Only apply `ProceduralMasquerade` hack to older versions of `rental`",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "Aaron1011",
+  "created_at": "2022-02-16T19:57:40Z",
+  "closed_at": "2022-10-24T16:50:32Z",
+  "labels": [
+    "A-testsuite",
+    "S-waiting-on-bors",
+    "T-compiler",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors"
+  ],
+  "comments": [
+    {
+      "id": 1262393759,
+      "author": "pnkfelix",
+      "created_at": "2022-09-29T14:49:17Z",
+      "updated_at": "2022-09-29T14:49:17Z",
+      "body": "As described by @Aaron1011 above, this is an intentional breaking change to migrate away from an ugly internal hack. I think we should move forward with this, but I also think it should go through the team FCP process.\n\n@rfcbot fcp merge "
+    },
+    {
+      "id": 1262393784,
+      "author": "rfcbot",
+      "created_at": "2022-09-29T14:49:18Z",
+      "updated_at": "2022-10-11T14:21:58Z",
+      "body": "Team member @pnkfelix has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Aaron1011\n* [x] @cjgillot\n* [x] @davidtwco\n* [x] @eddyb\n* [x] @estebank\n* [x] @lcnr\n* [x] @matthewjasper\n* [x] @michaelwoerister\n* [ ] @nagisa\n* [ ] @nikomatsakis\n* [x] @oli-obk\n* [x] @petrochenkov\n* [x] @pnkfelix\n* [x] @wesleywiser\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1274775357,
+      "author": "rfcbot",
+      "created_at": "2022-10-11T14:22:56Z",
+      "updated_at": "2022-10-11T14:22:56Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/94063#issuecomment-1262393784). :bell:"
+    },
+    {
+      "id": 1274907152,
+      "author": "nikomatsakis",
+      "created_at": "2022-10-11T15:43:49Z",
+      "updated_at": "2022-10-11T15:43:49Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 1287040716,
+      "author": "rfcbot",
+      "created_at": "2022-10-21T14:24:55Z",
+      "updated_at": "2022-10-21T14:24:55Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/94063#issuecomment-1262393784), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 140135,
+  "title": "Unify sidebar buttons to use the same image",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "GuillaumeGomez",
+  "created_at": "2025-04-21T22:45:54Z",
+  "closed_at": "2025-05-06T16:51:34Z",
+  "labels": [
+    "A-testsuite",
+    "S-waiting-on-bors",
+    "T-infra",
+    "T-rustdoc-frontend",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 2819723781,
+      "author": "notriddle",
+      "created_at": "2025-04-21T23:48:49Z",
+      "updated_at": "2025-04-21T23:48:49Z",
+      "body": "Is there a particular reason for using the hamburger icon in desktop mode, instead of ![the sidebar button](https://github.com/user-attachments/assets/7a635531-1082-4b1d-a0d0-fb68ff7fdf13)? When the file icon was originally chosen in https://github.com/rust-lang/rust/pull/119066, the main reason was that hamburger icons usually open modals, but, in desktop mode, this button doesn't.\n\nIn any case, this is my only question, and it's not that big of a deal. We finally have empirical feedback to work with here, and that trumps any amount of theorizing.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 2819723811,
+      "author": "rfcbot",
+      "created_at": "2025-04-21T23:48:51Z",
+      "updated_at": "2025-04-21T23:49:21Z",
+      "body": "Team member @notriddle has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @GuillaumeGomez\n* [ ] @Kobzol\n* [ ] @Mark-Simulacrum\n* [ ] @camelid\n* [ ] @jdno\n* [ ] @jsha\n* [ ] @kennytm\n* [ ] @marcoieni\n* [x] @notriddle\n* [ ] @pietroalbini\n* [ ] @shepmaster\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2819724570,
+      "author": "notriddle",
+      "created_at": "2025-04-21T23:49:31Z",
+      "updated_at": "2025-04-21T23:51:11Z",
+      "body": "@rfcbot fcp cancel\n\nUuuugggghhhh... why do I always forget to check the list of T- tags before calling fcp on a gui test like this?"
+    },
+    {
+      "id": 2819724610,
+      "author": "rfcbot",
+      "created_at": "2025-04-21T23:49:33Z",
+      "updated_at": "2025-04-21T23:49:33Z",
+      "body": "@notriddle proposal cancelled."
+    },
+    {
+      "id": 2819724739,
+      "author": "notriddle",
+      "created_at": "2025-04-21T23:49:40Z",
+      "updated_at": "2025-04-21T23:49:40Z",
+      "body": "@rfcbot fcp merge"
+    },
+    {
+      "id": 2819724810,
+      "author": "rfcbot",
+      "created_at": "2025-04-21T23:49:44Z",
+      "updated_at": "2025-04-25T23:16:09Z",
+      "body": "Team member @notriddle has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @GuillaumeGomez\n* [ ] @camelid\n* [x] @jsha\n* [x] @notriddle\n\nConcerns:\n\n* ~~hamburger-button-on-desktop~~ resolved by https://github.com/rust-lang/rust/pull/140135#issuecomment-2831589076\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2819725462,
+      "author": "notriddle",
+      "created_at": "2025-04-21T23:50:24Z",
+      "updated_at": "2025-04-21T23:51:54Z",
+      "body": "@rfcbot concern hamburger-button-on-desktop\n\nhttps://github.com/rust-lang/rust/pull/140135#issuecomment-2819723781"
+    },
+    {
+      "id": 2831589076,
+      "author": "notriddle",
+      "created_at": "2025-04-25T23:16:06Z",
+      "updated_at": "2025-04-25T23:16:06Z",
+      "body": "@rfcbot resolve hamburger-button-on-desktop"
+    },
+    {
+      "id": 2831589154,
+      "author": "rfcbot",
+      "created_at": "2025-04-25T23:16:11Z",
+      "updated_at": "2025-04-25T23:16:11Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/140135#issuecomment-2819724810). :bell:"
+    },
+    {
+      "id": 2852639209,
+      "author": "rfcbot",
+      "created_at": "2025-05-05T23:22:36Z",
+      "updated_at": "2025-05-05T23:22:36Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/140135#issuecomment-2819724810), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

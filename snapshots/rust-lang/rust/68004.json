@@ -1,0 +1,68 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 68004,
+  "title": "permit negative impls for non-auto traits",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "nikomatsakis",
+  "created_at": "2020-01-08T11:44:53Z",
+  "closed_at": "2020-03-26T15:39:55Z",
+  "labels": [
+    "F-negative_impls",
+    "S-waiting-on-bors",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 572251107,
+      "author": "nikomatsakis",
+      "created_at": "2020-01-08T20:50:40Z",
+      "updated_at": "2020-01-08T22:38:56Z",
+      "body": "@rfcbot fcp merge\n\nI am proposing that we **merge** this PR, which introduces a feature-gated concept of general negative impls, and uses it to prevent impls for `&T: DerefMut` and `&mut T: Clone`. You can find a [write-up of the feature in this hackmd](https://hackmd.io/2FYm23s0R-igRnTLaFoo8w). If we land it, I will create a tracking issue. (One point I will pull out from the hackmd is that, in this particular decision, we are actually committing to very little -- AFAIK, we could revert this PR without breaking anyone, though of course we'd need to find another fix for #66544.)\n\n(Note: I'm working on introducing the feature-gate, right now the negative impls live in the `optin_builtin_traits` feature gate.)"
+    },
+    {
+      "id": 572251111,
+      "author": "rfcbot",
+      "created_at": "2020-01-08T20:50:41Z",
+      "updated_at": "2020-02-20T16:08:19Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Centril\n* [x] @cramertj\n* [x] @eddyb\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @pnkfelix\n* [x] @scottmcm\n* [x] @withoutboats\n\nConcerns:\n\n* ~~some-questions-and-stuff~~ resolved by https://github.com/rust-lang/rust/pull/68004#issuecomment-589157335\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 575304212,
+      "author": "Centril",
+      "created_at": "2020-01-16T19:22:08Z",
+      "updated_at": "2020-01-16T19:22:08Z",
+      "body": "Second part:\n\n## Interactions with `#[marker]` & #67919\n\nSuppose that we have the following setup:\n\n```rust\n// crate A:\n\n#[marker] trait T {}\n\nstruct S;\n\nfn assert<X: T>() {}\n\n// crate B:\n\nimpl !T for S {}\n\n// crate C:\n\nimpl T for S {}\n\n// crate D (depends on B + C):\n\nfn main() {\n    assert::<S>(); // There should be an error somewhere, but where?\n}\n```\n\nWhen composing negative impls with https://github.com/rust-lang/rust/issues/67919 and `#[marker]` traits, this seemingly reintroduces the problem we wanted the orphan rule to solve wrt. composability of crates in preventing overlap early. Ostensibly this could be solved by either a) not allowing negative impls for marker traits, or b) enforcing the orphan rule for negative impls, even for `#[marker]` traits.\n\n## Interactions with https://github.com/rust-lang/rfcs/pull/2632\n\nWhat would the interactions with `impl const Trait { ... }` be with negative impls?\nIs `impl !Trait for Struct { ... }` a positive witness of `impl const !Trait for Struct { ... }` as well and would that extend to arbitrary effects more generally if we would introduce such (e.g. say `impl no_panic !Trait for Struct { ... }`).\n\n-----------------\n\nFinally, it would be good if @arielb1 could also give the PR their blessing.\n\nFor now, I'll register a concern:\n\n@rfcbot concern some-questions-and-stuff"
+    },
+    {
+      "id": 575331070,
+      "author": "scottmcm",
+      "created_at": "2020-01-16T20:25:24Z",
+      "updated_at": "2020-01-16T20:25:24Z",
+      "body": "I'm happy to see this.  Previous discussion:\n\nhttps://internals.rust-lang.org/t/pondering-negative-trait-promises/8265?u=scottmcm\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 589157335,
+      "author": "Centril",
+      "created_at": "2020-02-20T16:07:35Z",
+      "updated_at": "2020-02-20T16:07:35Z",
+      "body": "@nikomatsakis Thanks for the clarifications!\n\n@rfcbot resolve some-questions-and-stuff"
+    },
+    {
+      "id": 589157374,
+      "author": "rfcbot",
+      "created_at": "2020-02-20T16:07:40Z",
+      "updated_at": "2020-02-20T16:07:40Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/68004#issuecomment-572251111). :bell:"
+    },
+    {
+      "id": 593114849,
+      "author": "rfcbot",
+      "created_at": "2020-03-01T16:17:27Z",
+      "updated_at": "2020-03-01T16:17:27Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/68004#issuecomment-572251111), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

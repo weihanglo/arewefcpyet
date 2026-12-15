@@ -1,0 +1,53 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 9375,
+  "title": "Add CARGO_TARGET_TMPDIR env var for integration tests & benches",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "vojtechkral",
+  "created_at": "2021-04-18T22:05:18Z",
+  "closed_at": "2021-05-07T21:58:06Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-cargo",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 823355845,
+      "author": "alexcrichton",
+      "created_at": "2021-04-20T15:13:15Z",
+      "updated_at": "2021-04-20T15:13:15Z",
+      "body": "This seems reasonable to me! We've been hesitant to set this for things like build scripts in the past but integration tests are much more \"top level\" and feels more appropriate to set this information for them.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 823355870,
+      "author": "rfcbot",
+      "created_at": "2021-04-20T15:13:17Z",
+      "updated_at": "2021-05-07T21:29:32Z",
+      "body": "Team member @alexcrichton has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Eh2406\n* [x] @alexcrichton\n* [x] @ehuss\n* [x] @joshtriplett\n\nConcerns:\n\n* ~~concerns~~ resolved by https://github.com/rust-lang/cargo/pull/9375#issuecomment-834722060\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 824204383,
+      "author": "ehuss",
+      "created_at": "2021-04-21T16:42:37Z",
+      "updated_at": "2021-04-21T16:42:37Z",
+      "body": "@rfcbot concern concerns\n\n* I'm thinking it may be better to set this at compiletime instead of runtime.  That would make it behave more similarly to `CARGO_BIN_EXE_`.  The concern about making it runtime is if you want to run a debugger against the executable, then it requires setting up environment variables which can be a pain. Does that make sense?\n* I'm mildly concerned about forward compatibility with name collisions.  Let's say some project decides to create a `target/build` directory, and then some future cargo version decides to add a `build` profile, there will be a collision. I'm not sure if my concern is strong enough to want to do something different, but it might make it riskier to make any changes.\n* The documentation says this is set for benchmarks, but that does not appear to be the case?\n\n"
+    },
+    {
+      "id": 834722060,
+      "author": "ehuss",
+      "created_at": "2021-05-07T19:33:37Z",
+      "updated_at": "2021-05-07T19:33:37Z",
+      "body": "Oh, nice, thanks!\n\n@rfcbot resolve concerns\n"
+    },
+    {
+      "id": 834736318,
+      "author": "rfcbot",
+      "created_at": "2021-05-07T19:56:59Z",
+      "updated_at": "2021-05-07T19:56:59Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/cargo/pull/9375#issuecomment-823355870). :bell:"
+    }
+  ]
+}

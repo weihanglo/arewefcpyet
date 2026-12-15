@@ -1,0 +1,62 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 50146,
+  "title": "Tracking issue for #[doc(alias = \"...\")]",
+  "kind": "issue",
+  "state": "closed",
+  "author": "GuillaumeGomez",
+  "created_at": "2018-04-21T20:31:21Z",
+  "closed_at": "2020-09-14T12:51:41Z",
+  "labels": [
+    "A-doc-alias",
+    "B-unstable",
+    "C-tracking-issue",
+    "T-rustdoc",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 558556950,
+      "author": "GuillaumeGomez",
+      "created_at": "2019-11-26T10:05:17Z",
+      "updated_at": "2019-11-26T10:06:32Z",
+      "body": "As suggested [here](https://github.com/rust-lang/rust/pull/63236#issuecomment-558374326), I propose to stabilize this feature in order to make it usable outside of the std docs because of a few cases:\n * crates with proc-macro can have their own syntax and might want to document it\n * \"overload\" some items naming (for example in gtk-rs, since one of its dependencies has a `Window` type, we had to rename it `GtkWindow` but it'd make sense to have it with better ranking when looking for `Window` in the docs).\n\nAs for now, I don't see anything that could be an obstacle to stabilizing this feature?\n\n@rfcbot fcp merge\n\n"
+    },
+    {
+      "id": 558556962,
+      "author": "rfcbot",
+      "created_at": "2019-11-26T10:05:18Z",
+      "updated_at": "2020-09-03T20:05:34Z",
+      "body": "Team member @GuillaumeGomez has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @GuillaumeGomez\n* [ ] @QuietMisdreavus\n* [x] @kinnison\n* [x] @ollie27\n* [ ] @onur\n\nConcerns:\n\n* ~~associated-items~~ resolved by https://github.com/rust-lang/rust/issues/50146#issuecomment-686726591\n* ~~invalid-forms~~ resolved by https://github.com/rust-lang/rust/issues/50146#issuecomment-686726591\n* ~~naming~~ resolved by https://github.com/rust-lang/rust/issues/50146#issuecomment-686726591\n* ~~use-cases~~ resolved by https://github.com/rust-lang/rust/issues/50146#issuecomment-686726591\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 621567852,
+      "author": "ollie27",
+      "created_at": "2020-04-30T02:02:15Z",
+      "updated_at": "2020-04-30T02:02:15Z",
+      "body": "Sorry about not getting back to this sooner.\n\nWhat are some concrete use-cases for this? The `GtkWindowExt` example doesn't seem very compelling because searching for [`WindowExt`](https://gtk-rs.org/docs/gtk/?search=WindowExt) already brings up `GtkWindowExt`.\n\n@rfcbot concern use-cases\n\nThe name \"alias\" alone doesn't make it clear this affects only search. I can't think of anything better than `#[doc(search_alias = \"...\")]` or maybe `#[doc(search_keyword = \"...\")]` though.\n\n@rfcbot concern naming\n\nAs pointed out by https://github.com/rust-lang/rust/issues/50146#issuecomment-496602762 this doesn't yet work for associated items.\n\n@rfcbot concern associated-items\n\nCurrently rustdoc is silently accepting things like:\n\n```rust\n#[doc(alias)]\n#[doc(alias(0))]\n#[doc(alias(\"foo\"))]\n#[doc(alias = 0)]\n```\n\nThey have no effect but should of course be hard errors.\n\n@rfcbot concern invalid-forms\n"
+    },
+    {
+      "id": 686726591,
+      "author": "ollie27",
+      "created_at": "2020-09-03T20:05:00Z",
+      "updated_at": "2020-09-03T20:05:00Z",
+      "body": "Sorry for the delay.\n\n@rfcbot resolve use-cases\n\n> Sometimes, to improve the API, you have to rename things and call a few functions from the C library inside a same function. Or just the renaming might be confusing sometimes (it happened a lot for me when using `rust-sdl2`).\n\nseems reasonable\n\n@rfcbot resolve naming\n\nI can't think of a better name.\n\n@rfcbot resolve associated-items\n\nFixed by #71724\n\n@rfcbot resolve invalid-forms\n\nThis is mostly done, only #75888 to go.\n\n---\n\nThere is still a weird `.replace(\"\\\"\", \"\")` that needs to be removed or a reason for it needs to be found: https://github.com/rust-lang/rust/blob/3edf11cf811707cde49b30a80896c24189649d95/src/librustdoc/clean/types.rs#L665\n\nI've noticed that `#![doc(alias)]` seems to be ignored when added to crate root. It might be worth making that work: #76298\n\n> It's the expected behaviour: it only matches against the exact alias name.\n\nI'm not sure I agree with this. I personally would expect to be able to search for aliases the same way as everything else in the search index.\n\nI'm not aware of any other reasons to block stabilizing this though."
+    },
+    {
+      "id": 686727304,
+      "author": "rfcbot",
+      "created_at": "2020-09-03T20:06:28Z",
+      "updated_at": "2020-09-03T20:06:28Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/50146#issuecomment-558556962). :bell:"
+    },
+    {
+      "id": 691718705,
+      "author": "rfcbot",
+      "created_at": "2020-09-13T20:08:13Z",
+      "updated_at": "2020-09-13T20:08:13Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/50146#issuecomment-558556962), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

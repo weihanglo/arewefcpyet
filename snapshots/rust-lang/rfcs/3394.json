@@ -1,0 +1,81 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 3394,
+  "title": "format-dynamic-fill",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "ModProg",
+  "created_at": "2023-02-23T20:31:22Z",
+  "closed_at": "2023-05-26T17:03:28Z",
+  "labels": [
+    "T-libs-api",
+    "disposition-close",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 1478176080,
+      "author": "m-ou-se",
+      "created_at": "2023-03-21T16:29:57Z",
+      "updated_at": "2023-03-21T16:29:57Z",
+      "body": "@rfcbot merge"
+    },
+    {
+      "id": 1478176158,
+      "author": "rfcbot",
+      "created_at": "2023-03-21T16:30:00Z",
+      "updated_at": "2023-05-25T17:28:49Z",
+      "body": "Team member @m-ou-se has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @BurntSushi\n* [ ] @dtolnay\n* [ ] @joshtriplett\n* [x] @m-ou-se\n\nConcerns:\n\n* expose Formatter construction instead of this (https://github.com/rust-lang/rfcs/pull/3394#issuecomment-1563263573)\n* needs more compelling motivation (https://github.com/rust-lang/rfcs/pull/3394#issuecomment-1478898926)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1478898926,
+      "author": "dtolnay",
+      "created_at": "2023-03-22T04:18:50Z",
+      "updated_at": "2023-03-22T04:19:23Z",
+      "body": "Are there examples of a use case in which this would be used for real?\n\nThe only example invocation in the RFC is with non-dynamic fill characters (`'+'` and `'-'`) which is presumably not how anybody would want to use this, since that is supported without this feature.\n\n@rfcbot concern needs more compelling motivation"
+    },
+    {
+      "id": 1563263573,
+      "author": "dtolnay",
+      "created_at": "2023-05-25T17:28:46Z",
+      "updated_at": "2023-05-25T17:28:46Z",
+      "body": "I feel that the `interpolator` use case of \"runtime version of `format`\" is worthwhile for the standard library to make possible in some form. But beyond the exact use case of `interpolator`, it is not clear to me that building dynamic fill into the formatting syntax has any demand.\n\nAs I see it:\n\n- Even if dynamic fill were supported in formatting syntax, `interpolator` use case still would require individually listing all 2112 possible format configurations (e.g. `{value:>-#0x?}`), so it would still strongly prefer custom Formatter construction over this RFC. Custom Formatter construction would dramatically simplify the `interpolator` implementation and eliminate compile time cost of compiling that many format args.\n\n- As soon as Formatters become constructible, it seems likely that literally nobody would ever use dynamic fill ever again, other than maybe by accident while they are trying to express something else in the convoluted formatting syntax.\n\nSo I would say let's skip this feature and directly go to Formatters that can be populated with a dynamic set of configuration _without_ using format_args syntax.\n\n@rfcbot concern expose Formatter construction instead of this\n\nDirectly adding `&mut` methods to Formatter is probably unwise:\n\n```rust\nimpl<'a> Formatter<'a> {\n    pub fn set_fill(&mut self, fill: char) {\n        self.fill = fill;\n    }\n}\n```\n\nThat is how C++ iostream / iomanip work (https://en.cppreference.com/w/cpp/io/manip). For example `std::cout << std::setfill('*')` changes the fill character for all subsequent writes to the same stream.\n\nInstead maybe this kind of API:\n\n```rust\n// core::fmt\n\nimpl<'a> Formatter<'a> {\n    pub fn with_fill<'b>(&'b mut self, fill: char) -> Formatter<'b>\n    where\n        'a: 'b,\n    {\n        Formatter {\n            fill,\n            flags: self.flags,\n            ...\n            buf: &mut *self.buf, // reborrow with shorter lifetime\n        }\n    }\n}\n```\n\n```rust\n// user code\n\nstruct DynamicFill<D> {\n    fill: char,\n    delegate: D,\n}\n\nimpl<D: Display> Display for DynamicFill<D> {\n    fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result {\n        Display::fmt(&self.delegate, &mut formatter.with_fill(self.fill))\n    }\n}\n```\n\nor a more general builder:\n\n```rust\nimpl Formatter<'_> {\n    pub fn builder() -> FormatterBuilder;\n}\n\nimpl FormatterBuilder {\n    pub fn fill(&mut self, fill: char) -> &mut Self;\n    pub fn build(&mut self, /*a `&'a mut dyn Write` arg goes either here or builder()*/) -> Formatter<'a>;\n}\n```\n\n```rust\nlet mut buf = String::new();\nlet formatter = fmt::Formatter::builder()\n    .fill(ch)\n    .build(&mut buf);\nthing.fmt(&mut formatter)?;\n```"
+    },
+    {
+      "id": 1563305335,
+      "author": "m-ou-se",
+      "created_at": "2023-05-25T18:05:42Z",
+      "updated_at": "2023-05-25T18:05:42Z",
+      "body": "In that case, it seems Formatter construction is the preferred route. So let's go in that direction instead. :)\n\n@rfcbot cancel"
+    },
+    {
+      "id": 1563305363,
+      "author": "rfcbot",
+      "created_at": "2023-05-25T18:05:43Z",
+      "updated_at": "2023-05-25T18:05:43Z",
+      "body": "@m-ou-se proposal cancelled."
+    },
+    {
+      "id": 1563466426,
+      "author": "dtolnay",
+      "created_at": "2023-05-25T20:26:55Z",
+      "updated_at": "2023-05-25T20:26:55Z",
+      "body": "@rfcbot fcp close\n\nNext step: we can equate https://github.com/rust-lang/rfcs/pull/3394#issuecomment-1563263573 to an approved ACP, so next step would be prototype it in a PR.\n\n_Maybe_ RFC if we need to argue about whether a builder is needed. My preference is no separate builder type if possible."
+    },
+    {
+      "id": 1563466446,
+      "author": "rfcbot",
+      "created_at": "2023-05-25T20:26:57Z",
+      "updated_at": "2023-05-26T14:47:29Z",
+      "body": "Team member @dtolnay has proposed to close this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [x] @m-ou-se\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1564479131,
+      "author": "rfcbot",
+      "created_at": "2023-05-26T14:26:50Z",
+      "updated_at": "2023-05-26T14:26:50Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3394#issuecomment-1563466446). :bell:"
+    }
+  ]
+}

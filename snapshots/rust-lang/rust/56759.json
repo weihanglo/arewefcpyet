@@ -1,0 +1,48 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 56759,
+  "title": "Stabilize `uniform_paths`",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "petrochenkov",
+  "created_at": "2018-12-12T23:48:04Z",
+  "closed_at": "2019-01-12T23:00:19Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-lang",
+    "beta-accepted",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 450323611,
+      "author": "Centril",
+      "created_at": "2018-12-28T09:14:26Z",
+      "updated_at": "2018-12-28T09:14:26Z",
+      "body": "~A day later...\n\n> + Proposal: treat #[macro_export] macro_rules! { ... } as pub, treat other macro_rules! { ... } as pub(crate).\n> + Proposal: Allow imports of built-in attributes, but prohibit actually using names imported this way in attribute positions.\n> + Proposal: Allow imports of derive helper attributes, but prohibit actually using names imported this way in attribute positions.\n> + Proposal: Allow imports of tool modules, but prohibit actually using names imported this way in attribute paths.\n> + Some of the errors are artificial and can be relaxed backward-compatibly in the future, making import paths even closer to non-import paths.\n\nThis seems like the right incremental balance for the time being. 👍 \n\nAll in all, let's:\n\n@rfcbot merge\n\n----------------------\n\n> [Known deviations of macro paths and 2018 import paths from the \"uniform path\" model](https://github.com/rust-lang/rust/issues/56413)\n>> There's still some future-proofing in place turning imports referring to local variables and generic parameters into errors - 22a13ef, but that future proofing has two holes.\n\nThese 2 holes seem quite pathological... but how much work work would it be to fix them?"
+    },
+    {
+      "id": 450323614,
+      "author": "rfcbot",
+      "created_at": "2018-12-28T09:14:27Z",
+      "updated_at": "2019-01-08T22:20:44Z",
+      "body": "Team member @Centril has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @Centril\n* [x] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @nrc\n* [x] @pnkfelix\n* [x] @scottmcm\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 450542775,
+      "author": "pnkfelix",
+      "created_at": "2018-12-30T06:50:10Z",
+      "updated_at": "2018-12-30T06:50:10Z",
+      "body": "@rfcbot reviewed "
+    },
+    {
+      "id": 451265677,
+      "author": "rfcbot",
+      "created_at": "2019-01-03T20:22:37Z",
+      "updated_at": "2019-01-03T20:22:37Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/56759#issuecomment-450323614). :bell:"
+    }
+  ]
+}

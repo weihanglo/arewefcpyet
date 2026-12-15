@@ -1,0 +1,46 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 115386,
+  "title": "PartialEq, PartialOrd: update and synchronize handling of transitive chains",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "RalfJung",
+  "created_at": "2023-08-30T16:00:24Z",
+  "closed_at": "2024-02-05T15:39:34Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1869723086,
+      "author": "dtolnay",
+      "created_at": "2023-12-26T19:05:48Z",
+      "updated_at": "2023-12-26T19:05:48Z",
+      "body": "> > The transitive chain rule I have in mind would be: if you have values v<sub>1</sub>&hellip;v<sub>n</sub>, **and** &forall;i the crate that defines v<sub>i</sub>'s type is the same as or depends on the crate that defines v<sub>i+1</sub>'s type, **and** &forall;i v<sub>i</sub> == v<sub>i+1</sub> (in that order), then v<sub>1</sub> == v<sub>n</sub> (in that order).\n>\n> The restriction on the crate wouldn't be needed if `impl PartialEq<LocalType> for ForeignType` is discouraged, right? If we assume no such impl exists then that rule is equivalent to what the PR currently documents.\n\nGood call. I think this is a good resolution to having a rule that is easy to conceptualize while separately resolving our previously hard-to-pinpoint \"which impl is to blame\" set of issues we got hung up on in the last iteration (https://github.com/rust-lang/rust/pull/115386#issuecomment-1821347832).\n\nThank you Ralf.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 1869723097,
+      "author": "rfcbot",
+      "created_at": "2023-12-26T19:05:50Z",
+      "updated_at": "2024-01-24T10:34:38Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [x] @m-ou-se\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1907857501,
+      "author": "rfcbot",
+      "created_at": "2024-01-24T10:35:58Z",
+      "updated_at": "2024-01-24T10:35:58Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/115386#issuecomment-1869723097). :bell:"
+    },
+    {
+      "id": 1925272009,
+      "author": "rfcbot",
+      "created_at": "2024-02-03T10:39:37Z",
+      "updated_at": "2024-02-03T10:39:37Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/115386#issuecomment-1869723097), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

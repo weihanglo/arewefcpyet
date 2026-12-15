@@ -1,0 +1,72 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 157641,
+  "title": "Do not promote extern statics",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "sjwang05",
+  "created_at": "2026-06-09T05:34:53Z",
+  "closed_at": "2026-08-08T01:44:02Z",
+  "labels": [
+    "A-constant-promotion",
+    "I-lang-radar",
+    "S-waiting-on-bors",
+    "T-lang",
+    "WG-const-eval",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "has-reference-pr",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 4770606850,
+      "author": "oli-obk",
+      "created_at": "2026-06-22T16:34:30Z",
+      "updated_at": "2026-06-22T16:34:30Z",
+      "body": "Please also add a test for the snippet that used to compile:\n\n```rust\nunsafe extern \"C\" {\n    static X: i32;\n}\n\nstatic mut FOO: *const &i32 = [unsafe { &X }].as_ptr();\n```\n\nI think this is a fairly straight forward \"make promotion simpler\" change.\n\n@rfcbot fcp merge lang\n\n## \"Stabilization\" report\n\nThis PR, intended as an ICE fix for\n\n```rust\ntype Fun = unsafe extern \"C\" fn();\n\nstruct Foo(Fun);\n\nstatic FOO: &Foo = &Foo(BAR); // ICE, reading from an extern static\n\nunsafe extern \"C\" {\n    static BAR: Fun;\n}\n```\n\nalso breaks the more benign\n\n```rust\nunsafe extern \"C\" {\n    static X: i32;\n}\n\nstatic mut FOO: *const &i32 = [unsafe { &X }].as_ptr();\n```\n\ninstead requiring it to be written as\n\n```rust\nunsafe extern \"C\" {\n    static X: i32;\n}\n\nstatic HELPER: &i32 = unsafe { &X };\nstatic mut FOO: *const &i32 = [HELPER].as_ptr();\n```\n\nWe encountered a single regression on crater (https://github.com/rust-lang/rust/pull/157641#issuecomment-4768802366), which only exists in an old version of a crate, all newer ones have fixed it. The regression always turns into a compilation failure, unfortunately not in a way that we can make any suggestion for improving it. The diagnostic itself is a generic diagnostic we already emit today and which can get some improvements, but that's orthogonal to this change.\n\nThis also claws back one of the accidental capabilities we gave promotion.\n\nWhile it may be fixable in a way that doesn't break such code, all other ways would just add hacks to the compiler to avoid this really rare case that is easily worked around in code"
+    },
+    {
+      "id": 4770607186,
+      "author": "rust-rfcbot",
+      "created_at": "2026-06-22T16:34:32Z",
+      "updated_at": "2026-06-24T15:33:30Z",
+      "body": "@oli-obk has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [ ] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 4775681359,
+      "author": "traviscross",
+      "created_at": "2026-06-23T04:49:44Z",
+      "updated_at": "2026-06-23T04:49:44Z",
+      "body": "Makes sense to me.  The rule is that we want to reject promotion of code that might fail evaluation.  Here, we're doing that by rejecting derefs of extern statics.  We could reject less and allow reborrows, but not doing that helps keep promotion simple, which it also should be.\n\nThanks @sjwang05 for your efforts on this (and to @oli-obk and @RalfJung for the reviews and support).\n\nIt's my understanding that these more-local rewrites would also be valid:\n\n```rust\nunsafe extern \"C\" { static X: i32; }\nstatic mut FOO: *const &i32 = [const { unsafe { &X } }].as_ptr();\n```\n\n```rust\nunsafe extern \"C\" { static X: i32; }\nstatic mut FOO: *const &i32 = const { [unsafe { &X }] }.as_ptr();\n```\n\n@rfcbot reviewed\n"
+    },
+    {
+      "id": 4790968928,
+      "author": "scottmcm",
+      "created_at": "2026-06-24T15:33:48Z",
+      "updated_at": "2026-06-24T15:33:48Z",
+      "body": "I certainly like moving the tricky cases to requiring `const { … }` where we can get away with it 👍  Happy to follow the const folks' recommendation here.\n\n@rfcbot reviewed "
+    },
+    {
+      "id": 4790969122,
+      "author": "rust-rfcbot",
+      "created_at": "2026-06-24T15:33:49Z",
+      "updated_at": "2026-06-24T15:33:49Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/157641#issuecomment-4770607186). :bell:"
+    },
+    {
+      "id": 4790977776,
+      "author": "nikomatsakis",
+      "created_at": "2026-06-24T15:34:45Z",
+      "updated_at": "2026-06-24T15:34:45Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 4882834215,
+      "author": "rust-rfcbot",
+      "created_at": "2026-07-04T15:34:24Z",
+      "updated_at": "2026-07-04T15:34:24Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/157641#issuecomment-4770607186), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

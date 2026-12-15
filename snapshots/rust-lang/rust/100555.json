@@ -1,0 +1,48 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 100555,
+  "title": "Handle projections as uncovered types during coherence check",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "atsuzaki",
+  "created_at": "2022-08-14T23:25:37Z",
+  "closed_at": "2023-05-28T13:50:35Z",
+  "labels": [
+    "S-inactive",
+    "S-waiting-on-author",
+    "T-types",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 1247006070,
+      "author": "lcnr",
+      "created_at": "2022-09-14T16:19:02Z",
+      "updated_at": "2022-10-03T20:28:18Z",
+      "body": "I propose we merge this soundness fix for #99554 **as a future compatibility lint** as it causes regressions in the wild.\n\n### What does this change\n\nThe orphan check has the goal of asserting that your crate does not contain an impl which may conflict with either 1) a non-blanket impl added in a parent crate in a future compatible way or 2) an impl written in a sibling crate (i.e. a crate with a shared parent).\n\nThe orphan check currently ignores associated types which allows users to avoid the orphan check by using `<T as Id>::This` instead of `T`. The issue is that projections are treated as non-local types instead of uncovered generic parameters, even though they may normalize to an uncovered generic parameter. See #99554 or the tests added by this PR for examples.\n\nThis PR implements the most permissive fix without relying on impl resolution. It treats any projection which uses a type parameter as a potentially uncovered generic parameter. This is necessary as for any projection `<Type<OtherType<Inner<T>>> as Trait>::Assoc` we may potentially have the following impl:\n```rust\nimpl<T> Trait for Type<OtherType<Inner<T>>> {\n    type Assoc = T;\n}\n```\nAssociated types which do not mention any type parameter are allowed, as there is no way they normalize to a type parameter.\n\nThe alternative of trying to instead resolve the associated type feels dangerous, as the projection code assumes that the orphan check succeeded and is not designed to deal with overlapping impls. Currently the orphan check is purely syntactic (on lowered types).\n\n### What are the regressions\n\nwe have the following regressions which have to fail any syntactic check for it to be sound:\n\n- https://github.com/Kixiron/ddshow\n- https://github.com/Tamschi/faible\n- https://github.com/calebzulawski/generic-simd\n- https://crates.io/crates/mdb/0.0.1\n- https://crates.io/crates/microkelvin/0.16.0-rkyv.3\n- https://crates.io/crates/originz/0.0.1\n- https://crates.io/crates/wasmer-types-near/2.4.0\n- https://crates.io/crates/wasmer-types/3.0.0-beta\n\nthey tend to have the following pattern:\n```rust\n#[derive(MyTrait)]\nstruct Foo<T>(T);\n```\nwhich expands to\n```rust\nstruct Foo<T>(T);\n\nimpl<T> TraitA for Foo<T> {\n    type Assoc = SomeType;\n}\n\nimpl<T> TraitB<LocalType> for <Foo<T> as Trait>::Assoc {}\n```\nnow, unless we want the orphan check to actually resolve impls which is both difficult and not great, these impls are all ways to break coherence, as the `Foo<T>: TraitA` impl could use `T` as an associated type.\n\nFor things which create both the `TraitA` and `TraitB` impl we can simply suggest to repeat the associated type in the `TraitB` impl. For derives which only implement `TraitB`, I don't know how to fix that.\n\nthe biggest crate is https://crates.io/crates/wasmer-types-near/2.4.0 with 24000 downloads.\n\n---\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 1247006084,
+      "author": "rfcbot",
+      "created_at": "2022-09-14T16:19:03Z",
+      "updated_at": "2022-10-03T21:20:29Z",
+      "body": "Team member @lcnr has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @compiler-errors\n* [ ] @jackh726\n* [x] @lcnr\n* [x] @nikomatsakis\n* [x] @oli-obk\n* [x] @spastorino\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1266018595,
+      "author": "rfcbot",
+      "created_at": "2022-10-03T20:38:44Z",
+      "updated_at": "2022-10-03T20:38:44Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/100555#issuecomment-1247006084). :bell:"
+    },
+    {
+      "id": 1278176600,
+      "author": "rfcbot",
+      "created_at": "2022-10-13T21:03:50Z",
+      "updated_at": "2022-10-13T21:03:50Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/100555#issuecomment-1247006084), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

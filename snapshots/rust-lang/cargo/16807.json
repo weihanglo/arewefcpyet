@@ -1,0 +1,77 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 16807,
+  "title": "Stabilize `build-dir` layout v2 ",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "ranger-ross",
+  "created_at": "2026-03-30T15:08:26Z",
+  "closed_at": "2026-07-06T13:43:03Z",
+  "labels": [
+    "A-documenting-cargo-itself",
+    "A-testing-cargo-itself",
+    "A-unstable",
+    "S-waiting-on-author",
+    "T-cargo",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 4229430048,
+      "author": "epage",
+      "created_at": "2026-04-11T12:34:20Z",
+      "updated_at": "2026-04-11T12:34:20Z",
+      "body": "While this is technically a two-way door and we have the option of reverting this if nightly finds something, this is disruptive enough that we should propably get a more official sign off\n\n@rfcbot fcp merge cargo"
+    },
+    {
+      "id": 4229609915,
+      "author": "ranger-ross",
+      "created_at": "2026-04-11T14:45:27Z",
+      "updated_at": "2026-04-11T14:46:58Z",
+      "body": "Sorry was waiting for CI to turn green before marking ready for review. (and I forgot)\nI think rfcbot didn't start FCP since it was a draft.\n\nI doubt I have permissions but I'll try anyways :)\n@rfcbot fcp merge cargo"
+    },
+    {
+      "id": 4229642546,
+      "author": "weihanglo",
+      "created_at": "2026-04-11T15:08:30Z",
+      "updated_at": "2026-04-11T15:10:13Z",
+      "body": "@rfcbot fcp merge cargo"
+    },
+    {
+      "id": 4229645184,
+      "author": "weihanglo",
+      "created_at": "2026-04-11T15:10:17Z",
+      "updated_at": "2026-04-11T15:10:17Z",
+      "body": "@rfcbot fcp merge cargo"
+    },
+    {
+      "id": 4229645255,
+      "author": "rust-rfcbot",
+      "created_at": "2026-04-11T15:10:20Z",
+      "updated_at": "2026-06-07T15:05:17Z",
+      "body": "@weihanglo has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @0xPoe\n* [x] @Eh2406\n* [x] @Muscraft\n* [x] @arlosi\n* [ ] @ehuss\n* [x] @epage\n* [ ] @joshtriplett\n* [x] @weihanglo\n\nConcerns:\n\n* https://github.com/rust-lang/rust/pull/155439 (https://github.com/rust-lang/cargo/pull/16807#issuecomment-4359790466)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 4289202750,
+      "author": "rust-rfcbot",
+      "created_at": "2026-04-21T14:10:45Z",
+      "updated_at": "2026-04-21T14:10:45Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/cargo/pull/16807#issuecomment-4229645255). :bell:"
+    },
+    {
+      "id": 4359715024,
+      "author": "rust-rfcbot",
+      "created_at": "2026-05-01T14:17:35Z",
+      "updated_at": "2026-05-01T14:17:35Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/cargo/pull/16807#issuecomment-4229645255), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    },
+    {
+      "id": 4359790466,
+      "author": "weihanglo",
+      "created_at": "2026-05-01T14:34:04Z",
+      "updated_at": "2026-05-01T14:34:04Z",
+      "body": "Thanks @ranger-ross for the work!\n\nLet's block this until issues on rust-lang/rust side are all addressed :)\n\n@rfcbot concern https://github.com/rust-lang/rust/pull/155439"
+    }
+  ]
+}

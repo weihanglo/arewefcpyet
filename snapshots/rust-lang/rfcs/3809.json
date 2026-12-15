@@ -1,0 +1,111 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 3809,
+  "title": "RFC: enable `derive(From)` for single-field structs",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "Kobzol",
+  "created_at": "2025-05-06T11:54:48Z",
+  "closed_at": "2025-08-04T19:48:22Z",
+  "labels": [
+    "I-lang-radar",
+    "T-lang",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 2917056674,
+      "author": "joshtriplett",
+      "created_at": "2025-05-28T17:15:09Z",
+      "updated_at": "2025-05-28T17:15:09Z",
+      "body": "I think this proposal makes sense as written, and it's simple and straightforward.\n\nShould we allow `derive(From)` on single-field structs, to `impl From<FieldType> for Struct`?\n\n@rfcbot merge"
+    },
+    {
+      "id": 2917056764,
+      "author": "rfcbot",
+      "created_at": "2025-05-28T17:15:12Z",
+      "updated_at": "2025-05-28T17:15:13Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [ ] @scottmcm\n* [ ] @tmandry\n* [ ] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2964594802,
+      "author": "traviscross",
+      "created_at": "2025-06-12T00:11:32Z",
+      "updated_at": "2025-06-12T00:16:55Z",
+      "body": "As a comparable, we handled RFC https://github.com/rust-lang/rfcs/pull/3107 (`#[default]`) as a dual lang/libs-api FCP.  Probably I think that makes sense here as well (e.g., it maybe leads to `#[from]`).  This perhaps touches on general \"flavor of the language\" matters, and also raises for us questions about whether we might like to solve the motivation here in some other language-directed way.\n\n@rfcbot fcp cancel\n@rustbot labels +T-libs-api\n"
+    },
+    {
+      "id": 2964594866,
+      "author": "rfcbot",
+      "created_at": "2025-06-12T00:11:34Z",
+      "updated_at": "2025-06-12T00:11:34Z",
+      "body": "@traviscross proposal cancelled."
+    },
+    {
+      "id": 2964595489,
+      "author": "traviscross",
+      "created_at": "2025-06-12T00:12:01Z",
+      "updated_at": "2025-06-12T00:12:01Z",
+      "body": "@rfcbot fcp merge\n\n(And I'll recheck the box for Josh.)"
+    },
+    {
+      "id": 2964595525,
+      "author": "rfcbot",
+      "created_at": "2025-06-12T00:12:02Z",
+      "updated_at": "2025-07-19T11:17:08Z",
+      "body": "Team member @traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [x] @m-ou-se\n* [ ] @nikomatsakis\n* [x] @scottmcm\n* [ ] @tmandry\n* [x] @traviscross\n\nConcerns:\n\n* ~~from-impl-direction-grander-picture~~ resolved by https://github.com/rust-lang/rfcs/pull/3809#issuecomment-3092288159\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3014015344,
+      "author": "scottmcm",
+      "created_at": "2025-06-27T18:22:41Z",
+      "updated_at": "2025-06-27T18:23:10Z",
+      "body": "I guess looking at https://github.com/rust-lang/rfcs/pull/3809#issuecomment-2964595525 all of libs-api has checked their boxes, so I'll just abstain to allow their decision to land, and if they end up concerning anything because of discussion, that's up to them.\n\n@rfcbot abstain\n"
+    },
+    {
+      "id": 3014015544,
+      "author": "rfcbot",
+      "created_at": "2025-06-27T18:22:49Z",
+      "updated_at": "2025-06-27T18:22:49Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3809#issuecomment-2964595525). :bell:"
+    },
+    {
+      "id": 3046141323,
+      "author": "rfcbot",
+      "created_at": "2025-07-07T18:23:21Z",
+      "updated_at": "2025-07-07T18:23:21Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3809#issuecomment-2964595525), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    },
+    {
+      "id": 3046171747,
+      "author": "BurntSushi",
+      "created_at": "2025-07-07T18:35:54Z",
+      "updated_at": "2025-07-07T18:35:54Z",
+      "body": "Oops, I meant to register a concern here to reflect discussion above. Not sure if it's too late, but I'll try anyway.\n\n@rfcbot concern from-impl-direction-grander-picture"
+    },
+    {
+      "id": 3092288159,
+      "author": "BurntSushi",
+      "created_at": "2025-07-19T11:17:03Z",
+      "updated_at": "2025-07-19T11:17:03Z",
+      "body": "@rfcbot resolve from-impl-direction-grander-picture\n\nThank you for updating the RFC. I'm on board with moving this forward. But I suspect we will need to decide on whether and if we are to add `derive(Into)` for the other direction before stabilization. And in particular, I am suspicious of `derive(Into)` given that it won't be adding an implementation of the `Into` trait. And if that isn't called `derive(Into)`, then I predict there will be a naming conundrum. Anyway, we don't have to resolve that here, but I am skeptical of this being stabilized before we have a more complete picture of the \"maximalist\" version of this RFC."
+    },
+    {
+      "id": 3092288290,
+      "author": "rfcbot",
+      "created_at": "2025-07-19T11:17:10Z",
+      "updated_at": "2025-07-19T11:17:10Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3809#issuecomment-2964595525). :bell:"
+    },
+    {
+      "id": 3145592381,
+      "author": "traviscross",
+      "created_at": "2025-08-01T19:42:20Z",
+      "updated_at": "2025-08-01T19:42:20Z",
+      "body": "@rfcbot ping"
+    }
+  ]
+}

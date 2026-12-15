@@ -1,0 +1,52 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 153990,
+  "title": "Decide and document where stdarch intrinsics are allowed to diverge from asm behavior",
+  "kind": "issue",
+  "state": "closed",
+  "author": "RalfJung",
+  "created_at": "2026-03-10T14:00:25Z",
+  "closed_at": "2026-07-10T07:11:11Z",
+  "labels": [
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 4163947902,
+      "author": "Amanieu",
+      "created_at": "2026-03-31T16:37:36Z",
+      "updated_at": "2026-03-31T16:37:36Z",
+      "body": "This was discussed in the @rust-lang/libs-api meeting. Our conclusion is more or less what I stated in my [previous comment](https://github.com/rust-lang/rust/issues/153990#issuecomment-4076591833): since stdarch fundamentally mirrors the vendor-specific C API, we essentially want to follow what Clang does. If in the future Clang decides to change their policy on intrinsics then we will likely make the same change in Rust as well.\n\n@rfcbot merge libs-api"
+    },
+    {
+      "id": 4164000305,
+      "author": "Amanieu",
+      "created_at": "2026-03-31T16:46:37Z",
+      "updated_at": "2026-03-31T16:46:37Z",
+      "body": "@rfcbot merge libs-api"
+    },
+    {
+      "id": 4164000537,
+      "author": "rust-rfcbot",
+      "created_at": "2026-03-31T16:46:39Z",
+      "updated_at": "2026-06-09T00:58:56Z",
+      "body": "@Amanieu has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [ ] @the8472\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 4654988352,
+      "author": "rust-rfcbot",
+      "created_at": "2026-06-09T01:00:11Z",
+      "updated_at": "2026-06-09T01:00:11Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/153990#issuecomment-4164000537). :bell:"
+    },
+    {
+      "id": 4747370197,
+      "author": "rust-rfcbot",
+      "created_at": "2026-06-19T01:02:04Z",
+      "updated_at": "2026-06-19T01:02:04Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/153990#issuecomment-4164000537), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

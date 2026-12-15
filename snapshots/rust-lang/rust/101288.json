@@ -1,0 +1,51 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 101288,
+  "title": "Tracking Issue for `{char, u8}::is_ascii_octdigit`",
+  "kind": "issue",
+  "state": "open",
+  "author": "oppiliappan",
+  "created_at": "2022-09-01T15:59:09Z",
+  "closed_at": null,
+  "labels": [
+    "C-tracking-issue",
+    "T-libs"
+  ],
+  "comments": [
+    {
+      "id": 1749776069,
+      "author": "joshtriplett",
+      "created_at": "2023-10-05T23:09:11Z",
+      "updated_at": "2023-10-05T23:09:11Z",
+      "body": "Shall we stabilize is_ascii_octdigit?\n\n@rfcbot merge"
+    },
+    {
+      "id": 1749776085,
+      "author": "rfcbot",
+      "created_at": "2023-10-05T23:09:12Z",
+      "updated_at": "2023-10-10T13:39:49Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Amanieu\n* [x] @BurntSushi\n* [ ] @dtolnay\n* [x] @joshtriplett\n* [ ] @m-ou-se\n\nConcerns:\n\n* does not pull its weight (https://github.com/rust-lang/rust/issues/101288#issuecomment-1755451067)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1755451067,
+      "author": "BurntSushi",
+      "created_at": "2023-10-10T13:39:45Z",
+      "updated_at": "2023-10-10T13:39:45Z",
+      "body": "@rfcbot concern does not pull its weight\n\nI'll file this concern because I'm not totally sold on this method either, but I lean towards including it. It fits right in with existing methods. With that said, octal notation is in my experience way less frequently used than either decimal or hexadecimal, so I'm not sold that it's worth adding a method specifically for it.\n\nWe have at least a few examples where we load up types with lots of different methods, so I tend to think we should try to approach that problem in other ways. For example, improving rustdoc output. I am a casual user of separating methods into different groups based on categories that I think might be useful to others. Of course, one of the issues with this approach is that grouping is also somewhat determined by trait bounds, so this could overall be somewhat confusing given the status quo of rustdoc."
+    },
+    {
+      "id": 1893132713,
+      "author": "dtolnay",
+      "created_at": "2024-01-16T06:17:50Z",
+      "updated_at": "2024-01-16T06:17:50Z",
+      "body": "From the last couple comments, I get the sense this is not going to go through.\n\n@rfcbot fcp cancel"
+    },
+    {
+      "id": 1893132736,
+      "author": "rfcbot",
+      "created_at": "2024-01-16T06:17:52Z",
+      "updated_at": "2024-01-16T06:17:52Z",
+      "body": "@dtolnay proposal cancelled."
+    }
+  ]
+}

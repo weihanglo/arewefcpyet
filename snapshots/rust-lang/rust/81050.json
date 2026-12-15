@@ -1,0 +1,126 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 81050,
+  "title": "Stabilize core::task::ready!",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "yoshuawuyts",
+  "created_at": "2021-01-15T18:31:33Z",
+  "closed_at": "2021-07-29T00:31:13Z",
+  "labels": [
+    "A-async-await",
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "needs-fcp",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 765341776,
+      "author": "KodrAus",
+      "created_at": "2021-01-22T11:38:32Z",
+      "updated_at": "2021-01-22T11:38:32Z",
+      "body": "@rfcbot fcp merge\n\nThis stabilizes the `task::ready!` macro, which is used in manual futures implementations to early-return on `Poll::Pending`."
+    },
+    {
+      "id": 765341798,
+      "author": "rfcbot",
+      "created_at": "2021-01-22T11:38:35Z",
+      "updated_at": "2021-05-12T17:40:42Z",
+      "body": "Team member @KodrAus has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @KodrAus\n* [x] @dtolnay\n* [x] @m-ou-se\n* [x] @sfackler\n* [ ] @withoutboats\n\nConcerns:\n\n* naming (https://github.com/rust-lang/rust/pull/81050#issuecomment-773921605)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 773690659,
+      "author": "tmandry",
+      "created_at": "2021-02-05T00:18:32Z",
+      "updated_at": "2021-02-05T00:18:32Z",
+      "body": "> @tmandry are you able to file a concern about naming?\n\nNot sure, but I can try...\n\n@rfcbot concern naming"
+    },
+    {
+      "id": 773921605,
+      "author": "m-ou-se",
+      "created_at": "2021-02-05T09:46:46Z",
+      "updated_at": "2021-02-05T09:46:46Z",
+      "body": "@rfcbot concern naming"
+    },
+    {
+      "id": 875858827,
+      "author": "m-ou-se",
+      "created_at": "2021-07-07T19:07:48Z",
+      "updated_at": "2021-07-07T19:07:48Z",
+      "body": "@rfcbot cancel"
+    },
+    {
+      "id": 875858838,
+      "author": "rfcbot",
+      "created_at": "2021-07-07T19:07:49Z",
+      "updated_at": "2021-07-07T19:07:49Z",
+      "body": "@m-ou-se proposal cancelled."
+    },
+    {
+      "id": 875858917,
+      "author": "m-ou-se",
+      "created_at": "2021-07-07T19:07:55Z",
+      "updated_at": "2021-07-07T19:07:55Z",
+      "body": "@rfcbot merge"
+    },
+    {
+      "id": 875858997,
+      "author": "rfcbot",
+      "created_at": "2021-07-07T19:08:02Z",
+      "updated_at": "2021-07-07T22:52:22Z",
+      "body": "Team member @m-ou-se has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [x] @m-ou-se\n* [ ] @yaahc\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 875859400,
+      "author": "rfcbot",
+      "created_at": "2021-07-07T19:08:39Z",
+      "updated_at": "2021-07-07T19:08:39Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/81050#issuecomment-875858997). :bell:"
+    },
+    {
+      "id": 880161319,
+      "author": "joshtriplett",
+      "created_at": "2021-07-14T19:45:21Z",
+      "updated_at": "2021-07-14T19:45:21Z",
+      "body": "We discussed this in today's @rust-lang/libs-api meeting. We found the most recent round of arguments compelling: neither `ready` nor `if_ready` is especially clear, and `ready!` at least has precedent. In addition, `ready!` being a macro does make it clear that it *could* affect control flow. It also helps that this is `std::task::ready!`, with no plans to add it to any kind of prelude or similar.\n\nNot everyone was concerned about the issue of deprecation; some of us felt that whether this was called `ready!` or `if_ready!` there'd still be a long transition period from framework-specific paths to the standard library path. But we all roughly agreed that renaming doesn't really seem worthwhile.\n\n@rfcbot cancel"
+    },
+    {
+      "id": 880161328,
+      "author": "rfcbot",
+      "created_at": "2021-07-14T19:45:22Z",
+      "updated_at": "2021-07-14T19:45:22Z",
+      "body": "@joshtriplett proposal cancelled."
+    },
+    {
+      "id": 880161503,
+      "author": "joshtriplett",
+      "created_at": "2021-07-14T19:45:40Z",
+      "updated_at": "2021-07-14T19:45:40Z",
+      "body": "Shall we merge this as `std::task::ready!`?\n\n@rfcbot merge"
+    },
+    {
+      "id": 880161509,
+      "author": "rfcbot",
+      "created_at": "2021-07-14T19:45:41Z",
+      "updated_at": "2021-07-28T14:55:57Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [x] @m-ou-se\n* [x] @yaahc\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 880204219,
+      "author": "rfcbot",
+      "created_at": "2021-07-14T20:56:58Z",
+      "updated_at": "2021-07-14T20:56:58Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/81050#issuecomment-880161509). :bell:"
+    },
+    {
+      "id": 886110846,
+      "author": "rfcbot",
+      "created_at": "2021-07-24T21:00:39Z",
+      "updated_at": "2021-07-24T21:00:39Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/81050#issuecomment-880161509), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

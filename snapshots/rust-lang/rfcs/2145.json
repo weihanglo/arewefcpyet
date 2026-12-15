@@ -1,0 +1,54 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 2145,
+  "title": "RFC: Type privacy and private-in-public lints",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "petrochenkov",
+  "created_at": "2017-09-10T19:30:38Z",
+  "closed_at": "2018-02-07T17:47:38Z",
+  "labels": [
+    "A-privacy",
+    "A-typesystem",
+    "Ergonomics Initiative",
+    "T-lang",
+    "final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 329023808,
+      "author": "aturon",
+      "created_at": "2017-09-13T00:38:41Z",
+      "updated_at": "2017-09-13T00:38:41Z",
+      "body": "Thanks much, @petrochenkov!\n\nThis came out of a [long-running discussion](https://internals.rust-lang.org/t/lang-team-minutes-private-in-public-rules/4504) on internals with oversight from the lang team. I'm going to go ahead and kick off the full review process:\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 329023811,
+      "author": "rfcbot",
+      "created_at": "2017-09-13T00:38:42Z",
+      "updated_at": "2017-09-25T23:17:28Z",
+      "body": "Team member @aturon has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [x] @nikomatsakis\n* [x] @nrc\n* [x] @pnkfelix\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/dikaiosune/rust-dashboard/blob/master/RFCBOT.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 330701738,
+      "author": "cramertj",
+      "created_at": "2017-09-19T23:26:27Z",
+      "updated_at": "2017-09-19T23:28:49Z",
+      "body": "Apologies for my delay in responding to this RFC!\n\nThe RFC itself is well-specified and the guide and reference-level explanations make sense to me. However, I'm struggling to understand the motivations behind this change. Primarily, it seems to me like allowing a private type or trait to appear in a public interface is nearly always going to result in a sub-par end-user experience. Documentation won't be able to provide information about the non-public type and values of type will be strangely unusable.\n\nOne major point that came up in previous discussions was the ability to make a private supertrait of a public trait so as to prevent users from providing their own implementation. Personally, I think this design would be really confusing to me as an end-user of a library: I'd still try to implement the trait, but then I'd get confused and stuck trying to understand how to properly name and implement a trait that I could clearly see in the documentation. If this is a primary motivation for this RFC, I'd strongly prefer we look to  more natural and self-explanatory solutions such as first-class sealed traits, rather than hard-to-understand exceptions to Rust's privacy rules.\n\n@rfcbot concern motivation"
+    },
+    {
+      "id": 332041962,
+      "author": "rfcbot",
+      "created_at": "2017-09-25T23:26:12Z",
+      "updated_at": "2017-09-25T23:26:12Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2145#issuecomment-329023811). :bell:"
+    },
+    {
+      "id": 334622746,
+      "author": "rfcbot",
+      "created_at": "2017-10-05T23:51:19Z",
+      "updated_at": "2017-10-05T23:51:19Z",
+      "body": "The final comment period is now complete."
+    }
+  ]
+}

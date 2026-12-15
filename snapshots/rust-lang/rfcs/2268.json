@@ -1,0 +1,51 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 2268,
+  "title": "RFC Legal double reference",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "Dynisious",
+  "created_at": "2017-12-27T10:19:00Z",
+  "closed_at": "2018-02-14T06:46:29Z",
+  "labels": [
+    "T-lang",
+    "final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 360561401,
+      "author": "nikomatsakis",
+      "created_at": "2018-01-25T18:46:41Z",
+      "updated_at": "2018-01-25T18:46:41Z",
+      "body": "@rfcbot fcp close\n\nIf I understood this RFC correctly, it is very similar to @arielb1's prior proposal of [`Ref2Φ`](https://internals.rust-lang.org/t/accepting-nested-method-calls-with-an-mut-self-receiver/4588/24?u=nikomatsakis). I believe that the discussion of Ref2 from [the nested method calls RFC](https://github.com/rust-lang/rfcs/blob/master/text/2025-nested-method-calls.md) is basically still apt. In short, it may be a direction that we want to go eventually, but let's move cautiously, because it could make borrows much harder to understand without a big increase in expressiveness.\n\nIn any case, I think that now is not the time to be making these sorts of deeper changes to borrowing. We're still working on integrating NLL and two-phase-borrows, which is going to be a big change in how Rust feels. I am reluctant to tinker more with borrows until we have a string feeling for how that will play out.\n\nTherefore, I move to close this RFC.\n\nThanks @Dynisious for the suggestion, however! I think this is something we may well want to revisit in the future. "
+    },
+    {
+      "id": 360561402,
+      "author": "rfcbot",
+      "created_at": "2018-01-25T18:46:41Z",
+      "updated_at": "2018-01-31T21:13:07Z",
+      "body": "Team member @nikomatsakis has proposed to close this. The next step is review by the rest of the tagged teams:\n\n* [x] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [x] @nikomatsakis\n* [x] @nrc\n* [x] @pnkfelix\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/RFCBOT.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 362074954,
+      "author": "rfcbot",
+      "created_at": "2018-01-31T21:22:34Z",
+      "updated_at": "2018-01-31T21:22:34Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2268#issuecomment-360561402). :bell:"
+    },
+    {
+      "id": 362074955,
+      "author": "rfcbot",
+      "created_at": "2018-01-31T21:22:35Z",
+      "updated_at": "2018-01-31T21:22:35Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2268#issuecomment-360561402). :bell:"
+    },
+    {
+      "id": 364694072,
+      "author": "rfcbot",
+      "created_at": "2018-02-10T21:24:37Z",
+      "updated_at": "2018-02-10T21:24:37Z",
+      "body": "The final comment period is now complete."
+    }
+  ]
+}

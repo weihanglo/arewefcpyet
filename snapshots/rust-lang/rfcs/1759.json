@@ -1,0 +1,44 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 1759,
+  "title": "RFC: Abort by default",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "ticki",
+  "created_at": "2016-10-01T13:22:40Z",
+  "closed_at": "2016-10-05T15:19:17Z",
+  "labels": [
+    "T-lang",
+    "T-libs-api"
+  ],
+  "comments": [
+    {
+      "id": 251692039,
+      "author": "nikomatsakis",
+      "created_at": "2016-10-05T14:31:51Z",
+      "updated_at": "2016-10-05T14:32:22Z",
+      "body": "@rfcbot fcp close\n\nLike many others, I think that this change isn't sufficiently well-motivated and not worth the chance of perturbing existing code. The [discussion in the @rust-lang/libs team](https://github.com/rust-lang/rfcs/pull/1759#issuecomment-251244493) team seems to have come to a similar conclusion. Moreover, my sense is that the major arguments which are going to be made have already been made. Therefore, I propose that we go to FCP with the intention of closing this RFC. (If you feel I'm being too hasty here, though, please do object!)\n\nMajor points raised in the conversation thus far:\n- Silently changing the default would be a [breaking change in effect](https://github.com/rust-lang/rfcs/pull/1759#issuecomment-250936848), regardless of the letter of the law, and [with little motivation](https://github.com/rust-lang/rfcs/pull/1759#issuecomment-251056673).\n- However, it **would** discourage people from [using panics like exceptions](https://github.com/rust-lang/rfcs/pull/1759#discussion_r81462333). But it [might unsafe code ignore unwinding more readily](https://github.com/rust-lang/rfcs/pull/1759#issuecomment-250950951).\n- Unwinding has not only costs but also many benefits, and its use is [not as narrow as the RFC suggests](https://github.com/rust-lang/rfcs/pull/1759#issuecomment-250950951). Moreover, even though it has some cost, having recovery be the default rather than abort is friendlier and more the norm.\n"
+    },
+    {
+      "id": 251705208,
+      "author": "rfcbot",
+      "created_at": "2016-10-05T15:15:42Z",
+      "updated_at": "2016-10-06T08:40:27Z",
+      "body": "FCP proposed with disposition to close. Review requested from:\n- [ ] @BurntSushi\n- [ ] @Kimundi\n- [ ] @alexcrichton\n- [ ] @aturon\n- [ ] @brson\n- [x] @eddyb\n- [ ] @nikomatsakis\n- [x] @nrc\n- [ ] @pnkfelix\n- [ ] @sfackler\n\nNo concerns currently listed.\nSee [this document](https://github.com/dikaiosune/rust-dashboard/blob/master/RFCBOT.md) for info about what commands tagged team members can give me.\n"
+    },
+    {
+      "id": 252092200,
+      "author": "nikomatsakis",
+      "created_at": "2016-10-06T21:20:26Z",
+      "updated_at": "2016-10-06T21:20:26Z",
+      "body": "@rfcbot fcp cancel\n"
+    },
+    {
+      "id": 252097946,
+      "author": "rfcbot",
+      "created_at": "2016-10-06T21:45:22Z",
+      "updated_at": "2016-10-06T21:45:22Z",
+      "body": "@nikomatsakis FCP proposal cancelled.\n"
+    }
+  ]
+}

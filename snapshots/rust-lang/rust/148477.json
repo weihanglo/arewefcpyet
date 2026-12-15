@@ -1,0 +1,61 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 148477,
+  "title": "don't normalize where-clauses when checking well-formedness",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "lqd",
+  "created_at": "2025-11-04T14:10:03Z",
+  "closed_at": "2025-12-12T12:59:43Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-types",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors"
+  ],
+  "comments": [
+    {
+      "id": 3581343604,
+      "author": "lcnr",
+      "created_at": "2025-11-26T13:32:17Z",
+      "updated_at": "2025-12-01T09:06:46Z",
+      "body": "@rfcbot fcp merge types\n\n\n## Summary\n\nThis remove the normalization of where-clauses before checking that they are well-formed, causing the following pattern to now error:\n```rust\npub struct View<A>(A);\npub trait Data {\n    type Elem;\n}\nimpl<'a, A> Data for View<&'a A> {\n    type Elem = A;\n}\n\npub fn repro<'a, T>()\nwhere\n    <View<&'a T> as Data>::Elem: Sized, // ERRROR: requires `T: 'a`\n{\n}\n```\n\nWe generally do not want to check well-formedness after normalization. Normalization expects its input to be well-formed and we break that invariant by normalizing before we ever check well-formedness.\n\nDue to *reasons* we currently do sometimes normalize before checking well-formedness. Notably we do so for impl headers. We are only able to use the normalized impl header for implied bounds, so checking that the unnormalized impl header is well-formed results in undesirable errors. Note that this is currently unsound, cc #100051.\n\nOther parts of the type system do check well-formedness before normalizing, e.g. function signatures are checked for well-formedness before normalization inside of MIR borrowck. We also check WF of types inside of bodies before normalization.\n\nWe generally want to move towards always checking WF before normalization. While it currently can result in WF types in the source being accepted, e.g. `<RequireStatic<'a> as ToUnit>::Unit` gets accepted, with const generics this will actually be unsound by normalizing to something containing a value whose invariants are checked as part of its constructor, not of its type, cc #142239.\n\nWe should move everything to check well-formedness before normalization once we've got proper implied bounds support, as that allows us to use implied bounds from unnormalized types in the signature without being unsound. Until then, I would also like to move as much code as possible to check WF before normalization as long as the resulting breakage is acceptable.\n\nI spent some time looking at the relevant code and it's somewhat of a mess and expect us to be able to do a lot here even before then. E.g. we should start checking also checking the type of constants for WF before normalizing it #100041.\n\nI do think this is a step in the right direction and would like to merge this as is. I am open to mentoring somebody already somewhat experienced here. We should probably start by collecting and documenting the status quo: where do we check WF before normalization and where do we not so yet.\n\nThis fixes the divergence between the old and new solver from https://github.com/rust-lang/trait-system-refactor-initiative/issues/255 by also emitting an error in the old solver.\n\n### What is stabilized n/a\n\n### What isn't stabilized n/a\n\n## Design\n\n### Reference\n\nThe reference does not describe whether and how we normalize before checking well-formedness.\n\n### RFC history n/a\n\n### Answers to unresolved questions n/a\n\n### Post-RFC changes n/a\n\n### Key points n/a\n\n### Nightly extensions n/a\n\n### Doors closed n/a\n\n## Feedback\n\n### Call for testing n/a\n\n### Nightly use n/a\n\n## Implementation\n\n### Major parts n/a\n\n### Coverage\n\n@lqd, please add the test from https://github.com/rust-lang/trait-system-refactor-initiative/issues/255\n\n### Outstanding bugs\n\nOur handling of well-formedness is generally something of a mess right now. While some of these issues require proper implied bounds on binders support, not all of them do and we should look into fixing some of them.\n\nWe don't check WF before normalization in places where we should, e.g. #100041. Even when only getting implied bounds after normalization, our handling of them is still unsound #100051.\n\nWe also sometimes don't check WF at all, e.g. #123312 or #104478.\n\n\n### Outstanding FIXMEs n/a\n\n### Tool changes n/a\n\n### Breaking changes\n\nCrater report: https://github.com/rust-lang/rust/pull/148477#issuecomment-3536968428\nCrater analysis: https://github.com/rust-lang/rust/pull/148477#issuecomment-3511713103\n\nWe've got `modcholesky` with the same failure as in the PR description and https://github.com/vilicvane/unipipe which generates macros which only reference an impl self-type in the where-bounds.\n\n`modcholesky` can be fixed by replacing the where-bound with it's normalized form.\n\nwe should reach out to https://github.com/vilicvane/unipipe to suggest moving the self-type as a trait argument of the generated traits, see [#t-types/nominated > #148477: crater: don't normalize where-clauses when checkin… @ 💬](https://rust-lang.zulipchat.com/#narrow/channel/326866-t-types.2Fnominated/topic/.23148477.3A.20crater.3A.20don't.20normalize.20where-clauses.20when.20checkin.E2.80.A6/near/557935615). I think we should opening a PR for them before landing this. If that fix does not work out I would still land this breakage regardless.\n\n## Type system, opsem\n\n### Compile-time checks n/a\n\n### Type system rules n/a\n\n### Sound by default? n/a\n\n### Breaks the AM? n/a\n\n## Common interactions\n\n### Temporaries n/a\n\n### Drop order n/a\n\n### Pre-expansion / post-expansion n/a\n\n### Edition hygiene n/a\n\n### SemVer implications n/a\n\n### Exposing other features n/a\n\n## History\n\nWould be nice, so much effort though and I don't want to block this PR on that :sweat_smile:\n\n## Acknowledgments n/a\n\n## Open items\n\n- [x] open fixes to the two affected projects\n- [ ] add ui test for this change\n\n## References n/a"
+    },
+    {
+      "id": 3581358486,
+      "author": "lcnr",
+      "created_at": "2025-11-26T13:36:05Z",
+      "updated_at": "2025-11-26T13:36:05Z",
+      "body": "@rfcbot ping"
+    },
+    {
+      "id": 3585056548,
+      "author": "lcnr",
+      "created_at": "2025-11-27T10:07:01Z",
+      "updated_at": "2025-11-27T10:07:01Z",
+      "body": "https://github.com/rust-lang/rust/pull/148477#issuecomment-3581343604\n\n@rfcbot fcp merge types"
+    },
+    {
+      "id": 3585056694,
+      "author": "rust-rfcbot",
+      "created_at": "2025-11-27T10:07:03Z",
+      "updated_at": "2025-11-30T16:27:17Z",
+      "body": "Team member @lcnr has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @BoxyUwU\n* [ ] @jackh726\n* [x] @lcnr\n* [ ] @oli-obk\n* [x] @spastorino\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3592789205,
+      "author": "rust-rfcbot",
+      "created_at": "2025-11-30T16:28:00Z",
+      "updated_at": "2025-11-30T16:28:00Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/148477#issuecomment-3585056694). :bell:"
+    },
+    {
+      "id": 3637936018,
+      "author": "rust-rfcbot",
+      "created_at": "2025-12-10T16:30:08Z",
+      "updated_at": "2025-12-10T16:30:08Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/148477#issuecomment-3585056694), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

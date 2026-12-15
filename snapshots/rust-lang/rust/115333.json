@@ -1,0 +1,93 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 115333,
+  "title": "Guarantee representation of None in NPO",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "joshlf",
+  "created_at": "2023-08-29T06:48:52Z",
+  "closed_at": "2023-11-03T22:32:15Z",
+  "labels": [
+    "A-option-result",
+    "S-waiting-on-bors",
+    "T-lang",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "perf-regression",
+    "perf-regression-triaged"
+  ],
+  "comments": [
+    {
+      "id": 1697979984,
+      "author": "tmandry",
+      "created_at": "2023-08-29T19:03:30Z",
+      "updated_at": "2023-08-29T19:03:50Z",
+      "body": "@rfcbot fcp merge"
+    },
+    {
+      "id": 1697980592,
+      "author": "rfcbot",
+      "created_at": "2023-08-29T19:03:59Z",
+      "updated_at": "2023-10-13T23:19:32Z",
+      "body": "Team member @tmandry has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [ ] @m-ou-se\n* [x] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n* [x] @tmandry\n\nConcerns:\n\n* ~~None-value of `Option<fat-reference>`~~ resolved by https://github.com/rust-lang/rust/pull/115333#issuecomment-1762370353\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1726269752,
+      "author": "nikomatsakis",
+      "created_at": "2023-09-19T18:25:54Z",
+      "updated_at": "2023-09-19T18:26:32Z",
+      "body": "@rfcbot reviewed -- I'm in favor of making guarantees here! No strong opinion about whether this is the right place to write the doc."
+    },
+    {
+      "id": 1749348753,
+      "author": "rfcbot",
+      "created_at": "2023-10-05T17:24:21Z",
+      "updated_at": "2023-10-05T17:24:21Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/115333#issuecomment-1697980592). :bell:"
+    },
+    {
+      "id": 1752149639,
+      "author": "the8472",
+      "created_at": "2023-10-08T20:04:06Z",
+      "updated_at": "2023-10-09T22:30:50Z",
+      "body": "@rfcbot concern None-value of `Option<fat-reference>`\n\nIn #116542 I noticed that adding range information to slice refs makes the length of the reference eligible for niche optimizations, which means `Option::None` for `Option<&[u8]>` could  be stored as `(uninit, isize::MAX + 1)` or something like that because the niche is larger and thus the preferred one. The same would likely happen if we add that kind of metadata for dyn-refs.\n\nCan we limit these guarantees to thin refs?"
+    },
+    {
+      "id": 1752200805,
+      "author": "joshlf",
+      "created_at": "2023-10-09T00:07:27Z",
+      "updated_at": "2023-10-09T00:07:27Z",
+      "body": "> @rfcbot concern None-value of `Option<fat-reference>`\n> \n> In #116542 I noticed that adding range information to slice refs makes the length of the reference eligible for niche optimizations, which means `Option::None` for `Option<&[u8]>` be stored as `(uninit, isize::MAX + 1)` or something like that because the niche is larger and thus the preferred one. The same would likely happen if we add that kind of metadata for dyn-refs.\n> \n> Can we limit these guarantees to thin refs?\n\nFine by me. Two questions:\n* Any suggestions on what language to use?\n* Since we're in FCP, does this proposed change need to be approved somehow, or can I just go ahead and update the PR?"
+    },
+    {
+      "id": 1753971351,
+      "author": "tmandry",
+      "created_at": "2023-10-09T22:19:15Z",
+      "updated_at": "2023-10-09T22:19:15Z",
+      "body": "I'll proxy @the8472's concern, to make sure we come to a resolution before merging. I'm also re-nominating for lang team discussion so the team has a chance to flag any concerns they have with this change.\n\nSince the change would be _more_ conservative than the original proposal, though, I don't think it requires a new FCP.\n\n@rfcbot concern None-value of `Option<fat-reference>`\n@rustbot label I-lang-nominated"
+    },
+    {
+      "id": 1762370353,
+      "author": "tmandry",
+      "created_at": "2023-10-13T23:19:29Z",
+      "updated_at": "2023-10-13T23:19:29Z",
+      "body": "@rfcbot resolve None-value of `Option<fat-reference>`\n\n"
+    },
+    {
+      "id": 1762370391,
+      "author": "rfcbot",
+      "created_at": "2023-10-13T23:19:34Z",
+      "updated_at": "2023-10-13T23:19:34Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/115333#issuecomment-1697980592). :bell:"
+    },
+    {
+      "id": 1776180164,
+      "author": "rfcbot",
+      "created_at": "2023-10-23T23:23:17Z",
+      "updated_at": "2023-10-23T23:23:17Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/115333#issuecomment-1697980592), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

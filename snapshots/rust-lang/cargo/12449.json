@@ -1,0 +1,47 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 12449,
+  "title": "feat(metadata): Add profiles information to `cargo metadata`",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "calavera",
+  "created_at": "2023-08-05T15:59:09Z",
+  "closed_at": "2023-10-05T09:31:39Z",
+  "labels": [
+    "A-manifest",
+    "A-profiles",
+    "Command-metadata",
+    "S-waiting-on-review",
+    "T-cargo"
+  ],
+  "comments": [
+    {
+      "id": 1699618448,
+      "author": "ehuss",
+      "created_at": "2023-08-30T18:01:56Z",
+      "updated_at": "2023-08-30T18:01:56Z",
+      "body": "@rfcbot fcp merge\n\n@rust-lang/cargo Just checking if people would be ok with adding the TOML profiles from the manifest in `cargo metadata`. I believe this will also show up with `cargo read-manifest`.\n"
+    },
+    {
+      "id": 1699631451,
+      "author": "rfcbot",
+      "created_at": "2023-08-30T18:12:40Z",
+      "updated_at": "2023-09-26T11:05:07Z",
+      "body": "Team member @ehuss has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Eh2406\n* [ ] @Muscraft\n* [ ] @arlosi\n* [x] @ehuss\n* [ ] @epage\n* [ ] @joshtriplett\n* [ ] @weihanglo\n\nConcerns:\n\n* default-config (https://github.com/rust-lang/cargo/pull/12449#issuecomment-1699910665)\n* \"JSON message compatibility\" (https://github.com/rust-lang/cargo/pull/12449#issuecomment-1735314163)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1699910665,
+      "author": "epage",
+      "created_at": "2023-08-30T22:05:21Z",
+      "updated_at": "2023-08-30T22:05:21Z",
+      "body": "@rfcbot concern default-config\n\nSee https://github.com/rust-lang/cargo/pull/12449#discussion_r1310878610"
+    },
+    {
+      "id": 1735314163,
+      "author": "weihanglo",
+      "created_at": "2023-09-26T11:05:03Z",
+      "updated_at": "2023-09-26T11:05:03Z",
+      "body": "@rfcbot concern \"JSON message compatibility\"\n\n\nThis PR insta-stabilizes all profiles settings in JSON format. However, we do have some issues around JSON message compatbility, especially when we want to add more types to a field later. The issue is tracked in <https://github.com/rust-lang/cargo/issues/12377>.\n\nDo we want to resolve #12377 first then merge this PR? Should we look into each field and determine the serialization format one by one? Or both?"
+    }
+  ]
+}

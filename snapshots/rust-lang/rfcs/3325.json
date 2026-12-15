@@ -1,0 +1,116 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 3325,
+  "title": "unsafe attributes",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "RalfJung",
+  "created_at": "2022-10-11T10:07:15Z",
+  "closed_at": "2024-05-06T05:40:04Z",
+  "labels": [
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 1396911218,
+      "author": "joshtriplett",
+      "created_at": "2023-01-19T12:35:51Z",
+      "updated_at": "2023-01-19T12:35:51Z",
+      "body": "@rfcbot merge"
+    },
+    {
+      "id": 1396911253,
+      "author": "rfcbot",
+      "created_at": "2023-01-19T12:35:53Z",
+      "updated_at": "2024-03-25T10:34:51Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n* [x] @tmandry\n\nConcerns:\n\n* ~~change-syntax-to-drop-parentheses~~ resolved by https://github.com/rust-lang/rfcs/pull/3325#issuecomment-1458714974\n* ~~maybe-make-this-part-of-next-edition~~ resolved by https://github.com/rust-lang/rfcs/pull/3325#issuecomment-1458690311\n* ~~syntax-not-ideal~~ resolved by https://github.com/rust-lang/rfcs/pull/3325#issuecomment-2017689806\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1404512093,
+      "author": "tmandry",
+      "created_at": "2023-01-26T03:05:30Z",
+      "updated_at": "2023-01-26T03:05:30Z",
+      "body": "@rfcbot reviewed \n\n> However that could make it tricky to consistently support non-builtin unsafe attributes in the future, so the RFC proposes to not do that yet.\n\nNot a blocking concern since this is forward-compatible, but I don't see how supporting safe attributes makes it difficult to support non-builtin unsafe attributes in the future. I suppose nesting could be problematic if we support nesting under arbitrary unknown attributes. "
+    },
+    {
+      "id": 1438978609,
+      "author": "rfcbot",
+      "created_at": "2023-02-21T19:20:50Z",
+      "updated_at": "2023-02-21T19:20:50Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3325#issuecomment-1396911253). :bell:"
+    },
+    {
+      "id": 1438988272,
+      "author": "pnkfelix",
+      "created_at": "2023-02-21T19:30:25Z",
+      "updated_at": "2023-02-21T19:30:25Z",
+      "body": "@rfcbot concern maybe-make-this-part-of-next-edition\n\nDuring T-lang triage, I posed the question of whether we should not push to land this change across all Rust editions, and instead have it only become a change on e.g. Rust 2024.\n\nIf we *do* want this to be coupled to the edition boundary, then it would be good for the RFC to spell out how it is coupled to the edition. (E.g. maybe it is always warn-by-default for Rust editions < 2024, but is a hard error to leave out the `unsafe`-discharge for edition >= 2024.)"
+    },
+    {
+      "id": 1448727307,
+      "author": "nikomatsakis",
+      "created_at": "2023-02-28T19:17:01Z",
+      "updated_at": "2023-02-28T19:17:01Z",
+      "body": "@rfcbot approved\n\nI'm in favor of the idea."
+    },
+    {
+      "id": 1448727420,
+      "author": "nikomatsakis",
+      "created_at": "2023-02-28T19:17:08Z",
+      "updated_at": "2023-02-28T19:17:08Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 1452420832,
+      "author": "petrochenkov",
+      "created_at": "2023-03-02T19:12:25Z",
+      "updated_at": "2023-03-02T19:14:07Z",
+      "body": "I'll actually going to register this as a concern.\n@rfcbot concern syntax-mimics-something-that-it-is-not\n\n`#[unsafe(foo(...))]` looks like an invocation of attribute `unsafe`, but according to the discussion above there's no attribute called unsafe and the semantic of this thing is to add an \"unsafe\" flag to the invocation of attribute `foo`.\n\nOne way to remove this ambiguity is to remove the parentheses - `#[unsafe foo(...)]` (looks like an unsafe invocation of attribute `foo`). \n\n\nUPD: And the concern registration hasn't worked because I'm not a lang team."
+    },
+    {
+      "id": 1458687036,
+      "author": "joshtriplett",
+      "created_at": "2023-03-07T19:11:21Z",
+      "updated_at": "2023-03-07T19:12:53Z",
+      "body": "@rfcbot concern change-syntax-to-drop-parentheses\n\nWe discussed this in today's @rust-lang/lang meeting. Our consensus was to agree with @petrochenkov's concern here: we should change the syntax from `#[unsafe(attr(...))]` to `#[unsafe attr(...)]`."
+    },
+    {
+      "id": 1458690311,
+      "author": "pnkfelix",
+      "created_at": "2023-03-07T19:14:18Z",
+      "updated_at": "2023-03-07T19:15:54Z",
+      "body": "@rfcbot resolve  maybe-make-this-part-of-next-edition\n\n@RalfJung [pointed out](https://github.com/rust-lang/rfcs/pull/3325#issuecomment-1450270175) that the \"Different lint staging\" unresolved question encompasses edition-dependence. (I was suggesting that the RFC should spell out the edition-dependence, because this is a good time right now to work out edition-dependent features ahead of time for the 2024-edition, but I am also fine with letting the RFC move forward and we can work out these details as part of the implementation step.)"
+    },
+    {
+      "id": 1458714974,
+      "author": "joshtriplett",
+      "created_at": "2023-03-07T19:35:28Z",
+      "updated_at": "2023-03-07T19:35:28Z",
+      "body": "@rfcbot resolve change-syntax-to-drop-parentheses\n@rfcbot concern syntax-not-ideal"
+    },
+    {
+      "id": 2017689806,
+      "author": "joshtriplett",
+      "created_at": "2024-03-25T10:34:47Z",
+      "updated_at": "2024-04-10T17:03:14Z",
+      "body": "Given all the support the parenthesis option has, and the opposition to some of the other options, and the impending edition cutoff, I'm going to resolve this concern. I no longer think we should block on this. If another team member would like to raise a blocking concern, please go ahead.\n\n@rfcbot resolve syntax-not-ideal"
+    },
+    {
+      "id": 2017689969,
+      "author": "rfcbot",
+      "created_at": "2024-03-25T10:34:52Z",
+      "updated_at": "2024-03-25T10:34:52Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3325#issuecomment-1396911253). :bell:"
+    },
+    {
+      "id": 2036819211,
+      "author": "rfcbot",
+      "created_at": "2024-04-04T10:41:44Z",
+      "updated_at": "2024-04-04T10:41:44Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3325#issuecomment-1396911253), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

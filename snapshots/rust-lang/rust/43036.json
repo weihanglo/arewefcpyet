@@ -1,0 +1,47 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 43036,
+  "title": "Tracking issue for RFC 1758: Specify `repr(transparent)`",
+  "kind": "issue",
+  "state": "closed",
+  "author": "aturon",
+  "created_at": "2017-07-03T18:57:51Z",
+  "closed_at": "2018-06-26T15:15:41Z",
+  "labels": [
+    "B-RFC-approved",
+    "C-tracking-issue",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 388457932,
+      "author": "cramertj",
+      "created_at": "2018-05-11T19:07:35Z",
+      "updated_at": "2018-05-11T19:07:35Z",
+      "body": "@rfcbot fcp merge\n\nI propose that we stabilize `#[repr(transparent)]`. This narrowly scoped feature, implemented in [this PR](https://github.com/rust-lang/rust/pull/47158), is an often-ignored-or-forgotten feature that is necessary in order to make two different types ABI-compatible across FFI.\n\nPrior to implementation, there was discussion of [how `repr(transparent)` would interact with `repr(align)`](https://github.com/rust-lang/rust/issues/43036#issuecomment-352188637). The combination of these two features has been made into an error, so we're free to decide on a behavior here in the future should a need arise.\n\nThere has been little-to-no iteration or discussion about changes to the feature since its initial implementation."
+    },
+    {
+      "id": 388457936,
+      "author": "rfcbot",
+      "created_at": "2018-05-11T19:07:35Z",
+      "updated_at": "2018-05-23T20:38:44Z",
+      "body": "Team member @cramertj has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [x] @nrc\n* [x] @pnkfelix\n* [x] @scottmcm\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 391384674,
+      "author": "rfcbot",
+      "created_at": "2018-05-23T15:13:08Z",
+      "updated_at": "2018-05-23T15:13:08Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/43036#issuecomment-388457936). :bell:"
+    },
+    {
+      "id": 394094318,
+      "author": "rfcbot",
+      "created_at": "2018-06-02T15:14:06Z",
+      "updated_at": "2018-06-02T15:14:06Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/43036#issuecomment-388457936), is now **complete**."
+    }
+  ]
+}

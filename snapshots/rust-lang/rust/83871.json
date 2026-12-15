@@ -1,0 +1,74 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 83871,
+  "title": "Tracking Issue for CharIndices::offset function",
+  "kind": "issue",
+  "state": "closed",
+  "author": "TrolledWoods",
+  "created_at": "2021-04-05T07:15:23Z",
+  "closed_at": "2024-08-23T13:23:18Z",
+  "labels": [
+    "C-tracking-issue",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1328049758,
+      "author": "m-ou-se",
+      "created_at": "2022-11-26T13:47:50Z",
+      "updated_at": "2022-11-26T13:47:50Z",
+      "body": "@rfcbot merge"
+    },
+    {
+      "id": 1328049762,
+      "author": "rfcbot",
+      "created_at": "2022-11-26T13:47:51Z",
+      "updated_at": "2024-08-09T16:37:52Z",
+      "body": "Team member @m-ou-se has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [x] @m-ou-se\n* [ ] @yaahc\n\nConcerns:\n\n* ~~bad API~~ resolved by https://github.com/rust-lang/rust/issues/83871#issuecomment--2023218794\n* ~~better-name~~ resolved by https://github.com/rust-lang/rust/issues/83871#issuecomment--2016632943\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1339618264,
+      "author": "Amanieu",
+      "created_at": "2022-12-06T16:14:21Z",
+      "updated_at": "2022-12-06T16:14:21Z",
+      "body": "In my experience, additional methods on iterator types tend to be hard/unergonomic to use. In this case it would be better to return the offset as part of a tuple in the iterator's item type.\n\n@rfcbot concern bad API"
+    },
+    {
+      "id": 2271562824,
+      "author": "joshtriplett",
+      "created_at": "2024-08-06T15:24:27Z",
+      "updated_at": "2024-08-06T15:24:27Z",
+      "body": "I do think this needs a better name, something that makes it clear it's the index of the *next* character.\n\n@rfcbot concern better-name\n\nBut I do think we should have it:\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 2271748502,
+      "author": "Amanieu",
+      "created_at": "2024-08-06T17:04:38Z",
+      "updated_at": "2024-08-06T17:04:38Z",
+      "body": "David's reasoning above resolves my concern.\n\n@rfcbot resolve bad API"
+    },
+    {
+      "id": 2278334353,
+      "author": "joshtriplett",
+      "created_at": "2024-08-09T16:37:40Z",
+      "updated_at": "2024-08-09T16:37:40Z",
+      "body": "Alright, I'm convinced by the description that it's the offset of the *current* character after having called next. I think that's going to need some clear documentation showing a loop and calling attention to how after `next` the iterator is already pointing after the returned character, but as a name it works. \n\n@rfcbot resolved better-name"
+    },
+    {
+      "id": 2278334736,
+      "author": "rfcbot",
+      "created_at": "2024-08-09T16:37:54Z",
+      "updated_at": "2024-08-09T16:37:54Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/83871#issuecomment-1328049762). :bell:"
+    },
+    {
+      "id": 2296989604,
+      "author": "rfcbot",
+      "created_at": "2024-08-19T16:38:34Z",
+      "updated_at": "2024-08-19T16:38:34Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/83871#issuecomment-1328049762), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 160491,
+  "title": "move implied bounds computation out of borrowck",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "lcnr",
+  "created_at": "2026-08-04T08:22:28Z",
+  "closed_at": "2026-12-10T11:35:10Z",
+  "labels": [
+    "T-compiler",
+    "WG-trait-system-refactor",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "perf-regression"
+  ],
+  "comments": [
+    {
+      "id": 5409574194,
+      "author": "lcnr",
+      "created_at": "2026-08-25T11:16:16Z",
+      "updated_at": "2026-08-25T11:16:16Z",
+      "body": "waddup T-types, see PR description, not rebasing as we've already merged this PR only for the new solver, so rebasing it on top of that would hide the actual impl change. See the PR description for a complete summary, the only user visible change is that implied bounds computation doesn't incorrectly drop implied bounds by equating NLL vars.\n\nAlso worth it to review the actual change itself as while it doesn't matter for the current solver rn, the underlying concept is already significant and this will very much matter when stabilizing the new solver.\n\n@rfcbot fcp merge tpyes"
+    },
+    {
+      "id": 5409574662,
+      "author": "rust-rfcbot",
+      "created_at": "2026-08-25T11:16:18Z",
+      "updated_at": "2026-08-25T11:16:45Z",
+      "body": "Error encountered:\nProvided team `tpyes` is invalid"
+    },
+    {
+      "id": 5409575786,
+      "author": "lcnr",
+      "created_at": "2026-08-25T11:16:24Z",
+      "updated_at": "2026-08-25T11:16:52Z",
+      "body": "@rfcbot fcp merge tpyes"
+    },
+    {
+      "id": 5409577207,
+      "author": "rust-rfcbot",
+      "created_at": "2026-08-25T11:16:32Z",
+      "updated_at": "2026-08-25T11:17:04Z",
+      "body": "Error encountered:\nProvided team `tpyes` is invalid"
+    },
+    {
+      "id": 5409577646,
+      "author": "lcnr",
+      "created_at": "2026-08-25T11:16:34Z",
+      "updated_at": "2026-08-25T11:17:11Z",
+      "body": "shoot me\n\n@rfcbot fcp merge types"
+    },
+    {
+      "id": 5409579691,
+      "author": "rust-rfcbot",
+      "created_at": "2026-08-25T11:16:45Z",
+      "updated_at": "2026-10-11T01:47:35Z",
+      "body": "@lcnr has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @BoxyUwU\n* [x] @jackh726\n* [x] @lcnr\n* [x] @oli-obk\n* [ ] @spastorino\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 6104357835,
+      "author": "rust-rfcbot",
+      "created_at": "2026-10-11T01:51:28Z",
+      "updated_at": "2026-10-11T01:51:28Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/160491#issuecomment-5409579691). :bell:"
+    },
+    {
+      "id": 6306036464,
+      "author": "rust-rfcbot",
+      "created_at": "2026-10-21T01:51:38Z",
+      "updated_at": "2026-10-21T01:51:38Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/160491#issuecomment-5409579691), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

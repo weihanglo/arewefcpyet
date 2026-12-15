@@ -1,0 +1,50 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 75017,
+  "title": "Tracking Issue for Vec::spare_capacity_mut",
+  "kind": "issue",
+  "state": "closed",
+  "author": "Amanieu",
+  "created_at": "2020-08-01T16:49:33Z",
+  "closed_at": "2022-01-18T09:58:46Z",
+  "labels": [
+    "A-raw-pointers",
+    "A-slice-vec",
+    "B-unstable",
+    "C-tracking-issue",
+    "I-libs-radar",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1004463967,
+      "author": "Amanieu",
+      "created_at": "2022-01-04T01:24:50Z",
+      "updated_at": "2022-01-04T01:24:50Z",
+      "body": "I agree. I've been using this in my code and found it to be very useful. Even though `split_at_spare_mut` is more general, I've never had a need for it and I feel that `spare_capacity_mut` is useful on its own.\n\nThe API being stabilized is:\n\n```rust\nimpl Vec<T> {\n    pub fn spare_capacity_mut(&mut self) -> &mut [MaybeUninit<T>];\n}\n```\n\n@rfcbot merge"
+    },
+    {
+      "id": 1004463973,
+      "author": "rfcbot",
+      "created_at": "2022-01-04T01:24:51Z",
+      "updated_at": "2022-01-04T15:34:42Z",
+      "body": "Team member @Amanieu has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [x] @m-ou-se\n* [ ] @yaahc\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1004872731,
+      "author": "rfcbot",
+      "created_at": "2022-01-04T14:47:56Z",
+      "updated_at": "2022-01-04T14:47:56Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/75017#issuecomment-1004463973). :bell:"
+    },
+    {
+      "id": 1013191698,
+      "author": "rfcbot",
+      "created_at": "2022-01-14T14:49:18Z",
+      "updated_at": "2022-01-14T14:49:18Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/75017#issuecomment-1004463973), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

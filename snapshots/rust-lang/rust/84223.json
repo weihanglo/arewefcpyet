@@ -1,0 +1,62 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 84223,
+  "title": "Tracking Issue for const-initialized thread locals",
+  "kind": "issue",
+  "state": "closed",
+  "author": "alexcrichton",
+  "created_at": "2021-04-15T15:44:28Z",
+  "closed_at": "2021-12-05T03:41:17Z",
+  "labels": [
+    "A-thread-locals",
+    "C-tracking-issue",
+    "T-lang",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 941270831,
+      "author": "nikomatsakis",
+      "created_at": "2021-10-12T18:28:01Z",
+      "updated_at": "2021-10-12T18:28:01Z",
+      "body": "@rfcbot fcp merge\n\nWe [discussed this in the @rust-lang/lang meeting today](https://github.com/rust-lang/lang-team/blob/master/minutes/2021-10-12.md#tracking-issue-for-const-initialized-thread-locals-rust84223). Consensus was that we should move forward with stabilization here, so I am beginning an FCP.\n\nHere are our notes:\n\n* What is the change?\n    * Macro looks for `const { expr }` and changes the code that gets generated\n        * currently this gets generated to `static FOO: ... = <expr>`\n* Why this change?\n    * Codegen improvement: the initial value of a thread-local is constant and not re-evaluated per thread\n* Expected outcome?\n    * We stabilize the macro and eventually move it to use inline constants\n* What is the risk?\n    * The macro currently accepts `const { ... }` syntax but desugars to a `static`\n    * If the set of expressions accepted as initial value for a static diverged from set that can appear in `const { ... }` this would be weird, but we consider this unlikely.\n    * Moreover, if that were to occur in the future before const is stabilied, we could add `const { ... }` into the desugaring and use \"allow internal unstable\",\n\n"
+    },
+    {
+      "id": 941270847,
+      "author": "rfcbot",
+      "created_at": "2021-10-12T18:28:02Z",
+      "updated_at": "2021-11-16T19:27:31Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @cramertj\n* [x] @dtolnay\n* [x] @joshtriplett\n* [x] @m-ou-se\n* [x] @nikomatsakis\n* [x] @pnkfelix\n* [ ] @scottmcm\n* [x] @yaahc\n\nConcerns:\n\n* ~~LocalKey type~~ resolved by https://github.com/rust-lang/rust/issues/84223#issuecomment-970604460\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 945174689,
+      "author": "m-ou-se",
+      "created_at": "2021-10-17T18:45:42Z",
+      "updated_at": "2021-10-17T18:45:42Z",
+      "body": "@rfcbot concern LocalKey type\n\nA variable defined with `thread_local!{}` is of the type `LocalKey<T>`. I'm wondering if we should use a different type for `const`-initialized thread locals.\n\nRight now, reusing the same type works fine, as it just a wrapped function pointer. But I can imagine that a thread local key without lazy initializer might have a different implementation or even api than the one with. (E.g. `THREAD_LOCAL.is_initialized()` or `THREAD_LOCAL.initialize_with(|| ..)`.)"
+    },
+    {
+      "id": 970604460,
+      "author": "m-ou-se",
+      "created_at": "2021-11-16T19:27:28Z",
+      "updated_at": "2021-11-16T19:27:28Z",
+      "body": "@rfcbot resolve LocalKey type\n\nA `thread_local_const_init` or something like that would probably not only require the initialization expression to be const, but also forbid the type from needing Drop. If the type needs drop, it'll need to keep track of its initialization state anyway.\n\nThe only thing to note is that if we do ever add a `.is_initialized()` or anything similar to `LocalKey`, [the current optimization](https://github.com/rust-lang/rust/blob/d914f17ca71a33a89b2dc3436fca51b1a091559e/library/std/src/thread/local.rs#L189-L195) might no longer work, since it'll need to track the 'initialization' state even when it doesn't need drop."
+    },
+    {
+      "id": 970604581,
+      "author": "rfcbot",
+      "created_at": "2021-11-16T19:27:32Z",
+      "updated_at": "2021-11-16T19:27:32Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/84223#issuecomment-941270847). :bell:"
+    },
+    {
+      "id": 980341117,
+      "author": "rfcbot",
+      "created_at": "2021-11-26T19:29:23Z",
+      "updated_at": "2021-11-26T19:29:23Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/84223#issuecomment-941270847), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

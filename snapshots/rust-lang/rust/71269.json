@@ -1,0 +1,61 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 71269,
+  "title": "Define UB in float-to-int casts to saturate",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "Mark-Simulacrum",
+  "created_at": "2020-04-18T01:47:23Z",
+  "closed_at": "2020-05-06T20:34:29Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 616297790,
+      "author": "scottmcm",
+      "created_at": "2020-04-20T04:15:01Z",
+      "updated_at": "2020-04-20T04:15:01Z",
+      "body": "Please read @Mark-Simulacrum's excellent summary: https://github.com/rust-lang/rust/pull/71269#issuecomment-615537137\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 616297798,
+      "author": "rfcbot",
+      "created_at": "2020-04-20T04:15:02Z",
+      "updated_at": "2020-04-22T15:59:51Z",
+      "body": "Team member @scottmcm has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @cramertj\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @pnkfelix\n* [x] @scottmcm\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 616497317,
+      "author": "nikomatsakis",
+      "created_at": "2020-04-20T11:40:57Z",
+      "updated_at": "2020-04-20T11:40:57Z",
+      "body": "@rfcbot reviewed\n\nMy only concern is timing -- I do want to be sure that we ping the authors of known crates which are affected and/or give them a window of time as needed. I remember we talked about doing this in the meeting. "
+    },
+    {
+      "id": 616789283,
+      "author": "joshtriplett",
+      "created_at": "2020-04-20T20:26:13Z",
+      "updated_at": "2020-04-20T20:26:13Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 617870383,
+      "author": "rfcbot",
+      "created_at": "2020-04-22T16:01:23Z",
+      "updated_at": "2020-04-22T16:01:23Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/71269#issuecomment-616297798). :bell:"
+    },
+    {
+      "id": 622976834,
+      "author": "rfcbot",
+      "created_at": "2020-05-02T16:09:30Z",
+      "updated_at": "2020-05-02T16:09:30Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/71269#issuecomment-616297798), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

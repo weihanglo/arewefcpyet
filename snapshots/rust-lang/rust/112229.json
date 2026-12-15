@@ -1,0 +1,61 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 112229,
+  "title": "Specialize count for range iterators",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "clarfonthey",
+  "created_at": "2023-06-03T00:12:56Z",
+  "closed_at": "2023-09-16T18:32:14Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors"
+  ],
+  "comments": [
+    {
+      "id": 1575542187,
+      "author": "BurntSushi",
+      "created_at": "2023-06-04T12:02:23Z",
+      "updated_at": "2023-06-04T12:02:23Z",
+      "body": "It looks like this change is [explicitly allowed by the docs in `Iterator::count`](https://doc.rust-lang.org/std/iter/trait.Iterator.html#overflow-behavior):\n\n> The method does no guarding against overflows, so counting elements of an iterator with more than [usize::MAX](https://doc.rust-lang.org/std/primitive.usize.html#associatedconstant.MAX) elements either produces the wrong result or panics. If debug assertions are enabled, a panic is guaranteed.\n\nSo this seems fine to me.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 1577412159,
+      "author": "BurntSushi",
+      "created_at": "2023-06-05T20:12:26Z",
+      "updated_at": "2023-06-05T20:12:26Z",
+      "body": "Trying again...\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 1665939768,
+      "author": "BurntSushi",
+      "created_at": "2023-08-04T17:14:55Z",
+      "updated_at": "2023-08-04T17:14:55Z",
+      "body": "@rfcbot fcp merge"
+    },
+    {
+      "id": 1665939789,
+      "author": "rfcbot",
+      "created_at": "2023-08-04T17:14:56Z",
+      "updated_at": "2023-08-07T22:46:27Z",
+      "body": "Team member @BurntSushi has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [ ] @m-ou-se\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1668673479,
+      "author": "rfcbot",
+      "created_at": "2023-08-07T22:50:44Z",
+      "updated_at": "2023-08-07T22:50:44Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/112229#issuecomment-1665939789). :bell:"
+    },
+    {
+      "id": 1683083234,
+      "author": "rfcbot",
+      "created_at": "2023-08-17T22:57:45Z",
+      "updated_at": "2023-08-17T22:57:45Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/112229#issuecomment-1665939789), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 157712,
+  "title": "Stop using dlltool for generating import libraries on MinGW",
+  "kind": "pull_request",
+  "state": "open",
+  "author": "bjorn3",
+  "created_at": "2026-06-10T15:34:06Z",
+  "closed_at": null,
+  "labels": [
+    "A-LLVM",
+    "A-compiletest",
+    "A-run-make",
+    "A-testsuite",
+    "S-waiting-on-author",
+    "T-bootstrap",
+    "T-compiler",
+    "T-rust-analyzer",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 5600753380,
+      "author": "bjorn3",
+      "created_at": "2026-09-09T11:00:30Z",
+      "updated_at": "2026-09-09T11:00:30Z",
+      "body": "@rfcbot fcp compiler"
+    },
+    {
+      "id": 5600760405,
+      "author": "bjorn3",
+      "created_at": "2026-09-09T11:01:06Z",
+      "updated_at": "2026-09-09T11:01:59Z",
+      "body": "@rfcbot merge compiler\n\nThis will stop us from respecting `-Cdlltool` on the *-pc-windows-gnu targets and instead unconditionally use ar_archive_writer to match all other Windows targets."
+    },
+    {
+      "id": 5600760865,
+      "author": "rust-rfcbot",
+      "created_at": "2026-09-09T11:01:08Z",
+      "updated_at": "2026-10-14T08:52:52Z",
+      "body": "@bjorn3 has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Mark-Simulacrum\n* [x] @TaKO8Ki\n* [x] @davidtwco\n* [x] @estebank\n* [x] @jdonszelmann\n* [x] @jieyouxu\n* [x] @nnethercote\n* [x] @oli-obk\n* [x] @petrochenkov\n* [ ] @spastorino\n* [x] @wesleywiser\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 5898584152,
+      "author": "rust-rfcbot",
+      "created_at": "2026-09-29T20:49:00Z",
+      "updated_at": "2026-09-29T20:49:00Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/157712#issuecomment-5600760865). :bell:"
+    },
+    {
+      "id": 6089018347,
+      "author": "rust-rfcbot",
+      "created_at": "2026-10-09T20:49:30Z",
+      "updated_at": "2026-10-09T20:49:30Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/157712#issuecomment-5600760865), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

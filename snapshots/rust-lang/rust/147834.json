@@ -1,0 +1,58 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 147834,
+  "title": "Always make tuple elements a coercion site",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "WaffleLapkin",
+  "created_at": "2025-10-17T22:57:57Z",
+  "closed_at": "2026-03-09T20:34:18Z",
+  "labels": [
+    "A-coercions",
+    "A-never-type",
+    "S-waiting-on-bors",
+    "T-types",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "needs-fcp",
+    "perf-regression",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 3474035526,
+      "author": "BoxyUwU",
+      "created_at": "2025-10-31T17:05:13Z",
+      "updated_at": "2025-10-31T17:05:13Z",
+      "body": "Hi @rust-lang/types.\n\nElement expressions of tuples are currently coercion sites. The compiler currently assumes that when type checking tuple element exprs, if we have no expectation for what the type should be, that we don't need to try coercing to anything.\n\nFor example:\n```rust\nfn foo() {\n    // compiles on stable, `a` has type `(!, ())`\n    let a = (loop {}, ());\n}\n```\nHere we have a tuple expr with no expectation for its type as the `let` has no type hint. This means that we don't try to coerce the `!` type, if we were to try to coerce then we would get a `NeverToAny` coercion and allow the type of `a` to be a tuple `(?x, ())` where `?x` can be any type.\n\nThis can cause code to fail to compile that *should* compile:\n```rust\nfn foo() {\n    // fails on stable\n    let a = (loop {}, ());\n    let a: (u8, ()) = a; // `(u8, ())` and `(!, ())` are different types\n}\n```\n\nThis is inconsistent with every other coercion site where coercions are unconditionally performed, for example array exprs:\n```rust\n// compiles on stable\nfn foo() {\n    let a = [loop {}];\n    let a: [u8; 1] = a;\n}\n```\n\nThis PR causes us to start coercing tuple element exprs even when there is no expectation, so the previous code example now compiles:\n```rust\nfn foo() {\n    // compiles on this PR\n    let a = (loop {}, ()); // coerces to `(?x, ())`\n    let a: (u8, ()) = a;\n}\n```\n\nThis is theoretically breaking as is any change where we change the results of type inference. It may also be breaking due to introducing more NeverToAny coercions which in older editions could cause fallback to `()` to occur when previously it would stay as `!`. In newer editions (2024+) it may simply cause problems by having inference variables around when previously we'd just have the `!` type (even if we'll eventually fallback to `!`).\n\nThere was only one case of breakage actually found by crater. I've looked at it for not too long and couldn't see what the problem was. It occurs in macro code and the breakage went away after hand-expanding macros, I therefore assume this is the second case where fallback is now occuring in an older edition crate causing an `()` to appear when it shouldnt. I'm not sure why we're getting fallback though.\n\nI think the theoretical breakage here is fine as the change in this PR is a clear bug fix in the current implementation of never type coercions. The actual breakage found by crater also seems somewhat fine to me (1 crate is not that many), though I would like to properly understand the breakage and open a PR fixing the crate before actually landing this.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 3474035627,
+      "author": "rust-rfcbot",
+      "created_at": "2025-10-31T17:05:15Z",
+      "updated_at": "2026-02-28T12:26:18Z",
+      "body": "Team member @BoxyUwU has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @BoxyUwU\n* [ ] @jackh726\n* [x] @lcnr\n* [x] @oli-obk\n* [x] @spastorino\n\nConcerns:\n\n* ~~investigate and migrate broken crate~~ resolved by https://github.com/rust-lang/rust/pull/147834#issuecomment-3977098610\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3474037822,
+      "author": "BoxyUwU",
+      "created_at": "2025-10-31T17:05:59Z",
+      "updated_at": "2025-10-31T17:05:59Z",
+      "body": "@rfcbot concern investigate and migrate broken crate"
+    },
+    {
+      "id": 3977098610,
+      "author": "BoxyUwU",
+      "created_at": "2026-02-28T12:26:13Z",
+      "updated_at": "2026-02-28T12:26:13Z",
+      "body": "@rfcbot resolve investigate and migrate broken crate"
+    },
+    {
+      "id": 3977098742,
+      "author": "rust-rfcbot",
+      "created_at": "2026-02-28T12:26:21Z",
+      "updated_at": "2026-02-28T12:26:21Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/147834#issuecomment-3474035627). :bell:"
+    }
+  ]
+}

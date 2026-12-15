@@ -1,0 +1,105 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 160227,
+  "title": "Add #[rustc_edition_redirect]",
+  "kind": "pull_request",
+  "state": "open",
+  "author": "Amanieu",
+  "created_at": "2026-07-30T17:28:13Z",
+  "closed_at": null,
+  "labels": [
+    "A-attributes",
+    "A-resolve",
+    "I-edition-radar",
+    "I-lang-radar",
+    "S-waiting-on-review",
+    "S-waiting-on-t-lang",
+    "T-compiler",
+    "T-edition",
+    "T-lang",
+    "T-rustdoc-frontend",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "perf-regression",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 6473786366,
+      "author": "traviscross",
+      "created_at": "2026-10-28T15:53:49Z",
+      "updated_at": "2026-10-28T15:53:49Z",
+      "body": "Thanks @Amanieu, @petrochenkov.\n\n@rfcbot fcp merge lang,edition\n"
+    },
+    {
+      "id": 6473788213,
+      "author": "rust-rfcbot",
+      "created_at": "2026-10-28T15:53:53Z",
+      "updated_at": "2026-11-19T15:56:53Z",
+      "body": "@traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Mark-Simulacrum\n* [x] @PLeVasseur\n* [x] @eholk\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nConcerns:\n\n* ~~edition-migrations~~ resolved by https://github.com/rust-lang/rust/pull/160227#issuecomment-7014379288\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 6473808253,
+      "author": "tmandry",
+      "created_at": "2026-10-28T15:54:36Z",
+      "updated_at": "2026-10-28T15:54:36Z",
+      "body": "I've been wanting this for awhile. Thanks for driving it!\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 6473871231,
+      "author": "nikomatsakis",
+      "created_at": "2026-10-28T15:56:57Z",
+      "updated_at": "2026-10-28T15:57:23Z",
+      "body": "@rfcbot reviewed\n\nI think this will be a great capability. We are also effectively counting on this in order for the latest versions of the [`Sized` Hierarchy and Scalable Vectors](https://goals.rust-lang.org/2026/scalable-vectors.html) (cc @davidtwco, @lqd). \n\nI would encourage @rust-lang/libs to establish a clear convention for accessing the names from older editions, e.g., `future::rust2024::Future` or something."
+    },
+    {
+      "id": 6473927066,
+      "author": "eholk",
+      "created_at": "2026-10-28T15:59:18Z",
+      "updated_at": "2026-10-28T15:59:18Z",
+      "body": "@rfcbot reviewed\n\nSuper excited to be able to make changes to older types, traits, etc. based on things we've learned over the last decade+."
+    },
+    {
+      "id": 6474076240,
+      "author": "scottmcm",
+      "created_at": "2026-10-28T16:05:34Z",
+      "updated_at": "2026-10-28T16:06:23Z",
+      "body": "@rfcbot reviewed \n\n---\n\n> This could be useful for smaller migrations, e.g. making `char::is_ascii` take `self` instead of `&self`.\n\nI'm reminded here of `expr_2021` and friends, which also aren't great names but are fine.  For traits having better-than-that names is probably important, but for something like `is_ascii` if we had `is_ascii_e2024` and `is_ascii_e2026` or something that might be fine so long as the docs show it nicely, since realistically there's no reason for anyone to need to use the old version ever."
+    },
+    {
+      "id": 6474192069,
+      "author": "Mark-Simulacrum",
+      "created_at": "2026-10-28T16:10:02Z",
+      "updated_at": "2026-10-28T16:10:02Z",
+      "body": "@rfcbot concern edition-migrations\n\nIs the intent that we will separately evaluate migrations on a per-usage basis? Can we make rustc_edition_redirect responsible for those migrations?\n\nIt's not obvious to me exactly what the automated migration should look like. I think we would find identifiers that will have a different final resolution (in the next edition), and then replace them with an ~absolute path to the \"old\" location. But I'm not (obviously) seeing tests here for that -- maybe I just missed that coverage -- or is it the intent to push that to a separate PR?\n\nIt would also be useful to decide what the lint(s) associated with those migrations are; presumably those need their own lang FCP (although not sure what precedent there is). Is it a single lint across all of the different paths that may be getting migrated? Do we need separate lints for each ~bucket of items getting redirected, to make it easier for users to opt-out of migration of a particular kind (e.g., if we have a mostly-equivalent API -- range types? -- some users may not want a bunch of long paths generated that they need to manually clean up)?\n\n--\n\n> Redirects are consumed by the first cross-crate lookup.\n\nIs this applying to the local crate? Or does moving libcore from e2024 -> eNext not have any effect here?\n\n--\n\n> EDITION_RANGE\n\nWhat are the exact restrictions on what can be in edition range? Can we handle edition-next/future in that range (I guess that would be something like `next..` right now)?"
+    },
+    {
+      "id": 6636421099,
+      "author": "PLeVasseur",
+      "created_at": "2026-11-04T16:45:54Z",
+      "updated_at": "2026-11-04T16:45:54Z",
+      "body": "@rfcbot reviewed\n\nExcited to have more room to improve std APIs across editions :)"
+    },
+    {
+      "id": 7014379288,
+      "author": "Mark-Simulacrum",
+      "created_at": "2026-11-19T15:56:33Z",
+      "updated_at": "2026-11-19T15:56:33Z",
+      "body": "Okay. I am okay approving this under the condition that we shouldn't land any usage of it unless it lands alongside /after migration support is in. I'm not sure how much the edition FCP was needed here as such, but harmless at this point.\n\n@rfcbot resolve edition-migrations"
+    },
+    {
+      "id": 7014384078,
+      "author": "rust-rfcbot",
+      "created_at": "2026-11-19T15:56:44Z",
+      "updated_at": "2026-11-19T15:56:44Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/160227#issuecomment-6473788213). :bell:"
+    },
+    {
+      "id": 7258581719,
+      "author": "rust-rfcbot",
+      "created_at": "2026-11-29T16:03:27Z",
+      "updated_at": "2026-11-29T16:03:27Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/160227#issuecomment-6473788213), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

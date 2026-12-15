@@ -1,0 +1,53 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 2957,
+  "title": "Stabilize Cargo's new feature resolver",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "ehuss",
+  "created_at": "2020-07-16T23:29:47Z",
+  "closed_at": "2020-12-18T17:21:51Z",
+  "labels": [
+    "T-cargo",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 735424016,
+      "author": "ehuss",
+      "created_at": "2020-11-29T16:59:08Z",
+      "updated_at": "2020-11-29T16:59:08Z",
+      "body": "I've pushed some small updates to clarify some things. I'd like to nudge this along, so:\n\n@rfcbot fcp merge\n\n@rust-lang/cargo I believe this is in a state to be stabilized. The only open issue I am concerned about is https://github.com/rust-lang/cargo/issues/8312 (I added [a summary](https://github.com/ehuss/rfcs/blob/cargo-features2/text/0000-cargo-features2.md#proc-macro-unification-in-a-workspace) in the RFC), but there is no clear solution to me. I am uncertain how likely it is to cause problems (there haven't been any real-world reports so far). It may be possible that we can tweak the behavior later if it becomes evident that it is a real problem.\n"
+    },
+    {
+      "id": 735424018,
+      "author": "rfcbot",
+      "created_at": "2020-11-29T16:59:09Z",
+      "updated_at": "2020-11-30T03:18:09Z",
+      "body": "Team member @ehuss has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Eh2406\n* [x] @alexcrichton\n* [x] @ehuss\n* [x] @joshtriplett\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 735444687,
+      "author": "Eh2406",
+      "created_at": "2020-11-29T19:50:05Z",
+      "updated_at": "2020-11-29T19:50:05Z",
+      "body": "This is a clear improvement and the nightly implementation has been widely appreciated. So:\n@rfcbot reviewed\n\nAt some point we should think if a future rewrite of the dependency resolver ([pubgrub-rs](https://github.com/pubgrub-rs/pubgrub)) can become aware of and incorporate some of this logic. But the current feature resolver is working and will work with a rewrite, so there is no reason to hold up this on that."
+    },
+    {
+      "id": 735444696,
+      "author": "rfcbot",
+      "created_at": "2020-11-29T19:50:12Z",
+      "updated_at": "2020-11-29T19:50:12Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/2957#issuecomment-735424018). :bell:"
+    },
+    {
+      "id": 742008869,
+      "author": "rfcbot",
+      "created_at": "2020-12-09T19:50:27Z",
+      "updated_at": "2020-12-09T19:50:27Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/pull/2957#issuecomment-735424018), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

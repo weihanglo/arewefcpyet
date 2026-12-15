@@ -1,0 +1,51 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 108347,
+  "title": "Resolve inherent associated functions & constants defined on function pointer types",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "fmease",
+  "created_at": "2023-02-22T15:47:24Z",
+  "closed_at": "2023-08-07T14:50:34Z",
+  "labels": [
+    "S-waiting-on-author",
+    "T-types"
+  ],
+  "comments": [
+    {
+      "id": 1475092811,
+      "author": "compiler-errors",
+      "created_at": "2023-03-19T03:59:02Z",
+      "updated_at": "2023-03-19T03:59:02Z",
+      "body": "Gonna FCP this for T-types -- The question here is whether or not we want to be able to write incoherent/core impls for fn ptrs. I think it's good for consistency, but not particularly useful (since we can't be generic over argument arity), but also I see no harm in allowing it -- seems along the same lines that we allow incoherent impls for tuples. cc #94963\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 1475092815,
+      "author": "rfcbot",
+      "created_at": "2023-03-19T03:59:03Z",
+      "updated_at": "2023-06-19T18:56:28Z",
+      "body": "Team member @compiler-errors has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @aliemjay\n* [x] @compiler-errors\n* [ ] @jackh726\n* [x] @lcnr\n* [ ] @nikomatsakis\n* [x] @oli-obk\n* [x] @spastorino\n\nConcerns:\n\n* fnptr (https://github.com/rust-lang/rust/pull/108347#issuecomment-1477875737)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1477875737,
+      "author": "nikomatsakis",
+      "created_at": "2023-03-21T13:51:40Z",
+      "updated_at": "2023-03-21T13:51:40Z",
+      "body": "@rfcbot concern fnptr\n\nNothing against this PR per se, but I'd prefer that we use the `FnPtr` trait and disallow incoherent fn-based inherent impls, and I want to better understand that option.\n"
+    },
+    {
+      "id": 1667963990,
+      "author": "lcnr",
+      "created_at": "2023-08-07T14:26:22Z",
+      "updated_at": "2023-08-07T14:26:22Z",
+      "body": "@rfcbot cancel"
+    },
+    {
+      "id": 1667964054,
+      "author": "rfcbot",
+      "created_at": "2023-08-07T14:26:24Z",
+      "updated_at": "2023-08-07T14:26:24Z",
+      "body": "@lcnr proposal cancelled."
+    }
+  ]
+}

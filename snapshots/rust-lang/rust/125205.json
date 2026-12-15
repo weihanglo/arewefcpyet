@@ -1,0 +1,68 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 125205,
+  "title": "Fixup Windows verbatim paths when used with the `include!` macro",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "ChrisDenton",
+  "created_at": "2024-05-17T08:30:16Z",
+  "closed_at": "2024-10-22T17:14:39Z",
+  "labels": [
+    "A-run-make",
+    "S-waiting-on-bors",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 2374512714,
+      "author": "joshtriplett",
+      "created_at": "2024-09-25T16:06:39Z",
+      "updated_at": "2024-09-25T16:06:39Z",
+      "body": "We discussed this in today's @rust-lang/lang meeting. We ended up delving into some of the intricacies of Windows paths, and some people had questions they wanted to get confirmation on. We didn't end up coming to a decision in the meeting. However, I think we should process this consensus asynchronously rather than waiting for another meeting:\n\n@rfcbot merge"
+    },
+    {
+      "id": 2374512803,
+      "author": "rfcbot",
+      "created_at": "2024-09-25T16:06:41Z",
+      "updated_at": "2024-10-02T15:32:05Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @pnkfelix\n* [ ] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2375211190,
+      "author": "traviscross",
+      "created_at": "2024-09-25T20:38:47Z",
+      "updated_at": "2024-09-25T20:38:47Z",
+      "body": "@rfcbot reviewed\n\nBased on the responses here, what's proposed seems like at least the best worst option.\n"
+    },
+    {
+      "id": 2388981616,
+      "author": "nikomatsakis",
+      "created_at": "2024-10-02T15:31:37Z",
+      "updated_at": "2024-10-02T15:31:37Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 2388982077,
+      "author": "tmandry",
+      "created_at": "2024-10-02T15:31:50Z",
+      "updated_at": "2024-10-02T15:31:50Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 2388982709,
+      "author": "rfcbot",
+      "created_at": "2024-10-02T15:32:07Z",
+      "updated_at": "2024-10-02T15:32:07Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/125205#issuecomment--1920454493). :bell:"
+    },
+    {
+      "id": 2408604624,
+      "author": "rfcbot",
+      "created_at": "2024-10-12T15:39:25Z",
+      "updated_at": "2024-10-12T15:39:25Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/125205#issuecomment--1920454493), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

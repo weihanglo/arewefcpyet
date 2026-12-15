@@ -1,0 +1,39 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 146642,
+  "title": "Implement ExactSizeIterator for `Zip<A, Repeat<B>>`",
+  "kind": "pull_request",
+  "state": "open",
+  "author": "414owen",
+  "created_at": "2025-09-16T16:20:31Z",
+  "closed_at": null,
+  "labels": [
+    "S-waiting-on-author",
+    "T-libs",
+    "disposition-merge",
+    "proposed-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 6389099836,
+      "author": "Mark-Simulacrum",
+      "created_at": "2026-10-24T20:22:32Z",
+      "updated_at": "2026-10-24T20:22:32Z",
+      "body": "@rfcbot fcp merge libs"
+    },
+    {
+      "id": 6389100355,
+      "author": "rust-rfcbot",
+      "created_at": "2026-10-24T20:22:35Z",
+      "updated_at": "2026-11-11T22:39:11Z",
+      "body": "@Mark-Simulacrum has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @ChrisDenton\n* [x] @Mark-Simulacrum\n* [x] @cuviper\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [x] @nia-e\n* [ ] @the8472\n* [ ] @thomcc\n\nConcerns:\n\n* infinite-iterator (https://github.com/rust-lang/rust/pull/146642#issuecomment-6400563028)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/libs-ping: FCP proposed for libs, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 6400563028,
+      "author": "Mark-Simulacrum",
+      "created_at": "2026-10-25T17:05:00Z",
+      "updated_at": "2026-10-25T17:05:00Z",
+      "body": "@rfcbot fcp concern infinite-iterator\n\nOk, I'll cut a concern on your behalf. I'm not sure I would jump to a general solution until we have at least a few cases, but 🤷 no strong opinion on it. Interested in other opinions on this.\n\nIt does seem like it'd be good to cut an ACP for infinite iterator in that case..."
+    }
+  ]
+}

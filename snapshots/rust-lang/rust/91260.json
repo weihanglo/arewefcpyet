@@ -1,0 +1,76 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 91260,
+  "title": "rustdoc: accept `--out-dir` and soft-deprecate `--output`",
+  "kind": "issue",
+  "state": "closed",
+  "author": "jyn514",
+  "created_at": "2021-11-26T19:29:11Z",
+  "closed_at": "2021-12-11T14:39:51Z",
+  "labels": [
+    "E-easy",
+    "E-mentor",
+    "T-rustdoc",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "needs-fcp"
+  ],
+  "comments": [
+    {
+      "id": 980342401,
+      "author": "jyn514",
+      "created_at": "2021-11-26T19:30:18Z",
+      "updated_at": "2021-11-26T19:30:18Z",
+      "body": "@rfcbot fcp merge"
+    },
+    {
+      "id": 980342419,
+      "author": "rfcbot",
+      "created_at": "2021-11-26T19:30:19Z",
+      "updated_at": "2021-11-30T00:37:44Z",
+      "body": "Team member @jyn514 has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @CraftSpider\n* [x] @GuillaumeGomez\n* [x] @Manishearth\n* [x] @Nemo157\n* [x] @camelid\n* [x] @jsha\n* [x] @jyn514\n* [ ] @ollie27\n\nConcerns:\n\n* ~~churn~~ resolved by https://github.com/rust-lang/rust/issues/91260#issuecomment-982168239\n* ~~consistency with rustc~~ resolved by https://github.com/rust-lang/rust/issues/91260#issuecomment-982168239\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 980440674,
+      "author": "Manishearth",
+      "created_at": "2021-11-26T21:25:35Z",
+      "updated_at": "2021-11-26T21:25:35Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 980791331,
+      "author": "rfcbot",
+      "created_at": "2021-11-27T19:45:43Z",
+      "updated_at": "2021-11-27T19:45:43Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/91260#issuecomment-980342419). :bell:"
+    },
+    {
+      "id": 981212733,
+      "author": "camelid",
+      "created_at": "2021-11-29T01:23:01Z",
+      "updated_at": "2021-11-29T01:23:01Z",
+      "body": "@rfcbot concern consistency with rustc\n@rfcbot concern churn\n\nMy understanding is that the purpose of this proposal is to increase consistency with rustc. However, I would like to ensure that (1) the new behavior is fully consistent with rustc and (2) the churn and potential confusion of having `--output` and `--out-dir` be synonyms is worth it.\n\nFor example, rustc prefers `-o` over `--out-dir`; if both are passed, it emits this warning:\n\n```\nwarning: ignoring --out-dir flag due to -o flag\n```\n\nI would like to make sure—perhaps by discussing with T-compiler—that making this change won't add more inconsistency.\n\nWith regards to churn, it seems potentially confusing to have both `--output` and `--out-dir`, even though they're synonyms. For example, if we change our documentation to only discuss `--out-dir`, existing users—and maintainers—could feel confused about whether `--out-dir` is a new option or just an alias. Granted, most users of rustdoc are probably using it through cargo or docs.rs, so perhaps this isn't an issue.\n\nOverall, I do think this is a good change, but since there hasn't been much discussion about the full implications of this change, I would like to make sure we don't accidentally introduce more inconsistency. So, I would just like to have a bit more discussion about this before we merge it.\n\n-----\n\n> Note that this will still leave an inconsistency - rustdoc will treat `-o` as a synonym for `--out-dir`, while rustc treats `-o` as a filename and not a directory. This isn't great for modes where it makes sense to output a single file, such as `--output-format json`.\n\nIn the case of `--output-format json`, IIRC it currently outputs a `doc/` folder with a file in it, not a freestanding file."
+    },
+    {
+      "id": 982168239,
+      "author": "camelid",
+      "created_at": "2021-11-30T00:37:42Z",
+      "updated_at": "2021-11-30T00:37:42Z",
+      "body": "I think I won't have enough time in the near future to manage discussing this with T-compiler. I don't feel strongly about this change in either direction, but it seems okay, and I don't want to block it since the rest of the team has signed off.\n\n@rfcbot resolve consistency with rustc\n@rfcbot resolve churn\n@rfcbot reviewed"
+    },
+    {
+      "id": 982168287,
+      "author": "rfcbot",
+      "created_at": "2021-11-30T00:37:45Z",
+      "updated_at": "2021-11-30T00:37:45Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/91260#issuecomment-980342419). :bell:"
+    },
+    {
+      "id": 990455380,
+      "author": "rfcbot",
+      "created_at": "2021-12-10T00:40:44Z",
+      "updated_at": "2021-12-10T00:40:44Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/91260#issuecomment-980342419), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

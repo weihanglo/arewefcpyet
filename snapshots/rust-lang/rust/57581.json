@@ -1,0 +1,47 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 57581,
+  "title": "Tracking issue for core::iter::once_with()",
+  "kind": "issue",
+  "state": "closed",
+  "author": "ghost",
+  "created_at": "2019-01-13T20:21:45Z",
+  "closed_at": "2020-02-03T22:02:25Z",
+  "labels": [
+    "B-unstable",
+    "C-tracking-issue",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 566127392,
+      "author": "SimonSapin",
+      "created_at": "2019-12-16T16:08:58Z",
+      "updated_at": "2019-12-16T16:08:58Z",
+      "body": "I don’t see why not.\n\nTracked here:\n\n```rust\npub fn once_with<A, F: FnOnce() -> A>(gen: F) -> OnceWith<F> {…}\npub struct OnceWith<F> {…}\nimpl<A, F: FnOnce() -> A> Iterator for OnceWith<F> {…}\nimpl<A, F: FnOnce() -> A> DoubleEndedIterator for OnceWith<F> {…}\nimpl<A, F: FnOnce() -> A> ExactSizeIterator for OnceWith<F> {…}\nimpl<A, F: FnOnce() -> A> FusedIterator for OnceWith<F> {…}\nunsafe impl<A, F: FnOnce() -> A> TrustedLen for OnceWith<F> {…}\n```\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 566127401,
+      "author": "rfcbot",
+      "created_at": "2019-12-16T16:09:00Z",
+      "updated_at": "2020-01-11T07:26:20Z",
+      "body": "Team member @SimonSapin has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @KodrAus\n* [x] @SimonSapin\n* [x] @alexcrichton\n* [x] @dtolnay\n* [x] @sfackler\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 572941655,
+      "author": "rfcbot",
+      "created_at": "2020-01-10T09:10:27Z",
+      "updated_at": "2020-01-10T09:10:27Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/57581#issuecomment-566127401). :bell:"
+    },
+    {
+      "id": 576178031,
+      "author": "rfcbot",
+      "created_at": "2020-01-20T09:11:06Z",
+      "updated_at": "2020-01-20T09:11:06Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/57581#issuecomment-566127401), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

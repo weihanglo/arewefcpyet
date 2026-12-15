@@ -1,0 +1,98 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 136776,
+  "title": "Forbid freely casting lifetime bounds of dyn-types",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "BoxyUwU",
+  "created_at": "2025-02-09T16:27:39Z",
+  "closed_at": "2025-12-10T16:49:42Z",
+  "labels": [
+    "I-lang-radar",
+    "S-waiting-on-bors",
+    "T-lang",
+    "T-types",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors"
+  ],
+  "comments": [
+    {
+      "id": 3109057127,
+      "author": "traviscross",
+      "created_at": "2025-07-23T15:11:52Z",
+      "updated_at": "2025-08-24T16:44:55Z",
+      "body": "We talked about this in the lang meeting today.  Let's do it.\n\nNote that we'll want a Reference PR for this.\n\nThis is a dual FCP with types.\n\nedit(BoxyUwU): see PR description for the FCP text\n\n@rfcbot fcp merge\n"
+    },
+    {
+      "id": 3109057216,
+      "author": "rfcbot",
+      "created_at": "2025-07-23T15:11:54Z",
+      "updated_at": "2025-11-24T15:58:48Z",
+      "body": "Team member @traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @BoxyUwU\n* [x] @compiler-errors\n* [x] @jackh726\n* [x] @joshtriplett\n* [x] @lcnr\n* [x] @nikomatsakis\n* [ ] @oli-obk\n* [x] @scottmcm\n* [x] @spastorino\n* [x] @tmandry\n* [x] @traviscross\n\nConcerns:\n\n* ~~can we do a FCW~~ resolved by https://github.com/rust-lang/rust/pull/136776#issuecomment-3347592230\n* ~~needs FCP proposal~~ resolved by https://github.com/rust-lang/rust/pull/136776#issuecomment-3218229523\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3109060681,
+      "author": "nikomatsakis",
+      "created_at": "2025-07-23T15:12:45Z",
+      "updated_at": "2025-07-23T15:12:45Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 3109061772,
+      "author": "tmandry",
+      "created_at": "2025-07-23T15:12:54Z",
+      "updated_at": "2025-07-23T15:12:54Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 3109614422,
+      "author": "BoxyUwU",
+      "created_at": "2025-07-23T18:09:20Z",
+      "updated_at": "2025-07-23T18:09:20Z",
+      "body": "@rfcbot concern needs FCP proposal\n\nwant to actually write up something for the types folks first before they have to look at this"
+    },
+    {
+      "id": 3109695744,
+      "author": "BoxyUwU",
+      "created_at": "2025-07-23T18:36:50Z",
+      "updated_at": "2025-07-23T18:36:50Z",
+      "body": "@rfcbot concern can we do a FCW\n\nI want to take a second look at whether a FCW would be possible"
+    },
+    {
+      "id": 3218229523,
+      "author": "BoxyUwU",
+      "created_at": "2025-08-24T16:43:51Z",
+      "updated_at": "2025-08-24T16:43:51Z",
+      "body": "@rfcbot resolve needs FCP proposal"
+    },
+    {
+      "id": 3233466140,
+      "author": "lcnr",
+      "created_at": "2025-08-28T13:15:39Z",
+      "updated_at": "2025-08-28T13:16:48Z",
+      "body": "Chatting about this with @BoxyUwU, I've now got the following thoughts here, any inaccuracies are my own :3\n\nThere are generally 2 things you can do with trait objects which depend on their vtable:\n- *upcast safety*: upcasting to a super trait needs the trait object to actually have an entry pointing to the super trait vtable\n- *dispatch safety*: calling methods requires that the trait impl used to create the vtable actually applies for the currnet trait ref of the trait object. I.e. if an impl only applies for `Trait<'a>` then using that impl as a vtable for a method call on `dyn Trait<'static>` is unsound\n\nWe already require wide pointers to be valid for upcasting on stable, they have to be *upcast safe*. This means raw pointer casts must not change the *const and type* arguments of trait objects. \n\nWe don't yet require raw pointers to be *dispatch safe* but want to do so in this FCP. This requires forbidding *the addition of auto traits (already stable)*, changing *lifetimes of the trait object (already stable)*, and *changing the lifetime bound of the trait object (this FCP)*.\n\n## Why require raw pointers to be dispatch safe\n\nIf we require raw pointers to be *dispatch safe* we don't need separate notions of *upcast safety* and *dispatch safety*, so that's nice. I doubt we'd decide to remove upcast safety requirements by now.\n\n`DispatchFromDyn` is just sound:tm:, we can dispatch on raw pointers without any soundness concerns\n\n## Why not have that requirement\n\nIt feels weird :3 I want to be able to go \"I actually know the underlying value outlives some specific lifetime and should be able to use an ordinary cast for this\". E.g. [playground](https://play.rust-lang.org/?version=stable&mode=debug&edition=2024&gist=3aa76ed366b912a144f32f22354cb75b).\n\nWe could instead make the impl of `DispatchFromDyn` unsafe/have some other way to introduce the safety requirement that the given user defined pointer is *dispatch safe*.\n\n## My personal vibe\n\nI am personally still unsure what to prefer, but would have ideally had exactly this decision while we've stabilized trait upcasting as this decision is influenced by the fact that pointers already have to be *upcast safe*.\n\nWith this, requiring them to be dispatch safe as well seems reasonable enough. I think changing MIR borrowck to support forward compat warnings like this would be desirable, but a significant effort the first time we do it. So I think landing this without one is fine.\n\n@rfcbot reviewed\n\n"
+    },
+    {
+      "id": 3347592230,
+      "author": "BoxyUwU",
+      "created_at": "2025-09-29T15:16:29Z",
+      "updated_at": "2025-09-29T15:16:29Z",
+      "body": "@rfcbot resolve can we do a FCW\n\nI get the impression that people don't seem too concerned about landing this without an FCW and I think it'll be a while before I can get around to looking into if we even can"
+    },
+    {
+      "id": 3347592940,
+      "author": "rust-rfcbot",
+      "created_at": "2025-09-29T15:16:38Z",
+      "updated_at": "2025-09-29T15:16:38Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/136776#issuecomment-3109057216). :bell:"
+    },
+    {
+      "id": 3386239960,
+      "author": "rust-rfcbot",
+      "created_at": "2025-10-09T15:21:37Z",
+      "updated_at": "2025-10-09T15:21:37Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/136776#issuecomment-3109057216), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

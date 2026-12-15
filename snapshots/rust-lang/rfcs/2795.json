@@ -1,0 +1,69 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 2795,
+  "title": "Propose implicit named arguments for formatting macros",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "davidhewitt",
+  "created_at": "2019-10-28T00:30:06Z",
+  "closed_at": "2020-01-07T19:24:18Z",
+  "labels": [
+    "A-fmt",
+    "A-macros-libstd",
+    "T-lang",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 549213463,
+      "author": "Centril",
+      "created_at": "2019-11-04T03:14:38Z",
+      "updated_at": "2019-11-04T03:14:38Z",
+      "body": "I think this RFC is great, well-balanced, and well-motivated. While one might consider more expansive changes like `{{expr}}`, this proposal provides an easy win in the most common case. This subset also seems uncontroversial and doesn't in any way create problems for the extensions. As a compiler engineer, I know that we have a tonne of cases in `rustc`, especially when it comes to diagnostics, where this RFC would be useful. So with all that said:\n\n@rfcbot merge"
+    },
+    {
+      "id": 549213465,
+      "author": "rfcbot",
+      "created_at": "2019-11-04T03:14:39Z",
+      "updated_at": "2019-12-05T20:04:52Z",
+      "body": "Team member @Centril has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @Centril\n* [ ] @Kimundi\n* [x] @KodrAus\n* [x] @SimonSapin\n* [x] @alexcrichton\n* [x] @cramertj\n* [x] @dtolnay\n* [x] @eddyb\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n* [x] @sfackler\n* [x] @withoutboats\n\nConcerns:\n\n* ~~panic-may-not-work~~ resolved by https://github.com/rust-lang/rfcs/pull/2795#issuecomment-551964247\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 549394631,
+      "author": "alexcrichton",
+      "created_at": "2019-11-04T15:02:44Z",
+      "updated_at": "2019-11-04T15:02:44Z",
+      "body": "@rfcbot concern panic-may-not-work\n\nAt a cursory glance of the discussion I haven't seen a mention of this, but we have a longstanding bug that `panic!(\"{}\")` compiles and works today. This is due to the fact that you can do `panic!(arbitrary_expression)` and a single string literal is interpreted as an arbitrary expression. This means that the following would not work as expected:\n\n```rust\nlet msg = \"foo\"\npanic!(\"{msg}\");\n```\n\nit would panic with `\"{msg}\"` rather than `\"foo\"` as a value.\n\nI wanted to bring this up as a concern for merging because it runs a risk of creating an inconsistency with a pretty commonly used macro, `panic!`"
+    },
+    {
+      "id": 549642394,
+      "author": "scottmcm",
+      "created_at": "2019-11-05T03:01:01Z",
+      "updated_at": "2019-11-05T03:01:01Z",
+      "body": "I like the restriction to simple idents here.  With struct field init shorthand I often just make local variables for everything; I could easily see myself doing the same for formatting.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 551964247,
+      "author": "alexcrichton",
+      "created_at": "2019-11-08T19:42:12Z",
+      "updated_at": "2019-11-08T19:42:12Z",
+      "body": "@rfcbot resolved panic-may-not-work \n\nThanks for the updates to the text @davidhewitt!"
+    },
+    {
+      "id": 562294080,
+      "author": "rfcbot",
+      "created_at": "2019-12-05T20:03:05Z",
+      "updated_at": "2019-12-05T20:03:05Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/2795#issuecomment-549213465). :bell:"
+    },
+    {
+      "id": 565842429,
+      "author": "rfcbot",
+      "created_at": "2019-12-15T20:12:01Z",
+      "updated_at": "2019-12-15T20:12:01Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/pull/2795#issuecomment-549213465), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

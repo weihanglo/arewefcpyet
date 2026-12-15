@@ -1,0 +1,46 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 76901,
+  "title": "Implement RFC 2500 Needle API (Part 1)",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "crlf0710",
+  "created_at": "2020-09-19T03:19:01Z",
+  "closed_at": "2021-07-26T07:51:23Z",
+  "labels": [
+    "A-patterns",
+    "T-libs-api",
+    "disposition-close",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 880169952,
+      "author": "joshtriplett",
+      "created_at": "2021-07-14T20:00:09Z",
+      "updated_at": "2021-07-14T20:00:09Z",
+      "body": "We discussed this in several recent @rust-lang/libs-api meetings, including last week and this week. This has been on our agenda for a *long* time.\n\nWe feel that this was originally proposed with the intention of providing integration between the standard library and (for instance) regex crates. It's become clearer, since then, that people seem fine using such functionality from regex crates rather than from the standard library.\n\nThus, we don't feel that we should add and stabilize this substantial additional API surface area.\n\nWe would instead propose sealing this trait, making it possible to name (if you want to accept instances of it in your own method that calls a standard library method) but not to implement for any type outside the standard library.\n\n@rfcbot close"
+    },
+    {
+      "id": 880169956,
+      "author": "rfcbot",
+      "created_at": "2021-07-14T20:00:10Z",
+      "updated_at": "2021-07-14T22:33:04Z",
+      "body": "Team member @joshtriplett has proposed to close this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [ ] @m-ou-se\n* [x] @yaahc\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 880207797,
+      "author": "rfcbot",
+      "created_at": "2021-07-14T21:03:06Z",
+      "updated_at": "2021-07-14T21:03:06Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/76901#issuecomment-880169956). :bell:"
+    },
+    {
+      "id": 886113687,
+      "author": "rfcbot",
+      "created_at": "2021-07-24T21:32:13Z",
+      "updated_at": "2021-07-24T21:32:13Z",
+      "body": "The final comment period, with a disposition to **close**, as per the [review above](https://github.com/rust-lang/rust/pull/76901#issuecomment-880169956), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

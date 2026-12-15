@@ -1,0 +1,66 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 93082,
+  "title": "Allow `impl Fn() -> impl Trait`",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "WaffleLapkin",
+  "created_at": "2022-01-19T16:20:18Z",
+  "closed_at": "2022-02-01T19:50:56Z",
+  "labels": [
+    "A-impl-trait",
+    "S-waiting-on-review",
+    "T-lang"
+  ],
+  "comments": [
+    {
+      "id": 1016924925,
+      "author": "joshtriplett",
+      "created_at": "2022-01-19T22:19:48Z",
+      "updated_at": "2022-01-19T22:19:48Z",
+      "body": "@WaffleLapkin Thanks, that test case looks great!\n\n@rust-lang/lang: Do we want to commit to right-associativity (rather than non-associativity) for `->`, such that `fn func() -> impl Fn() -> impl Fn() -> impl Debug` works?\n\n@rfcbot merge"
+    },
+    {
+      "id": 1016924935,
+      "author": "rfcbot",
+      "created_at": "2022-01-19T22:19:49Z",
+      "updated_at": "2022-01-25T19:01:58Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @cramertj\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [ ] @pnkfelix\n* [ ] @scottmcm\n\nConcerns:\n\n* forward-compatibility-with-apit-type-hrtb (https://github.com/rust-lang/rust/pull/93082#issuecomment-1016949261)\n* interaction-of-parens (https://github.com/rust-lang/rust/pull/93082#issuecomment-1021506701)\n* ~~niko-wants-to-do-a-good-review~~ resolved by https://github.com/rust-lang/rust/pull/93082#issuecomment-1021506701\n* what-should-return-in-arg-mean (https://github.com/rust-lang/rust/pull/93082#issuecomment-1021511579)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1016949261,
+      "author": "cramertj",
+      "created_at": "2022-01-19T23:01:21Z",
+      "updated_at": "2022-01-19T23:01:21Z",
+      "body": "@rfcbot concern forward-compatibility-with-apit-type-hrtb\n\nSee https://github.com/rust-lang/rust/pull/93082#issuecomment-1016728329"
+    },
+    {
+      "id": 1017872517,
+      "author": "nikomatsakis",
+      "created_at": "2022-01-20T20:01:22Z",
+      "updated_at": "2022-01-20T20:01:22Z",
+      "body": "We have been specifically ruling this out because we wanted a clear determination of what it means to use `impl Trait` in all places. \n\nI do want to permit this, but I want to incorporate it into https://rust-lang.github.io/impl-trait-initiative/ with a clearly documented set of rules. We should also permit `T: impl Foo<Output = impl Bar>`, if we don't already, and also make sure to test lifetime erasure interactions.\n\n@rfcbot concern niko-wants-to-do-a-good-review"
+    },
+    {
+      "id": 1021506701,
+      "author": "nikomatsakis",
+      "created_at": "2022-01-25T18:56:02Z",
+      "updated_at": "2022-01-25T18:56:02Z",
+      "body": "@rfcbot resolve niko-wants-to-do-a-good-review\n\n@rfcbot concern interaction-of-parens\n\nDiscussing in the @rust-lang/lang meeting and came up with some concerns. I am trending *against* stabilizing now, based on these. Let me try to spell it out.\n\nThe first concern is this: I have generally wanted `'_` and `impl Trait` to act in analogous ways, but this proposal diverges from that. In particular, with `impl Fn(&u32) -> Foo<'_>`, the `'_` refers back to something from the arguments, which is bound at the `Fn` level. But `impl Fn() -> impl Debug` introduces a binder at the surrounding fn item, which means that e.g. `impl Fn(&u32) -> impl PartialEq<&u32>` behaves in some very weird way.\n\n"
+    },
+    {
+      "id": 1021511579,
+      "author": "nikomatsakis",
+      "created_at": "2022-01-25T19:01:55Z",
+      "updated_at": "2022-01-25T19:02:14Z",
+      "body": "@rfcbot concern what-should-return-in-arg-mean\n\nWe discussed what `fn foo(x: impl Fn() -> impl Debug)` would ideally mean and realized that it's rather unclear. The following seem not great:\n\n* The proposal `fn foo<T: Debug>(x: impl Fn() -> T)` means that `T` cannot reference higher-bound regions -- and I eventually expect there to be higher-ranked types too that cannot be named (or captured!).\n* The proposal `fn foo(x: impl for<T: Debug> Fn() -> T)` is very rarely what you want.\n\n@cramertj pointed out that what you *really* want is probably something like `fn foo(x: impl exists<T: Debug> Fn() -> T)`, which might be something we can express at some point (they wrote it as `fn foo(x: impl Fn<(), Output: Debug>)`, essentially, I'm not sure what our current implementation of `Foo: Bar` bounds does in that situation....\n\nI can whip up some tests here."
+    },
+    {
+      "id": 1027225715,
+      "author": "nikomatsakis",
+      "created_at": "2022-02-01T19:50:56Z",
+      "updated_at": "2022-02-01T19:50:56Z",
+      "body": "@rfcbot fcp cancel\n\nWe [discussed this](https://github.com/rust-lang/lang-team/blob/master/minutes/2022-02-01.md#allow-impl-fn---impl-trait-rust93082) in our @rust-lang/lang meeting today. The conclusion was that we would like to do two things:\n\n* To preserve the insights that we gained here, in terms of potential interactions, on the https://rust-lang.github.io/impl-trait-initiative/ repository (that's on me!)\n* To update the PR to covert \"RPITIRPIT\", i.e., return-position impl Trait in return position impl trait. i.e., `fn foo() -> impl Fn() -> impl Debug`, specifically. \n\n@WaffleLapkin if you are up to do the latter, that would be great! 💜 I'm going to close this PR for now, though, so that we can have a fresh discussion once you've got that ready.\n"
+    }
+  ]
+}

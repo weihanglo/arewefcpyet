@@ -1,0 +1,120 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 64260,
+  "title": "Tracking issue for `bool::then_some`",
+  "kind": "issue",
+  "state": "closed",
+  "author": "varkor",
+  "created_at": "2019-09-07T16:06:09Z",
+  "closed_at": "2021-01-13T04:49:29Z",
+  "labels": [
+    "A-option-result",
+    "B-unstable",
+    "C-tracking-issue",
+    "I-libs-radar",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "requires-nightly"
+  ],
+  "comments": [
+    {
+      "id": 607962902,
+      "author": "SimonSapin",
+      "created_at": "2020-04-02T16:48:31Z",
+      "updated_at": "2020-04-02T16:48:31Z",
+      "body": "As a reminder, this issue currently tracks:\n\n```rust\nimpl bool {\n    pub fn then_some<T>(self, t: T) -> Option<T> {…}\n    pub fn then<T, F: FnOnce() -> T>(self, f: F) -> Option<T> {…}\n}\n```\n\nI can live with this, and more time likely won’t bring new information or ideas at this point.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 607962923,
+      "author": "rfcbot",
+      "created_at": "2020-04-02T16:48:33Z",
+      "updated_at": "2020-09-29T04:13:46Z",
+      "body": "Team member @SimonSapin has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @KodrAus\n* [x] @SimonSapin\n* [x] @dtolnay\n* [x] @sfackler\n* [ ] @withoutboats\n\nConcerns:\n\n* name (https://github.com/rust-lang/rust/issues/64260#issuecomment-608401756)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 608147031,
+      "author": "rfcbot",
+      "created_at": "2020-04-02T23:34:48Z",
+      "updated_at": "2020-04-02T23:34:48Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/64260#issuecomment-607962923). :bell:"
+    },
+    {
+      "id": 608401756,
+      "author": "withoutboats",
+      "created_at": "2020-04-03T12:18:10Z",
+      "updated_at": "2020-04-03T12:18:10Z",
+      "body": "@rfcbot concern name\n\nI do feel like users (including myself) may have trouble remembering these APIs because in contrast to and/and_then and or/or_else, the long form is the non-closure form. However, I'm not clear what the alternative would be.\n\nAssuming that we are adding these two methods only, can anyone come up with a pair of names that seem fitting and appropriate for boolean methods, where the one that takes `T` by value is a substring of the one that takes a closure?"
+    },
+    {
+      "id": 723047809,
+      "author": "KodrAus",
+      "created_at": "2020-11-06T12:10:05Z",
+      "updated_at": "2020-11-06T12:10:05Z",
+      "body": "We've had lot of participation here with a lot of perspectives on how to name these functions being discussed! It doesn't seem like this latest round has really brought anything new to the table as far as naming goes and we haven't produced anything universally preferred to the current API of:\n\n```rust\nimpl bool {\n    pub fn then_some<T>(self, t: T) -> Option<T>;\n\n    pub fn then<T, F>(self, f: F) -> Option<T> where F: FnOnce() -> T;\n}\n```\n\nI don't think more discussion is likely to change this, and an alternative to `then` that returns an `Option<T>` could be named to fit within this scheme, so in the interests of unblocking these APIs for stable users and providing some closure on this whole journey we've been on, I'm going to propose we stabilize the status-quo of `then` and `then_some`.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 723050670,
+      "author": "KodrAus",
+      "created_at": "2020-11-06T12:16:39Z",
+      "updated_at": "2020-11-06T12:16:39Z",
+      "body": "Looks like `rfcbot` can't handle two FCPs in the same issue at the same time 😄 \n\n@rfcbot cancel"
+    },
+    {
+      "id": 723050675,
+      "author": "rfcbot",
+      "created_at": "2020-11-06T12:16:40Z",
+      "updated_at": "2020-11-06T12:16:40Z",
+      "body": "@KodrAus proposal cancelled."
+    },
+    {
+      "id": 723050757,
+      "author": "KodrAus",
+      "created_at": "2020-11-06T12:16:57Z",
+      "updated_at": "2020-11-06T12:16:57Z",
+      "body": "@rfcbot fcp merge"
+    },
+    {
+      "id": 723050764,
+      "author": "rfcbot",
+      "created_at": "2020-11-06T12:16:58Z",
+      "updated_at": "2020-11-11T20:50:57Z",
+      "body": "Team member @KodrAus has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Amanieu\n* [x] @BurntSushi\n* [x] @KodrAus\n* [x] @dtolnay\n* [x] @sfackler\n* [x] @withoutboats\n\nConcerns:\n\n* ~~stabilize-only-then~~ resolved by https://github.com/rust-lang/rust/issues/64260#issuecomment-725653338\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 723161462,
+      "author": "withoutboats",
+      "created_at": "2020-11-06T16:07:15Z",
+      "updated_at": "2020-11-06T16:07:15Z",
+      "body": "@rfcbot concern stabilize-only-then\n\n> @withoutboats did you have any preference on the names at this stage? Or should we FCP with just the then method?\n\nSorry for not responding sooner. For the reasons previously stated, I would prefer to stabilize only `then`. I don't think any other names than `then` and `then_some` should be considered at this point, but I'd like to have `then` on stable so we have more experience before considering if `then_some` as sugar over `then` carries its weight."
+    },
+    {
+      "id": 725653176,
+      "author": "withoutboats",
+      "created_at": "2020-11-11T20:47:50Z",
+      "updated_at": "2020-11-11T20:47:59Z",
+      "body": "@rfcbot resolve stabilize-only-then\n\nWe agreed in the libs team today to stabilize just `then` for now."
+    },
+    {
+      "id": 725653338,
+      "author": "withoutboats",
+      "created_at": "2020-11-11T20:48:11Z",
+      "updated_at": "2020-11-11T20:48:11Z",
+      "body": "@rfcbot resolve stabilize-only-then"
+    },
+    {
+      "id": 725653381,
+      "author": "rfcbot",
+      "created_at": "2020-11-11T20:48:16Z",
+      "updated_at": "2020-11-11T20:48:16Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/64260#issuecomment-723050764). :bell:"
+    },
+    {
+      "id": 731636203,
+      "author": "rfcbot",
+      "created_at": "2020-11-21T21:02:47Z",
+      "updated_at": "2020-11-21T21:02:47Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/64260#issuecomment-723050764), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

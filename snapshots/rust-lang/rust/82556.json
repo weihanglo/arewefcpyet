@@ -1,0 +1,45 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 82556,
+  "title": "add dynamically-linked musl targets",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "kaniini",
+  "created_at": "2021-02-26T17:03:06Z",
+  "closed_at": "2021-04-08T21:16:36Z",
+  "labels": [
+    "A-target-specs",
+    "T-compiler",
+    "T-infra"
+  ],
+  "comments": [
+    {
+      "id": 787079067,
+      "author": "nagisa",
+      "created_at": "2021-02-27T14:13:50Z",
+      "updated_at": "2021-02-27T14:14:43Z",
+      "body": "@rfcbot fcp merge\n\nThis PR adds a large number of targets describing a family of platforms/hosts based on dynamically linked musl, much like the `-gnu` and `-msvc` targets do. \n\nGiven the motivations expressed in this PR as well as in this [zulip thread](https://rust-lang.zulipchat.com/#narrow/stream/131828-t-compiler/topic/bootstrapping.20on.20s390x.2Fmips.20for.20musl) I'm of an opinion that this should be merged. There is a concern raised by [petrochenkov](https://github.com/rust-lang/rust/pull/82556#issuecomment-786945801) which I believe to be addressed to a good degree. As thus I'm kicking off the FCP process to draw attention of other members of the T-compiler, as well as give somewhat more defined timeline for concerns to be raised/discussed/resolved."
+    },
+    {
+      "id": 787079070,
+      "author": "rfcbot",
+      "created_at": "2021-02-27T14:13:51Z",
+      "updated_at": "2021-03-01T10:32:43Z",
+      "body": "Team member @nagisa has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @davidtwco\n* [ ] @eddyb\n* [ ] @estebank\n* [ ] @lcnr\n* [ ] @matthewjasper\n* [x] @nagisa\n* [ ] @nikomatsakis\n* [x] @oli-obk\n* [ ] @petrochenkov\n* [ ] @pnkfelix\n* [ ] @varkor\n* [ ] @wesleywiser\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 790743261,
+      "author": "nagisa",
+      "created_at": "2021-03-04T16:25:37Z",
+      "updated_at": "2021-03-04T16:25:37Z",
+      "body": "@rfcbot fcp cancel\n\nGiven the discussion is ongoing and appears to have leaned towards an alternate approach, I'm going to cancel the FCP proposing the merge of this PR as it is written currently."
+    },
+    {
+      "id": 790743278,
+      "author": "rfcbot",
+      "created_at": "2021-03-04T16:25:38Z",
+      "updated_at": "2021-03-04T16:25:38Z",
+      "body": "@nagisa proposal cancelled."
+    }
+  ]
+}

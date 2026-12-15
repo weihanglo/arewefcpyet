@@ -1,0 +1,61 @@
+{
+  "repo": "rust-lang/compiler-team",
+  "number": 674,
+  "title": "Stabilize `--json=unused-externs(-silent)`",
+  "kind": "issue",
+  "state": "closed",
+  "author": "jsgf",
+  "created_at": "2023-09-09T17:53:19Z",
+  "closed_at": "2024-02-13T13:15:14Z",
+  "labels": [
+    "T-compiler",
+    "disposition-merge",
+    "major-change",
+    "major-change-accepted",
+    "proposed-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1740243098,
+      "author": "compiler-errors",
+      "created_at": "2023-09-29T02:54:07Z",
+      "updated_at": "2023-09-29T02:54:07Z",
+      "body": "Yeah, stabilization needs an FCP. In the interest of getting it kicked off sooner than later, let's do that now.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 1740243111,
+      "author": "rfcbot",
+      "created_at": "2023-09-29T02:54:09Z",
+      "updated_at": "2024-02-02T15:42:00Z",
+      "body": "Team member @compiler-errors has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Aaron1011\n* [x] @cjgillot\n* [x] @compiler-errors\n* [x] @davidtwco\n* [x] @eddyb\n* [x] @estebank\n* [x] @jackh726\n* [x] @lcnr\n* [x] @matthewjasper\n* [x] @michaelwoerister\n* [x] @nagisa\n* [x] @oli-obk\n* [x] @petrochenkov\n* [ ] @pnkfelix\n* [x] @wesleywiser\n\nConcerns:\n\n* ~~lint-interactions~~ resolved by https://github.com/rust-lang/compiler-team/issues/674#issuecomment-1816485047\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1746696850,
+      "author": "petrochenkov",
+      "created_at": "2023-10-04T11:37:47Z",
+      "updated_at": "2023-10-04T11:37:47Z",
+      "body": "@rfcbot concern lint-interactions"
+    },
+    {
+      "id": 1816485047,
+      "author": "petrochenkov",
+      "created_at": "2023-11-17T14:02:09Z",
+      "updated_at": "2023-11-17T14:02:50Z",
+      "body": "@rfcbot resolve lint-interactions\n\nI'd like to see the behavior documented though, the issue description text above is clearly not enough.\n\nDifferent combinations of `--json=unused-externs(-silent)` and `-A/W/D unused_externs` have multiple consequences\n- whether the json is outputted\n- whether the lint diagnostics are printed by rustc\n- what exit code is reported by rustc\n- something else?\n\nAll the cases need to be documented."
+    },
+    {
+      "id": 1922446323,
+      "author": "rfcbot",
+      "created_at": "2024-02-01T23:04:12Z",
+      "updated_at": "2024-02-01T23:04:12Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/compiler-team/issues/674#issuecomment-1740243111). :bell:\n\n*psst @compiler-errors, I wasn't able to add the `final-comment-period` label, please do so.*"
+    },
+    {
+      "id": 1937908179,
+      "author": "rfcbot",
+      "created_at": "2024-02-11T23:16:54Z",
+      "updated_at": "2024-02-11T23:16:54Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/compiler-team/issues/674#issuecomment-1740243111), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon.\n\n*psst @compiler-errors, I wasn't able to add the `finished-final-comment-period` label, please do so.*"
+    }
+  ]
+}

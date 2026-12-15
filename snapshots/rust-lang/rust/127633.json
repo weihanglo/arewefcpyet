@@ -1,0 +1,98 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 127633,
+  "title": "[library/std/src/process.rs] `PartialEq` for `ExitCode`",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "SamuelMarks",
+  "created_at": "2024-07-12T00:09:10Z",
+  "closed_at": "2024-09-17T01:16:44Z",
+  "labels": [
+    "A-process",
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "needs-fcp"
+  ],
+  "comments": [
+    {
+      "id": 2326847435,
+      "author": "joshtriplett",
+      "created_at": "2024-09-03T15:40:40Z",
+      "updated_at": "2024-09-03T15:40:40Z",
+      "body": "We discussed this in today's @rust-lang/libs-api meeting.\n\nFor forwards compatibility with potentially weird future targets, we'd like to initially just support `PartialEq`.\n\nAlso, could you please update this PR to update the documentation as well? Right now, the documentation says \"and intentionally does not provide accessors like `PartialEq`, `Eq`, or `Hash`.\". This clause should be deleted, and replaced by something like \"For forwards compatibility with potentially unusual targets, this type currently does not provide `Eq`, `Hash`, or access to the raw value. This type does provide `PartialEq` for comparison, but note that there may potentially be multiple failure codes, some of which will *not* compare equal to `ExitCode::FAILURE`.\"\n\n@rfcbot merge"
+    },
+    {
+      "id": 2326847512,
+      "author": "rfcbot",
+      "created_at": "2024-09-03T15:40:42Z",
+      "updated_at": "2024-09-03T17:11:48Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Amanieu\n* [ ] @BurntSushi\n* [ ] @cuviper\n* [ ] @dtolnay\n* [x] @joshtriplett\n* [ ] @m-ou-se\n* [ ] @the8472\n* [ ] @thomcc\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2327026863,
+      "author": "joshtriplett",
+      "created_at": "2024-09-03T17:06:14Z",
+      "updated_at": "2024-09-03T17:12:07Z",
+      "body": "@rfcbot cancel"
+    },
+    {
+      "id": 2327026939,
+      "author": "rfcbot",
+      "created_at": "2024-09-03T17:06:17Z",
+      "updated_at": "2024-09-03T17:12:14Z",
+      "body": "@joshtriplett proposal cancelled."
+    },
+    {
+      "id": 2327027086,
+      "author": "joshtriplett",
+      "created_at": "2024-09-03T17:06:22Z",
+      "updated_at": "2024-09-03T17:06:22Z",
+      "body": "@rfcbot merge"
+    },
+    {
+      "id": 2327028083,
+      "author": "rfcbot",
+      "created_at": "2024-09-03T17:06:57Z",
+      "updated_at": "2024-09-06T17:35:37Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [ ] @m-ou-se\n\nConcerns:\n\n* ~~pr-impls-eq~~ resolved by https://github.com/rust-lang/rust/pull/127633#issuecomment--1960443892\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2330348312,
+      "author": "rfcbot",
+      "created_at": "2024-09-05T00:04:04Z",
+      "updated_at": "2024-09-05T00:04:04Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/127633#issuecomment--1967939213). :bell:"
+    },
+    {
+      "id": 2333906411,
+      "author": "BurntSushi",
+      "created_at": "2024-09-06T12:04:24Z",
+      "updated_at": "2024-09-06T12:04:24Z",
+      "body": "@rfcbot concern pr-impls-eq\n\nIt looks like we're only approving `PartialEq` for now, but this PR adds impls for _both_ `PartialEq` and `Eq`."
+    },
+    {
+      "id": 2334523404,
+      "author": "BurntSushi",
+      "created_at": "2024-09-06T17:35:23Z",
+      "updated_at": "2024-09-06T17:35:23Z",
+      "body": "@rfcbot resolve pr-impls-eq"
+    },
+    {
+      "id": 2334523743,
+      "author": "rfcbot",
+      "created_at": "2024-09-06T17:35:39Z",
+      "updated_at": "2024-09-06T17:35:39Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/127633#issuecomment--1967939213). :bell:"
+    },
+    {
+      "id": 2353523655,
+      "author": "rfcbot",
+      "created_at": "2024-09-16T17:37:52Z",
+      "updated_at": "2024-09-16T17:37:52Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/127633#issuecomment--1967939213), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "repo": "rust-lang/unsafe-code-guidelines",
+  "number": 97,
+  "title": "Can layout change at run-time?",
+  "kind": "issue",
+  "state": "closed",
+  "author": "RalfJung",
+  "created_at": "2019-03-12T19:20:23Z",
+  "closed_at": "2023-08-23T10:01:27Z",
+  "labels": [
+    "A-layout",
+    "C-open-question",
+    "S-pending-team-decision",
+    "T-opsem",
+    "disposition-close",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 1676153648,
+      "author": "JakobDegen",
+      "created_at": "2023-08-13T00:06:54Z",
+      "updated_at": "2023-08-13T00:34:26Z",
+      "body": "Layouts cannot change at runtime.\n\nFor each type, the layout of that type is a value that is provided as a parameter to the AM and stays the same throughout its execution. For example, this means that the offset of a field within a struct is always going to be the same.\n\nHowever, general caveats:\n\n 1. You must read memory using a pointer with sufficient provenance for that memory. Using a pointer with insufficient provenance to read memory, even if you know which field is \"supposed to be at that place in memory,\" remains UB with all the consequences that implies.\n 2. The as-if rule still applies. Specifically, if you use an \"external\" method such as a debugger to read machine memory, you are not guaranteed to get any particular value, regardless of what values are stored in AM memory.\n 3. At least for `#[repr(Rust)]` structs, there are no restrictions today on what the inputs to the compiler's layout computation may be. That means that the compiler may use things like PGO data or whole-program analyses to inform its layout decision.\n\n@rfcbot close"
+    },
+    {
+      "id": 1676168140,
+      "author": "rfcbot",
+      "created_at": "2023-08-13T00:58:21Z",
+      "updated_at": "2023-08-13T11:42:14Z",
+      "body": "Team member @JakobDegen has proposed to close this. The next step is review by the rest of the tagged team members:\n\n* [x] @CAD97\n* [x] @JakobDegen\n* [x] @RalfJung\n* [x] @digama0\n* [x] @saethlin\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1676202358,
+      "author": "rfcbot",
+      "created_at": "2023-08-13T03:10:57Z",
+      "updated_at": "2023-08-13T03:10:57Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/unsafe-code-guidelines/issues/97#issuecomment-1676168140). :bell:"
+    },
+    {
+      "id": 1689213089,
+      "author": "rfcbot",
+      "created_at": "2023-08-23T03:17:15Z",
+      "updated_at": "2023-08-23T03:17:15Z",
+      "body": "The final comment period, with a disposition to **close**, as per the [review above](https://github.com/rust-lang/unsafe-code-guidelines/issues/97#issuecomment-1676168140), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

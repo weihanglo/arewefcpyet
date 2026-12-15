@@ -1,0 +1,97 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 41263,
+  "title": "Tracking issue for `ToOwned::clone_into` (`toowned_clone_into`)",
+  "kind": "issue",
+  "state": "closed",
+  "author": "scottmcm",
+  "created_at": "2017-04-13T00:10:07Z",
+  "closed_at": "2022-05-31T09:34:00Z",
+  "labels": [
+    "B-unstable",
+    "C-tracking-issue",
+    "I-libs-radar",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 373915297,
+      "author": "SimonSapin",
+      "created_at": "2018-03-17T12:07:41Z",
+      "updated_at": "2018-03-17T12:07:41Z",
+      "body": "In nightly for 11 months with no reported issues since. Let’s stabilize.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 373915298,
+      "author": "rfcbot",
+      "created_at": "2018-03-17T12:07:42Z",
+      "updated_at": "2018-03-19T16:53:02Z",
+      "body": "Team member @SimonSapin has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @Kimundi\n* [x] @SimonSapin\n* [x] @alexcrichton\n* [x] @aturon\n* [x] @dtolnay\n* [x] @sfackler\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 374236697,
+      "author": "rfcbot",
+      "created_at": "2018-03-19T14:43:43Z",
+      "updated_at": "2018-03-19T14:43:43Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/41263#issuecomment-373915298). :bell:"
+    },
+    {
+      "id": 374606188,
+      "author": "alexcrichton",
+      "created_at": "2018-03-20T13:55:04Z",
+      "updated_at": "2018-03-20T13:55:04Z",
+      "body": "@rfcbot concern direction\n\nformally registering @scottmcm's [concern](https://github.com/rust-lang/rust/issues/41263#issuecomment-374498676)"
+    },
+    {
+      "id": 377259897,
+      "author": "rfcbot",
+      "created_at": "2018-03-29T14:49:14Z",
+      "updated_at": "2018-03-29T14:49:14Z",
+      "body": "The final comment period is now complete."
+    },
+    {
+      "id": 409665043,
+      "author": "SimonSapin",
+      "created_at": "2018-08-01T17:57:18Z",
+      "updated_at": "2018-08-01T17:57:18Z",
+      "body": "It looks like this still needs some API some design work, so we’re not actually ready to stabilize.\n\n@rfcbot fcp cancel\n\nThis probably needs someone to champion a new API proposal."
+    },
+    {
+      "id": 409665054,
+      "author": "rfcbot",
+      "created_at": "2018-08-01T17:57:19Z",
+      "updated_at": "2018-08-01T17:57:19Z",
+      "body": "@SimonSapin proposal cancelled."
+    },
+    {
+      "id": 1057368222,
+      "author": "m-ou-se",
+      "created_at": "2022-03-02T20:55:06Z",
+      "updated_at": "2022-03-02T20:55:06Z",
+      "body": "This was discussed in the libs-api meeting just now. We discussed how this method is used in Cow's clone_from implementation, and how that seems to be a good reason to stabilize this function and allow others to imlement it.\n\n@rfcbot merge"
+    },
+    {
+      "id": 1057368239,
+      "author": "rfcbot",
+      "created_at": "2022-03-02T20:55:07Z",
+      "updated_at": "2022-04-06T21:41:36Z",
+      "body": "Team member @m-ou-se has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [x] @m-ou-se\n* [x] @yaahc\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1090840075,
+      "author": "rfcbot",
+      "created_at": "2022-04-06T21:45:42Z",
+      "updated_at": "2022-04-06T21:45:42Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/41263#issuecomment-1057368239). :bell:"
+    },
+    {
+      "id": 1100760750,
+      "author": "rfcbot",
+      "created_at": "2022-04-16T21:54:47Z",
+      "updated_at": "2022-04-16T21:54:47Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/41263#issuecomment-1057368239), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

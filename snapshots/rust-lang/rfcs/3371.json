@@ -1,0 +1,88 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 3371,
+  "title": "RFC: Templating `CARGO_TARGET_DIR` to make it the parent of all target directories",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "poliorcetics",
+  "created_at": "2023-01-12T22:38:50Z",
+  "closed_at": "2024-10-11T14:23:36Z",
+  "labels": [
+    "T-cargo",
+    "finished-final-comment-period",
+    "postponed",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 1602959220,
+      "author": "epage",
+      "created_at": "2023-06-22T16:17:27Z",
+      "updated_at": "2023-06-22T16:17:27Z",
+      "body": "With \"cargo script\", the target dir is roughly `$CARGO_HOME/target/<hash of .rs path>`. This RFC allows all packages to opt-in to something similar (but hashing workspace's `Cargo.toml` instead) by setting `$CARGO_TARGET_BASE_DIR`.  To completely unify the schemes, set `CARGO_TARGET_DIR=$CARGO_HOME/target`.\n\nCurrent \"cargo script\"s hashing scheme is to use `Hash` and store it into an `u64` and then render that as hex.  We do `{hash[0..2]}/{hash[2..]}` for that fragment of the path (sharding by 256 should be enough for good filesystem performance so long as we have enough uniqueness on the first byte).  See rust-lang/cargo#12282.  There is no backlink or other hint for which package the target dir is used for.  The only thing you can do is run `cargo metadata` on your package and see the returned target dir.  [last-seen tracking](https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/last-use.20tracking) might allow  us to track the backlink and we could consider a way to report it.\n\nI would love to see the \"cargo script\" behavior made the default but I don't think that needs to happen as part of this RFC.\n\nI'm sympathetic to the problem this is trying to solve, having previously dealt with having to set `CARGO_TARGET_DIR=/tmp/target` for each of my builds due to security policies at a prior job, and the annoyances that caused.  Having `CARGO_TARGET_BASE_DIR` would have made this much nicer.\n\nOverall, I feel like this is light enough that I don't think this would be a burden for the cargo team where it is currently at today.\n\nMy main caveats\n- I do have a couple unresolved comments but they are not fundamental to the RFC\n- I do not have strong thoughts on the exact resolution order / precedence between the different `CARGO_TARGET_DIR` sources and `CARGO_TARGET_BASE_DIR` sources (without a specific use case, I would lean towards \"whatever is simplest to implement\" but haven't looked at the code to see what that would be.\n- We'll likely need to further hash out the hashing details, in tandem with \"cargo script\", on the path to stabilizing this feature.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 1602959262,
+      "author": "rfcbot",
+      "created_at": "2023-06-22T16:17:28Z",
+      "updated_at": "2024-05-06T08:38:41Z",
+      "body": "Team member @epage has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Eh2406\n* [ ] @Muscraft\n* [ ] @arlosi\n* [ ] @ehuss\n* [x] @epage\n* [x] @joshtriplett\n* [ ] @weihanglo\n\nConcerns:\n\n* ~~cargo-target-dir~~ resolved by https://github.com/rust-lang/rfcs/pull/3371#issuecomment-2095463178\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1871555347,
+      "author": "epage",
+      "created_at": "2023-12-28T22:19:23Z",
+      "updated_at": "2023-12-28T22:19:23Z",
+      "body": "@rfcbot concern cargo-target-dir\n\nDidn't want to lose track of integrating information from https://github.com/rust-lang/rfcs/pull/3371#issuecomment-1841250148"
+    },
+    {
+      "id": 2095463178,
+      "author": "epage",
+      "created_at": "2024-05-06T08:38:38Z",
+      "updated_at": "2024-05-06T08:38:38Z",
+      "body": "@rfcbot resolve cargo-target-dir"
+    },
+    {
+      "id": 2258723812,
+      "author": "epage",
+      "created_at": "2024-07-30T16:15:38Z",
+      "updated_at": "2024-07-30T16:15:38Z",
+      "body": "@rfcbot cancel"
+    },
+    {
+      "id": 2258723873,
+      "author": "rfcbot",
+      "created_at": "2024-07-30T16:15:40Z",
+      "updated_at": "2024-07-30T16:15:40Z",
+      "body": "@epage proposal cancelled."
+    },
+    {
+      "id": 2258736204,
+      "author": "epage",
+      "created_at": "2024-07-30T16:22:13Z",
+      "updated_at": "2024-07-30T16:22:13Z",
+      "body": "@rfcbot postpone\n\nWe discussed this, rust-lang/cargo#6790, and rust-lang/cargo#14125  in the Cargo team meeting today.  In that discussion, we came up with an idea that merges these different ideas, see https://github.com/rust-lang/cargo/issues/14125#issuecomment-2258708917.\n\nHowever, we recognize that we don't want an \"ideal\" to forever block people getting functionality now and we were thinking of time boxing that effort for 1 year after which we could re-evaluate whether we should go with a \"short term solution\" of this RFC.\n\n@poliorcetics thank you for all of your work on this proposal.  You've put in a lot of work on this and this RFC serves as the basis for this alternative idea we are exploring.  If you'd like to continue with that as an extension of this work, we'd welcome your help!  I hope you don't see this as \"a rejection\" or \"this was thrownaway\"."
+    },
+    {
+      "id": 2258736290,
+      "author": "rfcbot",
+      "created_at": "2024-07-30T16:22:16Z",
+      "updated_at": "2024-10-01T14:19:56Z",
+      "body": "Team member @epage has proposed to postpone this. The next step is review by the rest of the tagged team members:\n\n* [x] @Eh2406\n* [x] @Muscraft\n* [ ] @arlosi\n* [x] @ehuss\n* [x] @epage\n* [x] @joshtriplett\n* [x] @weihanglo\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2386105583,
+      "author": "rfcbot",
+      "created_at": "2024-10-01T14:19:33Z",
+      "updated_at": "2024-10-01T14:19:33Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3371#issuecomment--2036231006). :bell:"
+    },
+    {
+      "id": 2407526280,
+      "author": "rfcbot",
+      "created_at": "2024-10-11T14:23:35Z",
+      "updated_at": "2024-10-11T14:23:35Z",
+      "body": "The final comment period, with a disposition to **postpone**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3371#issuecomment--2036231006), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis is now postponed."
+    }
+  ]
+}

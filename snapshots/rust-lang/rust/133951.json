@@ -1,0 +1,85 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 133951,
+  "title": "Make the wasm_c_abi future compat warning a hard error",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "bjorn3",
+  "created_at": "2024-12-06T08:53:59Z",
+  "closed_at": "2025-01-26T09:25:28Z",
+  "labels": [
+    "A-ABI",
+    "I-lang-easy-decision",
+    "O-wasm",
+    "S-waiting-on-bors",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 2578140452,
+      "author": "traviscross",
+      "created_at": "2025-01-08T16:44:58Z",
+      "updated_at": "2025-01-08T16:44:58Z",
+      "body": "Thanks to @workingjubilee for joining the call and clarifying the situation for us.\n\nThe current situation is that `extern \"C\"` with `wasm32-unknown-unknown` works with old versions of `wasm-bindgen`, but  it's broken and we lint against this.  People who want this to work correctly today with new versions of `wasm-bindgen` have to pass the `-Zwasm-c-abi` flag.  What this change does is to make that `-Zwasm-c-abi` flag the default so that users doing `extern \"C\"` with new versions of `wasm-bindgen` will find things to just work.\n\nSince there would otherwise be subtle breakage for people using old versions of `wasm-bindgen`, this includes a heuristic to hopefully provide a hard error in those cases.\n\nOn that basis...\n\n@rfcbot fcp merge\n"
+    },
+    {
+      "id": 2578141633,
+      "author": "traviscross",
+      "created_at": "2025-01-08T16:45:23Z",
+      "updated_at": "2025-01-08T16:45:23Z",
+      "body": "@rfcbot fcp cancel"
+    },
+    {
+      "id": 2578141726,
+      "author": "rfcbot",
+      "created_at": "2025-01-08T16:45:25Z",
+      "updated_at": "2025-01-08T16:45:25Z",
+      "body": "@traviscross proposal cancelled."
+    },
+    {
+      "id": 2578142276,
+      "author": "traviscross",
+      "created_at": "2025-01-08T16:45:40Z",
+      "updated_at": "2025-01-08T16:45:40Z",
+      "body": "@rfcbot fcp merge\n"
+    },
+    {
+      "id": 2578143110,
+      "author": "rfcbot",
+      "created_at": "2025-01-08T16:46:03Z",
+      "updated_at": "2025-01-08T16:49:22Z",
+      "body": "Team member @traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2578146308,
+      "author": "tmandry",
+      "created_at": "2025-01-08T16:47:35Z",
+      "updated_at": "2025-01-08T16:47:35Z",
+      "body": "The situation is messy, and I think it's regrettable that our lint/error depends on cargo environment variables to work. I don't see a better way out of it now, though.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 2578149610,
+      "author": "nikomatsakis",
+      "created_at": "2025-01-08T16:49:08Z",
+      "updated_at": "2025-01-08T16:49:08Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 2578150119,
+      "author": "rfcbot",
+      "created_at": "2025-01-08T16:49:24Z",
+      "updated_at": "2025-01-08T16:49:24Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/133951#issuecomment--1716824186). :bell:"
+    },
+    {
+      "id": 2599785891,
+      "author": "rfcbot",
+      "created_at": "2025-01-18T16:52:19Z",
+      "updated_at": "2025-01-18T16:52:19Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/133951#issuecomment--1716824186), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

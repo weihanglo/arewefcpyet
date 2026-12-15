@@ -1,0 +1,62 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 155942,
+  "title": "Stabilize `-Zprofile-sample-use`",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "zamazan4ik",
+  "created_at": "2026-04-28T19:32:24Z",
+  "closed_at": "2026-08-17T08:57:23Z",
+  "labels": [
+    "A-LLVM",
+    "A-rust-for-linux",
+    "S-waiting-on-bors",
+    "T-compiler",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 4602731738,
+      "author": "folkertdev",
+      "created_at": "2026-06-02T13:13:49Z",
+      "updated_at": "2026-06-02T13:13:49Z",
+      "body": "Let's see if this works\n\n@rfcbot merge compiler"
+    },
+    {
+      "id": 4602873109,
+      "author": "folkertdev",
+      "created_at": "2026-06-02T13:30:35Z",
+      "updated_at": "2026-06-02T13:30:35Z",
+      "body": "maybe\n\n@rfcbot fcp merge compiler"
+    },
+    {
+      "id": 4603442633,
+      "author": "jieyouxu",
+      "created_at": "2026-06-02T14:31:36Z",
+      "updated_at": "2026-06-02T14:31:36Z",
+      "body": "I looked at this PR and the surrounding discussions, and in particular [#t-compiler > Stabilizing Sample PGO (SPGO): &#96;-Zprofile-sample-use&#96;](https://rust-lang.zulipchat.com/#narrow/channel/131828-t-compiler/topic/Stabilizing.20Sample.20PGO.20.28SPGO.29.3A.20.60-Zprofile-sample-use.60/with/599510978). Some thoughts:\n\n* I did have the same feeling re. \"can we enable it by default\", but it also does seem very reasonable to expose this as a knob that can be tuned (and in particular disable if needed). Whether to enable it by default seems reasonably like an orthogonal question.\n* I did feel uneasy at the lack of testing. But having read https://github.com/rust-lang/rust/pull/155942#issuecomment-4416279647\n\n\t> > I kind of think the only relevant test here is that it works end-to-end, i.e. use run-make to actually use this feature by simulating a user interaction.\n\t> \n\t> Here is a caveat. All existing PGO tests are generating the profile during the test execution. It's completely fine since it's Instrumentation PGO - that's how it works, and we can easily do it.\n\t> \n\t> However, Sampling PGO takes an external profile from a profiler (usually, Linux perf), then converts it to LLVM-compatible format, and only then the converted profile is used with `-Cprofile-sample-use=converted_profile.prof`.\n\t> \n\t> For replicating the process, I need to get somehow actual profile. Running a profiler during the test execution is not a viable option: external process, requires additional privileges (like root-like access and `paranoid` stuff), platform-specific (depends on the profile availability), non-reproducible (since it's a sampling process), etc. \n\t> \n\t> I can try to collect a profile on my machine, commit it, then test the conversion process via `llvm-profgen` (however, it's not packaged - https://github.com/rust-lang/rust/issues/155525 - so it could be additional blocker for the test itself (but not for Sample PGO) + it's a collected on my machine file.\n\t> \n\t> For now I don't see a good option to implement such a test for Sample PGO.\n\n    I'm inclined to agree:\n\n    1. Requires external profiler tooling (usual acquisition, version control, platform-and-toolchain-specificity)\n    2. Requires elevated priviledges (which can be annoying esp. locally)\n    3. Is very platform and toolchain specific\n    4. (The main problem) is non-reproducible\n\n    I also don't really see a very good way to test this unfortunately, even if you have access to everything in CI. I still feel uneasy because this can mean that this functionality becomes entirely borked yet we may potentially not catch it before a stable release since it's not exercised and checked in CI, but given the combination of testing difficulty I'm willing to concede.\n\n---\n\nIn short, I think it's reasonable to try to stabilize this even accounting for the lack of E2E testing.\n\n@rust-rfcbot fcp merge compiler"
+    },
+    {
+      "id": 4603443003,
+      "author": "rust-rfcbot",
+      "created_at": "2026-06-02T14:31:38Z",
+      "updated_at": "2026-08-06T11:30:58Z",
+      "body": "@jieyouxu has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Mark-Simulacrum\n* [x] @TaKO8Ki\n* [x] @davidtwco\n* [ ] @estebank\n* [ ] @jdonszelmann\n* [x] @jieyouxu\n* [x] @nnethercote\n* [x] @oli-obk\n* [x] @petrochenkov\n* [x] @spastorino\n* [x] @wesleywiser\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 5204091793,
+      "author": "rust-rfcbot",
+      "created_at": "2026-08-06T11:32:18Z",
+      "updated_at": "2026-08-06T11:32:18Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/155942#issuecomment-4603443003). :bell:"
+    },
+    {
+      "id": 5307229112,
+      "author": "rust-rfcbot",
+      "created_at": "2026-08-16T11:34:46Z",
+      "updated_at": "2026-08-16T11:34:46Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/155942#issuecomment-4603443003), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

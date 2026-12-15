@@ -1,0 +1,91 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 138940,
+  "title": "Stabilize the avx512 target features",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "sayantn",
+  "created_at": "2025-03-25T18:22:53Z",
+  "closed_at": "2025-05-18T19:46:14Z",
+  "labels": [
+    "I-lang-radar",
+    "S-waiting-on-bors",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "perf-regression",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 2809987208,
+      "author": "joshtriplett",
+      "created_at": "2025-04-16T15:41:42Z",
+      "updated_at": "2025-04-16T15:41:42Z",
+      "body": "Looks good.\n\n@rfcbot merge"
+    },
+    {
+      "id": 2809987344,
+      "author": "rfcbot",
+      "created_at": "2025-04-16T15:41:46Z",
+      "updated_at": "2025-05-07T08:08:08Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nConcerns:\n\n* ~~llvm-mistake~~ resolved by https://github.com/rust-lang/rust/pull/138940#issuecomment-2857520574\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2809993858,
+      "author": "traviscross",
+      "created_at": "2025-04-16T15:44:22Z",
+      "updated_at": "2025-04-16T15:44:22Z",
+      "body": "@rfcbot reviewed\n"
+    },
+    {
+      "id": 2809995273,
+      "author": "tmandry",
+      "created_at": "2025-04-16T15:44:54Z",
+      "updated_at": "2025-04-16T15:44:54Z",
+      "body": "\n@rfcbot reviewed\n\n"
+    },
+    {
+      "id": 2809995642,
+      "author": "rfcbot",
+      "created_at": "2025-04-16T15:45:01Z",
+      "updated_at": "2025-04-16T15:45:01Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/138940#issuecomment-2809987344). :bell:"
+    },
+    {
+      "id": 2810001404,
+      "author": "nikomatsakis",
+      "created_at": "2025-04-16T15:47:04Z",
+      "updated_at": "2025-04-16T15:47:04Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 2826717407,
+      "author": "traviscross",
+      "created_at": "2025-04-24T08:01:07Z",
+      "updated_at": "2025-04-24T08:01:07Z",
+      "body": "@rfcbot concern llvm-mistake\n@rustbot labels +I-lang-nominated\n\nGood catch.  We'll be sure to discuss.\n"
+    },
+    {
+      "id": 2857520574,
+      "author": "traviscross",
+      "created_at": "2025-05-07T08:08:03Z",
+      "updated_at": "2025-05-07T08:08:03Z",
+      "body": "Sounds reasonable.  Probably given what you mention, I'll want @Amanieu to look this back over before we merge this.\n\n@rfcbot resolve llvm-mistake\n\n"
+    },
+    {
+      "id": 2857520958,
+      "author": "rfcbot",
+      "created_at": "2025-05-07T08:08:11Z",
+      "updated_at": "2025-05-07T08:08:11Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/138940#issuecomment-2809987344). :bell:"
+    },
+    {
+      "id": 2888214579,
+      "author": "rfcbot",
+      "created_at": "2025-05-17T08:14:56Z",
+      "updated_at": "2025-05-17T08:14:56Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/138940#issuecomment-2809987344), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

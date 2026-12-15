@@ -1,0 +1,48 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 8728,
+  "title": "Check Cargo.lock in version control for libraries",
+  "kind": "issue",
+  "state": "closed",
+  "author": "tiziano88",
+  "created_at": "2020-09-24T23:20:50Z",
+  "closed_at": "2023-08-21T23:13:28Z",
+  "labels": [
+    "A-documenting-cargo-itself",
+    "C-feature-request",
+    "S-needs-team-input",
+    "T-cargo",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1615331745,
+      "author": "epage",
+      "created_at": "2023-07-01T01:19:37Z",
+      "updated_at": "2023-07-17T21:25:21Z",
+      "body": "@rfcbot fcp merge\n\nI'm recommending we change the policy to always checking-in `Cargo.lock` while expanding on our CI best practices to suggest having a `cargo update && cargo test` job (non-blocking for PRs).\n\nEarlier this year, I broached the subject of changing this default on [zulip](https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/Commit.20lockfiles.20for.20libs.3F).  Since then I've been seeing a lot more cases of people using version requirements that can break their dependents, partially for the sake of us having a policy to not commit `Cargo.lock` ([example](https://www.reddit.com/r/rust/comments/p8clcx/how_to_fix_cargo_dependency_issue/)).    In writing guidance in #12323 for people not to use upper-bounds that aren't semver-breaking-aligned, I felt like I really had no alternative solution to offer than to use a `Cargo.lock` and I just glossed over in the initial draft of that guidance the whole discussion of \"bin vs lib\" (wrt to `Cargo.lock`)\n\nEven \"bin vs lib\" is messy because of workspaces and muilti-crate packages.  For example, I regularly use [`ignore`](https://github.com/BurntSushi/ripgrep/tree/master/crates/ignore) which lives in the same workspace as ripgrep.\n\nEarlier in this thread I've summarized:\n- Problems people are having due to this policy (https://github.com/rust-lang/cargo/issues/8728#issuecomment-1610008113)\n- What we've learned from discussing this in the past (https://github.com/rust-lang/cargo/issues/8728#issuecomment-1610265047)\n- What other ecosystems are doing (https://github.com/rust-lang/cargo/issues/8728#issuecomment-1612006473)\n\nSee also [my proposed PR description and documentation updates](https://github.com/rust-lang/cargo/issues/8728#issuecomment-1638903420)\n\nThis is all a matter of trade offs and the question is which set of pros/cons do go with."
+    },
+    {
+      "id": 1615331794,
+      "author": "rfcbot",
+      "created_at": "2023-07-01T01:19:39Z",
+      "updated_at": "2023-07-19T17:23:50Z",
+      "body": "Team member @epage has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Eh2406\n* [x] @Muscraft\n* [x] @arlosi\n* [ ] @ehuss\n* [x] @epage\n* [x] @joshtriplett\n* [x] @weihanglo\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1640749109,
+      "author": "rfcbot",
+      "created_at": "2023-07-18T18:37:04Z",
+      "updated_at": "2023-07-18T18:37:04Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/cargo/issues/8728#issuecomment-1615331794). :bell:"
+    },
+    {
+      "id": 1656171627,
+      "author": "rfcbot",
+      "created_at": "2023-07-28T18:41:51Z",
+      "updated_at": "2023-07-28T18:41:51Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/cargo/issues/8728#issuecomment-1615331794), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

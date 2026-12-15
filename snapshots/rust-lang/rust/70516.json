@@ -1,0 +1,64 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 70516,
+  "title": "Tracking Issue for ASCII methods on OsStr",
+  "kind": "issue",
+  "state": "closed",
+  "author": "TyPR124",
+  "created_at": "2020-03-28T23:21:40Z",
+  "closed_at": "2021-03-22T06:45:31Z",
+  "labels": [
+    "A-FFI",
+    "B-unstable",
+    "C-tracking-issue",
+    "I-libs-radar",
+    "Libs-Small",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 771646378,
+      "author": "m-ou-se",
+      "created_at": "2021-02-02T13:48:11Z",
+      "updated_at": "2021-02-02T13:48:11Z",
+      "body": "@rfcbot merge"
+    },
+    {
+      "id": 771646381,
+      "author": "rfcbot",
+      "created_at": "2021-02-02T13:48:11Z",
+      "updated_at": "2021-03-01T15:23:09Z",
+      "body": "Team member @m-ou-se has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @KodrAus\n* [x] @dtolnay\n* [x] @m-ou-se\n* [ ] @sfackler\n\nConcerns:\n\n* ~~eq_ignore_ascii_case &amp;S~~ resolved by https://github.com/rust-lang/rust/issues/70516#issuecomment-772785091\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 772087266,
+      "author": "dtolnay",
+      "created_at": "2021-02-02T23:30:31Z",
+      "updated_at": "2021-02-02T23:30:31Z",
+      "body": "Slight question about `eq_ignore_ascii_case` -- normally when dealing with AsRef args, they come in without an explicit reference in the signature (https://doc.rust-lang.org/std/process/struct.Command.html#method.new), except when necessary to support a lifetime in the return value (https://doc.rust-lang.org/std/path/struct.Path.html#method.new). Currently https://doc.rust-lang.org/1.49.0/std/ffi/struct.OsStr.html#method.eq_ignore_ascii_case is declared as:\n\n```rust\npub fn eq_ignore_ascii_case<S: ?Sized + AsRef<OsStr>>(&self, other: &S) -> bool\n```\n\nIs this supposed to be `fn eq_ignore_ascii_case<S: AsRef<OsStr>>(&self, other: S) -> bool` instead?\n\n@rfcbot concern eq_ignore_ascii_case &amp;S"
+    },
+    {
+      "id": 772785091,
+      "author": "dtolnay",
+      "created_at": "2021-02-03T20:03:34Z",
+      "updated_at": "2021-02-03T20:03:34Z",
+      "body": "@rfcbot resolve eq_ignore_ascii_case &amp;S\n@rfcbot reviewed\nFixed in #81710."
+    },
+    {
+      "id": 780920373,
+      "author": "rfcbot",
+      "created_at": "2021-02-17T23:24:25Z",
+      "updated_at": "2021-02-17T23:24:25Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/70516#issuecomment-771646381). :bell:"
+    },
+    {
+      "id": 787204110,
+      "author": "rfcbot",
+      "created_at": "2021-02-27T23:34:18Z",
+      "updated_at": "2021-02-27T23:34:18Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/70516#issuecomment-771646381), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

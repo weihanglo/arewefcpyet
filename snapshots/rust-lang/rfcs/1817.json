@@ -1,0 +1,76 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 1817,
+  "title": "Amend #1440: allow `const` items to contain drop types.",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "SergioBenitez",
+  "created_at": "2016-12-13T12:06:21Z",
+  "closed_at": "2017-07-25T04:59:59Z",
+  "labels": [
+    "A-const",
+    "A-const-eval",
+    "A-drop",
+    "A-typesystem",
+    "T-lang",
+    "final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 288026715,
+      "author": "pnkfelix",
+      "created_at": "2017-03-21T09:47:37Z",
+      "updated_at": "2017-03-21T09:47:37Z",
+      "body": "@rfcbot fcp merge \n\n(see reasoning from my [previous comment](https://github.com/rust-lang/rfcs/pull/1817#issuecomment-288026149))"
+    },
+    {
+      "id": 288026720,
+      "author": "rfcbot",
+      "created_at": "2017-03-21T09:47:38Z",
+      "updated_at": "2017-07-06T19:59:14Z",
+      "body": "Team member @pnkfelix has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @aturon\n* [x] @eddyb\n* [x] @nikomatsakis\n* [x] @nrc\n* [x] @pnkfelix\n* [x] @withoutboats\n\nConcerns:\n\n* ~~unresolved-question-for-lint~~ resolved by https://github.com/rust-lang/rfcs/issues/1817#issuecomment-313502901\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/dikaiosune/rust-dashboard/blob/master/RFCBOT.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 288178061,
+      "author": "nikomatsakis",
+      "created_at": "2017-03-21T18:39:07Z",
+      "updated_at": "2017-03-21T18:39:07Z",
+      "body": "@rfcbot concern unresolved-question-for-lint\n\n> After reflecting on this RFC, I figure that the capability for abuse is something that the designer of a type can readily defend against.\n\nI agree, but my concern is mostly -- will they **think** to defend against it? This is why I am somewhat reluctant to go forward without a lint of the kind I described (specifically, one the struct literals).\n\nBut I've also learned from experience that people hate \"allowing\" lints -- and this would be a lint that you basically **have** to allow, to declare that you know what you are doing, if you intend to have types (like `Vec`) permitted in constants. So my spidey sense tells me that people will hate and not understand this lint, and the concern it is defending against rarely or never arise.\n\nStill, I'd like to ensure we revisit this question before stabilization, so I'm noting a formal concern that we should add an unresolved question about whether to add such a lint."
+    },
+    {
+      "id": 298144198,
+      "author": "aturon",
+      "created_at": "2017-04-29T03:32:23Z",
+      "updated_at": "2017-04-29T03:32:23Z",
+      "body": "I've spent some time mulling over this, and want to sketch my mental model of what's going on.\n\nThere are types which are not, in general, `Copy`, but for which *certain bitpatterns* are effectively `Copy` (since they can be constructed as a constant). These types may well have destructors. The confusing thing is that, within constant expressions, they look sort of like `Copy` types but with destructors -- which seems bad indeed.\n\nHowever, I think there are several mitigating factors that make this perfectly OK:\n\n- This situation can only arise for values of the type with a \"copyable bitpattern\", and moreover one that is constructable from an API. I expect that in the vast majority of such cases, the destructor is a no-op (what is there to destroy?). That's true for things like `Vec<T>`. Of course there are counter-examples like owned file descriptors, but that brings me to my next point.\n\n- You *usually* know if a type has an \"interesting\" destructor, and I think especially one that does something for copyable bitpatterns of the type. I have a hard time imagining people will get bitten by this.\n\nFinally, if there does turn out to be a footgun here, we always have the option of linting our way out of it.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 306235436,
+      "author": "nikomatsakis",
+      "created_at": "2017-06-05T16:30:03Z",
+      "updated_at": "2017-06-05T16:30:03Z",
+      "body": "@rfcbot resolve unresolved-question-for-lint\n\nI've decided that this lint doesn't have to be a \"formal unresolved question\". We can just remember that it is an *option* if we feel like there is a real footgun evolving here. I tend to agree with @aturon that this probably won't arise in practice all that often. \n\n"
+    },
+    {
+      "id": 313502901,
+      "author": "nikomatsakis",
+      "created_at": "2017-07-06T19:59:13Z",
+      "updated_at": "2017-07-06T19:59:13Z",
+      "body": "@rfcbot resolved unresolved-question-for-lint"
+    },
+    {
+      "id": 313502914,
+      "author": "rfcbot",
+      "created_at": "2017-07-06T19:59:15Z",
+      "updated_at": "2017-07-06T19:59:15Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/1817#issuecomment-288026720). :bell:"
+    },
+    {
+      "id": 315635096,
+      "author": "rfcbot",
+      "created_at": "2017-07-16T20:32:40Z",
+      "updated_at": "2017-07-16T20:32:40Z",
+      "body": "The final comment period is now complete."
+    }
+  ]
+}

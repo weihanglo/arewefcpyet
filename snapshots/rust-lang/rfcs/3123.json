@@ -1,0 +1,60 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 3123,
+  "title": "Scrape code examples from `examples/` directory for Rustdoc",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "willcrichton",
+  "created_at": "2021-05-11T21:40:14Z",
+  "closed_at": "2021-09-09T20:23:36Z",
+  "labels": [
+    "T-rustdoc",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 895597457,
+      "author": "jyn514",
+      "created_at": "2021-08-09T22:38:31Z",
+      "updated_at": "2021-08-09T22:38:31Z",
+      "body": "> I think a more powerful example / code inclusion feature would (at least for me) be already enough.\n\nThis has since been stabilized as `#[doc = include_str!(...)]`.\n\nI think this looks really good as is :)\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 895597460,
+      "author": "rfcbot",
+      "created_at": "2021-08-09T22:38:32Z",
+      "updated_at": "2021-10-09T01:30:29Z",
+      "body": "Team member @jyn514 has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @CraftSpider\n* [x] @GuillaumeGomez\n* [x] @Manishearth\n* [x] @Nemo157\n* [x] @camelid\n* [x] @jsha\n* [x] @jyn514\n* [ ] @ollie27\n\nConcerns:\n\n* ~~full source~~ resolved by https://github.com/rust-lang/rfcs/pull/3123#issuecomment-908661740\n* ~~implementation~~ resolved by https://github.com/rust-lang/rfcs/pull/3123#issuecomment-908661740\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 905766249,
+      "author": "camelid",
+      "created_at": "2021-08-25T18:18:26Z",
+      "updated_at": "2021-08-25T18:18:26Z",
+      "body": "@rfcbot reviewed\n\nI really like the idea of this feature. I imagine it being very useful, and I am excited about the future possibility you mention:\n\n> 1. More examples: examples can be scraped from the codebase itself (e.g. this would be very useful for developers on large code bases like rustc ), or scraped from the ecosystem at large.\n\nMy main concern is the first drawback you mention:\n\n> 1. I think the biggest drawback of this feature is that it adds further complexity to the Rustdoc interface. Rustdoc already includes a lot of information, and a concern is that this feature would overload users, especially Rust novices.\n\nOne idea I have to mitigate this is to add an option to the rustdoc settings page to allow disabling the example UI. However, that wouldn't solve other parts of the problem. But I think as long as the displayed sections of the examples are relatively small, it shouldn't be too big of a problem. We can always improve the UI later on too.\n\nAlso, for this drawback:\n\n> 2. This feature requires pre-loading a significant amount of information into the HTML pages. If we want to keep the \"view whole file\" feature, then the entire source code of every referenced example would be embedded into every page. This will increase the size of the generated files and hence increase page load times.\n\n@rfcbot concern full source\n\nIIUC, each example will link to a `[src]` page with the full example source. We could set up the source link so that it went to the lines where the function call occurs. So wouldn't that be enough so that we didn't need to include the entire source of the examples in every page? I found the arrows that allow you to move up and down in the example somewhat confusing since I lose track of where I was in the file before.\n\n-----\n\n@rfcbot concern implementation\n\nFor the implementation, it seems a bit more complicated than necessary, though maybe there's a limitation I'm not thinking of. Could it instead work by having cargo pass a list of example files to rustdoc (`--include-example foo.rs --include-example bar.rs ...`) and then have rustdoc analyze the examples in a pass soon before rendering? This would skip the intermediate \"run rustdoc and emit JSON\" step and rustdoc would only be run once, instead of once per example plus once at the end."
+    },
+    {
+      "id": 908661740,
+      "author": "camelid",
+      "created_at": "2021-08-30T20:17:05Z",
+      "updated_at": "2021-08-30T20:17:05Z",
+      "body": "@rfcbot resolve full source\n\nThe approach you described in https://github.com/rust-lang/rfcs/pull/3123#issuecomment-906030612 seems like a good enough heuristic for now, so I'm resolving this concern.\n\n@rfcbot resolve implementation\n\nIt seems like the current implementation is likely the simplest, and as long as we keep the `scrape-examples` interface between rustdoc and cargo unstable, we can always change it later, so I'm resolving this concern.\n\n-----\n\nThank you for the RFC! I'm looking forward to trying out this feature once it lands on nightly :)"
+    },
+    {
+      "id": 908661788,
+      "author": "rfcbot",
+      "created_at": "2021-08-30T20:17:08Z",
+      "updated_at": "2021-08-30T20:17:08Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3123#issuecomment-895597460). :bell:"
+    },
+    {
+      "id": 916409194,
+      "author": "rfcbot",
+      "created_at": "2021-09-09T20:20:59Z",
+      "updated_at": "2021-09-09T20:20:59Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3123#issuecomment-895597460), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

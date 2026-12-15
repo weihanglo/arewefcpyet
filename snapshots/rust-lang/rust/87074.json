@@ -1,0 +1,76 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 87074,
+  "title": "Tracking Issue for RFC 3128: I/O Safety",
+  "kind": "issue",
+  "state": "closed",
+  "author": "joshtriplett",
+  "created_at": "2021-07-12T03:08:11Z",
+  "closed_at": "2022-06-15T13:45:11Z",
+  "labels": [
+    "A-io",
+    "C-tracking-issue",
+    "S-waiting-on-fcp",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1075151992,
+      "author": "m-ou-se",
+      "created_at": "2022-03-22T13:02:39Z",
+      "updated_at": "2022-03-22T13:02:39Z",
+      "body": "@rfcbot merge\n\nSee https://github.com/rust-lang/rust/issues/87074#issuecomment-1073069181"
+    },
+    {
+      "id": 1075152025,
+      "author": "rfcbot",
+      "created_at": "2022-03-22T13:02:40Z",
+      "updated_at": "2022-05-26T05:46:51Z",
+      "body": "Team member @m-ou-se has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @BurntSushi\n* [ ] @dtolnay\n* [x] @joshtriplett\n* [x] @m-ou-se\n* [x] @yaahc\n\nConcerns:\n\n* ~~block-on-97122~~ resolved by https://github.com/rust-lang/rust/issues/87074#issuecomment-1137743656\n* ~~OwnedHandle's TryFrom impls~~ resolved by https://github.com/rust-lang/rust/issues/87074#issuecomment-1138177243\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1080031167,
+      "author": "dtolnay",
+      "created_at": "2022-03-27T22:21:10Z",
+      "updated_at": "2022-03-27T22:21:10Z",
+      "body": "@rfcbot concern OwnedHandle's TryFrom impls\n\nThese are gonna need a real error type i.e. one that has a `std::error::Error` impl.\n\nhttps://github.com/rust-lang/rust/blob/ab0c2e18dceb7140626a158affb983ae81039bd0/library/std/src/os/windows/io/handle.rs#L144-L145\n\nhttps://github.com/rust-lang/rust/blob/ab0c2e18dceb7140626a158affb983ae81039bd0/library/std/src/os/windows/io/handle.rs#L202-L203"
+    },
+    {
+      "id": 1129173792,
+      "author": "joshtriplett",
+      "created_at": "2022-05-17T18:13:57Z",
+      "updated_at": "2022-05-17T18:13:57Z",
+      "body": "@rfcbot concern block-on-97122\n\nI filed https://github.com/rust-lang/rust/issues/97122 to track the separate lang FCP for usage of `rustc_nonnull_optimization_guaranteed`."
+    },
+    {
+      "id": 1137743656,
+      "author": "joshtriplett",
+      "created_at": "2022-05-25T19:05:40Z",
+      "updated_at": "2022-05-25T19:05:40Z",
+      "body": "@rfcbot resolved block-on-97122\n(Now in FCP.)"
+    },
+    {
+      "id": 1138177243,
+      "author": "dtolnay",
+      "created_at": "2022-05-26T05:46:49Z",
+      "updated_at": "2022-05-26T05:46:49Z",
+      "body": "@rfcbot resolve OwnedHandle's TryFrom impls\n\n- #96195"
+    },
+    {
+      "id": 1138177267,
+      "author": "rfcbot",
+      "created_at": "2022-05-26T05:46:52Z",
+      "updated_at": "2022-05-26T05:46:52Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/87074#issuecomment-1075152025). :bell:"
+    },
+    {
+      "id": 1146748575,
+      "author": "rfcbot",
+      "created_at": "2022-06-05T06:06:14Z",
+      "updated_at": "2022-06-05T06:06:14Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/87074#issuecomment-1075152025), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

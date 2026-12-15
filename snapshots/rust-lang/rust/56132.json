@@ -1,0 +1,70 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 56132,
+  "title": "Permit `-> _` return types for improved diagnostics",
+  "kind": "issue",
+  "state": "closed",
+  "author": "varkor",
+  "created_at": "2018-11-21T12:56:42Z",
+  "closed_at": "2019-07-19T07:49:47Z",
+  "labels": [
+    "A-diagnostics",
+    "E-easy",
+    "E-mentor",
+    "P-high",
+    "T-compiler",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 440656382,
+      "author": "varkor",
+      "created_at": "2018-11-21T13:08:51Z",
+      "updated_at": "2018-11-21T13:08:51Z",
+      "body": "As this potentially sets precedent for diagnostic-motivated behaviour changes, it seems prudent to check that there aren't any concerns with doing this.\n\n@rfcbot merge"
+    },
+    {
+      "id": 440656385,
+      "author": "rfcbot",
+      "created_at": "2018-11-21T13:08:53Z",
+      "updated_at": "2019-04-05T21:33:14Z",
+      "body": "Team member @varkor has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Zoxc\n* [x] @cramertj\n* [x] @eddyb\n* [x] @estebank\n* [x] @michaelwoerister\n* [x] @nagisa\n* [ ] @nikomatsakis\n* [x] @oli-obk\n* [x] @petrochenkov\n* [x] @pnkfelix\n* [x] @varkor\n\nConcerns:\n\n* ~~unneeded~~ resolved by https://github.com/rust-lang/rust/issues/56132#issuecomment-480429110\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 440687049,
+      "author": "scottmcm",
+      "created_at": "2018-11-21T14:44:08Z",
+      "updated_at": "2018-11-21T14:45:16Z",
+      "body": "~~@rfcbot reviewed~~ Oops, not my team :laughing:\n\nI support this precedent, and think it obviates things like https://github.com/rust-lang/rfcs/pull/2479"
+    },
+    {
+      "id": 440789332,
+      "author": "estebank",
+      "created_at": "2018-11-21T19:50:24Z",
+      "updated_at": "2018-11-21T20:04:14Z",
+      "body": "@rfcbot concern unneeded\n\nAn alternative would be to carry optional inferred type information on `fn` (and potentially all other) blocks. This way, if we present the above suggestion to change the return type to `u8`, we could, for the presented above code display something along the lines of:\n\n```\nerror[E0308]: mismatched types\n --> src/main.rs:2:5\n  |\n1 | fn foo() {\n  |          - help: try adding a return type: `-> u8`\n2 |     0u8\n  |     ^^^ expected return type (), found u8\n...\n6 |     let _: u8 = foo();\n  |                 ----- expected u8 here as well\n  |\n  = note: expected type `()`\n             found type `u8`\n```\n\nor just completely elide the error in line 6 by checking against both the resolved type (`()` here) and the suggested type (`u8`) if either match, do not emit that diagnostic. We already do something along these lines on blocks that have either parse or type errors, by marking them as `TyErr` and _not_ emitting `mismatched types` errors that involve `TyErr` (as they have already being emitted in the source of the problem)."
+    },
+    {
+      "id": 480429110,
+      "author": "estebank",
+      "created_at": "2019-04-05T21:33:12Z",
+      "updated_at": "2019-04-05T21:33:12Z",
+      "body": "@rfcbot resolve unneeded"
+    },
+    {
+      "id": 480429124,
+      "author": "rfcbot",
+      "created_at": "2019-04-05T21:33:16Z",
+      "updated_at": "2019-04-05T21:33:16Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/56132#issuecomment-440656385). :bell:"
+    },
+    {
+      "id": 483427620,
+      "author": "rfcbot",
+      "created_at": "2019-04-15T21:34:13Z",
+      "updated_at": "2019-04-15T21:34:13Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/56132#issuecomment-440656385), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

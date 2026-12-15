@@ -1,0 +1,47 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 66359,
+  "title": "Tracking issue for `any::type_name_of_val`",
+  "kind": "issue",
+  "state": "closed",
+  "author": "lcnr",
+  "created_at": "2019-11-13T09:28:50Z",
+  "closed_at": "2023-12-15T21:29:06Z",
+  "labels": [
+    "B-unstable",
+    "C-tracking-issue",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1826183647,
+      "author": "dtolnay",
+      "created_at": "2023-11-25T01:47:00Z",
+      "updated_at": "2023-11-25T01:47:00Z",
+      "body": "@rust-lang/libs-api:\n@rfcbot fcp merge\n\nhttps://doc.rust-lang.org/nightly/core/any/fn.type_name_of_val.html\n\nContext: this function is intended to be useful when you have a value whose type cannot be named in Rust code, so directly calling `type_name::<T>()` is not straightforward. Examples: function objects, or `impl Trait` values.\n\n```rust\nfn main() {\n    println!(\"{}\", type_name_of_val(&main));  // \"playground::main\"\n    f(false);\n}\n\nfn f(asdf: impl Display) {\n    println!(\"{}\", type_name_of_val(&asdf));  // \"bool\"\n}\n```\n\nStabilizing `type_name_of_val` does not add any expressiveness, since it is a trivial wrapper that is easy to implement yourself. We would only be adding convenience. People needing `type_name_of_val` today wouldn't be desperate to get this stabilized in core, since they would just be writing their own:\n\n```rust\nfn type_name_of_val<T: ?Sized>(_: &T) -> &'static str {\n    type_name::<T>()\n}\n```\n\nNotes from @tgross35 in https://github.com/rust-lang/rust/pull/118234#issue-2009311682:\n\n> Naming: `type_name_of` and `type_name_of_val` seem like the only mentioned options. Differences in opinion here come from `std::mem::{size_of, align_of, size_of_val, align_of_val}`. This PR leaves the name as `type_name_of_val`, but I can change if desired since it is pretty verbose.\n\n> What this displays for `&dyn`: I don't think that having `type_name_of_val` function resolve those is worth the headache it would be, see https://github.com/rust-lang/rust/issues/66359#issuecomment-1718480774 for some workarounds. I also amended the docs wording to leave it open-ended, in case we have means to change that behavior in the future.\n\n> Const stability is not added because this relies on `type_name` which is also not const. That has a blocking issue https://github.com/rust-lang/rust/issues/97156."
+    },
+    {
+      "id": 1826183656,
+      "author": "rfcbot",
+      "created_at": "2023-11-25T01:47:02Z",
+      "updated_at": "2023-12-05T15:15:19Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [x] @m-ou-se\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1840996693,
+      "author": "rfcbot",
+      "created_at": "2023-12-05T15:15:42Z",
+      "updated_at": "2023-12-05T15:15:42Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/66359#issuecomment-1826183656). :bell:"
+    },
+    {
+      "id": 1858043304,
+      "author": "rfcbot",
+      "created_at": "2023-12-15T15:16:22Z",
+      "updated_at": "2023-12-15T15:16:22Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/66359#issuecomment-1826183656), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "repo": "rust-lang/libs-team",
+  "number": 72,
+  "title": "MSRV policy for libc crate",
+  "kind": "issue",
+  "state": "open",
+  "author": "joshtriplett",
+  "created_at": "2022-07-17T20:54:17Z",
+  "closed_at": null,
+  "labels": [
+    "Non-API"
+  ],
+  "comments": [
+    {
+      "id": 1186605375,
+      "author": "joshtriplett",
+      "created_at": "2022-07-17T20:54:26Z",
+      "updated_at": "2022-07-17T20:54:26Z",
+      "body": "@rfcbot merge"
+    },
+    {
+      "id": 1186608148,
+      "author": "rfcbot",
+      "created_at": "2022-07-17T21:13:02Z",
+      "updated_at": "2022-07-18T00:17:04Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Amanieu\n* [ ] @BurntSushi\n* [ ] @dtolnay\n* [x] @joshtriplett\n* [ ] @m-ou-se\n* [ ] @yaahc\n\nConcerns:\n\n* opportunity for ecosystem to give feedback (https://github.com/rust-lang/libs-team/issues/72#issuecomment-1186636724)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1186636724,
+      "author": "BurntSushi",
+      "created_at": "2022-07-18T00:07:51Z",
+      "updated_at": "2022-07-18T00:20:12Z",
+      "body": "My instinctual response to this is also, frankly, that `N-4` is too aggressive. But:\n\n> Are there any other use cases for which \"couple of years\" is actually a specific end-user need? Not something where crate-author asks crate-author asks crate-author based on hypotheticals, but actual end users who have an old rustc, and a need for new crates, and no better options?\n\nI basically don't have a great concrete answer to this. And I will say, I've personally been looking for one for a while. Any time someone tells me about wanting crates to compile with older versions of Rust, I always try to ask: _why_? From memory, I've basically gotten these answers:\n\n1. \"I did `sudo apt-get install rustc cargo`, cloned your repository and then tried to run `cargo build`.\" In effect, they are trying to port workflows that they expect to work (probably from other language ecosystems) to Rust, and then get miffed that compilation breaks. Sometimes this even translates into errant bug reports. (Although, I think that's largely solved by Cargo's `rust-version` feature, once I get around to using it.) I also think people interpret this as a signal that Rust is \"too unstable,\" in the sense that too many people are using language features that require a very new compiler. My experience is that most C or C++ libraries don't do this, and tend to update their language version (e.g., C++11 to C++14) pretty conservatively. So even folks using a conservative Linux distro will be able to do the `apt-get install foo` and then build random projects using `foo`. But for Rust, that doesn't really work. Instead, they really have to go use `rustup`, which is just going to be foreign to lots of folks not familiar with the Rust ecosystem.\n2. \"My company pins its Rust version in CI and it takes a lot of resources to upgrade.\" I've only heard this one once or twice, and I didn't really get a ton of details out of it. The obvious question to ask here, then, is whether they in turn need to use crates that require a new Rust. My recollection (I couldn't find a record of the discussion) is that the Rust ecosystem moved so fast relative to how often they upgraded their Rust compiler that it was not uncommon for them to try to bring in a crate and then have it fail to compile on their version of Rust. I don't recall drilling into this any more, e.g., why they couldn't \"just\" use old versions of crates. (Which does seem pretty annoying to me.) I think the overall impression I got was that this just wasn't typically a problem for them when using C or C++.\n\nI think (1) is basically some combination of an awareness/workflow/perception problem. I think there's probably something to (2), but I just don't know enough concrete details about any specific use case to really know for sure. And in particular, I suspect (2) is kind of also a perception problem. Both (1) and (2) seem somewhat rooted in the idea that Rust and its ecosystem move so much faster than the things it tends to supplant that it tends to be really noticeable.\n\nNow I _do_ think perception problems are real problems, but I'm not convinced they reflect concrete use cases that argue strongly for a conservative MSRV policy. (By \"conservative,\" I'm thinking that there is roughly support for `N-9` releases, i.e., one year.)\n\n> Note that this is a policy proposal for libc, not for other crates maintained by the libs team. After we get consensus on an MSRV policy for libc, we can consider what policy we want for other crates.\n\nOK, so I think this is really where my real concern with this change is. `libc` is basically as foundational as you can get as a library. Deciding an MSRV policy for it comes very close to effectively deciding an MSRV for the broader ecosystem. IMO, even if the MSRV is really just a perception problem, that's a pretty big deal. (I say \"very close,\" because as @thomcc mentioned, if people hate this enough, they'll starting pinning `libc` and then that's going to be a cure that is worse than the disease. So technically, users of `libc` can still enforce their MSRV by either pinning `libc` in libraries (very bad) or pinning `libc` in their `Cargo.lock` (which is totally fine). But other than that, `libc` will end up deciding the MSRV for a lot of folks I think.)\n\nSince `libc` is foundational and because I suspect this policy is probably more aggressive than extant MSRV policies in the ecosystem (being a little hand wavy there), I do think that we should try to broadcast this policy question before making a final decision on it. That is, I would like to make a good faith effort to give folks an opportunity to provide their opinion on this because of the impact this will have on the broader ecosystem. Basically, I want to avoid a scenario where this happens:\n\n* We do an FCP here and because relatively few people watch this repo, it passes silently.\n* The libc MSRV policy is put into place.\n* Six months from now, we finally have a need to \"test\" the policy because there's this new Rust feature or API that was introduced in Rust `N-4`. So that gets merged and shipped out.\n* A bunch of people who care about MSRV realize that the new release of `libc` has almost nearly forced them to make their policy more aggressive than what they had end up asking what's going on in the `libc` tracker.\n* They get pointed to this issue and wonder why such a change wasn't broadcasted more widely so that they could have the opportunity to have their voice heard.\n\nMaybe I'm overplaying it, but that's my sense. So I'll register a concern for that:\n\n@rfcbot concern opportunity for ecosystem to give feedback\n\nOtherwise, for me personally, I don't think I feel strongly for or against this change. I've long wanted good reasons for a conservative MSRV policy, and I've had a hard time finding them. Maybe this issue will force out some good ones that I've not heard of before. But I can definitely empathize with the annoyance of having to wait so long to use new Rust stuff, so I get where this is coming from."
+    },
+    {
+      "id": 1195788418,
+      "author": "joshtriplett",
+      "created_at": "2022-07-26T17:43:07Z",
+      "updated_at": "2022-07-26T17:43:07Z",
+      "body": "This was unintentionally labeled T-libs-api rather than T-libs; fixing that.\n\n@rfcbot cancel"
+    },
+    {
+      "id": 1195832174,
+      "author": "rfcbot",
+      "created_at": "2022-07-26T18:24:55Z",
+      "updated_at": "2022-07-26T18:24:55Z",
+      "body": "@joshtriplett proposal cancelled."
+    }
+  ]
+}

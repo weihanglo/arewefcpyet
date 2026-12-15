@@ -1,0 +1,53 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 96766,
+  "title": "[EXPERIMENT] disable orphan check for marker traits",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "lcnr",
+  "created_at": "2022-05-06T09:08:15Z",
+  "closed_at": "2022-05-21T06:25:53Z",
+  "labels": [
+    "F-marker_trait_attr",
+    "T-lang",
+    "disposition-close",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1120278449,
+      "author": "scottmcm",
+      "created_at": "2022-05-07T20:00:39Z",
+      "updated_at": "2022-05-07T20:00:39Z",
+      "body": "You know what, I feel strongly enough about this that I'm going to put forward a motion.\n\n@rfcbot fcp close\n\n@lcnr mentions in the OP that they'd prefer not to make this change, and I agree.  `#[marker]` is about traits where it's ok to disable the *overlap* rules.  If people want an orthogonal feature to disable the *orphan* rules, that's great, but I see no reason it has to be coupled to `#[marker]` traits specifically.  (And if, hypothetically, said feature had the \"it's ok if they have the same implementation\" rule, that sounds to me like it specifically wants to work on *non*-marker traits too.)\n\nSo let's take the opportunity here to, as the OP said, \"officially decid[e] that we don't want this\".\n\n(I have this as a T-lang FCP because I don't think the bot can do a traits team pFCP, but if anyone on @rust-lang/wg-traits wants to put a concern on here, ping me and I'll add one on your behalf.)\n"
+    },
+    {
+      "id": 1120278460,
+      "author": "rfcbot",
+      "created_at": "2022-05-07T20:00:40Z",
+      "updated_at": "2022-05-10T17:35:50Z",
+      "body": "Team member @scottmcm has proposed to close this. The next step is review by the rest of the tagged team members:\n\n* [ ] @cramertj\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1122682872,
+      "author": "nikomatsakis",
+      "created_at": "2022-05-10T17:35:29Z",
+      "updated_at": "2022-05-10T17:35:29Z",
+      "body": "@rfcbot fcp reviewed\n\nI wrote up some thoughts [here](https://github.com/rust-lang/rust/pull/68004#issuecomment-575760294) that seem relevant. In short, if we were to remove orphan rules from marker traits, you also couldn't have negative impls for them (or at least, you can't add those negative impls except for a fresh trait or fresh type), because you can't know whether downstream crates may have implemented them. @scottmcm also notes that it may be useful to denote `Copy` things.\n\n\n\n"
+    },
+    {
+      "id": 1122683040,
+      "author": "rfcbot",
+      "created_at": "2022-05-10T17:35:41Z",
+      "updated_at": "2022-05-10T17:35:41Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/96766#issuecomment-1120278460). :bell:"
+    },
+    {
+      "id": 1133155004,
+      "author": "rfcbot",
+      "created_at": "2022-05-20T17:36:12Z",
+      "updated_at": "2022-05-20T17:36:12Z",
+      "body": "The final comment period, with a disposition to **close**, as per the [review above](https://github.com/rust-lang/rust/pull/96766#issuecomment-1120278460), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 2549,
+  "title": "RFC: Create Editorconfig File as Part of Cargo Project",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "Voultapher",
+  "created_at": "2018-09-23T14:25:11Z",
+  "closed_at": "2018-11-19T02:34:10Z",
+  "labels": [
+    "T-cargo",
+    "closed",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 424868609,
+      "author": "joshtriplett",
+      "created_at": "2018-09-26T21:02:26Z",
+      "updated_at": "2018-09-26T21:02:26Z",
+      "body": "We discussed this in the @rust-lang/cargo meeting today.\n\nWe were quite receptive to the motivation and intention of this proposal, but we'd like to keep `cargo new` *only* creating the minimal files needed for a new Rust project. Anything beyond that should be the domain of a project template.\n\n(For the record, we also explicitly discussed that the default of `--git` doesn't necessarily fit that policy. Nonetheless, that's the existing behavior and widespread expectation.)\n\n@rfcbot fcp close"
+    },
+    {
+      "id": 424868611,
+      "author": "rfcbot",
+      "created_at": "2018-09-26T21:02:26Z",
+      "updated_at": "2018-11-09T02:26:11Z",
+      "body": "Team member @joshtriplett has proposed to close this. The next step is review by the rest of the tagged teams:\n\n* [x] @alexcrichton\n* [x] @aturon\n* [x] @carols10cents\n* [x] @joshtriplett\n* [ ] @matklad\n* [x] @withoutboats\n* [x] @wycats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 437228761,
+      "author": "rfcbot",
+      "created_at": "2018-11-09T02:31:10Z",
+      "updated_at": "2018-11-09T02:31:10Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2549#issuecomment-424868611). :bell:"
+    },
+    {
+      "id": 439754147,
+      "author": "rfcbot",
+      "created_at": "2018-11-19T02:34:09Z",
+      "updated_at": "2018-11-19T02:34:09Z",
+      "body": "The final comment period, with a disposition to **close**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2549#issuecomment-424868611), is now **complete**.\n\nBy the power vested in me by Rust, I hereby close this RFC."
+    }
+  ]
+}

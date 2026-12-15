@@ -1,0 +1,45 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 2364,
+  "title": "Add RFC: formalise reborrows",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "dhardy",
+  "created_at": "2018-03-19T15:50:54Z",
+  "closed_at": "2018-04-04T13:15:46Z",
+  "labels": [
+    "T-lang",
+    "final-comment-period",
+    "postponed"
+  ],
+  "comments": [
+    {
+      "id": 375444971,
+      "author": "nikomatsakis",
+      "created_at": "2018-03-22T20:23:41Z",
+      "updated_at": "2018-03-22T20:23:41Z",
+      "body": "@rfcbot fcp postpone\n\nSo I strongly agree with the motivation of this RFC, but I don't feel the timing is right. It seems to me that the changes here intersect three distinct ongoing tasks, all of which are higher priority. I'd rather wait to see those tasks play out before layering changes on top. The tasks are:\n\n- transition to MIR-based borrow check and NLL\n  - after all, we have to consider the value borrowed\n- transition to Chalk \n  - in particular, I'd like to handle coercions in a more principled way\n- custom self types (https://github.com/rust-lang/rfcs/pull/2362)\n  - that RFC also will build on `CoerceUnsized` and likely require changes\n\n(Generally speaking, I think I agree with @eddyb that something along the lines of `CoerceUnsized` *might* be right for this -- basically a way to \"opt-in\" to some specific coercions that the compiler can do for you, but without opening the flood gates to arbitrary code.) \n\nIn any case, for the reasons above, I move to postpone."
+    },
+    {
+      "id": 375444976,
+      "author": "rfcbot",
+      "created_at": "2018-03-22T20:23:42Z",
+      "updated_at": "2018-05-03T11:25:48Z",
+      "body": "Team member @nikomatsakis has proposed to postpone this. The next step is review by the rest of the tagged teams:\n\n* [x] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @nrc\n* [x] @pnkfelix\n* [x] @scottmcm\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 375968564,
+      "author": "rfcbot",
+      "created_at": "2018-03-25T12:56:39Z",
+      "updated_at": "2018-03-25T12:56:39Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2364#issuecomment-375444976). :bell:"
+    },
+    {
+      "id": 378595126,
+      "author": "rfcbot",
+      "created_at": "2018-04-04T13:14:01Z",
+      "updated_at": "2018-04-04T13:14:01Z",
+      "body": "The final comment period is now complete."
+    }
+  ]
+}

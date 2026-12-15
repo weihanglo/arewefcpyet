@@ -1,0 +1,54 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 90586,
+  "title": "Relax priv-in-pub lint on generic bounds and where clauses of trait impls.",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "jswrenn",
+  "created_at": "2021-11-04T20:44:14Z",
+  "closed_at": "2021-12-28T01:04:39Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-compiler",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 982939942,
+      "author": "scottmcm",
+      "created_at": "2021-11-30T19:15:52Z",
+      "updated_at": "2021-11-30T19:15:52Z",
+      "body": "We didn't have time to go into this in detail in today's lang team meeting, so let's try to make progress async:\n\n@rfcbot fcp merge\n\nThe OP here has a good description of what this allows.  People seem to want to do this enough that the workarounds are well-known; I think we should just allow it directly.\n\n"
+    },
+    {
+      "id": 982939978,
+      "author": "rfcbot",
+      "created_at": "2021-11-30T19:15:53Z",
+      "updated_at": "2021-12-07T18:28:43Z",
+      "body": "Team member @scottmcm has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @cramertj\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 988168943,
+      "author": "nikomatsakis",
+      "created_at": "2021-12-07T18:28:33Z",
+      "updated_at": "2021-12-07T18:28:33Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 988168980,
+      "author": "rfcbot",
+      "created_at": "2021-12-07T18:28:36Z",
+      "updated_at": "2021-12-07T18:28:36Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/90586#issuecomment-982939978). :bell:"
+    },
+    {
+      "id": 996934760,
+      "author": "rfcbot",
+      "created_at": "2021-12-17T18:34:26Z",
+      "updated_at": "2021-12-17T18:34:26Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/90586#issuecomment-982939978), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

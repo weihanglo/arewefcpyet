@@ -1,0 +1,46 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 52580,
+  "title": "Define non-panicking UTF encoding methods on `char`",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "strake",
+  "created_at": "2018-07-20T23:15:32Z",
+  "closed_at": "2018-08-27T16:10:30Z",
+  "labels": [
+    "S-waiting-on-review",
+    "T-libs-api",
+    "disposition-close",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 411516054,
+      "author": "SimonSapin",
+      "created_at": "2018-08-08T19:00:26Z",
+      "updated_at": "2018-08-08T19:00:26Z",
+      "body": "I agree with @oli-obk that the motivation doesn’t feel enough to add new methods. It seems easy enough to check the buffer length against `c.utf8_len()`. And if you need to interoperate with some existing `Option`- or `Result`-based API, it seems easy enough to write a three-lines wrapper that does the `utf8_len` check.\n\nYou can even omit the length check entirely and use a 4-bytes buffer:\n\n```rust\nsomething.write_str(c.encode_utf8(&mut [0_u8; 4]))\n```\n\nSo unless new arguments come up I’m inclined to not accept this:\n\n@rfcbot fcp close"
+    },
+    {
+      "id": 411516065,
+      "author": "rfcbot",
+      "created_at": "2018-08-08T19:00:28Z",
+      "updated_at": "2018-08-13T18:41:25Z",
+      "body": "Team member @SimonSapin has proposed to close this. The next step is review by the rest of the tagged teams:\n\n* [x] @Kimundi\n* [x] @SimonSapin\n* [x] @alexcrichton\n* [x] @dtolnay\n* [ ] @sfackler\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 412622768,
+      "author": "rfcbot",
+      "created_at": "2018-08-13T18:45:12Z",
+      "updated_at": "2018-08-13T18:45:12Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/52580#issuecomment-411516065). :bell:"
+    },
+    {
+      "id": 415527586,
+      "author": "rfcbot",
+      "created_at": "2018-08-23T18:46:58Z",
+      "updated_at": "2018-08-23T18:46:58Z",
+      "body": "The final comment period, with a disposition to **close**, as per the [review above](https://github.com/rust-lang/rust/issues/52580#issuecomment-411516065), is now **complete**."
+    }
+  ]
+}

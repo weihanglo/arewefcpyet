@@ -1,0 +1,37 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 119926,
+  "title": "Stabilize `--env-set` option",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "GuillaumeGomez",
+  "created_at": "2024-01-13T13:35:27Z",
+  "closed_at": "2024-08-04T14:29:04Z",
+  "labels": [
+    "T-compiler",
+    "disposition-merge"
+  ],
+  "comments": [
+    {
+      "id": 1898766362,
+      "author": "davidtwco",
+      "created_at": "2024-01-18T16:02:01Z",
+      "updated_at": "2024-01-18T16:02:01Z",
+      "body": "@rfcbot fcp merge\n\nSee [stabilization report](https://github.com/rust-lang/rust/pull/119926#issue-2080303706)."
+    },
+    {
+      "id": 1898766442,
+      "author": "rfcbot",
+      "created_at": "2024-01-18T16:02:04Z",
+      "updated_at": "2024-05-02T14:08:15Z",
+      "body": "Team member @davidtwco has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Aaron1011\n* [x] @cjgillot\n* [x] @compiler-errors\n* [x] @davidtwco\n* [ ] @eddyb\n* [ ] @estebank\n* [x] @jackh726\n* [x] @lcnr\n* [ ] @matthewjasper\n* [ ] @michaelwoerister\n* [ ] @nagisa\n* [ ] @oli-obk\n* [x] @petrochenkov\n* [x] @pnkfelix\n* [ ] @wesleywiser\n\nConcerns:\n\n* other-rustc-vars (https://github.com/rust-lang/rust/pull/119926#issuecomment-1900703005)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1900703005,
+      "author": "petrochenkov",
+      "created_at": "2024-01-19T16:14:51Z",
+      "updated_at": "2024-01-19T16:14:51Z",
+      "body": "Besides `(option_)env!` and `tracked_env::var` rustc also accesses several dozens of environment variables in different parts of the compiler (starting from `PATH` and `RUSTC_BOOTSTRAP`).\n\nNone of those are tracked in depinfo.\nAt least some of those should supposedly be tracked ([\"Rebuild if deployment target changes\"](https://github.com/rust-lang/rust/issues/118204)).\nI suspect that some of them should also *not* be tracked to avoid unnecessary rebuilds.\n\nI wonder how should all of them interact with `--set-env`.\nNever interact? Always interact? Interact on a case-by-case basis?\n\n@rfcbot concern other-rustc-vars\n"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 83701,
+  "title": "Tracking issue for `explicit_generic_args_with_impl_trait`",
+  "kind": "issue",
+  "state": "closed",
+  "author": "XAMPPRocky",
+  "created_at": "2021-03-31T10:25:06Z",
+  "closed_at": "2022-07-20T17:50:44Z",
+  "labels": [
+    "A-impl-trait",
+    "B-unstable",
+    "C-tracking-issue",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1109958337,
+      "author": "joshtriplett",
+      "created_at": "2022-04-26T15:45:34Z",
+      "updated_at": "2022-04-26T15:45:34Z",
+      "body": "It seems reasonable to me to allow omitting the impl Trait parameters in a turbofish; we could always make their specification optional in the future.\n\nT-lang, shall we allow turbofish for standard generic type parameters in a function that also has impl Trait parameters?\n\n@rfcbot merge"
+    },
+    {
+      "id": 1109958362,
+      "author": "rfcbot",
+      "created_at": "2022-04-26T15:45:35Z",
+      "updated_at": "2022-05-07T20:38:10Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @cramertj\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @pnkfelix\n* [x] @scottmcm\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1116357307,
+      "author": "nikomatsakis",
+      "created_at": "2022-05-03T17:27:01Z",
+      "updated_at": "2022-05-03T17:27:01Z",
+      "body": "@rfcbot reviewed\n\nI think it makes sense to stabilize this as-is -- I'm not sure how I think that APIT should be modeled in the future (e.g., as early- or late-bound type parameters, for example) but this seems like it leaves space for all options."
+    },
+    {
+      "id": 1120285682,
+      "author": "scottmcm",
+      "created_at": "2022-05-07T20:38:00Z",
+      "updated_at": "2022-05-07T20:38:00Z",
+      "body": "@rfcbot reviewed\n\nI think having a way to write \"*can't* turbofish this\" generic parameters is really handy for API design (https://github.com/rust-lang/rust/pull/91970#discussion_r866446507, https://github.com/rust-lang/rust/pull/94119#discussion_r815334382), so let's do this!  And I haven't seen anyone come up with a good way to do the \"move to APIT without breakage\" idea, so I'm ok sacrificing that. \n\ncc @rust-lang/libs-api that this will make any standard library APIs using APIT callable this way -- if there are any -- so if any of those have suboptimal generic parameters (since it hasn't mattered before) now would be a good time to fix those."
+    },
+    {
+      "id": 1120285703,
+      "author": "rfcbot",
+      "created_at": "2022-05-07T20:38:12Z",
+      "updated_at": "2022-05-07T20:38:12Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/83701#issuecomment-1109958362). :bell:"
+    },
+    {
+      "id": 1129301344,
+      "author": "rfcbot",
+      "created_at": "2022-05-17T20:45:39Z",
+      "updated_at": "2022-05-17T20:45:39Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/83701#issuecomment-1109958362), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 85835,
+  "title": "Implement Extend<(A, B)> for (Extend<A>, Extend<B>)",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "Seppel3210",
+  "created_at": "2021-05-30T17:17:44Z",
+  "closed_at": "2021-08-12T10:13:42Z",
+  "labels": [
+    "A-iterators",
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 860237590,
+      "author": "dtolnay",
+      "created_at": "2021-06-13T16:28:17Z",
+      "updated_at": "2021-06-13T16:28:17Z",
+      "body": "This is a neat idea though borderline for me on whether Extend should support this behavior, but I could get on board with it. Curious what the rest of the team thinks.\n\n```rust\nimpl<A, B, ExtendA, ExtendB> Extend<(A, B)> for (ExtendA, ExtendB)\nwhere\n    ExtendA: Extend<A>,\n    ExtendB: Extend<B>;\n```\n\n@rust-lang/libs \n@rfcbot fcp merge"
+    },
+    {
+      "id": 860237594,
+      "author": "rfcbot",
+      "created_at": "2021-06-13T16:28:17Z",
+      "updated_at": "2021-07-23T19:47:03Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [x] @m-ou-se\n* [x] @sfackler\n* [x] @yaahc\n\nConcerns:\n\n* ~~future FromIterator compatibility and comparison~~ resolved by https://github.com/rust-lang/rust/pull/85835#issuecomment-885876360\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 860875854,
+      "author": "yaahc",
+      "created_at": "2021-06-14T17:53:01Z",
+      "updated_at": "2021-06-14T17:53:01Z",
+      "body": "Let me make this official rq\n\n@rfcbot concern future FromIterator compatibility and comparison"
+    },
+    {
+      "id": 885876360,
+      "author": "yaahc",
+      "created_at": "2021-07-23T19:46:54Z",
+      "updated_at": "2021-07-23T19:47:34Z",
+      "body": "We talked about this a bit in the Libs API meeting and david mentioned that the extend impl shouldn't be an issue for any further extensions. I [did some double checking](https://play.rust-lang.org/?version=nightly&mode=debug&edition=2018&gist=2b2dcfd422720c636e7118dab9fd2107) and he was completely right so I'm happy with this addition and no longer worried about it causing conflicts.\n\n@rfcbot resolve future FromIterator compatibility and comparison"
+    },
+    {
+      "id": 885876382,
+      "author": "rfcbot",
+      "created_at": "2021-07-23T19:46:57Z",
+      "updated_at": "2021-07-23T19:46:57Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/85835#issuecomment-860237594). :bell:"
+    },
+    {
+      "id": 891286533,
+      "author": "rfcbot",
+      "created_at": "2021-08-02T19:47:19Z",
+      "updated_at": "2021-08-02T19:47:19Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/85835#issuecomment-860237594), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

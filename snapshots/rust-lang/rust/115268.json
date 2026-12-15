@@ -1,0 +1,46 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 115268,
+  "title": "Tracking Issue for `Literal::byte_character`",
+  "kind": "issue",
+  "state": "closed",
+  "author": "Emilgardis",
+  "created_at": "2023-08-27T10:25:52Z",
+  "closed_at": "2024-04-04T15:37:58Z",
+  "labels": [
+    "C-tracking-issue",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 2016911815,
+      "author": "dtolnay",
+      "created_at": "2024-03-24T19:15:53Z",
+      "updated_at": "2024-03-24T19:15:53Z",
+      "body": "@rust-lang/libs-api:\n@rfcbot fcp merge\n\nPreviously available alternatives for forming a byte literal:\n\n- `Literal::u8_suffixed(byte)` constructs a literal like `97u8`\n\n- `format!(\"b'\\\\x{:02x}'\", byte).parse::<Literal>().unwrap()` constructs a literal like `b'\\x61'`\n\n- `format!(\"b'{}'\", [byte].escape_ascii()).parse::<Literal>().unwrap()` constructs a literal like `b'a'`\n\nThis feature adds `Literal::byte_character(byte)` which is equivalent to the third alternative, as it is most often the one you want but is fairly challenging to come up with on your own."
+    },
+    {
+      "id": 2016911821,
+      "author": "rfcbot",
+      "created_at": "2024-03-24T19:15:54Z",
+      "updated_at": "2024-03-31T19:48:39Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [x] @m-ou-se\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2016927855,
+      "author": "rfcbot",
+      "created_at": "2024-03-24T20:04:48Z",
+      "updated_at": "2024-03-24T20:04:48Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/115268#issuecomment-2016911821). :bell:"
+    },
+    {
+      "id": 2035489389,
+      "author": "rfcbot",
+      "created_at": "2024-04-03T20:08:33Z",
+      "updated_at": "2024-04-03T20:08:33Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/115268#issuecomment-2016911821), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

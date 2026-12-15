@@ -1,0 +1,49 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 53686,
+  "title": "Macro invocations bypass new keyword identifier checks",
+  "kind": "issue",
+  "state": "closed",
+  "author": "alexcrichton",
+  "created_at": "2018-08-24T21:34:39Z",
+  "closed_at": "2018-09-11T18:19:01Z",
+  "labels": [
+    "A-edition-2018",
+    "A-lints",
+    "F-rust_2018_preview",
+    "I-needs-decision",
+    "P-high",
+    "T-compiler",
+    "T-lang"
+  ],
+  "comments": [
+    {
+      "id": 417441634,
+      "author": "nikomatsakis",
+      "created_at": "2018-08-30T19:36:52Z",
+      "updated_at": "2018-08-30T19:36:52Z",
+      "body": "@rfcbot fcp merge\n\nThe problem here is that we permit *some* keywords (but not all) to be used as macros. Specifically, (I believe) we permit only the new 2018 keywords (e.g., `try`, `await`) to be used as a macros.\n\nTo correct this inconsistency, I proposed that we do the following:\n\n- In Rust 2015, add a migration lint that converts `try` to `r#try` (and so forth)\n    - Suggesting `?` may not always succeed because of type inference interactions\n- In Rust 2018, treat e.g. try as a keyword and hence give a hard error\n- In Rust 2018, add an idiom lint that complains about usage of the `r#try!` macro\n    - Suggests a rewrite to use `?` — but this will sometimes fail because of type inference interactions\n\n"
+    },
+    {
+      "id": 417441640,
+      "author": "rfcbot",
+      "created_at": "2018-08-30T19:36:53Z",
+      "updated_at": "2018-09-06T21:52:34Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @Centril\n* [ ] @Zoxc\n* [x] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [x] @estebank\n* [x] @joshtriplett\n* [x] @michaelwoerister\n* [x] @nagisa\n* [x] @nikomatsakis\n* [x] @nrc\n* [x] @oli-obk\n* [ ] @petrochenkov\n* [x] @pnkfelix\n* [x] @scottmcm\n* [ ] @varkor\n* [x] @withoutboats\n\nConcerns:\n\n* ~~`try` is still used~~ resolved by https://github.com/rust-lang/rust/issues/53686#issuecomment-419251486\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 417697954,
+      "author": "petrochenkov",
+      "created_at": "2018-08-31T15:20:36Z",
+      "updated_at": "2018-08-31T15:20:36Z",
+      "body": "@rfcbot concern `try` is still used\n\n`try` was *the* recommended way to do error handling, so it's still there in code that's somewhat old and is not actively maintained. That code stays on 2015, so it will be okay it the migration lint is *not* enabled by default.\nA number of people explicitly stated the desire to continue using `try!` over `?` because it's more visible / searchable / better fit for their code priorities. In this case the suggestion to use `r#try!` if they want to migrate to 2018 looks like mockery to me, basically."
+    },
+    {
+      "id": 419251486,
+      "author": "petrochenkov",
+      "created_at": "2018-09-06T21:44:49Z",
+      "updated_at": "2018-09-06T21:44:49Z",
+      "body": "@rfcbot resolve `try` is still used"
+    }
+  ]
+}

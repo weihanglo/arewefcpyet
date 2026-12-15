@@ -1,0 +1,47 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 3771,
+  "title": "RFC: Demote i686-pc-windows-gnu to Tier 2",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "Noratrieb",
+  "created_at": "2025-02-11T20:07:14Z",
+  "closed_at": "2025-03-12T19:12:53Z",
+  "labels": [
+    "T-compiler",
+    "T-release",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 2660980718,
+      "author": "Noratrieb",
+      "created_at": "2025-02-15T15:55:29Z",
+      "updated_at": "2025-02-15T15:56:58Z",
+      "body": "I addressed some of the feedback I thought was worth putting into the RFC text itself.\n\nThe target tier policy says\n\n> A proposed new tier 1 target must be reviewed and approved by the compiler team based on these requirements. In addition, the release team must approve the viability and value of supporting the target. For a tier 1 target, this will typically take place via a full RFC proposing the target, to be jointly reviewed and approved by the compiler team and release team.\n\nIt does not say what teams should be involved in the *demotion* of a tier 1 target, but I leaned on the side of caution and chose to include compiler and release. I guess release can judge the non-viability and lack of value of supporting the target :D\n\nI don't expect this to be controversial, so\n@rfcbot fcp merge"
+    },
+    {
+      "id": 2660980735,
+      "author": "rfcbot",
+      "created_at": "2025-02-15T15:55:31Z",
+      "updated_at": "2025-03-05T16:56:14Z",
+      "body": "Team member @Noratrieb has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @BoxyUwU\n* [x] @Dylan-DPC\n* [x] @Mark-Simulacrum\n* [x] @Noratrieb\n* [x] @SparrowLii\n* [x] @cjgillot\n* [x] @compiler-errors\n* [x] @cuviper\n* [x] @davidtwco\n* [x] @estebank\n* [x] @matthewjasper\n* [x] @nagisa\n* [x] @oli-obk\n* [ ] @petrochenkov\n* [x] @pietroalbini\n* [x] @spastorino\n* [x] @wesleywiser\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2692385108,
+      "author": "rfcbot",
+      "created_at": "2025-03-01T19:49:51Z",
+      "updated_at": "2025-03-01T19:49:51Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3771#issuecomment-2660980735). :bell:"
+    },
+    {
+      "id": 2715549689,
+      "author": "rfcbot",
+      "created_at": "2025-03-11T19:55:47Z",
+      "updated_at": "2025-03-11T19:55:47Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3771#issuecomment-2660980735), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 2645,
+  "title": "Transparent Unions and Enums",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "mjbshaw",
+  "created_at": "2019-02-25T05:35:40Z",
+  "closed_at": "2019-04-30T10:05:35Z",
+  "labels": [
+    "A-enum",
+    "A-ffi",
+    "A-repr",
+    "A-unions",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 469915395,
+      "author": "Centril",
+      "created_at": "2019-03-06T00:28:20Z",
+      "updated_at": "2019-03-06T00:28:20Z",
+      "body": "This RFC proposes that we permit `#[repr(transparent)]` on unions and enums thereby giving the `transparent` representation form a holistic and complete treatment in the language wherein parity is achieved between enums, unions, and the existing capability for structs. Important use-cases are noted in the motivation of the RFC. The extension from structs to enums and unions are also semantically predictable. All in all, I propose that we:\n\n@rfcbot merge"
+    },
+    {
+      "id": 469915396,
+      "author": "rfcbot",
+      "created_at": "2019-03-06T00:28:21Z",
+      "updated_at": "2019-03-20T15:32:05Z",
+      "body": "Team member @Centril has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Centril\n* [ ] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [ ] @joshtriplett\n* [x] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n* [x] @withoutboats\n\nConcerns:\n\n* ~~how-important-is-this~~ resolved by https://github.com/rust-lang/rfcs/issues/2645#issuecomment-474886813\n* ~~interaction-with-invasive-type-contexts~~ resolved by https://github.com/rust-lang/rfcs/issues/2645#issuecomment-471229879\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 470699497,
+      "author": "pnkfelix",
+      "created_at": "2019-03-07T21:22:19Z",
+      "updated_at": "2019-03-07T21:22:19Z",
+      "body": "@rfcbot concern interaction-with-invasive-type-contexts\n\n> One question: what happens if you put `repr(transparent)` on a union whose one member's type doesn't span every value representation of its size? For instance, `bool`, or an `enum` with `repr(u8)`?\n\nI think I am starting to understand where @joshtriplett 's question is coming from.\n\nThis RFC states that\n> It would be nice to make `MaybeUninit<T>` `#[repr(transparent)]`. This type is a `union`, and thus this RFC is required to allow making it transparent.\n\nHowever, the question of whether we can attach `#[repr(transparent)]` to `MaybeUninit<T>`  depends on how interprets the phrase \"the type representation is the representation of its only field\" (taken from [RFC 1758](https://github.com/rust-lang/rfcs/pull/1758)).\n\nIn particular, how is one supposed to compare the representation of `MaybeUninit<T>` with the representation of `T` when they occur within the context of a larger type?\n\n * Concrete example: Let `T` be `Box<()>`, and let the context be `Option<🕳>`. When you plug `T` into the hole (🕳) in that context, you get `Option<Box<()>>`, which does not (and *cannot*) have the same representation as `Option<MaybeUninit<Box<()>>`\n    * `Option<Box<()>>` gets to enjoy the [nonnull](https://doc.rust-lang.org/std/ptr/struct.NonNull.html) optimization for its discriminant, using a null-ptr value to represent the `None` case.\n    * `Option<MaybeUninit<Box<()>>` cannot use the same optimization; doing so would allow the breakage of properties like `assert!(Some(E).is_some())` when `E` evaluates to an uninitialized value. (see e.g. rust-lang/rust#58684)\n\n----\n\nSO: what does this all boil down to?\n\nI'm not exactly sure.\n\n * Maybe it implies that this RFC was wrong to try to generalize `#[repr(transparent)]` to apply to `union`\n * Or maybe it implies that `#[repr(transparent)]` cannot be applied to `MaybeUninit<T>`. (Which would not block this RFC from landing, but would be a head-scratcher since that was provided as a motivation for it.)\n * Maybe the phrase \"the type representation is the representation of its only field\" is only meant to have meaning when the type occurs on its own, and not nested within the context of a larger type (i.e. in an empty context, just a 🕳)? \n   * But that seems bad to me; e.g. would that imply that the `#[repr(transparent)] Type` annotation will be effectively ignored when `Type` occurs in `Option<Type>` ?\n * Or maybe the word \"representation\" in the phrase \"the type representation is the representation of its only field\" is only meant to have meaning in terms of things like bit-width and alignment, but not have any further semantic implications in terms of what reasoning one can employ about the relationship of two types in the context of a larger type like `Option<🕳>`?\n"
+    },
+    {
+      "id": 471229879,
+      "author": "pnkfelix",
+      "created_at": "2019-03-09T22:58:45Z",
+      "updated_at": "2019-03-09T22:58:45Z",
+      "body": "@rfcbot resolve interaction-with-invasive-type-contexts"
+    },
+    {
+      "id": 472147051,
+      "author": "rfcbot",
+      "created_at": "2019-03-12T19:26:41Z",
+      "updated_at": "2019-03-12T19:26:41Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2645#issuecomment-469915396). :bell:"
+    },
+    {
+      "id": 474884351,
+      "author": "nikomatsakis",
+      "created_at": "2019-03-20T15:27:36Z",
+      "updated_at": "2019-03-20T15:27:36Z",
+      "body": "@rfcbot concern how-important-is-this\n\nI am raising this concern to echo @rkruppe's [post here](https://github.com/rust-lang/rfcs/pull/2645#issuecomment-472177000). I've not been able to follow this discussion in detail, but they make a fairly convincing case to me that we should think twice here! \n\n(@rkruppe, if you feel this is resolved, let me know and I will lift the concern.)\n"
+    },
+    {
+      "id": 474886813,
+      "author": "nikomatsakis",
+      "created_at": "2019-03-20T15:32:01Z",
+      "updated_at": "2019-03-20T15:33:56Z",
+      "body": "Er, heh, I see the last paragraph of @rkruppe's post says this:\n\n> ... at least, until @gnzlbg pointed out to me on Discord that Rust-Rust communication can quite plausibly also happen through a C ABI (e.g., to get dynamic linking). While we still don't have a concrete example of real code needing this, it's a plausible enough sketch that I no longer want to claim that there are no use cases for transparent unions. Consider my objection to the FCP withdrawn. I'm still unconvinced by the arguments laid out in the RFC text and in this discussion, but it's good enough for me that I don't want to die on this hill.\n\nI'm going to go ahead and resolve the concern for now, but I .. hmm. Yeah, I think I still have some concerns, but it's probably about me not understanding deeply enough. I think I'll probably wind up coming to understand this better though as we incorporate some of this text into the UCG guidelines.\n\n@rfcbot resolve how-important-is-this\n\nThis raises an interesting procedural question: I think that, going forward, RFCs like this should really be \"executed\" as part of the @rust-lang/wg-unsafe-code-guidelines process, and we should think about how that should work. But it's not a topic we have to discuss at this moment."
+    },
+    {
+      "id": 474886888,
+      "author": "rfcbot",
+      "created_at": "2019-03-20T15:32:11Z",
+      "updated_at": "2019-03-20T15:32:11Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2645#issuecomment-469915396). :bell:"
+    },
+    {
+      "id": 478257016,
+      "author": "rfcbot",
+      "created_at": "2019-03-30T15:37:57Z",
+      "updated_at": "2019-03-30T15:37:57Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2645#issuecomment-469915396), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

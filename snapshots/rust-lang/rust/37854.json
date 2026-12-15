@@ -1,0 +1,70 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 37854,
+  "title": "Tracking issue for exclusive range patterns",
+  "kind": "issue",
+  "state": "closed",
+  "author": "oli-obk",
+  "created_at": "2016-11-18T11:33:43Z",
+  "closed_at": "2024-05-05T10:21:45Z",
+  "labels": [
+    "B-unstable",
+    "C-tracking-issue",
+    "F-exclusive_range_pattern",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 1854404548,
+      "author": "scottmcm",
+      "created_at": "2023-12-13T17:21:34Z",
+      "updated_at": "2023-12-13T17:21:34Z",
+      "body": "Thanks for writing the report!  As with when we stabilized `a..` in (non-slice) patterns, I think that having this available as an option where it fits (like https://github.com/rust-lang/rust/issues/37854#issuecomment-677900513) and for consistency with where one would write the same in an expression is valuable enough to be worth doing even if there are also definitely cases where it could surprise people.  (For example, lang has discussed before whether `..10` including negatives when matching signed things is surprising, but that's not necessarily any worse than just `if x < 10`.)\n\nAddressing these cases with lints -- thank you @Nadrieril for adding some here -- is I think the best way forward.  For example, one could suggest using `0..10` if the type being matched is unsigned to thus emphasize, by absence, that `..10` is probably including negatives.  But additions like that don't need to block stabilization -- indeed, we'll find the most useful ones once more people use it -- so\n\n@rfcbot fcp merge \n\nReport: https://github.com/rust-lang/rust/issues/37854#issuecomment-1842398130"
+    },
+    {
+      "id": 1854404583,
+      "author": "rfcbot",
+      "created_at": "2023-12-13T17:21:36Z",
+      "updated_at": "2023-12-20T12:35:36Z",
+      "body": "Team member @scottmcm has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @joshtriplett\n* [ ] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n* [x] @tmandry\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1854650664,
+      "author": "tmandry",
+      "created_at": "2023-12-13T20:24:20Z",
+      "updated_at": "2023-12-13T20:24:20Z",
+      "body": "#118879 handles the case I would be the most worried about. I think we should merge that since the chance of a false positive is low.\n\nI guess another would be trying to detect cases of 1-indexing like `1..10`. I could see there being more false positives with this one, it should probably start as a clippy lint.\n\nAgreed that we should stabilize these for consistency and since there seem to be actual use cases.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 1864401719,
+      "author": "pnkfelix",
+      "created_at": "2023-12-20T12:35:33Z",
+      "updated_at": "2023-12-20T12:35:33Z",
+      "body": "I read the thread here\n\ni respect the experience reports from people who said that the experimental nature of this feature helped them catch bugs in their code\n\nIf I were making a language from scratch, with those reports in hand, I probably would explore a..<b syntax.\n\nbut, rust today has a..b in expressions. People do learn it. There is real value in aligning the pattern and expression forms in both expressiveness and in how that expressiveness is written\n\n Some amount of linting will catch the most obvious problems. And in the end, if a project really finds this form to be problematic for their coding style (see the tock example noted by @bcantrill ), then maybe they can propose an allow-by-default clippy lint that flags *any* use of this pattern form\n\nAt this point it seems like there is more value in increasing alignment than in trying to catch the exceptional incorrect uses\n\n\n@rfcbot  reviewed "
+    },
+    {
+      "id": 1864401874,
+      "author": "rfcbot",
+      "created_at": "2023-12-20T12:35:38Z",
+      "updated_at": "2023-12-20T12:35:38Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/37854#issuecomment-1854404583). :bell:"
+    },
+    {
+      "id": 1872520294,
+      "author": "rfcbot",
+      "created_at": "2023-12-30T12:37:50Z",
+      "updated_at": "2023-12-30T12:37:50Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/37854#issuecomment-1854404583), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    },
+    {
+      "id": 1877855997,
+      "author": "nikomatsakis",
+      "created_at": "2024-01-04T22:40:39Z",
+      "updated_at": "2024-01-04T22:40:39Z",
+      "body": "@rfcbot reviewed\n\nI agree with others that we should be consistent and that we can address likely bugs with lints."
+    }
+  ]
+}

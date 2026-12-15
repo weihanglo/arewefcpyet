@@ -1,0 +1,41 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 52331,
+  "title": "Correcting Path::components on non-\"Unix\" platforms",
+  "kind": "issue",
+  "state": "open",
+  "author": "jackpot51",
+  "created_at": "2018-07-13T01:47:57Z",
+  "closed_at": null,
+  "labels": [
+    "A-path",
+    "C-bug",
+    "O-UEFI",
+    "O-nintendo3ds",
+    "O-windows",
+    "T-libs"
+  ],
+  "comments": [
+    {
+      "id": 1199928980,
+      "author": "joshtriplett",
+      "created_at": "2022-07-29T20:38:09Z",
+      "updated_at": "2022-07-29T20:38:09Z",
+      "body": "@jackpot51 I don't think attempting to use the existing `Prefix` will work; we can't add new variants, and none of the existing variants really fit (and will break expectations of software written for Windows).\n\nGiven that, that leaves us with:\n\n- Make `kind` panic on non-Windows platforms.\n- Add a `redox_kind` method to `PrefixComponent`, returning `Option<RedoxPrefix>`, which should be a non_exhaustive enum.\n- Add a `windows_kind` method as well. That should either return `Option<WindowsPrefix>` as another non_exhaustive enum, or `Option<Prefix>` for compatibility with the existing type if we're more confident we'll never want another variant on Windows. (Advice from the Windows team would be helpful here. I would *guess* we want the latter, since the existing prefixes include extensible variants.)\n- On some timeline, mark `kind` as `deprecated` or `deprecated_in_future`.\n\nWindows folks: should we pay the transition cost to allow for new path prefixes, or is that exceedingly unlikely given that the existing prefixes include extensible variants?\n@rustbot ping windows\n\n@rust-lang/libs-api: Does the above plan sound reasonable?\n@rfcbot merge\n\n(This is orthogonal to questions about how we should handle non-native path types in the future.)"
+    },
+    {
+      "id": 1199928992,
+      "author": "rfcbot",
+      "created_at": "2022-07-29T20:38:10Z",
+      "updated_at": "2022-07-29T20:38:12Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Amanieu\n* [ ] @BurntSushi\n* [ ] @dtolnay\n* [x] @joshtriplett\n* [ ] @m-ou-se\n* [ ] @yaahc\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1199956120,
+      "author": "jackpot51",
+      "created_at": "2022-07-29T21:25:47Z",
+      "updated_at": "2022-07-29T21:25:47Z",
+      "body": "> @jackpot51 I don't think attempting to use the existing `Prefix` will work; we can't add new variants, and none of the existing variants really fit (and will break expectations of software written for Windows).\n> \n> Given that, that leaves us with:\n> \n>     * Make `kind` panic on non-Windows platforms.\n> \n>     * Add a `redox_kind` method to `PrefixComponent`, returning `Option<RedoxPrefix>`, which should be a non_exhaustive enum.\n> \n>     * Add a `windows_kind` method as well. That should either return `Option<WindowsPrefix>` as another non_exhaustive enum, or `Option<Prefix>` for compatibility with the existing type if we're more confident we'll never want another variant on Windows. (Advice from the Windows team would be helpful here. I would _guess_ we want the latter, since the existing prefixes include extensible variants.)\n> \n>     * On some timeline, mark `kind` as `deprecated` or `deprecated_in_future`.\n> \n> \n> Windows folks: should we pay the transition cost to allow for new path prefixes, or is that exceedingly unlikely given that the existing prefixes include extensible variants? @rustbot ping windows\n> \n> @rust-lang/libs-api: Does the above plan sound reasonable? @rfcbot merge\n> \n> (This is orthogonal to questions about how we should handle non-native path types in the future.)\n\nIf deprecating `kind` is on the table, maybe move this to an os-specific trait like `PathExt`?"
+    }
+  ]
+}

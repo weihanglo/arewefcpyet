@@ -1,0 +1,53 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 84640,
+  "title": "Implement `TryFrom<char>` for `u8`",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "ids1024",
+  "created_at": "2021-04-28T04:27:30Z",
+  "closed_at": "2022-01-08T08:55:36Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "needs-fcp",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 829450817,
+      "author": "SimonSapin",
+      "created_at": "2021-04-29T17:27:21Z",
+      "updated_at": "2021-04-29T17:27:21Z",
+      "body": "Oh right, I forgot this is insta-stable.\n\nAs discussed above, this conversion complements the existing `impl From<u8> for char` and copies most of its docs regarding the semantics of this \"identity\" character encoding.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 829631935,
+      "author": "joshtriplett",
+      "created_at": "2021-04-29T22:17:46Z",
+      "updated_at": "2021-04-29T22:17:46Z",
+      "body": "Let's try that again and see if rfcbot notices:\n\n@rfcbot merge"
+    },
+    {
+      "id": 829631948,
+      "author": "rfcbot",
+      "created_at": "2021-04-29T22:17:48Z",
+      "updated_at": "2021-07-02T17:54:43Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [x] @m-ou-se\n* [x] @sfackler\n* [x] @yaahc\n\nConcerns:\n\n* duplicated-docs (https://github.com/rust-lang/rust/pull/84640#issuecomment-829803196)\n* unique error type (https://github.com/rust-lang/rust/pull/84640#issuecomment-844370020)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 829803196,
+      "author": "joshtriplett",
+      "created_at": "2021-04-30T04:43:08Z",
+      "updated_at": "2021-04-30T04:43:08Z",
+      "body": "@rfcbot concern duplicated-docs"
+    },
+    {
+      "id": 844370020,
+      "author": "yaahc",
+      "created_at": "2021-05-19T18:40:42Z",
+      "updated_at": "2021-05-19T18:40:42Z",
+      "body": "@rfcbot concern unique error type\n\nJust wanted to make sure this doesn't get forgotten."
+    }
+  ]
+}

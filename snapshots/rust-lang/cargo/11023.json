@@ -1,0 +1,60 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 11023,
+  "title": "Do not add home bin path to PATH if it's already there",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "dpc",
+  "created_at": "2022-08-25T19:20:28Z",
+  "closed_at": "2022-09-13T15:51:17Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-cargo",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1230430639,
+      "author": "epage",
+      "created_at": "2022-08-29T14:58:41Z",
+      "updated_at": "2022-08-29T14:58:41Z",
+      "body": "@rfcbot merge\n\nI feel like this solves the problem in #11020 in a reasonable way though wanted to check-in with everyone due to the slight behavior change (we'll respect `CARGO_HOME/.bin`'s precedence if its in the path) and the potential for brittleness (no normalization is done)."
+    },
+    {
+      "id": 1230430690,
+      "author": "rfcbot",
+      "created_at": "2022-08-29T14:58:44Z",
+      "updated_at": "2022-09-12T23:58:03Z",
+      "body": "Team member @epage has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Eh2406\n* [x] @ehuss\n* [x] @epage\n* [x] @joshtriplett\n* [x] @weihanglo\n\nConcerns:\n\n* ~~code-review~~ resolved by https://github.com/rust-lang/cargo/pull/11023#issuecomment-1244724359\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1234812113,
+      "author": "rfcbot",
+      "created_at": "2022-09-01T21:42:22Z",
+      "updated_at": "2022-09-01T21:42:22Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/cargo/pull/11023#issuecomment-1230430690). :bell:"
+    },
+    {
+      "id": 1238814210,
+      "author": "ehuss",
+      "created_at": "2022-09-07T01:42:42Z",
+      "updated_at": "2022-09-07T01:42:42Z",
+      "body": "@rfcbot concern code-review\n\nThere's still some outstanding review comments:\n* Collection style in `search_directories`\n* `cargo_cmd_bin_respect_path_when_included` is still `cfg(unix)`\n* Merge to a single test due to large overhead"
+    },
+    {
+      "id": 1244724359,
+      "author": "ehuss",
+      "created_at": "2022-09-12T23:57:49Z",
+      "updated_at": "2022-09-12T23:57:49Z",
+      "body": "@rfcbot resolve code-review"
+    },
+    {
+      "id": 1244724400,
+      "author": "rfcbot",
+      "created_at": "2022-09-12T23:57:54Z",
+      "updated_at": "2022-09-12T23:57:54Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/cargo/pull/11023#issuecomment-1230430690). :bell:"
+    }
+  ]
+}

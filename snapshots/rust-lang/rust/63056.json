@@ -1,0 +1,47 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 63056,
+  "title": "Give built-in macros stable addresses in the standard library",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "petrochenkov",
+  "created_at": "2019-07-28T00:54:53Z",
+  "closed_at": "2019-08-10T10:02:12Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 516451885,
+      "author": "alexcrichton",
+      "created_at": "2019-07-30T14:46:19Z",
+      "updated_at": "2019-07-30T14:46:19Z",
+      "body": "@rfcbot fcp merge\n\nOk this all looks great to me, thanks again @petrochenkov!\n\nAs a heads up to the @rust-lang/libs folks, this is a follow-up to https://github.com/rust-lang/rust/pull/62086 where builtin macros now are earning stable locations throughout the standard library (e.g. libcore and libstd). The diff is pretty easy to read and the description is comprehensive as well. Want to get a sign off though since this will actually affect some stable surface area!"
+    },
+    {
+      "id": 516451892,
+      "author": "rfcbot",
+      "created_at": "2019-07-30T14:46:20Z",
+      "updated_at": "2019-07-30T18:29:22Z",
+      "body": "Team member @alexcrichton has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @Kimundi\n* [x] @SimonSapin\n* [x] @alexcrichton\n* [x] @dtolnay\n* [x] @sfackler\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 516542166,
+      "author": "rfcbot",
+      "created_at": "2019-07-30T18:37:13Z",
+      "updated_at": "2019-07-30T18:37:13Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/63056#issuecomment-516451892). :bell:"
+    },
+    {
+      "id": 520027437,
+      "author": "rfcbot",
+      "created_at": "2019-08-09T18:54:56Z",
+      "updated_at": "2019-08-09T18:54:56Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/63056#issuecomment-516451892), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

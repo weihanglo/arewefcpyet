@@ -1,0 +1,48 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 102412,
+  "title": "Never panic in `thread::park` and `thread::park_timeout`",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "joboet",
+  "created_at": "2022-09-28T14:55:41Z",
+  "closed_at": "2022-10-11T14:05:33Z",
+  "labels": [
+    "A-thread",
+    "S-waiting-on-bors",
+    "T-libs",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1263529610,
+      "author": "m-ou-se",
+      "created_at": "2022-09-30T12:46:09Z",
+      "updated_at": "2022-09-30T12:46:34Z",
+      "body": "Changing the implementation to never panic looks good to me. Making it a documented guarantee should go through FCP though.\n\n@rfcbot merge\n\nThis FCP is for documenting the guarantee that `thread::park()` (and `thread::park_timeout()`) will never panic. See https://github.com/rust-lang/rust/issues/102398 for context."
+    },
+    {
+      "id": 1263529636,
+      "author": "rfcbot",
+      "created_at": "2022-09-30T12:46:11Z",
+      "updated_at": "2022-10-04T11:38:14Z",
+      "body": "Team member @m-ou-se has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @cuviper\n* [x] @dtolnay\n* [x] @joshtriplett\n* [x] @m-ou-se\n* [ ] @yaahc\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1264177976,
+      "author": "rfcbot",
+      "created_at": "2022-10-01T00:59:47Z",
+      "updated_at": "2022-10-01T00:59:47Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/102412#issuecomment-1263529636). :bell:"
+    },
+    {
+      "id": 1273958872,
+      "author": "rfcbot",
+      "created_at": "2022-10-11T01:02:06Z",
+      "updated_at": "2022-10-11T01:02:06Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/102412#issuecomment-1263529636), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

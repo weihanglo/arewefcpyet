@@ -1,0 +1,139 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 81764,
+  "title": "Stabilize `rustdoc::bare_urls` lint",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "jyn514",
+  "created_at": "2021-02-04T22:25:23Z",
+  "closed_at": "2021-04-08T22:07:49Z",
+  "labels": [
+    "A-lints",
+    "S-waiting-on-bors",
+    "T-rustdoc",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "needs-fcp"
+  ],
+  "comments": [
+    {
+      "id": 773643830,
+      "author": "jyn514",
+      "created_at": "2021-02-04T22:25:59Z",
+      "updated_at": "2021-02-04T22:31:04Z",
+      "body": "@rfcbot fcp merge\n\nThis lint has been on nightly for about three months without issues. It seems\nuseful and in-scope, so this proposes stabilizing it.\n\n## What does this do?\n\n- Suggests turning `[x](x)` into `<x>` (including for reference links like `[x]\\n[x]: x`):\n  ```\n  error: unneeded long form for URL\n    --> $DIR/url-improvements.rs:3:5\n     |\n  LL | /// [http://aa.com](http://aa.com)\n     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: use an automatic link instead: `<http://aa.com>\n  ```\n- Suggests turning bare urls `x` into links `<x>`\n\n## Potential concerns\n\n- `non_autolinks` is kind of an odd name. Maybe we should rename it to\n  `missing_links` or something?\n- Once we figure out the name, I need to rename the test files, right now they say 'url improvements' which isn't right."
+    },
+    {
+      "id": 773643839,
+      "author": "rfcbot",
+      "created_at": "2021-02-04T22:26:00Z",
+      "updated_at": "2021-02-07T18:33:32Z",
+      "body": "Team member @jyn514 has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @GuillaumeGomez\n* [ ] @Manishearth\n* [ ] @Nemo157\n* [ ] @camelid\n* [x] @jyn514\n* [ ] @ollie27\n\nConcerns:\n\n* naming (https://github.com/rust-lang/rust/pull/81764#issuecomment-773656989)\n* unnecessary-half-of-lint (https://github.com/rust-lang/rust/pull/81764#issuecomment-774728446)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 773656457,
+      "author": "camelid",
+      "created_at": "2021-02-04T22:54:00Z",
+      "updated_at": "2021-02-04T22:54:39Z",
+      "body": "IMO `non_autolinks` doesn't really make sense unless you already know what it does though. Marking the concern:\n\n@rfcbot concern naming"
+    },
+    {
+      "id": 773656989,
+      "author": "camelid",
+      "created_at": "2021-02-04T22:55:13Z",
+      "updated_at": "2021-02-04T22:55:13Z",
+      "body": "@rfcbot concern naming\n\n(rfcbot seems pickier about when it recognizes a command)"
+    },
+    {
+      "id": 774122759,
+      "author": "Manishearth",
+      "created_at": "2021-02-05T16:00:55Z",
+      "updated_at": "2021-02-05T16:02:39Z",
+      "body": "\n> Sorry, I opened the FCP before realizing this does more than warn about bare links - this also warns about `[x](x)`, which isn't a bare link.\n\nHonestly I don't think we should care about the latter. Do people actually do that? Bare links are a real problem, this seems pretty rare and overall nearly harmless. Rustdoc/rust have a pretty high bar for lints.\n\n But yeah, this points to needing two lints, if we still think this is necessary.\n\n@rfcbot concern unnecessary-half-of-lint"
+    },
+    {
+      "id": 774676312,
+      "author": "LeSeulArtichaut",
+      "created_at": "2021-02-07T13:41:30Z",
+      "updated_at": "2021-02-07T13:41:30Z",
+      "body": "> @rfcbot concern unnecessary-half-of-lint\n\n(Looks like @rfcbot missed the command)"
+    },
+    {
+      "id": 774728446,
+      "author": "Manishearth",
+      "created_at": "2021-02-07T18:33:29Z",
+      "updated_at": "2021-02-07T18:33:29Z",
+      "body": "@rfcbot concern unnecessary-half-of-lint\n"
+    },
+    {
+      "id": 808918241,
+      "author": "Manishearth",
+      "created_at": "2021-03-28T16:12:18Z",
+      "updated_at": "2021-03-28T16:12:18Z",
+      "body": "@rfcbot resolve naming\n@rfcbot resolve unnecessary-half-of-lint"
+    },
+    {
+      "id": 808918341,
+      "author": "Manishearth",
+      "created_at": "2021-03-28T16:13:05Z",
+      "updated_at": "2021-03-28T16:13:05Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 809462930,
+      "author": "Manishearth",
+      "created_at": "2021-03-29T15:13:10Z",
+      "updated_at": "2021-03-29T15:13:10Z",
+      "body": "@rfcbot resolve naming\n@rfcbot resolve unnecessary-half-of-lint\n@rfcbot reviewed"
+    },
+    {
+      "id": 809463281,
+      "author": "Manishearth",
+      "created_at": "2021-03-29T15:13:38Z",
+      "updated_at": "2021-03-29T15:13:38Z",
+      "body": "@rfcbot resolve naming"
+    },
+    {
+      "id": 809492396,
+      "author": "Manishearth",
+      "created_at": "2021-03-29T15:51:38Z",
+      "updated_at": "2021-03-29T15:51:38Z",
+      "body": " @rfcbot reviewed"
+    },
+    {
+      "id": 809492633,
+      "author": "Manishearth",
+      "created_at": "2021-03-29T15:51:57Z",
+      "updated_at": "2021-03-29T15:51:57Z",
+      "body": "@rfcbot resolve unnecessary-half-of-lint"
+    },
+    {
+      "id": 809499603,
+      "author": "Manishearth",
+      "created_at": "2021-03-29T15:58:22Z",
+      "updated_at": "2021-03-29T15:58:22Z",
+      "body": "@rfcbot fcp merge\n\nlike that^"
+    },
+    {
+      "id": 809499644,
+      "author": "rfcbot",
+      "created_at": "2021-03-29T15:58:23Z",
+      "updated_at": "2021-04-05T13:29:17Z",
+      "body": "Team member @Manishearth has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @CraftSpider\n* [x] @GuillaumeGomez\n* [x] @Manishearth\n* [x] @Nemo157\n* [x] @camelid\n* [x] @jyn514\n* [x] @ollie27\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 809563953,
+      "author": "rfcbot",
+      "created_at": "2021-03-29T17:25:44Z",
+      "updated_at": "2021-03-29T17:25:44Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/81764#issuecomment-809499644). :bell:"
+    },
+    {
+      "id": 816009829,
+      "author": "rfcbot",
+      "created_at": "2021-04-08T17:34:38Z",
+      "updated_at": "2021-04-08T17:34:38Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/81764#issuecomment-809499644), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

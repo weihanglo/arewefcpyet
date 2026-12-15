@@ -1,0 +1,46 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 118882,
+  "title": "Check normalized call signature for WF in mir typeck",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "compiler-errors",
+  "created_at": "2023-12-12T16:44:07Z",
+  "closed_at": "2024-02-14T05:26:31Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-types",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1906172424,
+      "author": "lcnr",
+      "created_at": "2024-01-23T14:28:48Z",
+      "updated_at": "2024-01-23T14:32:14Z",
+      "body": "> Unfortunately we don't check that the built-in implementations for `Fn*` traits are actually well-formed in the same way that we do for user-provided impls.\n> \n> Essentially, when checking a call terminator, we end up with a signature that references an unnormalized `<[closure] as FnOnce<...>>::Output` in its output. That output type, due to the built-in impl, doesn't follow the expected rule that `WF(ty)` implies `WF(normalized(ty))`. We fix this by also checking the normalized signature here.\n> \n> **See** boxy's detailed and useful explanation comment which explains this in more detail: [#114936 (comment)](https://github.com/rust-lang/rust/issues/114936#issuecomment-1710388741)\n> \n> Fixes #114936 Fixes #118876\n\nfrom the PR description. This does not result in any crater regressions and fixes a soundness issue. While it a bit hacky, properly restoring the invariant `WF(ty)` implies `WF(normalized(ty))` relies on explicit where clauses on binders, which will still take quite a while.\n\n@rfcbot fcp merge\n"
+    },
+    {
+      "id": 1906172489,
+      "author": "rfcbot",
+      "created_at": "2024-01-23T14:28:50Z",
+      "updated_at": "2024-02-01T19:31:05Z",
+      "body": "Team member @lcnr has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @BoxyUwU\n* [ ] @aliemjay\n* [x] @compiler-errors\n* [x] @jackh726\n* [x] @lcnr\n* [ ] @nikomatsakis\n* [x] @oli-obk\n* [x] @spastorino\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1922103123,
+      "author": "rfcbot",
+      "created_at": "2024-02-01T19:44:13Z",
+      "updated_at": "2024-02-01T19:44:13Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/118882#issuecomment-1906172489). :bell:"
+    },
+    {
+      "id": 1937850882,
+      "author": "rfcbot",
+      "created_at": "2024-02-11T19:49:04Z",
+      "updated_at": "2024-02-11T19:49:04Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/118882#issuecomment-1906172489), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

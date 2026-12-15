@@ -1,0 +1,125 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 49546,
+  "title": "Stabilize short error format",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "GuillaumeGomez",
+  "created_at": "2018-03-31T22:11:23Z",
+  "closed_at": "2018-05-31T22:58:33Z",
+  "labels": [
+    "S-waiting-on-review",
+    "T-compiler",
+    "WG-diagnostics",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 377913132,
+      "author": "oli-obk",
+      "created_at": "2018-04-02T11:43:56Z",
+      "updated_at": "2018-04-02T11:43:56Z",
+      "body": "@rfcbot fcp merge\n\nThis is a simple addition that is very useful for simple IDEs without rls support or just getting a good overview of all errors without the \"noise\" of details. I don't know of any open questions about it, except that some errors display very badly (e.g. `mismatched types` doesn't show the types). This is true for rls rendering, too, and we don't give guarantees on diagnostic output stability, so we can fix it in the future.\n\nAn output example can be found in https://github.com/GuillaumeGomez/rust/blob/3ac4f6d7a41caebdf612c079d0bf13b0f54bee74/src/test/ui/short-error-format.stderr"
+    },
+    {
+      "id": 377913135,
+      "author": "rfcbot",
+      "created_at": "2018-04-02T11:43:56Z",
+      "updated_at": "2018-05-24T19:55:57Z",
+      "body": "Team member @oli-obk has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @Zoxc\n* [x] @cramertj\n* [x] @eddyb\n* [x] @estebank\n* [x] @michaelwoerister\n* [ ] @nagisa\n* [x] @nikomatsakis\n* [x] @nrc\n* [x] @oli-obk\n* [x] @petrochenkov\n* [x] @pnkfelix\n\nConcerns:\n\n* ~~details~~ resolved by https://github.com/rust-lang/rust/issues/49546#issuecomment-390035215\n* ~~gnu-compatible~~ resolved by https://github.com/rust-lang/rust/issues/49546#issuecomment-388075497\n* ~~weight~~ resolved by https://github.com/rust-lang/rust/issues/49546#issuecomment-390035262\n* ~~what-is-being-stabilized~~ resolved by https://github.com/rust-lang/rust/issues/49546#issuecomment-384717232\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 378701054,
+      "author": "nrc",
+      "created_at": "2018-04-04T18:33:53Z",
+      "updated_at": "2018-04-04T18:33:53Z",
+      "body": "@rfcbot concern weight\n\nIs this pulling its weight? Are people and/or tools using it? Do we have reports that it is satisfying their needs properly and is not just a stop gap for them?"
+    },
+    {
+      "id": 378701755,
+      "author": "nrc",
+      "created_at": "2018-04-04T18:36:02Z",
+      "updated_at": "2018-04-04T18:36:02Z",
+      "body": "@rfcbot concern details\n\nMany errors don't make sense without the details (the secondary diagnostics), or at least are not very clear. Is this a problem here? Would the short form be better if it included these, but excluded the code snippets and some other stuff?\n\n(Having registered both these concerns, my inclination is still to stabilise, however, I do want to check we're doing the right thing).\n\nAlso cc @rust-lang/dev-tools "
+    },
+    {
+      "id": 384670232,
+      "author": "nikomatsakis",
+      "created_at": "2018-04-26T14:54:03Z",
+      "updated_at": "2018-04-26T14:54:03Z",
+      "body": "@rfcbot concern what-is-being-stabilized\n\nAs noted [here](https://github.com/rust-lang/rust/pull/49546#issuecomment-384669677), I don't really know what we are discussing yet and would like to see some documentation of it =)"
+    },
+    {
+      "id": 384717232,
+      "author": "nikomatsakis",
+      "created_at": "2018-04-26T17:08:04Z",
+      "updated_at": "2018-04-26T17:08:04Z",
+      "body": "@rfcbot resolved what-is-being-stabilized\n\nthanks @QuietMisdreavus !"
+    },
+    {
+      "id": 384717500,
+      "author": "nikomatsakis",
+      "created_at": "2018-04-26T17:08:59Z",
+      "updated_at": "2018-04-26T17:08:59Z",
+      "body": "@rfcbot concern gnu-compatible\n\nI think the output should be compatible with the [standard gnu formats](https://www.gnu.org/prep/standards/html_node/Errors.html), which I think we *almost* do, except that we should say `file:LL:CC:` (i.e., colon after the column number). Not sure what happens for more complex line/column information.\n"
+    },
+    {
+      "id": 384717614,
+      "author": "nikomatsakis",
+      "created_at": "2018-04-26T17:09:22Z",
+      "updated_at": "2018-04-26T17:09:22Z",
+      "body": "@rfcbot resolve what-is-being-stabilized"
+    },
+    {
+      "id": 388050627,
+      "author": "oli-obk",
+      "created_at": "2018-05-10T13:18:44Z",
+      "updated_at": "2018-05-10T13:18:44Z",
+      "body": "@rfcbot resolved gnu-compatible"
+    },
+    {
+      "id": 388075497,
+      "author": "nikomatsakis",
+      "created_at": "2018-05-10T14:45:30Z",
+      "updated_at": "2018-05-10T14:45:30Z",
+      "body": "@rfcbot resolved gnu-compatible"
+    },
+    {
+      "id": 389945007,
+      "author": "cramertj",
+      "created_at": "2018-05-17T17:25:19Z",
+      "updated_at": "2018-05-17T17:25:19Z",
+      "body": "@nrc you messaged @rfc-bot, not @rfcbot."
+    },
+    {
+      "id": 390035215,
+      "author": "nrc",
+      "created_at": "2018-05-17T22:35:46Z",
+      "updated_at": "2018-05-17T22:35:46Z",
+      "body": "@rfcbot resolved details"
+    },
+    {
+      "id": 390035262,
+      "author": "nrc",
+      "created_at": "2018-05-17T22:35:59Z",
+      "updated_at": "2018-05-17T22:35:59Z",
+      "body": "@rfcbot resolved weight"
+    },
+    {
+      "id": 390616059,
+      "author": "rfcbot",
+      "created_at": "2018-05-21T10:26:53Z",
+      "updated_at": "2018-05-21T10:26:53Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/49546#issuecomment-377913135). :bell:"
+    },
+    {
+      "id": 393489358,
+      "author": "rfcbot",
+      "created_at": "2018-05-31T10:36:20Z",
+      "updated_at": "2018-05-31T10:36:20Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/49546#issuecomment-377913135), is now **complete**."
+    }
+  ]
+}

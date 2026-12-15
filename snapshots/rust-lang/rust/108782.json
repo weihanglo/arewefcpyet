@@ -1,0 +1,51 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 108782,
+  "title": "Make late_bound_lifetime_arguments a hard error.",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "cjgillot",
+  "created_at": "2023-03-05T16:41:16Z",
+  "closed_at": "2023-05-11T20:28:33Z",
+  "labels": [
+    "T-lang",
+    "needs-fcp"
+  ],
+  "comments": [
+    {
+      "id": 1468627594,
+      "author": "nikomatsakis",
+      "created_at": "2023-03-14T18:32:16Z",
+      "updated_at": "2023-03-14T18:32:16Z",
+      "body": "@rfcbot fcp merge\n\nDiscussed in a (minimally attended) lang-team triage meeting and we are in favor of moving forward with this.\n"
+    },
+    {
+      "id": 1468627626,
+      "author": "rfcbot",
+      "created_at": "2023-03-14T18:32:18Z",
+      "updated_at": "2023-04-25T19:21:11Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @pnkfelix\n* [x] @scottmcm\n* [ ] @tmandry\n\nConcerns:\n\n* types-team-input (https://github.com/rust-lang/rust/pull/108782#issuecomment-1477170467)\n* unclear-motivation (https://github.com/rust-lang/rust/pull/108782#issuecomment-1522295931)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1477170467,
+      "author": "tmandry",
+      "created_at": "2023-03-21T01:47:24Z",
+      "updated_at": "2023-03-21T01:47:24Z",
+      "body": "@rfcbot concern types-team-input\n\nAgreed that types team should weigh in here."
+    },
+    {
+      "id": 1517853031,
+      "author": "RalfJung",
+      "created_at": "2023-04-21T13:40:59Z",
+      "updated_at": "2023-04-21T13:45:04Z",
+      "body": "I don't understand why we even want to disallow explicitly stating late-bound lifetime parameters. This is the first time I hear of https://github.com/rust-lang/rust/issues/42868, and that issue description is confusing to me and doesn't sufficiently motivate the change being made.\n\nI posted my confusion/question at https://github.com/rust-lang/rust/issues/42868#issuecomment-1517848699, though now I realize maybe I should have done that here? let me quote it for your convenience:\n\n> I have to say I am quite confused by the issue description here, and I don't understand what the underlying issue is. The core of my confusion seems to be captured by this (repeated) statement\n> \n> > the first argument doesn't make much sense because the function is not parameterized by 'a.\n> \n> I strongly disagree! The function _is_ parameterized by `'a`. Sure, this parameter is a type system fiction (the actual runtime address of the function is the same for all choices of `'a`), but that doesn't make `'a` any less of a parameter. It can still be valuable to explicitly set that parameter to guide inference.\n> \n> Taking a step back: The fact that some lifetime parameters are type system fictions while others are actually relevant for monomorphization is very confusing and surprising. (I have never fully understood why this is the case; I'll need to dig into this some time.) This will clearly incur some friction when creating function pointers since monomorphization-relevant (\"early-bound\") lifetime parameters need to be chosen the moment the function pointer is created. I can see that we might want to improve that situation. But reading just this issue I really don't understand the motivation for the current change, since there's a big gap between \"unfortunately some lifetime parameters actually matter for monomorphization\" and \"other lifetime parameters (that don't matter for monomorphization) don't make sense and we should disallow people from explicitly stating them\". Which problem is being solved here?\n\nI guess it's time I use my lang team advisor hat for the first time. ;)\n@rfcbot concern unclear-motivation"
+    },
+    {
+      "id": 1522295931,
+      "author": "tmandry",
+      "created_at": "2023-04-25T19:21:08Z",
+      "updated_at": "2023-04-25T19:21:08Z",
+      "body": "Since rfcbot hasn't fully implemented the advisors role yet, I'll proxy Ralf's concern.\n\n@rfcbot concern unclear-motivation"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 2370,
+  "title": "RFC: Selfexhausting iter adapter",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "Emerentius",
+  "created_at": "2018-03-24T14:04:10Z",
+  "closed_at": "2018-08-09T17:00:40Z",
+  "labels": [
+    "T-libs-api",
+    "disposition-close",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 411507119,
+      "author": "SimonSapin",
+      "created_at": "2018-08-08T18:31:59Z",
+      "updated_at": "2018-08-08T18:31:59Z",
+      "body": "Thank you for writing this RFC! The libs team discussed this today, and we felt that this seems too niche of a functionality and that the motivation seemed too weak, especially with the accompanying non-exhausting-drain RFC being postponed for a future unified design that includes other functionality such as filtering-drain.\n\nSo we’ll likely not add this to the standard library at this time:\n\n@rfcbot fcp close\n\nConsider experimenting with this API in a crate, possibly in https://crates.io/crates/itertools."
+    },
+    {
+      "id": 411507138,
+      "author": "rfcbot",
+      "created_at": "2018-08-08T18:32:03Z",
+      "updated_at": "2018-08-09T17:09:54Z",
+      "body": "Team member @SimonSapin has proposed to close this. The next step is review by the rest of the tagged teams:\n\n* [x] @Kimundi\n* [x] @SimonSapin\n* [x] @alexcrichton\n* [x] @dtolnay\n* [ ] @sfackler\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 411810200,
+      "author": "rfcbot",
+      "created_at": "2018-08-09T16:04:39Z",
+      "updated_at": "2018-08-09T16:04:39Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2370#issuecomment-411507138). :bell:"
+    }
+  ]
+}

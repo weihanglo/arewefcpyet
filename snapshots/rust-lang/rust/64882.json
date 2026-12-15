@@ -1,0 +1,49 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 64882,
+  "title": "Stabilize --extern flag without a path.",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "ehuss",
+  "created_at": "2019-09-28T20:01:53Z",
+  "closed_at": "2019-11-08T04:22:27Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "S-waiting-on-fcp",
+    "T-compiler",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 540721964,
+      "author": "nikomatsakis",
+      "created_at": "2019-10-10T18:47:04Z",
+      "updated_at": "2019-10-10T18:47:04Z",
+      "body": "@rfcbot fcp merge\n\nDear compiler team, \n\nI propose that we **merge** this PR. It adds a `--extern foo` flag which adds a crate `foo` from the syspath (in contrast to `--extern foo=path` which adds the crate foo from a specific path). The lang team has [signed off] on the general concept.\n\n[signed off]: https://github.com/rust-lang/rust/pull/64882#issuecomment-538098035"
+    },
+    {
+      "id": 540721971,
+      "author": "rfcbot",
+      "created_at": "2019-10-10T18:47:05Z",
+      "updated_at": "2019-10-28T08:52:45Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Zoxc\n* [x] @cramertj\n* [x] @eddyb\n* [x] @estebank\n* [x] @michaelwoerister\n* [ ] @nagisa\n* [x] @nikomatsakis\n* [x] @oli-obk\n* [x] @petrochenkov\n* [x] @pnkfelix\n* [x] @varkor\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 546850440,
+      "author": "rfcbot",
+      "created_at": "2019-10-28T08:53:50Z",
+      "updated_at": "2019-10-28T08:53:50Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/64882#issuecomment-540721971). :bell:"
+    },
+    {
+      "id": 550985978,
+      "author": "rfcbot",
+      "created_at": "2019-11-07T08:58:53Z",
+      "updated_at": "2019-11-07T08:58:53Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/64882#issuecomment-540721971), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

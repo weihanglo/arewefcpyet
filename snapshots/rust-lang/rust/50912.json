@@ -1,0 +1,47 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 50912,
+  "title": "Exhaustive integer matching",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "varkor",
+  "created_at": "2018-05-20T01:36:27Z",
+  "closed_at": "2018-08-22T03:01:14Z",
+  "labels": [
+    "F-exclusive_range_pattern",
+    "S-waiting-on-bors",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 393991509,
+      "author": "nikomatsakis",
+      "created_at": "2018-06-01T19:52:26Z",
+      "updated_at": "2018-06-01T19:52:26Z",
+      "body": "@rfcbot fcp merge\n\nThis PR adds a new feature — exhausting integer range matching — tracked on <https://github.com/rust-lang/rust/issues/50907>. There is no RFC, but then it's pretty obvious what is meant: we now track which ranges of integers you have matched and ensure that you have matched the full set, rather than just requiring a `_` pattern in the case of integer values. I'd like to propose that we merge this excellent PR (nice work @varkor!). I *imagine* this is just a formality, but perhaps someone has an objection."
+    },
+    {
+      "id": 393991513,
+      "author": "rfcbot",
+      "created_at": "2018-06-01T19:52:26Z",
+      "updated_at": "2018-06-05T19:30:35Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @nrc\n* [ ] @pnkfelix\n* [x] @scottmcm\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 394776266,
+      "author": "rfcbot",
+      "created_at": "2018-06-05T16:34:08Z",
+      "updated_at": "2018-06-05T16:34:08Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/50912#issuecomment-393991513). :bell:"
+    },
+    {
+      "id": 397676655,
+      "author": "rfcbot",
+      "created_at": "2018-06-15T16:37:08Z",
+      "updated_at": "2018-06-15T16:37:08Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/50912#issuecomment-393991513), is now **complete**."
+    }
+  ]
+}

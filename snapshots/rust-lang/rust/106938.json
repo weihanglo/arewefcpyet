@@ -1,0 +1,61 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 106938,
+  "title": "Add missing normalization for union fields types",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "GuillaumeGomez",
+  "created_at": "2023-01-16T14:21:01Z",
+  "closed_at": "2023-02-09T09:58:23Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-types",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors"
+  ],
+  "comments": [
+    {
+      "id": 1384158494,
+      "author": "oli-obk",
+      "created_at": "2023-01-16T14:37:14Z",
+      "updated_at": "2023-01-16T14:38:01Z",
+      "body": "@rfcbot cancel"
+    },
+    {
+      "id": 1384158512,
+      "author": "rfcbot",
+      "created_at": "2023-01-16T14:37:15Z",
+      "updated_at": "2023-01-16T14:38:07Z",
+      "body": "@oli-obk proposal cancelled."
+    },
+    {
+      "id": 1384159231,
+      "author": "oli-obk",
+      "created_at": "2023-01-16T14:37:51Z",
+      "updated_at": "2023-01-16T14:37:51Z",
+      "body": "This PR allows\n\n```rust\npub trait Identity {\n    type Identity;\n}\n\nimpl<T> Identity for T {\n    type Identity = Self;\n}\n\npub type Foo = u8;\n\npub union Bar {\n    pub a: <Foo as Identity>::Identity,\n    pub b: u8,\n}\n```\n\nto compile. Before this PR, we did not allow projections in union fields' types, as we could not prove that `<Foo as Identity>::Identity: Copy` without normalizing, which we are doing now. The `: Copy` check was already being done by ignoring regions, so erasing them doesn't change anything in that regard. Note that this does not affect projections that can't be normalized, only ones that are fully known.\n\n@rfcbot merge"
+    },
+    {
+      "id": 1384159269,
+      "author": "rfcbot",
+      "created_at": "2023-01-16T14:37:53Z",
+      "updated_at": "2023-01-17T21:11:18Z",
+      "body": "Team member @oli-obk has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @compiler-errors\n* [ ] @jackh726\n* [x] @lcnr\n* [ ] @nikomatsakis\n* [x] @oli-obk\n* [x] @spastorino\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1386057827,
+      "author": "rfcbot",
+      "created_at": "2023-01-17T21:13:13Z",
+      "updated_at": "2023-01-17T21:13:13Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/106938#issuecomment-1384159269). :bell:"
+    },
+    {
+      "id": 1407080177,
+      "author": "rfcbot",
+      "created_at": "2023-01-27T21:13:14Z",
+      "updated_at": "2023-01-27T21:13:14Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/106938#issuecomment-1384159269), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

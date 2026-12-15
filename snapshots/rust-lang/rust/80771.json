@@ -1,0 +1,40 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 80771,
+  "title": "Make NonNull::as_ref (and friends) return refs with unbound lifetimes",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "thomcc",
+  "created_at": "2021-01-07T06:19:49Z",
+  "closed_at": "2021-03-22T06:45:35Z",
+  "labels": [
+    "A-raw-pointers",
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 802144454,
+      "author": "Amanieu",
+      "created_at": "2021-03-18T17:25:55Z",
+      "updated_at": "2021-03-18T17:25:55Z",
+      "body": "`as_ref` on raw pointers already returns an unbounded lifetime, so I think this change is fine.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 802144472,
+      "author": "rfcbot",
+      "created_at": "2021-03-18T17:25:56Z",
+      "updated_at": "2021-03-19T12:32:02Z",
+      "body": "Team member @Amanieu has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [ ] @KodrAus\n* [x] @dtolnay\n* [x] @joshtriplett\n* [x] @m-ou-se\n* [ ] @sfackler\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 802801030,
+      "author": "rfcbot",
+      "created_at": "2021-03-19T12:32:05Z",
+      "updated_at": "2021-03-19T12:32:05Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/80771#issuecomment-802144472). :bell:"
+    }
+  ]
+}

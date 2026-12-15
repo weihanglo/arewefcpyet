@@ -1,0 +1,125 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 117967,
+  "title": "Fix ambiguous cases of multiple & in elided self lifetimes",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "adetaylor",
+  "created_at": "2023-11-16T09:00:48Z",
+  "closed_at": "2024-07-18T15:56:12Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "needs-fcp"
+  ],
+  "comments": [
+    {
+      "id": 2141939895,
+      "author": "adetaylor",
+      "created_at": "2024-05-31T12:13:27Z",
+      "updated_at": "2024-06-05T15:06:42Z",
+      "body": "This change proposes simpler rules to identify the lifetime on `self` parameters which may be used to elide a return type lifetime.\n\n## The old rules\n\n(copied from [this comment](https://github.com/rust-lang/rust/pull/117967#discussion_r1420554242))\n\nMost of the code can be found in [late.rs](https://doc.rust-lang.org/stable/nightly-rustc/src/rustc_resolve/late.rs.html) and acts on AST types. The function [resolve_fn_params](https://doc.rust-lang.org/stable/nightly-rustc/src/rustc_resolve/late.rs.html#2006), in the success case, returns a single lifetime which can be used to elide the lifetime of return types.\n\nHere's how:\n* If the first parameter is called self then we search that parameter using \"`self` search rules\", below\n* If no unique applicable lifetime was found, search all other parameters using \"regular parameter search rules\", below\n\n(In practice the code does extra work to assemble good diagnostic information, so it's not quite laid out like the above.)\n\n### `self` search rules\n\nThis is primarily handled in [find_lifetime_for_self](https://doc.rust-lang.org/stable/nightly-rustc/src/rustc_resolve/late.rs.html#2118) , and is described slightly [here](https://github.com/rust-lang/rust/issues/117715#issuecomment-1813115477) already. The code:\n\n1. Recursively walks the type of the `self` parameter (there's some complexity about resolving various special cases, but it's essentially just walking the type as far as I can see)\n2. Each time we find a reference anywhere in the type, if the **direct** referent is `Self` (either spelled `Self` or by some alias resolution which I don't fully understand), then we'll add that to a set of candidate lifetimes\n3. If there's exactly one such unique lifetime candidate found, we return this lifetime.\n\n### Regular parameter search rules\n\n1. Find all the lifetimes in each parameter, including implicit, explicit etc.\n2. If there's exactly one parameter containing lifetimes, and if that parameter contains exactly one (unique) lifetime, *and if we didn't find a `self` lifetime parameter already*, we'll return this lifetime.\n\n## The new rules\n\nThere are no changes to the \"regular parameter search rules\" or to the overall flow, only to the `self` search rules which are now:\n\n1. Recursively walks the type of the `self` parameter. We do not recurse into the `Self` type even if it's spelled out explicitly.\n2. Keep a record of:\n   * Whether 0, 1 or n unique lifetimes are found on references encountered during the walk\n   * Whether `Self` is found during the walk (including via aliases in the same way as before)\n3. If `Self` was not found, we don't return a lifetime. (This means other parameters' lifetimes may be used for return type lifetime elision).\n4. If no lifetime was found, we don't return a lifetime. (This means other parameters' lifetimes may be used for return type lifetime elision).\n5. If there's one lifetime found, _and_ `Self` was found, we return the lifetime.\n6. If multiple lifetimes were found, we abort elision entirely (other parameters' lifetimes won't be used).\n\n## Examples that were accepted before and will now be rejected\n\n```rust\nfn a(self: &Box<&Self>) -> &u32\nfn b(self: &Pin<&mut Self>) -> &String\nfn c(self: &'_ mut WindowsMut<&'lt mut [T], WINDOW_SIZE>) -> Option<&'_ mut [T;  WINDOW_SIZE]>\nfn d(self: &mut &Self, take: usize) -> Option<&Self>\n```\n\n## Examples that were rejected before and will now be accepted\n\n```rust\nfn e(self: &Box<Self>) -> &u32\nfn f(self: &Box<Self>, _other: &u32) -> &u32 { \n    &self.0\n}\n```\n\nI've no idea if I can ask RFCbot to initiate an FCP, but let's try it, otherwise @lcnr please help!\n\n@rfcbot fcp merge\n"
+    },
+    {
+      "id": 2162813043,
+      "author": "lcnr",
+      "created_at": "2024-06-12T11:51:26Z",
+      "updated_at": "2024-06-12T11:51:26Z",
+      "body": "nice!\n\nalright, this change causes 3 crater regressions, with all affected projects accepting the fix PR, thanks @adetaylor for opening these. See https://github.com/rust-lang/rust/pull/117967#issuecomment-1888936220 for the originally affected crates.\n\nThe crater run with the final implementation did not uncover any additional issues. I've moved the FCP proposal into the PR description.\n\n@rfcbot fcp merge\n\nThank you @adetaylor for your patience and good work!"
+    },
+    {
+      "id": 2162813098,
+      "author": "rfcbot",
+      "created_at": "2024-06-12T11:51:28Z",
+      "updated_at": "2024-06-12T11:52:28Z",
+      "body": "Team member @lcnr has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Aaron1011\n* [ ] @cjgillot\n* [ ] @compiler-errors\n* [ ] @davidtwco\n* [ ] @eddyb\n* [ ] @estebank\n* [ ] @jackh726\n* [x] @lcnr\n* [ ] @matthewjasper\n* [ ] @michaelwoerister\n* [ ] @nagisa\n* [ ] @oli-obk\n* [ ] @petrochenkov\n* [ ] @pnkfelix\n* [ ] @wesleywiser\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2162813906,
+      "author": "lcnr",
+      "created_at": "2024-06-12T11:51:54Z",
+      "updated_at": "2024-06-12T11:51:54Z",
+      "body": "yikes\n\n@rfcbot fcp cancel\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 2162814624,
+      "author": "rfcbot",
+      "created_at": "2024-06-12T11:52:13Z",
+      "updated_at": "2024-06-12T11:52:13Z",
+      "body": "@lcnr proposal cancelled."
+    },
+    {
+      "id": 2162814692,
+      "author": "rfcbot",
+      "created_at": "2024-06-12T11:52:15Z",
+      "updated_at": "2024-06-12T16:18:29Z",
+      "body": "Team member @lcnr has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @BoxyUwU\n* [ ] @aliemjay\n* [x] @compiler-errors\n* [ ] @jackh726\n* [x] @lcnr\n* [ ] @nikomatsakis\n* [ ] @oli-obk\n* [ ] @spastorino\n\nConcerns:\n\n* not-our-decision (https://github.com/rust-lang/rust/pull/117967#issuecomment--2131525590)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2163441706,
+      "author": "jackh726",
+      "created_at": "2024-06-12T16:18:14Z",
+      "updated_at": "2024-06-12T16:18:14Z",
+      "body": "I don't think this is much of, it at all, a T-types decision, but rather T-lang. To me, it doesn't pass the sniff test of \"this is how the type system works\", but of how syntax is translated into the underlying types.\n\nOne could argue this is also more general compiler as well as lang, since it is implementation, but with my compiler hat on, I think it's a stretch that we would want to be on FCP.\n\n@rfcbot concern not-our-decision"
+    },
+    {
+      "id": 2163721955,
+      "author": "lcnr",
+      "created_at": "2024-06-12T19:07:24Z",
+      "updated_at": "2024-06-12T19:08:56Z",
+      "body": "yeah, I think it's definitely at least at the border where both teams should be involved, and not purely t-types. I started a t-types FCP because imo it doesn't \"change the spirit\" of the elision rules, and also simply that I default to types FCPs for changes I am involved with. I should have at least pinged T-lang here and not doing so was my bad, will be more thoughtful going forward.\n\nI feel fairly convinced by @jackh726, so going to cancel the types team FCP and throw it over to lang and they can decide what to do with this.\n\n@rfcbot fcp cancel"
+    },
+    {
+      "id": 2163722430,
+      "author": "rfcbot",
+      "created_at": "2024-06-12T19:07:44Z",
+      "updated_at": "2024-06-12T19:07:44Z",
+      "body": "@lcnr proposal cancelled."
+    },
+    {
+      "id": 2206877382,
+      "author": "nikomatsakis",
+      "created_at": "2024-07-03T17:37:52Z",
+      "updated_at": "2024-07-03T17:38:44Z",
+      "body": "@rfcbot fcp merge\n\nDiscussed in the lang-team triage meeting today. Meeting consensus was that we should go forward with this (I believe). \n\nExample case (e) is interesting because, while it won't create UB in any existing programs, it *could* create a scenario where a library that was a sound API becomes unsound (if e.g. the body is doing a transmute and hence returns values with any lifetime). However, in that scenario, it could as well be that an unsound API becomes sound (because the author expected the elision rules to favor `self`, as indeed I would have expected).\n"
+    },
+    {
+      "id": 2206878819,
+      "author": "nikomatsakis",
+      "created_at": "2024-07-03T17:38:55Z",
+      "updated_at": "2024-07-03T17:38:55Z",
+      "body": "@rfcbot fcp merge\n\nDiscussed in the lang-team triage meeting today. Meeting consensus was that we should go forward with this (I believe). \n\nExample case (e) is interesting because, while it won't create UB in any existing programs, it *could* create a scenario where a library that was a sound API becomes unsound (if e.g. the body is doing a transmute and hence returns values with any lifetime). However, in that scenario, it could as well be that an unsound API becomes sound (because the author expected the elision rules to favor `self`, as indeed I would have expected).\n\nNice work @adetaylor !"
+    },
+    {
+      "id": 2206878879,
+      "author": "rfcbot",
+      "created_at": "2024-07-03T17:38:57Z",
+      "updated_at": "2024-07-14T02:49:13Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @pnkfelix\n* [x] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2206879278,
+      "author": "tmandry",
+      "created_at": "2024-07-03T17:39:14Z",
+      "updated_at": "2024-07-03T17:39:14Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 2206879713,
+      "author": "rfcbot",
+      "created_at": "2024-07-03T17:39:35Z",
+      "updated_at": "2024-07-03T17:39:35Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/117967#issuecomment--2088088417). :bell:"
+    },
+    {
+      "id": 2227005975,
+      "author": "rfcbot",
+      "created_at": "2024-07-13T17:40:38Z",
+      "updated_at": "2024-07-13T17:40:38Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/117967#issuecomment--2088088417), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

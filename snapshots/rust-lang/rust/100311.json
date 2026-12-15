@@ -1,0 +1,47 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 100311,
+  "title": "Fix handling of trailing bare CR in str::lines",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "sugar700",
+  "created_at": "2022-08-09T07:28:42Z",
+  "closed_at": "2023-03-22T21:35:21Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 1221251225,
+      "author": "joshtriplett",
+      "created_at": "2022-08-20T07:36:47Z",
+      "updated_at": "2022-08-20T07:36:47Z",
+      "body": "I do think this needs an FCP, yes.\n\n@rust-lang/libs-api, shall we change `lines` to only strip a final trailing CR if followed by an LF?\n\n@rfcbot merge"
+    },
+    {
+      "id": 1221251229,
+      "author": "rfcbot",
+      "created_at": "2022-08-20T07:36:49Z",
+      "updated_at": "2022-09-01T19:40:03Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [ ] @m-ou-se\n* [x] @yaahc\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1234705054,
+      "author": "rfcbot",
+      "created_at": "2022-09-01T19:41:43Z",
+      "updated_at": "2022-09-01T19:41:43Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/100311#issuecomment-1221251229). :bell:"
+    },
+    {
+      "id": 1243030747,
+      "author": "rfcbot",
+      "created_at": "2022-09-11T19:48:52Z",
+      "updated_at": "2022-09-11T19:48:52Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/100311#issuecomment-1221251229), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 53892,
+  "title": "Display for SystemTime",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "stepancheg",
+  "created_at": "2018-09-01T23:00:43Z",
+  "closed_at": "2018-09-07T01:24:26Z",
+  "labels": [
+    "T-libs-api"
+  ],
+  "comments": [
+    {
+      "id": 418057702,
+      "author": "SimonSapin",
+      "created_at": "2018-09-03T09:31:09Z",
+      "updated_at": "2018-09-03T09:31:24Z",
+      "body": "String parsing would definitely happen, and some of it with bugs. Documentation is not gonna stop that, even when it is read.\n\n> proper calendar implementation has many features:\n\nYes. What this means is that this PR is adding a non-proper (incomplete) calendar implementation. And again, if we’re gonna do that, I strongly feel that we should do it with an API that is not only string-based. To express this more formally:\n\n@rfcbot postpone"
+    },
+    {
+      "id": 418057844,
+      "author": "SimonSapin",
+      "created_at": "2018-09-03T09:31:43Z",
+      "updated_at": "2018-09-03T09:31:43Z",
+      "body": "With the appropriate team label…\n\n@rfcbot postpone"
+    },
+    {
+      "id": 418057847,
+      "author": "rfcbot",
+      "created_at": "2018-09-03T09:31:44Z",
+      "updated_at": "2018-09-03T18:08:43Z",
+      "body": "Team member @SimonSapin has proposed to postpone this. The next step is review by the rest of the tagged teams:\n\n* [ ] @Kimundi\n* [x] @SimonSapin\n* [ ] @alexcrichton\n* [ ] @dtolnay\n* [ ] @sfackler\n* [ ] @withoutboats\n\nConcerns:\n\n* i-want-to-merge (https://github.com/rust-lang/rust/issues/53892#issuecomment-418065114)\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 418065114,
+      "author": "withoutboats",
+      "created_at": "2018-09-03T09:58:09Z",
+      "updated_at": "2018-09-03T09:58:09Z",
+      "body": "@rfcbot concern i-want-to-merge"
+    }
+  ]
+}

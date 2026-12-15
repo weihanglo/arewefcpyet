@@ -1,0 +1,55 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 8415,
+  "title": "Tracking issue for Deduplicate Cargo workspace information RFC",
+  "kind": "issue",
+  "state": "closed",
+  "author": "Mark-Simulacrum",
+  "created_at": "2020-06-26T13:47:39Z",
+  "closed_at": "2022-07-23T17:52:05Z",
+  "labels": [
+    "A-workspace-inheritance",
+    "A-workspaces",
+    "C-tracking-issue",
+    "T-cargo",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1182638594,
+      "author": "epage",
+      "created_at": "2022-07-13T00:44:15Z",
+      "updated_at": "2022-07-13T00:44:15Z",
+      "body": "Starting FCP for stablizing workspace inheritance where workspace package's could share metadata and dependency definitions.\n\nWe sought community feedback and I have seen projects actively using it.   Feedback has been positive though not very loud.  We had questions from users in this thread that seemed to be resolved.   With nothing known in the way, I felt it was time to propose to merge.\n\n@rfcbot fcp merge\n\n- [Documentation](https://github.com/rust-lang/cargo/blob/master/src/doc/src/reference/unstable.md#workspace-inheritance)\n- [RFC](https://github.com/rust-lang/rfcs/pull/2906)\n\nDeviations from the original RFC\n- Not locking workspace dependencies, see [alexchrichton's comment](https://github.com/rust-lang/rfcs/pull/2906#issuecomment-1095098143)\n- Not inserting a version into path dependencies when publishing, see [epage's comment](https://github.com/rust-lang/cargo/issues/8415#issuecomment-1097412783)\n- Changed the table `package` fields inherit from, from `workspace` to `workspace.package`, see [epage's comment](https://github.com/rust-lang/cargo/issues/8415#issuecomment-1097422198), [this PR](https://github.com/rust-lang/cargo/pull/10564), and [this thread](https://github.com/rust-lang/cargo/issues/10587#issuecomment-1105243908)\n- `cargo-add`, documentation, and tests prefer `field.workspace = true` over `field = { workspace = true }`\n- Added `cargo-add` support see [this comment](https://github.com/rust-lang/cargo/issues/8415#issuecomment-1075544790) and [this PR](https://github.com/rust-lang/cargo/pull/10606)\n- Fields\n    - Explicitly not supporting `resolver`, see [epage's comment](https://github.com/rust-lang/cargo/issues/8415#issuecomment-1098262362)\n    - Supporting `edition` which the RFC showed inconsistent status for\n    - Supporting `rust-version` which is newer than the RFC\n    - Supporting `include` and `exclude` which the RFC couldn't, see [epage's comment](https://github.com/rust-lang/cargo/issues/8415#issuecomment-1098262362)\n\nWe had questions on whether `workspace.package` is the best fit but we weren't able to come up with anything better.  It does improve upon the RFC putting inheritable package keys under `workspace`.  As the usage of this spreads, if we find out this is too confusing, we can always deprecate the current table and put it under a new table."
+    },
+    {
+      "id": 1182644457,
+      "author": "epage",
+      "created_at": "2022-07-13T00:55:58Z",
+      "updated_at": "2022-07-13T00:55:58Z",
+      "body": "@rfcbot fcp merge\n\nSee above"
+    },
+    {
+      "id": 1182644462,
+      "author": "rfcbot",
+      "created_at": "2022-07-13T00:55:59Z",
+      "updated_at": "2022-07-14T21:19:50Z",
+      "body": "Team member @epage has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Eh2406\n* [ ] @ehuss\n* [x] @epage\n* [x] @joshtriplett\n* [x] @weihanglo\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1183455703,
+      "author": "rfcbot",
+      "created_at": "2022-07-13T16:47:48Z",
+      "updated_at": "2022-07-13T16:47:48Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/cargo/issues/8415#issuecomment-1182644462). :bell:"
+    },
+    {
+      "id": 1193155208,
+      "author": "rfcbot",
+      "created_at": "2022-07-23T16:56:11Z",
+      "updated_at": "2022-07-23T16:56:11Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/cargo/issues/8415#issuecomment-1182644462), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

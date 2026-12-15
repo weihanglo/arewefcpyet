@@ -1,0 +1,46 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 93610,
+  "title": "Tracking Issue for `arc_unwrap_or_clone`",
+  "kind": "issue",
+  "state": "closed",
+  "author": "richard-uk1",
+  "created_at": "2022-02-03T09:29:30Z",
+  "closed_at": "2023-12-10T06:58:21Z",
+  "labels": [
+    "C-tracking-issue",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1783906341,
+      "author": "dtolnay",
+      "created_at": "2023-10-28T19:40:46Z",
+      "updated_at": "2023-10-28T19:40:46Z",
+      "body": "@rust-lang/libs-api:\n@rfcbot fcp merge\n\n- https://doc.rust-lang.org/nightly/std/sync/struct.Arc.html#method.unwrap_or_clone\n- https://doc.rust-lang.org/nightly/std/rc/struct.Rc.html#method.unwrap_or_clone\n\nBoth of these are already expressible on stable using the following incantation, which is exactly the standard library's implementation too: `Rc::try_unwrap(this).unwrap_or_else(|rc| (*rc).clone())`.\n\nThe rationale for a dedicated method is that \"I need a `T`\" is a common enough use case that it's worthwhile to have one easy `-> T` function prominently available in the type's API doing the thing you most likely want to do in that scenario."
+    },
+    {
+      "id": 1783906345,
+      "author": "rfcbot",
+      "created_at": "2023-10-28T19:40:47Z",
+      "updated_at": "2023-11-29T20:08:38Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [ ] @m-ou-se\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1832628594,
+      "author": "rfcbot",
+      "created_at": "2023-11-29T20:09:25Z",
+      "updated_at": "2023-11-29T20:09:25Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/93610#issuecomment-1783906345). :bell:"
+    },
+    {
+      "id": 1848669818,
+      "author": "rfcbot",
+      "created_at": "2023-12-09T20:17:08Z",
+      "updated_at": "2023-12-09T20:17:08Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/93610#issuecomment-1783906345), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

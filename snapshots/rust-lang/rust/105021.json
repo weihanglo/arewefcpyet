@@ -1,0 +1,46 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 105021,
+  "title": "Tracking issue for `PathBuf::as_mut_os_string` and `Path::as_mut_os_str`",
+  "kind": "issue",
+  "state": "closed",
+  "author": "zertosh",
+  "created_at": "2022-11-28T17:05:15Z",
+  "closed_at": "2023-03-11T10:59:26Z",
+  "labels": [
+    "C-tracking-issue",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1361000970,
+      "author": "dtolnay",
+      "created_at": "2022-12-21T08:27:32Z",
+      "updated_at": "2022-12-21T08:27:32Z",
+      "body": "@rust-lang/libs-api\n@rfcbot fcp merge\n\nThis stabilizes [`PathBuf::as_mut_os_string`](https://doc.rust-lang.org/nightly/std/path/struct.PathBuf.html#method.as_mut_os_string) and [`Path::as_mut_os_str`](https://doc.rust-lang.org/nightly/std/path/struct.Path.html#method.as_mut_os_str).\n\nThe point of these methods is illustrated in the documentation examples. They let you mutate the path contents in place without going through `PathBuf`'s limited mutation API (e.g. every `push` adding a separator).\n\n```rust\npath.as_mut_os_string().push(\"-suffix\");\n\n// equivalent to:\nlet mut os_string = std::mem::take(path).into_os_string();\nos_string.push(\"-suffix\");\n*path = PathBuf::from(os_string);\n```\n\nNote that a [`Path::as_os_str`](https://doc.rust-lang.org/nightly/std/path/struct.Path.html#method.as_os_str) has existed since 1.0.0 to help people avoid using `AsRef<OsStr> for Path` in places that an as_ref() call might be ambiguous. Meanwhile `PathBuf::as_os_string` has not come up so far as a thing anyone wants."
+    },
+    {
+      "id": 1361000982,
+      "author": "rfcbot",
+      "created_at": "2022-12-21T08:27:33Z",
+      "updated_at": "2023-02-28T14:34:55Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [x] @m-ou-se\n* [x] @yaahc\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1447713955,
+      "author": "rfcbot",
+      "created_at": "2023-02-28T07:39:02Z",
+      "updated_at": "2023-02-28T07:39:02Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/105021#issuecomment-1361000982). :bell:"
+    },
+    {
+      "id": 1463397873,
+      "author": "rfcbot",
+      "created_at": "2023-03-10T07:41:29Z",
+      "updated_at": "2023-03-10T07:41:29Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/105021#issuecomment-1361000982), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 142681,
+  "title": "Remove the `#[no_sanitize]` attribute in favor of `#[sanitize(xyz = \"on|off\")]`",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "1c3t3a",
+  "created_at": "2025-06-18T15:15:04Z",
+  "closed_at": "2025-08-19T07:56:03Z",
+  "labels": [
+    "A-attributes",
+    "A-meta",
+    "A-rustc-dev-guide",
+    "PG-exploit-mitigations",
+    "S-waiting-on-bors",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "needs-fcp",
+    "perf-regression"
+  ],
+  "comments": [
+    {
+      "id": 3115226820,
+      "author": "traviscross",
+      "created_at": "2025-07-24T22:45:38Z",
+      "updated_at": "2025-07-24T22:45:38Z",
+      "body": "Given the clean crater run and the likelihood that we will want to use this attribute for this purpose, I propose that we accept this breakage and the use of this attribute for this experimental work.\n\n@rfcbot fcp merge\n"
+    },
+    {
+      "id": 3115226896,
+      "author": "rfcbot",
+      "created_at": "2025-07-24T22:45:40Z",
+      "updated_at": "2025-07-27T19:18:20Z",
+      "body": "Team member @traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [x] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3120747428,
+      "author": "tmandry",
+      "created_at": "2025-07-26T00:09:00Z",
+      "updated_at": "2025-07-26T00:09:00Z",
+      "body": "I wish we had some philosophy for how to spell these attributes. Why should it be `#[sanitize(address = \"off\")]` and not `#[sanitize(address(off))]` or `#[sanitize(address = off)]`?\n\nSince the lang team hasn't developed our own answers to these questions though, I'm inclined not to block. There's not a practical reason to spell it one way or the other, and we can make these things more consistent in a future edition.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 3121206481,
+      "author": "rfcbot",
+      "created_at": "2025-07-26T04:08:44Z",
+      "updated_at": "2025-07-26T04:08:44Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/142681#issuecomment-3115226896). :bell:"
+    },
+    {
+      "id": 3153228689,
+      "author": "rfcbot",
+      "created_at": "2025-08-05T04:13:34Z",
+      "updated_at": "2025-08-05T04:13:34Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/142681#issuecomment-3115226896), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

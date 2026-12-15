@@ -1,0 +1,41 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 57367,
+  "title": "Stabilize `unrestricted_attribute_tokens`",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "petrochenkov",
+  "created_at": "2019-01-06T01:52:50Z",
+  "closed_at": "2019-02-26T02:22:01Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 457882109,
+      "author": "Centril",
+      "created_at": "2019-01-27T01:57:48Z",
+      "updated_at": "2019-01-27T01:57:48Z",
+      "body": "# Stabilization proposal\n\nI propose that we stabilize `#![feature(unrestricted_attribute_tokens)]`.\n\n@rfcbot merge\n\n## Version target\n\nThe next version is 1.34 which goes into beta around 2019-03-01.\n\n## What is stabilized\n\nThe formal grammar *(in [the lyg notation](https://github.com/rust-lang-nursery/gll/#grammar))* of attributes becomes:\n\n```rust\nOuterAttr = \"#\" attr:Attr;\nInnerAttr = \"#\" \"!\" attr:Attr;\nAttr = \"[\" path:Path input:AttrInput? \"]\";\nAttrInput =\n  | \"(\" TOKEN_STREAM \")\"\n  | \"[\" TOKEN_STREAM \"]\"\n  | \"{\" TOKEN_STREAM \"}\"\n  | \"=\" LITERAL // Unsuffixed literals only.\n  ;\n```\n\nAs a result, users may for example write `#[proptest(0..1)]` or `#[serde(T: Display)]`.\n\n### Motivation\n\nThe general motivation for allowing this is to facilitate more natural and expressive EDSLs in attributes as opposed to wrapping things in strings. Moreover, this brings the grammar of attributes closer to that of regular macros.\n\n### Tests\n\n- [Feature gate](https://github.com/rust-lang/rust/blob/5e6c2f40d05df697364162d640d3198b2190a076/src/libsyntax/feature_gate.rs#L429)\n- Tests\n  - [`#[my_attr = !]`](https://github.com/rust-lang/rust/blob/fcccd6bac909316dfdb8f7fe804162f834a7afde/src/test/ui/attr-eq-token-tree.rs) is [rejected.](https://github.com/rust-lang/rust/blob/fcccd6bac909316dfdb8f7fe804162f834a7afde/src/test/ui/attr-eq-token-tree.stderr)\n  - [Rejecting `= $x` after interpolation where `$x` isn't a `LITERAL`.](https://github.com/rust-lang/rust/blob/fcccd6bac909316dfdb8f7fe804162f834a7afde/src/test/ui/malformed/malformed-interpolated.rs)\n  - [Rejecting a malformed attribute of form `#[ident =`.](https://github.com/rust-lang/rust/blob/fcccd6bac909316dfdb8f7fe804162f834a7afde/src/test/ui/parser/attr-bad-meta-2.stderr)\n  - [And of form `#[ident*]`.](https://github.com/rust-lang/rust/blob/fcccd6bac909316dfdb8f7fe804162f834a7afde/src/test/ui/parser/attr-bad-meta.rs)\n  - [A test that `#[my_attr(a b c d)` works.](https://github.com/rust-lang/rust/blob/fcccd6bac909316dfdb8f7fe804162f834a7afde/src/test/ui/unrestricted-attribute-tokens.rs)\n    - (@petrochenkov: can you extend with tests for `..[a b c d]` + `..{a b c d}` please just to ensure no future regressions; (it works on nightly))\n\n## What is not\n\nUsers are not yet permitted to write:\n\n- `#[foo = 1 + 2]` since that does not match the grammar above.\n- `#[foo = 42usize]` since only unsuffixed literals are permitted per grammar above.\n\n## History\n\n+ Originally proposed: In an [internals](https://internals.rust-lang.org/t/unrestricted-attribute-tokens-feature-status/8561/3) thread by @petrochenkov and @CAD97.\n+ No RFC was accepted; but there is not much language design and open questions to be done here and this adds immediate value. If an RFC were to be written it would essentially elaborate on what I've written here.\n+ Built-in attributes hardened and validated in https://github.com/rust-lang/rust/pull/57321 which was reviewed by @Centril and @nikomatsakis.\n+ Tracking issue: https://github.com/rust-lang/rust/issues/55208"
+    },
+    {
+      "id": 457882110,
+      "author": "rfcbot",
+      "created_at": "2019-01-27T01:57:49Z",
+      "updated_at": "2019-02-22T10:52:29Z",
+      "body": "Team member @Centril has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Centril\n* [x] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 466357794,
+      "author": "rfcbot",
+      "created_at": "2019-02-22T10:55:01Z",
+      "updated_at": "2019-02-22T10:55:01Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/57367#issuecomment-457882110). :bell:"
+    }
+  ]
+}

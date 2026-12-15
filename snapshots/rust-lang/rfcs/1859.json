@@ -1,0 +1,95 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 1859,
+  "title": "extend `?` to operate over other types",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "nikomatsakis",
+  "created_at": "2017-01-19T22:10:25Z",
+  "closed_at": "2017-05-30T17:05:41Z",
+  "labels": [
+    "A-error-handling",
+    "A-impls-libstd",
+    "T-lang",
+    "final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 279123440,
+      "author": "nikomatsakis",
+      "created_at": "2017-02-11T05:44:28Z",
+      "updated_at": "2017-02-11T05:44:28Z",
+      "body": "@rfcbot fcp merge\n\nGiven the lack of controversy here, I'm going to go ahead and propose that we merge this proposal. I don't have much to add beyond the existing text of the RFC: the conversation primarily focused around questions of error messages (which I have incorporated into the RFC) as well as some discussion around the [painful interaction between `Err::from` and nested `?`](https://github.com/rust-lang/rfcs/pull/1859#discussion_r97278685), which seems orthogonal to this RFC in particular.\n\n\n\n"
+    },
+    {
+      "id": 279123441,
+      "author": "rfcbot",
+      "created_at": "2017-02-11T05:44:29Z",
+      "updated_at": "2017-02-16T12:18:23Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @aturon\n* [x] @eddyb\n* [x] @nikomatsakis\n* [x] @nrc\n* [x] @pnkfelix\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/dikaiosune/rust-dashboard/blob/master/RFCBOT.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 280319374,
+      "author": "rfcbot",
+      "created_at": "2017-02-16T12:36:46Z",
+      "updated_at": "2017-02-16T12:36:46Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/1859#issuecomment-279123441). :bell:"
+    },
+    {
+      "id": 282552936,
+      "author": "rfcbot",
+      "created_at": "2017-02-26T12:36:50Z",
+      "updated_at": "2017-02-26T12:36:50Z",
+      "body": "The final comment period is now complete."
+    },
+    {
+      "id": 299039814,
+      "author": "aturon",
+      "created_at": "2017-05-03T21:23:42Z",
+      "updated_at": "2017-05-03T21:23:42Z",
+      "body": "@bstrie Good idea.\n\n@rfcbot fcp cancel"
+    },
+    {
+      "id": 299040055,
+      "author": "aturon",
+      "created_at": "2017-05-03T21:24:36Z",
+      "updated_at": "2017-05-03T21:24:36Z",
+      "body": "@rfcbot fcp merge\n\nI'm bringing this up for a fresh FCP, since the content of the RFC has switched approaches. You can get the gist of the new approach from [@nikomatsakis's summary comment](https://github.com/rust-lang/rfcs/pull/1859#issuecomment-295878466)."
+    },
+    {
+      "id": 299042499,
+      "author": "rfcbot",
+      "created_at": "2017-05-03T21:34:52Z",
+      "updated_at": "2017-05-03T21:34:52Z",
+      "body": "@aturon proposal cancelled."
+    },
+    {
+      "id": 299042503,
+      "author": "rfcbot",
+      "created_at": "2017-05-03T21:34:53Z",
+      "updated_at": "2017-05-17T11:49:36Z",
+      "body": "Team member @aturon has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @aturon\n* [x] @eddyb\n* [x] @nikomatsakis\n* [x] @nrc\n* [x] @pnkfelix\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/dikaiosune/rust-dashboard/blob/master/RFCBOT.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 302066443,
+      "author": "pnkfelix",
+      "created_at": "2017-05-17T11:49:35Z",
+      "updated_at": "2017-05-17T11:49:35Z",
+      "body": "@rfcbot reviewed "
+    },
+    {
+      "id": 302066445,
+      "author": "rfcbot",
+      "created_at": "2017-05-17T11:49:36Z",
+      "updated_at": "2017-05-17T11:49:36Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/1859#issuecomment-299042503). :bell:"
+    },
+    {
+      "id": 304448385,
+      "author": "rfcbot",
+      "created_at": "2017-05-27T12:13:47Z",
+      "updated_at": "2017-05-27T12:13:47Z",
+      "body": "The final comment period is now complete."
+    }
+  ]
+}

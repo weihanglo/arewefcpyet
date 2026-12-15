@@ -1,0 +1,45 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 1824,
+  "title": "Proposal for default crate recommendation ranking",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "carols10cents",
+  "created_at": "2016-12-19T20:19:56Z",
+  "closed_at": "2017-04-29T01:39:22Z",
+  "labels": [
+    "A-ranking",
+    "T-core",
+    "final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 286822511,
+      "author": "aturon",
+      "created_at": "2017-03-15T17:42:28Z",
+      "updated_at": "2017-03-15T17:42:28Z",
+      "body": "Whew! Thanks all, and especially @carols10cents, for the thoroughgoing discussion here. We've covered an enormous amount of ground, and while I've read the entire thread, it would be very difficult to summarize *everything* here.\n\nThis is clearly a very \"bikesheddy\" topic for which there are no easy or obviously \"right\" answers. But I think a key point, which @carols10cents has emphasized, is that there's not a deep commitment here; we can and should revisit whatever metric we choose on a regular basis, perhaps via the survey.\n\nAn important implication of the ability to iterate here is that we can mitigate concerns around \"gaming the system\" while taking a \"wait and see\" approach. That is, rather than arguing hypothetically about whether crate authors are likely to juke their stats by writing `/// dox` everywhere, we can see whether it happens much in practice, and take action accordingly.\n\nMore broadly, there have been many arguments about how accurate various metrics are as a proxy measure of quality, but in the end, (1) perfection here is impossible and (2) iteration and experience is key.\n\nWith all that said, and given the large number of design iterations we've already gone through, I want to propose moving forward with the current design. It is relatively straightforward to implement, provides *reasonable* objective measures, and does not introduce complications like voting systems. The initial goal here should be to get the \"right\" crate *near* the top of the list, so that someone shopping for a crate is likely to include it in their evaluation.\n\nFor the sake of the core team, some of whom I imagine haven't been following closely, let me summarize the current proposal:\n\n- Crate listings for keywords and categories are ordered by downloads in the past 90 days. \n  - Gives some indication of popularity without overly favoring old/established crates.\n- Crate search remains ordered by relevance, though the \"recent download count\" will be added as a sort option.\n  - We probably want to improve on this in the long run, but it's more complex.\n- Render the README on the crates.io homepage\n- Badge a crate as \"well documented\" if it's in the top 20% of crates measured by documentation level (a metric given in detail in the RFC).\n- Add self-reported \"maintenance status\" information, so that authors can clearly communicate expectations, e.g. \"actively maintained\" or \"experimental\".\n- Add badges from http://isitmaintained.com/ to give quantitative information about maintenance level.\n- Add badges from https://coveralls.io/ to measure test coverage.\n\nThe idea is to focus first on getting the most popular crates to show early in the results, and then to use badges to quickly convey a lot of basic information about the crate that can help guide you to a few to evaluate more deeply.\n\nWhile I'm proposing to merge, I do want to mention that we should consider tweaking the listing order with search sooner rather than later; lots of people will begin by searching rather than looking at keywords or categories. (Relatedly, we should list categories and keywords that seem relevant to a search term at the top, to help guide people toward those listings).\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 286822518,
+      "author": "rfcbot",
+      "created_at": "2017-03-15T17:42:28Z",
+      "updated_at": "2017-04-17T16:05:10Z",
+      "body": "Team member @aturon has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @alexcrichton\n* [x] @aturon\n* [x] @brson\n* [x] @erickt\n* [x] @nikomatsakis\n* [x] @pcwalton\n* [x] @steveklabnik\n* [x] @wycats\n\nNo concerns currently listed.\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/dikaiosune/rust-dashboard/blob/master/RFCBOT.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 294518379,
+      "author": "rfcbot",
+      "created_at": "2017-04-17T16:13:07Z",
+      "updated_at": "2017-04-17T16:13:07Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/1824#issuecomment-286822518). :bell:"
+    },
+    {
+      "id": 297764532,
+      "author": "rfcbot",
+      "created_at": "2017-04-27T16:16:01Z",
+      "updated_at": "2017-04-27T16:16:01Z",
+      "body": "The final comment period is now complete."
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "repo": "rust-lang/compiler-team",
+  "number": 910,
+  "title": "Promote `riscv64a23-unknown-linux-gnu` to Tier 2 with host tools",
+  "kind": "issue",
+  "state": "closed",
+  "author": "ZhongyaoChen",
+  "created_at": "2025-09-10T06:57:08Z",
+  "closed_at": "2026-01-30T01:23:24Z",
+  "labels": [
+    "T-compiler",
+    "major-change"
+  ],
+  "comments": [
+    {
+      "id": 3302421897,
+      "author": "davidtwco",
+      "created_at": "2025-09-17T10:49:27Z",
+      "updated_at": "2025-09-17T10:49:27Z",
+      "body": "We already have a tier two w/ host tools target for `riscv64gc-unknown-linux-gnu`, so this seems reasonable. Starting an FCP per our [target promotion docs](https://forge.rust-lang.org/compiler/proposals-and-stabilization.html#promoting-targets):\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 3302421999,
+      "author": "rust-rfcbot",
+      "created_at": "2025-09-17T10:49:29Z",
+      "updated_at": "2025-10-16T15:31:59Z",
+      "body": "Team member @davidtwco has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Mark-Simulacrum\n* [ ] @Noratrieb\n* [x] @SparrowLii\n* [x] @cjgillot\n* [ ] @compiler-errors\n* [x] @davidtwco\n* [ ] @estebank\n* [ ] @jieyouxu\n* [ ] @matthewjasper\n* [x] @nagisa\n* [x] @oli-obk\n* [x] @petrochenkov\n* [x] @spastorino\n* [ ] @wesleywiser\n\nConcerns:\n\n* no-hardware-available (https://github.com/rust-lang/compiler-team/issues/910#issuecomment-3302832854)\n* unclear-justification (https://github.com/rust-lang/compiler-team/issues/910#issuecomment-3305030219)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3302832854,
+      "author": "davidtwco",
+      "created_at": "2025-09-17T12:48:32Z",
+      "updated_at": "2025-09-17T12:48:32Z",
+      "body": "@rfcbot concern no-hardware-available\n\n[#t-compiler/major changes > Promote &#96;riscv64a23-unknown-linux-gnu&#96; to… compiler-team#910 @ 💬](https://rust-lang.zulipchat.com/#narrow/channel/233931-t-compiler.2Fmajor-changes/topic/Promote.20.60riscv64a23-unknown-linux-gnu.60.20to.E2.80.A6.20compiler-team.23910/near/538614750)"
+    },
+    {
+      "id": 3305030219,
+      "author": "jieyouxu",
+      "created_at": "2025-09-18T01:07:58Z",
+      "updated_at": "2025-09-18T01:07:58Z",
+      "body": "cf. @workingjubilee's concern above: https://github.com/rust-lang/compiler-team/issues/910#issuecomment-3305020651\n\n@rfcbot concern unclear-justification\n\n"
+    },
+    {
+      "id": 3333659484,
+      "author": "petrochenkov",
+      "created_at": "2025-09-25T12:15:14Z",
+      "updated_at": "2025-09-25T12:15:14Z",
+      "body": "From the *compiler* point of view this seems ok to me, the target is very similar to what already exists and won't bring additional maintenance burden.\nI guess adding it or not is mostly concern for the infra team, especially given that building and publishing host tools is required here.\n@rfcbot reviewed"
+    }
+  ]
+}

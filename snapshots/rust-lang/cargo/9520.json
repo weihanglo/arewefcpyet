@@ -1,0 +1,39 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 9520,
+  "title": "Add `--prune` option for cargo-tree",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "weihanglo",
+  "created_at": "2021-05-29T03:48:09Z",
+  "closed_at": "2021-06-09T00:56:23Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-cargo",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 853394285,
+      "author": "ehuss",
+      "created_at": "2021-06-02T21:26:07Z",
+      "updated_at": "2021-06-02T21:26:07Z",
+      "body": "@rfcbot fcp merge\n\n@rust-lang/cargo This adds a new stable flag `--prune` to the `cargo tree` command. This can be helpful when trying to view a large dependency tree.  An example is rust-lang's workspace where you can add something like `--prune rustc-workspace-hack` to remove things that aren't important or get in the way.\n\n"
+    },
+    {
+      "id": 853394293,
+      "author": "rfcbot",
+      "created_at": "2021-06-02T21:26:08Z",
+      "updated_at": "2021-06-03T02:48:45Z",
+      "body": "Team member @ehuss has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Eh2406\n* [x] @alexcrichton\n* [x] @ehuss\n* [x] @joshtriplett\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 853522663,
+      "author": "rfcbot",
+      "created_at": "2021-06-03T02:55:25Z",
+      "updated_at": "2021-06-03T02:55:25Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/cargo/pull/9520#issuecomment-853394293). :bell:"
+    }
+  ]
+}

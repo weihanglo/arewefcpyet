@@ -1,0 +1,63 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 151102,
+  "title": "Feature-gate `mut ref` patterns in struct pattern field shorthand",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "zachs18",
+  "created_at": "2026-01-14T04:51:04Z",
+  "closed_at": "2026-02-01T03:13:32Z",
+  "labels": [
+    "I-lang-radar",
+    "S-waiting-on-bors",
+    "T-compiler",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 3779224101,
+      "author": "traviscross",
+      "created_at": "2026-01-21T16:08:13Z",
+      "updated_at": "2026-01-21T16:08:13Z",
+      "body": "Thanks for catching this.\n\n@rfcbot fcp merge lang\n"
+    },
+    {
+      "id": 3779224338,
+      "author": "rust-rfcbot",
+      "created_at": "2026-01-21T16:08:15Z",
+      "updated_at": "2026-01-21T16:09:02Z",
+      "body": "Team member @traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [ ] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3779226127,
+      "author": "tmandry",
+      "created_at": "2026-01-21T16:08:24Z",
+      "updated_at": "2026-01-21T16:08:24Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 3779244146,
+      "author": "rust-rfcbot",
+      "created_at": "2026-01-21T16:10:12Z",
+      "updated_at": "2026-01-21T16:10:12Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/151102#issuecomment-3779224338). :bell:"
+    },
+    {
+      "id": 3779252602,
+      "author": "nikomatsakis",
+      "created_at": "2026-01-21T16:11:04Z",
+      "updated_at": "2026-01-21T16:11:04Z",
+      "body": "@rfcbot reviewed\n\nI would be in favor of stabilizing this or writing an RFC or whatever the appropriate next step is. I don't think we need additional data, although I also think that `mut ref` vs `ref mut` is going to be a subtle point that will confuse folks. But then I think ref patterns confuse folks period, and I'm kind of inclined to just ship something and live with it, myself."
+    },
+    {
+      "id": 3828778205,
+      "author": "rust-rfcbot",
+      "created_at": "2026-01-31T16:17:49Z",
+      "updated_at": "2026-01-31T16:17:49Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/151102#issuecomment-3779224338), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

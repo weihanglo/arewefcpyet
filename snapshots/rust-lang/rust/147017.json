@@ -1,0 +1,91 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 147017,
+  "title": "FCW for repr(C) enums whose discriminant values do not fit into a c_int or c_uint",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "RalfJung",
+  "created_at": "2025-09-25T09:44:24Z",
+  "closed_at": "2025-11-04T15:27:22Z",
+  "labels": [
+    "A-test-infra-minicore",
+    "I-lang-radar",
+    "S-waiting-on-bors",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "needs-fcp"
+  ],
+  "comments": [
+    {
+      "id": 3382207083,
+      "author": "joshtriplett",
+      "created_at": "2025-10-08T15:50:48Z",
+      "updated_at": "2025-10-08T15:50:48Z",
+      "body": "This makes sense to me, and the warning *explicitly* tells people how to fix the problem (by setting a specific large repr type rather than relying on us to promote to that large type).\n\n@rfcbot merge"
+    },
+    {
+      "id": 3382207248,
+      "author": "rust-rfcbot",
+      "created_at": "2025-10-08T15:50:50Z",
+      "updated_at": "2025-10-22T15:55:03Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nConcerns:\n\n* ~~answer Ralf's questions please~~ resolved by https://github.com/rust-lang/rust/pull/147017#issuecomment-3433121759\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3382207986,
+      "author": "traviscross",
+      "created_at": "2025-10-08T15:51:03Z",
+      "updated_at": "2025-10-08T15:51:03Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 3382210312,
+      "author": "nikomatsakis",
+      "created_at": "2025-10-08T15:51:43Z",
+      "updated_at": "2025-10-08T15:51:43Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 3382210852,
+      "author": "rust-rfcbot",
+      "created_at": "2025-10-08T15:51:52Z",
+      "updated_at": "2025-10-08T15:51:52Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/147017#issuecomment-3382207248). :bell:"
+    },
+    {
+      "id": 3382214912,
+      "author": "tmandry",
+      "created_at": "2025-10-08T15:53:01Z",
+      "updated_at": "2025-10-08T15:53:01Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 3383621038,
+      "author": "tmandry",
+      "created_at": "2025-10-09T00:14:18Z",
+      "updated_at": "2025-10-09T00:14:18Z",
+      "body": "Oof, none of us saw that comment in the meeting. We should revisit the questions in https://github.com/rust-lang/rust/pull/147017#issuecomment-3369058256 next week.\n\n@rfcbot concern answer Ralf's questions please"
+    },
+    {
+      "id": 3433121759,
+      "author": "tmandry",
+      "created_at": "2025-10-22T15:54:57Z",
+      "updated_at": "2025-10-22T15:54:57Z",
+      "body": "> @rust-lang/lang we didn't discuss the lint name; I will presume `repr_c_enums_larger_than_int` is fine unless I hear otherwise.\n\nWe discussed in the lang meeting and agreed this sounded fine.\n\n@rfcbot resolve answer Ralf's questions please"
+    },
+    {
+      "id": 3433122273,
+      "author": "rust-rfcbot",
+      "created_at": "2025-10-22T15:55:07Z",
+      "updated_at": "2025-10-22T15:55:07Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/147017#issuecomment-3382207248). :bell:"
+    },
+    {
+      "id": 3476485141,
+      "author": "rust-rfcbot",
+      "created_at": "2025-11-01T16:04:22Z",
+      "updated_at": "2025-11-01T16:04:22Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/147017#issuecomment-3382207248), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

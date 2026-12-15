@@ -1,0 +1,31 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 77726,
+  "title": "Add Pin::static_ref, static_mut.",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "m-ou-se",
+  "created_at": "2020-10-08T22:01:02Z",
+  "closed_at": "2020-10-21T13:39:40Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "beta-accepted"
+  ],
+  "comments": [
+    {
+      "id": 710089326,
+      "author": "withoutboats",
+      "created_at": "2020-10-16T14:42:36Z",
+      "updated_at": "2020-10-16T14:42:36Z",
+      "body": "@rfcbot fcp merge\n\nThis PR adds two constructors for pinned references: from `&'static T` and `&'static mut T`; these constructors are sound because you can never move or invalidate something to which you have a `'static` reference."
+    },
+    {
+      "id": 710089359,
+      "author": "rfcbot",
+      "created_at": "2020-10-16T14:42:39Z",
+      "updated_at": "2020-10-20T18:50:54Z",
+      "body": "Team member @withoutboats has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @BurntSushi\n* [ ] @KodrAus\n* [x] @dtolnay\n* [ ] @sfackler\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    }
+  ]
+}

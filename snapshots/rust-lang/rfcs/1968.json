@@ -1,0 +1,44 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 1968,
+  "title": "Allow any Displayable type for expect.",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "clarfonthey",
+  "created_at": "2017-04-10T03:49:55Z",
+  "closed_at": "2017-05-20T04:57:59Z",
+  "labels": [
+    "T-libs-api",
+    "final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 298146322,
+      "author": "aturon",
+      "created_at": "2017-04-29T04:27:37Z",
+      "updated_at": "2017-04-29T04:27:37Z",
+      "body": "Thanks for the RFC! However, I personally feel like the benefits here don't outweigh the added complexity of the API signature.\n\nThis *is* a case where method-style macros would be nice, to allow for something more akin to `format!`. But sadly method-style macros have numerous issues.\n\nIn any case, this feels quite niche to me, and I think the current ways of achieving the mentioned goals suffice, so I'm going to move to close.\n\n@rfcbot fcp close"
+    },
+    {
+      "id": 298147533,
+      "author": "rfcbot",
+      "created_at": "2017-04-29T05:03:50Z",
+      "updated_at": "2017-05-09T20:43:30Z",
+      "body": "Team member @aturon has proposed to close this. The next step is review by the rest of the tagged teams:\n\n* [x] @BurntSushi\n* [x] @Kimundi\n* [x] @alexcrichton\n* [x] @aturon\n* [x] @brson\n* [x] @sfackler\n\nNo concerns currently listed.\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/dikaiosune/rust-dashboard/blob/master/RFCBOT.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 300303713,
+      "author": "rfcbot",
+      "created_at": "2017-05-09T21:15:05Z",
+      "updated_at": "2017-05-09T21:15:05Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/1968#issuecomment-298147533). :bell:"
+    },
+    {
+      "id": 302817298,
+      "author": "rfcbot",
+      "created_at": "2017-05-19T21:37:21Z",
+      "updated_at": "2017-05-19T21:37:21Z",
+      "body": "The final comment period is now complete."
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 35121,
+  "title": "Tracking issue for promoting `!` to a type (RFC 1216)",
+  "kind": "issue",
+  "state": "closed",
+  "author": "nikomatsakis",
+  "created_at": "2016-07-29T20:28:10Z",
+  "closed_at": "2026-08-24T22:30:29Z",
+  "labels": [
+    "A-never-type",
+    "A-type-system",
+    "B-RFC-approved",
+    "B-unstable",
+    "C-tracking-issue",
+    "I-libs-radar",
+    "S-tracking-needs-to-bake",
+    "T-lang",
+    "T-types"
+  ],
+  "comments": [
+    {
+      "id": 364215134,
+      "author": "nikomatsakis",
+      "created_at": "2018-02-08T19:04:49Z",
+      "updated_at": "2018-02-08T19:04:49Z",
+      "body": "@rfcbot fcp merge\n\nI propose that we **stabilize** the `!` type -- or least part of it, as [described here](https://github.com/rust-lang/rust/issues/35121#issuecomment-360027186). [The PR is here](https://github.com/rust-lang/rust/pull/47630). \n\nOne bit of data I would like is a crater run. I am in the process of rebasing https://github.com/rust-lang/rust/pull/47630 (since @canndrew isn't responding to pings just now) so we can get that data. "
+    },
+    {
+      "id": 364215136,
+      "author": "rfcbot",
+      "created_at": "2018-02-08T19:04:50Z",
+      "updated_at": "2018-02-16T21:18:42Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @Kimundi\n* [x] @alexcrichton\n* [ ] @aturon\n* [x] @cramertj\n* [x] @dtolnay\n* [x] @eddyb\n* [x] @nikomatsakis\n* [x] @nrc\n* [ ] @pnkfelix\n* [x] @sfackler\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 366361141,
+      "author": "rfcbot",
+      "created_at": "2018-02-16T21:18:43Z",
+      "updated_at": "2018-02-16T21:18:43Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/35121#issuecomment-364215136). :bell:"
+    },
+    {
+      "id": 366371176,
+      "author": "cramertj",
+      "created_at": "2018-02-16T22:01:59Z",
+      "updated_at": "2018-02-16T22:01:59Z",
+      "body": "@rfcbot fcp cancel\n\n@aturon and @pnkfelix have not checked their boxes."
+    },
+    {
+      "id": 366371183,
+      "author": "rfcbot",
+      "created_at": "2018-02-16T22:02:00Z",
+      "updated_at": "2018-02-16T22:02:00Z",
+      "body": "@cramertj proposal cancelled."
+    },
+    {
+      "id": 366372235,
+      "author": "cramertj",
+      "created_at": "2018-02-16T22:06:25Z",
+      "updated_at": "2018-02-16T22:06:25Z",
+      "body": "@rfcbot fcp merge\n\nhttps://internals.rust-lang.org/t/psa-tweaks-to-fcp-process/6775"
+    },
+    {
+      "id": 366372239,
+      "author": "rfcbot",
+      "created_at": "2018-02-16T22:06:25Z",
+      "updated_at": "2018-02-22T19:27:44Z",
+      "body": "Team member @cramertj has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @alexcrichton\n* [x] @aturon\n* [x] @cramertj\n* [x] @dtolnay\n* [x] @eddyb\n* [x] @nikomatsakis\n* [x] @nrc\n* [ ] @pnkfelix\n* [x] @sfackler\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 366372486,
+      "author": "rfcbot",
+      "created_at": "2018-02-16T22:07:31Z",
+      "updated_at": "2018-02-16T22:07:31Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/35121#issuecomment-366372239). :bell:"
+    },
+    {
+      "id": 368669041,
+      "author": "rfcbot",
+      "created_at": "2018-02-26T22:10:58Z",
+      "updated_at": "2018-02-26T22:10:58Z",
+      "body": "The final comment period is now complete."
+    },
+    {
+      "id": 449081795,
+      "author": "cramertj",
+      "created_at": "2018-12-20T17:51:39Z",
+      "updated_at": "2018-12-20T17:51:39Z",
+      "body": "https://github.com/rust-lang/rust/issues/49593 has now been fixed. This was the reason for the previous revert of stabilization. Previous stabilization report is [here](https://github.com/rust-lang/rust/issues/35121#issuecomment-360027186). Let's try this again!\n\n@rfcbot fcp merge"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 54440,
+  "title": "extend unused_parens lint to `break`/`return ()`",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "llogiq",
+  "created_at": "2018-09-21T16:32:50Z",
+  "closed_at": "2018-09-28T05:40:55Z",
+  "labels": [
+    "T-lang"
+  ],
+  "comments": [
+    {
+      "id": 423766805,
+      "author": "joshtriplett",
+      "created_at": "2018-09-22T19:14:55Z",
+      "updated_at": "2018-09-22T19:14:55Z",
+      "body": "So, some thoughts on this:\n\n- I do agree that we should also lint on `()` in return position, but let's not delay implementing *this* check just because we could potentially extend it with further checks.\n\n- I can see arguments for making this a separate lint, since it involves tuples rather than just parenthesizing. I can also see arguments for putting this under `unused_parens`, since that would mean people changing the disposition of that lint will also affect this, and since it does seem somewhat related. I don't feel strongly either way, but I'd like to avoid bikeshedding too much. Since we *have* a patch proposed, I'd suggest we start with \"extend the existing lint\" for now.\n\n- I don't know if this needs a full FCP to merge, but I'm going to go ahead and start one to seek consensus. For my part, I believe we should make this change.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 423766807,
+      "author": "rfcbot",
+      "created_at": "2018-09-22T19:14:56Z",
+      "updated_at": "2018-09-25T02:28:48Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [ ] @Centril\n* [ ] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [x] @nrc\n* [ ] @pnkfelix\n* [ ] @scottmcm\n* [ ] @withoutboats\n\nConcerns:\n\n* bake-in-clippy (https://github.com/rust-lang/rust/issues/54440#issuecomment-423768561)\n* should-be-a-separate-lint (https://github.com/rust-lang/rust/issues/54440#issuecomment-423768561)\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 423768561,
+      "author": "Centril",
+      "created_at": "2018-09-22T19:45:50Z",
+      "updated_at": "2018-09-22T19:45:50Z",
+      "body": "I agree with @scottmcm about the lint name here and would add that I find this behavior coupled with the name `unused_parens` to be actively misleading in a way that hurts learning.\n\n@rfcbot concern should-be-a-separate-lint\n\n> I do agree that we should also lint on `()` in return position, but let's not delay implementing this check just because we could potentially extend it with further checks.\n\nI don't feel it needs to happen quickly since this is about style and not correctness; `return ()` is not *such* a bad thing to do for those who want to be more explicit about what is happening. So I'd suggest that this could bake in clippy first (perhaps in the `style` category).\n\n@rfcbot concern bake-in-clippy\n\nAs for linting on `-> ()` I'm not so sure I would want that; While `fn foo() { .. }` is convenient; I've never been too pleased with this corner case in the language and I think that it is fine to write `-> ()`. Maybe rustfmt should format it away (which it doesn't right now); but I don't feel it rises to the level of a compiler lint at the moment.\n\n> I don't know if this needs a full FCP to merge\n\nSince I think this is essentially a new lint that is different from what `unused_parens` does currently, I do think that this constitute a [lang change](https://github.com/rust-lang/rfcs/blob/master/lang_changes.md) and our policy around that is that it needs an RFC. I feel we have been lax in the department of requiring RFCs and I would like us to be a bit more strict moving forward..."
+    }
+  ]
+}

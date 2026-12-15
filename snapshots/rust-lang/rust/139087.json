@@ -1,0 +1,117 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 139087,
+  "title": "Fallback `{float}` to `f32` when `f32: From<{float}>` and add `impl From<f16> for f32`",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "beetrees",
+  "created_at": "2025-03-28T21:15:30Z",
+  "closed_at": "2026-04-15T21:15:55Z",
+  "labels": [
+    "F-f16_and_f128",
+    "I-lang-radar",
+    "T-lang",
+    "T-libs-api",
+    "T-types",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "needs-fcp",
+    "perf-regression",
+    "to-announce",
+    "waived-reference-pr"
+  ],
+  "comments": [
+    {
+      "id": 2838806707,
+      "author": "lcnr",
+      "created_at": "2025-04-29T13:05:55Z",
+      "updated_at": "2025-04-30T16:48:34Z",
+      "body": "This PR does two changes\n\n## add `impl From<f16> for f32` to the standard library (T-libs)\n\nAdds an impl to std. Seems non-controversial to me as long as it does not cause inference breakage. For that, we've got a type system change which fixes all practical breakage.\n\nPlease also consider whether it would be acceptable to land this impl without requiring any mitigation.\n\n## Fallback `{float}` to `f32` when `f32: From<{float}>` (T-types)\n\nUnlike an additional general fallback mechanism, this is not a breaking change as `f32: From<{float}>` currently only compiles when inferring to `f32`. So there is no way to end up with the case of \"some other fallback requires the a *newly fallback'd var* to be something different from its fallback\".\n\nI am in favor of this change if it enables us to land the above impl and\n\n### Future compat lint when applying this fallback and disable fallback in future editions\n\nWhile this fallback does not break any existing code, it does add a small amount of complexity to the type system and may result in slightly surprising behavior. With this, I do think we should future compat lint it with the goal of removing it in the future.\n\n@rfcbot fcp merge cc @rust-lang/lang I consider the fallback change to be owned by T-types."
+    },
+    {
+      "id": 2838806892,
+      "author": "rfcbot",
+      "created_at": "2025-04-29T13:05:58Z",
+      "updated_at": "2025-04-29T13:06:59Z",
+      "body": "Team member @lcnr has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Amanieu\n* [ ] @BoxyUwU\n* [ ] @BurntSushi\n* [ ] @compiler-errors\n* [ ] @cuviper\n* [ ] @dtolnay\n* [ ] @jackh726\n* [ ] @joshtriplett\n* [x] @lcnr\n* [ ] @m-ou-se\n* [ ] @nikomatsakis\n* [ ] @oli-obk\n* [ ] @spastorino\n* [ ] @the8472\n* [ ] @thomcc\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2838809818,
+      "author": "lcnr",
+      "created_at": "2025-04-29T13:06:31Z",
+      "updated_at": "2025-04-29T13:07:07Z",
+      "body": "@rfcbot cancel"
+    },
+    {
+      "id": 2838809991,
+      "author": "rfcbot",
+      "created_at": "2025-04-29T13:06:33Z",
+      "updated_at": "2025-04-29T13:07:13Z",
+      "body": "@lcnr proposal cancelled."
+    },
+    {
+      "id": 2838811180,
+      "author": "lcnr",
+      "created_at": "2025-04-29T13:06:49Z",
+      "updated_at": "2025-04-29T13:06:49Z",
+      "body": "@rfcbot fcp merge"
+    },
+    {
+      "id": 2838811744,
+      "author": "rfcbot",
+      "created_at": "2025-04-29T13:06:55Z",
+      "updated_at": "2026-03-24T17:48:22Z",
+      "body": "Team member @lcnr has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BoxyUwU\n* [ ] @BurntSushi\n* [x] @compiler-errors\n* [x] @dtolnay\n* [x] @jackh726\n* [x] @joshtriplett\n* [x] @lcnr\n* [x] @m-ou-se\n* [ ] @nikomatsakis\n* [x] @oli-obk\n* [x] @spastorino\n\nConcerns:\n\n* ~~lang-wants-in~~ resolved by https://github.com/rust-lang/rust/pull/139087#issuecomment-4120229154\n* ~~niko-is-nervous~~ resolved by https://github.com/rust-lang/rust/pull/139087#issuecomment-4120229154\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2842476982,
+      "author": "nikomatsakis",
+      "created_at": "2025-04-30T15:58:35Z",
+      "updated_at": "2025-04-30T18:05:27Z",
+      "body": "@rfcbot concern niko-is-nervous\n\nThis is a tough one to separate our my types and lang team hats, but let me do my best.\n\n**Types.** Wearing my types team hat, I have a few concerns about this change. It seems pretty tied into how the current trait solver \"flattens\" obligations. I can certainly *imagine* how it would be supported in the new trait solver (and indeed we may have to do something similar for `!` fallback), but it makes me nervous. I don't really understand the plan for how we are going to remove it in the future -- is it that the FCW will irritate people enough that they'll add an explicit `f16`? I think so.\n\n@rfcbot concern lang-wants-in\n\n**Lang.** And now we get to the lang hat concern. From a lang perspective, the part of this PR I like the least is the part where we remove the change later. In short, it feels like a *good thing* for code like this to compile:\n\n```rust\nfn foo<T: Into<f32>>(_: T) {}\nfn main() {\n    foo(1.0);\n}\n```\n\nand indeed I would want that to continue being true into the future, even with the new impl. I would *also* like code like *this* to compile (it currently does not):\n\n```rust\nfn foo<T: Into<u32>>(_: T) {}\nfn main() {\n    foo(1);\n}\n```\n\nIn our discussion in the lang team meeting, we felt like changes to fallback were definitely going to have an impact on how user's experience the language and we'd like to be involved in the FCP. (This concern is best resolved by canceling the FCP and restarting it with T-lang...)\n\nI'm going to share some more detailed thoughts in a bit, but I wanted to start by filing these concerns. "
+    },
+    {
+      "id": 4120229154,
+      "author": "nikomatsakis",
+      "created_at": "2026-03-24T17:48:14Z",
+      "updated_at": "2026-03-24T17:48:14Z",
+      "body": "Based on the latest changes and @jackh726's reassurances I am resolving my concerns:\n\n@rfcbot resolve lang-wants-in\n@rfcbot resolve niko-is-nervous"
+    },
+    {
+      "id": 4120231173,
+      "author": "rust-rfcbot",
+      "created_at": "2026-03-24T17:48:26Z",
+      "updated_at": "2026-03-24T17:48:26Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/139087#issuecomment-2838811744). :bell:"
+    },
+    {
+      "id": 4171257094,
+      "author": "traviscross",
+      "created_at": "2026-04-01T16:23:07Z",
+      "updated_at": "2026-04-01T16:24:06Z",
+      "body": "We're approving a new lint here.  Probably lang should have been on this proposed FCP, as we talked about in the meeting — in fact, people had thought that lang already was on it.\n\nTo avoid perturbing the proposed FCP, since we seem OK with the substance, let's:\n\n@rfcbot poll"
+    },
+    {
+      "id": 4171257383,
+      "author": "rust-rfcbot",
+      "created_at": "2026-04-01T16:23:09Z",
+      "updated_at": "2026-04-03T18:31:33Z",
+      "body": "Team member @traviscross has asked teams: T-lang, for consensus on: \n > \n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @scottmcm\n* [ ] @tmandry\n* [x] @traviscross\n"
+    },
+    {
+      "id": 4184505596,
+      "author": "rust-rfcbot",
+      "created_at": "2026-04-03T17:54:01Z",
+      "updated_at": "2026-04-03T17:54:01Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/139087#issuecomment-2838811744), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    },
+    {
+      "id": 4184670246,
+      "author": "nikomatsakis",
+      "created_at": "2026-04-03T18:31:42Z",
+      "updated_at": "2026-04-03T18:31:42Z",
+      "body": "@rfcbot reviewed"
+    }
+  ]
+}

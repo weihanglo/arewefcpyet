@@ -1,0 +1,36 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 38981,
+  "title": "Add PartialOrd, Ord derivations to TypeId",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "sdleffler",
+  "created_at": "2017-01-11T02:20:09Z",
+  "closed_at": "2017-02-14T07:06:28Z",
+  "labels": [
+    "T-libs-api"
+  ],
+  "comments": [
+    {
+      "id": 271932645,
+      "author": "sfackler",
+      "created_at": "2017-01-11T17:23:06Z",
+      "updated_at": "2017-01-11T17:23:06Z",
+      "body": "@rfcbot fcp merge\n\nThis seems reasonable to me!"
+    },
+    {
+      "id": 271934129,
+      "author": "rfcbot",
+      "created_at": "2017-01-11T17:28:17Z",
+      "updated_at": "2017-02-13T22:13:08Z",
+      "body": "Team member @sfackler has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @BurntSushi\n* [x] @Kimundi\n* [x] @alexcrichton\n* [x] @aturon\n* [x] @brson\n* [x] @sfackler\n\nConcerns:\n\n* forward-compatibility (https://github.com/rust-lang/rust/issues/38981#issuecomment-271936274)\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/dikaiosune/rust-dashboard/blob/master/RFCBOT.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 271936274,
+      "author": "alexcrichton",
+      "created_at": "2017-01-11T17:36:15Z",
+      "updated_at": "2017-01-11T17:36:15Z",
+      "body": "@rfcbot concern forward-compatibility\n\nHm I'm a little concerned here about the motivation. To me there is no inherent ordering amongst type ids, and often people might *expect* an ordering (e.g. i8 < i32) but we would provide no guarantees about this. This ordering would also likely change from release-to-release as the guts of the compiler implementation changes.\n\n@sdleffler could you elaborate on why you want to order type ids?"
+    }
+  ]
+}

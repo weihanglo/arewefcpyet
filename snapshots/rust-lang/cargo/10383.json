@@ -1,0 +1,74 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 10383,
+  "title": "Unstable --keep-going flag",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "dtolnay",
+  "created_at": "2022-02-12T08:07:44Z",
+  "closed_at": "2022-03-30T16:08:17Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-cargo",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1041836034,
+      "author": "alexcrichton",
+      "created_at": "2022-02-16T16:16:56Z",
+      "updated_at": "2022-02-16T16:16:56Z",
+      "body": "r? @alexcrichton \n\n@rfcbot fcp merge\n\nThis is an unstable flag but personally I'd also be ok landing this insta-stable since this flag has precedent in other build systems. In any case I also wanted to get feedback from other Cargo folks if y'all have it."
+    },
+    {
+      "id": 1041836052,
+      "author": "rfcbot",
+      "created_at": "2022-02-16T16:16:57Z",
+      "updated_at": "2022-02-16T16:16:59Z",
+      "body": "Team member @alexcrichton has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Eh2406\n* [x] @alexcrichton\n* [ ] @ehuss\n* [ ] @joshtriplett\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1076865754,
+      "author": "ehuss",
+      "created_at": "2022-03-23T22:05:23Z",
+      "updated_at": "2022-03-23T22:05:23Z",
+      "body": "@rfcbot cancel"
+    },
+    {
+      "id": 1076865763,
+      "author": "rfcbot",
+      "created_at": "2022-03-23T22:05:24Z",
+      "updated_at": "2022-03-23T22:05:24Z",
+      "body": "@ehuss proposal cancelled."
+    },
+    {
+      "id": 1076868273,
+      "author": "ehuss",
+      "created_at": "2022-03-23T22:08:48Z",
+      "updated_at": "2022-03-23T22:08:48Z",
+      "body": "@rfcbot merge\n\n@rust-lang/cargo This is adds an unstable flag `--keep-going` which is described above. There seems to be some precedent for this in other tools.  Restarting FCP since this is a new feature which we haven't discussed previously.\n"
+    },
+    {
+      "id": 1076868290,
+      "author": "rfcbot",
+      "created_at": "2022-03-23T22:08:49Z",
+      "updated_at": "2022-03-24T01:01:45Z",
+      "body": "Team member @ehuss has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Eh2406\n* [x] @ehuss\n* [x] @epage\n* [ ] @joshtriplett\n* [x] @weihanglo\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1076936854,
+      "author": "rfcbot",
+      "created_at": "2022-03-24T00:08:23Z",
+      "updated_at": "2022-03-24T00:08:23Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/cargo/pull/10383#issuecomment-1076868290). :bell:"
+    },
+    {
+      "id": 1081100749,
+      "author": "joshtriplett",
+      "created_at": "2022-03-28T20:19:10Z",
+      "updated_at": "2022-03-28T20:19:10Z",
+      "body": "Looks reasonable to me.\n\n@rfcbot reviewed\n\nI'd also love to see a `-k` shorthand added, similar to `make -k`; the nature of this option is such that it'd should be easy for people to invoke.\n\nAlso, we may want to extend this option in the future to have more kinds of \"keep going\" behavior, such as deferring some compile-time errors to runtime panics so that the test suite can run. cc @nikomatsakis "
+    }
+  ]
+}

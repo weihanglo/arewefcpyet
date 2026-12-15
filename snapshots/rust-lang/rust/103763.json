@@ -1,0 +1,46 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 103763,
+  "title": "`Arc::ptr_eq` does not always return \"true if the two Arcs point to the same allocation\" as documented",
+  "kind": "issue",
+  "state": "closed",
+  "author": "rib",
+  "created_at": "2022-10-30T15:22:19Z",
+  "closed_at": "2023-06-21T08:00:17Z",
+  "labels": [
+    "C-bug",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1339697983,
+      "author": "m-ou-se",
+      "created_at": "2022-12-06T17:10:48Z",
+      "updated_at": "2022-12-06T17:10:48Z",
+      "body": "FCP for fixing the issue for Arc::ptr_eq by ignoring the pointer metadata (so, only comparing the pointer address), such that the example above returns `true` rather than `false`, regardless of whether ptr::eq gets 'fixed' too:\n\n@rfcbot merge\n\nSee [the first comment in this thread](https://github.com/rust-lang/rust/issues/103763#issue-1428855810) for details and rationale."
+    },
+    {
+      "id": 1339698020,
+      "author": "rfcbot",
+      "created_at": "2022-12-06T17:10:50Z",
+      "updated_at": "2022-12-12T00:57:18Z",
+      "body": "Team member @m-ou-se has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [x] @m-ou-se\n* [ ] @yaahc\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1345723541,
+      "author": "rfcbot",
+      "created_at": "2022-12-12T00:57:22Z",
+      "updated_at": "2022-12-12T00:57:22Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/103763#issuecomment-1339698020). :bell:"
+    },
+    {
+      "id": 1362267967,
+      "author": "rfcbot",
+      "created_at": "2022-12-22T01:00:10Z",
+      "updated_at": "2022-12-22T01:00:10Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/103763#issuecomment-1339698020), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

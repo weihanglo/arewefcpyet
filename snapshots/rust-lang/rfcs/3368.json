@@ -1,0 +1,96 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 3368,
+  "title": "The `#[diagnostic]` attribute namespace",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "weiznich",
+  "created_at": "2023-01-06T10:20:13Z",
+  "closed_at": "2023-05-26T15:09:13Z",
+  "labels": [
+    "T-compiler",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 1505729088,
+      "author": "tmandry",
+      "created_at": "2023-04-12T18:20:08Z",
+      "updated_at": "2023-04-12T18:20:08Z",
+      "body": "@rfcbot merge\n\nI think we should merge this RFC, modulo some concerns I note below.\n\nIt would be good to merge it soon so we can get the `#[diagnostic]` namespace parsed by rustc, so any crate using it in the future won't have to bump its MSRV past the first rustc version that knows about `#[diagnostic]` (even if it doesn't support any attributes yet – unknown attributes are allowed to be no-ops in the RFC).\n\n## Concerns\n\n@rfcbot concern version-namespace\n\nI personally think we should not include the version namespace in the current proposal but include it as a future possibility. @oli-obk pointed out to me that we can always decide to include a version namespace later, and choose to require it in a new edition if we decide that it was a mistake to let you use a diagnostic attribute _without_ a version. However, I think we should choose the more ergonomic option for now.\n\nThis doesn't necessarily represent the whole lang team's opinion (sorry for churn around that), but I'll try to push on getting consensus here.\n\n@rfcbot concern lang-team-signoff\n\nSeveral members of the lang team don't necessarily want to bypass the lang team for the stabilization process, though I'm sympathetic to the argument that there could be too much high-frequency churn and don't want the lang team to get in the way of progress. I propose modifying the RFC to say that the lang team can choose to adopt an expedited process for stabilization of new attributes and fields with an FCP (this would not require a new RFC).\n\n## Additional feedback\n\nI think it would be ideal to strengthen the wording around warning on unrecognized lints or fields. I think these should _always_ be a warn-by-default lint.\n\nWe may want to make it possible for a diagnostic attribute to affect or create new warn-by-default lints, which by my read is not allowed in the current RFC (\"Any attribute in this namespace may... only affect the messages emitted by a compiler in case of a failed compilation.\")\n\nPersonally I think it's reasonable to allow affecting existing warnings in the current RFC, and leave the creation of new ones as a future possibility. Or if either of these were considered and rejected, the RFC should say why."
+    },
+    {
+      "id": 1505729113,
+      "author": "rfcbot",
+      "created_at": "2023-04-12T18:20:10Z",
+      "updated_at": "2023-05-16T09:34:37Z",
+      "body": "Team member @tmandry has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Aaron1011\n* [x] @cjgillot\n* [x] @davidtwco\n* [x] @eddyb\n* [x] @estebank\n* [x] @joshtriplett\n* [x] @lcnr\n* [x] @matthewjasper\n* [x] @michaelwoerister\n* [ ] @nagisa\n* [x] @nikomatsakis\n* [x] @oli-obk\n* [ ] @petrochenkov\n* [x] @pnkfelix\n* [ ] @scottmcm\n* [x] @tmandry\n* [x] @wesleywiser\n\nConcerns:\n\n* ~~doesnt-pull-its-weight~~ resolved by https://github.com/rust-lang/rfcs/pull/3368#issuecomment-1540822132\n* ~~is-attribute-namespace-tool-module~~ resolved by https://github.com/rust-lang/rfcs/pull/3368#issuecomment-1540822132\n* ~~lang-team-signoff~~ resolved by https://github.com/rust-lang/rfcs/pull/3368#issuecomment-1528150248\n* ~~translation~~ resolved by https://github.com/rust-lang/rfcs/pull/3368#issuecomment-1511696325\n* ~~version-namespace~~ resolved by https://github.com/rust-lang/rfcs/pull/3368#issuecomment-1528150248\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1511103858,
+      "author": "davidtwco",
+      "created_at": "2023-04-17T10:38:28Z",
+      "updated_at": "2023-04-17T10:38:28Z",
+      "body": "Since the RFC discusses the details of `#[diagnostic::on_umimplemented]`..\n\n@rfcbot concern translation\n\nIt would be good if we had an approach for translation support (like rust-lang/rust#100717) in mind for diagnostics in this namespace, so that eventually we can support users providing translations of their diagnostics."
+    },
+    {
+      "id": 1511696325,
+      "author": "davidtwco",
+      "created_at": "2023-04-17T16:22:28Z",
+      "updated_at": "2023-04-17T16:22:28Z",
+      "body": "@rfcbot resolved translation"
+    },
+    {
+      "id": 1514908284,
+      "author": "petrochenkov",
+      "created_at": "2023-04-19T15:09:19Z",
+      "updated_at": "2023-04-19T15:09:19Z",
+      "body": "@rfcbot concern is-attribute-namespace-tool-module\n\nDoes `#[diagnostic::something]` behave like `#[rustfmt::skip]` from name resolution / macro expansion point of view?\n\nI think we should reuse the existing language feature (tool modules) and do not invent a new very similar ad hoc feature for something as minor as this.\n\nIf we reuse tool modules, it will mean that `diagnostic::something` will go through name resolution in a different way than built-in attributes, and some restrictions related to macro \"time travel\" will be put on `NODE` in `#[diagnostic::something] NODE`.\nBut that should be okay if `#[diagnostic::something]` won't be used on macros, modules or crate root."
+    },
+    {
+      "id": 1514914043,
+      "author": "petrochenkov",
+      "created_at": "2023-04-19T15:13:02Z",
+      "updated_at": "2023-04-19T15:13:02Z",
+      "body": "@rfcbot concern doesnt-pull-its-weight\n\nHow many of these attributes will exist - 2, 3, 5?\nWhy is it necessary to add a mechanism for grouping them instead of just using built-in attributes?"
+    },
+    {
+      "id": 1528150248,
+      "author": "tmandry",
+      "created_at": "2023-04-28T22:19:21Z",
+      "updated_at": "2023-04-28T22:19:21Z",
+      "body": "Thanks for the edits, those are enough to resolve my concerns. I would advise fleshing out the future possibilities section more though (e.g. preserving code samples of what a versioning scheme might look like and saying that we can choose to adopt one later without a breaking change).\n\n@rfcbot resolved lang-team-signoff\n@rfcbot resolved version-namespace"
+    },
+    {
+      "id": 1540822132,
+      "author": "petrochenkov",
+      "created_at": "2023-05-09T20:06:10Z",
+      "updated_at": "2023-05-09T20:06:10Z",
+      "body": "@rfcbot resolved is-attribute-namespace-tool-module\n@rfcbot resolved doesnt-pull-its-weight"
+    },
+    {
+      "id": 1548401350,
+      "author": "rfcbot",
+      "created_at": "2023-05-15T18:59:49Z",
+      "updated_at": "2023-05-15T18:59:49Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3368#issuecomment-1505729113). :bell:"
+    },
+    {
+      "id": 1549196117,
+      "author": "dhardy",
+      "created_at": "2023-05-16T08:07:14Z",
+      "updated_at": "2023-05-16T08:07:14Z",
+      "body": "@weiznich sure; didn't realise anyone could do this!\n\n@rfcbot concern eq-vs-assign-op\n\nUse of `=` not `==` in `if` statement ([see here](https://github.com/rust-lang/rfcs/pull/3368#issuecomment-1547372581))."
+    },
+    {
+      "id": 1563375800,
+      "author": "rfcbot",
+      "created_at": "2023-05-25T19:02:20Z",
+      "updated_at": "2023-05-25T19:02:20Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3368#issuecomment-1505729113), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

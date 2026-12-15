@@ -1,0 +1,44 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 133485,
+  "title": "[discussion][donotmerge]: Copy Python implementation for `float::div_euclid`",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "tesuji",
+  "created_at": "2024-11-26T05:27:49Z",
+  "closed_at": "2025-02-26T17:17:15Z",
+  "labels": [
+    "S-waiting-on-author",
+    "T-libs"
+  ],
+  "comments": [
+    {
+      "id": 2501710585,
+      "author": "Amanieu",
+      "created_at": "2024-11-26T19:01:08Z",
+      "updated_at": "2024-11-26T19:01:08Z",
+      "body": "We discussed this in the libs-api meeting and concluded that we definitely need `div_euclid` and `rem_euclid` to give consistent results as per the relationship described in the documentation.\n\nAs such, we are happy with a breaking change here that makes the result \"more correct\".\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 2501710678,
+      "author": "rfcbot",
+      "created_at": "2024-11-26T19:01:11Z",
+      "updated_at": "2025-02-15T02:29:48Z",
+      "body": "Team member @Amanieu has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @cuviper\n* [ ] @joshtriplett\n* [ ] @m-ou-se\n* [ ] @the8472\n* [x] @thomcc\n\nConcerns:\n\n* We should not copy Python-licensed code (https://github.com/rust-lang/rust/pull/133485#issuecomment-2501895587)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2501893050,
+      "author": "cuviper",
+      "created_at": "2024-11-26T20:39:21Z",
+      "updated_at": "2024-11-26T20:39:45Z",
+      "body": "For the FCP: I'm ok with changing the implementation, but probably not this exact PR due to licensing.\n\n@rfcbot reviewed\n@rfcbot concern We should not copy Python-licensed code"
+    },
+    {
+      "id": 2501895587,
+      "author": "cuviper",
+      "created_at": "2024-11-26T20:40:40Z",
+      "updated_at": "2024-11-26T20:40:40Z",
+      "body": "(Trying again without the edit...)\n\n@rfcbot reviewed\n@rfcbot concern We should not copy Python-licensed code"
+    }
+  ]
+}

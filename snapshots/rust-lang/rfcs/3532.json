@@ -1,0 +1,83 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 3532,
+  "title": "RFC: Allow (outer) cfg-attributes on elements of tuple types and tuple (struct) patterns",
+  "kind": "pull_request",
+  "state": "open",
+  "author": "recatek",
+  "created_at": "2023-11-23T07:05:27Z",
+  "closed_at": null,
+  "labels": [
+    "I-lang-radar",
+    "S-waiting-on-review",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 3407593599,
+      "author": "joshtriplett",
+      "created_at": "2025-10-15T17:44:36Z",
+      "updated_at": "2025-10-15T17:44:36Z",
+      "body": "We discussed this in today's @rust-lang/lang meeting. We felt like overuse of cfg with tuples *could* result in spaghetti, but since this is *already* possible with tuple values, and function arguments, we should make this possible for tuple *types* as well.\n\n@rfcbot merge"
+    },
+    {
+      "id": 3407593688,
+      "author": "rust-rfcbot",
+      "created_at": "2025-10-15T17:44:38Z",
+      "updated_at": "2026-10-07T10:04:52Z",
+      "body": "@joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nConcerns:\n\n* ~~specify-remaining-bits~~ resolved by https://github.com/rust-lang/rfcs/pull/3532#issuecomment-6035651558\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 4040985798,
+      "author": "tmandry",
+      "created_at": "2026-03-11T17:46:22Z",
+      "updated_at": "2026-03-11T17:46:22Z",
+      "body": "This makes the language more consistent, so let's ship it.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 4663480167,
+      "author": "nikomatsakis",
+      "created_at": "2026-06-09T19:53:41Z",
+      "updated_at": "2026-06-09T19:53:41Z",
+      "body": "This is obviously good. Sorry for taking so long to check my box and thanks for your persistence.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 4663487110,
+      "author": "rust-rfcbot",
+      "created_at": "2026-06-09T19:54:43Z",
+      "updated_at": "2026-06-09T19:54:43Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3532#issuecomment-3407593688). :bell:"
+    },
+    {
+      "id": 4667192843,
+      "author": "traviscross",
+      "created_at": "2026-06-10T06:24:49Z",
+      "updated_at": "2026-06-10T06:24:49Z",
+      "body": "Thanks @recatek for pushing this forward.  This makes sense to me.  I would, though, prefer to see the items raised by @ehuss in https://github.com/rust-lang/rfcs/pull/3532#discussion_r3383867307 addressed in the document ahead of FCP.\n\n@rfcbot reviewed\n@rfcbot concern specify-remaining-bits\n"
+    },
+    {
+      "id": 6035651558,
+      "author": "traviscross",
+      "created_at": "2026-10-07T10:04:45Z",
+      "updated_at": "2026-10-07T10:04:45Z",
+      "body": "Thanks for the ping.\n\n@rfcbot resolve specify-remaining-bits\n"
+    },
+    {
+      "id": 6035654246,
+      "author": "rust-rfcbot",
+      "created_at": "2026-10-07T10:04:55Z",
+      "updated_at": "2026-10-07T10:04:55Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3532#issuecomment-3407593688). :bell:"
+    },
+    {
+      "id": 6232622671,
+      "author": "rust-rfcbot",
+      "created_at": "2026-10-17T10:05:38Z",
+      "updated_at": "2026-10-17T10:05:38Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3532#issuecomment-3407593688), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

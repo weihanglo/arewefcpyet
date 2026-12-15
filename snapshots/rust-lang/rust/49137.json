@@ -1,0 +1,48 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 49137,
+  "title": "Tracking issue for std::num::NonZero* types",
+  "kind": "issue",
+  "state": "closed",
+  "author": "Centril",
+  "created_at": "2018-03-18T14:18:43Z",
+  "closed_at": "2018-06-09T01:33:02Z",
+  "labels": [
+    "B-RFC-implemented",
+    "C-tracking-issue",
+    "T-lang",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 385009314,
+      "author": "SimonSapin",
+      "created_at": "2018-04-27T15:41:19Z",
+      "updated_at": "2018-04-27T15:41:19Z",
+      "body": "While the current form of the API has been in Nightly for only a month, this functionality has existed for several years now. I’d like to stabilize:\n\n@rfcbot fcp merge\n\n\n----\n\n@nikomatsakis \n> Though what I truly want is `NonMaxU32`\n\nDo you feel that’s a reason *not* to stabilize what’s implemented today?\n\n-----\n\nNominating for the @rust-lang/lang team to discuss whether the memory layout of `Option<num::NonZeroU32>` should be a language guarantee like `Option<&T>`. (And `Option<ptr::NonNull<T>>` as well?)\n\n----\n\n@Centril \n> We should either end up with a generic type or with a clear explanation of why a generic type can't work or doesn't work well.\n\nI feel that this has been discuss at length in the RFC. What would you like to see here?"
+    },
+    {
+      "id": 385009322,
+      "author": "rfcbot",
+      "created_at": "2018-04-27T15:41:20Z",
+      "updated_at": "2018-05-02T17:32:04Z",
+      "body": "Team member @SimonSapin has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @Kimundi\n* [x] @SimonSapin\n* [x] @alexcrichton\n* [x] @aturon\n* [x] @dtolnay\n* [x] @sfackler\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 386058746,
+      "author": "rfcbot",
+      "created_at": "2018-05-02T17:34:47Z",
+      "updated_at": "2018-05-02T17:34:47Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/49137#issuecomment-385009322). :bell:"
+    },
+    {
+      "id": 388571056,
+      "author": "rfcbot",
+      "created_at": "2018-05-12T17:38:03Z",
+      "updated_at": "2018-05-12T17:38:03Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/49137#issuecomment-385009322), is now **complete**."
+    }
+  ]
+}

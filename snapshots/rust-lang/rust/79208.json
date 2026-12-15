@@ -1,0 +1,69 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 79208,
+  "title": "Stabilize `unsafe_op_in_unsafe_fn` lint",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "LeSeulArtichaut",
+  "created_at": "2020-11-19T17:47:46Z",
+  "closed_at": "2021-03-10T04:06:54Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "needs-fcp",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 772963757,
+      "author": "nikomatsakis",
+      "created_at": "2021-02-04T01:52:01Z",
+      "updated_at": "2021-02-04T01:52:01Z",
+      "body": "@rfcbot fcp merge\n\nPer our discussion on [2021-02-02](https://github.com/rust-lang/lang-team/blob/master/minutes/2021-02-02.md), we would like to move forward with stabilization for this lint. However, @LeSeulArtichaut, we would like to request a stabilization report giving a (brief) description of what the lint does, key test cases, what behavior is being stabilized, and any other interesting information that has come up since the RFC. This seems like a pretty straightforward case so I wouldn't expect it to be very long!"
+    },
+    {
+      "id": 772963764,
+      "author": "rfcbot",
+      "created_at": "2021-02-04T01:52:02Z",
+      "updated_at": "2021-02-15T20:30:56Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @cramertj\n* [ ] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @pnkfelix\n* [x] @scottmcm\n\nConcerns:\n\n* ~~needs-stabilization-report~~ resolved by https://github.com/rust-lang/rust/pull/79208#issuecomment-779434963\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 772963815,
+      "author": "nikomatsakis",
+      "created_at": "2021-02-04T01:52:10Z",
+      "updated_at": "2021-02-04T01:52:10Z",
+      "body": "@rfcbot concern needs-stabilization-report"
+    },
+    {
+      "id": 772993518,
+      "author": "scottmcm",
+      "created_at": "2021-02-04T03:09:47Z",
+      "updated_at": "2021-02-04T03:09:47Z",
+      "body": "@rfcbot reviewed\n\n(It's still not obvious to me whether this should ever become a hard error, but I'm definitely in favour of having the lint available.)"
+    },
+    {
+      "id": 779434963,
+      "author": "nikomatsakis",
+      "created_at": "2021-02-15T20:30:54Z",
+      "updated_at": "2021-02-15T20:30:54Z",
+      "body": "@rfcbot resolve needs-stabilization-report\n\nLooks good, @LeSeulArtichaut !"
+    },
+    {
+      "id": 779434981,
+      "author": "rfcbot",
+      "created_at": "2021-02-15T20:30:57Z",
+      "updated_at": "2021-02-15T20:30:57Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/79208#issuecomment-772963764). :bell:"
+    },
+    {
+      "id": 786186162,
+      "author": "rfcbot",
+      "created_at": "2021-02-25T20:34:48Z",
+      "updated_at": "2021-02-25T20:34:48Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/79208#issuecomment-772963764), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

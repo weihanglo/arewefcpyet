@@ -1,0 +1,56 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 116392,
+  "title": "Allow any `const` expression blocks in `thread_local!`",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "nvzqz",
+  "created_at": "2023-10-03T18:47:59Z",
+  "closed_at": "2024-01-22T20:49:17Z",
+  "labels": [
+    "A-macros",
+    "A-thread-locals",
+    "S-waiting-on-author",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "needs-fcp"
+  ],
+  "comments": [
+    {
+      "id": 1830009290,
+      "author": "m-ou-se",
+      "created_at": "2023-11-28T14:54:15Z",
+      "updated_at": "2023-11-28T14:54:15Z",
+      "body": "@rfcbot merge\n\nSummary:\n\n```rust\n// Allowed today:\nthread_local! {\n    pub static A: Cell<u32> = const { Cell::new(value) };\n}\n\n// Disallowed today, but allowed after this PR:\nthread_local! {\n    pub static B: Cell<u32> = const {\n        let value = 1;\n        Cell::new(value)\n    };\n}\n```"
+    },
+    {
+      "id": 1830009434,
+      "author": "rfcbot",
+      "created_at": "2023-11-28T14:54:20Z",
+      "updated_at": "2023-11-29T02:28:44Z",
+      "body": "Team member @m-ou-se has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [x] @m-ou-se\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1830067368,
+      "author": "rfcbot",
+      "created_at": "2023-11-28T15:23:57Z",
+      "updated_at": "2023-11-28T15:23:57Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/116392#issuecomment-1830009434). :bell:"
+    },
+    {
+      "id": 1831111258,
+      "author": "dtolnay",
+      "created_at": "2023-11-29T02:25:46Z",
+      "updated_at": "2023-11-29T02:25:46Z",
+      "body": "LGTM.\n\nI hope this won't have an unexpected interaction with `const_closures` (https://github.com/rust-lang/rust/issues/106003). But this is clearly worth doing anyway.\n\n```rust\n#![allow(incomplete_features)]\n#![feature(const_closures)]\n#![feature(type_alias_impl_trait)]\n\ntype Closure = impl Fn();\n\nthread_local! {\n    pub static X: Closure = const || {};\n}\n```\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 1847368325,
+      "author": "rfcbot",
+      "created_at": "2023-12-08T15:24:02Z",
+      "updated_at": "2023-12-08T15:24:02Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/116392#issuecomment-1830009434), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

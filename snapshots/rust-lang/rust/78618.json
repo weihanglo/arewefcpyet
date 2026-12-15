@@ -1,0 +1,64 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 78618,
+  "title": "Add IEEE 754 compliant fmt/parse of -0, infinity, NaN",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "workingjubilee",
+  "created_at": "2020-11-01T01:00:17Z",
+  "closed_at": "2021-03-27T13:25:21Z",
+  "labels": [
+    "A-floating-point",
+    "A-fmt",
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 798788321,
+      "author": "joshtriplett",
+      "created_at": "2021-03-13T21:27:25Z",
+      "updated_at": "2021-03-13T21:27:25Z",
+      "body": "We discussed this in the @rust-lang/libs meeting this week. We had consensus that changing floating-point printing to print the negative sign on -0 seems reasonable. We don't expect that to cause a problem in practice.\n\nI'm going to go ahead and start a libs FCP. Please go ahead and update the PR to apply without conflicts.\n\n@rfcbot merge"
+    },
+    {
+      "id": 798788323,
+      "author": "rfcbot",
+      "created_at": "2021-03-13T21:27:26Z",
+      "updated_at": "2021-03-14T04:17:51Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @BurntSushi\n* [x] @KodrAus\n* [x] @dtolnay\n* [x] @joshtriplett\n* [ ] @m-ou-se\n* [x] @sfackler\n\nConcerns:\n\n* ~~case insensitivity~~ resolved by https://github.com/rust-lang/rust/pull/78618#issuecomment-798830156\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 798797254,
+      "author": "dtolnay",
+      "created_at": "2021-03-13T22:44:29Z",
+      "updated_at": "2021-03-13T22:44:29Z",
+      "body": "One thing I don't see called out in the discussion above or any of the linked issues is the case lenient parsing in this PR, e.g. `\"inF\".parse::<f64>()` -- before: `Err(ParseFloatError { kind: Invalid })`, after: `Ok(inf)`. Is there a reference that justifies that behavior change?\n\n@rfcbot concern case insensitivity"
+    },
+    {
+      "id": 798830156,
+      "author": "dtolnay",
+      "created_at": "2021-03-14T04:17:49Z",
+      "updated_at": "2021-03-14T04:17:49Z",
+      "body": "Thanks, that seems quite clear.\n@rfcbot resolve case insensitivity\n@rfcbot reviewed"
+    },
+    {
+      "id": 798830159,
+      "author": "rfcbot",
+      "created_at": "2021-03-14T04:17:52Z",
+      "updated_at": "2021-03-14T04:17:52Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/78618#issuecomment-798788323). :bell:"
+    },
+    {
+      "id": 805478679,
+      "author": "rfcbot",
+      "created_at": "2021-03-24T04:27:22Z",
+      "updated_at": "2021-03-24T04:27:22Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/78618#issuecomment-798788323), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

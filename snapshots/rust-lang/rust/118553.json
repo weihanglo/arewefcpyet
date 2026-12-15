@@ -1,0 +1,71 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 118553,
+  "title": "error on incorrect implied bounds in wfcheck except for Bevy dependents",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "jackh726",
+  "created_at": "2023-12-02T23:51:38Z",
+  "closed_at": "2024-01-18T16:38:33Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "S-waiting-on-fcp",
+    "T-types",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "perf-regression",
+    "perf-regression-triaged"
+  ],
+  "comments": [
+    {
+      "id": 1851173625,
+      "author": "jackh726",
+      "created_at": "2023-12-12T01:47:48Z",
+      "updated_at": "2023-12-12T01:47:48Z",
+      "body": "Okay, let's FCP this. See the [above comment](https://github.com/rust-lang/rust/pull/118553#issuecomment-1848851335) for details, but this PR results in breakage of `actix-mqtt-client-0.5.0` and `sod`. Bevy is special-cased via a simple check for `ParamSet<...>` or `&{mut} ParamSet<...>` types.\n\nI've removed the lint from this PR - I think the remaining breakage is small enough to not warrant it.\n\n@rfcbot merge"
+    },
+    {
+      "id": 1851173675,
+      "author": "rfcbot",
+      "created_at": "2023-12-12T01:47:50Z",
+      "updated_at": "2024-01-02T14:51:25Z",
+      "body": "Team member @jackh726 has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @BoxyUwU\n* [ ] @aliemjay\n* [x] @compiler-errors\n* [x] @jackh726\n* [x] @lcnr\n* [ ] @nikomatsakis\n* [x] @oli-obk\n* [x] @spastorino\n\nConcerns:\n\n* ~~we should open PRs fixing the affected crates before merging this~~ resolved by https://github.com/rust-lang/rust/pull/118553#issuecomment-1853395082\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1851909447,
+      "author": "lcnr",
+      "created_at": "2023-12-12T12:06:06Z",
+      "updated_at": "2023-12-12T12:06:06Z",
+      "body": "@rfcbot reviewed\n\n@rfcbot concern we should open PRs fixing the affected crates before merging this"
+    },
+    {
+      "id": 1852026679,
+      "author": "spastorino",
+      "created_at": "2023-12-12T13:22:51Z",
+      "updated_at": "2023-12-12T13:22:51Z",
+      "body": "> @rfcbot reviewed\n> \n> @rfcbot concern we should open PRs fixing the affected crates before merging this\n\nBTW, after fixing and having a new version of Bevy released, couldn't we also make the compiler emit a warning in the Bevy asking to upgrade to the fixed Bevy crate?. By doing that would be simpler to remove the special casing at some point."
+    },
+    {
+      "id": 1853395082,
+      "author": "lcnr",
+      "created_at": "2023-12-13T07:28:01Z",
+      "updated_at": "2023-12-13T07:28:01Z",
+      "body": "@rfcbot resolve we should open PRs fixing the affected crates before merging this"
+    },
+    {
+      "id": 1874124381,
+      "author": "rfcbot",
+      "created_at": "2024-01-02T14:52:09Z",
+      "updated_at": "2024-01-02T14:52:09Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/118553#issuecomment-1851173675). :bell:"
+    },
+    {
+      "id": 1889438126,
+      "author": "rfcbot",
+      "created_at": "2024-01-12T14:58:55Z",
+      "updated_at": "2024-01-12T14:58:55Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/118553#issuecomment-1851173675), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

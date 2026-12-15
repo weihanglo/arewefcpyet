@@ -1,0 +1,47 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 88040,
+  "title": "BTree: remove Ord bound from new",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "nbdd0121",
+  "created_at": "2021-08-15T00:50:18Z",
+  "closed_at": "2021-09-01T11:47:23Z",
+  "labels": [
+    "A-collections",
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 899056376,
+      "author": "dtolnay",
+      "created_at": "2021-08-15T14:07:34Z",
+      "updated_at": "2021-08-15T14:07:34Z",
+      "body": "@rfcbot fcp merge\n\nhttps://github.com/rust-lang/rust/pull/88040#issuecomment-899038071 is persuasive as far as the Ord impl which exists during `new` being totally useless at any point after `new` has returned, so I am on board with this."
+    },
+    {
+      "id": 899056379,
+      "author": "rfcbot",
+      "created_at": "2021-08-15T14:07:35Z",
+      "updated_at": "2021-08-28T14:56:28Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [x] @m-ou-se\n* [x] @yaahc\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 901112767,
+      "author": "rfcbot",
+      "created_at": "2021-08-18T13:24:15Z",
+      "updated_at": "2021-08-18T13:24:15Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/88040#issuecomment-899056379). :bell:"
+    },
+    {
+      "id": 907626252,
+      "author": "rfcbot",
+      "created_at": "2021-08-28T13:26:29Z",
+      "updated_at": "2021-08-28T13:26:29Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/88040#issuecomment-899056379), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

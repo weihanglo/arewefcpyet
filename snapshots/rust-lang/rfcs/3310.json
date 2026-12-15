@@ -1,0 +1,46 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 3310,
+  "title": "Add a general mechanism of setting RUSTFLAGS in Cargo for the root crate only",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "ridwanabdillahi",
+  "created_at": "2022-09-02T20:09:17Z",
+  "closed_at": "2024-06-28T14:50:41Z",
+  "labels": [
+    "T-cargo",
+    "finished-final-comment-period",
+    "postponed",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 2161079084,
+      "author": "epage",
+      "created_at": "2024-06-11T15:41:32Z",
+      "updated_at": "2024-06-11T15:41:32Z",
+      "body": "@rfcbot fcp postpone\n\nBased on our discussion in today's Cargo team meeting, I'm proposed we postpone this RFC until someone can pick it up and drive it to completion.\n\nIn particular, areas that need addressing\n- Naming\n- Which build units this gets applied to\n- Documenting this within the general precedence of RUSTFLAGS\n- Documenting how this interacts with `cargo rustc` and the relationship between this flag and that command\n- More clearly specifying the CLI flag and the trade offs for that design\n  - e.g. why value terminator over a `shlex::join`ed string or other designs\n  - Can you repeat the flag?\n\nThis runs into a bit of the same problem as [`--artifact-dir`](https://github.com/rust-lang/cargo/issues/6790) in trying to guess users intent.  This is less of an issue with `profile.rustflags` and at one point in the conversation, there was interest in stabilizing `profile-rustflags` first to see how much of a use case is left.  However, one blocker for `profile-rustflags` is we are uncomfortable putting rustflags in `Cargo.toml`, wanting to leave that to the CLI and `.cargo/config.toml`.\n\nThere is some debate over whether a CLI flag or a config is better for this.  The CLI flag might be easier to design.  In the past though, [there has been concern over the growth of Cargo's CLI and how that makes it less approachable](https://github.com/rust-lang/cargo/issues/6100)."
+    },
+    {
+      "id": 2161079156,
+      "author": "rfcbot",
+      "created_at": "2024-06-11T15:41:35Z",
+      "updated_at": "2024-06-18T14:50:07Z",
+      "body": "Team member @epage has proposed to postpone this. The next step is review by the rest of the tagged team members:\n\n* [x] @Eh2406\n* [ ] @Muscraft\n* [ ] @arlosi\n* [x] @ehuss\n* [x] @epage\n* [x] @joshtriplett\n* [x] @weihanglo\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2176299379,
+      "author": "rfcbot",
+      "created_at": "2024-06-18T14:50:12Z",
+      "updated_at": "2024-06-18T14:50:12Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3310#issuecomment--2133888140). :bell:"
+    },
+    {
+      "id": 2197113925,
+      "author": "rfcbot",
+      "created_at": "2024-06-28T14:50:40Z",
+      "updated_at": "2024-06-28T14:50:40Z",
+      "body": "The final comment period, with a disposition to **postpone**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3310#issuecomment--2133888140), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis is now postponed."
+    }
+  ]
+}

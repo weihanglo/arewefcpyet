@@ -1,0 +1,45 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 73077,
+  "title": "Stabilize Option::expect_none(msg) and Option::unwrap_none()",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "aeubanks",
+  "created_at": "2020-06-06T22:15:06Z",
+  "closed_at": "2020-07-15T05:24:22Z",
+  "labels": [
+    "T-libs-api",
+    "needs-fcp",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 640362173,
+      "author": "dtolnay",
+      "created_at": "2020-06-08T04:39:10Z",
+      "updated_at": "2020-06-08T04:39:10Z",
+      "body": "@rust-lang/libs:\n@rfcbot fcp merge\n\n```rust\nimpl<T: Debug> Option<T> {\n    pub fn expect_none(self, msg: &str);\n    pub fn unwrap_none(self);\n}\n```\n\nThe unwrap_none panic looks like:\n\n```console\nthread 'main' panicked at 'called `Option::unwrap_none()` on a `Some` value: 100', src/main.rs:9:5\n```\n\nThe expect_none panic in the case of e.g. `Some(100).expect_none(\"msg msg\")` looks like:\n\n```console\nthread 'main' panicked at 'msg msg: 100', src/main.rs:9:5\n```\n\nThat formatting matches what [Result::expect](https://doc.rust-lang.org/std/result/enum.Result.html#method.expect) and [Result::expect_err](https://doc.rust-lang.org/std/result/enum.Result.html#method.expect_err) do with the user's message i.e. `format!(\"{}: {:?}\", msg, unexpected_value)`.\n\nThe naming of unwrap_none isn't 100% ideal because None isn't exactly \"a wrapped `()`\", but it's probably the choice here."
+    },
+    {
+      "id": 640362177,
+      "author": "rfcbot",
+      "created_at": "2020-06-08T04:39:11Z",
+      "updated_at": "2020-06-18T16:10:56Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @SimonSapin\n* [x] @dtolnay\n* [x] @sfackler\n* [ ] @withoutboats\n\nConcerns:\n\n* &self (https://github.com/rust-lang/rust/pull/73077#issuecomment-640966227)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 640965299,
+      "author": "rfcbot",
+      "created_at": "2020-06-09T00:58:57Z",
+      "updated_at": "2020-06-09T00:58:57Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/73077#issuecomment-640362177). :bell:"
+    },
+    {
+      "id": 640966227,
+      "author": "dtolnay",
+      "created_at": "2020-06-09T01:02:11Z",
+      "updated_at": "2020-06-09T01:02:11Z",
+      "body": "Registering the previous two comments for a bit more discussion.\n@rfcbot concern &self"
+    }
+  ]
+}

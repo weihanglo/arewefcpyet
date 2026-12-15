@@ -1,0 +1,54 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 69201,
+  "title": "Permit attributes on 'if' expressions",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "Aaron1011",
+  "created_at": "2020-02-16T00:08:51Z",
+  "closed_at": "2020-03-09T15:17:31Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 586911026,
+      "author": "Centril",
+      "created_at": "2020-02-17T10:00:46Z",
+      "updated_at": "2020-02-17T10:00:46Z",
+      "body": "From https://github.com/rust-lang/rust/pull/68658#issuecomment-585977456:\n\n> We discussed this in today's language team meeting (2020-02-13).\n>\n> Those present, in particular myself and @joshtriplett, felt that of the options available (1. keep the status quo, 2. accept only syntactically, 3. accept semantically also), that the 3rd option would be the simplest, and least complex approach.\n>\n> Specifically, we would like to allow `#[attr]` on `if` both syntactically (in the parser) and semantically (expansion / conditional compilation, subject to existing feature gates for `stmt_expr_attributes`, e.g. `#[allow()] match 0 { _ => {} };` (ungated) vs. `let _ = #[allow()] match 0 { _ => {} };` (gated)).\n>\n> In reaching this conclusion, we did consult [RFC 16](https://github.com/rust-lang/rfcs/blob/master/text/0016-more-attributes.md#if) regarding attributes on `if` expressions. We noted in particular that neither of `else #[cfg(not(bar))] if cond2` or `else #[cfg(not(baz))] {`. Moreover, as @petrochenkov notes in https://github.com/rust-lang/rust/pull/68658#issuecomment-581074552:\n>\n>> It's pretty established now that macros and attributes work with expressions/statements and not arbitrary syntactic fragments, so the choice in favor of the alternative 2 from https://github.com/rust-lang/rfcs/blob/master/text/0016-more-attributes.md#if is unlikely.\n> \n> We also noted that while many users interpret code in a linear / textual fashion as opposed to as a tree-like structure, we still believe that the semantics of e.g. `#[allow(...)] if ...` is something that can be learned as necessary.\n\nBased on this, let's:\n\n@rfcbot merge"
+    },
+    {
+      "id": 586911034,
+      "author": "rfcbot",
+      "created_at": "2020-02-17T10:00:47Z",
+      "updated_at": "2020-02-27T20:30:12Z",
+      "body": "Team member @Centril has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Centril\n* [ ] @cramertj\n* [x] @eddyb\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 592162059,
+      "author": "scottmcm",
+      "created_at": "2020-02-27T20:30:09Z",
+      "updated_at": "2020-02-27T20:30:09Z",
+      "body": "@rfcbot reviewed\n\nI don't have a complaint about this situation in particular, but do wonder about philosophy around attributes here.  @Centril mentioned in the meeting that it's expressions in certain context that can allow attributes; I'd like a page in the reference or something about _why_ particular things can or cannot have attributes.  For example, the following currently doesn't work:\n```rust\nlet x = #[cfg(true)] 4 #[cfg(not(true))] 5;\n```\nBut in some sense there isn't a reason that it _couldn't be made to work_, since either way is a valid expression for the RHS of the binding.\n\nSo I'd just like a definition somewhere about why it's the right thing to do on an `if` expression, but not on a literal expression.  (Sorry if it already exists somewhere, but I didn't see an answer in the OP, in the RFC proposal comment, or in skimming the thread.)"
+    },
+    {
+      "id": 592162090,
+      "author": "rfcbot",
+      "created_at": "2020-02-27T20:30:13Z",
+      "updated_at": "2020-02-27T20:30:13Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/69201#issuecomment-586911034). :bell:"
+    },
+    {
+      "id": 596249195,
+      "author": "rfcbot",
+      "created_at": "2020-03-08T20:32:30Z",
+      "updated_at": "2020-03-08T20:32:30Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/69201#issuecomment-586911034), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

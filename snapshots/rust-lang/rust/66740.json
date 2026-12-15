@@ -1,0 +1,70 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 66740,
+  "title": "Stabilize the `#[alloc_error_handler]` attribute (for no_std + liballoc)",
+  "kind": "issue",
+  "state": "closed",
+  "author": "SimonSapin",
+  "created_at": "2019-11-25T14:30:55Z",
+  "closed_at": "2020-07-29T19:14:27Z",
+  "labels": [
+    "A-allocators",
+    "B-unstable",
+    "T-lang",
+    "T-libs-api",
+    "WG-embedded",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 558182944,
+      "author": "SimonSapin",
+      "created_at": "2019-11-25T14:35:34Z",
+      "updated_at": "2019-11-25T14:35:34Z",
+      "body": "Proposing FCP to stabilize, is described above:\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 558182950,
+      "author": "rfcbot",
+      "created_at": "2019-11-25T14:35:35Z",
+      "updated_at": "2020-04-30T19:08:49Z",
+      "body": "Team member @SimonSapin has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @Centril\n* [x] @Kimundi\n* [x] @KodrAus\n* [x] @SimonSapin\n* [ ] @alexcrichton\n* [x] @cramertj\n* [x] @dtolnay\n* [x] @eddyb\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n* [x] @sfackler\n* [x] @withoutboats\n\nConcerns:\n\n* ~~what if default~~ resolved by https://github.com/rust-lang/rust/issues/66740#issuecomment-579284494\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 558183530,
+      "author": "SimonSapin",
+      "created_at": "2019-11-25T14:36:58Z",
+      "updated_at": "2019-11-25T14:40:53Z",
+      "body": "> Instead of stabilizing a way to fulfil the requirement to define a handler, another way to unlock the `no_std` + `liballoc` on Stable use case could be [to remove that requirement: when no handler is defined, the compiler could inject a default handler that panics](https://github.com/rust-lang/rust/issues/66741)\n\nIf that default handler is accepted, should we *not* stabilize this attribute and wait for a more general \"global things\" mechanism?\n\n@rfcbot fcp what if default"
+    },
+    {
+      "id": 558185025,
+      "author": "SimonSapin",
+      "created_at": "2019-11-25T14:40:25Z",
+      "updated_at": "2019-11-25T14:40:25Z",
+      "body": "@rfcbot concern what if default"
+    },
+    {
+      "id": 579284494,
+      "author": "SimonSapin",
+      "created_at": "2020-01-28T14:56:09Z",
+      "updated_at": "2020-01-28T14:56:09Z",
+      "body": "@withoutboats Do you feel this idea is a reason *not* to stabilize the existing `#[alloc_error_handler]` as-is, as proposed by this thread?\n\n----\n\n> If that default handler is accepted, should we not stabilize this attribute and wait for a more general \"global things\" mechanism?\n\nNo comment in this direction so far, so I’m gonna\n\n@rfcbot resolve what if default\n\n----\n\nThis pFCP seems close to consensus, ping @Centril @alexcrichton @joshtriplett @pnkfelix @scottmcm for checkboxes in https://github.com/rust-lang/rust/issues/66740#issuecomment-558182950"
+    },
+    {
+      "id": 616622045,
+      "author": "rfcbot",
+      "created_at": "2020-04-20T15:19:30Z",
+      "updated_at": "2020-04-20T15:19:30Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/66740#issuecomment-558182950). :bell:"
+    },
+    {
+      "id": 621930700,
+      "author": "rfcbot",
+      "created_at": "2020-04-30T15:35:13Z",
+      "updated_at": "2020-04-30T15:35:13Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/66740#issuecomment-558182950), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "repo": "rust-lang/compiler-team",
+  "number": 772,
+  "title": "`--hint-msrv=version` option so the compiler can take MSRV into account when linting",
+  "kind": "issue",
+  "state": "closed",
+  "author": "joshtriplett",
+  "created_at": "2024-08-14T18:03:24Z",
+  "closed_at": "2024-09-16T11:04:50Z",
+  "labels": [
+    "T-compiler",
+    "major-change",
+    "major-change-accepted"
+  ],
+  "comments": [
+    {
+      "id": 2305940574,
+      "author": "estebank",
+      "created_at": "2024-08-23T00:03:51Z",
+      "updated_at": "2024-08-23T00:03:51Z",
+      "body": "> If however, you are proposing a new public-facing feature, such as a -C flag, then full team check-off is required.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 2305940614,
+      "author": "rfcbot",
+      "created_at": "2024-08-23T00:03:53Z",
+      "updated_at": "2024-08-28T16:08:15Z",
+      "body": "Team member @estebank has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Aaron1011\n* [ ] @cjgillot\n* [ ] @compiler-errors\n* [ ] @davidtwco\n* [x] @eddyb\n* [x] @estebank\n* [ ] @jackh726\n* [ ] @lcnr\n* [ ] @matthewjasper\n* [ ] @michaelwoerister\n* [ ] @nagisa\n* [ ] @oli-obk\n* [ ] @petrochenkov\n* [ ] @pnkfelix\n* [ ] @wesleywiser\n\nConcerns:\n\n* ~~design-needs-fleshing-out~~ resolved by https://github.com/rust-lang/compiler-team/issues/772#issuecomment--1979209605\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2305962494,
+      "author": "compiler-errors",
+      "created_at": "2024-08-23T00:28:57Z",
+      "updated_at": "2024-08-23T00:28:57Z",
+      "body": "@rfcbot concern design-needs-fleshing-out"
+    },
+    {
+      "id": 2315757691,
+      "author": "compiler-errors",
+      "created_at": "2024-08-28T16:08:10Z",
+      "updated_at": "2024-08-28T16:08:10Z",
+      "body": "We decided in the lang team meeting that this should:\n1. The flag should be called `--hint-msrv=` or something similar that makes it clear that this is *informational*.\n2. Not be load-bearing -- this should not affect inference, trait solving, etc. without a full proposal, and I believe that full proposal should be RFC'd. This effectively limits the behavior today to best-effort linting, but we could come up with. \n3. The documentation should note that this is best-effort only, and that the only *complete* way to ensure MSRV is by downloading the right compiler version and testing it there. This will happen whenever we actually add the flag.\n\nFor now, let's not discuss more radical extensions of this feature like affecting inference, trait solving, or having any sort of guarantee for correctness.\n\n@rfcbot resolve design-needs-fleshing-out"
+    },
+    {
+      "id": 2315758364,
+      "author": "compiler-errors",
+      "created_at": "2024-08-28T16:08:33Z",
+      "updated_at": "2024-08-28T16:08:33Z",
+      "body": "That being said, this doesn't need to be fcp'd until stabilization. It should be gated behind `-Zunstable-options`.\n\n@rfcbot cancel"
+    },
+    {
+      "id": 2315758433,
+      "author": "rfcbot",
+      "created_at": "2024-08-28T16:08:36Z",
+      "updated_at": "2024-08-28T16:08:36Z",
+      "body": "@compiler-errors proposal cancelled."
+    }
+  ]
+}

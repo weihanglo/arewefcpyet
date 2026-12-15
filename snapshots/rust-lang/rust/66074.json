@@ -1,0 +1,45 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 66074,
+  "title": "[mir-opt] Turn on the `ConstProp` pass by default",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "wesleywiser",
+  "created_at": "2019-11-04T03:17:24Z",
+  "closed_at": "2019-11-19T07:50:20Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-compiler",
+    "merged-by-bors"
+  ],
+  "comments": [
+    {
+      "id": 550274867,
+      "author": "oli-obk",
+      "created_at": "2019-11-06T11:47:36Z",
+      "updated_at": "2019-11-06T11:47:36Z",
+      "body": "@rfcbot poll I think we should turn on constant propagation unconditionally (so in release mode and additionally in debug mode) since it reduces the work that llvm has to do quite a bit. Right now there is no real degradation of the debugging experience, since the worst that happens to users is that `2 + 2` shows up as `4` in the assembly and the debug info is still completely available, since it is attached to the temporary holding the `4` (or the result of `2 + 2` before this PR).\n\nIn the future we may const prop function calls to `const fn`s, if that is deemed overkill for debug mode, we can always add an additional check that prevents function calls from being propagated in debug mode.\n\nConstant propagation does not propagate over user defined variables, only expressions (so MIR temporaries) are const propagated. This may change in the future, but we can reopen the debug info degradation question then."
+    },
+    {
+      "id": 550274874,
+      "author": "rfcbot",
+      "created_at": "2019-11-06T11:47:36Z",
+      "updated_at": "2019-11-11T18:06:24Z",
+      "body": "Team member @oli-obk has asked teams: T-compiler, for consensus on: \n > I think we should turn on constant propagation unconditionally (so in release mode and additionally in debug mode) since it reduces the work that llvm has to do quite a bit. Right now there is no real degradation of the debugging experience, since the worst that happens to users is that `2 + 2` shows up as `4` in the assembly and the debug info is still completely available, since it is attached to the temporary holding the `4` (or the result of `2 + 2` before this PR).\n\n* [x] @Zoxc\n* [x] @cramertj\n* [x] @eddyb\n* [x] @estebank\n* [x] @michaelwoerister\n* [ ] @nagisa\n* [x] @nikomatsakis\n* [x] @oli-obk\n* [ ] @petrochenkov\n* [x] @pnkfelix\n* [x] @varkor\n"
+    },
+    {
+      "id": 551119042,
+      "author": "nikomatsakis",
+      "created_at": "2019-11-07T15:07:37Z",
+      "updated_at": "2019-11-07T15:07:37Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 551518325,
+      "author": "varkor",
+      "created_at": "2019-11-08T10:16:14Z",
+      "updated_at": "2019-11-08T10:16:14Z",
+      "body": "@rfcbot reviewed"
+    }
+  ]
+}

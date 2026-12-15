@@ -1,0 +1,130 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 111738,
+  "title": "Uplift `clippy::option_env_unwrap` lint",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "Urgau",
+  "created_at": "2023-05-18T19:50:09Z",
+  "closed_at": "2023-07-21T19:10:07Z",
+  "labels": [
+    "S-waiting-on-review",
+    "T-lang",
+    "disposition-close",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1559993864,
+      "author": "nikomatsakis",
+      "created_at": "2023-05-23T19:12:23Z",
+      "updated_at": "2023-05-23T19:12:23Z",
+      "body": "@rfcbot fcp close\n\nWe discussed this in the lang-team meeting and felt it did not meet the rustc bar of preventing bugs or helping to shape ecosystem wide consistency (like naming conventions). \n\nWe *would* be interested in some kind of \"custom lint\" mechanism. Ideally this would be a pattern-matching scheme that would ecosystem crates provide this sort of lint. A more limited thing might be something like `#[must_use]` (e.g., `#[prefer_on_unwrap(\"env!\")]`, but some members of the team were skeptical of such a narrow purpose attribute. Regardless that would be a separate proposal that would ultimately require an RFC.\n\nThe motivation here is that we think \"usage lints\" like this add value, but to do so, you need an awful lot of them, and we think the best way to get that is to let people add them themselves. Otherwise, clippy is a better home."
+    },
+    {
+      "id": 1559993891,
+      "author": "rfcbot",
+      "created_at": "2023-05-23T19:12:24Z",
+      "updated_at": "2023-05-25T17:14:40Z",
+      "body": "Team member @nikomatsakis has proposed to close this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Aaron1011\n* [ ] @Amanieu\n* [ ] @cjgillot\n* [ ] @compiler-errors\n* [ ] @cuviper\n* [ ] @davidtwco\n* [ ] @eddyb\n* [ ] @estebank\n* [ ] @joshtriplett\n* [ ] @lcnr\n* [ ] @m-ou-se\n* [ ] @matthewjasper\n* [ ] @michaelwoerister\n* [ ] @nagisa\n* [x] @nikomatsakis\n* [ ] @oli-obk\n* [ ] @petrochenkov\n* [ ] @pnkfelix\n* [ ] @the8472\n* [ ] @wesleywiser\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1559994231,
+      "author": "nikomatsakis",
+      "created_at": "2023-05-23T19:12:46Z",
+      "updated_at": "2023-05-23T19:12:46Z",
+      "body": "@rfcbot fcp cancel\n\n@rustbot labels +T-lang -T-compiler "
+    },
+    {
+      "id": 1559994261,
+      "author": "rfcbot",
+      "created_at": "2023-05-23T19:12:48Z",
+      "updated_at": "2023-05-23T19:12:48Z",
+      "body": "@nikomatsakis proposal cancelled."
+    },
+    {
+      "id": 1559994585,
+      "author": "nikomatsakis",
+      "created_at": "2023-05-23T19:13:06Z",
+      "updated_at": "2023-05-23T19:13:06Z",
+      "body": "@rfcbot fcp close\n\nWe discussed this in the lang-team meeting and felt it did not meet the rustc bar of preventing bugs or helping to shape ecosystem wide consistency (like naming conventions).\n\nWe would be interested in some kind of \"custom lint\" mechanism. Ideally this would be a pattern-matching scheme that would ecosystem crates provide this sort of lint. A more limited thing might be something like #[must_use] (e.g., #[prefer_on_unwrap(\"env!\")], but some members of the team were skeptical of such a narrow purpose attribute. Regardless that would be a separate proposal that would ultimately require an RFC.\n\nThe motivation here is that we think \"usage lints\" like this add value, but to do so, you need an awful lot of them, and we think the best way to get that is to let people add them themselves. Otherwise, clippy is a better home."
+    },
+    {
+      "id": 1559994605,
+      "author": "rfcbot",
+      "created_at": "2023-05-23T19:13:07Z",
+      "updated_at": "2023-06-27T18:58:25Z",
+      "body": "Team member @nikomatsakis has proposed to close this. The next step is review by the rest of the tagged team members:\n\n* [ ] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @pnkfelix\n* [x] @scottmcm\n* [x] @tmandry\n\nConcerns:\n\n* move-errors-left (https://github.com/rust-lang/rust/pull/111738#issuecomment-1564194388)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1560002408,
+      "author": "scottmcm",
+      "created_at": "2023-05-23T19:20:02Z",
+      "updated_at": "2023-05-23T19:20:38Z",
+      "body": "Agreed that \"you could write this in a better way\" lints -- particularly about specific *functions* rather than language constructs -- are a better fit for a more stylistically inclined tool (like clippy!) rather than natively in rustc itself.\n\n@rfcbot reviewed\n\nClippy has lots of helpful lints about specific things that I don't think I'd want to bring into rustc.  My go-to example is `.step_by(0)`, which will always panic, so clippy helpfully warns about it.  But the set of such things is essentially never-ending, and thus I'd much rather see them move to some general feature that libraries (including the standard library!) use to get those warnings, rather than needing to manually write out the thir-matching code for all of them.  And ideally that would let r-a pick them up too!"
+    },
+    {
+      "id": 1564194388,
+      "author": "nikomatsakis",
+      "created_at": "2023-05-26T10:43:43Z",
+      "updated_at": "2023-05-26T10:43:43Z",
+      "body": "@rustbot label +I-lang-nominated\n\n@rfcbot concern move-errors-left\n\n@Urgau that's an interesting point, we didn't discuss that aspect in our meeting. I'm going to flag a concern until we have time to talk it over. \n\n\n\n"
+    },
+    {
+      "id": 1610057896,
+      "author": "joshtriplett",
+      "created_at": "2023-06-27T18:58:52Z",
+      "updated_at": "2023-06-27T18:58:52Z",
+      "body": "Given that @nikomatsakis originally started the FCP to close, with the motivation \"did not meet the rustc bar of preventing bugs\", and given the point @Urgau made and @nikomatsakis supported that this is in fact catching something that's almost always a bug, I'm going to cancel the FCP to close, and start an FCP to merge to see if we have consensus in that direction.\n\n(Eagerly awaiting the rustbot or rfcbot functionality for tracking statuses by person and not predisposing in one direction or the other.)\n\n@rfcbot cancel\n@rfcbot merge"
+    },
+    {
+      "id": 1610057957,
+      "author": "rfcbot",
+      "created_at": "2023-06-27T18:58:54Z",
+      "updated_at": "2023-06-27T18:58:54Z",
+      "body": "@joshtriplett proposal cancelled."
+    },
+    {
+      "id": 1610058029,
+      "author": "rfcbot",
+      "created_at": "2023-06-27T18:58:57Z",
+      "updated_at": "2023-06-27T18:59:06Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [ ] @pnkfelix\n* [ ] @scottmcm\n* [x] @tmandry\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1631363645,
+      "author": "joshtriplett",
+      "created_at": "2023-07-11T19:04:02Z",
+      "updated_at": "2023-07-11T19:04:02Z",
+      "body": "Based on discussion in today's lang meeting, we reluctantly agreed that since this *does* have the potential for false positives it probably shouldn't be a rustc lint.\n\n@rfcbot cancel\n@rfcbot close"
+    },
+    {
+      "id": 1631363685,
+      "author": "rfcbot",
+      "created_at": "2023-07-11T19:04:04Z",
+      "updated_at": "2023-07-11T19:04:04Z",
+      "body": "@joshtriplett proposal cancelled."
+    },
+    {
+      "id": 1631363741,
+      "author": "rfcbot",
+      "created_at": "2023-07-11T19:04:07Z",
+      "updated_at": "2023-07-11T19:04:23Z",
+      "body": "Team member @joshtriplett has proposed to close this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [ ] @pnkfelix\n* [x] @scottmcm\n* [x] @tmandry\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1631365491,
+      "author": "rfcbot",
+      "created_at": "2023-07-11T19:05:12Z",
+      "updated_at": "2023-07-11T19:05:12Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/111738#issuecomment-1631363741). :bell:"
+    },
+    {
+      "id": 1646132723,
+      "author": "rfcbot",
+      "created_at": "2023-07-21T19:06:46Z",
+      "updated_at": "2023-07-21T19:06:46Z",
+      "body": "The final comment period, with a disposition to **close**, as per the [review above](https://github.com/rust-lang/rust/pull/111738#issuecomment-1631363741), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

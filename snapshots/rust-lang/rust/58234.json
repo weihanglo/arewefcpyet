@@ -1,0 +1,54 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 58234,
+  "title": "Tracking issue for PathBuf capacity methods",
+  "kind": "issue",
+  "state": "closed",
+  "author": "Mark-Simulacrum",
+  "created_at": "2019-02-06T16:45:08Z",
+  "closed_at": "2020-04-20T22:16:21Z",
+  "labels": [
+    "B-unstable",
+    "C-tracking-issue",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 611227171,
+      "author": "Amanieu",
+      "created_at": "2020-04-08T22:29:02Z",
+      "updated_at": "2020-04-08T22:29:02Z",
+      "body": "@rfcbot merge"
+    },
+    {
+      "id": 611227184,
+      "author": "rfcbot",
+      "created_at": "2020-04-08T22:29:05Z",
+      "updated_at": "2020-04-09T05:55:19Z",
+      "body": "Team member @Amanieu has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @KodrAus\n* [x] @SimonSapin\n* [x] @dtolnay\n* [x] @sfackler\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 611237146,
+      "author": "dtolnay",
+      "created_at": "2020-04-08T23:00:37Z",
+      "updated_at": "2020-04-08T23:00:37Z",
+      "body": "@rfcbot reviewed\nassuming we're only stabilizing capacity + with_capacity + clear + reserve + reserve_exact + shrink_to_fit;&ensp;and shrink_to is being moved to https://github.com/rust-lang/rust/issues/56431 instead."
+    },
+    {
+      "id": 611347954,
+      "author": "rfcbot",
+      "created_at": "2020-04-09T06:10:11Z",
+      "updated_at": "2020-04-09T06:10:11Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/58234#issuecomment-611227184). :bell:"
+    },
+    {
+      "id": 616048777,
+      "author": "rfcbot",
+      "created_at": "2020-04-19T06:10:59Z",
+      "updated_at": "2020-04-19T06:10:59Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/58234#issuecomment-611227184), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

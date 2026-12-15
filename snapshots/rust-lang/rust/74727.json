@@ -1,0 +1,65 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 74727,
+  "title": "Tracking Issue for `#[instruction_set]` attribute (RFC 2867)",
+  "kind": "issue",
+  "state": "closed",
+  "author": "nikomatsakis",
+  "created_at": "2020-07-24T19:40:05Z",
+  "closed_at": "2022-11-05T23:20:59Z",
+  "labels": [
+    "A-codegen",
+    "B-RFC-approved",
+    "C-tracking-issue",
+    "F-isa_attribute",
+    "O-Arm",
+    "S-tracking-ready-to-stabilize",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1202855405,
+      "author": "pnkfelix",
+      "created_at": "2022-08-02T15:41:07Z",
+      "updated_at": "2022-08-02T15:41:07Z",
+      "body": "Okay, I reviewed the update from last year and fixed the first godbolt link (`asm!` has stabilized since it had been posted).\n\nIts an interesting question, whether to stabilize something that has clear performance issues (in terms of not meeting typical zero-cost expectations). But that is a quality-of-life issue; if users can find utility in this feature even in its current state, then that's an argument for stabilization.\n\nI'll go ahead and fire off a stabilization FCP.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 1202855460,
+      "author": "rfcbot",
+      "created_at": "2022-08-02T15:41:09Z",
+      "updated_at": "2022-08-31T17:27:19Z",
+      "body": "Team member @pnkfelix has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @cramertj\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [x] @pnkfelix\n* [ ] @scottmcm\n\nConcerns:\n\n* ~~documentation-pr~~ resolved by https://github.com/rust-lang/rust/issues/74727#issuecomment-1232007170\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1217055285,
+      "author": "nikomatsakis",
+      "created_at": "2022-08-16T19:12:50Z",
+      "updated_at": "2022-08-16T19:12:50Z",
+      "body": "@rfcbot concern documentation-pr\n\nWe need an open PR adding this to the Rust reference!"
+    },
+    {
+      "id": 1232007170,
+      "author": "nikomatsakis",
+      "created_at": "2022-08-30T18:18:51Z",
+      "updated_at": "2022-08-30T18:18:51Z",
+      "body": "@rfcbot resolve documentation-pr\n\nThanks @xd009642 !"
+    },
+    {
+      "id": 1233222320,
+      "author": "rfcbot",
+      "created_at": "2022-08-31T17:30:52Z",
+      "updated_at": "2022-08-31T17:30:52Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/74727#issuecomment-1202855460). :bell:"
+    },
+    {
+      "id": 1242773253,
+      "author": "rfcbot",
+      "created_at": "2022-09-10T17:31:33Z",
+      "updated_at": "2022-09-10T17:31:33Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/74727#issuecomment-1202855460), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

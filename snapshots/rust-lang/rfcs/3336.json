@@ -1,0 +1,60 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 3336,
+  "title": "MaybeDangling",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "RalfJung",
+  "created_at": "2022-10-29T14:59:49Z",
+  "closed_at": "2024-05-20T08:03:10Z",
+  "labels": [
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 1779494658,
+      "author": "scottmcm",
+      "created_at": "2023-10-25T15:07:54Z",
+      "updated_at": "2023-10-25T15:07:54Z",
+      "body": "In the design meeting we agreed that we need something to express this kind of flexibility.\n\n@rfcbot fcp merge\n\nThere's still some uncertainty about exactly what the form this should take for stabilization, but that that didn't need to block the lang FCP, since we want to have this available to solve some problems in the library implementation and can figure out API details in nightly.\n\nGiven that it sounds like this type can allow `Deref` soundly, this might be fine as-is, as code using it might often be minimally-impacted.  But we can also explore attributes or something later if needed."
+    },
+    {
+      "id": 1779494727,
+      "author": "rfcbot",
+      "created_at": "2023-10-25T15:07:55Z",
+      "updated_at": "2024-04-29T12:25:43Z",
+      "body": "Team member @scottmcm has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @pnkfelix\n* [x] @scottmcm\n* [x] @tmandry\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1812977608,
+      "author": "tmandry",
+      "created_at": "2023-11-15T17:38:39Z",
+      "updated_at": "2023-11-15T17:38:39Z",
+      "body": "Separately, I think we should also just move forward with this RFC, given the argument made in the RFC (and by @scottmcm in the aforementioned lang team meeting) that we will need a wrapper type for this even if we also have an attribute for it.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 2082598909,
+      "author": "nikomatsakis",
+      "created_at": "2024-04-29T12:25:38Z",
+      "updated_at": "2024-04-29T12:25:38Z",
+      "body": "@rfcbot reviewed\n\nThanks for the ping, @RalfJung. "
+    },
+    {
+      "id": 2082599267,
+      "author": "rfcbot",
+      "created_at": "2024-04-29T12:25:44Z",
+      "updated_at": "2024-04-29T12:25:44Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3336#issuecomment-1779494727). :bell:"
+    },
+    {
+      "id": 2102570946,
+      "author": "rfcbot",
+      "created_at": "2024-05-09T12:29:49Z",
+      "updated_at": "2024-05-09T12:29:49Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3336#issuecomment-1779494727), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

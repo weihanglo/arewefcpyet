@@ -1,0 +1,42 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 149389,
+  "title": "WF check lifetime bounds for locals with type params",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "ShoyuVanilla",
+  "created_at": "2025-11-27T15:54:48Z",
+  "closed_at": "2026-02-14T06:22:35Z",
+  "labels": [
+    "A-CI",
+    "A-testsuite",
+    "T-infra",
+    "T-types",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors"
+  ],
+  "comments": [
+    {
+      "id": 3669689488,
+      "author": "lcnr",
+      "created_at": "2025-12-18T10:55:55Z",
+      "updated_at": "2026-01-05T15:41:58Z",
+      "body": "@rfcbot fcp merge types\n\n\nMIR typeck needs to check that all used types are well-formed. While one could imagine checking all locals for well-formedness, we don't. We only check types which flow into the body and assuming that most expressions and subtyping maintain well-formedness.\n\nAs part of this FCP proposal I took some time to look through everything chcked for WF in borrowck, it should be the following:\n- function signatures of `Call` terminators, both before and after normalization\n- the array type of `Repeat` expressions (I don't know why)\n- `FnDef` -> `FnPtr` coercions to reduce impact of #25860\n- `FnDef` constants\n- all type information provided by the user, tracked in multiple ways\n\t- `user_type_annotations` in the MIR body\n\t- the `user_ty` of `local_decls`\n\t- the `rvalue_user_type` for ADT constructors?\n\t- `AscribeUserType` statements used for a bunch of stuff otherwise not checked\n\t- the type of constants used in the body to handle e.g. `const N: Inv<'static>` and `let _: Inv<'a> = N;`\n\nNotably, we only check that the type of locals is well-formed if we explicitly track the fact that the user provided type information for them. As a performance optimization, we only track that fact if checking well-formedness may result in lifetime constraints.\n\nThis previously didn't add user type annotations for types which involve type params but no regions. This meant the following incorrectly compiles\n```rust\nstruct Static<T: 'static>(T);\nfn test<T>() {\n    let _ = None::<Static<T>>;\n}\n```\n\n@theemathas was then able to weaponize this in #148854 by adding a `Drop` impl which relies on this bound.\n\nThis PR changes us to weaken the perf optimization so that we now also check user type annotations if they have type parameters in them. There are no crater regressions from this change, see  https://github.com/rust-lang/rust/pull/149389#issuecomment-3649155518"
+    },
+    {
+      "id": 3669689671,
+      "author": "rust-rfcbot",
+      "created_at": "2025-12-18T10:55:57Z",
+      "updated_at": "2026-01-05T15:41:41Z",
+      "body": "Team member @lcnr has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @BoxyUwU\n* [ ] @jackh726\n* [x] @lcnr\n* [x] @oli-obk\n* [ ] @spastorino\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3711014064,
+      "author": "lcnr",
+      "created_at": "2026-01-05T15:55:27Z",
+      "updated_at": "2026-01-05T15:55:27Z",
+      "body": "@rfcbot ping"
+    }
+  ]
+}

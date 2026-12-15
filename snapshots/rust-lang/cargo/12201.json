@@ -1,0 +1,101 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 12201,
+  "title": "Extend the build directive syntax with `cargo::`",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "0xPoe",
+  "created_at": "2023-05-30T00:23:10Z",
+  "closed_at": "2023-12-24T03:34:03Z",
+  "labels": [
+    "A-build-execution",
+    "A-build-scripts",
+    "A-documenting-cargo-itself",
+    "A-rebuild-detection",
+    "S-blocked-external",
+    "S-waiting-on-bors",
+    "T-cargo",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 1599188824,
+      "author": "epage",
+      "created_at": "2023-06-20T17:08:03Z",
+      "updated_at": "2023-06-20T17:08:03Z",
+      "body": "Currently, cargo's build directive syntax is overloaded\n- `cargo:<directive>=<value>`\n- `cargo:<name>=<value>` for metadata used by `links` scripts\n\nThis prevents us from adding new directives as they might overlap with user-defined metadata, breaking builds.  See #11461.\n\nIn a prior team meeting, we decided to use a tweaked syntax:\n- `cargo::<directive>=<value>`\n- `cargo::metadata=<name>=<value>` ie `metadata` is just another directive\n\nThis does mean that `:<directive>` could still overlap with metadata and break builds but we felt the risk was much lower that we could do this now, without any other opt-in mechanism.\n\n**The main open question is what this new directive is.**  We had used `metadata` as a placeholder and, to me, it seems fine enough so I'm proposing we go ahead and merge this.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 1599188850,
+      "author": "rfcbot",
+      "created_at": "2023-06-20T17:08:04Z",
+      "updated_at": "2023-06-22T17:54:54Z",
+      "body": "Team member @epage has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Eh2406\n* [ ] @Muscraft\n* [ ] @arlosi\n* [ ] @ehuss\n* [x] @epage\n* [ ] @joshtriplett\n* [x] @weihanglo\n\nConcerns:\n\n* forwards-compat (https://github.com/rust-lang/cargo/pull/12201#issuecomment-1603086974)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1603086179,
+      "author": "ehuss",
+      "created_at": "2023-06-22T17:54:14Z",
+      "updated_at": "2023-06-22T17:54:38Z",
+      "body": "@rfcbot concern forwards-compat\n\nI'm concerned that versions of cargo before this PR will silently ignore instructions with the `cargo::` prefix. I can foresee this causing some issues:\n* Users reading the documentation that is not for the version they are using. They use `cargo::`, and nothing happens. They may not even realize nothing is happening.\n* Users start using `cargo::`, but not realize it is an msrv change, and cause problems for users with older versions. Those problems may be quite difficult to diagnose.\n\nI'm wondering if it would help to reserve `cargo::` as an error for now, and then in around 6 months stabilize this change? This could provide better error messages for the cases mentioned above.\n"
+    },
+    {
+      "id": 1603086974,
+      "author": "ehuss",
+      "created_at": "2023-06-22T17:54:51Z",
+      "updated_at": "2023-06-22T17:54:51Z",
+      "body": "@rfcbot concern forwards-compat"
+    },
+    {
+      "id": 1624545251,
+      "author": "epage",
+      "created_at": "2023-07-07T02:16:33Z",
+      "updated_at": "2023-07-07T02:16:33Z",
+      "body": "@rfcbot fcp cancel"
+    },
+    {
+      "id": 1624545263,
+      "author": "rfcbot",
+      "created_at": "2023-07-07T02:16:35Z",
+      "updated_at": "2023-07-07T02:16:35Z",
+      "body": "@epage proposal cancelled."
+    },
+    {
+      "id": 1845622554,
+      "author": "epage",
+      "created_at": "2023-12-07T16:08:43Z",
+      "updated_at": "2023-12-07T16:08:43Z",
+      "body": "@rfcbot fcp merge\n\nIn #12332 (released in 1.73), we reserved the `cargo::` syntax so in the future we could migrate to it, allowing us to add new build script directives without the risk of breaking the links metadata because we can move that to its own directive, rather than being a fall-through.\n\nSo the questions before us\n- Has it been sufficient time for the error?\n- Are we good with the `cargo::metadata:KEY=VALUE` directive name?\n\nIf we want to be even more cautious, we can split out adding the new syntax (now) and the documentation updates (later) so it'll be in the wild for a bit before people read about it so there'll be less confusion about supported rust versions.\n\nWe were hoping to have the build script API done in time for this but that has stalled out a bit.\n\nFor the implementation,\n- We'll need to update the docs about the deprecated syntax once we know what version this will go into\n- I'm conflicted on whether the \"nice\" error messages are worth it"
+    },
+    {
+      "id": 1845622625,
+      "author": "rfcbot",
+      "created_at": "2023-12-07T16:08:46Z",
+      "updated_at": "2023-12-13T03:14:46Z",
+      "body": "Team member @epage has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Eh2406\n* [ ] @Muscraft\n* [ ] @arlosi\n* [x] @ehuss\n* [x] @epage\n* [x] @joshtriplett\n* [x] @weihanglo\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1850332769,
+      "author": "weihanglo",
+      "created_at": "2023-12-11T15:40:49Z",
+      "updated_at": "2023-12-11T15:40:49Z",
+      "body": "@rfcbot reviewed\n\nDo we want a way to check if people is using the new `::` syntax but set a wrong too old MSRV?"
+    },
+    {
+      "id": 1853201441,
+      "author": "rfcbot",
+      "created_at": "2023-12-13T03:15:11Z",
+      "updated_at": "2023-12-13T03:15:11Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/cargo/pull/12201#issuecomment-1845622625). :bell:"
+    },
+    {
+      "id": 1868187728,
+      "author": "rfcbot",
+      "created_at": "2023-12-23T03:19:21Z",
+      "updated_at": "2023-12-23T03:19:21Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/cargo/pull/12201#issuecomment-1845622625), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

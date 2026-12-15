@@ -1,0 +1,47 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 122791,
+  "title": "Make inductive cycles always ambiguous",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "compiler-errors",
+  "created_at": "2024-03-20T19:56:13Z",
+  "closed_at": "2024-04-03T02:12:03Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-types",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors"
+  ],
+  "comments": [
+    {
+      "id": 2011546665,
+      "author": "lcnr",
+      "created_at": "2024-03-21T08:07:58Z",
+      "updated_at": "2024-03-21T08:08:08Z",
+      "body": "Ignoring the question about nested `item_bounds`, this PR changes inductive cycles to always result in ambiguity. This matches the behavior of the new trait solver and is an imo necessary step towards changing more cycles to be coinductive, at which point the cycles change to success. This is already the behavior during coherence since #118649.\n\nFor more details, see the PR description by @compiler-errors.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 2011547008,
+      "author": "rfcbot",
+      "created_at": "2024-03-21T08:08:00Z",
+      "updated_at": "2024-03-22T10:03:50Z",
+      "body": "Team member @lcnr has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @BoxyUwU\n* [x] @aliemjay\n* [x] @compiler-errors\n* [x] @jackh726\n* [x] @lcnr\n* [ ] @nikomatsakis\n* [x] @oli-obk\n* [ ] @spastorino\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2014753760,
+      "author": "rfcbot",
+      "created_at": "2024-03-22T10:06:34Z",
+      "updated_at": "2024-03-22T10:06:34Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/122791#issuecomment-2011547008). :bell:"
+    },
+    {
+      "id": 2029521992,
+      "author": "rfcbot",
+      "created_at": "2024-04-01T10:08:03Z",
+      "updated_at": "2024-04-01T10:08:03Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/122791#issuecomment-2011547008), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

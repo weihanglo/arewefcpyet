@@ -1,0 +1,66 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 78429,
+  "title": "[librustdoc] Only split lang string on `,`, ` `, and `\\t`",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "casey",
+  "created_at": "2020-10-27T02:26:50Z",
+  "closed_at": "2021-02-26T02:58:25Z",
+  "labels": [
+    "A-markdown-parsing",
+    "A-option-result",
+    "S-waiting-on-bors",
+    "S-waiting-on-fcp",
+    "T-lang",
+    "T-rustdoc",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 716942655,
+      "author": "jyn514",
+      "created_at": "2020-10-27T02:45:48Z",
+      "updated_at": "2020-11-06T15:03:19Z",
+      "body": "@rfcbot fcp merge\n\nThis changes the parsing of language strings for code blocks so that only `,`, ` `, and `\\t` are accepted as delimiters. Previously, any character that couldn't be part of an identifier was treated as a delimiter. This gives rustdoc increased flexibility to distinguish betweeen delimiters, such as for https://github.com/casey/rfcs/blob/doctest-name/text/0000-doctest-name.md.\n\nThis is a breaking change, but in practice it seems unlikely anyone is using this. It's possible that we could find out with a crater run if crater allows denying specific warnings.\n\nPossible alternatives:\n- Only disallow `=`. This still unblocks the extension @casey proposes in the linked RFC, but allows using all other non-identifiers as delimiters. Any future extensions to lang strings will have to reserve more delimiters at that time.\n- Keep the status quo. This is not a breaking change, but means that rustdoc will never be able to add more extensions to language strings."
+    },
+    {
+      "id": 716942661,
+      "author": "rfcbot",
+      "created_at": "2020-10-27T02:45:49Z",
+      "updated_at": "2021-02-15T20:36:00Z",
+      "body": "Team member @jyn514 has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @GuillaumeGomez\n* [x] @Manishearth\n* [x] @cramertj\n* [x] @joshtriplett\n* [x] @jyn514\n* [x] @nikomatsakis\n* [ ] @ollie27\n* [ ] @pnkfelix\n* [x] @scottmcm\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 717242944,
+      "author": "Manishearth",
+      "created_at": "2020-10-27T13:28:16Z",
+      "updated_at": "2020-10-27T13:28:16Z",
+      "body": "Also would like to see crater results, but I'm fine with this otherwise\n\n@rfcbot approve"
+    },
+    {
+      "id": 720485329,
+      "author": "nikomatsakis",
+      "created_at": "2020-11-02T13:53:05Z",
+      "updated_at": "2020-11-02T13:53:05Z",
+      "body": "@rfcbot reviewed \n\nI would be happy to match github -- it sounds like the newly proposed behavior is \"closer\" to what other markdown processors do, in any case."
+    },
+    {
+      "id": 779437057,
+      "author": "rfcbot",
+      "created_at": "2021-02-15T20:36:29Z",
+      "updated_at": "2021-02-15T20:36:29Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/78429#issuecomment-716942661). :bell:"
+    },
+    {
+      "id": 786188787,
+      "author": "rfcbot",
+      "created_at": "2021-02-25T20:39:47Z",
+      "updated_at": "2021-02-25T20:39:47Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/78429#issuecomment-716942661), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

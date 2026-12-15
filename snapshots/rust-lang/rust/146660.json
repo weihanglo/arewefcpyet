@@ -1,0 +1,45 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 146660,
+  "title": "Tracking issue for release notes of #146410: Iterator repeat: no infinite loop for `last` and `count`",
+  "kind": "issue",
+  "state": "closed",
+  "author": "rustbot",
+  "created_at": "2025-09-16T23:55:22Z",
+  "closed_at": "2025-12-04T17:54:40Z",
+  "labels": [
+    "T-libs-api",
+    "relnotes",
+    "relnotes-tracking-issue"
+  ],
+  "comments": [
+    {
+      "id": 3326049723,
+      "author": "Amanieu",
+      "created_at": "2025-09-24T01:00:30Z",
+      "updated_at": "2025-09-24T01:00:30Z",
+      "body": "We discussed this in the @rust-lang/libs-api meeting and agree that is should probably have gone through an FCP. I'll start one in this issue to confirm the changes since #146410 is closed.\n\n@rfcbot merge"
+    },
+    {
+      "id": 3326050278,
+      "author": "rust-rfcbot",
+      "created_at": "2025-09-24T01:00:37Z",
+      "updated_at": "2025-10-15T15:29:37Z",
+      "body": "Team member @Amanieu has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [x] @m-ou-se\n* [x] @the8472\n\nConcerns:\n\n* invalid (https://github.com/rust-lang/rust/issues/146660#issuecomment-3356842371)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3328806804,
+      "author": "rust-rfcbot",
+      "created_at": "2025-09-24T14:24:05Z",
+      "updated_at": "2025-09-24T14:24:05Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/146660#issuecomment-3326050278). :bell:"
+    },
+    {
+      "id": 3356842371,
+      "author": "Amanieu",
+      "created_at": "2025-10-01T14:56:50Z",
+      "updated_at": "2025-10-01T14:56:50Z",
+      "body": "This was extensively discussed in the @rust-lang/libs-api meeting, and we couldn't come to a consensus as to whether these are valid implementations of `last` and `count` given the trait documentation.\n\nOne point that was raised is that `Iterator::last` is only equivalent to `DoubleEndedIterator::next_back` if 2 things hold:\n1. Advancing the iterator must not have any side effects. This is not true for `Repeat` because it will call `Clone::clone` and `Drop::drop` on the contained value at each iteration.\n2. The iterator must be finite, since an infinite loop is itself a side-effect.\n\nSince there was no consensus that this optimization is valid, we would like to have it reverted.\n\n@rfcbot concern invalid"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 60300,
+  "title": "Allow null-pointer-optimized enums in FFI if their underlying representation is FFI safe",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "mjbshaw",
+  "created_at": "2019-04-26T06:16:37Z",
+  "closed_at": "2019-05-23T01:51:06Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 488798074,
+      "author": "joshtriplett",
+      "created_at": "2019-05-02T19:20:06Z",
+      "updated_at": "2019-05-02T19:20:06Z",
+      "body": "The idea of this change looks *great* to me. We want to define this behavior, carefully, and not leave it undefined. And this allows people to define *safer* types for FFI functions.\n\nWe do need further review on the code itself, but let's get consensus on the *concept*:\n\n@rfcbot merge"
+    },
+    {
+      "id": 488798080,
+      "author": "rfcbot",
+      "created_at": "2019-05-02T19:20:07Z",
+      "updated_at": "2019-05-13T11:24:07Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Centril\n* [ ] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 491057225,
+      "author": "rfcbot",
+      "created_at": "2019-05-09T20:38:26Z",
+      "updated_at": "2019-05-09T20:38:26Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/60300#issuecomment-488798080). :bell:"
+    },
+    {
+      "id": 493790977,
+      "author": "rfcbot",
+      "created_at": "2019-05-19T20:55:05Z",
+      "updated_at": "2019-05-19T20:55:05Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/60300#issuecomment-488798080), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

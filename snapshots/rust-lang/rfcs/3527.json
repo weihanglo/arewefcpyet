@@ -1,0 +1,78 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 3527,
+  "title": "RFC: Associated const underscore",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "dtolnay",
+  "created_at": "2023-11-12T20:53:33Z",
+  "closed_at": "2026-11-10T12:37:25Z",
+  "labels": [
+    "A-const",
+    "A-syntax",
+    "I-lang-radar",
+    "S-waiting-on-author",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 4733387291,
+      "author": "traviscross",
+      "created_at": "2026-06-17T17:24:47Z",
+      "updated_at": "2026-06-17T17:24:47Z",
+      "body": "Reading back through, this makes sense to me.  There are later things that we could do, many of which are mentioned in this RFC as alternatives.  On basic consistency grounds, though, it seems worth allowing this regardless, and that it should work in the same way as named associated constants (e.g., with respect to evaluation).  Doing this simplifies the language definition.\n\nIncluded in this proposal is striking the text from this RFC that suggests that we will suppress the `dead_code` lint in these cases.  We do want to lint on these cases as the body is not evaluated.  It should work in exactly the same way as unused underscore-prefixed associated constants (e.g., `const _X`) at the time of stabilization, which will mean that we need to change the behavior of those.\n\n@rfcbot fcp merge lang\n"
+    },
+    {
+      "id": 4733387863,
+      "author": "rust-rfcbot",
+      "created_at": "2026-06-17T17:24:50Z",
+      "updated_at": "2026-06-27T21:04:41Z",
+      "body": "@traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [ ] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nConcerns:\n\n* ~~ralfj-constants-exist-to-be-used~~ resolved by https://github.com/rust-lang/rfcs/pull/3527#issuecomment-4821673861\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 4733430385,
+      "author": "tmandry",
+      "created_at": "2026-06-17T17:29:08Z",
+      "updated_at": "2026-06-17T17:29:08Z",
+      "body": "I suggested having the `dead_code` lint fire, and the team agreed. To me it's important to implement this ahead of stabilization so that we don't expose the very surprising behavior of assertions that never fire (even though that is what we have today with unnamed associated consts whose names start with underscore - agreed that we should make those consistent).\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 4733461958,
+      "author": "rust-rfcbot",
+      "created_at": "2026-06-17T17:32:20Z",
+      "updated_at": "2026-06-17T17:32:20Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3527#issuecomment-4733387863). :bell:"
+    },
+    {
+      "id": 4733956470,
+      "author": "traviscross",
+      "created_at": "2026-06-17T18:29:28Z",
+      "updated_at": "2026-06-17T18:29:28Z",
+      "body": "@rfcbot concern ralfj-constants-exist-to-be-used\n\nhttps://github.com/rust-lang/rfcs/pull/3527#issuecomment-4733674753"
+    },
+    {
+      "id": 4821673861,
+      "author": "traviscross",
+      "created_at": "2026-06-27T21:04:32Z",
+      "updated_at": "2026-06-27T21:04:32Z",
+      "body": "Thanks @RalfJung.\n\n@rfcbot resolve ralfj-constants-exist-to-be-used"
+    },
+    {
+      "id": 4821674359,
+      "author": "rust-rfcbot",
+      "created_at": "2026-06-27T21:04:42Z",
+      "updated_at": "2026-06-27T21:04:42Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3527#issuecomment-4733387863). :bell:"
+    },
+    {
+      "id": 4908893856,
+      "author": "rust-rfcbot",
+      "created_at": "2026-07-07T21:05:33Z",
+      "updated_at": "2026-07-07T21:05:33Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3527#issuecomment-4733387863), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

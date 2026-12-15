@@ -1,0 +1,133 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 110800,
+  "title": "Accept additional user-defined syntax classes in fenced code blocks",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "GuillaumeGomez",
+  "created_at": "2023-04-25T14:46:57Z",
+  "closed_at": "2023-09-16T14:55:57Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-rustdoc",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "perf-regression",
+    "perf-regression-triaged"
+  ],
+  "comments": [
+    {
+      "id": 1533080064,
+      "author": "notriddle",
+      "created_at": "2023-05-03T13:59:06Z",
+      "updated_at": "2023-05-03T13:59:06Z",
+      "body": "@rfcbot fcp merge"
+    },
+    {
+      "id": 1533081725,
+      "author": "notriddle",
+      "created_at": "2023-05-03T14:00:02Z",
+      "updated_at": "2023-05-03T14:00:02Z",
+      "body": "@rfcbot fcp cancel"
+    },
+    {
+      "id": 1533081758,
+      "author": "rfcbot",
+      "created_at": "2023-05-03T14:00:04Z",
+      "updated_at": "2023-05-03T14:00:04Z",
+      "body": "@notriddle proposal cancelled."
+    },
+    {
+      "id": 1533083221,
+      "author": "notriddle",
+      "created_at": "2023-05-03T14:00:58Z",
+      "updated_at": "2023-05-03T14:00:58Z",
+      "body": "@rfcbot fcp merge"
+    },
+    {
+      "id": 1533083262,
+      "author": "rfcbot",
+      "created_at": "2023-05-03T14:00:59Z",
+      "updated_at": "2023-09-05T22:01:17Z",
+      "body": "Team member @notriddle has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @GuillaumeGomez\n* [x] @Manishearth\n* [x] @Nemo157\n* [x] @aDotInTheVoid\n* [ ] @camelid\n* [x] @jsha\n* [x] @notriddle\n\nConcerns:\n\n* ~~motivation~~ resolved by https://github.com/rust-lang/rust/pull/110800#issuecomment-1688873438\n* ~~pre-and-code~~ resolved by https://github.com/rust-lang/rust/pull/110800#issuecomment-1707167201\n* ~~too-generic~~ resolved by https://github.com/rust-lang/rust/pull/110800#issuecomment-1707167201\n* ~~why-not-pre-tag~~ resolved by https://github.com/rust-lang/rust/pull/110800#issuecomment-1693550539\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1668438752,
+      "author": "rfcbot",
+      "created_at": "2023-08-07T19:11:40Z",
+      "updated_at": "2023-08-07T19:11:40Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/110800#issuecomment-1533083262). :bell:"
+    },
+    {
+      "id": 1670098245,
+      "author": "notriddle",
+      "created_at": "2023-08-08T18:26:00Z",
+      "updated_at": "2023-08-08T18:26:00Z",
+      "body": "@rfcbot concern motivation\n\nDiscussed in the previous meeting, this PR doesn't have a very solid motivation attached to it. What's it for?"
+    },
+    {
+      "id": 1688873438,
+      "author": "notriddle",
+      "created_at": "2023-08-22T20:23:40Z",
+      "updated_at": "2023-08-22T20:23:54Z",
+      "body": "@rfcbot resolve motivation\n\nNew description is good."
+    },
+    {
+      "id": 1688873724,
+      "author": "rfcbot",
+      "created_at": "2023-08-22T20:23:47Z",
+      "updated_at": "2023-08-22T20:23:47Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/110800#issuecomment-1533083262). :bell:"
+    },
+    {
+      "id": 1693346927,
+      "author": "jsha",
+      "created_at": "2023-08-25T13:15:47Z",
+      "updated_at": "2023-08-25T13:15:47Z",
+      "body": "Thanks for adding the motivation and link to the original issue, @GuillaumeGomez. This seems like an unnecessary feature given that rustdoc is Markdown, and Markdown is HTML. So you can already write:\n\n```\n/// <pre class=\"language-c\">\n/// int main(void) {\n///    return 0;\n/// }</pre>\n```\n\nWhat does this feature add that's better than a `<pre>` block?\n\n@rfcbot concern why-not-pre-tag"
+    },
+    {
+      "id": 1693550539,
+      "author": "jsha",
+      "created_at": "2023-08-25T15:33:53Z",
+      "updated_at": "2023-08-25T15:33:53Z",
+      "body": "Aha. Very good point @notriddle. I'm convinced.\n\n@rfcbot resolve why-not-pre-tag"
+    },
+    {
+      "id": 1693550651,
+      "author": "rfcbot",
+      "created_at": "2023-08-25T15:33:59Z",
+      "updated_at": "2023-08-25T15:33:59Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/110800#issuecomment-1533083262). :bell:"
+    },
+    {
+      "id": 1693904024,
+      "author": "Manishearth",
+      "created_at": "2023-08-25T20:39:34Z",
+      "updated_at": "2023-08-25T20:39:34Z",
+      "body": "@rfcbot concern too-generic\n\nAfter seeing some of the discussion here I think this feature might be taking up too generic a space.\n\nIt feels weird that by default rustdoc generates a magical `pre+code` block with a bunch of classes and structured html inside it, but the moment you use `{class = foo}` it turns that off.\n\nSo far I do not see any motivation for setting the language to e.g. `rust,{class = foo}`, where the regular rustdoc highlighting stuff runs but an additional class is added. This feature does allow for that syntax, but it doesn't define the semantics.\n\nAt the very least we should define it. But as I said I don't see motivation for such functionality, yet. We may wish to use that kind of syntax in the future.\n\nI'd propose that custom classes are required to be paired with _specific_ language markers, e.g. something like `custom, {class=language-c}`, and we define `custom` as having this different behavior.\n\n@rfcbot concern pre-and-code\n\nFurthermore, whether or not it should generate `pre` or `pre+code` is unclear to me. This will likely depend on the precise custom highlighter used.\n\nHaving `custom` lets us defer this decision, though, we can always add `custom2` or something later. I would like to see research against popular highlighters to see if the current `<pre>` solution suffices for them."
+    },
+    {
+      "id": 1707167201,
+      "author": "Manishearth",
+      "created_at": "2023-09-05T19:03:38Z",
+      "updated_at": "2023-09-05T19:03:38Z",
+      "body": "@rfcbot resolve pre-and-code\n@rfcbot resolve too-generic"
+    },
+    {
+      "id": 1707167333,
+      "author": "rfcbot",
+      "created_at": "2023-09-05T19:03:44Z",
+      "updated_at": "2023-09-05T19:03:44Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/110800#issuecomment-1533083262). :bell:"
+    },
+    {
+      "id": 1721728870,
+      "author": "rfcbot",
+      "created_at": "2023-09-15T19:14:10Z",
+      "updated_at": "2023-09-15T19:14:10Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/110800#issuecomment-1533083262), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

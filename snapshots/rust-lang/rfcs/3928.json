@@ -1,0 +1,68 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 3928,
+  "title": "Avoid linting `unreachable_code` on `todo!()`",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "llogiq",
+  "created_at": "2026-03-14T22:25:56Z",
+  "closed_at": "2026-06-25T20:18:12Z",
+  "labels": [
+    "I-lang-radar",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 4512347609,
+      "author": "joshtriplett",
+      "created_at": "2026-05-21T20:06:42Z",
+      "updated_at": "2026-05-21T20:06:42Z",
+      "body": "This is the RFC we solicited, presenting exactly what we asked for.\n\n@rfcbot merge lang"
+    },
+    {
+      "id": 4512347853,
+      "author": "rust-rfcbot",
+      "created_at": "2026-05-21T20:06:45Z",
+      "updated_at": "2026-05-25T13:04:09Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 4514773420,
+      "author": "nikomatsakis",
+      "created_at": "2026-05-22T03:37:29Z",
+      "updated_at": "2026-05-22T04:08:54Z",
+      "body": "@rfcbot reviewed\n\nI'm a big fan of both this specific idea *and* the general trend of thinking about how our lints feel during the process of authoring code, not just once the code is done. Dead code warnings in particular are often a pain point for me (\"sure, it's dead *now* but that's because I didn't get around to calling it yet...\"). `#[expect]` helps here, I think we should in our lint messages convey to the user that `#[expect(todo_macro_invocations)]` or whatever is a useful way to silence those warnings."
+    },
+    {
+      "id": 4528778947,
+      "author": "tmandry",
+      "created_at": "2026-05-24T13:07:23Z",
+      "updated_at": "2026-05-24T13:07:23Z",
+      "body": "@rfcbot reviewed\n\nThanks to @llogiq for pushing this forward. \n\n+1 to what @nikomatsakis said. I think `expect` helps but it's not quite a complete story - the user may want something to keep them from merging this in their CI. I like the RFC's suggestion to document ways of doing this so there is a complete story. "
+    },
+    {
+      "id": 4528779277,
+      "author": "rust-rfcbot",
+      "created_at": "2026-05-24T13:07:29Z",
+      "updated_at": "2026-05-24T13:07:29Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3928#issuecomment-4512347853). :bell:"
+    },
+    {
+      "id": 4534487206,
+      "author": "traviscross",
+      "created_at": "2026-05-25T13:04:01Z",
+      "updated_at": "2026-05-25T13:04:01Z",
+      "body": "@rfcbot reviewed\n\nMakes sense to me.  Thanks @llogiq for writing up this RFC and pushing this forward.\n"
+    },
+    {
+      "id": 4612628067,
+      "author": "rust-rfcbot",
+      "created_at": "2026-06-03T13:07:44Z",
+      "updated_at": "2026-06-03T13:07:44Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3928#issuecomment-4512347853), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

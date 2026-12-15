@@ -1,0 +1,47 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 63692,
+  "title": "Test that Wrapping arithmetic ops are implemented for all int types",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "iluuu1994",
+  "created_at": "2019-08-18T22:01:24Z",
+  "closed_at": "2019-09-02T19:12:44Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors"
+  ],
+  "comments": [
+    {
+      "id": 523702768,
+      "author": "sfackler",
+      "created_at": "2019-08-22T00:50:42Z",
+      "updated_at": "2019-08-22T00:50:42Z",
+      "body": "Since trait impls are immediately stable, let's go through FCP, but this seems pretty uncontroversial since it's just adding the by-reference impls that primitives already have.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 523702773,
+      "author": "rfcbot",
+      "created_at": "2019-08-22T00:50:43Z",
+      "updated_at": "2019-08-22T22:58:20Z",
+      "body": "Team member @sfackler has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @Kimundi\n* [x] @SimonSapin\n* [x] @alexcrichton\n* [x] @dtolnay\n* [x] @sfackler\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 524110791,
+      "author": "rfcbot",
+      "created_at": "2019-08-22T23:07:12Z",
+      "updated_at": "2019-08-22T23:07:12Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/63692#issuecomment-523702773). :bell:"
+    },
+    {
+      "id": 526961163,
+      "author": "rfcbot",
+      "created_at": "2019-09-01T23:10:15Z",
+      "updated_at": "2019-09-01T23:10:15Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/63692#issuecomment-523702773), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

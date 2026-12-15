@@ -1,0 +1,46 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 163220,
+  "title": "Performance regression in Criterion benchmark of AVX2 code on x86_64-pc-windows-msvc",
+  "kind": "issue",
+  "state": "closed",
+  "author": "shepmaster",
+  "created_at": "2026-09-23T14:56:19Z",
+  "closed_at": "2026-09-24T10:46:38Z",
+  "labels": [
+    "A-SIMD",
+    "C-bug",
+    "E-needs-mcve",
+    "O-windows-msvc",
+    "S-has-bisection",
+    "S-waiting-on-review",
+    "T-compiler",
+    "T-opsem",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "regression-from-stable-to-nightly"
+  ],
+  "comments": [
+    {
+      "id": 5798285770,
+      "author": "RalfJung",
+      "created_at": "2026-09-23T16:07:15Z",
+      "updated_at": "2026-09-23T16:07:15Z",
+      "body": "As discussed in the opsem meeting, I propose we resolve this by reverting the part of my PR that affects closures (but keeping the rest, in particular the effect on coroutines). This undoes a team consensus decision based on new data so it needs team consensus. I will put up a PR for that shortly.\n\n@rfcbot merge opsem"
+    },
+    {
+      "id": 5798286648,
+      "author": "rust-rfcbot",
+      "created_at": "2026-09-23T16:07:19Z",
+      "updated_at": "2026-09-23T17:35:52Z",
+      "body": "@RalfJung has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @CAD97\n* [x] @RalfJung\n* [x] @digama0\n* [x] @joshlf\n* [x] @saethlin\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 5799099034,
+      "author": "rust-rfcbot",
+      "created_at": "2026-09-23T16:58:51Z",
+      "updated_at": "2026-09-23T16:58:51Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/163220#issuecomment-5798286648). :bell:"
+    }
+  ]
+}

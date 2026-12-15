@@ -1,0 +1,60 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 3662,
+  "title": "Mergeable rustdoc cross-crate info",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "EtomicBomb",
+  "created_at": "2024-06-20T20:44:52Z",
+  "closed_at": "2024-09-21T21:54:02Z",
+  "labels": [
+    "T-rustdoc",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 2239550399,
+      "author": "GuillaumeGomez",
+      "created_at": "2024-07-19T16:25:57Z",
+      "updated_at": "2024-07-19T16:25:57Z",
+      "body": "Sounds all good for me. I think we can start the FCP then.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 2239550451,
+      "author": "rfcbot",
+      "created_at": "2024-07-19T16:26:00Z",
+      "updated_at": "2024-08-21T18:47:24Z",
+      "body": "Team member @GuillaumeGomez has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @GuillaumeGomez\n* [x] @Manishearth\n* [ ] @Nemo157\n* [x] @aDotInTheVoid\n* [x] @camelid\n* [ ] @fmease\n* [x] @jsha\n* [x] @notriddle\n\nConcerns:\n\n* ~~complexity~~ resolved by https://github.com/rust-lang/rfcs/pull/3662#issuecomment--1992227884\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2259556463,
+      "author": "camelid",
+      "created_at": "2024-07-31T03:13:33Z",
+      "updated_at": "2024-07-31T03:13:33Z",
+      "body": "@rfcbot concern complexity\n\nI'm very much in favor of the broad brushstrokes of this idea, especially given the real-world improvements it would have on the UX for non-Cargo users. However, I'm concerned about the complexity of the interface we would expose to control rustdoc's CCI behavior. This makes things more involved for users of rustdoc's CLI (e.g., maintainers of build systems), and _potentially_ restricts future enhancements to the implementation and features of CCI. I would much prefer if we could stabilize a simpler, more _declarative_ interface that directly solves the problem of parallel builds with independent output directories that support a lightweight final merge operation.\n\nSpecifically, it seems like with this proposal there are three modes of invoking rustdoc:\n1. Document any crate using a shared directory with global mutable CCI that is continuously updated. The CCI file(s) contain all crates' data in a flat structure. This is exactly how rustdoc currently works.\n2. Document a regular (i.e., non-root/non-index) crate using a dedicated HTML output directory (`target/doc/my-crate`[^cargo], like currently) and a dedicated \"parts\" output directory (`target/doc.parts/my-crate`). No CCI data nor rendered HTML output is included from other crates.\n3. Document a root/index crate that serves merely to merge the docs from each crate in the workspace. Only rendered HTML and finalized CCI is generated (into a `target/doc/my-root-crate` folder). No incremental/parts CCI is generated (i.e., no `target/doc.parts/my-root-crate`). CCI parts are included into the finalized CCI from the appropriate dependency crates. (Note that my description here is a bit different compared to the RFC text because here the dependencies' rendered HTML would not be copied. It was unclear to me why that would be needed.)\n\nIt seems like these modes could be accomplished using a reduced set of flags (names here are just examples):\n1. `--merge=shared`, `--out-dir=target/doc/my-crate`\n2. `--merge=none`, `--out-dir=target/doc/my-crate`, `--parts-out-dir=target/doc.parts/my-crate`\n3. `--merge=finalize`, `--out-dir=target/doc`, `--include-parts-dir=target/doc.parts/my-crate1 --include-parts-dir=target/doc.parts/my-crate2 ...`\n\nThis would potentially also be better if we didn't require an explicit index crate, though it could also cause further complexity. Either way, we shouldn't preclude removing the requirement for an explicit index crate in the future.\n\n[^cargo]: I'm using the naming convention that Cargo would use, but of course these would all be based on what the user passed in CLI flags."
+    },
+    {
+      "id": 2302739412,
+      "author": "camelid",
+      "created_at": "2024-08-21T18:47:21Z",
+      "updated_at": "2024-08-21T18:47:21Z",
+      "body": "@rfcbot reviewed\n@rfcbot resolve complexity"
+    },
+    {
+      "id": 2302739553,
+      "author": "rfcbot",
+      "created_at": "2024-08-21T18:47:26Z",
+      "updated_at": "2024-08-21T18:47:26Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3662#issuecomment--2055416845). :bell:"
+    },
+    {
+      "id": 2323012975,
+      "author": "rfcbot",
+      "created_at": "2024-08-31T18:48:52Z",
+      "updated_at": "2024-08-31T18:48:52Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3662#issuecomment--2055416845), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

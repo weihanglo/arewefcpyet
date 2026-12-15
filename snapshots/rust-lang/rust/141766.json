@@ -1,0 +1,61 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 141766,
+  "title": "Stabilize `#[cfg(version(...))]`, take 2",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "est31",
+  "created_at": "2025-05-30T12:31:06Z",
+  "closed_at": "2025-12-06T02:31:44Z",
+  "labels": [
+    "I-lang-radar",
+    "S-blocked",
+    "S-waiting-on-documentation",
+    "T-lang",
+    "needs-fcp"
+  ],
+  "comments": [
+    {
+      "id": 2923018337,
+      "author": "traviscross",
+      "created_at": "2025-05-30T17:46:45Z",
+      "updated_at": "2025-05-30T17:46:45Z",
+      "body": "This all still looks right to me.  Inclusive of taking the normative position that the behavior of `cfg(version(\"..\"))` with unsupported version literal strings is unspecified and may change in the future, I propose that we do this.\n\nThe best day to add `cfg(version(\"..\"))` was yesterday.  The second best day is today.\n\n@rfcbot fcp merge\n"
+    },
+    {
+      "id": 2923018619,
+      "author": "rfcbot",
+      "created_at": "2025-05-30T17:46:48Z",
+      "updated_at": "2025-06-05T21:34:38Z",
+      "body": "Team member @traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @scottmcm\n* [ ] @tmandry\n* [x] @traviscross\n\nConcerns:\n\n* let's take rust_version seriously (https://github.com/rust-lang/rust/pull/141766#issuecomment-2946372974)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2940521458,
+      "author": "nikomatsakis",
+      "created_at": "2025-06-04T15:42:20Z",
+      "updated_at": "2025-06-04T15:42:20Z",
+      "body": "@rfcbot reviewed\n\n"
+    },
+    {
+      "id": 2940521875,
+      "author": "rfcbot",
+      "created_at": "2025-06-04T15:42:27Z",
+      "updated_at": "2025-06-04T15:42:27Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/141766#issuecomment-2923018619). :bell:"
+    },
+    {
+      "id": 2940529444,
+      "author": "scottmcm",
+      "created_at": "2025-06-04T15:44:37Z",
+      "updated_at": "2025-06-04T15:44:37Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 2946372974,
+      "author": "tmandry",
+      "created_at": "2025-06-05T21:34:32Z",
+      "updated_at": "2025-06-05T21:34:32Z",
+      "body": "@rfcbot concern let's take rust_version seriously\n\nHaving given this some thought, I think `#[cfg(rust_version = \"...\")]` is the best overall way to spell this feature. I think we should consider it carefully, hearing agreement on this point from both @m-ou-se and @nikomatsakis. As they have said, it matters in a practical sense because its users will be able to use it years earlier; this feature is first and foremost a practical tool for those users, so I think this is important. The second reason is that it mirrors the way the `=` syntax works in `cfg(feature)`; if we want this to work differently, we should change the way both of them work in the future.\n\nWhile I agree that the `=` can be a little confusing, I also don't think that's an overriding concern. Experience shows that people who use cfgs are already able to tolerate this; it's \"just the way you spell it\". Of course, we don't have to be stuck with this choice forever: I would welcome a later proposal, from @jhpratt or someone else, that offers a more intuitive way of writing both `cfg(rust_version)` and `cfg(feature)` together. These niceties would only be available on newer Rust MSRVs, but that is how syntax improvements usually go.\n\nPreviously I had wanted to use something like `#[cfg(has_cfg_version)]` to make this available to crates with earlier MSRVs, so we could sidestep the syntax questions. But as @joshtriplett pointed out in https://github.com/rust-lang/rust/pull/141137#issuecomment-2901842423, there's not a good way to _invert_ a config that uses it. You frequently need to do this, as you need to provide two different version of an item depending on a cfg. Instead of providing two versions, you now would need to provide three:\n\n```rust\n#[cfg(has_cfg_version)]\n#[cfg(version(\"1.80\"))]\nfn foo() {}\n\n#[cfg(not(has_cfg_version))]\nfn foo() {}\n\n#[cfg(has_cfg_version)]\n#[cfg(not(version(\"1.80\")))]\nfn foo() {}\n```\n\nThat's actually quite important, and something I had missed in our earlier discussion on this. It means that there isn't, in my view, a satisfactory way to retrofit something like `has_cfg_version` on top of the `version(...)` syntax.\n\nSo as much as I would like to get this feature today, I don't think we should rush it out the door. As this discussion and previous discussions have shown, there have been more design concerns hiding underneath the question of whether we can ship `cfg(version)` at all. I want us to take a reasonable amount of time to get those questions right.\n\nI'm also happy to put time in to writing an RFC, FCP, or whatever's needed and drive consensus on it – and having raised a concern, driving this will be a priority for me. On that note, a huge thanks to @est31 for being willing to roll with the punches as we work out the issues here."
+    }
+  ]
+}

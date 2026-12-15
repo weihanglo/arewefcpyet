@@ -1,0 +1,60 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 101478,
+  "title": "Stop using `Reveal::All` before borrowck",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "lcnr",
+  "created_at": "2022-09-06T10:56:50Z",
+  "closed_at": "2022-09-29T10:46:44Z",
+  "labels": [
+    "S-waiting-on-author",
+    "T-lang",
+    "T-types",
+    "perf-regression"
+  ],
+  "comments": [
+    {
+      "id": 1243731843,
+      "author": "lcnr",
+      "created_at": "2022-09-12T13:19:38Z",
+      "updated_at": "2022-09-12T13:20:43Z",
+      "body": "This pull request changes the compiler to stop using `Reveal::All` at any point until `borrowck` is completed. Using `Reveal::All` means that it is possible to inspect\n- the underlying type of opaque types\n- the value of a \"defaulted\" associated item (requires `feature(specialization)`)\n\n**This breaks existing stable code**\n\nThis mostly impacts const evaluation in the type system, i.e. const generics. We stop leaking the type of opaque types, making them pretty much unusable in constants in the type system. For examples, see the added tests in `ui/impl-trait/in-ctfe`.\n\nThis is desirable as observing the concrete type of opaque types should not be possible during typeck, and more importantly, trying to reveal the concrete type can cause cycles, as seen in `ui/type-alias-impl-trait/in-where-clauses.rs`. Even worse, current work on implied bounds will move implied bounds into the `param_env`, making them less special and unblocking future work. With this work, `fn foo<'a>() -> &'a impl Send` adds the implied bound `impl Send: 'a` to `foo`, causing a cycle if ctfe is used while type-checking `foo`.\n\nIt also changes `transmute` checking to not use `Reveal::All`. While we could move `transmute` checking out of the `typeck` query, using `Reveal::All` also feels wrong here. See `ui/impl-trait/transmute` for this. Keeping `Reveal::All` for `transmute` checking may also make it harder to properly integrate the size check in the type system in the future. \n\nA crater run found 2 regressions:\n\n## [`mijit`](https://github.com/apt1002/mijit/)\n\nTransmute in a test between an opaque type and the underlying concrete type. Opened PR fixing this in https://github.com/apt1002/mijit/pull/51.\n\n## [`name-it`](https://github.com/GoldsteinE/name-it)\n\nThis crate cannot really be fixed, as it [fundamentally requires this pattern](https://github.com/GoldsteinE/name-it/blob/47544a062a950279fc49c8c3832b7b8e13febb8d/src/lib.rs#L104-L114):\n```rust\nuse std::mem;\nfn returns_opaque() -> impl Sized {\n    0u8\n}\n\nstruct NamedOpaqueType {\n    data: [mem::MaybeUninit<u8>; size_of_fut(returns_opaque)]\n}\n\nconst fn size_of_fut<FUT>(x: fn() -> FUT) -> usize {\n   mem::size_of::<FUT>()\n}\n```\nFor this to work, we would be required to add the notion of \"opaque values\" to CTFE. I don't know how complex of a change this would be, but expect it to not be trivial. While really unfortunate, I propose to accept the breakage of this crate. Hopefully the crate will be fully obsolete due to stable TAIT in the near future.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 1243731912,
+      "author": "rfcbot",
+      "created_at": "2022-09-12T13:19:40Z",
+      "updated_at": "2022-09-12T20:02:43Z",
+      "body": "Team member @lcnr has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @compiler-errors\n* [ ] @cramertj\n* [ ] @jackh726\n* [ ] @joshtriplett\n* [x] @lcnr\n* [ ] @nikomatsakis\n* [x] @oli-obk\n* [ ] @pnkfelix\n* [ ] @scottmcm\n* [x] @spastorino\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1249674683,
+      "author": "lcnr",
+      "created_at": "2022-09-16T18:25:20Z",
+      "updated_at": "2022-09-16T18:25:20Z",
+      "body": "@rfcbot fcp cancel"
+    },
+    {
+      "id": 1249674704,
+      "author": "rfcbot",
+      "created_at": "2022-09-16T18:25:21Z",
+      "updated_at": "2022-09-16T18:25:21Z",
+      "body": "@lcnr proposal cancelled."
+    },
+    {
+      "id": 1249693270,
+      "author": "lcnr",
+      "created_at": "2022-09-16T18:44:56Z",
+      "updated_at": "2022-09-16T18:44:56Z",
+      "body": "I lowered some of the changes to a future compat lint which should hopefully allow us to merge this PR quickly without figuring out our exact goals for opaque types. \n\n---\n\nThis pull request changes the compiler to stop using `Reveal::All` at any point until `borrowck` is completed. Using `Reveal::All` means that it is possible to inspect\n- the underlying type of opaque types\n- the value of a \"defaulted\" associated item (requires `feature(specialization)`)\n\nIn cases where this is known to break existing code, we retry the failing code with `Reveal::All`, emitting a future compatibility lint in case that succeeds. The cases where we emit a future compatibility lint are const evaluation for type system constants and `transmute` checking. **We currently do not retry for patterns, this is a breaking change, even if not discovered using crater.** See `in-ctfe/match-arm-exhaustive.rs` for an example. In case this causes an actual regression, we could extend the future compatibility lint to this area as well.\n\nThis PR is necessary as using `Reveal::All` before `borrowck` is incorrect and blocks work on implied bounds. Even if we want to fully embrace opaque types in these places - which is not trivial, see https://github.com/rust-lang/rust/pull/101478#issuecomment-1246610070, the approach then should not use `Reveal::All`. So even then, this PR will be \"correct\". I do not want to wait with my implied bounds work until this is figured out.\n\n \n\nA crater run found 2 impacted crates:\n\n## [`mijit`](https://github.com/apt1002/mijit/)\n\nTransmute in a test between an opaque type and the underlying concrete type. Opened PR fixing this in https://github.com/apt1002/mijit/pull/51.\n\n## [`name-it`](https://github.com/GoldsteinE/name-it)\n\nThis crate cannot really be fixed to avoid the lint, as it [fundamentally requires this pattern](https://github.com/GoldsteinE/name-it/blob/47544a062a950279fc49c8c3832b7b8e13febb8d/src/lib.rs#L104-L114):\n```rust\nuse std::mem;\nfn returns_opaque() -> impl Sized {\n    0u8\n}\n\nstruct NamedOpaqueType {\n    data: [mem::MaybeUninit<u8>; size_of_fut(returns_opaque)]\n}\n\nconst fn size_of_fut<FUT>(x: fn() -> FUT) -> usize {\n   mem::size_of::<FUT>()\n}\n```\n@rfcbot fcp merge"
+    },
+    {
+      "id": 1249693297,
+      "author": "rfcbot",
+      "created_at": "2022-09-16T18:44:57Z",
+      "updated_at": "2022-09-16T18:49:05Z",
+      "body": "Team member @lcnr has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @compiler-errors\n* [ ] @cramertj\n* [ ] @jackh726\n* [ ] @joshtriplett\n* [x] @lcnr\n* [ ] @nikomatsakis\n* [ ] @oli-obk\n* [ ] @pnkfelix\n* [ ] @scottmcm\n* [ ] @spastorino\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    }
+  ]
+}

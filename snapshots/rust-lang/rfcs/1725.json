@@ -1,0 +1,45 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 1725,
+  "title": "Add ptr::{read,write}_unaligned",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "Amanieu",
+  "created_at": "2016-08-22T16:36:50Z",
+  "closed_at": "2016-11-23T05:59:27Z",
+  "labels": [
+    "A-raw-pointers",
+    "T-libs-api",
+    "final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 258320582,
+      "author": "brson",
+      "created_at": "2016-11-04T01:15:43Z",
+      "updated_at": "2016-11-04T01:15:43Z",
+      "body": "I'm inclined to move this to FCP to see if we can stir up more opinions.\n\nIt looks to me like these are the major points:\n- `read_unaligned` and `write_unaligned` are very simple wrappers around existing features, but these make it obvious what low-level tool to reach for for unaligned access.\n- These don't provide any sort of abstraction to attempt to protect the user from themselves. One might e.g. want all unaligned values to be wrapped in `Unaligned`.\n- On the other hand, these are low-level building blocks, and we don't have much insight into what people should be doing with them. An `Unaligned` type can be built from these.\n- This solution pessimistically assumes the alignment is 1, and doesn't support any other alignments.\n- It may be preferable to use attributes to give types alignment like `#[align(1)] NewType(...)`.\n- There are concerns about combination with other features, e.g. what if somebody wants volatile + unaligned access, then we'll need new functions, but it's been asserted that volatile + unaligned at least is unlikely to be a real case.\n\nMy inclination is that this is useful as-is for a pretty common case, and low risk. But I also think the case both for and against are not that strong. We don't need this in tree but it would be good to have some signaling that one can do unaligned load and store, and this is how.\n\n@rfcbot fcp merge\n"
+    },
+    {
+      "id": 258321269,
+      "author": "rfcbot",
+      "created_at": "2016-11-04T01:21:03Z",
+      "updated_at": "2016-11-12T01:11:27Z",
+      "body": "Team member @brson has proposed to merge this. The next step is review by the rest of the tagged teams:\n- [x] @BurntSushi\n- [x] @Kimundi\n- [x] @alexcrichton\n- [x] @aturon\n- [x] @brson\n- [x] @sfackler\n\nNo concerns currently listed.\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/dikaiosune/rust-dashboard/blob/master/RFCBOT.md) for info about what commands tagged team members can give me.\n"
+    },
+    {
+      "id": 260090729,
+      "author": "rfcbot",
+      "created_at": "2016-11-12T01:11:28Z",
+      "updated_at": "2016-11-12T01:11:28Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/1725#issuecomment-258321269). :bell:\n"
+    },
+    {
+      "id": 262122692,
+      "author": "rfcbot",
+      "created_at": "2016-11-22T01:38:50Z",
+      "updated_at": "2016-11-22T01:38:50Z",
+      "body": "The final comment period is now complete."
+    }
+  ]
+}

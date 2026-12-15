@@ -1,0 +1,61 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 3543,
+  "title": "RFC: patchable-function-entry",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "maurer",
+  "created_at": "2023-12-12T22:26:47Z",
+  "closed_at": "2024-03-27T01:17:29Z",
+  "labels": [
+    "T-compiler",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 1864820358,
+      "author": "tmandry",
+      "created_at": "2023-12-20T16:56:19Z",
+      "updated_at": "2023-12-20T16:56:19Z",
+      "body": "@rfcbot merge\n\nThis seems like a reasonable use case to support, so I think we should do it.\n\nI agree with @joshtriplett that the differing meanings between the CLI flag and the attribute will create confusion. We should do something to mitigate that.\n\n@rfcbot concern difference between flag and attribute count meanings is confusing"
+    },
+    {
+      "id": 1864820416,
+      "author": "rfcbot",
+      "created_at": "2023-12-20T16:56:22Z",
+      "updated_at": "2024-03-02T20:58:04Z",
+      "body": "Team member @tmandry has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Aaron1011\n* [ ] @cjgillot\n* [x] @compiler-errors\n* [x] @davidtwco\n* [x] @eddyb\n* [x] @estebank\n* [x] @jackh726\n* [x] @joshtriplett\n* [x] @lcnr\n* [x] @matthewjasper\n* [x] @michaelwoerister\n* [x] @nagisa\n* [x] @nikomatsakis\n* [x] @oli-obk\n* [x] @petrochenkov\n* [x] @pnkfelix\n* [ ] @scottmcm\n* [x] @tmandry\n* [x] @wesleywiser\n\nConcerns:\n\n* ~~difference between flag and attribute count meanings is confusing~~ resolved by https://github.com/rust-lang/rfcs/pull/3543#issuecomment-1918126510\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1876936462,
+      "author": "nikomatsakis",
+      "created_at": "2024-01-04T11:25:14Z",
+      "updated_at": "2024-01-04T11:25:14Z",
+      "body": "@rfcbot reviewed\n\nI am generally aligned with @tmandry here, and I concur with @wesleywiser that we should try not to make monomorphization behavior hard-coded. I'm signalling as reviewed because I trust the thread to reach reasonable conclusions.\n\nMy general preferences are:\n\n* more explicit (and fewer) names = good for niche features\n* align with gcc/clang = good, people should be able to copy/paste, at least for the values if not necessarily the names of the fields\n\nI'm of mixed minds about `#[unpatchable]`, it seems mildly better to have a single attribute with explicit zeros or something like that, but I'm trying to put my finger on why. I guess it seems easier to document, grep for, etc. (Another option would be `#[patchable_function_entry(no)]` or some similar opt-out.)"
+    },
+    {
+      "id": 1918126510,
+      "author": "tmandry",
+      "created_at": "2024-01-31T00:10:19Z",
+      "updated_at": "2024-01-31T00:10:19Z",
+      "body": "I'm happy with those changes. Thanks @maurer!\n\n@rfcbot resolve difference between flag and attribute count meanings is confusing"
+    },
+    {
+      "id": 1974908655,
+      "author": "rfcbot",
+      "created_at": "2024-03-02T21:02:48Z",
+      "updated_at": "2024-03-02T21:02:48Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3543#issuecomment-1864820416). :bell:"
+    },
+    {
+      "id": 1992586210,
+      "author": "rfcbot",
+      "created_at": "2024-03-12T21:04:00Z",
+      "updated_at": "2024-03-12T21:04:00Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3543#issuecomment-1864820416), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

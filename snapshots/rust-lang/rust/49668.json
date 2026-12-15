@@ -1,0 +1,49 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 49668,
+  "title": "Tracking issue for the GlobalAlloc trait and related APIs",
+  "kind": "issue",
+  "state": "closed",
+  "author": "SimonSapin",
+  "created_at": "2018-04-04T21:39:17Z",
+  "closed_at": "2018-06-12T02:48:26Z",
+  "labels": [
+    "A-allocators",
+    "B-unstable",
+    "C-tracking-issue",
+    "T-libs-api",
+    "disposition-merge",
+    "final-comment-period",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 382906160,
+      "author": "alexcrichton",
+      "created_at": "2018-04-19T23:00:58Z",
+      "updated_at": "2018-04-19T23:00:58Z",
+      "body": "@rfcbot fcp merge\n\nThe global allocator APIs and associated infrastructure have been around for a **very** long time at this point and I think that it's high-time to propose stabilization. With @SimonSapin's recent PR to refactor out a `GlobalAlloc` trait I'd like to FCP to stabilize just that trait and associated items (plus a conservative API on `Layout`)"
+    },
+    {
+      "id": 382906163,
+      "author": "rfcbot",
+      "created_at": "2018-04-19T23:00:58Z",
+      "updated_at": "2018-05-24T18:29:38Z",
+      "body": "Team member @alexcrichton has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @Kimundi\n* [x] @SimonSapin\n* [x] @alexcrichton\n* [x] @aturon\n* [x] @dtolnay\n* [x] @sfackler\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 383219325,
+      "author": "rfcbot",
+      "created_at": "2018-04-20T20:53:19Z",
+      "updated_at": "2018-04-20T20:53:19Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/49668#issuecomment-382906163). :bell:"
+    },
+    {
+      "id": 385526503,
+      "author": "rfcbot",
+      "created_at": "2018-04-30T20:57:28Z",
+      "updated_at": "2018-04-30T20:57:28Z",
+      "body": "The final comment period is now complete."
+    }
+  ]
+}

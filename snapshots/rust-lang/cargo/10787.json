@@ -1,0 +1,67 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 10787,
+  "title": "Change precedence of `build-override`",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "Imberflur",
+  "created_at": "2022-06-24T03:51:24Z",
+  "closed_at": "2023-03-07T17:44:28Z",
+  "labels": [
+    "S-waiting-on-review",
+    "T-cargo",
+    "disposition-merge",
+    "proposed-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1169551310,
+      "author": "weihanglo",
+      "created_at": "2022-06-29T05:33:07Z",
+      "updated_at": "2022-06-29T05:33:07Z",
+      "body": "@rfcbot merge\n\nIt makes sense to me as a more specific overrides taking higher precedence than glob one. Though this changes the old behaviour, need the team to take a look."
+    },
+    {
+      "id": 1169551326,
+      "author": "rfcbot",
+      "created_at": "2022-06-29T05:33:08Z",
+      "updated_at": "2022-06-30T01:19:06Z",
+      "body": "Team member @weihanglo has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Eh2406\n* [ ] @ehuss\n* [ ] @epage\n* [ ] @joshtriplett\n* [x] @weihanglo\n\nConcerns:\n\n* future-globs (https://github.com/rust-lang/cargo/pull/10787#issuecomment-1170646225)\n* intuition (https://github.com/rust-lang/cargo/pull/10787#issuecomment-1170647445)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1170646225,
+      "author": "epage",
+      "created_at": "2022-06-30T01:16:36Z",
+      "updated_at": "2022-07-26T17:25:07Z",
+      "body": "@rfcbot concern future-globs\n\nThis changes the precedence from\n1. Profiles in `.cargo/config` files (using same order as below).\n2. `profile.dev.package.<name>`\n3. `profile.dev.package.*`\n4. `profile.dev.build-override`\n5. `profile.dev`\n\nto\n1. Profiles in `.cargo/config` files (using same order as below).\n2. `profile.dev.package.<name>`\n3. `profile.dev.build-override`\n4. `profile.dev.package.*`\n5. `profile.dev`\n\nWith the original, it can really be simplified to \n1. Profiles in `.cargo/config` files (using same order as below).\n2. `profile.dev.package.<glob>`\n3. `profile.dev.build-override`\n4. `profile.dev`\n\nWhere our glob syntax only allows `*` without anything before or after.\n\nWhat is the likelihood we'd expand our glob syntax?  What would this change look like after expanding our glob syntax?  Would we want literals to come first, then `build-override` then any glob?  Or would we want all non naked `*` globs to come before `build-override?  Or would we not want this change after expanding the glob syntax?"
+    },
+    {
+      "id": 1170647445,
+      "author": "epage",
+      "created_at": "2022-06-30T01:19:02Z",
+      "updated_at": "2022-06-30T01:19:02Z",
+      "body": "@rfcbot concern intuition\n\nWhen writing up the previous concern, I realized that there is also an intuition problem.  While the original issue said that `*` is expected to be lower than `build-override` within a specific profile configuration, I suspect users would not expect `<name>` to be at a different precedence level than `*` and that this would lead to confusion.  While we are documenting the behavior, that is likely to be later in the development cycle and more frustrating."
+    },
+    {
+      "id": 1458573099,
+      "author": "weihanglo",
+      "created_at": "2023-03-07T17:39:36Z",
+      "updated_at": "2023-03-07T17:39:36Z",
+      "body": "@rfcbot close\n\nThanks @Imberflur for your efforts. We're still seeking a solution to #9351."
+    },
+    {
+      "id": 1458574201,
+      "author": "weihanglo",
+      "created_at": "2023-03-07T17:40:33Z",
+      "updated_at": "2023-03-07T17:40:33Z",
+      "body": "@rfcbot cancel"
+    },
+    {
+      "id": 1458574225,
+      "author": "rfcbot",
+      "created_at": "2023-03-07T17:40:34Z",
+      "updated_at": "2023-03-07T17:40:34Z",
+      "body": "@weihanglo proposal cancelled."
+    }
+  ]
+}

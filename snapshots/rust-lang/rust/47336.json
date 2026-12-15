@@ -1,0 +1,47 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 47336,
+  "title": "Tracking issue for Box::into_raw_non_null",
+  "kind": "issue",
+  "state": "closed",
+  "author": "SimonSapin",
+  "created_at": "2018-01-10T20:11:21Z",
+  "closed_at": "2020-07-29T08:49:30Z",
+  "labels": [
+    "B-unstable",
+    "C-tracking-issue",
+    "T-libs-api",
+    "disposition-close",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 586589016,
+      "author": "SimonSapin",
+      "created_at": "2020-02-15T13:11:43Z",
+      "updated_at": "2020-02-15T13:11:43Z",
+      "body": "Oooh that’s is a very interesting one, thanks @omni-viral. [`Box::leak`](https://doc.rust-lang.org/std/boxed/struct.Box.html#method.leak) even already documents `Box::from_raw` as a valid way to drop (or presumably recover) a box that has previously been leaked.\n\nI think I’d be happy with:\n\n* Deprecate `into_raw_non_null`, with a warning message that says to use `NonNull::from(Box::leak(b))` instead\n* Change all internal uses to do so\n* After some time, remove this deprecated unstable method.\n\nHow does this sound?\n\n@rfcbot fcp close"
+    },
+    {
+      "id": 586589019,
+      "author": "rfcbot",
+      "created_at": "2020-02-15T13:11:44Z",
+      "updated_at": "2020-04-15T12:00:06Z",
+      "body": "Team member @SimonSapin has proposed to close this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @KodrAus\n* [x] @SimonSapin\n* [x] @dtolnay\n* [ ] @sfackler\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 613997526,
+      "author": "rfcbot",
+      "created_at": "2020-04-15T12:06:37Z",
+      "updated_at": "2020-04-15T12:06:37Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/47336#issuecomment-586589019). :bell:"
+    },
+    {
+      "id": 619369613,
+      "author": "rfcbot",
+      "created_at": "2020-04-25T12:08:04Z",
+      "updated_at": "2020-04-25T12:08:04Z",
+      "body": "The final comment period, with a disposition to **close**, as per the [review above](https://github.com/rust-lang/rust/issues/47336#issuecomment-586589019), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

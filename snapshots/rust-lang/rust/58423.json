@@ -1,0 +1,41 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 58423,
+  "title": "Relax Read bounds on a bunch of BufReader<R> methods",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "nox",
+  "created_at": "2019-02-13T11:31:23Z",
+  "closed_at": "2019-03-05T08:34:54Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 466611678,
+      "author": "dtolnay",
+      "created_at": "2019-02-23T03:23:32Z",
+      "updated_at": "2019-02-23T03:23:32Z",
+      "body": "@rfcbot fcp merge\n\n#### Stable methods:\n\n```diff\n  impl<R> BufReader<R>\n- where\n-     R: Read,\n  {\n      pub fn get_ref(&self) -> &R { &self.inner }\n      pub fn get_mut(&mut self) -> &mut R { &mut self.inner }\n      pub fn into_inner(self) -> R { self.inner }\n  }\n```\n\n#### Unstable methods (#45323):\n\n```diff\n  impl<R> BufReader<R>\n- where\n-     R: Read,\n  {\n      pub fn buffer(&self) -> &[u8] { &self.buf[self.pos..self.cap] }\n  }\n```"
+    },
+    {
+      "id": 466611679,
+      "author": "rfcbot",
+      "created_at": "2019-02-23T03:23:32Z",
+      "updated_at": "2019-02-23T17:40:04Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @Kimundi\n* [x] @SimonSapin\n* [x] @alexcrichton\n* [x] @dtolnay\n* [x] @sfackler\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 466672521,
+      "author": "rfcbot",
+      "created_at": "2019-02-23T17:42:46Z",
+      "updated_at": "2019-02-23T17:42:46Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/58423#issuecomment-466611679). :bell:"
+    }
+  ]
+}

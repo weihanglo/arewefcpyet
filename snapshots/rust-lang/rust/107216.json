@@ -1,0 +1,30 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 107216,
+  "title": "Document panic from thread::current",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "dtolnay",
+  "created_at": "2023-01-23T07:03:53Z",
+  "closed_at": "2023-04-23T01:15:11Z",
+  "labels": [
+    "A-thread",
+    "T-libs"
+  ],
+  "comments": [
+    {
+      "id": 1399897450,
+      "author": "dtolnay",
+      "created_at": "2023-01-23T07:08:28Z",
+      "updated_at": "2023-01-23T07:08:28Z",
+      "body": "Not sure whether we're able to guarantee a safe panic in this situation, or if this use of atexit is unsound.\n\n@rfcbot poll libs Guarantee panic?"
+    },
+    {
+      "id": 1399897470,
+      "author": "rfcbot",
+      "created_at": "2023-01-23T07:08:29Z",
+      "updated_at": "2023-01-23T07:08:30Z",
+      "body": "Team member @dtolnay has asked teams: T-libs, for consensus on: \n > Guarantee panic?\n\n* [ ] @Amanieu\n* [ ] @cuviper\n* [ ] @joshtriplett\n* [ ] @m-ou-se\n* [ ] @the8472\n"
+    }
+  ]
+}

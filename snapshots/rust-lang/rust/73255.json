@@ -1,0 +1,59 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 73255,
+  "title": "Tracking issue for `#![feature(const_precise_live_drops)]`",
+  "kind": "issue",
+  "state": "open",
+  "author": "ecstatic-morse",
+  "created_at": "2020-06-11T21:28:36Z",
+  "closed_at": null,
+  "labels": [
+    "A-const-eval",
+    "A-destructors",
+    "B-unstable",
+    "C-tracking-issue",
+    "F-const_precise_live_drops",
+    "PG-const-traits",
+    "S-tracking-needs-summary",
+    "T-compiler",
+    "T-lang",
+    "T-types"
+  ],
+  "comments": [
+    {
+      "id": 938086246,
+      "author": "oli-obk",
+      "created_at": "2021-10-07T19:21:38Z",
+      "updated_at": "2021-10-07T19:21:38Z",
+      "body": "# Request for stabilization\n\nI would like to stabilize the `const_precise_live_drops` feature.\n\n## Summary\n\nIt enables more code to be accepted in const fn. Caveat: const checking is now dependent on drop elaboration, so changes to drop elaboration can silently change what code is allowed in const fn. Details can be found at https://github.com/rust-lang/rust/issues/73255#issuecomment-889420241\n\nA prominent example that doesn't work right now, but would with this feature is `Option::unwrap`:\n\n```rust\nconst fn unwrap<T>(opt: Option<T>) -> T {\n    match opt {\n        Some(x) => x,\n        None => panic!(),\n    }\n}\n```\n\nrustc believes that `opt` will still get dropped in the panic arm (when const checks are running), because the MIR still contains a `Drop` terminator on that arm.\n\n## Documentation \n\nThere is none. This feature solely reorders existing passes.\n\n## Tests\n\n* [Demonstrate field and variants being moved out of](https://github.com/rust-lang/rust/blob/673d0db5e393e9c64897005b470bfeb6d5aec61b/src/test/ui/consts/control-flow/drop-precise.rs) (without the feature const checks think that the original aggregate may still get dropped and thus execute a non-const destructor)\n* [check that only unstable const fn can use the feature](https://github.com/rust-lang/rust/blob/673d0db5e393e9c64897005b470bfeb6d5aec61b/src/test/ui/consts/unstable-precise-live-drops-in-libcore.rs), see also [this test](https://github.com/rust-lang/rust/blob/18587b14d1d820d31151d5c0a633621a67149e78/src/test/ui/consts/stable-precise-live-drops-in-libcore.rs)\n* [check that previously accepted code still works](https://github.com/rust-lang/rust/blob/673d0db5e393e9c64897005b470bfeb6d5aec61b/src/test/ui/consts/control-flow/drop-pass.rs)\n* [interaction with const drop](https://github.com/rust-lang/rust/blob/cdeba02ff71416e014f7130f75166890688be986/src/test/ui/rfc-2632-const-trait-impl/const-drop-fail.rs), and [more of the same](https://github.com/rust-lang/rust/blob/003d8d3f56848b6f3833340e859b089a09aea36a/src/test/ui/rfc-2632-const-trait-impl/const-drop.rs)\n* [Show limits of the feature](https://github.com/rust-lang/rust/blob/673d0db5e393e9c64897005b470bfeb6d5aec61b/src/test/ui/consts/control-flow/drop-fail.rs)\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 938086256,
+      "author": "rfcbot",
+      "created_at": "2021-10-07T19:21:39Z",
+      "updated_at": "2021-10-25T19:10:30Z",
+      "body": "Team member @oli-obk has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Aaron1011\n* [x] @cramertj\n* [x] @davidtwco\n* [x] @eddyb\n* [ ] @estebank\n* [x] @joshtriplett\n* [x] @lcnr\n* [x] @matthewjasper\n* [ ] @michaelwoerister\n* [x] @nagisa\n* [ ] @nikomatsakis\n* [x] @oli-obk\n* [x] @petrochenkov\n* [ ] @pnkfelix\n* [ ] @scottmcm\n* [ ] @wesleywiser\n\nConcerns:\n\n* reference-material (https://github.com/rust-lang/rust/issues/73255#issuecomment-946942927)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 946942927,
+      "author": "nikomatsakis",
+      "created_at": "2021-10-19T17:28:21Z",
+      "updated_at": "2021-10-19T17:28:21Z",
+      "body": "@rfcbot concern reference-material\n\nI'm raising @cramertj's point to an actual concern. I don't think we need a \"formal specification\" but I do think we need documentation in the reference. It doesn't have to be enough to implement things independently, but I think that it should be enough that humans can understand it. @ecstatic-morse let's sync up about it a bit."
+    },
+    {
+      "id": 970560732,
+      "author": "nikomatsakis",
+      "created_at": "2021-11-16T18:40:20Z",
+      "updated_at": "2021-11-16T18:40:20Z",
+      "body": "Based on the previous comment, cancelling stabilization proposal:\n\n@rfcbot fcp cancel"
+    },
+    {
+      "id": 970560748,
+      "author": "rfcbot",
+      "created_at": "2021-11-16T18:40:21Z",
+      "updated_at": "2021-11-16T18:40:21Z",
+      "body": "@nikomatsakis proposal cancelled."
+    }
+  ]
+}

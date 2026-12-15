@@ -1,0 +1,110 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 76894,
+  "title": "Lint for unused borrows as part of `UNUSED_MUST_USE`",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "ecstatic-morse",
+  "created_at": "2020-09-18T20:46:14Z",
+  "closed_at": "2021-05-24T18:25:31Z",
+  "labels": [
+    "S-waiting-on-author",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "needs-fcp"
+  ],
+  "comments": [
+    {
+      "id": 698039883,
+      "author": "scottmcm",
+      "created_at": "2020-09-24T00:23:50Z",
+      "updated_at": "2020-09-24T00:24:25Z",
+      "body": "This makes sense to me.  [Since we lint on `!x;`](https://play.rust-lang.org/?version=stable&mode=debug&edition=2018&gist=05a15125c12763d704d40707dcda3228), we might as well lint on `&x` too.\n\nI don't know whether this needs a full FCP (we can talk about it on Monday), but in case it does,\n@rfcbot fcp merge"
+    },
+    {
+      "id": 698039888,
+      "author": "rfcbot",
+      "created_at": "2020-09-24T00:23:51Z",
+      "updated_at": "2020-10-19T18:59:06Z",
+      "body": "Team member @scottmcm has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @cramertj\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @pnkfelix\n* [x] @scottmcm\n* [x] @withoutboats\n\nConcerns:\n\n* crater (https://github.com/rust-lang/rust/pull/76894#issuecomment-700239448)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 700239448,
+      "author": "withoutboats",
+      "created_at": "2020-09-28T19:37:14Z",
+      "updated_at": "2020-09-28T19:37:14Z",
+      "body": "@rfcbot concern crater\n\nEnthusiastic about this intuitively, but I'd like a crater run to make sure that this isn't going to suddenly lint a large part of the ecosystem or anything."
+    },
+    {
+      "id": 773323796,
+      "author": "withoutboats",
+      "created_at": "2021-02-04T14:03:01Z",
+      "updated_at": "2021-02-04T14:03:01Z",
+      "body": "@rfcbot resolve crater"
+    },
+    {
+      "id": 776144294,
+      "author": "nikomatsakis",
+      "created_at": "2021-02-09T18:25:16Z",
+      "updated_at": "2021-02-09T18:25:16Z",
+      "body": "@rfcbot fcp cancel\n\nIt seems like there's a bug in the RFC bot. I'm going to cancel the FCP and restart it to get things going on."
+    },
+    {
+      "id": 776144304,
+      "author": "rfcbot",
+      "created_at": "2021-02-09T18:25:17Z",
+      "updated_at": "2021-02-09T18:25:17Z",
+      "body": "@nikomatsakis proposal cancelled."
+    },
+    {
+      "id": 776144454,
+      "author": "nikomatsakis",
+      "created_at": "2021-02-09T18:25:33Z",
+      "updated_at": "2021-02-09T18:25:33Z",
+      "body": "@rfcbot fcp merge "
+    },
+    {
+      "id": 776144470,
+      "author": "rfcbot",
+      "created_at": "2021-02-09T18:25:33Z",
+      "updated_at": "2021-02-17T15:34:23Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @cramertj\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @pnkfelix\n* [x] @scottmcm\n\nConcerns:\n\n* ~~crater-run-warnings~~ resolved by https://github.com/rust-lang/rust/pull/76894#issuecomment-780638261\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 776151270,
+      "author": "rfcbot",
+      "created_at": "2021-02-09T18:36:36Z",
+      "updated_at": "2021-02-09T18:36:36Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/76894#issuecomment-776144470). :bell:"
+    },
+    {
+      "id": 777022041,
+      "author": "nikomatsakis",
+      "created_at": "2021-02-10T20:43:15Z",
+      "updated_at": "2021-02-10T20:43:15Z",
+      "body": "@rfcbot concern crater-run-warnings\n\nI'm repeating my questions to @ecstatic-morse or others. Do we know why pin-project is getting warnings? What about embedded-hal?\n\n\n"
+    },
+    {
+      "id": 780638261,
+      "author": "nikomatsakis",
+      "created_at": "2021-02-17T15:34:21Z",
+      "updated_at": "2021-02-17T15:34:21Z",
+      "body": "@ecstatic-morse thanks for the writeup! I'm satisfied by these comments. I'm going to resolve the concern.\n\n@rfcbot resolve crater-run-warnings"
+    },
+    {
+      "id": 780638306,
+      "author": "rfcbot",
+      "created_at": "2021-02-17T15:34:24Z",
+      "updated_at": "2021-02-17T15:34:24Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/76894#issuecomment-776144470). :bell:"
+    },
+    {
+      "id": 787090935,
+      "author": "rfcbot",
+      "created_at": "2021-02-27T15:35:22Z",
+      "updated_at": "2021-02-27T15:35:22Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/76894#issuecomment-776144470), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

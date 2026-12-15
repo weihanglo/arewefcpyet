@@ -1,0 +1,97 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 55431,
+  "title": "Unsized rvalues: implement boxed closure impls.",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "qnighy",
+  "created_at": "2018-10-28T06:57:04Z",
+  "closed_at": "2019-03-11T13:01:04Z",
+  "labels": [
+    "S-blocked",
+    "T-lang",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 443839883,
+      "author": "cramertj",
+      "created_at": "2018-12-03T19:32:37Z",
+      "updated_at": "2018-12-03T19:32:37Z",
+      "body": "@rfcbot fcp merge\n\nThis change introduces the following (insta-stable) trait impls:\n```rust\nimpl<A, F: FnOnce<A> + ?Sized> FnOnce<A> for Box<F> { .. }\nimpl<A, F: FnMut<A> + ?Sized> FnMut<A> for Box<F> { .. }\nimpl<A, F: Fn<A> + ?Sized> Fn<A> for Box<F> { .. }\n```\nDefining these impls requires the use of the `unsized_locals` feature and we'd ideally like to gate these impls since they rely on unstable features in order to make it possible to implement them (i.e. it's not just this particular impl that is unstable as with e.g. most of std, but implementing them at all is impossible without the unstable feature or some extra-clever and probably UB hacks).\n\nHowever, we don't have the machinery (and possibly won't ever have the machinery) to make trait impls unstable. As such, merging this PR makes `Box<FnOnce()>` instantly call-able on stable.\n\nThese implementations have been desired for a long time but have been impossible to add until now. I'm not sure of any other reasonable ways to implement them, or any ways that we might want to change the implementations going forward in a user-observable way."
+    },
+    {
+      "id": 443839897,
+      "author": "rfcbot",
+      "created_at": "2018-12-03T19:32:39Z",
+      "updated_at": "2019-01-29T02:10:06Z",
+      "body": "Team member @cramertj has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Centril\n* [x] @Kimundi\n* [x] @SimonSapin\n* [x] @alexcrichton\n* [x] @aturon\n* [x] @cramertj\n* [x] @dtolnay\n* [x] @eddyb\n* [ ] @joshtriplett\n* [x] @nikomatsakis\n* [x] @nrc\n* [x] @pnkfelix\n* [x] @scottmcm\n* [x] @sfackler\n* [x] @withoutboats\n\nConcerns:\n\n* ~~i-need-to-think-about-this~~ resolved by https://github.com/rust-lang/rust/issues/55431#issuecomment-450023597\n* ~~risky-stabilization-order~~ resolved by https://github.com/rust-lang/rust/issues/55431#issuecomment-457785270\n* ~~unimplementable-if-unsized-does-not-pan-out~~ resolved by https://github.com/rust-lang/rust/issues/55431#issuecomment-444228146\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 444124951,
+      "author": "alexcrichton",
+      "created_at": "2018-12-04T14:46:41Z",
+      "updated_at": "2018-12-04T14:46:41Z",
+      "body": "@rfcbot concern unimplementable-if-unsized-does-not-pan-out\n\nHistorically we've avoiding expanding the stable API surface area of the standard library with unstable features. One of the best examples here is specialization where we've exclusively used it so far for performance improvements and we haven't started to use it for actually expanding trait impls yet. The rationale for this is that we can probably recover performance via other means if absolutely necessary if the unstable feature (specialization) doesn't pan out.\n\nDo we have a similar recourse for this? What if the unstable feature doesn't pan out? Are we confident enough that we can provide this implementation for all of time?"
+    },
+    {
+      "id": 444228146,
+      "author": "alexcrichton",
+      "created_at": "2018-12-04T19:33:01Z",
+      "updated_at": "2018-12-04T19:33:01Z",
+      "body": "@rfcbot resolve unimplementable-if-unsized-does-not-pan-out\n\nSounds solid to me, thanks for the explanation!"
+    },
+    {
+      "id": 444687999,
+      "author": "Centril",
+      "created_at": "2018-12-05T23:15:13Z",
+      "updated_at": "2018-12-05T23:15:13Z",
+      "body": "@rfcbot concern i-need-to-think-about-this"
+    },
+    {
+      "id": 450017925,
+      "author": "cramertj",
+      "created_at": "2018-12-26T20:03:31Z",
+      "updated_at": "2018-12-26T20:03:31Z",
+      "body": "@Centril \n> @rfcbot concern i-need-to-think-about-this\n\nHave you had a chance to think about this? Also, ping \n @SimonSapin\n  @alexcrichton\n  @aturon\n  @joshtriplett\n  @nikomatsakis \n  @pnkfelix\n  @scottmcm\n\nY'all have unchecked boxes :)"
+    },
+    {
+      "id": 450023597,
+      "author": "Centril",
+      "created_at": "2018-12-26T20:43:41Z",
+      "updated_at": "2018-12-26T20:43:41Z",
+      "body": "@cramertj \n\n> Have you had a chance to think about this?\n\n@rfcbot resolve i-need-to-think-about-this\n@rfcbot concern risky-stabilization-order\n\nYeah; I'm nervous about landing an implementation relying on a type system change that isn't stable yet; I think generally, we should move more deliberately with type system features as compared to other areas of the language. Once it is stable I agree we'll want to land these impls for sure. If `unsized_locals` doesn't pan out, adding the vtable shim seems like an ad-hoc strategy that I'd like to be without.\n\nSpeaking of which, what is the progress of `unsized_locals`? In evaluating, it would be useful to know how close we are implementation wise to stabilizing?\n\n> we can still pass self by-pointer into the method and clean up the memory for the Box after the fact\n\nCan you elaborate on this? How and where would that be implemented? The nice thing about `unsized_locals` is that it is generally applicable and not ad-hoc; is this solution that as well?"
+    },
+    {
+      "id": 457785270,
+      "author": "Centril",
+      "created_at": "2019-01-26T01:01:36Z",
+      "updated_at": "2019-01-26T01:01:36Z",
+      "body": "Thanks @cramertj; You make a convincing case that the probability is good that we have sufficient not-super-ad-hoc backup measures should `unsized_locals` not pan out; therefore:\n\n@rfcbot resolve risky-stabilization-order"
+    },
+    {
+      "id": 458239778,
+      "author": "rfcbot",
+      "created_at": "2019-01-28T18:10:02Z",
+      "updated_at": "2019-01-28T18:10:02Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/55431#issuecomment-443839897). :bell:"
+    },
+    {
+      "id": 458278412,
+      "author": "nikomatsakis",
+      "created_at": "2019-01-28T19:57:50Z",
+      "updated_at": "2019-01-28T19:57:50Z",
+      "body": "@rfcbot reviewed\n\nI'm late to the party. But I think I agree with @cramertj that we can, if forced, find another way to supply these impls. And I definitely agree that we ought to supply these impls eventually.\n\n"
+    },
+    {
+      "id": 461538419,
+      "author": "rfcbot",
+      "created_at": "2019-02-07T18:16:13Z",
+      "updated_at": "2019-02-07T18:16:13Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/55431#issuecomment-443839897), is now **complete**."
+    }
+  ]
+}

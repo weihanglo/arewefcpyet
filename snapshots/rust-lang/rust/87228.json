@@ -1,0 +1,117 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 87228,
+  "title": "Decide whether `asm!` and/or `global_asm!` should be exported from the prelude. ",
+  "kind": "issue",
+  "state": "closed",
+  "author": "bstrie",
+  "created_at": "2021-07-17T19:34:23Z",
+  "closed_at": "2021-12-19T15:32:19Z",
+  "labels": [
+    "A-inline-assembly",
+    "C-discussion",
+    "T-libs-api",
+    "disposition-postpone",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 900646383,
+      "author": "joshtriplett",
+      "created_at": "2021-08-17T21:33:48Z",
+      "updated_at": "2021-08-17T21:33:48Z",
+      "body": "@rfcbot merge\n\nIn advance of the next time this gets discussed in a meeting, I'd like to use rfcbot to gauge consensus on keeping `asm!` (and `global_asm!`) in the prelude.\n\nI personally believe they should be available without an import, to give them the appearance of a built-in language mechanism (which they inherently have to be)."
+    },
+    {
+      "id": 900646390,
+      "author": "rfcbot",
+      "created_at": "2021-08-17T21:33:48Z",
+      "updated_at": "2021-09-22T19:36:59Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [x] @m-ou-se\n* [x] @yaahc\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 925265481,
+      "author": "rfcbot",
+      "created_at": "2021-09-22T19:37:22Z",
+      "updated_at": "2021-09-22T19:37:22Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/87228#issuecomment-900646390). :bell:"
+    },
+    {
+      "id": 930051068,
+      "author": "m-ou-se",
+      "created_at": "2021-09-29T10:28:57Z",
+      "updated_at": "2021-09-29T10:39:51Z",
+      "body": "> if everyone else wants it.\n\n@BurntSushi Most of the boxes were checked during the meeting last week, in which most of us expressed not feeling very strongly about this either way, but also not like we had to block this. So it's not so much \"everyone else wants it\", but more a \"everyone else was okay with it\".\n\nThe discussion above shifted my own opinion from 'slightly in favour' to 'slightly against'.\n\nThe accidental closing and re-opening of the issue 5 days ago seems to have removed the issue from rfcbot. Instead of restarting it and filing a concern, I'm going to take this opportunity to see if there might be consensus for the opposite decision: to *close this* without adding `asm!()` to the prelude:\n\n@rfcbot close"
+    },
+    {
+      "id": 930051927,
+      "author": "rfcbot",
+      "created_at": "2021-09-29T10:30:13Z",
+      "updated_at": "2021-09-29T10:30:46Z",
+      "body": "@m-ou-se proposal cancelled."
+    },
+    {
+      "id": 930052007,
+      "author": "rfcbot",
+      "created_at": "2021-09-29T10:30:20Z",
+      "updated_at": "2021-09-29T18:46:23Z",
+      "body": "Team member @m-ou-se has proposed to close this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [ ] @dtolnay\n* [ ] @joshtriplett\n* [x] @m-ou-se\n* [x] @yaahc\n\nConcerns:\n\n*  (https://github.com/rust-lang/rust/issues/87228#issuecomment-930448704)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 930433072,
+      "author": "yaahc",
+      "created_at": "2021-09-29T18:24:22Z",
+      "updated_at": "2021-09-29T18:24:22Z",
+      "body": "I'm happy either way, though I do find @matklad's IDE based reasoning to be somewhat compelling.\n\n@rfcbot review"
+    },
+    {
+      "id": 930444514,
+      "author": "rfcbot",
+      "created_at": "2021-09-29T18:40:13Z",
+      "updated_at": "2021-09-29T18:40:13Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/87228#issuecomment-930052007). :bell:"
+    },
+    {
+      "id": 930448704,
+      "author": "joshtriplett",
+      "created_at": "2021-09-29T18:46:20Z",
+      "updated_at": "2021-09-29T18:46:20Z",
+      "body": "@rfcbot concern\n\nI do care enough about this to not want to close it. I still feel like this should feel like part of the language, and feel built in and available."
+    },
+    {
+      "id": 989199260,
+      "author": "joshtriplett",
+      "created_at": "2021-12-08T21:11:42Z",
+      "updated_at": "2021-12-08T21:11:42Z",
+      "body": "We discussed this again in today's @rust-lang/libs-api meeting.\n\nOur consensus was, roughly:\n- Many of us would like to avoid the friction of importing `asm` in every module that uses it (e.g. allowing modules to drop in an `asm!(\"int 3\")` or an `outb` to a serial port or debugging device and similar debugging techniques that should be as easy as println debugging).\n- However, many of us (an overlapping \"many\", not a disjoint one) also want to see macros in std/core become more sorted into modules, rather than all being exposed at the top level.\n- We could resolve this tension if there were a language feature for \"crate preludes\", meaning that rather than every *module* having to `use std::arch::asm`, only the top-level module of a crate would need to declare that as being part of the crate's prelude for every module.\n\nWe agreed to postpone this library proposal and leave `asm!` and `global_asm!` out of the prelude, in favor of a language proposal for \"crate preludes\".\n\nWe can reconsider this as part of the tradeoffs for evaluating that language proposal.\n\n@rfcbot cancel\n\n@rfcbot postpone"
+    },
+    {
+      "id": 989199269,
+      "author": "rfcbot",
+      "created_at": "2021-12-08T21:11:44Z",
+      "updated_at": "2021-12-08T21:11:44Z",
+      "body": "@joshtriplett proposal cancelled."
+    },
+    {
+      "id": 989199288,
+      "author": "rfcbot",
+      "created_at": "2021-12-08T21:11:45Z",
+      "updated_at": "2021-12-15T17:42:29Z",
+      "body": "Team member @joshtriplett has proposed to postpone this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [x] @m-ou-se\n* [x] @yaahc\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 989932763,
+      "author": "rfcbot",
+      "created_at": "2021-12-09T15:01:12Z",
+      "updated_at": "2021-12-09T15:01:12Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/87228#issuecomment-989199288). :bell:"
+    },
+    {
+      "id": 997408602,
+      "author": "rfcbot",
+      "created_at": "2021-12-19T15:12:26Z",
+      "updated_at": "2021-12-19T15:12:26Z",
+      "body": "The final comment period, with a disposition to **postpone**, as per the [review above](https://github.com/rust-lang/rust/issues/87228#issuecomment-989199288), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

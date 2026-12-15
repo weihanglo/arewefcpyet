@@ -1,0 +1,49 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 44490,
+  "title": "Tracking issue for RFC 2132: copy_closures/clone_closures",
+  "kind": "issue",
+  "state": "closed",
+  "author": "aturon",
+  "created_at": "2017-09-11T15:52:41Z",
+  "closed_at": "2018-03-24T21:40:19Z",
+  "labels": [
+    "B-RFC-approved",
+    "B-unstable",
+    "C-tracking-issue",
+    "E-mentor",
+    "T-lang",
+    "WG-epoch",
+    "final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 367782627,
+      "author": "cramertj",
+      "created_at": "2018-02-22T18:53:14Z",
+      "updated_at": "2018-02-22T18:53:14Z",
+      "body": "@rfcbot fcp merge\n\nI propose to stabilize the `clone_closures` and `copy_closures` features, first implemented in https://github.com/rust-lang/rust/pull/44551.\n\nThe following examples demonstrate that the feature is working as intended.\n\nThe RFC specifies that non-`move` closures which do not mutate captured variables are always `Copy` and `Clone`: [Playground link](https://play.rust-lang.org/?gist=b740c23e962719909d18f4d091f0c0a8&version=nightly)\n\nThe RFC specifies that non-`move` closures which mutate captured variables are neither `Copy` nor `Clone`: [Playground link](https://play.rust-lang.org/?gist=39b4de20cd00ffa7e231b40b3a1b8532&version=nightly)\n\nThe RFC specifies that `move` closures are only `Copy` or `Clone` if the values they capture are `Copy` or `Clone`: [Playground link](https://play.rust-lang.org/?gist=10ba20cd09eed54a7756e9a5d367eded&version=nightly)\n\nOne mentioned drawback of the RFC is that cloned `move` closures which mutate variables will mutate independently of the other copies of the same closure. This is intuitive if you think about each copy of the closure as being its own state machine, but it can be surprising. In order to mitigate this, there is ongoing work on an [MIR-based `Copy` lint](https://github.com/rust-lang/rust/issues/45683) to detect cases where copies might cause surprising changes here. I don't believe this issue will arise often enough in practice that we should block stabilization on it."
+    },
+    {
+      "id": 367782630,
+      "author": "rfcbot",
+      "created_at": "2018-02-22T18:53:15Z",
+      "updated_at": "2018-03-19T02:11:11Z",
+      "body": "Team member @cramertj has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [x] @nikomatsakis\n* [x] @nrc\n* [x] @pnkfelix\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 368156927,
+      "author": "rfcbot",
+      "created_at": "2018-02-23T22:28:56Z",
+      "updated_at": "2018-02-23T22:28:56Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/44490#issuecomment-367782630). :bell:"
+    },
+    {
+      "id": 370590526,
+      "author": "rfcbot",
+      "created_at": "2018-03-05T22:29:33Z",
+      "updated_at": "2018-03-05T22:29:33Z",
+      "body": "The final comment period is now complete."
+    }
+  ]
+}

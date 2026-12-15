@@ -1,0 +1,109 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 2476,
+  "title": "Clippy 1.0",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "Manishearth",
+  "created_at": "2018-06-14T21:19:22Z",
+  "closed_at": "2018-10-20T16:56:37Z",
+  "labels": [
+    "A-lint",
+    "T-dev-tools",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 417713786,
+      "author": "Manishearth",
+      "created_at": "2018-08-31T16:13:04Z",
+      "updated_at": "2018-08-31T16:13:04Z",
+      "body": "@rfcbot fcp merge\n\nWe discussed this in Tuesday's meeting, seems like the dust has settled and it's ready to merge."
+    },
+    {
+      "id": 417713790,
+      "author": "rfcbot",
+      "created_at": "2018-08-31T16:13:05Z",
+      "updated_at": "2018-10-10T15:16:27Z",
+      "body": "Team member @Manishearth has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @Manishearth\n* [x] @fitzgen\n* [ ] @japaric\n* [x] @killercup\n* [x] @nrc\n* [x] @steveklabnik\n* [ ] @withoutboats\n\nConcerns:\n\n* ~~cargo-clippy~~ resolved by https://github.com/rust-lang/rfcs/issues/2476#issuecomment-428613162\n* ~~clippy-toml-stability~~ resolved by https://github.com/rust-lang/rfcs/issues/2476#issuecomment-428333483\n* ~~explicit-iter-loop-level~~ resolved by https://github.com/rust-lang/rfcs/issues/2476#issuecomment-418132647\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 417714812,
+      "author": "killercup",
+      "created_at": "2018-08-31T16:16:49Z",
+      "updated_at": "2018-08-31T16:16:49Z",
+      "body": "@rfcbot reviewed\n\nLet's go for it!"
+    },
+    {
+      "id": 417905725,
+      "author": "Manishearth",
+      "created_at": "2018-09-02T05:14:15Z",
+      "updated_at": "2018-09-02T05:14:15Z",
+      "body": "I'll proxy-concern that. It hasn't been brought up so far.\n\n@rfcbot concern explicit-iter-loop-level\n\nSee https://github.com/rust-lang/rfcs/pull/2476#issuecomment-417898686"
+    },
+    {
+      "id": 418132647,
+      "author": "Manishearth",
+      "created_at": "2018-09-03T14:32:54Z",
+      "updated_at": "2018-09-03T14:32:54Z",
+      "body": "It merged and there seemed to be general ageement\n\n@rfcbot resolve explicit-iter-loop-level"
+    },
+    {
+      "id": 418625080,
+      "author": "Manishearth",
+      "created_at": "2018-09-05T07:16:58Z",
+      "updated_at": "2018-09-05T07:16:58Z",
+      "body": "@rfcbot concern clippy-toml-stability\n\nShould we be stabilizing it? Or declare it unstable for now a la https://github.com/rust-lang/rfcs/pull/2476#issuecomment-418620750 ?"
+    },
+    {
+      "id": 428333483,
+      "author": "Manishearth",
+      "created_at": "2018-10-09T20:10:00Z",
+      "updated_at": "2018-10-09T20:10:00Z",
+      "body": "@rfcbot resolve clippy-toml-stability\n\ndiscussed a bit in the meeting, clippy.toml is explicitly unstable"
+    },
+    {
+      "id": 428334576,
+      "author": "fitzgen",
+      "created_at": "2018-10-09T20:13:30Z",
+      "updated_at": "2018-10-09T20:13:30Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 428335196,
+      "author": "rfcbot",
+      "created_at": "2018-10-09T20:15:10Z",
+      "updated_at": "2018-10-09T20:15:10Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2476#issuecomment-417713790). :bell:"
+    },
+    {
+      "id": 428380083,
+      "author": "withoutboats",
+      "created_at": "2018-10-09T22:51:52Z",
+      "updated_at": "2018-10-09T22:51:52Z",
+      "body": "@rfcbot concern cargo-clippy\n\nFollowing from the discussion of rust-lang-nursery/rust-clippy#1358, I'm not certain that `cargo clippy` is the interface we want to settle around for accessing this set of lints. Other than a few references at the beginning of the RFC, I notice that the interface of the `cargo clippy` subcommand is essentially not discussed in this RFC.\n\nI think the most expedient thing would be to edit the RFC to avoid asserting that the interface to clippy will be a `cargo clippy` command, and to just say that we intend to ship clippy with rustup, providing the lints described in the RFC, expanding further to new lints along the guidelines established in the RFC.\n\n---\n\nI'm also concerned that the rules for uplifting lints into rustc are too vague, but I think we're managing that discussion well enough on rust-lang/rust#53224 and don't think I need to register a concern here regarding that."
+    },
+    {
+      "id": 428613162,
+      "author": "withoutboats",
+      "created_at": "2018-10-10T15:16:24Z",
+      "updated_at": "2018-10-10T15:16:24Z",
+      "body": "@rfcbot resolve cargo-clippy\n\nI think we have a shared understanding of what we still don't have consensus on.\n\n>This is intentional, we don't want to legislate too strongly what gets uplifted, more of give some guidelines and mention that uplifts should happen. Actual uplifts should be discussed case by case, as they are in rust-lang/rust#53224\n\nI've raised a concern about that on the issue linked, which we should continue discussing there."
+    },
+    {
+      "id": 428613189,
+      "author": "rfcbot",
+      "created_at": "2018-10-10T15:16:28Z",
+      "updated_at": "2018-10-10T15:16:28Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2476#issuecomment-417713790). :bell:"
+    },
+    {
+      "id": 431590330,
+      "author": "rfcbot",
+      "created_at": "2018-10-20T15:18:11Z",
+      "updated_at": "2018-10-20T15:18:11Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2476#issuecomment-417713790), is now **complete**."
+    }
+  ]
+}

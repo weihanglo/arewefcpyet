@@ -1,0 +1,82 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 3806,
+  "title": "RFC: Add an attribute for raising the alignment of various items",
+  "kind": "pull_request",
+  "state": "open",
+  "author": "Jules-Bertholet",
+  "created_at": "2025-05-01T22:19:24Z",
+  "closed_at": null,
+  "labels": [
+    "I-lang-radar",
+    "T-lang",
+    "disposition-merge",
+    "proposed-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 2891608166,
+      "author": "traviscross",
+      "created_at": "2025-05-19T16:24:43Z",
+      "updated_at": "2025-05-19T18:02:21Z",
+      "body": "In my view, this RFC is well motivated and has a lot of correct details.  Thanks to @Jules-Bertholet for writing this up.  I think we should do it with one adjustment.\n\n*Proposal*: Accept this RFC as written, modulo that:\n\nAs far as this RFC goes, we allow `#[align(..)]` on bindings with all binding modes, and we specify the syntactic grammar as:\n\n```abnf\nIdentifierPattern -> OuterAttribute* `ref`? `mut`? IDENTIFIER ( `@` PatternNoTopAlt )?\n```\n\nSemantically, for the moment, we would disallow attributes other than `align`.\n\nIf maybe we want to hold back on allowing `align` semantically with non-`move` binding modes, I propose we consider that at stabilization time rather than as a carve-out in this RFC.\n\nThe current text contains an argument about how this question should be tied in with a potential decision we might later make about syntax for reference bindings where the binding itself is mutable, but I don't buy it.  We might or might not ever do that, and even if we did, it wouldn't change my own feeling that all the tokens that control the binding mode should appear together in the grammar.  I find the grammar above just too compelling.\n\nIn terms of whether `OuterAttribute*` should appear before or after the binding mode tokens, I've tried some code with it both ways, and I agree it makes more sense at the start of the `IdentifierPattern`.\n\n@rfcbot fcp merge\n"
+    },
+    {
+      "id": 2891608241,
+      "author": "rfcbot",
+      "created_at": "2025-05-19T16:24:45Z",
+      "updated_at": "2026-06-07T15:05:39Z",
+      "body": "@traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nConcerns:\n\n* specify-behavior-with-traits (https://github.com/rust-lang/rfcs/pull/3806#issuecomment-2992331685)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2940897706,
+      "author": "nikomatsakis",
+      "created_at": "2025-06-04T17:55:01Z",
+      "updated_at": "2025-06-04T17:55:01Z",
+      "body": "@rfcbot reviewed \n\nThis makes sense to me. It seems like a capability we should have. I don't like using `#[repr(align(22))]` everywhere; it's too verbose and it's unclear what other \"repr\" attributes might make sense. We can always move that way later if needed. \n\nI do recall us talking about `#[align]` in some *other* context where repr seemed odd -- I think on function items? I didn't notice whether they are covered by this RFC."
+    },
+    {
+      "id": 2940920400,
+      "author": "rfcbot",
+      "created_at": "2025-06-04T18:04:21Z",
+      "updated_at": "2025-06-04T18:04:21Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3806#issuecomment-2891608241). :bell:"
+    },
+    {
+      "id": 2957392744,
+      "author": "tmandry",
+      "created_at": "2025-06-10T00:51:22Z",
+      "updated_at": "2025-06-10T00:51:22Z",
+      "body": "@rfcbot reviewed\n\nThe part of this proposal that gives me the most pause is how it applies to `async fn`. It applies to the function returning the future, which is different from how `#[inline]` works, applying to the poll function. The justification given is reasonable: it should apply to the address of the named function as it does with other functions; any inconsistency here would lead to accidental UB. But it doesn't leave me completely satisfied; the inconsistency with `#[inline]` could just as well lead to confusion and accidental UB.\n\nI think the RFC makes the right choice between the two options, but it leaves me wishing for a third.\n\n> repr(C) currently has two contradictory meanings: “a simple, linear layout algorithm that works the same everywhere” and “an ABI matching that of the target’s standard C compiler”. This RFC does not aim to resolve that conflict; that is being discussed as part of https://github.com/rust-lang/rfcs/pull/3718. Henceforth, we will use repr(C_for_real) to denote “match the system C compiler”, and repr(linear) to denote “simple, portable layout algorithm”; but those names are not normative.\n\nThis implies to me an unresolved question that needs to be resolved ahead of stabilization: What should the actual behavior be for `repr(C)`? Please add this to the RFC."
+    },
+    {
+      "id": 2972892219,
+      "author": "workingjubilee",
+      "created_at": "2025-06-14T17:18:59Z",
+      "updated_at": "2025-06-14T17:18:59Z",
+      "body": "Per my comments:\n- https://github.com/rust-lang/rfcs/pull/3806#discussion_r2147021261\n- https://github.com/rust-lang/rfcs/pull/3806#discussion_r2147022488\n\n@rfcbot concern is-c-repr-enough-without-c++-semantics"
+    },
+    {
+      "id": 2972939374,
+      "author": "rfcbot",
+      "created_at": "2025-06-14T18:07:09Z",
+      "updated_at": "2025-06-14T18:07:09Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3806#issuecomment-2891608241), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    },
+    {
+      "id": 2992331685,
+      "author": "traviscross",
+      "created_at": "2025-06-20T17:23:31Z",
+      "updated_at": "2025-06-20T17:23:31Z",
+      "body": "@rfcbot concern specify-behavior-with-traits\n\nAs discussed in the [stabilization](https://github.com/rust-lang/rust/pull/140261) of `fn_align` -- and thanks to @ehuss for catching this and pointing it out -- this RFC does not have language specifying the behavior of the attribute when applied to items within a trait definition.  This is something we should specify.\n\nI've [asked](https://github.com/rust-lang/rust/pull/140261#issuecomment-2992310618) @Jules-Bertholet to update the language in the RFC for this.  I'll file a concern so that, on resolving it after we review this new language in a lang call, that we'll have restarted the FCP clock.\n"
+    },
+    {
+      "id": 3009730220,
+      "author": "scottmcm",
+      "created_at": "2025-06-26T19:39:45Z",
+      "updated_at": "2025-06-26T19:39:45Z",
+      "body": "Thinking more and seeing updates, I think I'm fine to check a box here, subject to a note that I think this would be a really good thing to split into different features in the compiler for the different parts.  I foresee stabilizing it on fields relatively promptly, but with much less urgency to figure it out for local variables, for example.\n\n@rfcbot reviewed "
+    }
+  ]
+}

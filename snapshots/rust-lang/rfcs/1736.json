@@ -1,0 +1,44 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 1736,
+  "title": "RFC: `core::mem::replace_with` for temporarily moving out of ownership.",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "ticki",
+  "created_at": "2016-09-01T10:15:18Z",
+  "closed_at": "2017-01-04T18:54:08Z",
+  "labels": [
+    "T-libs-api",
+    "final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 252771880,
+      "author": "alexcrichton",
+      "created_at": "2016-10-10T23:22:21Z",
+      "updated_at": "2016-10-10T23:22:21Z",
+      "body": "@rfcbot fcp close\n\nI personally feel that this is such a large footgun where panics-exit-the-program that this functionality wouldn't belong in the standard library. I think it's fine for this to exist on crates.io, and we can even ensure it optimizes away in panic=abort mode. For the standard library, however, having a function in `core::mem` abort the process seems too surprising to stabilize.\n"
+    },
+    {
+      "id": 252774791,
+      "author": "rfcbot",
+      "created_at": "2016-10-10T23:43:29Z",
+      "updated_at": "2016-11-21T22:46:32Z",
+      "body": "Team member @alexcrichton has proposed to close this. The next step is review by the rest of the tagged teams:\n\n* [x] @BurntSushi\n* [x] @Kimundi\n* [x] @alexcrichton\n* [x] @aturon\n* [x] @brson\n* [x] @sfackler\n\nConcerns:\n\n* motivating-code-examples (https://github.com/rust-lang/rfcs/issues/1736#issuecomment-254088445)\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/dikaiosune/rust-dashboard/blob/master/RFCBOT.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 254088445,
+      "author": "BurntSushi",
+      "created_at": "2016-10-17T00:32:49Z",
+      "updated_at": "2016-10-17T00:32:49Z",
+      "body": "Let's see if I use this right.\n\n@rfcbot concern motivating-code-examples\n"
+    },
+    {
+      "id": 263586294,
+      "author": "BurntSushi",
+      "created_at": "2016-11-29T14:36:18Z",
+      "updated_at": "2016-11-29T14:36:18Z",
+      "body": "@rfcbot resolve motivating-code-examples"
+    }
+  ]
+}

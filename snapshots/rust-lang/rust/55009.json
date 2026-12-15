@@ -1,0 +1,37 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 55009,
+  "title": "Make raw ptr ops unsafe in const contexts",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "oli-obk",
+  "created_at": "2018-10-12T13:09:45Z",
+  "closed_at": "2019-01-22T02:04:52Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-lang"
+  ],
+  "comments": [
+    {
+      "id": 429525465,
+      "author": "Centril",
+      "created_at": "2018-10-13T09:24:18Z",
+      "updated_at": "2018-10-13T09:24:18Z",
+      "body": "> Just some minors nits in the code, but I am a little concerned about process here. I mean this is all unstable so I guess we have some lee-way, but you did plan to move this through RFC eventually, did you not? @Centril you are more familiar with process, what do you think?\n\nThis seems fine to me since it is unstable and allows for some experimentation on nightly (always useful with some usage experience data). Just as long as we are not making any commitments here.\n\nHowever, I'd like to check in with the rest of the team before doing this.\n\n@rfcbot poll lang Can we do this experimentally before introducing an RFC?"
+    },
+    {
+      "id": 429525466,
+      "author": "rfcbot",
+      "created_at": "2018-10-13T09:24:19Z",
+      "updated_at": "2019-01-10T20:11:32Z",
+      "body": "Team member @Centril has asked teams: T-lang, for consensus on: \n > Can we do this experimentally before introducing an RFC?\n\n* [x] @Centril\n* [x] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @nrc\n* [x] @pnkfelix\n* [ ] @scottmcm\n* [ ] @withoutboats\n"
+    },
+    {
+      "id": 455532765,
+      "author": "Centril",
+      "created_at": "2019-01-18T12:38:23Z",
+      "updated_at": "2019-01-18T12:38:23Z",
+      "body": "From T-Lang's POV, we can go ahead with this now since it would have been FCP-completed by now if I had used `@rfcbot merge` instead of `@rfcbot poll`."
+    }
+  ]
+}

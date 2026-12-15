@@ -1,0 +1,66 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 73314,
+  "title": "Rename \"--display-warnings\" to \"--display-doctest-warnings\"",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "GuillaumeGomez",
+  "created_at": "2020-06-13T13:01:30Z",
+  "closed_at": "2021-09-14T19:18:47Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-rustdoc",
+    "merged-by-bors"
+  ],
+  "comments": [
+    {
+      "id": 678579286,
+      "author": "jyn514",
+      "created_at": "2020-08-22T02:04:41Z",
+      "updated_at": "2020-08-22T02:04:41Z",
+      "body": "Recapping one last time because it seems I misunderstood the first time:\n\n1. This stops rustdoc from adding `allow(warnings)` to doctests,\n2. This passes `--display-output` on to the test suite.\n\nI think having those both in one option is helpful.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 678579288,
+      "author": "rfcbot",
+      "created_at": "2020-08-22T02:04:43Z",
+      "updated_at": "2020-10-06T20:29:51Z",
+      "body": "Team member @jyn514 has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @GuillaumeGomez\n* [ ] @Manishearth\n* [x] @jyn514\n* [ ] @ollie27\n\nConcerns:\n\n* ~~clarity~~ resolved by https://github.com/rust-lang/rust/pull/73314#issuecomment-704535068\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 678592368,
+      "author": "Manishearth",
+      "created_at": "2020-08-22T04:26:38Z",
+      "updated_at": "2020-08-22T04:26:38Z",
+      "body": "> I've asked twice, so I'm not sure I should bother asking a third time. What does this do without `--test`? In what scenarios would it show something? Are there any tests for that?\n\nYeah, I think the documentation is quite lacking, I'm still not clear what this does, and the name does not make it clearer.\n\n@rfcbot concern clarity"
+    },
+    {
+      "id": 704535068,
+      "author": "Manishearth",
+      "created_at": "2020-10-06T20:29:49Z",
+      "updated_at": "2020-10-06T20:29:49Z",
+      "body": "@rfcbot resolve clarity \n\nlooks much better, thanks!\n"
+    },
+    {
+      "id": 704535276,
+      "author": "Manishearth",
+      "created_at": "2020-10-06T20:30:15Z",
+      "updated_at": "2020-10-06T20:30:15Z",
+      "body": "@rfcbot f? @ehuss \n\nI'd like to ensure that Eric has a chance to look at this before merging (also Ollie). I have no further concerns however."
+    },
+    {
+      "id": 727289643,
+      "author": "jyn514",
+      "created_at": "2020-11-15T01:04:48Z",
+      "updated_at": "2020-11-15T01:04:48Z",
+      "body": "@rfcbot fcp cancel\n\nThe old FCP is pretty out of date with the implementation by now."
+    },
+    {
+      "id": 727289644,
+      "author": "rfcbot",
+      "created_at": "2020-11-15T01:04:49Z",
+      "updated_at": "2020-11-15T01:04:49Z",
+      "body": "@jyn514 proposal cancelled."
+    }
+  ]
+}

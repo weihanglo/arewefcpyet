@@ -1,0 +1,137 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 134213,
+  "title": "Stabilize `naked_functions`",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "folkertdev",
+  "created_at": "2024-12-12T16:07:13Z",
+  "closed_at": "2025-04-21T22:39:19Z",
+  "labels": [
+    "A-attributes",
+    "A-run-make",
+    "I-lang-radar",
+    "PG-exploit-mitigations",
+    "S-waiting-on-bors",
+    "T-lang",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "needs-fcp",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 2599445188,
+      "author": "tmandry",
+      "created_at": "2025-01-18T01:15:08Z",
+      "updated_at": "2025-01-18T01:15:08Z",
+      "body": "Thanks for the thorough report @folkertdev!\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 2599445211,
+      "author": "rfcbot",
+      "created_at": "2025-01-18T01:15:10Z",
+      "updated_at": "2025-03-26T23:19:38Z",
+      "body": "Team member @tmandry has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [x] @m-ou-se\n* [x] @nikomatsakis\n* [ ] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nConcerns:\n\n* ~~maybe-unsafe-attribute~~ resolved by https://github.com/rust-lang/rust/pull/134213#issuecomment-2755984503\n* ~~mention-nop-padding-and-ud2~~ resolved by https://github.com/rust-lang/rust/pull/134213#issuecomment-2746033435\n* ~~question-about-noreturn~~ resolved by https://github.com/rust-lang/rust/pull/134213#issuecomment-2746033435\n* ~~question-about-rust-abi~~ resolved by https://github.com/rust-lang/rust/pull/134213#issuecomment-2755984503\n* ~~question-about-unwind~~ resolved by https://github.com/rust-lang/rust/pull/134213#issuecomment-2708158165\n* ~~what-to-do-for-target-feature~~ resolved by https://github.com/rust-lang/rust/pull/134213#issuecomment-2746033435\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2701942504,
+      "author": "nikomatsakis",
+      "created_at": "2025-03-05T20:03:08Z",
+      "updated_at": "2025-03-05T20:03:08Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 2702333368,
+      "author": "traviscross",
+      "created_at": "2025-03-05T23:47:04Z",
+      "updated_at": "2025-03-05T23:47:04Z",
+      "body": "@rfcbot reviewed\n@rfcbot concern question-about-unwind"
+    },
+    {
+      "id": 2702347172,
+      "author": "traviscross",
+      "created_at": "2025-03-05T23:57:55Z",
+      "updated_at": "2025-03-07T06:35:51Z",
+      "body": "RFC 2972 specifies that naked functions:\n\n> 1. should specify a calling convention besides extern \"Rust\".\n\nIn nightly this produces a warning.  I recognize it says \"should\" there, but what's the rationale for allowing this at all?\n\n```rust\n#![feature(naked_functions)]\n\n#[naked]\npub extern \"Rust\" fn f() { // <-- Does this make sense to allow?\n    unsafe { core::arch::naked_asm!(\"ret\") }\n}\n\nfn main() {\n    f();\n}\n```\n\n[Playground link](https://play.rust-lang.org/?version=nightly&mode=debug&edition=2024&code=%2F%2F+This+is+a+question+about+whether+it+makes+sense+to+accept+the%0A%2F%2F+%60Rust%60+ABI+in+naked+functions.%0A%2F%2F%0A%2F%2F+See%3A%0A%2F%2F%0A%2F%2F+-+https%3A%2F%2Fgithub.com%2Frust-lang%2Frust%2Fpull%2F134213%0A%2F%2F%0A%2F%2F+Author%3A+TC%0A%2F%2F+Date%3A+2025-03-05%0A%0A%23%21%5Bfeature%28naked_functions%29%5D%0A%0A%23%5Bnaked%5D%0Apub+extern+%22Rust%22+fn+f%28%29+%7B+%2F%2F+%3C--+Does+this+make+sense+to+allow%3F%0A++++unsafe+%7B+core%3A%3Aarch%3A%3Anaked_asm%21%28%22ret%22%29+%7D%0A%7D%0A%0Afn+main%28%29+%7B%0A++++f%28%29%3B%0A%7D%0A)\n\n@rfcbot concern question-about-rust-abi"
+    },
+    {
+      "id": 2702357766,
+      "author": "traviscross",
+      "created_at": "2025-03-06T00:04:22Z",
+      "updated_at": "2025-03-07T06:36:17Z",
+      "body": "RFC 2972 specifies that naked functions:\n\n> 4. must have a body which contains only a single `asm!()` statement which:\n>     iii. must contain the `noreturn` option.\n\nThis doesn't seem to be required in nightly and isn't mentioned in the stabilization report.  What's the story here?\n\nIn addition to it not be required, it's not even allowed.  Why is that?\n\n```rust\n#![feature(naked_functions)]\n\n#[unsafe(no_mangle)]\npub extern \"sysv64\" fn g() -> ! {\n    loop {}\n}\n\n#[naked]\npub extern \"sysv64\" fn f() -> ! {\n    unsafe {\n        core::arch::naked_asm!(\n            \"jmp {}\",\n            \"ud2\",\n            sym g,\n            options(noreturn), //~ ERROR\n        )\n    }\n}\n\nfn main() {\n    f();\n}\n```\n\n[Playground link](https://play.rust-lang.org/?version=nightly&mode=debug&edition=2024&code=%2F%2F+This+is+a+question+about+%60noreturn%60+not+being+required+and+not+even%0A%2F%2F+being+allowed+in+naked+functions.%0A%2F%2F%0A%2F%2F+See%3A%0A%2F%2F%0A%2F%2F+-+https%3A%2F%2Fgithub.com%2Frust-lang%2Frust%2Fpull%2F134213%0A%2F%2F%0A%2F%2F+Author%3A+TC%0A%2F%2F+Date%3A+2025-03-05%0A%0A%23%21%5Bfeature%28naked_functions%29%5D%0A%0A%23%5Bunsafe%28no_mangle%29%5D%0Apub+extern+%22sysv64%22+fn+g%28%29+-%3E+%21+%7B%0A++++loop+%7B%7D%0A%7D%0A%0A%23%5Bnaked%5D%0Apub+extern+%22sysv64%22+fn+f%28%29+-%3E+%21+%7B%0A++++unsafe+%7B%0A++++++++core%3A%3Aarch%3A%3Anaked_asm%21%28%0A++++++++++++%22jmp+%7B%7D%22%2C%0A++++++++++++%22ud2%22%2C%0A++++++++++++sym+g%2C%0A++++++++++++options%28noreturn%29%2C+%2F%2F~+ERROR%0A++++++++%29%0A++++%7D%0A%7D%0A%0Afn+main%28%29+%7B%0A++++f%28%29%3B%0A%7D%0A)\n\n@rfcbot concern question-about-noreturn"
+    },
+    {
+      "id": 2702364225,
+      "author": "traviscross",
+      "created_at": "2025-03-06T00:08:26Z",
+      "updated_at": "2025-03-06T00:08:26Z",
+      "body": "https://github.com/rust-lang/rust/pull/134213#issuecomment-2702347172\n\n@rfcbot concern question-about-rust-abi"
+    },
+    {
+      "id": 2702389033,
+      "author": "traviscross",
+      "created_at": "2025-03-06T00:25:42Z",
+      "updated_at": "2025-03-06T00:25:42Z",
+      "body": "@rfcbot concern mention-nop-padding-and-ud2\n\nThere was a long discussion over in the [tracking issue](https://github.com/rust-lang/rust/issues/90957) about nop padding and the emission of `ud2` instructions.  Probably the stabilization report should discuss the nature of the concern and what was decided here."
+    },
+    {
+      "id": 2704478917,
+      "author": "traviscross",
+      "created_at": "2025-03-06T17:23:31Z",
+      "updated_at": "2025-03-06T17:23:31Z",
+      "body": "Thanks for raising that question about `target_feature`.  Agreed we should work that out and then describe the answer in the stabilization report.\n\nhttps://github.com/rust-lang/rust/pull/134213#issuecomment-2703941153\n\n@rfcbot concern what-to-do-for-target-feature\n\nAbout WASM here...\n\ncc @alexcrichton @yoshuawuyts"
+    },
+    {
+      "id": 2707875718,
+      "author": "traviscross",
+      "created_at": "2025-03-08T01:42:21Z",
+      "updated_at": "2025-03-08T09:17:36Z",
+      "body": "@rfcbot concern maybe-unsafe-attribute\n\nWhen we accepted the relevant RFC, we hadn't yet done unsafe attributes.  Looking at it now, I wonder if it shouldn't be `#[unsafe(naked)]`.  It seems a bit strange for it not to be, given what it does.  As the Reference PR says:\n\n> The *`naked` attribute* prevents the compiler from emitting a function prologue and epilogue for the attributed function.\n\nThat sounds rather unsafe!\n\nOf course, we could argue that, \"well, you can't actually create unsafety without the inner `unsafe { .. }`\", but still.\n\nMore radically, we could ask whether maybe `naked_asm!` should not need to be wrapped in `unsafe { .. }` at all because we could consider the obligation discharged by the `#[unsafe(naked)]`.  That's almost appealing in a way, since this is the only thing that's allowed (and required) in the body, and this macro call can only appear in such bodies, and it would have somewhat better ergonomics by avoiding an additional kind-of-useless level of indentation.  E.g.:\n\n```rust\n#[unsafe(naked)]\n#[unsafe(no_mangle)]\npub extern \"sysv64\" fn f() -> ! {\n    core::arch::naked_asm!(\n        \"ud2\",\n    )\n}\n```\n\nWhat do we think?\n"
+    },
+    {
+      "id": 2708089372,
+      "author": "veluca93",
+      "created_at": "2025-03-08T07:18:48Z",
+      "updated_at": "2025-03-08T07:18:48Z",
+      "body": "> @rfcbot concern maybe-unsafe-attribute\n> \n> When we accepted the relevant RFC, we hadn't yet done unsafe attributes. Looking at it now, I wonder if it shouldn't be `#[unsafe(naked)]`. It seems a bit strange for it not to be, given what it does. As the Reference PR says:\n> \n> > The _`naked` attribute_ prevents the compiler from emitting a function prologue and epilogue for the attributed function.\n> \n> That sounds rather unsafe!\n> \n> Of course, we could argue that, \"well, you can't actually create unsafety without the inner `unsafe { .. }`\", but still.\n> \n> More radically, we could ask whether maybe `naked_asm!` should not need to be wrapped in `unsafe { .. }` at all because we could consider the obligation discharged by the `#[unsafe(naked)]`. That's almost appealing in a way, since this is the only thing that's allowed in the body, and this macro call can only appear in such bodies, and it would have somewhat better ergonomics by avoiding an additional kind-of-useless level of indentation. E.g.:\n> \n> ```rust\n> #[unsafe(naked)]\n> #[unsafe(no_mangle)]\n> pub extern \"sysv64\" fn f() -> ! {\n>     core::arch::naked_asm!(\n>         \"ud2\",\n>     )\n> }\n> ```\n> \n> What do we think?\n\nMy 2 cents: +1 on making the attribute unsafe; I am not sure if I would then want to see the naked_asm macro not require unsafe (it's somewhat redundant, but as this is wildly unsafe...)\n\nAlso, just to make sure I understand correctly, the following would not compile, right?\n```rust\n#[naked]\npub extern \"sysv64\" fn f() {}\n```\n\nIt is obviously unsound, without actually containing an unsafe block, as calling this function would start executing padding bytes, so it should be disallowed.\n\nIf that's the case, then it's impossible to write a naked function without writing unsafe inside it, which sounds like a pretty convincing argument to make it an unsafe attribute..."
+    },
+    {
+      "id": 2708158165,
+      "author": "traviscross",
+      "created_at": "2025-03-08T09:11:24Z",
+      "updated_at": "2025-03-08T09:11:56Z",
+      "body": "@rfcbot resolve question-about-unwind\n\nAs @Amanieu [mentioned](https://github.com/rust-lang/rust/pull/134213#issuecomment-2702343443), naked functions do support unwinding, and the Reference PR has been updated to reflect and describe this.  It looks like this:\n\n```rust\n#![feature(naked_functions)]\n\n#[unsafe(no_mangle)]\npub extern \"sysv64-unwind\" fn g() {\n    panic!();\n}\n\n#[cfg(target_arch = \"x86_64\")]\n#[naked]\n#[unsafe(no_mangle)]\npub extern \"sysv64-unwind\" fn f() {\n    unsafe {\n        core::arch::naked_asm!(\n            \".cfi_startproc\",\n            \"push rbp\",\n            \".cfi_adjust_cfa_offset 8\",\n            \".cfi_offset rbp, -16\",\n            \"mov rbp, rsp\",\n            \".cfi_def_cfa_register rbp\",\n            \"call {f}\",\n            \"pop rbp\",\n            \".cfi_def_cfa rsp, 8\",\n            \"ret\",\n            \".cfi_endproc\",\n            f = sym g,\n        )\n    }\n}\n```\n\n[Playground link](https://play.rust-lang.org/?version=nightly&mode=debug&edition=2024&code=%2F%2F+This+demonstrates+how+to+do+unwinding+properly+with+naked%0A%2F%2F+functions.%0A%2F%2F%0A%2F%2F+Regarding+the+CFI+directives%2C+see%3A%0A%2F%2F%0A%2F%2F+-+https%3A%2F%2Fsourceware.org%2Fbinutils%2Fdocs%2Fas%2FCFI-directives.html%0A%2F%2F+-+https%3A%2F%2Fdwarfstd.org%2Fdoc%2FDWARF5.pdf%0A%2F%2F+-+https%3A%2F%2Fwww.imperialviolet.org%2F2017%2F01%2F18%2Fcfi.html%0A%2F%2F%0A%2F%2F+Regarding+the+sysv64+calling+convention%2C+see%3A%0A%2F%2F%0A%2F%2F+-+https%3A%2F%2Fen.wikipedia.org%2Fwiki%2FX86_calling_conventions%23System_V_AMD64_ABI%0A%2F%2F+-+https%3A%2F%2Fwiki.osdev.org%2FSystem_V_ABI%0A%2F%2F+-+https%3A%2F%2Feli.thegreenplace.net%2F2011%2F09%2F06%2Fstack-frame-layout-on-x86-64%0A%2F%2F+-+https%3A%2F%2Fgitlab.com%2Fx86-psABIs%2Fx86-64-ABI%0A%2F%2F+-+https%3A%2F%2Fgitlab.com%2Fx86-psABIs%2Fi386-ABI%0A%2F%2F%0A%2F%2F+Author%3A+TC%0A%2F%2F+Date%3A+2025-03-07%0A%0A%23%21%5Bfeature%28naked_functions%29%5D%0A%0Ause+std%3A%3Apanic%3A%3Acatch_unwind%3B%0A%0A%23%5Bunsafe%28no_mangle%29%5D%0Apub+extern+%22sysv64-unwind%22+fn+g%28%29+%7B%0A++++panic%21%28%29%3B%0A%7D%0A%0A%23%5Bcfg%28target_arch+%3D+%22x86_64%22%29%5D%0A%23%5Bnaked%5D%0A%23%5Bunsafe%28no_mangle%29%5D%0Apub+extern+%22sysv64-unwind%22+fn+f%28%29+%7B%0A++++unsafe+%7B%0A++++++++core%3A%3Aarch%3A%3Anaked_asm%21%28%0A++++++++++++%22.cfi_startproc%22%2C%0A++++++++++++%2F%2F+The+CFA+%28canonical+frame+address%29+is+the+value+of+%60rsp%60%0A++++++++++++%2F%2F+before+the+%60call%60%2C+i.e.+before+the+return+address%2C%0A++++++++++++%2F%2F+%60rip%60%2C+was+pushed+to+%60rsp%60%2C+so+it%27s+eight+bytes+higher%0A++++++++++++%2F%2F+in+memory+than+%60rsp%60+upon+function+entry+%28after+%60rip%60%0A++++++++++++%2F%2F+has+been+pushed%29.%0A++++++++++++%2F%2F%0A++++++++++++%2F%2F+This+is+the+default%2C+so+we+don%27t+have+to+write+it.%0A++++++++++++%2F%2F%22.cfi_def_cfa+rsp%2C+8%22%2C%0A++++++++++++%2F%2F%0A++++++++++++%2F%2F+The+traditional+thing+to+do+is+to+preserve+the+base%0A++++++++++++%2F%2F+pointer%2C+so+we%27ll+do+that.%0A++++++++++++%22push+rbp%22%2C%0A++++++++++++%2F%2F+Since+we%27ve+now+extended+the+stack+downward+by+8+bytes%0A++++++++++++%2F%2F+in+memory%2C+we+need+to+adjust+the+offset+to+the+CFA+from%0A++++++++++++%2F%2F+%60rsp%60+by+another+8+bytes.%0A++++++++++++%22.cfi_adjust_cfa_offset+8%22%2C%0A++++++++++++%2F%2F+We+also+then+annotate+where+we%27ve+stored+the+caller%27s%0A++++++++++++%2F%2F+value+of+%60rbp%60%2C+relative+to+the+CFA%2C+so+that+when%0A++++++++++++%2F%2F+unwinding+into+the+caller+we+can+find+it%2C+in+case+we%0A++++++++++++%2F%2F+need+it+to+calculate+the+caller%27s+CFA+relative+to+it.%0A++++++++++++%2F%2F%0A++++++++++++%2F%2F+Here%2C+we%27ve+stored+the+caller%27s+%60rbp%60+16+bytes+below%0A++++++++++++%2F%2F+the+CFA.++I.e.%2C+starting+from+the+CFA%2C+there%27s+first%0A++++++++++++%2F%2F+the+%60rip%60%2C+then+there%27s+the+caller%27s+%60rbp%60+that+we+just%0A++++++++++++%2F%2F+pushed.%0A++++++++++++%22.cfi_offset+rbp%2C+-16%22%2C%0A++++++++++++%2F%2F+As+is+traditional%2C+we+set+the+base+pointer+to+the+value%0A++++++++++++%2F%2F+of+the+stack+pointer.++This+way%2C+the+base+pointer+stays%0A++++++++++++%2F%2F+the+same+throughout+the+function+body.%0A++++++++++++%22mov+rbp%2C+rsp%22%2C%0A++++++++++++%2F%2F+We+can+now+track+the+offset+to+the+CFA+from+the+base%0A++++++++++++%2F%2F+pointer.++This+means+we+don%27t+need+to+make+any+further%0A++++++++++++%2F%2F+adjustments+until+the+end%2C+as+we+don%27t+change+%60rbp%60.%0A++++++++++++%22.cfi_def_cfa_register+rbp%22%2C%0A++++++++++++%22call+%7Bf%7D%22%2C%0A++++++++++++%22pop+rbp%22%2C%0A++++++++++++%2F%2F+Now+that+we%27ve+restored+%60rbp%60%2C+we+must+specify+the%0A++++++++++++%2F%2F+offset+to+the+CFA+again+in+terms+of+%60rsp%60.%0A++++++++++++%22.cfi_def_cfa+rsp%2C+8%22%2C%0A++++++++++++%22ret%22%2C%0A++++++++++++%22.cfi_endproc%22%2C%0A++++++++++++f+%3D+sym+g%2C%0A++++++++%29%0A++++%7D%0A%7D%0A%0Afn+main%28%29+%7B%0A++++assert%21%28matches%21%28catch_unwind%28%7C%7C+f%28%29%29%2C+Err%28_%29%29%29%3B%0A%7D%0A) (with further annotations)\n"
+    },
+    {
+      "id": 2746033435,
+      "author": "traviscross",
+      "created_at": "2025-03-23T05:37:22Z",
+      "updated_at": "2025-03-23T05:37:22Z",
+      "body": "> The `#[target_feature]` attribute on naked functions is now separately guarded by the `naked_functions_target_feature` feature. I think that should resolve the concern here around target features.\n> \n> tracking issue: #138568\n> PR: #138570\n\nSounds right.  Thanks for filing the new tracking issue.\n\n@rfcbot resolve what-to-do-for-target-feature\n\n---\n\n> Looking at the other concerns, `noreturn` has been added to the historical notes in the stabilization report, and padding/`ud2` are now mentioned there too. Unless there is something else, I think these are also resolved?\n\nThey are.  Thanks for adding these notes.  The rationales and outcomes there seem right to me.\n\n@rfcbot resolve question-about-noreturn\n@rfcbot resolve mention-nop-padding-and-ud2\n\n---\n\n> The current remaining concerns are then...\n\nThese probably need to be discussed with the team.  We'll take them up in a lang call.\n"
+    },
+    {
+      "id": 2755984503,
+      "author": "traviscross",
+      "created_at": "2025-03-26T23:19:34Z",
+      "updated_at": "2025-03-27T04:37:26Z",
+      "body": "OK.  On the lang call today, we reviewed all of the concerns resolved above, and we worked through the two remaining items.  Here's what we want to do.\n\nOne, we don't want to stabilize naked functions with the \"Rust\" ABI as part of this stabilization.  We'd like that (and all [rustic ABIs](https://doc.rust-lang.org/nightly/nightly-rustc/rustc_abi/enum.ExternAbi.html#method.is_rustic_abi)) carved off into a separate feature flag and tracking issue.  Then, if we find there's some use case for this that doesn't rely on details to which we're not willing to commit, we can later consider that on its own.\n\nOne reason for this is caution due to Hyrum's law:\n\n> With a sufficient number of users of an API, it does not matter what you promise in the contract: all observable behaviors of your system will be depended on by somebody.\n\nBecause of the nature of naked functions, it's difficult to use them without relying on details of the ABI, and we don't want to later have this conversation when making changes to the Rust ABI:\n\n> **Bob**: Wait, you can't change that!  I've written a bunch of naked functions that are possibly broken now.\n>\n> **Alice**: We didn't guarantee any details about the Rust ABI though.\n>\n> **Bob**: Then why did you stabilize naked functions for the Rust ABI?  There's no way to use them without relying on those details.\n\nBy contrast, someone having to reach for nightly to do this sends the right signal.\n\n---\n\nTwo, we want to move the `unsafe` out of the body and into the attribute.  That is, `naked` will be an unsafe attribute, and the `naked_asm!` macro -- which can only appear within a `#[unsafe(naked)]` function (and is required to do so and is the only thing that can appear within such a function) -- does not need to be wrapped in an `unsafe { .. }` block within the function.\n\nWe had a good long and hearty discussion about this one looking at it from every angle.  The deciding factor here is in thinking about the proper scope of the `unsafe` obligation being discharged.  What we're really trying to say is in fact:\n\n```rust\nunsafe {\n    #[naked]\n    extern \"sysv64\" fn f() {\n        naked_asm! {\n            ..\n        }\n    }\n}\n```\n\nThat is, the author of the function needs to prove certain properties about the function as a whole, inclusive of and affected by that `naked` attribute.  In particular, one needs to prove it's upholding its signature.  Naked functions are particularly special here, as the `naked` attribute is removing the function prelude, which is obviously unsafe, and the code in the function body then has to work, according to the stated ABI, to satisfy the signature all while not doing UB.  In this way, the `naked` attribute and the `naked_asm!` block essentially form one atomic unit of unsafe obligations that must be discharged.\n\nTherefore it makes sense to move the `unsafe` outward to the attribute and say that what we mean in doing that is to extend the scope of discharge to the entire function, exactly as if we had item-level `unsafe`, as above.  So we'll write:\n\n```rust\n#[unsafe(naked)]\nextern \"sysv64\" fn f() {\n    naked_asm! {\n        ..\n    }\n}\n```\n\nPleasingly, this also avoids some rightward drift.\n\n---\n\nI'll go ahead and resolve the concerns as we've answered the questions here.\n\n@rfcbot resolve maybe-unsafe-attribute\n@rfcbot resolve question-about-rust-abi\n\nPlease update the PR (and the Reference PR) accordingly and hand it back to me.\n\n@rustbot author\n"
+    },
+    {
+      "id": 2755984630,
+      "author": "rfcbot",
+      "created_at": "2025-03-26T23:19:40Z",
+      "updated_at": "2025-03-26T23:19:40Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/134213#issuecomment-2599445211). :bell:"
+    },
+    {
+      "id": 2781131061,
+      "author": "rfcbot",
+      "created_at": "2025-04-05T23:26:35Z",
+      "updated_at": "2025-04-05T23:26:35Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/134213#issuecomment-2599445211), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

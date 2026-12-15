@@ -1,0 +1,68 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 161771,
+  "title": "Don't require `unsafe` for struct and array patterns against union fields",
+  "kind": "pull_request",
+  "state": "open",
+  "author": "Jules-Bertholet",
+  "created_at": "2026-08-25T15:39:15Z",
+  "closed_at": null,
+  "labels": [
+    "A-patterns",
+    "F-guard_patterns",
+    "I-lang-nominated",
+    "I-lang-radar",
+    "P-lang-drag-2",
+    "S-waiting-on-review",
+    "S-waiting-on-t-lang",
+    "T-compiler",
+    "T-lang",
+    "disposition-merge",
+    "needs-reference-pr",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 6173550475,
+      "author": "traviscross",
+      "created_at": "2026-10-14T16:49:45Z",
+      "updated_at": "2026-10-14T20:50:18Z",
+      "body": "The purpose of `unsafe` is to highlight what actually needs to be proved by the programmer.  To the degree that we can move things that the compiler can prove safe out of `unsafe` blocks, it improves the usefulness of `unsafe`.  So I propose that we do this.\n\n@rfcbot fcp merge lang\n\nWe'll want to continue to iterate a bit on the Reference language (and thanks to @Jules-Bertholet for putting up that PR), e.g., in terms of stating what's allowed versus not allowed and in trying to reduce duplication with what needs to be said elsewhere in the Reference.\n"
+    },
+    {
+      "id": 6173560766,
+      "author": "rust-rfcbot",
+      "created_at": "2026-10-14T16:50:15Z",
+      "updated_at": "2026-10-14T16:55:38Z",
+      "body": "@traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 6173616801,
+      "author": "tmandry",
+      "created_at": "2026-10-14T16:53:11Z",
+      "updated_at": "2026-10-14T16:54:14Z",
+      "body": "Overall I think this is worth spelling out as long as we expect to see this code in some useful form in the wild. For example, if we have a raw pointer binding mode to bind fields or sub-fields of the union. I don't see a reason why we wouldn't do that in the future.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 6173619995,
+      "author": "rust-rfcbot",
+      "created_at": "2026-10-14T16:53:22Z",
+      "updated_at": "2026-10-14T16:53:22Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/161771#issuecomment-6173560766). :bell:"
+    },
+    {
+      "id": 6173649513,
+      "author": "scottmcm",
+      "created_at": "2026-10-14T16:54:56Z",
+      "updated_at": "2026-10-14T16:54:56Z",
+      "body": "dianne mentioned something important here in the meeting, that this can't be \"infallible\" because of course bindings are infallible and must require `unsafe`.  (Potentially if we had raw pointer bindings those wouldn't need to, but those also don't exist.)\n\nAs a lang matter this doesn't *need* to require `unsafe`, and being strict about that is really helpful for how we describe things and think about things, so\n\n@rfcbot reviewed\n\nI do hope there's an extractable concept here to allow simplifying things, but that can be left to a lang-docs and compiler-review matter separate from the intent of the language change."
+    },
+    {
+      "id": 6386943746,
+      "author": "rust-rfcbot",
+      "created_at": "2026-10-24T16:53:28Z",
+      "updated_at": "2026-10-24T16:53:28Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/161771#issuecomment-6173560766), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

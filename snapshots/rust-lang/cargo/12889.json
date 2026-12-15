@@ -1,0 +1,44 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 12889,
+  "title": "feat: Make browser links out of HTML file paths",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "epage",
+  "created_at": "2023-10-28T02:35:17Z",
+  "closed_at": "2023-11-08T16:34:55Z",
+  "labels": [
+    "A-configuration",
+    "A-console-output",
+    "A-documenting-cargo-itself",
+    "A-timings",
+    "Command-doc",
+    "S-waiting-on-bors",
+    "T-cargo",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1785272346,
+      "author": "epage",
+      "created_at": "2023-10-30T14:01:32Z",
+      "updated_at": "2023-10-30T14:01:32Z",
+      "body": "This adds a new, insta-stable `.cargo/config.toml` field `term.hyperlinks = <bool>` to allow overriding our auto-detection of terminal hyperlink support.  Technically, any terminal that supports ANSI escape codes should gracefully handle this if its unsupported but in practice some terminals are non-conforming.\n\nThis is used to turn file paths into links so people can open `--timings` reports or rustdoc directly without using a `--open` flag.  This doesn't explore further uses like (1) explicit HTTP links (terminals tend to support these implicitly) (2) finding other output for us to easily link, like linking to crates.io pages for `cargo search` results.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 1785272412,
+      "author": "rfcbot",
+      "created_at": "2023-10-30T14:01:34Z",
+      "updated_at": "2023-11-07T15:47:10Z",
+      "body": "Team member @epage has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Eh2406\n* [x] @Muscraft\n* [x] @arlosi\n* [x] @ehuss\n* [x] @epage\n* [ ] @joshtriplett\n* [x] @weihanglo\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1798942331,
+      "author": "rfcbot",
+      "created_at": "2023-11-07T15:43:07Z",
+      "updated_at": "2023-11-07T15:43:07Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/cargo/pull/12889#issuecomment-1785272412). :bell:"
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 114201,
+  "title": "Allow explicit `#[repr(Rust)]`",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "Centri3",
+  "created_at": "2023-07-29T07:00:56Z",
+  "closed_at": "2023-08-25T01:44:22Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "S-waiting-on-fcp",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors"
+  ],
+  "comments": [
+    {
+      "id": 1660856246,
+      "author": "joshtriplett",
+      "created_at": "2023-08-01T18:20:59Z",
+      "updated_at": "2023-08-01T18:20:59Z",
+      "body": "@rfcbot merge"
+    },
+    {
+      "id": 1660856264,
+      "author": "rfcbot",
+      "created_at": "2023-08-01T18:21:00Z",
+      "updated_at": "2023-08-14T16:37:45Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n* [ ] @tmandry\n\nConcerns:\n\n* ~~but-repr-rust-is-free-real-estate~~ resolved by https://github.com/rust-lang/rust/pull/114201#issuecomment-1677677464\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1660858394,
+      "author": "scottmcm",
+      "created_at": "2023-08-01T18:22:45Z",
+      "updated_at": "2023-08-01T18:22:45Z",
+      "body": "We say \"a `repr(Rust)` struct\" in conversations enough that I'm 👍 to allowing that to be literally writable, rather than just an internal convention.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 1660863267,
+      "author": "rfcbot",
+      "created_at": "2023-08-01T18:26:28Z",
+      "updated_at": "2023-08-01T18:26:28Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/114201#issuecomment-1660856264). :bell:"
+    },
+    {
+      "id": 1670207193,
+      "author": "tmandry",
+      "created_at": "2023-08-08T19:42:02Z",
+      "updated_at": "2023-08-08T19:42:02Z",
+      "body": "Forgive the bikeshed, but I'd like to propose that we reserve `repr(Rust)` for a possible non-default stable Rust ABI to be introduced in the future.\n\nEven if you don't think that's a good idea, the reference has a name for what we're calling `repr(Rust)`: the \"[default representation](https://doc.rust-lang.org/reference/type-layout.html#the-default-representation)\". With that as inspiration I'd propose that we rename to `repr(default)`, because that's exactly what it signifies: the default, no-guarantee representation used by the compiler. As a result I think this is actually a better name than `repr(Rust)`.\n\nI know people use `repr(Rust)` to refer to this today, but if we came up with an alternate spelling I think people would start using that instead. Given that I think `repr(default)` is a better name _and_ leaves room to use `repr(Rust)` for something officially stable in the future, I'm raising a concern so we can discuss before stabilizing.\n\n@rfcbot concern but-repr-rust-is-free-real-estate"
+    },
+    {
+      "id": 1677677464,
+      "author": "tmandry",
+      "created_at": "2023-08-14T16:37:42Z",
+      "updated_at": "2023-08-14T16:37:42Z",
+      "body": "I agree that the ship has sailed given that we already have `extern \"Rust\"`. And it may be fighting uphill since people seem to use `repr(Rust)` for this already.\n\n@rfcbot resolve but-repr-rust-is-free-real-estate"
+    },
+    {
+      "id": 1677677587,
+      "author": "rfcbot",
+      "created_at": "2023-08-14T16:37:47Z",
+      "updated_at": "2023-08-14T16:37:47Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/114201#issuecomment-1660856264). :bell:"
+    },
+    {
+      "id": 1692043705,
+      "author": "rfcbot",
+      "created_at": "2023-08-24T16:38:51Z",
+      "updated_at": "2023-08-24T16:38:51Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/114201#issuecomment-1660856264), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

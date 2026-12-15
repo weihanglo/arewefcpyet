@@ -1,0 +1,61 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 70458,
+  "title": "Move LLVM bitcode destination",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "nnethercote",
+  "created_at": "2020-03-27T06:50:05Z",
+  "closed_at": "2020-04-19T10:37:35Z",
+  "labels": [
+    "S-waiting-on-author",
+    "T-compiler",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 607243032,
+      "author": "nikomatsakis",
+      "created_at": "2020-04-01T13:17:06Z",
+      "updated_at": "2020-04-01T13:17:06Z",
+      "body": "@rfcbot fcp merge\n\nDear @rust-lang/compiler,\n\nI move that we **merge** this PR, which is effectively stabilizing the `-Z embed-bitcode` flag, though with some tweaks. @nnethercote described the motivations [in this comment](https://github.com/rust-lang/rust/pull/70458#issuecomment-606306575). "
+    },
+    {
+      "id": 607243069,
+      "author": "rfcbot",
+      "created_at": "2020-04-01T13:17:07Z",
+      "updated_at": "2020-04-06T14:37:23Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Zoxc\n* [x] @cramertj\n* [x] @eddyb\n* [ ] @estebank\n* [x] @matthewjasper\n* [x] @michaelwoerister\n* [x] @nagisa\n* [x] @nikomatsakis\n* [x] @oli-obk\n* [x] @petrochenkov\n* [x] @pnkfelix\n* [x] @varkor\n* [x] @wesleywiser\n\nConcerns:\n\n* ~~documentation~~ resolved by https://github.com/rust-lang/rust/pull/70458#issuecomment-607458808\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 607244444,
+      "author": "nikomatsakis",
+      "created_at": "2020-04-01T13:19:32Z",
+      "updated_at": "2020-04-01T13:19:32Z",
+      "body": "@rfcbot concern documentation\n\n@nnethercote this sounds great, but I'd like to see the documentation in the [rustc book] updated. \n\nTo start, the [codegen options](https://doc.rust-lang.org/rustc/codegen-options/index.html) section should include the new option, and some explanation I think for the motivations.\n\nThe [LTO section](https://doc.rust-lang.org/rustc/linker-plugin-lto.html) may also need to be updated to advise people on the best flags to use?\n\n"
+    },
+    {
+      "id": 607458808,
+      "author": "nikomatsakis",
+      "created_at": "2020-04-01T19:55:35Z",
+      "updated_at": "2020-04-01T19:55:35Z",
+      "body": "@rfcbot resolve documentation"
+    },
+    {
+      "id": 609778780,
+      "author": "rfcbot",
+      "created_at": "2020-04-06T12:59:49Z",
+      "updated_at": "2020-04-06T12:59:49Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/70458#issuecomment-607243069). :bell:"
+    },
+    {
+      "id": 614638767,
+      "author": "rfcbot",
+      "created_at": "2020-04-16T13:03:01Z",
+      "updated_at": "2020-04-16T13:03:01Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/70458#issuecomment-607243069), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

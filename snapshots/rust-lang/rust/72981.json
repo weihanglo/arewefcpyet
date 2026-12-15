@@ -1,0 +1,67 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 72981,
+  "title": "Stabilize the backtrace feature.",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "withoutboats",
+  "created_at": "2020-06-04T14:16:58Z",
+  "closed_at": "2022-08-10T17:42:41Z",
+  "labels": [
+    "PG-error-handling",
+    "S-blocked",
+    "T-libs-api",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 638878403,
+      "author": "withoutboats",
+      "created_at": "2020-06-04T14:17:34Z",
+      "updated_at": "2020-06-04T14:17:34Z",
+      "body": "@rfcbot fcp merge"
+    },
+    {
+      "id": 638878414,
+      "author": "rfcbot",
+      "created_at": "2020-06-04T14:17:35Z",
+      "updated_at": "2020-11-12T16:17:22Z",
+      "body": "Team member @withoutboats has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Amanieu\n* [x] @SimonSapin\n* [x] @dtolnay\n* [x] @sfackler\n* [x] @withoutboats\n\nConcerns:\n\n* ~~Error in core~~ resolved by https://github.com/rust-lang/rust/pull/72981#issuecomment-726180111\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 638902480,
+      "author": "rfcbot",
+      "created_at": "2020-06-04T14:53:52Z",
+      "updated_at": "2020-06-04T14:53:52Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/72981#issuecomment-638878414). :bell:"
+    },
+    {
+      "id": 638933296,
+      "author": "Amanieu",
+      "created_at": "2020-06-04T15:41:27Z",
+      "updated_at": "2020-06-04T15:41:27Z",
+      "body": "The comments on how the `Error` trait can be supported in core are still quite vague and I am still unconvinced that stabilizing the `backtrace` function on the `Error` trait won't permanently prevent `Error` from being added to core.\n\nI would like to see an implementation or at least a detailed design of the hooks that would enable backtrace support in libcore before we stabilize this.\n\n@rfcbot concern Error in core"
+    },
+    {
+      "id": 726180111,
+      "author": "Amanieu",
+      "created_at": "2020-11-12T16:17:19Z",
+      "updated_at": "2020-11-12T16:17:19Z",
+      "body": "> If we still don’t feel comfortable stabilizing the `Error::backtrace` method itself then stabilizing just the `Backtrace` type would unblock backtraces in `anyhow` on stable Rust.\n> \n> @Amanieu is that enough to satisfy your original blocking concern?\n\nI have no issues with a `Backtrace` type in `std`, so there should be no concern stabilizing that. My only concern is with tying `Backtrace` to the `Error` trait. I still feel somewhat uncomfortable tying backtrace support into libcore but I'm happy to follow the libs team if they believe this is the best approach (unfortunately I was absent for that meeting).\n\n@rfcbot resolve Error in core"
+    },
+    {
+      "id": 726180149,
+      "author": "rfcbot",
+      "created_at": "2020-11-12T16:17:23Z",
+      "updated_at": "2020-11-12T16:17:23Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/72981#issuecomment-638878414). :bell:"
+    },
+    {
+      "id": 731771824,
+      "author": "rfcbot",
+      "created_at": "2020-11-22T16:19:25Z",
+      "updated_at": "2020-11-22T16:19:25Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/72981#issuecomment-638878414), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

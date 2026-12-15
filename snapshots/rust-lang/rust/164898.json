@@ -1,0 +1,73 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 164898,
+  "title": "Don't emit diagnostics during pre-expansion lint attribute parsing",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "JonathanBrouwer",
+  "created_at": "2026-10-25T10:36:35Z",
+  "closed_at": "2026-12-02T22:21:17Z",
+  "labels": [
+    "A-attributes",
+    "I-lang-radar",
+    "S-waiting-on-bors",
+    "T-compiler",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "perf-regression",
+    "perf-regression-triaged",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 6980733650,
+      "author": "traviscross",
+      "created_at": "2026-11-18T13:59:00Z",
+      "updated_at": "2026-11-18T13:59:00Z",
+      "body": "Thanks @JonathanBrouwer, @mejrs.  Makes sense me to.  Seems consistent with what we said in https://github.com/rust-lang/rust/issues/165073.\n\n@rfcbot fcp merge lang\n\nRegarding:\n\n> Perhaps this could be done by getting rid of pre expansion lints entirely (for rustc, it's just the keywords in new edition lint). Or we could make these lints crate level only, so we need not think about lint attributes on such items.\n\nAnd:\n\n> I agree, I think the easiest thing to do is to make them crate-level only, as that's trivial to implement and preserves the behaviour of the lint which is slightly better pre expansion (tho debatable if that's even worth the implementation complexity)\n> \n> If lang decides to do that I can change this PR to implement that instead (or do it as a follow-up).\n\nWe'll discuss that.  My inclination would be to do it as a follow-up, if we turn out to want this.\n"
+    },
+    {
+      "id": 6980735176,
+      "author": "rust-rfcbot",
+      "created_at": "2026-11-18T13:59:04Z",
+      "updated_at": "2026-11-18T16:56:58Z",
+      "body": "@traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [ ] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 6985413024,
+      "author": "joshtriplett",
+      "created_at": "2026-11-18T16:55:32Z",
+      "updated_at": "2026-11-18T16:55:39Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 6985449070,
+      "author": "tmandry",
+      "created_at": "2026-11-18T16:56:51Z",
+      "updated_at": "2026-11-18T16:56:51Z",
+      "body": "@rfcbot reviewed\n\nThis makes sense to me, and it seems simpler and more consistent. The only downside I see here is that you won't catch nonsense attributes on a cfg'd out item (say, for a target you never build for), but that's consistent with how cfg behaves for other parts of the language, so I'm not worried about it."
+    },
+    {
+      "id": 6985453813,
+      "author": "rust-rfcbot",
+      "created_at": "2026-11-18T16:57:01Z",
+      "updated_at": "2026-11-18T16:57:01Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/164898#issuecomment-6980735176). :bell:"
+    },
+    {
+      "id": 7129546029,
+      "author": "nikomatsakis",
+      "created_at": "2026-11-24T11:01:07Z",
+      "updated_at": "2026-11-24T11:01:07Z",
+      "body": "@rfcbot reviewed\n\nThis seems right to me. Pre-expansion attributes don't have to be semantically valid, and lint attributes shouldn't be the exception. Like @tmandry, I think missing nonsense attributes on cfg'd-out items is consistent with how `cfg` works elsewhere."
+    },
+    {
+      "id": 7242671925,
+      "author": "rust-rfcbot",
+      "created_at": "2026-11-28T16:59:46Z",
+      "updated_at": "2026-11-28T16:59:46Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/164898#issuecomment-6980735176), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

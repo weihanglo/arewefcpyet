@@ -1,0 +1,84 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 167074,
+  "title": "Add a volatile form of write_bytes to the language (opsem, lang)",
+  "kind": "issue",
+  "state": "closed",
+  "author": "RalfJung",
+  "created_at": "2026-12-04T17:56:11Z",
+  "closed_at": "2026-12-15T08:29:25Z",
+  "labels": [
+    "I-lang-radar",
+    "S-waiting-on-review",
+    "T-lang",
+    "T-opsem",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 7419686700,
+      "author": "RalfJung",
+      "created_at": "2026-12-04T17:56:47Z",
+      "updated_at": "2026-12-04T17:56:47Z",
+      "body": "@rfcbot merge opsem,lang"
+    },
+    {
+      "id": 7419706618,
+      "author": "rust-rfcbot",
+      "created_at": "2026-12-04T17:57:33Z",
+      "updated_at": "2026-12-04T22:08:36Z",
+      "body": "@RalfJung has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @CAD97\n* [x] @RalfJung\n* [ ] @digama0\n* [ ] @joshlf\n* [ ] @joshtriplett\n* [ ] @nikomatsakis\n* [x] @saethlin\n* [ ] @scottmcm\n* [ ] @tmandry\n* [ ] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 7425019185,
+      "author": "RalfJung",
+      "created_at": "2026-12-04T21:41:40Z",
+      "updated_at": "2026-12-04T21:41:40Z",
+      "body": "I'm going to make this opsem only, with an \"FYI\" for lang.\n@rfcbot fcp cancel"
+    },
+    {
+      "id": 7425073990,
+      "author": "rust-rfcbot",
+      "created_at": "2026-12-04T21:44:14Z",
+      "updated_at": "2026-12-04T21:44:14Z",
+      "body": "@RalfJung proposal cancelled."
+    },
+    {
+      "id": 7425090584,
+      "author": "RalfJung",
+      "created_at": "2026-12-04T21:45:01Z",
+      "updated_at": "2026-12-04T21:45:01Z",
+      "body": "@rfcbot merge opsem"
+    },
+    {
+      "id": 7425123118,
+      "author": "rust-rfcbot",
+      "created_at": "2026-12-04T21:46:31Z",
+      "updated_at": "2026-12-04T22:08:28Z",
+      "body": "@RalfJung has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @CAD97\n* [x] @RalfJung\n* [ ] @digama0\n* [ ] @joshlf\n* [x] @saethlin\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 7425540500,
+      "author": "traviscross",
+      "created_at": "2026-12-04T22:06:46Z",
+      "updated_at": "2026-12-04T22:06:46Z",
+      "body": "Makes sense to me.  Thanks @RalfJung.[^1]\n\nIt is worth highlighting the sharp edges of this.  E.g., as was [pointed out](https://rust-lang.zulipchat.com/#narrow/channel/136281-t-opsem/topic/inline.20asm.20as.20.22optimization.20barrier.22.20for.20zeroization/near/642709009) in the Zulip thread, the motivating `check_password` example of [the ACP](https://github.com/rust-lang/libs-team/issues/954) probably still should not be written that way, as the compiler validly could reorder the zeroization before the write, assuming the absence of any intervening observable effects.\n\nAs a process matter, I'm understanding the FCP on this issue as a kind of poll, and, for my part, I would expect lang (and opsem) on the FCP for the stabilization PR, according to our usual process for stabilizing an extension to the language, assuming this turns out to go beyond our `#[miri::intrinsic_fallback_is_spec]` preapproval in https://github.com/rust-lang/rust/pull/161081#issuecomment-5344298013.\n\n[^1]: I was drafting an `@rfcbot reviewed` comment when you restarted FCP.\n"
+    },
+    {
+      "id": 7425598863,
+      "author": "rust-rfcbot",
+      "created_at": "2026-12-04T22:09:38Z",
+      "updated_at": "2026-12-04T22:09:38Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/167074#issuecomment-7425123118). :bell:"
+    },
+    {
+      "id": 7715561673,
+      "author": "rust-rfcbot",
+      "created_at": "2026-12-14T22:09:59Z",
+      "updated_at": "2026-12-14T22:09:59Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/167074#issuecomment-7425123118), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

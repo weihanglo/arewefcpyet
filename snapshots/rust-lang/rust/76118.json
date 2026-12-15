@@ -1,0 +1,50 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 76118,
+  "title": "Tracking Issue for `array_methods`",
+  "kind": "issue",
+  "state": "closed",
+  "author": "LukasKalbertodt",
+  "created_at": "2020-08-30T18:53:53Z",
+  "closed_at": "2024-01-27T02:31:26Z",
+  "labels": [
+    "A-array",
+    "A-slice-vec",
+    "B-unstable",
+    "C-tracking-issue",
+    "I-libs-radar",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1722375278,
+      "author": "dtolnay",
+      "created_at": "2023-09-17T02:49:00Z",
+      "updated_at": "2023-09-17T02:49:00Z",
+      "body": "@rust-lang/libs-api:\n@rfcbot fcp merge\n\n```rust\nimpl [T; N] {\n    pub fn each_ref(&self) -> [&T; N];\n    pub fn each_mut(&mut self) -> [&mut T; N];\n}\n```\n\nI suggested this naming in https://github.com/rust-lang/rust/pull/75490#pullrequestreview-509675856 and provided further rationale for it in https://github.com/rust-lang/rust/pull/75490#pullrequestreview-564927613. I continue to think these are good names. The naming discussion above has reached a stopping point without any traction behind any better set of names, in my opinion.\n\nAside from naming, a point to consider was whether these functions are amenable enough to optimization. See https://github.com/rust-lang/rust/issues/76118#issuecomment-1521041215 with a response in https://github.com/rust-lang/rust/issues/76118#issuecomment-1684047417.\n\nIn https://github.com/rust-lang/rust/issues/80094#issuecomment-1466881799 we removed `pub fn zip<U>(self, [U; N]) -> [(T, U); N]` because `[(T, U); N]` is not the end product anyone wanted; it would always have been followed up with a `map` in practice, suggesting some kind of iterator-based zip and chunk/collect would be more suitable.\n\nIs `[&T; N]` / `[&mut T; N]` a different situation? Currently the documentation identifies only `map` as the motivation.\n\n```rust\nlet strings = [\"Ferris\".to_string(), \"♥\".to_string(), \"Rust\".to_string()];\nlet is_ascii = strings.each_ref().map(|s| s.is_ascii());\nassert_eq!(is_ascii, [true, false, true]);\n\n// We can still access the original array: it has not been moved.\n```\n\nBut notice that `&[&T]` is a construct that is relatively more common in APIs than `[(T, U); N]`, so at least `each_ref` might find a use there. Stuff like:\n\nhttps://github.com/rust-lang/rust/blob/d7229c479c5f330aac55f009892f82916057cf0a/compiler/rustc_lint/src/context.rs#L209\n\nhttps://github.com/rust-lang/rust/blob/d7229c479c5f330aac55f009892f82916057cf0a/compiler/rustc_codegen_llvm/src/builder.rs#L224\n\nhttps://github.com/rust-lang/rust/blob/d7229c479c5f330aac55f009892f82916057cf0a/compiler/rustc_codegen_llvm/src/common.rs#L97\n\nAlternatives: something like `strings.iter().map(|s| s.is_ascii()).array_chunks::<3>().next().unwrap()`."
+    },
+    {
+      "id": 1722375279,
+      "author": "rfcbot",
+      "created_at": "2023-09-17T02:49:01Z",
+      "updated_at": "2024-01-16T15:55:05Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [ ] @m-ou-se\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1894028783,
+      "author": "rfcbot",
+      "created_at": "2024-01-16T15:55:08Z",
+      "updated_at": "2024-01-16T15:55:08Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/76118#issuecomment-1722375279). :bell:"
+    },
+    {
+      "id": 1912291464,
+      "author": "rfcbot",
+      "created_at": "2024-01-26T15:55:26Z",
+      "updated_at": "2024-01-26T15:55:26Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/76118#issuecomment-1722375279), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

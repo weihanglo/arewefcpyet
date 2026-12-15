@@ -1,0 +1,47 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 16341,
+  "title": "fix(package): Don't verify registry for --list ",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "epage",
+  "created_at": "2025-12-04T15:32:36Z",
+  "closed_at": "2025-12-12T17:02:15Z",
+  "labels": [
+    "Command-package",
+    "T-cargo",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 3615114210,
+      "author": "weihanglo",
+      "created_at": "2025-12-05T03:00:59Z",
+      "updated_at": "2025-12-05T21:16:11Z",
+      "body": "@rfcbot fcp merge T-cargo\n\nBefore this change\n\n* `cargo package --registry REG --list` would fail if `REG` wasn’t in the `package.publish` list.\n* If config `registry.default` is set, `cargo package --list` can fail even without `--registry` CLI option specified.\n\nAfter this change, it now succeeds. This closes a door to the possibility that (`--registry`/`registry.default`) + `--list` with `package.publish` specified may be useful in the future.\n\nNote that it already succeeds with `package.publish=false`."
+    },
+    {
+      "id": 3615114254,
+      "author": "rust-rfcbot",
+      "created_at": "2025-12-05T03:01:01Z",
+      "updated_at": "2025-12-09T19:02:38Z",
+      "body": "Team member @weihanglo has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @0xPoe\n* [x] @Eh2406\n* [x] @Muscraft\n* [ ] @arlosi\n* [x] @ehuss\n* [x] @epage\n* [ ] @joshtriplett\n* [x] @weihanglo\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3617210671,
+      "author": "epage",
+      "created_at": "2025-12-05T14:44:17Z",
+      "updated_at": "2025-12-05T14:44:17Z",
+      "body": "> @rfcbot fcp merge T-cargo\n> \n> Before this change\n> \n> `cargo package --registry REG --list` would fail if `REG` wasn’t in the `package.publish` list.\n> \n> After this change, it now succeeds. This closes a door to the possibility that `--registry` + `--list` with `package.publish` specified may be useful in the future.\n\nNote that it isn't just with `--registry` that this failed but with `registry.default` being set which is the more interesting case because it means `cargo package --list` can fail."
+    },
+    {
+      "id": 3633834531,
+      "author": "rust-rfcbot",
+      "created_at": "2025-12-09T19:02:58Z",
+      "updated_at": "2025-12-09T19:02:58Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/cargo/pull/16341#issuecomment-3615114254). :bell:"
+    }
+  ]
+}

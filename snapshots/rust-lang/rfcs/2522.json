@@ -1,0 +1,99 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 2522,
+  "title": "RFC: Generalized Type Ascription",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "Centril",
+  "created_at": "2018-08-10T03:03:56Z",
+  "closed_at": "2020-07-06T23:44:22Z",
+  "labels": [
+    "A-ascription",
+    "A-expressions",
+    "A-inference",
+    "A-patterns",
+    "A-syntax",
+    "A-typesystem",
+    "T-lang",
+    "postponed"
+  ],
+  "comments": [
+    {
+      "id": 415551724,
+      "author": "scottmcm",
+      "created_at": "2018-08-23T19:58:15Z",
+      "updated_at": "2018-08-23T19:58:15Z",
+      "body": "This has received a number of positive comments, so with the latest updates to only accept the more-uncertain block syntaxes experimentally, I think this is ready for wider team review.\n\n@rfcbot fcp merge\n"
+    },
+    {
+      "id": 415551732,
+      "author": "rfcbot",
+      "created_at": "2018-08-23T19:58:16Z",
+      "updated_at": "2020-01-02T19:51:42Z",
+      "body": "Team member @scottmcm has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Centril\n* [x] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [x] @nrc\n* [x] @pnkfelix\n* [x] @scottmcm\n* [ ] @withoutboats\n\nConcerns:\n\n* ~~block-type-ascription~~ resolved by https://github.com/rust-lang/rfcs/pull/2522#issuecomment-449589288\n* conflict-with-named-arguments (https://github.com/rust-lang/rfcs/pull/2522#issuecomment-455904481)\n* confusing-code (https://github.com/rust-lang/rfcs/pull/2522#issuecomment-455904481)\n* ~~patterns-in-function-signatures~~ resolved by https://github.com/rust-lang/rfcs/pull/2522#issuecomment-449589288\n* ref-binding-pat (https://github.com/rust-lang/rfcs/pull/2522#issuecomment-454504701)\n* what-do-ascripted-types-constrain (https://github.com/rust-lang/rfcs/pull/2522#issuecomment-454508792)\n* where-does-coercion-occur (https://github.com/rust-lang/rfcs/pull/2522#issuecomment-454506066)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 415584409,
+      "author": "joshtriplett",
+      "created_at": "2018-08-23T21:57:58Z",
+      "updated_at": "2018-08-23T21:57:58Z",
+      "body": "@rfcbot concern block-type-ascription\n\nFor block ascription, it previously sounded like the proposal was to exclude those from the RFC and merge the rest, but the current proposal being FCPed seems to accept them \"experimentally\". *All* RFC changes are \"accepted experimentally\" until evaluated for stabilization, so that doesn't seem like a major difference. Could we please drop those entirely and stabilize the rest?"
+    },
+    {
+      "id": 415587402,
+      "author": "joshtriplett",
+      "created_at": "2018-08-23T22:11:08Z",
+      "updated_at": "2018-08-23T22:16:40Z",
+      "body": "@rfcbot concern patterns-in-function-signatures\n\nPython 2 used to have these, and Python 3 explicitly *removed* them. See https://www.python.org/dev/peps/pep-3113/ ; many of the arguments there apply just as well to Rust.\n\nI don't feel like this adds significantly to expressiveness, and it complicates function syntax. It would also complicate macros parsing and processing function definitions, among other things."
+    },
+    {
+      "id": 449589288,
+      "author": "joshtriplett",
+      "created_at": "2018-12-22T18:24:40Z",
+      "updated_at": "2018-12-22T18:24:40Z",
+      "body": "Thanks, @centril!\n\n@rfcbot resolved block-type-ascription\n@rfcbot resolved patterns-in-function-signatures\n@rfcbot reviewed"
+    },
+    {
+      "id": 454504701,
+      "author": "nikomatsakis",
+      "created_at": "2019-01-15T18:44:56Z",
+      "updated_at": "2019-01-15T18:44:56Z",
+      "body": "@rfcbot concern ref-binding-pat\n\nSo I finally made time to read the RFC. Thanks @Centril for your attention to detail etc. Beautiful as ever. I'm going to post a few comments/concerns. Let me start with a nit:\n\nThe discussion talks about the relative precedence of \"`ref` patterns\" and type ascription and gives a few examples that don't, I think, quite match for Rust works today. The way I understand ref bindings and so forth, anyhow, is that the ref keyword is **part of the binding**. That is, the RFC discusses `ref (x: T)` as if it were a possibility, which implies that you have a grammar production like `Pat = 'ref' Pat`, but actually I think it is more like `Pat = 'ref' IDENT`. So `ref (x: T)` just cannot be, and instead `ref x: T` must be parsed as `(ref x): T`.  Note that this implies that the type of `x` is in fact `&T`. This matches code like `let ref x: u32 = 5`, which is legal (and produces a `x` of type `&u32`).\n"
+    },
+    {
+      "id": 454506066,
+      "author": "nikomatsakis",
+      "created_at": "2019-01-15T18:49:05Z",
+      "updated_at": "2019-01-15T18:52:18Z",
+      "body": "@rfcbot concern where-does-coercion-occur\n\nNext concern: the RFC is mostly silent, from what I can tell, on the topic of where coercions can occur. But we know it's very important. I think we should get to the bottom of this. In general, I'm open to an argument that this need not block the RFC and we can work it out during implementation, but I wanted to raise a few questions and see them noted somewhere.\n\nIn the previous coercion RFC, we uncovered a soundness concern around references and coercions. I didn't find any direct mention of this concern in this RFC, though it does include a mention of temporaries and a reference to the old RFC that might've been alluding to the problem. But I think we should resummarize it.\n\nIn a case like `&(x: T)`, it is very important to be clear about whether this is producing a reference *to the variable `x`* or to a temporary containing the value of `x` coerced to `T` (the old RFC said that it is producing a reference to the variable `x`, which implies that -- in \"borrowing\" contexts like this -- `:` must act as \"type equality\" and not permit coercions). We need to work out the full details of this (e.g., consider `(x: T).foo()` -- here, there could be auto-refs, so what do we do?), but this may be best done through implementation and after the fact documentation.\n\nSimilarly, this sort of case triggers coercions today:\n\n```rust\nlet x: T = ...\n```\n\nBut it's not clear to me if we intend for a case like *this* to trigger a coercion, I presume not:\n\n```rust\nlet Foo(x: T) = ...\n```\n\nAllowing coercions on \"inner type ascriptions\" like this feels like a big \"shift\" to me in terms of how pattern matching works, since it would mean coercing \"mid-match\" -- I'm not even sure how this would work for matches with multiple arms:\n\n```rust\nmatch foo {\n    Some(x: T) if ... => { /* do we coerce or not?? */ }\n    Some(x)=> { .. }\n    None => { ... }\n}\n```\n\n**UPDATE:** It occurs to me that another distinction of top-level type ascriptions from \"inner ones\" might have to do with rust's bidirectional type checking. We use top-level type ascriptions today as a kind of \"hint\" when checking the initializer expression for a let. Then we go and use the type of that expression when checking patterns. We would have to make a big shift here is we were going to use the \"inner\" type ascriptions in pattern matching in the same way -- and in fact I think it is incompatible with how the \"binding mode\" stuff works, since that relies on knowing the type of the value being matched to know when to insert implied `&` patterns."
+    },
+    {
+      "id": 454508792,
+      "author": "nikomatsakis",
+      "created_at": "2019-01-15T18:57:04Z",
+      "updated_at": "2019-01-15T19:14:38Z",
+      "body": "@rfcbot concern what-do-ascripted-types-constrain\n\nIt should be noted that we've actually implemented, as part of the NLL work, a somewhat generalized form of pattern type ascription similar to this. Doing so raised a number of interesting questions about just what these ascripted types **actually mean**.\n\nTo start, a given `pat: T` ascription `T` seems to play two roles. First, it acts as a kind of upper bound on the type of the value being matched (here I am assuming that any coercions take place long before). So if you have `let pat: T_pat` = <expr>`, then basically the type `T_expr` of the expression (after coercion) must be a subtype of `T_pat`: `T_expr <: T_pat`.\n\nBut the ascription *also* serves as a declaration of the type of bindings within pat. So `let x: &'static u32 = ...` means that the type of `x` **is** `&'static u32`, not \"some supertype of `&'static u32`\".  Similarly `let (x,): (&'static u32,) = ..` seems to imply that the type of `x` **is** `&'static u32`.\n\nSo the ascribed kind of propagates two ways: first, it bounds the expression, but then it propagates into the pattern as well, where it serves as a precise bound on the type of any bindings we encounter.\n\nNote that in some patterns, you may not have any bindings at all (e.g., `let _: T = ...`), and so this doesn't come into play. In other cases, not all parts of the type may be relevant to bindings -- e.g., in `let (x, _) = (u32, f32)`, the `f32` part is irrelevant.\n\nBut this raises some questions. Honestly I forget some of them, but here is an obvious one: What does it mean if there are *two* nested ascriptions? For example, `let (x: &'a u32): &'static u32 = ...`? This isn't really a problem for the \"supertype\" part of the bound (i.e., the bound on the expression), but it's less clear what the type of `x` should be here -- the innermost ascription?\n\nI guess the second case is whether or not there are cases where we cannot determine the type of bindings given the outer ascription. I know we have some FIXMEs left in the code in this area. \n\n**UPDATE:** As noted in [this comment](https://github.com/rust-lang/rfcs/pull/2522#issuecomment-454514493), we also need to indicate how default binding modes affect things here."
+    },
+    {
+      "id": 455904481,
+      "author": "withoutboats",
+      "created_at": "2019-01-20T21:33:49Z",
+      "updated_at": "2019-01-20T21:33:49Z",
+      "body": "@rfcbot concern confusing-code\n@rfcbot concern conflict-with-named-arguments\n\nI basically think all of the drawbacks this RFC enumerates are very compelling, and overwhelm the motivation in my opinion. I am not in favor of allowing type ascription (at least, not with this syntax) in arbitrary expression and pattern positions. I would be in favor of removing the feature from nightly and \"rescinding\" the previous RFC.\n\nI'd add that in addition to the confusion around struct syntax that the RFC lists (as \"sub-optimal experience in named fields\"), I think the confusion that can arise when used in the middle of method chaining is also troubling:\n\n```rust\nfoo.iter().map(|x| x.bar()).collect(): Vec<_>.as_ref()\n```\n\nI think everyone agrees that this code should be formatted differently, but I see it as a draw back that this RFC makes it valid at all.\n\nI would be in favor of extending type ascriptions to more specific locations that have these qualifications:\n\n1. Like the current use of type ascription on function arguments and let bindings, these positions do not *strongly imply* (which is not to say they could not imply at all) that type ascription is generalized. For example, I would consider allowing type ascription after any function call to strongly imply that type ascription can be in any expression, because function calls do not differentiate themselves strongly from other expressions. In contrast, the current positions of type ascription do not *strongly* imply (in my opinion) that any pattern or expression can be type ascribed, at best they softly imply it.\n2. There's no potential for confusing code by applying type ascriptions in these locations.\n3. There's no conflict with potential syntaxes for named arguments.\n\nThat is, I am in favor of adding type ascriptions in positions that don't have the drawbacks of generalized type ascriptions but also don't lead users to be very surprised that type ascription is not permitted in every position.\n\nSome positions that I think this applies to:\n\n1. `if let $pat: **$ty** = $expr { }`\n2. `while let $pat: **$ty** = $expr { }`\n3. `match $expr: **$ty**`\n4. `for $pat: **$ty** in $expr: **$ty**`\n\nThe headers of control flow constructs, in other words."
+    },
+    {
+      "id": 654441504,
+      "author": "nikomatsakis",
+      "created_at": "2020-07-06T20:11:06Z",
+      "updated_at": "2020-07-06T20:11:06Z",
+      "body": "@rfcbot fcp cancel\n\nI'm going to cancel the FCP on this issue because it's very old. In fact, I'm planning to close this RFC as \"postponed\". The feature described within still seems potentially desirable, but it's clear that there is plenty of follow-up work to do. I would like to encourage anyone who wants to pursue this design to try and do so through the new, experimental lang-team MCP process described in [RFC #2936](https://github.com/rust-lang/rfcs/pull/2936/). One other thought is that it is likely possible to extract some subset of the functionality described in this RFC and move that forward rather than trying to do all the work at once."
+    },
+    {
+      "id": 654441509,
+      "author": "rfcbot",
+      "created_at": "2020-07-06T20:11:07Z",
+      "updated_at": "2020-07-06T20:11:07Z",
+      "body": "@nikomatsakis proposal cancelled."
+    }
+  ]
+}

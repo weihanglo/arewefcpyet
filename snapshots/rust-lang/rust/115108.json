@@ -1,0 +1,49 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 115108,
+  "title": "Fix exit status / wait status on non-Unix cfg(unix) platforms",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "ijackson",
+  "created_at": "2023-08-22T16:50:35Z",
+  "closed_at": "2023-10-13T17:10:03Z",
+  "labels": [
+    "A-process",
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "needs-fcp"
+  ],
+  "comments": [
+    {
+      "id": 1694730350,
+      "author": "dtolnay",
+      "created_at": "2023-08-27T18:19:25Z",
+      "updated_at": "2023-08-27T18:19:25Z",
+      "body": "@rust-lang/libs-api:\n@rfcbot fcp merge\n\n- Background reading: #114593\n\nThis PR makes code like `ExitStatus::from_raw(0).is_success()` have sensible behavior on non-Unix platforms where `cfg(unix)` is true (ESP-IDF, Nintendo Switch, PlayStation Vita, ...) even when process spawning is unsupported by the platform."
+    },
+    {
+      "id": 1694730354,
+      "author": "rfcbot",
+      "created_at": "2023-08-27T18:19:27Z",
+      "updated_at": "2023-10-05T16:55:56Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [x] @m-ou-se\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1745038787,
+      "author": "rfcbot",
+      "created_at": "2023-10-03T13:59:01Z",
+      "updated_at": "2023-10-03T13:59:01Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/115108#issuecomment-1694730354). :bell:"
+    },
+    {
+      "id": 1761570262,
+      "author": "rfcbot",
+      "created_at": "2023-10-13T13:59:05Z",
+      "updated_at": "2023-10-13T13:59:05Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/115108#issuecomment-1694730354), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 45050,
+  "title": "resolve: Use same rules for disambiguating fresh bindings in `match` and `let`",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "petrochenkov",
+  "created_at": "2017-10-05T20:05:57Z",
+  "closed_at": "2017-11-10T21:42:10Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-lang",
+    "final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 337003930,
+      "author": "nikomatsakis",
+      "created_at": "2017-10-16T19:18:11Z",
+      "updated_at": "2017-10-16T19:18:11Z",
+      "body": "@rfcbot fcp merge\n\nThis is a change to our handling of constants that appear in irrefutable patterns. In particular, at present, it is an error to use a variant name in an irrefutable pattern, which means that people who try to do newtype'd variants on `()` run into some annoyances:\n\n```rust\nstruct TypeError;\nfn foo() -> Result<(), TypeError> { .. }\n\nfn bar() {\n    let TypeError = foo().unwrap_err(); // artificial but wev\n}\n```\n\nThis is obviously inconsistent with refutable arms. The origin of this rule goes way back to the point where we first decided to use the name resolution context to decide how to interpret a bare identifier like `TypeError` in a pattern. At the time, the case conventions were that variant names were lower case (e.g., we wrote `none`, not `None`), and hence we decided that seeing `let type_error = foo().unwrap_err()` would be too confusing to the reader, so it was better to make it be an error if a variant or constant were used in that position (but permit those in match arms). \"Refuse to guess\", was the basic idea.\n\nNow that variants are traditionally named with an upper-case, this rule is less important, and the confusion tends to arise in the opposite way: people try to use unit structs in an irrefutable pattern, and get an error. Furthermore, as our diagnostics have improved, we've now started to tilt towards handling these sorts of confusing cases with improved diagnostics instead of hard errors. @petrochenkov has promised to put such a message in (the current PR does not include any special error message hangling).\n\nI think we should remove this special-case rule and make all patterns behave the same."
+    },
+    {
+      "id": 337025644,
+      "author": "rfcbot",
+      "created_at": "2017-10-16T20:17:44Z",
+      "updated_at": "2017-11-02T16:44:00Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [x] @nikomatsakis\n* [x] @nrc\n* [x] @pnkfelix\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/dikaiosune/rust-dashboard/blob/master/RFCBOT.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 337030024,
+      "author": "cramertj",
+      "created_at": "2017-10-16T20:29:31Z",
+      "updated_at": "2017-10-16T20:29:31Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 341486332,
+      "author": "rfcbot",
+      "created_at": "2017-11-02T16:51:40Z",
+      "updated_at": "2017-11-02T16:51:40Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/45050#issuecomment-337025644). :bell:"
+    }
+  ]
+}

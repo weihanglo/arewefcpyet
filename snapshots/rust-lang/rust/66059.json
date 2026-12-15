@@ -1,0 +1,68 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 66059,
+  "title": "mem::zeroed/uninit: panic on types that do not permit zero-initialization",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "RalfJung",
+  "created_at": "2019-11-03T16:29:08Z",
+  "closed_at": "2020-03-11T12:50:55Z",
+  "labels": [
+    "S-waiting-on-author",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 589207961,
+      "author": "Centril",
+      "created_at": "2020-02-20T17:17:34Z",
+      "updated_at": "2020-02-20T17:17:34Z",
+      "body": "Took more time than expected to get to this... but let's:\n@rfcbot merge\nthe plan in https://github.com/rust-lang/rust/pull/66059#issuecomment-586734747 modulo details that seem to be in flux (e.g. aborting and whatnot)."
+    },
+    {
+      "id": 589207973,
+      "author": "rfcbot",
+      "created_at": "2020-02-20T17:17:35Z",
+      "updated_at": "2020-02-27T20:25:26Z",
+      "body": "Team member @Centril has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Centril\n* [x] @cramertj\n* [x] @eddyb\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 589404372,
+      "author": "scottmcm",
+      "created_at": "2020-02-20T23:19:18Z",
+      "updated_at": "2020-02-20T23:19:18Z",
+      "body": "Thanks for the awesome regression list, @RalfJung!  Helping people spot UB sounds great.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 590411651,
+      "author": "nikomatsakis",
+      "created_at": "2020-02-24T16:17:00Z",
+      "updated_at": "2020-02-24T16:17:00Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 592146744,
+      "author": "joshtriplett",
+      "created_at": "2020-02-27T19:52:32Z",
+      "updated_at": "2020-02-27T20:00:23Z",
+      "body": "I'm not, for the record, necessarily in favor of the proposed transition plan. Specifically, I don't necessarily think `mem::uninitialized<u32>` should panic in the future; that needs further discussion. I think there's value in a different model, in which we define \"types for which all bit patterns are valid\" (and potentially even expose that via a compiler-provided trait, for the benefit of safe transmute operations; cc @rylev).\n\nHowever, I'm in favor of the current set of guard-rails proposed here:\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 592147519,
+      "author": "rfcbot",
+      "created_at": "2020-02-27T19:54:24Z",
+      "updated_at": "2020-02-27T19:54:24Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/66059#issuecomment-589207973). :bell:"
+    },
+    {
+      "id": 596245206,
+      "author": "rfcbot",
+      "created_at": "2020-03-08T19:54:52Z",
+      "updated_at": "2020-03-08T19:54:52Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/66059#issuecomment-589207973), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 103877,
+  "title": "Replace const eval limit by a lint and add an exponential backoff warning",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "oli-obk",
+  "created_at": "2022-11-02T12:22:58Z",
+  "closed_at": "2023-06-01T08:06:13Z",
+  "labels": [
+    "A-const-eval",
+    "A-testsuite",
+    "S-waiting-on-bors",
+    "T-infra",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "needs-fcp",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 1310223314,
+      "author": "pnkfelix",
+      "created_at": "2022-11-10T12:40:34Z",
+      "updated_at": "2022-11-10T12:49:44Z",
+      "body": "Before this change, there was a hard error associated with hitting the internal const-eval limit. And thus there was a notion that every rust compilation is \"always\" guaranteed to terminate. (Note this was a flawed notion, since proc-macros do not currently have any such limit imposed on their execution.)\n\nThis PR changes that by turning this limit into a lint that can be allowed by the user.\n\nI want lang team to sign off explicitly on the idea of introducing *some kind* of user-exposed limit that 1. allows the user to change the limit on how long const-eval can proceed (where the values it can change to in this PR are limited to either ∞ via allow or 1,000,000 via deny) and 2. can introduce a new way for the compiler to infinite loop (i.e. by the user turning off the limit)\n\nThings I want to discourage as being \"out of scope\" for this fcp discussion:\n * This PR also changes the underlying mechanism that drives the diagnostic machinery, namely by using exponential backoff, but I want to treat that as a detail associated with the lint=warn case; the lang team currently should focus solely on the question on whether we expose this as a user-controllable thing at all. In other words, the focus for this fcp should be on the fact that the lint can be set to `allow`.\n * The specific details of what metric is used is not under fcp. (@nikomatsakis and I agree that counting terminators executed is not a good metric to expose to users in the long term (it is too coupled to the internal details of MIR).)\n * This fcp is not committing us to never exposing a finer-grain control. I.e. it may be a good idea to revise this lint to allow someone to override the threshold, rather than keeping the hard-coded limit of 1,000,000. But I do not want to side-track this fcp with discussions of that; I think exposing the ability to control the specific number should only come after the metric itself has been revisited.\n\n(I am willing to consider \"what should this lints default be: is it allow-by-default or deny-by-default\" as something in scope for lang team discussion.)\n\n@rfcbot fcp merge\n\n"
+    },
+    {
+      "id": 1310223336,
+      "author": "rfcbot",
+      "created_at": "2022-11-10T12:40:35Z",
+      "updated_at": "2022-11-29T19:25:54Z",
+      "body": "Team member @pnkfelix has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @cramertj\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @pnkfelix\n* [ ] @scottmcm\n\nConcerns:\n\n* ~~dont-use-lints-for-this~~ resolved by https://github.com/rust-lang/rust/pull/103877#issuecomment-1325306801\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1315785467,
+      "author": "pnkfelix",
+      "created_at": "2022-11-15T19:44:14Z",
+      "updated_at": "2022-11-15T19:44:14Z",
+      "body": "@rfcbot concern dont-use-lints-for-this\n\nlang team [discussed this](https://hackmd.io/KKdZGYuXSlakfo-vWdA5DA?view#%E2%80%9CRemove-const-eval-limit-and-implement-an-exponential-backoff-lint-instead%E2%80%9D-rust103877) in triage today.\n\nmain outcome was that the group was (eventually) in favor of removing the hard limit and putting some kind of progress indicator in place.\n\nbut the lang team was also opposed to using lint machinery to implement this, due to the point raised by @bjorn3 about interactions with `--cap-lints` and moreover the fact that we want these progress indicators to be reported for upstream crates that are being compiled.\n\nSo, we overall want to see something *like* this, but we do not want it to be based on lint machinery."
+    },
+    {
+      "id": 1325306801,
+      "author": "pnkfelix",
+      "created_at": "2022-11-23T16:02:41Z",
+      "updated_at": "2022-11-23T16:02:41Z",
+      "body": "@rfcbot resolve dont-use-lints-for-this \n\nbased on [oli's change above](https://github.com/rust-lang/rust/pull/103877#issuecomment-1316556656), I believe the concerns about using lint machinery for this have been addressed."
+    },
+    {
+      "id": 1331183978,
+      "author": "nikomatsakis",
+      "created_at": "2022-11-29T19:25:52Z",
+      "updated_at": "2022-11-29T19:25:52Z",
+      "body": "@rfcbot reviewed\n\nI've been really worried about this but, given the fact that proc-macros exist today, I don't think we're crossing any new limits."
+    },
+    {
+      "id": 1331184046,
+      "author": "rfcbot",
+      "created_at": "2022-11-29T19:25:56Z",
+      "updated_at": "2022-11-29T19:25:56Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/103877#issuecomment-1310223336). :bell:"
+    },
+    {
+      "id": 1344712562,
+      "author": "rfcbot",
+      "created_at": "2022-12-09T19:36:44Z",
+      "updated_at": "2022-12-09T19:36:44Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/103877#issuecomment-1310223336), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

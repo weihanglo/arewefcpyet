@@ -1,0 +1,50 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 79642,
+  "title": "rustdoc: stabilise --default-theme command line option",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "ijackson",
+  "created_at": "2020-12-02T18:56:30Z",
+  "closed_at": "2020-12-27T13:11:07Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "S-waiting-on-fcp",
+    "T-rustdoc",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "needs-fcp",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 737437400,
+      "author": "jyn514",
+      "created_at": "2020-12-02T19:12:23Z",
+      "updated_at": "2020-12-02T19:12:23Z",
+      "body": "@rfcbot fcp merge\n\nThis stabilizes the `--default-theme` option, which sets the 'default default' theme for rustdoc pages. The current 'default default' is hard-coded to `light`; this allows it to be any supported theme. Some example use cases:\n\n- When documenting locally, `file://` URLs do not share state, so setting a default in the settings page gets discarded when you go to a new link. This lets you set the default theme when running `cargo doc`, so you don't have to select it again on every page.\n- When hosting your own documentation (i.e. not docs.rs), you might have a preferred theme where your documentation or logo looks better.\n\nThe flag has already been on nightly for a month or so without issues, and it seems unlikely to have unexpected consequences."
+    },
+    {
+      "id": 737437410,
+      "author": "rfcbot",
+      "created_at": "2020-12-02T19:12:24Z",
+      "updated_at": "2020-12-04T18:48:09Z",
+      "body": "Team member @jyn514 has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @GuillaumeGomez\n* [x] @Manishearth\n* [x] @jyn514\n* [ ] @ollie27\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 738954376,
+      "author": "rfcbot",
+      "created_at": "2020-12-04T18:48:48Z",
+      "updated_at": "2020-12-04T18:48:48Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/79642#issuecomment-737437410). :bell:"
+    },
+    {
+      "id": 744639681,
+      "author": "rfcbot",
+      "created_at": "2020-12-14T18:53:43Z",
+      "updated_at": "2020-12-14T18:53:43Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/79642#issuecomment-737437410), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

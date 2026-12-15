@@ -1,0 +1,76 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 2396,
+  "title": "target_feature 1.1",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "gnzlbg",
+  "created_at": "2018-04-06T18:32:37Z",
+  "closed_at": "2020-02-12T15:36:18Z",
+  "labels": [
+    "A-effects",
+    "A-target_feature",
+    "A-typesystem",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 473371175,
+      "author": "joshtriplett",
+      "created_at": "2019-03-15T17:16:03Z",
+      "updated_at": "2019-03-15T17:16:03Z",
+      "body": "This RFC looks completely sensible to me, and it'll help make the majority of the intrinsics much safer to call (anything that doesn't use raw pointers). I don't see any objections here; this just got deferred due to everyone getting busy with the edition.\n\nWe can absolutely take further steps in the future. For instance, I'd like to have a mechanism to make calls safely inside blocks that the compiler can statically determine to have checked for a given target feature (e.g. inside an if), and that would let some programs avoid `unsafe` entirely when using intrinsics. However, this RFC seems like a completely straightforward and sensible update that will substantially reduce usage of `unsafe`.\n\n@rfcbot merge"
+    },
+    {
+      "id": 473371179,
+      "author": "rfcbot",
+      "created_at": "2019-03-15T17:16:04Z",
+      "updated_at": "2020-01-24T22:28:54Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Centril\n* [x] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n* [ ] @withoutboats\n\nConcerns:\n\n* ~~need-to-read-again~~ resolved by https://github.com/rust-lang/rfcs/pull/2396#issuecomment-557114870\n* ~~review-comments~~ resolved by https://github.com/rust-lang/rfcs/pull/2396#issuecomment-570350235\n* ~~who-is-going-to-implement?~~ resolved by https://github.com/rust-lang/rfcs/pull/2396#issuecomment-578327328\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 492698959,
+      "author": "Centril",
+      "created_at": "2019-05-15T15:16:52Z",
+      "updated_at": "2019-05-15T15:16:52Z",
+      "body": "@rfcbot concern need-to-read-again\n\nI'm going to have another read at this and see how it fits within a larger effect system, until then, I'll leave this concern."
+    },
+    {
+      "id": 557114870,
+      "author": "Centril",
+      "created_at": "2019-11-21T14:41:55Z",
+      "updated_at": "2019-11-21T14:41:55Z",
+      "body": "Please excuse the delay! I've sat down and read through the text now and it seems mostly good incremental change that doesn't impair the possibility of effect polymorphism and some such.\n\n@rfcbot resolve need-to-read-again\n\nI found some minor issues that I'd like to see addressed before merging:\n\n@rfcbot concern review-comments\n\nI also have a question around who is going to implement this... I would like to have someone available for that before merging the RFC:\n\n@rfcbot concern who-is-going-to-implement?"
+    },
+    {
+      "id": 570350235,
+      "author": "Centril",
+      "created_at": "2020-01-02T21:09:14Z",
+      "updated_at": "2020-01-02T21:09:14Z",
+      "body": "@rfcbot resolve review-comments"
+    },
+    {
+      "id": 578327328,
+      "author": "Centril",
+      "created_at": "2020-01-24T22:28:52Z",
+      "updated_at": "2020-01-24T22:28:52Z",
+      "body": "Alright. Let's hope someone does show up to ask you some of those questions. :)\n\n@rfcbot resolve who-is-going-to-implement?"
+    },
+    {
+      "id": 578327347,
+      "author": "rfcbot",
+      "created_at": "2020-01-24T22:28:55Z",
+      "updated_at": "2020-01-24T22:28:55Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/2396#issuecomment-473371179). :bell:"
+    },
+    {
+      "id": 581652562,
+      "author": "rfcbot",
+      "created_at": "2020-02-03T22:36:21Z",
+      "updated_at": "2020-02-03T22:36:21Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/pull/2396#issuecomment-473371179), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

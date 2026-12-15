@@ -1,0 +1,47 @@
+{
+  "repo": "rust-lang/testing-devex-team",
+  "number": 10,
+  "title": "libtest support for env variables",
+  "kind": "issue",
+  "state": "closed",
+  "author": "epage",
+  "created_at": "2025-04-11T16:05:53Z",
+  "closed_at": "2025-08-14T21:10:46Z",
+  "labels": [
+    "S-needs-team-input",
+    "T-testing-devex",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 3062999442,
+      "author": "epage",
+      "created_at": "2025-07-11T16:45:55Z",
+      "updated_at": "2025-08-11T20:15:30Z",
+      "body": "@rfcbot fcp merge\n\nI propose that we deprecate the use of environment variables in libtest.  Due to compatibility reasons, we do not plan to eventually remove any of the stable environment variables.  The timing of when to start reporting deprecation message on use will be determined by the perceived level of use of the variable and whether replacement functionality is available (e.g. if we feel that `RUST_TEST_THREADS` is of heavy use for config, we may wait until it can be handled in [cargo's config system](https://doc.rust-lang.org/cargo/reference/config.html)).\n\nThis would include:\n- `RUST_TEST_THREADS`\n- `RUST_TEST_NOCAPTURE`\n- `RUST_TEST_SHUFFLE` (unstable)\n- `RUST_TEST_SHUFFLE_SEED` (unstable)\n\nBenefits of doing this:\n- We reduce the API surface expected of custom test harnesses which can also reduce their complexity and build times\n- Avoid issues from users bypassing test runners (like `cargo test`).  Test runners could track a list of all libtest environment variables but that could be a losing proposition to maintain, if for no other reason than this coupling between the two parts being invisible\n- Allow test runners (like `cargo test`) to provide a better experience for configuring this.  For example in `cargo test`s case, if this were represented in [config](https://doc.rust-lang.org/cargo/reference/config.html), then we'd get persistent-file, environment, and CLI control \"for free\" and the configuration and documentation would be in place users are more likely to look.\n\n### History\n\nAt each step, I could not find evidence of design discussions on whether to support CLI, env, or both.  The first env variable seems to come from the fact that it was being forked out of an existing env variable that had a much wider scope.\n\nAt best, this seems like a way to offer a more persistent configuration for these flags but environment variables hidden away in libtest is a bit clunky and this seems like the wrong layer to handle this problem.\n\n**Originally:** `RUST_THREADS` was respected by the Rust runtime and libextra/test got this for free\n\n**2013:** rust-lang/rust#7335 suggested splitting `RUST_TEST_TASKS` out of `RUST_THREADS`.  In that issue and the implementation (rust-lang/rust#8823).\n\n**2014:** rust-lang/rust#13374 ask for support to disable capturing of stdout/stderr.  `--nocapture` and `RUST_TEST_NOCAPTURE` were added together.\n\n**2015:** rust-lang/rust#23525 renamed `RUST_TEST_TASKS` to `RUST_TEST_THREADS`\n\n**2016:** rust-lang/rust#25636 asked to configure `RUST_TEST_THREADS` via `--test-threads` which was implemented in rust-lang/rust#35414\n\n**2021:** rust-lang/rust#85440 asked for test randomization which was implemented in rust-lang/rust#89082, adding `--shuffle` / RUST_TEST_SHUFFLE` and `--shuffle-seed SEED` / `RUST_TEST_SHUFFLE_SEED`\n\n### Potentially relevant issues\n\n- rust-lang/rust#74845"
+    },
+    {
+      "id": 3062999640,
+      "author": "rfcbot",
+      "created_at": "2025-07-11T16:45:58Z",
+      "updated_at": "2025-08-20T14:56:49Z",
+      "body": "Team member @epage has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Muscraft\n* [x] @calebcartwright\n* [x] @epage\n* [ ] @thomcc\n* [x] @weihanglo\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3134104452,
+      "author": "rfcbot",
+      "created_at": "2025-07-29T21:17:23Z",
+      "updated_at": "2025-07-29T21:17:23Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/testing-devex-team/issues/10#issuecomment-3062999640). :bell:"
+    },
+    {
+      "id": 3169328552,
+      "author": "rfcbot",
+      "created_at": "2025-08-08T21:17:25Z",
+      "updated_at": "2025-08-08T21:17:25Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/testing-devex-team/issues/10#issuecomment-3062999640), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

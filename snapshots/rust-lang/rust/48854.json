@@ -1,0 +1,111 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 48854,
+  "title": "Stabilize unit tests with non-`()` return type",
+  "kind": "issue",
+  "state": "closed",
+  "author": "nikomatsakis",
+  "created_at": "2018-03-08T22:54:55Z",
+  "closed_at": "2018-07-03T01:20:28Z",
+  "labels": [
+    "C-tracking-issue",
+    "E-easy",
+    "E-mentor",
+    "T-dev-tools",
+    "T-lang",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 371654004,
+      "author": "nikomatsakis",
+      "created_at": "2018-03-08T22:58:02Z",
+      "updated_at": "2018-03-08T22:58:02Z",
+      "body": "@rfcbot fcp merge\n\nI propose that we further stabilize unit tests etc that return non-`()` return types."
+    },
+    {
+      "id": 371654005,
+      "author": "rfcbot",
+      "created_at": "2018-03-08T22:58:02Z",
+      "updated_at": "2018-03-15T10:43:50Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [x] @nikomatsakis\n* [ ] @nrc\n* [ ] @pnkfelix\n* [ ] @withoutboats\n\nConcerns:\n\n* experience (https://github.com/rust-lang/rust/issues/48854#issuecomment-371706185)\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 371706185,
+      "author": "nrc",
+      "created_at": "2018-03-09T03:55:56Z",
+      "updated_at": "2018-03-09T03:55:56Z",
+      "body": "@rfcbot concern experience\n\nHas this had much use? It's the first I knew about it even being a thing (I've not been following the `main` return types stuff) so I wouldn't be surprised if this has not had much usage. In which case I'm wary of stabilising without getting some experience of it in practice."
+    },
+    {
+      "id": 372320317,
+      "author": "nikomatsakis",
+      "created_at": "2018-03-12T14:03:50Z",
+      "updated_at": "2018-03-12T14:39:48Z",
+      "body": "@rfcbot fcp cancel\n\nI'm going to cancel the FCP. I added @scottmcm's concern to the header, as well as the desire to see a rustdoc example in practice. =) \n\nIt might however be hard to make `#[should_panic]` not cover the case of a failed return. Or, well, maybe not *hard*, but that will require deeper changes to libtest.  \n\nThinking more about it, I'm not sure how desirable it is. I agree `#[should_panic]` is confusing but I wonder if it makes sense to introduce more than one way sense of unit test \"failure\". Is that making things overly complex? (We could rename `#[should_panic]`)"
+    },
+    {
+      "id": 372320319,
+      "author": "rfcbot",
+      "created_at": "2018-03-12T14:03:51Z",
+      "updated_at": "2018-03-12T14:03:51Z",
+      "body": "@nikomatsakis proposal cancelled."
+    },
+    {
+      "id": 384318617,
+      "author": "nikomatsakis",
+      "created_at": "2018-04-25T14:59:25Z",
+      "updated_at": "2018-05-11T07:25:04Z",
+      "body": "@rfcbot fcp merge\n\nNow that we have made the proposed changes, I'd like to move to **stabilize** again. I've updated the issue header with the latest status, but I'm reproducing it here:\n\n### What would be stabilized \n\nAs before, unit tests that return `()`:\n  - Succeed unless they panic\n  - Can be annotated with `#[should_panic]`\n\nHowever, unit tests can now have other return types:\n  - The return type must implement the `Termination` trait\n    - ~~[Test](https://github.com/rust-lang/rust/blob/81135c9dbc92dc78df747d5096ff07d867ef3b02/src/test/ui/rfc-1937-termination-trait/termination-trait-main-wrong-type.rs) and [expected error](https://github.com/rust-lang/rust/blob/81135c9dbc92dc78df747d5096ff07d867ef3b02/src/test/ui/rfc-1937-termination-trait/termination-trait-main-wrong-type.stderr)~~\n    - [Test](https://github.com/rust-lang/rust/blob/master/src/test/ui/rfc-1937-termination-trait/termination-trait-test-wrong-type.rs) and [expected error](https://github.com/rust-lang/rust/blob/master/src/test/ui/rfc-1937-termination-trait/termination-trait-test-wrong-type.stderr)\n  - The test passes if the return value is considered a \"success\" (e.g., an `Ok` from `Result`)\n    - [Test](https://github.com/rust-lang/rust/blob/81135c9dbc92dc78df747d5096ff07d867ef3b02/src/test/ui/rfc-1937-termination-trait/termination-trait-in-test.rs#L21-L30)\n  - If the type is not `()`, then `#[should_panic]` is disallowed\n    - [Test](https://github.com/rust-lang/rust/blob/81135c9dbc92dc78df747d5096ff07d867ef3b02/src/test/ui/rfc-1937-termination-trait/termination-trait-in-test-should-panic.rs) and [expected error](https://github.com/rust-lang/rust/blob/81135c9dbc92dc78df747d5096ff07d867ef3b02/src/test/ui/rfc-1937-termination-trait/termination-trait-in-test-should-panic.stderr)\n\n### Unknowns\n\n- [ ] Question: what's up with `#[should_panic]` and `#[bench]` anyway? ([Example](https://github.com/rust-lang/rust/blob/81135c9dbc92dc78df747d5096ff07d867ef3b02/src/test/ui/rfc-1937-termination-trait/termination-trait-in-test.rs#L32-L37))\n- [ ] Can we use this with rustdoc yet?"
+    },
+    {
+      "id": 384318626,
+      "author": "rfcbot",
+      "created_at": "2018-04-25T14:59:27Z",
+      "updated_at": "2018-05-15T09:55:08Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [x] @fitzgen\n* [x] @japaric\n* [x] @joshtriplett\n* [x] @killercup\n* [x] @michaelwoerister\n* [x] @nikomatsakis\n* [x] @nrc\n* [x] @pnkfelix\n* [x] @scottmcm\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 384320271,
+      "author": "killercup",
+      "created_at": "2018-04-25T15:03:53Z",
+      "updated_at": "2018-04-25T15:03:53Z",
+      "body": "Yes!!\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 384352880,
+      "author": "scottmcm",
+      "created_at": "2018-04-25T16:39:43Z",
+      "updated_at": "2018-04-25T16:39:43Z",
+      "body": "@rfcbot reviewed\n\nnit: the expected error for \"The return type must implement the Termination trait\" is pointing to an error about `fn main`, not a test.  Should there be a test for a `#[test]` that returns non-`Termination`?"
+    },
+    {
+      "id": 384363602,
+      "author": "fitzgen",
+      "created_at": "2018-04-25T17:12:18Z",
+      "updated_at": "2018-04-25T17:12:18Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 385540023,
+      "author": "pnkfelix",
+      "created_at": "2018-04-30T21:52:31Z",
+      "updated_at": "2018-04-30T21:52:31Z",
+      "body": "@rfcbot reviewed "
+    },
+    {
+      "id": 385540036,
+      "author": "rfcbot",
+      "created_at": "2018-04-30T21:52:35Z",
+      "updated_at": "2018-04-30T21:52:35Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/48854#issuecomment-384318626). :bell:"
+    },
+    {
+      "id": 388198164,
+      "author": "rfcbot",
+      "created_at": "2018-05-10T21:55:34Z",
+      "updated_at": "2018-05-10T21:55:34Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/48854#issuecomment-384318626), is now **complete**."
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 162927,
+  "title": "stabilize ptr_cast_slice",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "malezjaa",
+  "created_at": "2026-09-17T21:18:49Z",
+  "closed_at": "2026-10-24T01:52:38Z",
+  "labels": [
+    "A-raw-pointers",
+    "S-waiting-on-bors",
+    "T-libs",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 5721718999,
+      "author": "nia-e",
+      "created_at": "2026-09-17T21:51:20Z",
+      "updated_at": "2026-09-17T21:51:20Z",
+      "body": "seems fine. i think it's small enough that we can const-stabilise it too yeah. \n\n@rfcbot merge libs"
+    },
+    {
+      "id": 5721719500,
+      "author": "rust-rfcbot",
+      "created_at": "2026-09-17T21:51:23Z",
+      "updated_at": "2026-10-01T22:52:49Z",
+      "body": "@nia-e has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @ChrisDenton\n* [x] @Mark-Simulacrum\n* [x] @cuviper\n* [x] @dtolnay\n* [x] @joshtriplett\n* [x] @nia-e\n* [ ] @the8472\n* [x] @thomcc\n\nConcerns:\n\n* ~~naming~~ resolved by https://github.com/rust-lang/rust/pull/162927#issuecomment-5942261460\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/libs-ping: FCP proposed for libs, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 5780540653,
+      "author": "rust-rfcbot",
+      "created_at": "2026-09-22T16:56:03Z",
+      "updated_at": "2026-09-22T16:56:03Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/162927#issuecomment-5721719500). :bell:"
+    },
+    {
+      "id": 5786527638,
+      "author": "cuviper",
+      "created_at": "2026-09-23T00:02:38Z",
+      "updated_at": "2026-09-23T00:02:38Z",
+      "body": "@rfcbot concern naming"
+    },
+    {
+      "id": 5942261460,
+      "author": "cuviper",
+      "created_at": "2026-10-01T22:52:43Z",
+      "updated_at": "2026-10-01T22:52:43Z",
+      "body": "While I'm not sure of the \"rule\" being applied to `as_ptr` above, I think `cast_slice` is fine here.\n\n@rfcbot resolve naming\n@rfcbot reviewed"
+    },
+    {
+      "id": 5942262966,
+      "author": "rust-rfcbot",
+      "created_at": "2026-10-01T22:52:52Z",
+      "updated_at": "2026-10-01T22:52:52Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/162927#issuecomment-5721719500). :bell:"
+    },
+    {
+      "id": 6114818090,
+      "author": "rust-rfcbot",
+      "created_at": "2026-10-11T22:54:37Z",
+      "updated_at": "2026-10-11T22:54:37Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/162927#issuecomment-5721719500), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

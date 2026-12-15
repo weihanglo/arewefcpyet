@@ -1,0 +1,49 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 115460,
+  "title": "Don't panic in `<BorrowedCursor as io::Write>::write`",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "zachs18",
+  "created_at": "2023-09-02T01:39:25Z",
+  "closed_at": "2023-11-08T16:11:32Z",
+  "labels": [
+    "A-io",
+    "S-waiting-on-bors",
+    "T-libs",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors"
+  ],
+  "comments": [
+    {
+      "id": 1783428184,
+      "author": "Amanieu",
+      "created_at": "2023-10-27T19:50:12Z",
+      "updated_at": "2023-10-27T19:50:12Z",
+      "body": "This is a very minor API change, but ultimately I think the new behavior is better than the old one. It is also consistent with other `Write` implementations.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 1783428205,
+      "author": "rfcbot",
+      "created_at": "2023-10-27T19:50:13Z",
+      "updated_at": "2023-10-28T14:20:43Z",
+      "body": "Team member @Amanieu has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @cuviper\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [ ] @m-ou-se\n* [x] @the8472\n* [x] @thomcc\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1783827412,
+      "author": "rfcbot",
+      "created_at": "2023-10-28T14:21:33Z",
+      "updated_at": "2023-10-28T14:21:33Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/115460#issuecomment-1783428205). :bell:"
+    },
+    {
+      "id": 1798633392,
+      "author": "rfcbot",
+      "created_at": "2023-11-07T14:23:06Z",
+      "updated_at": "2023-11-07T14:23:06Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/115460#issuecomment-1783428205), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

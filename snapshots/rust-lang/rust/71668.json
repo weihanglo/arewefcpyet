@@ -1,0 +1,62 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 71668,
+  "title": "Tracking Issue for \"unsafe blocks in unsafe fn\" (RFC #2585)",
+  "kind": "issue",
+  "state": "open",
+  "author": "nikomatsakis",
+  "created_at": "2020-04-29T13:02:25Z",
+  "closed_at": null,
+  "labels": [
+    "B-RFC-approved",
+    "C-tracking-issue",
+    "S-tracking-impl-incomplete",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1189396860,
+      "author": "joshtriplett",
+      "created_at": "2022-07-19T18:05:35Z",
+      "updated_at": "2022-08-02T18:33:02Z",
+      "body": "Based on the various feedback we've received, I'm going to propose that we *should* enable this by default in the 2024 edition, assuming that we have a rustfix that adds unsafe blocks as appropriate (ideally fine-grained unsafe blocks).\n\n@rust-lang/lang, shall we require `unsafe {}` for unsafe blocks even inside an `unsafe fn`, starting in the 2024 edition?\n\nGiven that we are apparently *still* warning in the other direction (which needs fixing ASAP), I'm going to reluctantly propose that we only move to warn-by-default in 2024, not deny-by-default.\n\n@rfcbot merge"
+    },
+    {
+      "id": 1189396886,
+      "author": "rfcbot",
+      "created_at": "2022-07-19T18:05:36Z",
+      "updated_at": "2022-08-02T18:34:22Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @cramertj\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n\nConcerns:\n\n* ~~define-required~~ resolved by https://github.com/rust-lang/rust/issues/71668#issuecomment-1203078561\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1191699114,
+      "author": "scottmcm",
+      "created_at": "2022-07-21T16:29:04Z",
+      "updated_at": "2022-07-21T16:29:04Z",
+      "body": "@rfcbot concern define-required\n\nI don't think we should FCP this without a specific plan for exactly what we're deciding here.  It says \"require\", but that could be everything from lint-warn to hard-error.\n\nFrom what I can tell from <https://github.com/rust-lang/rust/search?q=unsafe_op_in_unsafe_fn+path%3Asrc%2Ftest>, it seems like there's not yet a machine-applicable fix for the lint either.  I think knowing what a post-edition-update `fix` would do to code is important for understanding the impact of suggesting this as default."
+    },
+    {
+      "id": 1203078561,
+      "author": "scottmcm",
+      "created_at": "2022-08-02T18:34:07Z",
+      "updated_at": "2022-08-02T18:34:07Z",
+      "body": "With https://github.com/rust-lang/rust/issues/71668#issuecomment-1189396860 updated to specify that this is \"warn in 2024\",\n\n@rfcbot resolve define-required"
+    },
+    {
+      "id": 1203080431,
+      "author": "rfcbot",
+      "created_at": "2022-08-02T18:36:22Z",
+      "updated_at": "2022-08-02T18:36:22Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/71668#issuecomment-1189396886). :bell:"
+    },
+    {
+      "id": 1213406117,
+      "author": "rfcbot",
+      "created_at": "2022-08-12T18:36:48Z",
+      "updated_at": "2022-08-12T18:36:48Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/71668#issuecomment-1189396886), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

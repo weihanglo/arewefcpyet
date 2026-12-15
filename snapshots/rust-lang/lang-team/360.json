@@ -1,0 +1,160 @@
+{
+  "repo": "rust-lang/lang-team",
+  "number": 360,
+  "title": "Revise decision process: champion vs FCP decisions",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "nikomatsakis",
+  "created_at": "2025-12-06T16:30:06Z",
+  "closed_at": "2026-05-16T00:16:56Z",
+  "labels": [
+    "I-lang-nominated",
+    "P-lang-drag-1",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 3620660514,
+      "author": "nikomatsakis",
+      "created_at": "2025-12-06T16:31:07Z",
+      "updated_at": "2025-12-06T16:32:53Z",
+      "body": "@rust-rfcbot fcp merge\n\nHi folks, I'm proposing merge here, this process has been vetted with a number of you, but I'd welcome discussion (natch)."
+    },
+    {
+      "id": 3620661343,
+      "author": "nikomatsakis",
+      "created_at": "2025-12-06T16:31:54Z",
+      "updated_at": "2025-12-06T16:31:54Z",
+      "body": "@rfcbot fcp merge\n\nHi folks, I'm proposing merge here, this process has been vetted with a number of you, but I'd welcome discussion (natch).\n\n(let me try that again...)"
+    },
+    {
+      "id": 3620661379,
+      "author": "rust-rfcbot",
+      "created_at": "2025-12-06T16:31:56Z",
+      "updated_at": "2025-12-06T16:32:40Z",
+      "body": "Error encounted:\nProvided team `` is invalid"
+    },
+    {
+      "id": 3620661702,
+      "author": "nikomatsakis",
+      "created_at": "2025-12-06T16:32:20Z",
+      "updated_at": "2025-12-06T16:32:20Z",
+      "body": "@rust-rfcbot fcp merge T-lang\n\nHi folks, I'm proposing merge here, this process has been vetted with a number of you, but I'd welcome discussion (natch)."
+    },
+    {
+      "id": 3629307274,
+      "author": "traviscross",
+      "created_at": "2025-12-08T22:37:20Z",
+      "updated_at": "2025-12-08T22:37:20Z",
+      "body": "Having now reviewed this carefully, I think this makes a lot of sense.\n\nIn particular, I appreciate that it's simple.  As a team, we're good at reviewing documents, proposing a way forward, and then checking for consensus on that.  The process proposed here leans into that, and I think that will help us be successful with it.\n\nTwo things surprised me a bit, which I'll mention.  After sitting with them, I decided that they're OK.\n\n**One**, the FCP to resolve a concern 1) does not require a supermajority and 2) does not first require a design meeting if the person who raised the concern wants it.\n\nTheoretically, then, a concern could be summarily dismissed, with a stated rationale but no further discussion, by a bare 3/5 majority who had already wanted to move forward.\n\nIf that were to become our practice, that would certainly be concerning, but I'm not worried about that happening.  If a member reasonably wants a design meeting to be heard out, I can't imagine us not making room for that -- I'd expect at least one of us would file a concern if needed.  It feels OK to lean on our rapport and social expectations in order to keep the process simple.\n\nSimilarly, while the resolution FCP could sneak by on 3/5, that still leans on no other member filing a concern.  While there is some difference between someone actively filing a concern and just passively not checking a box, the difference seems small enough in this context to not be concerning as long as it's never used tactically (i.e., by the FCP period overlapping a time when one member is away).  Again, it seems safe to rely on our social mores.  Whatever my views on the underlying issue, I'd be inclined to file a concern on a resolution if someone who might conceivably support the concern is temporarily away.\n\n**Two**, the proposal suggests that all champion decisions should be nominated.  While we've been doing this when starting an experiment, to build context and uncover problems early, champions make a number of other, subtler decisions when guiding along an experiment that we haven't been nominating.\n\nOne way to look at this would be to say that these kinds of decisions -- where the champion is acting as a participant in the design process -- aren't what we mean by champion decisions.\n\nAnother way would be that, indeed, perhaps more of these incremental design judgment calls should be nominated for context but not consensus.\n\nBoth of these seem right to me, and I trust that we'll work out some reasonable balance on this.\n\n@rfcbot fcp merge lang"
+    },
+    {
+      "id": 3629307428,
+      "author": "rust-rfcbot",
+      "created_at": "2025-12-08T22:37:22Z",
+      "updated_at": "2026-05-04T22:44:53Z",
+      "body": "Team member @traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @joshtriplett\n* [x] @nikomatsakis\n* [x] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nConcerns:\n\n* ~~mull-over-blocking~~ resolved by https://github.com/rust-lang/lang-team/pull/360#issuecomment-4208317279\n* ~~unanimity~~ resolved by https://github.com/rust-lang/lang-team/pull/360#issuecomment-4375050726\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3638666865,
+      "author": "nikomatsakis",
+      "created_at": "2025-12-10T19:37:45Z",
+      "updated_at": "2025-12-10T19:37:45Z",
+      "body": "@rfcbot concern mull-over-blocking\n\nUntil we talked in the meeting today, I hadn't thought about the potential impact of *just* having the second FCP on concerns. In other words, I'm filing this concern to give me a minute to think over whether I'd prefer to allow \"recursive blocking\" or not. I'd like to hear others' thoughts too; I'll try to post up the considerations as I see them in a bit when I get a chance to invest in writing."
+    },
+    {
+      "id": 3638703063,
+      "author": "rust-rfcbot",
+      "created_at": "2025-12-10T19:49:09Z",
+      "updated_at": "2025-12-10T20:06:19Z",
+      "body": "Team member @traviscross has asked teams: T-lang, for consensus on: \n > lang,lang-advisors\n\n* [ ] @joshtriplett\n* [ ] @nikomatsakis\n* [ ] @scottmcm\n* [ ] @tmandry\n* [x] @traviscross\n"
+    },
+    {
+      "id": 3638710452,
+      "author": "traviscross",
+      "created_at": "2025-12-10T19:51:39Z",
+      "updated_at": "2025-12-10T19:53:44Z",
+      "body": "@rfcbot poll"
+    },
+    {
+      "id": 3638710575,
+      "author": "rust-rfcbot",
+      "created_at": "2025-12-10T19:51:41Z",
+      "updated_at": "2025-12-10T19:53:35Z",
+      "body": "Team member @traviscross has asked teams: T-lang, for consensus on: \n > \n\n"
+    },
+    {
+      "id": 3638714132,
+      "author": "traviscross",
+      "created_at": "2025-12-10T19:52:53Z",
+      "updated_at": "2025-12-10T19:53:23Z",
+      "body": "@rfcbot poll lang,lang-advisors"
+    },
+    {
+      "id": 3712689631,
+      "author": "nikomatsakis",
+      "created_at": "2026-01-06T01:09:10Z",
+      "updated_at": "2026-01-06T01:09:10Z",
+      "body": "> @rfcbot concern mull-over-blocking\n> \n> Until we talked in the meeting today, I hadn't thought about the potential impact of _just_ having the second FCP on concerns. In other words, I'm filing this concern to give me a minute to think over whether I'd prefer to allow \"recursive blocking\" or not. I'd like to hear others' thoughts too; I'll try to post up the considerations as I see them in a bit when I get a chance to invest in writing.\n\nI've decided to try out the process in the document. To that end, I have opened https://github.com/rust-lang/lang-team/issues/365 with a proposed resolution to this concern."
+    },
+    {
+      "id": 4208317279,
+      "author": "nikomatsakis",
+      "created_at": "2026-04-08T17:51:00Z",
+      "updated_at": "2026-04-08T17:51:00Z",
+      "body": "@rfcbot resolve mull-over-blocking\n\n"
+    },
+    {
+      "id": 4208319806,
+      "author": "nikomatsakis",
+      "created_at": "2026-04-08T17:51:29Z",
+      "updated_at": "2026-04-08T17:51:29Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 4208321223,
+      "author": "rust-rfcbot",
+      "created_at": "2026-04-08T17:51:45Z",
+      "updated_at": "2026-04-08T17:51:45Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/lang-team/pull/360#issuecomment-3629307428). :bell:"
+    },
+    {
+      "id": 4208324849,
+      "author": "nikomatsakis",
+      "created_at": "2026-04-08T17:52:20Z",
+      "updated_at": "2026-04-08T17:52:20Z",
+      "body": "@rfcbot concern unanimity\n\nPer TC's point, waiting for unanimity."
+    },
+    {
+      "id": 4331943362,
+      "author": "tmandry",
+      "created_at": "2026-04-28T02:30:46Z",
+      "updated_at": "2026-04-28T02:30:46Z",
+      "body": "With the latest round of revisions I'm happy to check a box. Thanks @nikomatsakis for your effort here.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 4375050726,
+      "author": "nikomatsakis",
+      "created_at": "2026-05-04T22:44:46Z",
+      "updated_at": "2026-05-04T22:45:12Z",
+      "body": "@rfcbot resolve unanimity\n\nWith the latest commits which resolved the matter of advisors in a minimal way (blocking the resolution of a concern requires 2 team members, addressing the question of what \"no recursive blocking\" means if an advisor raises the blocking concern and not a team member) and @tmandry having checked his box, I'm resolving the unanimity concern. @joshtriplett has a space to add a dissent in a follow-up PR. "
+    },
+    {
+      "id": 4375051406,
+      "author": "rust-rfcbot",
+      "created_at": "2026-05-04T22:44:55Z",
+      "updated_at": "2026-05-04T22:44:55Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/lang-team/pull/360#issuecomment-3629307428). :bell:"
+    },
+    {
+      "id": 4455384745,
+      "author": "rust-rfcbot",
+      "created_at": "2026-05-14T22:53:24Z",
+      "updated_at": "2026-05-14T22:53:24Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/lang-team/pull/360#issuecomment-3629307428), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 166305,
+  "title": "make repr_c_enums_larger_than_int deny-by-default and report-in-deps",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "RalfJung",
+  "created_at": "2026-11-21T09:53:37Z",
+  "closed_at": "2026-12-14T13:00:40Z",
+  "labels": [
+    "I-lang-radar",
+    "S-waiting-on-bors",
+    "T-compiler",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 7338215294,
+      "author": "traviscross",
+      "created_at": "2026-12-02T07:27:56Z",
+      "updated_at": "2026-12-02T07:27:56Z",
+      "body": "Thanks @RalfJung.  Makes sense to me.\n\nAs a reminder, what we're doing here is linting against cases where the discriminant values of a `repr(C)` enum are neither all representable by the `int` type nor all representable by the `unsigned int` type (see [layout.repr.c.enum.discriminant](https://doc.rust-lang.org/nightly/reference/type-layout.html#r-layout.repr.c.enum.discriminant)), since there is no portable answer for how the enum should be represented in these cases.\n\n@rfcbot fcp merge lang\n"
+    },
+    {
+      "id": 7338216679,
+      "author": "rust-rfcbot",
+      "created_at": "2026-12-02T07:28:00Z",
+      "updated_at": "2026-12-02T16:38:50Z",
+      "body": "@traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [ ] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 7352214708,
+      "author": "tmandry",
+      "created_at": "2026-12-02T16:37:12Z",
+      "updated_at": "2026-12-02T16:37:12Z",
+      "body": "Thanks for driving this Ralf.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 7352258767,
+      "author": "rust-rfcbot",
+      "created_at": "2026-12-02T16:38:53Z",
+      "updated_at": "2026-12-02T16:38:53Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/166305#issuecomment-7338216679). :bell:"
+    },
+    {
+      "id": 7655876599,
+      "author": "rust-rfcbot",
+      "created_at": "2026-12-12T16:48:35Z",
+      "updated_at": "2026-12-12T16:48:35Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/166305#issuecomment-7338216679), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

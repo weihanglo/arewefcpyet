@@ -1,0 +1,47 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 114933,
+  "title": "wf-check hidden types at definition site",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "aliemjay",
+  "created_at": "2023-08-17T12:42:38Z",
+  "closed_at": "2023-09-18T14:20:01Z",
+  "labels": [
+    "F-type_alias_impl_trait",
+    "S-waiting-on-fcp",
+    "S-waiting-on-review",
+    "T-types",
+    "WG-trait-system-refactor"
+  ],
+  "comments": [
+    {
+      "id": 1710392801,
+      "author": "oli-obk",
+      "created_at": "2023-09-07T15:47:38Z",
+      "updated_at": "2023-09-07T15:47:38Z",
+      "body": "This PR fixes a soundness hole, where we were failing to check that hidden types are actually well formed wrt to lifetimes. From a not-well formed hidden type you can easily satisfy trait bounds that make no sense and thus allow treating any lifetime as another lifetime that lives longer.\n\nConsidering that the implementation does nothing but add well-formedness predicates, which should always be sound and at worst a performance issue, I do not believe there is any possible risk with this PR, beyond causing breakage for benign code that just forgot some bounds somewhere. Crater showed 3 such cases, which we should all fix before landing this.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 1710392843,
+      "author": "rfcbot",
+      "created_at": "2023-09-07T15:47:39Z",
+      "updated_at": "2023-09-07T21:26:29Z",
+      "body": "Team member @oli-obk has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @BoxyUwU\n* [x] @aliemjay\n* [ ] @compiler-errors\n* [ ] @jackh726\n* [ ] @lcnr\n* [ ] @nikomatsakis\n* [x] @oli-obk\n* [ ] @spastorino\n\nConcerns:\n\n* we should open PRs against the crates that will break (https://github.com/rust-lang/rust/pull/114933#issuecomment-1710395032)\n* why prefer this over #115008 (https://github.com/rust-lang/rust/pull/114933#issuecomment-1710790047)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1710395032,
+      "author": "oli-obk",
+      "created_at": "2023-09-07T15:49:08Z",
+      "updated_at": "2023-09-07T15:49:08Z",
+      "body": "@rfcbot concern we should open PRs against the crates that will break"
+    },
+    {
+      "id": 1710790047,
+      "author": "lcnr",
+      "created_at": "2023-09-07T21:26:26Z",
+      "updated_at": "2023-09-07T21:26:26Z",
+      "body": "@rfcbot concern why prefer this over #115008\n\nWe currently have 3 different PRs up to fix this bug, this one, #115008 and #114740, I consider the approach of this PR to be fairly fragile and would prefer something closer to #115008."
+    }
+  ]
+}

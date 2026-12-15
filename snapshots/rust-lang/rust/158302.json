@@ -1,0 +1,65 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 158302,
+  "title": "Fix `overflowing_literals` lint with repeated negation",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "theemathas",
+  "created_at": "2026-06-23T12:05:26Z",
+  "closed_at": "2026-07-15T18:48:29Z",
+  "labels": [
+    "I-lang-radar",
+    "S-waiting-on-bors",
+    "T-clippy",
+    "T-compiler",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce",
+    "waived-reference-pr"
+  ],
+  "comments": [
+    {
+      "id": 4857005690,
+      "author": "scottmcm",
+      "created_at": "2026-07-01T15:31:22Z",
+      "updated_at": "2026-07-01T15:31:22Z",
+      "body": "I agree with @theemathas's analysis of this.  In particular I think the \n\n> In contrast, the run time behavior of an allow(overflowing_literals) is seemingly supposed to be silently overflowing, even in debug mode.\n\nnote is a good one, and a particularly good reason for it to be deny-by-default and not warn-by-default.  (Though it looks like both are currently deny-by-default.)\n\nNot saying (indirectly) that `--1` is \"a literal\" is definitely an improvement, in my mind.\n\n---\n\nSo let's say \"yes, for the lint we consider `-1` a single literal (since otherwise there's no way to write `-128_i8`) but further negation is overflow, not part of the literal\".\n\n@rfcbot fcp merge lang \n\n(Admittedly the whole thing is a bit weird, since of course `-1.exp()` isn't a negated literal, but that's not this lint's problem.)\n\n---\n\n*One day I'll remember how to use the bot, sorry*"
+    },
+    {
+      "id": 4857006351,
+      "author": "rust-rfcbot",
+      "created_at": "2026-07-01T15:31:25Z",
+      "updated_at": "2026-07-01T15:37:47Z",
+      "body": "@scottmcm has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [x] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 4857061481,
+      "author": "traviscross",
+      "created_at": "2026-07-01T15:35:41Z",
+      "updated_at": "2026-07-01T15:35:41Z",
+      "body": "Makes sense to me.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 4857087540,
+      "author": "tmandry",
+      "created_at": "2026-07-01T15:37:39Z",
+      "updated_at": "2026-07-01T15:38:23Z",
+      "body": "@rfcbot reviewed\n\n(I believe this is a quality of implementation issue and doesn't need a lang FCP.)"
+    },
+    {
+      "id": 4857089892,
+      "author": "rust-rfcbot",
+      "created_at": "2026-07-01T15:37:49Z",
+      "updated_at": "2026-07-01T15:37:49Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/158302#issuecomment-4857006351). :bell:"
+    },
+    {
+      "id": 4947200242,
+      "author": "rust-rfcbot",
+      "created_at": "2026-07-11T15:40:26Z",
+      "updated_at": "2026-07-11T15:40:26Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/158302#issuecomment-4857006351), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 3627,
+  "title": "Match ergonomics 2024",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "Jules-Bertholet",
+  "created_at": "2024-05-06T20:46:23Z",
+  "closed_at": "2024-07-14T06:32:02Z",
+  "labels": [
+    "A-edition-2024",
+    "A-patterns",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 2113121080,
+      "author": "nikomatsakis",
+      "created_at": "2024-05-15T17:51:55Z",
+      "updated_at": "2024-05-15T17:51:55Z",
+      "body": "@rfcbot fcp merge\n\nWe discussed this RFC in the lang-team design meeting. There was general excitement about the contents (subject to one minor caveat which I will file as a concern). The reasoning made sense and the changes felt like they would make the language more true to itself. Therefore, I am moving to fcp merge now. "
+    },
+    {
+      "id": 2113121111,
+      "author": "rfcbot",
+      "created_at": "2024-05-15T17:51:56Z",
+      "updated_at": "2024-07-04T05:33:16Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @pnkfelix\n* [x] @scottmcm\n* [x] @tmandry\n\nConcerns:\n\n* ~~leaving-us-in-an-inconsitent-state~~ resolved by https://github.com/rust-lang/rfcs/pull/3627#issuecomment-2125549976\n* ~~switch-to-option-1~~ resolved by https://github.com/rust-lang/rfcs/pull/3627#issuecomment-2125055950\n* ~~what tradeoff are we making with the \"`ref mut` behind `&`\" rule~~ resolved by https://github.com/rust-lang/rfcs/pull/3627#issuecomment--2086817090\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2113127776,
+      "author": "nikomatsakis",
+      "created_at": "2024-05-15T17:56:09Z",
+      "updated_at": "2024-05-15T18:09:14Z",
+      "body": "@rfcbot concern leaving-us-in-an-inconsitent-state\n\nThe RFC as proposed leaves us in a bit of inconsistent state. It means that you can write \n\n```rust\nlet [mut x] = &mut [22];\n```\n\n...and get a binding `mut x: &mut i32`, but there is no fully elaborated form of this, you would need...\n\n```rust\nlet &mut [ref mut (mut x)] = &mut [22];\n```\n\n...but the RFC (intentionally) avoids proposing that syntax or any explicit replacement for it.\n\nIn the meeting we identified three options:\n\n1. Make `mut x` in inherited patterns an error; convert `mut x` with inherited ref to `& (mut x)` or `&mut (mut x)` in Rust 2021.\n    * can be extended later backwards compatibly (even in Rust 2024) with the semantics described here (and an explicit syntax)\n2. Support `mut x` with inherited refs but do not have an explicit syntax. We probably want an explicit syntax later, but we don't have to discuss it now. <-- current RFC\n3. Add `ref (mut x)` and `ref mut (mut x)` syntax (or some alternative) now \n\nOf these, we felt that option 2 (the current text) was in some ways the worse. Option 1 might be annoying but it's internally consistent and leaves room for Option 3. Option 3 is perhaps the most nice but also adds confusing syntax for what feels like an edge case.\n\n**In the meeting we felt it was best to start with Option 1 for now and consider Option 3 later.**\n\nWe identified the following desirable properties (we are sacrificing 1 for now when there are inherited references):\n\n1. You can change `x` to `mut x` to get mutability -- good for users! Writing `let mut x = x` is possible but surprising.\n2. There is an explicit form in terms of `&` and `ref` etc for everything you can write with inherited references.\n3. Property that, if you have a pattern P without inherited references, e.g., `let &(mut x) = &22` gives `mut x: i32`, and you delete an `&`, then the bindings below become of type `&T` (so e.g. `let mut x = &22`, now `mut x: &i32`)\n    * \"weak version\" == if both compile, it holds\n\n"
+    },
+    {
+      "id": 2113142105,
+      "author": "joshtriplett",
+      "created_at": "2024-05-15T18:05:06Z",
+      "updated_at": "2024-05-15T18:05:06Z",
+      "body": "@rfcbot concern switch-to-option-1\n\nI share @nikomatsakis's concern, and I would specifically like to go with option 1. This does not close the door on doing option 3 in the future, after introducing new syntax for it."
+    },
+    {
+      "id": 2116443994,
+      "author": "tmandry",
+      "created_at": "2024-05-17T00:59:15Z",
+      "updated_at": "2024-05-17T01:28:15Z",
+      "body": "@rfcbot reviewed\n\nHaving mulled it over, I think this RFC strikes the right balance on all the questions we need to decide now. I would also like to see us move forward with an implementation in nightly _quickly_ to give enough time for experimentation with the new rules and with the edition migration.\n\n> Never setting default binding mode to `ref mut` behind &\n> \n> ```rust\n> //! All editions: works only with this rule\n> let &[[a]] = &[&mut [42]]; // x: &i32\n> ```\n> \n> ```rust\n> //! Edition ≥ 2024: works only without this rule\n> let &[[&mut a]] = &[&mut [42]]; // x: i32\n> ```\n\nI would rather have the first option work than the second, especially when considering the alternatives (to binding `x: &i32` and `x: i32`, respectively) described in the RFC.\n\n> `mut` on a binding with a by-reference binding mode is an error.\n\nWhile I can see that we might want to allow this in the future, it's not entirely clear to me that this is the case. As the RFC states, \"there is not much use for mutable by-reference bindings\". They seem rare enough that I would guess a significant percentage of the time, they are not actually what the user wants when written, and when used correctly are unclear to the reader."
+    },
+    {
+      "id": 2125055950,
+      "author": "joshtriplett",
+      "created_at": "2024-05-22T15:13:55Z",
+      "updated_at": "2024-05-22T15:13:55Z",
+      "body": "@rfcbot resolve switch-to-option-1\n@rfcbot reviewed"
+    },
+    {
+      "id": 2125549976,
+      "author": "nikomatsakis",
+      "created_at": "2024-05-22T19:03:42Z",
+      "updated_at": "2024-05-22T19:03:42Z",
+      "body": "@rfcbot resolve leaving-us-in-an-inconsitent-state\n"
+    },
+    {
+      "id": 2125550141,
+      "author": "rfcbot",
+      "created_at": "2024-05-22T19:03:49Z",
+      "updated_at": "2024-05-22T19:03:49Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3627#issuecomment-2113121111). :bell:"
+    },
+    {
+      "id": 2130618867,
+      "author": "tmandry",
+      "created_at": "2024-05-25T00:50:56Z",
+      "updated_at": "2024-05-25T00:50:56Z",
+      "body": "> Everything in this RFC, including the migration lint, is either already in nightly under an experimental feature gate, or waiting on PR review.\n\nFantastic, thanks for your efforts here. Ideally I would like to see this go in as part of the unstable 2024 edition once this RFC lands, i.e. not blocking on a stabilization FCP before that happens. I'm not sure if that's consistent or not with what we've done in the past.\n\n> Reviewing this section again, I've realized that I grossly overstated my case. For the `let &[[a]] = &[&mut [42]]; // x: &i32` example that works only with the proposed rule, `let [[a]] = &[&mut [42]];` would work just as well, whether or not we adopt the rule.\n\nThanks for the correction! The new examples feel more like a wash to me, to the point where I don't know which one to prefer.\n\nThe RFC lists arguments in favor of this rule, but what are the drawbacks? I guess this one? (It sounds like it applies, even though the surrounding conversation seems to be about the `&` matching `&mut` rule, but maybe I misunderstand):\n\n> I would still prefer to be able to consistently write a `&mut` pattern that matches an inherited reference, regardless of whether the binding mode has been converted to `ref` by an outer `&`, so long as there is a `&mut` value involved.\n\nAre there others?\n\n@rfcbot concern what tradeoff are we making with the \"`ref mut` behind `&`\" rule\n\nIf we have a clear idea of the tradeoff we're making I would think we can resolve this in a triage meeting, so nominating for discussion now.\n\n@rustbot label I-lang-nominated\n\n"
+    },
+    {
+      "id": 2208150206,
+      "author": "tmandry",
+      "created_at": "2024-07-04T05:33:08Z",
+      "updated_at": "2024-07-04T05:35:07Z",
+      "body": "Thank you for the extensive work you put into this RFC, @Jules-Bertholet, and to @traviscross for framing and driving consensus on the remaining details. I'm very impressed by the attention to detail you put into the work and by how well you collaborated with one another and with @Nadrieril, @rpjohnst, and others to get it over the line. I'm extremely happy with the result and with how confident I feel in it now. \n\nIt looks like we have consensus on the rules as put forth in this RFC. \n\n@rfcbot resolve what tradeoff are we making with the \"`ref mut` behind `&`\" rule\n\nPart of the rationale of accepting this RFC as it is has now become the convergence of at least three different lines of reasoning: The one put forth in this RFC, the one put forth by @traviscross in the most recent lang design meeting on the topic, and the design axioms shared by @Nadrieril in Zulip after the meeting. I would strongly suggest including links to the latter two in the RFC itself, because not only do they strengthen its case, they provide alternative framings for understanding both the problem space of the proposal and the mindset of those around the lang team when it was accepted. "
+    },
+    {
+      "id": 2208150369,
+      "author": "rfcbot",
+      "created_at": "2024-07-04T05:33:18Z",
+      "updated_at": "2024-07-04T05:33:18Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3627#issuecomment-2113121111). :bell:"
+    },
+    {
+      "id": 2227203146,
+      "author": "rfcbot",
+      "created_at": "2024-07-14T05:40:33Z",
+      "updated_at": "2024-07-14T05:40:33Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3627#issuecomment-2113121111), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

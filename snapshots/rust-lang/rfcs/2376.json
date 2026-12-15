@@ -1,0 +1,47 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 2376,
+  "title": "rfc: make cargo install extensible",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "ashleygwilliams",
+  "created_at": "2018-03-27T18:03:22Z",
+  "closed_at": "2021-03-05T21:15:06Z",
+  "labels": [
+    "A-install",
+    "T-cargo",
+    "finished-final-comment-period",
+    "postponed",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 784508084,
+      "author": "joshtriplett",
+      "created_at": "2021-02-23T20:58:19Z",
+      "updated_at": "2021-02-23T20:58:19Z",
+      "body": "This came up in today's @rust-lang/cargo meeting. This hasn't seen activity in a long time, and as a result, we'd like to postpone it. This should not be taken as a lack of interest; we just don't want to leave this open and unresolved indefinitely. If someone would like to pick this up, they should feel free to do so, and post a new RFC.\n\nIn general, if someone is interested in reviving this, they should specifically write this in terms of being able to stage things in an output directory and letting Cargo install them, rather than installing things directly. We're generally not in favor of a completely general \"install things directly onto the filesystem\" script. (We're also uncertain about the amount of complexity this might create in Cargo, and we'd want to know this wouldn't impact long-term maintainability.)\n\nHopefully this guidance helps someone looking to work on this in the future.\n\n@rfcbot postpone"
+    },
+    {
+      "id": 784508093,
+      "author": "rfcbot",
+      "created_at": "2021-02-23T20:58:20Z",
+      "updated_at": "2021-02-24T16:40:30Z",
+      "body": "Team member @joshtriplett has proposed to postpone this. The next step is review by the rest of the tagged team members:\n\n* [x] @Eh2406\n* [x] @alexcrichton\n* [x] @ehuss\n* [x] @joshtriplett\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 784517427,
+      "author": "rfcbot",
+      "created_at": "2021-02-23T21:14:48Z",
+      "updated_at": "2021-02-23T21:14:48Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/2376#issuecomment-784508093). :bell:"
+    },
+    {
+      "id": 791712750,
+      "author": "rfcbot",
+      "created_at": "2021-03-05T21:15:04Z",
+      "updated_at": "2021-03-05T21:15:04Z",
+      "body": "The final comment period, with a disposition to **postpone**, as per the [review above](https://github.com/rust-lang/rfcs/pull/2376#issuecomment-784508093), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC is now postponed."
+    }
+  ]
+}

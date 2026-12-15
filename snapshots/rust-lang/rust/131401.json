@@ -1,0 +1,53 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 131401,
+  "title": "Decide on name for `Freeze`",
+  "kind": "issue",
+  "state": "closed",
+  "author": "traviscross",
+  "created_at": "2024-10-08T13:08:58Z",
+  "closed_at": "2025-05-17T16:41:50Z",
+  "labels": [
+    "C-discussion",
+    "I-lang-bikeshed",
+    "I-lang-radar",
+    "T-lang"
+  ],
+  "comments": [
+    {
+      "id": 2399856785,
+      "author": "traviscross",
+      "created_at": "2024-10-08T13:30:29Z",
+      "updated_at": "2024-10-08T13:30:29Z",
+      "body": "Let's see whether we have consensus to simply call it `Freeze`.\n\n@rfcbot fcp merge\n"
+    },
+    {
+      "id": 2399856890,
+      "author": "rfcbot",
+      "created_at": "2024-10-08T13:30:31Z",
+      "updated_at": "2025-02-15T02:29:45Z",
+      "body": "Team member @traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @joshtriplett\n* [ ] @nikomatsakis\n* [ ] @pnkfelix\n* [ ] @scottmcm\n* [ ] @tmandry\n* [x] @traviscross\n\nConcerns:\n\n* should-be-self-documenting-about-interior-mutability (https://github.com/rust-lang/rust/issues/131401#issuecomment-2431670995)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2431670995,
+      "author": "joshtriplett",
+      "created_at": "2024-10-23T10:28:59Z",
+      "updated_at": "2024-10-23T10:28:59Z",
+      "body": "@rfcbot concern should-be-self-documenting-about-interior-mutability\n\nI think we should use a name that's self-documenting and evokes the concept of interior mutability in some way."
+    },
+    {
+      "id": 2888486556,
+      "author": "traviscross",
+      "created_at": "2025-05-17T16:41:38Z",
+      "updated_at": "2025-05-17T16:41:38Z",
+      "body": "We ended up deciding on `NoCell` elsewhere.\n\n@rfcbot cancel"
+    },
+    {
+      "id": 2888486569,
+      "author": "rfcbot",
+      "created_at": "2025-05-17T16:41:40Z",
+      "updated_at": "2025-05-17T16:41:40Z",
+      "body": "@traviscross proposal cancelled."
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 154971,
+  "title": "Verify that penultimate segment of enum variant path refers to enum if it has args",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "fmease",
+  "created_at": "2026-04-07T23:15:26Z",
+  "closed_at": "2026-05-01T17:14:16Z",
+  "labels": [
+    "I-lang-radar",
+    "S-waiting-on-bors",
+    "T-compiler",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce",
+    "waived-reference-pr"
+  ],
+  "comments": [
+    {
+      "id": 4207290407,
+      "author": "joshtriplett",
+      "created_at": "2026-04-08T15:09:05Z",
+      "updated_at": "2026-04-08T15:09:05Z",
+      "body": "We looked at this in today's @rust-lang/lang meeting. Seems reasonable, assuming crater doesn't find anything. Please wait for a clean crater run before merging.\n\n@rfcbot merge lang"
+    },
+    {
+      "id": 4207293990,
+      "author": "rust-rfcbot",
+      "created_at": "2026-04-08T15:09:34Z",
+      "updated_at": "2026-04-08T15:10:32Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @scottmcm\n* [ ] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 4207295173,
+      "author": "traviscross",
+      "created_at": "2026-04-08T15:09:43Z",
+      "updated_at": "2026-04-08T15:09:43Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 4207299860,
+      "author": "nikomatsakis",
+      "created_at": "2026-04-08T15:10:21Z",
+      "updated_at": "2026-04-08T15:10:35Z",
+      "body": "@rfcbot reviewed\n\nbut I do want generic modules! Not this way I suppose 😁 "
+    },
+    {
+      "id": 4207301372,
+      "author": "rust-rfcbot",
+      "created_at": "2026-04-08T15:10:35Z",
+      "updated_at": "2026-04-08T15:10:35Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/154971#issuecomment-4207293990). :bell:"
+    },
+    {
+      "id": 4273979908,
+      "author": "rust-rfcbot",
+      "created_at": "2026-04-18T15:15:48Z",
+      "updated_at": "2026-04-18T15:15:48Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/154971#issuecomment-4207293990), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

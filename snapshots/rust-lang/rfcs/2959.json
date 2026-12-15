@@ -1,0 +1,63 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 2959,
+  "title": "RFC: Promote aarch64-unknown-linux-gnu to a Tier-1 Rust target",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "raw-bin",
+  "created_at": "2020-07-17T14:51:42Z",
+  "closed_at": "2020-10-22T21:59:10Z",
+  "labels": [
+    "A-target",
+    "T-compiler",
+    "T-infra",
+    "T-release",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 696632761,
+      "author": "emilyalbini",
+      "created_at": "2020-09-22T10:18:37Z",
+      "updated_at": "2020-09-22T10:18:37Z",
+      "body": "The compiler team briefly discussed this in their meeting, and we're ready to move into FCP! If someone on the compiler team feels like blocking the merge on addressing the stack probes question please add a concern!\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 696632770,
+      "author": "rfcbot",
+      "created_at": "2020-09-22T10:18:38Z",
+      "updated_at": "2020-10-13T18:53:47Z",
+      "body": "Team member @pietroalbini has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @BatmanAoD\n* [x] @Dylan-DPC\n* [x] @Mark-Simulacrum\n* [x] @XAMPPRocky\n* [ ] @aidanhs\n* [x] @cuviper\n* [x] @eddyb\n* [x] @estebank\n* [x] @jonas-schievink\n* [x] @kennytm\n* [x] @matthewjasper\n* [x] @nagisa\n* [x] @nellshamrell\n* [x] @nikomatsakis\n* [x] @oli-obk\n* [x] @petrochenkov\n* [x] @pietroalbini\n* [x] @pnkfelix\n* [x] @sgrif\n* [x] @shepmaster\n* [x] @tmandry\n* [x] @varkor\n* [x] @wesleywiser\n\nConcerns:\n\n* ~~should stack probes be implemented before this target is promoted~~ resolved by https://github.com/rust-lang/rfcs/pull/2959#issuecomment-705889886\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 696710382,
+      "author": "nagisa",
+      "created_at": "2020-09-22T13:09:47Z",
+      "updated_at": "2020-09-22T13:10:37Z",
+      "body": "@rfcbot concern should stack probes be implemented before this target is promoted\n\n> The compiler team briefly discussed this in their meeting, and we're ready to move into FCP! If someone on the compiler team feels like blocking the merge on addressing the stack probes question please add a concern!\n\nThe relevant discussion is [here](https://rust-lang.zulipchat.com/#narrow/stream/238009-t-compiler.2Fmeetings/topic/.5Bweekly.20meeting.5D.202020-09-17.20.2354818/near/210401255).\n\nI am adding the concern as I believe we should strive to not regress the soundness properties across our T1 targets now that this particular hole has been patched up, regardless of however long it was open in the past before it got fixed. Or at very least we should make a conscious decision and figure out our policy wrt this question _before_ we proceed with making the target T1."
+    },
+    {
+      "id": 705889886,
+      "author": "nagisa",
+      "created_at": "2020-10-09T00:01:51Z",
+      "updated_at": "2020-10-09T00:01:51Z",
+      "body": "@rfcbot resolve should stack probes be implemented before this target is promoted\n\nAfter [some discussion](https://rust-lang.zulipchat.com/#narrow/stream/131828-t-compiler/topic/promote.20aarch64.20to.20tier1.20rust-lang.2Frfcs.232959/near/211166573) we did not reach anything very conclusive but:\n\n1. There's a person working on an RFC to better define the requirements for targets;\n2. There were no objections to promoting the target and just filing an issue for lack of safeguards like stack probes.\n\nhence resolving."
+    },
+    {
+      "id": 707309263,
+      "author": "rfcbot",
+      "created_at": "2020-10-12T19:39:46Z",
+      "updated_at": "2020-10-12T19:39:46Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/2959#issuecomment-696632770). :bell:"
+    },
+    {
+      "id": 714718969,
+      "author": "rfcbot",
+      "created_at": "2020-10-22T19:41:15Z",
+      "updated_at": "2020-10-22T19:41:15Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/pull/2959#issuecomment-696632770), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

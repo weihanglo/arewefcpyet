@@ -1,0 +1,59 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 49067,
+  "title": "Add `DisplayAsDebug` - A struct to help with Debug impls",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "Centril",
+  "created_at": "2018-03-15T23:00:54Z",
+  "closed_at": "2018-03-18T17:09:28Z",
+  "labels": [
+    "C-enhancement",
+    "S-waiting-on-review",
+    "T-libs-api"
+  ],
+  "comments": [
+    {
+      "id": 373956707,
+      "author": "sfackler",
+      "created_at": "2018-03-17T22:12:53Z",
+      "updated_at": "2018-03-17T22:12:53Z",
+      "body": "I've written this a couple of places when I've needed to do something like this. It's a tiny little utility, but I think nice to have.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 373956710,
+      "author": "rfcbot",
+      "created_at": "2018-03-17T22:12:54Z",
+      "updated_at": "2018-03-18T15:54:15Z",
+      "body": "Team member @sfackler has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @Kimundi\n* [x] @SimonSapin\n* [ ] @alexcrichton\n* [ ] @aturon\n* [ ] @dtolnay\n* [x] @sfackler\n* [ ] @withoutboats\n\nConcerns:\n\n* exists (https://github.com/rust-lang/rust/issues/49067#issuecomment-374010144)\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 374010144,
+      "author": "alexcrichton",
+      "created_at": "2018-03-18T15:54:12Z",
+      "updated_at": "2018-03-18T15:54:12Z",
+      "body": "@rfcbot concern exists\n\nThanks @kennytm! Looks like this may [already exist](https://github.com/rust-lang/rust/blob/8aa27ee30972f16320ae4a8887c8f54616fff819/src/libcore/fmt/mod.rs#L426-L431) in libstd?"
+    },
+    {
+      "id": 374016623,
+      "author": "dtolnay",
+      "created_at": "2018-03-18T17:06:07Z",
+      "updated_at": "2018-03-18T17:06:07Z",
+      "body": ":+1: for directing people to `format_args!` for this use case. @rfcbot fcp close"
+    },
+    {
+      "id": 374016755,
+      "author": "rfcbot",
+      "created_at": "2018-03-18T17:06:54Z",
+      "updated_at": "2018-03-18T17:06:54Z",
+      "body": "@dtolnay proposal cancelled."
+    },
+    {
+      "id": 374016850,
+      "author": "rfcbot",
+      "created_at": "2018-03-18T17:07:31Z",
+      "updated_at": "2018-03-18T17:07:31Z",
+      "body": "Team member @dtolnay has proposed to close this. The next step is review by the rest of the tagged teams:\n\n* [ ] @Kimundi\n* [ ] @SimonSapin\n* [ ] @alexcrichton\n* [ ] @aturon\n* [x] @dtolnay\n* [ ] @sfackler\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 3513,
+  "title": "Add `gen` blocks and reserve keyword in Rust 2024",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "oli-obk",
+  "created_at": "2023-10-13T16:06:35Z",
+  "closed_at": "2024-04-07T22:09:46Z",
+  "labels": [
+    "A-edition-2024",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 1957166025,
+      "author": "joshtriplett",
+      "created_at": "2024-02-21T16:18:18Z",
+      "updated_at": "2024-02-21T16:20:17Z",
+      "body": "I'm going to go ahead and propose FCP on this, so that we can confirm if we have consensus.\n\n@rfcbot merge"
+    },
+    {
+      "id": 1957166202,
+      "author": "rfcbot",
+      "created_at": "2024-02-21T16:18:21Z",
+      "updated_at": "2024-03-13T18:57:33Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @pnkfelix\n* [ ] @scottmcm\n* [x] @tmandry\n\nConcerns:\n\n* ~~move-gen-fn-to-future-work~~ resolved by https://github.com/rust-lang/rfcs/pull/3513#issuecomment-1981220855\n* ~~unresolved question about non-self-referential generators~~ resolved by https://github.com/rust-lang/rfcs/pull/3513#issuecomment-1995395660\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1957173953,
+      "author": "joshtriplett",
+      "created_at": "2024-02-21T16:20:21Z",
+      "updated_at": "2024-02-21T16:20:21Z",
+      "body": "I'm also going to file a concern to reduce the scope of this, so that it's easier to go ahead and approve and reserve the keyword.\n\n@rfcbot concern move-gen-fn-to-future-work"
+    },
+    {
+      "id": 1965663053,
+      "author": "tmandry",
+      "created_at": "2024-02-27T02:11:16Z",
+      "updated_at": "2024-02-27T02:11:16Z",
+      "body": "Thank you for this RFC! I'm excited to move forward with it.\n\n@rfcbot reviewed\n\nI don't see reasoning for the lack of self-referential support in the RFC. I can intuit that the answer is that non-self-referential generators are more ergonomic to use, and we aren't sure how important support for self-referential generators is in real world use cases.\n\nBut I can also see downsides in having different paths for how self-referential and non-self-referential generators are used for iteration. If it turns out that self-referential generators are common, this would become a subtle difference between generators that new users must learn early on, not unlike the difference between async blocks whose futures are Send or not. \n\nWhile my inclination is that the RFC authors' instinct is most likely the right one here, I'm not comfortable committing to that at this point in time without a more elaborate explanation of the tradeoffs: If we aren't sure whether to support self-referential-generators, are we positive we should commit to a path that makes non-self-referential generators iterable without pinning, rather than treating all generators the same?\n\nThe most immediate thing that would unblock my concern would be to add this as an unresolved question to the RFC, so we can revisit this question by the time this feature is stabilized.\n\n@rfcbot concern unresolved question about non-self-referential generators"
+    },
+    {
+      "id": 1981220855,
+      "author": "joshtriplett",
+      "created_at": "2024-03-06T16:08:03Z",
+      "updated_at": "2024-03-06T16:08:03Z",
+      "body": "@rfcbot resolved move-gen-fn-to-future-work"
+    },
+    {
+      "id": 1981247989,
+      "author": "nikomatsakis",
+      "created_at": "2024-03-06T16:18:36Z",
+      "updated_at": "2024-03-06T16:18:36Z",
+      "body": "@rfcbot reviewed -- so long as we move the handling of borrows across yield points to an \"unresolved question\"."
+    },
+    {
+      "id": 1995395660,
+      "author": "tmandry",
+      "created_at": "2024-03-13T18:57:29Z",
+      "updated_at": "2024-03-13T18:57:29Z",
+      "body": "Looks like an unresolved question has been added, so\n\n@rfcbot resolve unresolved question about non-self-referential generators"
+    },
+    {
+      "id": 1995396032,
+      "author": "rfcbot",
+      "created_at": "2024-03-13T18:57:35Z",
+      "updated_at": "2024-03-13T18:57:35Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3513#issuecomment-1957166202). :bell:"
+    },
+    {
+      "id": 2016576497,
+      "author": "rfcbot",
+      "created_at": "2024-03-23T19:00:53Z",
+      "updated_at": "2024-03-23T19:00:53Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3513#issuecomment-1957166202), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

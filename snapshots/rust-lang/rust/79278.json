@@ -1,0 +1,63 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 79278,
+  "title": "Stabilize or_patterns (RFC 2535, 2530, 2175)",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "mark-i-m",
+  "created_at": "2020-11-21T21:29:21Z",
+  "closed_at": "2021-03-22T22:56:42Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "needs-fcp",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 773032478,
+      "author": "joshtriplett",
+      "created_at": "2021-02-04T05:08:57Z",
+      "updated_at": "2021-02-04T05:08:57Z",
+      "body": "@rfcbot merge"
+    },
+    {
+      "id": 773032487,
+      "author": "rfcbot",
+      "created_at": "2021-02-04T05:08:58Z",
+      "updated_at": "2021-03-16T19:09:58Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @cramertj\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @pnkfelix\n* [x] @scottmcm\n\nConcerns:\n\n* ~~parens-in-let~~ resolved by https://github.com/rust-lang/rust/pull/79278#issuecomment-790791352\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 778897785,
+      "author": "scottmcm",
+      "created_at": "2021-02-15T02:21:34Z",
+      "updated_at": "2021-02-16T06:34:25Z",
+      "body": "@rfcbot concern parens-in-let\n\nWe [discussed](https://github.com/rust-lang/lang-team/blob/master/minutes/2021-02-09.md#stabilize-or_patterns-rfc-2535-2530-2175-rust79278) this in this week's @rust-lang/lang team [meeting](https://youtu.be/KNemhVm8kgA?t=1328).  We would like to see all three annotated positions -- function parameters, closure parameters, and lets -- all require the parentheses for now.  (Thus `pat<no_top_alt>` for all of them, like you mentioned in https://github.com/rust-lang/rust/pull/79278#issuecomment-773371179, as I understand it.)\n\nThere was not agreement on whether this should be the final state -- specifically some thought that no parens should be needed for the non-annotated case, while others preferred them there too -- but the hope was that using the same grammar production in the three places for now would let the feature stabilize without being too annoying to implement, and then we'll learn how annoying the parens are in practice as more people start using this."
+    },
+    {
+      "id": 790791352,
+      "author": "scottmcm",
+      "created_at": "2021-03-04T17:28:31Z",
+      "updated_at": "2021-03-04T17:28:31Z",
+      "body": "Thanks, @mark-i-m!  I'll\n\n@rfcbot resolve parens-in-let\n\nsince that other PR should go in well before the FCP could finish here."
+    },
+    {
+      "id": 800476147,
+      "author": "nikomatsakis",
+      "created_at": "2021-03-16T17:47:30Z",
+      "updated_at": "2021-03-16T17:47:30Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 800476188,
+      "author": "rfcbot",
+      "created_at": "2021-03-16T17:47:34Z",
+      "updated_at": "2021-03-16T17:47:34Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/79278#issuecomment-773032487). :bell:"
+    }
+  ]
+}

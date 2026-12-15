@@ -1,0 +1,61 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 144322,
+  "title": "Add lint against dangling pointers from local variables",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "Urgau",
+  "created_at": "2025-07-22T19:43:40Z",
+  "closed_at": "2025-08-04T04:39:45Z",
+  "labels": [
+    "I-lang-radar",
+    "S-waiting-on-bors",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 3105241459,
+      "author": "traviscross",
+      "created_at": "2025-07-23T00:32:42Z",
+      "updated_at": "2025-07-23T00:32:42Z",
+      "body": "Thank to @Urgau for putting this together after he and I had talked about it.  Let's do it.\n\n@rfcbot fcp merge\n"
+    },
+    {
+      "id": 3105241553,
+      "author": "rfcbot",
+      "created_at": "2025-07-23T00:32:45Z",
+      "updated_at": "2025-07-23T18:32:16Z",
+      "body": "Team member @traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [x] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3109213350,
+      "author": "tmandry",
+      "created_at": "2025-07-23T15:53:13Z",
+      "updated_at": "2025-07-23T15:53:13Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 3109219939,
+      "author": "rfcbot",
+      "created_at": "2025-07-23T15:54:55Z",
+      "updated_at": "2025-07-23T15:54:55Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/144322#issuecomment-3105241553). :bell:"
+    },
+    {
+      "id": 3109226783,
+      "author": "scottmcm",
+      "created_at": "2025-07-23T15:56:40Z",
+      "updated_at": "2025-07-23T15:56:40Z",
+      "body": "I would like us as lang to get a a world where we approve *intent* of lints, then the details are up to the diagnostics team, and under that framework I think the indent of \"catch when people return pointers that are fundamentally useless to the caller\" is clearly a good one.\n@rfcbot reviewed "
+    },
+    {
+      "id": 3146580657,
+      "author": "rfcbot",
+      "created_at": "2025-08-02T15:55:34Z",
+      "updated_at": "2025-08-02T15:55:34Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/144322#issuecomment-3105241553), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

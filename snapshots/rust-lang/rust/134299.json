@@ -1,0 +1,89 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 134299,
+  "title": "remove support for the (unstable) #[start] attribute",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "RalfJung",
+  "created_at": "2024-12-14T08:31:50Z",
+  "closed_at": "2025-01-21T22:27:32Z",
+  "labels": [
+    "A-run-make",
+    "A-testsuite",
+    "A-tidy",
+    "I-lang-easy-decision",
+    "PG-exploit-mitigations",
+    "S-waiting-on-bors",
+    "T-bootstrap",
+    "T-compiler",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors"
+  ],
+  "comments": [
+    {
+      "id": 2556368159,
+      "author": "joshtriplett",
+      "created_at": "2024-12-20T06:22:55Z",
+      "updated_at": "2024-12-20T06:22:55Z",
+      "body": "@rfcbot merge"
+    },
+    {
+      "id": 2556368484,
+      "author": "rfcbot",
+      "created_at": "2024-12-20T06:23:16Z",
+      "updated_at": "2025-01-08T16:34:07Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @scottmcm\n* [ ] @tmandry\n* [x] @traviscross\n\nConcerns:\n\n* ~~check-with-embedded-folks~~ resolved by https://github.com/rust-lang/rust/pull/134299#issuecomment--1716855208\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2556371468,
+      "author": "joshtriplett",
+      "created_at": "2024-12-20T06:26:32Z",
+      "updated_at": "2024-12-20T06:26:32Z",
+      "body": "@rfcbot concern check-with-embedded-folks\n\nI would like to get *some* indication from folks who know the embedded community well to make sure this isn't something widely used. Even though it's a nightly feature, I know that some embedded development does use nightly, and I'd like to get some kind of affirmative indication from at least one person who knows the embedded community well to confirm that *this* isn't one of the mechanisms used. To the best of my knowledge, it's more common to use things like a `#[no_mangle]` `main` function, but I'm not an expert in current embedded Rust.\n\nping @jamesmunns @BartMassey?"
+    },
+    {
+      "id": 2556924547,
+      "author": "nikomatsakis",
+      "created_at": "2024-12-20T12:36:08Z",
+      "updated_at": "2024-12-20T12:36:08Z",
+      "body": "@rfcbot reviewed "
+    },
+    {
+      "id": 2557458470,
+      "author": "traviscross",
+      "created_at": "2024-12-20T17:48:03Z",
+      "updated_at": "2024-12-20T17:48:03Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 2578112088,
+      "author": "joshtriplett",
+      "created_at": "2025-01-08T16:32:20Z",
+      "updated_at": "2025-01-08T16:32:20Z",
+      "body": "@rfcbot resolved check-with-embedded-folks"
+    },
+    {
+      "id": 2578112718,
+      "author": "rfcbot",
+      "created_at": "2025-01-08T16:32:38Z",
+      "updated_at": "2025-01-08T16:32:38Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/134299#issuecomment--1738598812). :bell:"
+    },
+    {
+      "id": 2578159888,
+      "author": "tmandry",
+      "created_at": "2025-01-08T16:53:58Z",
+      "updated_at": "2025-01-08T16:53:58Z",
+      "body": "Open to the idea of re-adding a similar feature in the future, but it should have an RFC.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 2599778690,
+      "author": "rfcbot",
+      "created_at": "2025-01-18T16:33:55Z",
+      "updated_at": "2025-01-18T16:33:55Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/134299#issuecomment--1738598812), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

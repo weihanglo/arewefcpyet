@@ -1,0 +1,49 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 88716,
+  "title": "linux: std::process, insecure dropping of ancillary groups",
+  "kind": "issue",
+  "state": "closed",
+  "author": "bnoordhuis",
+  "created_at": "2021-09-07T10:37:58Z",
+  "closed_at": "2024-03-15T02:03:01Z",
+  "labels": [
+    "A-process",
+    "C-bug",
+    "O-linux",
+    "O-unix",
+    "T-libs",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 973366600,
+      "author": "Amanieu",
+      "created_at": "2021-11-18T22:56:08Z",
+      "updated_at": "2021-11-18T22:56:08Z",
+      "body": "Note that clearing the groups only happens if the user asked to change to a different UID. I think it makes sense in this case to always drop the groups since they are tied to the previous UID and most likely aren't supposed to be kept for the new UID. If you really want to preserve the groups while changing UID (unlikely anyone would ever want that...) then you can explicitly pass the list of groups of the current process.\n\nI agree with this change, but is it really necessary to ignore an `EPERM` from `setgroups`? If you have permissions to change UID then you should also have permissions to change groups. I would feel more comfortable if we documented `set_uid` as requiring both UID and GID changing permissions.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 973366627,
+      "author": "rfcbot",
+      "created_at": "2021-11-18T22:56:08Z",
+      "updated_at": "2021-12-04T00:13:41Z",
+      "body": "Team member @Amanieu has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @cuviper\n* [ ] @joshtriplett\n* [ ] @m-ou-se\n* [x] @yaahc\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 985923472,
+      "author": "rfcbot",
+      "created_at": "2021-12-04T00:14:03Z",
+      "updated_at": "2021-12-04T00:14:03Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/88716#issuecomment-973366627). :bell:"
+    },
+    {
+      "id": 993028009,
+      "author": "rfcbot",
+      "created_at": "2021-12-14T00:14:12Z",
+      "updated_at": "2021-12-14T00:14:12Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/88716#issuecomment-973366627), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

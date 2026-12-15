@@ -1,0 +1,47 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 93445,
+  "title": "Add From<u8> for ExitCode",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "yaahc",
+  "created_at": "2022-01-28T22:09:34Z",
+  "closed_at": "2022-02-09T09:41:53Z",
+  "labels": [
+    "A-process",
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1024804151,
+      "author": "joshtriplett",
+      "created_at": "2022-01-29T01:49:58Z",
+      "updated_at": "2022-01-29T01:49:58Z",
+      "body": "Trait impls are insta-stable, and even though ExitCode isn't stable, it might be possible for stable code to write something like `From::from` and potentially depend on this indirectly. So, to be safe, I think this should go through an FCP:\n\n@rfcbot merge"
+    },
+    {
+      "id": 1024804154,
+      "author": "rfcbot",
+      "created_at": "2022-01-29T01:49:58Z",
+      "updated_at": "2022-02-02T13:06:48Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [x] @m-ou-se\n* [x] @yaahc\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1024893444,
+      "author": "rfcbot",
+      "created_at": "2022-01-29T11:29:19Z",
+      "updated_at": "2022-01-29T11:29:19Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/93445#issuecomment-1024804154). :bell:"
+    },
+    {
+      "id": 1032511904,
+      "author": "rfcbot",
+      "created_at": "2022-02-08T11:35:32Z",
+      "updated_at": "2022-02-08T11:35:32Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/93445#issuecomment-1024804154), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

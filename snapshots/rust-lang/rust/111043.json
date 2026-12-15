@@ -1,0 +1,44 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 111043,
+  "title": "Stabilize feature `cstr_is_empty`",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "jmillikin",
+  "created_at": "2023-05-01T01:54:16Z",
+  "closed_at": "2023-05-17T09:22:22Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-libs-api"
+  ],
+  "comments": [
+    {
+      "id": 1550012895,
+      "author": "BurntSushi",
+      "created_at": "2023-05-16T16:40:11Z",
+      "updated_at": "2023-05-16T16:40:11Z",
+      "body": "@rfcbot fcp merge\n\nThis PR stabilizes [`CStr::is_empty`](https://doc.rust-lang.org/std/ffi/struct.CStr.html#method.is_empty), which returns true if the underlying C string is empty. Note that this doesn't include a `CStr::len` method, as it's not clear that's something we want since it could become a costly operation in the future. But `CStr::is_empty` will never be costly."
+    },
+    {
+      "id": 1550012925,
+      "author": "rfcbot",
+      "created_at": "2023-05-16T16:40:12Z",
+      "updated_at": "2023-05-16T16:40:15Z",
+      "body": "Team member @BurntSushi has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Amanieu\n* [x] @BurntSushi\n* [ ] @dtolnay\n* [ ] @joshtriplett\n* [ ] @m-ou-se\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1550017393,
+      "author": "dtolnay",
+      "created_at": "2023-05-16T16:43:34Z",
+      "updated_at": "2023-05-16T16:43:34Z",
+      "body": "@rfcbot fcp cancel"
+    },
+    {
+      "id": 1550017416,
+      "author": "rfcbot",
+      "created_at": "2023-05-16T16:43:35Z",
+      "updated_at": "2023-05-16T16:43:35Z",
+      "body": "@dtolnay proposal cancelled."
+    }
+  ]
+}

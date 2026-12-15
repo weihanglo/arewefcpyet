@@ -1,0 +1,89 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 148052,
+  "title": "Stabilize `const_mul_add`",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "tgross35",
+  "created_at": "2025-10-23T21:16:33Z",
+  "closed_at": "2025-12-10T23:23:04Z",
+  "labels": [
+    "I-lang-radar",
+    "S-waiting-on-bors",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 3439574958,
+      "author": "traviscross",
+      "created_at": "2025-10-23T22:48:17Z",
+      "updated_at": "2025-10-23T22:48:17Z",
+      "body": "Over on https://github.com/rust-lang/rust/issues/146724, @RalfJung said:\n\n> Under the hood this is an intrinsic which needs to be const-stabilized to complete this... However the intrinsic just computes a pure function on scalar values so there's nothing really interesting happening on the language level.\n\n@scottmcm noted that there are\n\n> no new NAN questions or new table-maker dilemna issues with `mul_add` that don't already exist for `*+`, as far as I could come up with.\n\n@tgross35 noted that:\n\n> From a quick check I tried, I'm getting some iffy results e.g. `fma(0.0000015, 15.36, 0.01563)` for f16. I need to verify my methodology though.\n\nHowever, we can probably start the lang-side proposed FCP while this matter is investigated.\n\n@rfcbot fcp merge\n\n"
+    },
+    {
+      "id": 3439575167,
+      "author": "rust-rfcbot",
+      "created_at": "2025-10-23T22:48:20Z",
+      "updated_at": "2025-11-30T04:54:49Z",
+      "body": "Team member @traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nConcerns:\n\n* ~~iffy-results~~ resolved by https://github.com/rust-lang/rust/pull/148052#issuecomment-3592194412\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3462125131,
+      "author": "tmandry",
+      "created_at": "2025-10-29T15:10:25Z",
+      "updated_at": "2025-10-29T15:10:25Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 3462126389,
+      "author": "rust-rfcbot",
+      "created_at": "2025-10-29T15:10:34Z",
+      "updated_at": "2025-10-29T15:10:34Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/148052#issuecomment-3439575167). :bell:"
+    },
+    {
+      "id": 3462127674,
+      "author": "nikomatsakis",
+      "created_at": "2025-10-29T15:10:46Z",
+      "updated_at": "2025-10-29T15:10:46Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 3478194622,
+      "author": "RalfJung",
+      "created_at": "2025-11-02T19:04:55Z",
+      "updated_at": "2025-11-02T19:04:55Z",
+      "body": "As a lang team advisor, could I please get this registered as a concern, so we avoid completing FCP until this is figured out?\n\nAFAIK the bot still won't let me register concerns myself, but I guess I can try...\n@rfcbot concern iffy-results"
+    },
+    {
+      "id": 3478223976,
+      "author": "scottmcm",
+      "created_at": "2025-11-02T19:47:54Z",
+      "updated_at": "2025-11-02T19:47:54Z",
+      "body": "On behalf of Ralf above https://github.com/rust-lang/rust/pull/148052#issuecomment-3478194622\n@rfcbot concern iffy-results"
+    },
+    {
+      "id": 3592194412,
+      "author": "scottmcm",
+      "created_at": "2025-11-30T04:54:45Z",
+      "updated_at": "2025-11-30T04:54:45Z",
+      "body": "It has to be me, so\n@rfcbot resolve iffy-results\n\n@RalfJung, if it wasn't actually answered to your satisfaction please let me know and I'll re-register a concern. "
+    },
+    {
+      "id": 3592194460,
+      "author": "rust-rfcbot",
+      "created_at": "2025-11-30T04:54:51Z",
+      "updated_at": "2025-11-30T04:54:51Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/148052#issuecomment-3439575167). :bell:"
+    },
+    {
+      "id": 3635390785,
+      "author": "rust-rfcbot",
+      "created_at": "2025-12-10T05:00:23Z",
+      "updated_at": "2025-12-10T05:00:23Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/148052#issuecomment-3439575167), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

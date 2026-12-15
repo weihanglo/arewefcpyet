@@ -1,0 +1,42 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 11840,
+  "title": "support for shallow clones and fetches with `gitoxide`",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "Byron",
+  "created_at": "2023-03-13T10:58:29Z",
+  "closed_at": "2023-05-03T08:08:42Z",
+  "labels": [
+    "A-documenting-cargo-itself",
+    "A-git",
+    "A-registries",
+    "S-waiting-on-bors",
+    "T-cargo",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1517612045,
+      "author": "weihanglo",
+      "created_at": "2023-04-21T10:19:52Z",
+      "updated_at": "2023-04-21T10:19:52Z",
+      "body": "From the aspect of an unstable feature implementation, this pull request looks good and might not need an FCP. However, [this comment](https://github.com/rust-lang/cargo/pull/11840#discussion_r1166530542) states a performance concern on server side regarding shallow clones in general. \n\nI am still wanting to merge this before contacting GitHub people, as it is nightly-only and assumed low usage. Also, we're not going to stabilize the feature in the short- or medium-term. Having this in Cargo could help get some initial feedback and data points for both us and GitHub.\n\nIf you think it is not a wise move merging before having a call with GitHub folks, do post your concern!\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 1517612065,
+      "author": "rfcbot",
+      "created_at": "2023-04-21T10:19:53Z",
+      "updated_at": "2023-05-02T18:02:47Z",
+      "body": "Team member @weihanglo has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Eh2406\n* [x] @Muscraft\n* [x] @arlosi\n* [x] @ehuss\n* [x] @epage\n* [ ] @joshtriplett\n* [x] @weihanglo\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1524254108,
+      "author": "rfcbot",
+      "created_at": "2023-04-27T00:09:17Z",
+      "updated_at": "2023-04-27T00:09:17Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/cargo/pull/11840#issuecomment-1517612065). :bell:"
+    }
+  ]
+}

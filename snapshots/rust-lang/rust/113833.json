@@ -1,0 +1,62 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 113833,
+  "title": "`std::error::Error` -> Trait Implementations: lifetimes consistency improvement",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "WiktorPrzetacznik",
+  "created_at": "2023-07-18T15:52:00Z",
+  "closed_at": "2024-02-05T15:39:36Z",
+  "labels": [
+    "A-box",
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "needs-fcp"
+  ],
+  "comments": [
+    {
+      "id": 1738586390,
+      "author": "dtolnay",
+      "created_at": "2023-09-28T06:57:57Z",
+      "updated_at": "2023-09-28T06:57:57Z",
+      "body": "@rust-lang/libs-api:\n@rfcbot fcp merge\n\nThis fixes the spurious lifetime error in code such as the following.\n\n```rust\nfn main() {\n    let non_static_error = std::fmt::Error;\n    let mut boxed_error: Box<dyn std::error::Error> = Box::new(&non_static_error);\n    replace_error(&mut boxed_error);\n}\n\nfn replace_error(out: &mut impl From<String>) {\n    *out = \"...\".to_owned().into();\n}\n```\n\n```console\nerror[E0597]: `non_static_error` does not live long enough\n --> src/main.rs:3:64\n  |\n2 |     let non_static_error = std::fmt::Error;\n  |         ---------------- binding `non_static_error` declared here\n3 |     let mut boxed_error: Box<dyn std::error::Error> = Box::new(&non_static_error);\n  |                                                       ---------^^^^^^^^^^^^^^^^^-\n  |                                                       |        |\n  |                                                       |        borrowed value does not live long enough\n  |                                                       cast requires that `non_static_error` is borrowed for `'static`\n4 |     replace_error(&mut boxed_error);\n5 | }\n  | - `non_static_error` dropped here while still borrowed\n```"
+    },
+    {
+      "id": 1738586412,
+      "author": "rfcbot",
+      "created_at": "2023-09-28T06:57:58Z",
+      "updated_at": "2024-01-23T17:14:56Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [x] @m-ou-se\n\nConcerns:\n\n* ~~crater-run-first~~ resolved by https://github.com/rust-lang/rust/pull/113833#issuecomment-1906544371\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1749067809,
+      "author": "BurntSushi",
+      "created_at": "2023-10-05T14:51:32Z",
+      "updated_at": "2023-10-05T14:51:32Z",
+      "body": "@rfcbot concern crater-run-first"
+    },
+    {
+      "id": 1906544371,
+      "author": "BurntSushi",
+      "created_at": "2024-01-23T17:14:51Z",
+      "updated_at": "2024-01-23T17:14:51Z",
+      "body": "@rfcbot resolve crater-run-first"
+    },
+    {
+      "id": 1906544592,
+      "author": "rfcbot",
+      "created_at": "2024-01-23T17:14:58Z",
+      "updated_at": "2024-01-23T17:14:58Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/113833#issuecomment-1738586412). :bell:"
+    },
+    {
+      "id": 1924324953,
+      "author": "rfcbot",
+      "created_at": "2024-02-02T17:18:39Z",
+      "updated_at": "2024-02-02T17:18:39Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/113833#issuecomment-1738586412), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

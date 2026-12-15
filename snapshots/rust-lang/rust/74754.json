@@ -1,0 +1,75 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 74754,
+  "title": "Add `#[cfg(panic = '...')]`",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "davidhewitt",
+  "created_at": "2020-07-25T18:17:58Z",
+  "closed_at": "2020-11-10T13:26:37Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "needs-fcp"
+  ],
+  "comments": [
+    {
+      "id": 668196548,
+      "author": "joshtriplett",
+      "created_at": "2020-08-03T19:17:49Z",
+      "updated_at": "2020-08-03T19:17:49Z",
+      "body": "We discussed this in the @rust-lang/lang meeting today. We're in favor of this, and we don't think this needs a full RFC. We'd like to see a feature-gate added, so that this isn't insta-stable, but otherwise this looks great.\n\n@rfcbot merge\n@rfcbot concern needs-feature-gate"
+    },
+    {
+      "id": 668196553,
+      "author": "rfcbot",
+      "created_at": "2020-08-03T19:17:50Z",
+      "updated_at": "2020-09-15T23:47:31Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @cramertj\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @pnkfelix\n* [x] @scottmcm\n* [x] @withoutboats\n\nConcerns:\n\n* ~~breakage-if-we-add-more-unwind-strategies~~ resolved by https://github.com/rust-lang/rust/pull/74754#issuecomment-675075138\n* ~~needs-feature-gate~~ resolved by https://github.com/rust-lang/rust/pull/74754#issuecomment-683453977\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 668835585,
+      "author": "nikomatsakis",
+      "created_at": "2020-08-04T21:31:21Z",
+      "updated_at": "2020-08-04T21:31:36Z",
+      "body": "@rfcbot concern breakage-if-we-add-more-unwind-strategies\n\nI'm registering this concern to represent @Mark-Simulacrum's excellent point that this likely means that we would \"de facto\" break code when/if we add new unwind strategies in the future."
+    },
+    {
+      "id": 675075138,
+      "author": "nikomatsakis",
+      "created_at": "2020-08-17T19:43:37Z",
+      "updated_at": "2020-08-17T19:43:37Z",
+      "body": "@rfcbot resolve breakage-if-we-add-more-unwind-strategies\n\nI'm persuaded by the above logic. =)"
+    },
+    {
+      "id": 682156239,
+      "author": "nikomatsakis",
+      "created_at": "2020-08-27T19:49:28Z",
+      "updated_at": "2020-08-27T19:49:28Z",
+      "body": "I'm not sure if @joshtriplett has to do this or not:\n\n@rfcbot resolve needs-feature-gate"
+    },
+    {
+      "id": 683453977,
+      "author": "joshtriplett",
+      "created_at": "2020-08-30T18:29:25Z",
+      "updated_at": "2020-08-30T18:29:25Z",
+      "body": "@rfcbot resolve needs-feature-gate"
+    },
+    {
+      "id": 683453984,
+      "author": "rfcbot",
+      "created_at": "2020-08-30T18:29:29Z",
+      "updated_at": "2020-08-30T18:29:29Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/74754#issuecomment-668196553). :bell:"
+    },
+    {
+      "id": 689742743,
+      "author": "rfcbot",
+      "created_at": "2020-09-09T18:36:35Z",
+      "updated_at": "2020-09-09T18:36:35Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/74754#issuecomment-668196553), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

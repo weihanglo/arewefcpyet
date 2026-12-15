@@ -1,0 +1,43 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 3674,
+  "title": "crates.io: Remove dev-dependencies from the index",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "Turbo87",
+  "created_at": "2024-07-31T12:11:20Z",
+  "closed_at": "2025-02-14T15:55:33Z",
+  "labels": [
+    "T-crates-io"
+  ],
+  "comments": [
+    {
+      "id": 2293091788,
+      "author": "Turbo87",
+      "created_at": "2024-08-16T08:41:55Z",
+      "updated_at": "2024-08-16T08:41:55Z",
+      "body": "it looks like there are no major concerns brought up so far and the point about the large number of deltas is already addressed in the RFC, so let's get this process started:\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 2293091838,
+      "author": "rfcbot",
+      "created_at": "2024-08-16T08:41:57Z",
+      "updated_at": "2024-08-29T07:41:13Z",
+      "body": "Team member @Turbo87 has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @JohnTitor\n* [x] @LawnGnome\n* [x] @Rustin170506\n* [x] @Turbo87\n* [x] @carols10cents\n* [x] @eth3lbert\n* [x] @jtgeibel\n* [x] @mdtro\n\nConcerns:\n\n* features using dev-dependencies (https://github.com/rust-lang/rfcs/pull/3674#issuecomment--1978044408)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2307168441,
+      "author": "rfcbot",
+      "created_at": "2024-08-23T14:04:29Z",
+      "updated_at": "2024-08-23T14:04:29Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3674#issuecomment--2001875458). :bell:"
+    },
+    {
+      "id": 2316922888,
+      "author": "Turbo87",
+      "created_at": "2024-08-29T07:40:58Z",
+      "updated_at": "2024-08-29T07:40:58Z",
+      "body": "@rfcbot concern features using dev-dependencies\n\nOn [Zulip](https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/Downloading.20a.20crate.20and.20all.20of.20its.20dependencies/near/465871210) @shepmaster notified us that `cargo` and crates.io currently allow publishing crates with features that depend on dev-dependencies. While these features are not usable from the outside, they can be useful for development purposes. One example of this is in the popular [syn](https://github.com/dtolnay/syn/blob/2.0.76/Cargo.toml#L35) crate.\n\nWhile these \"private\" features are not problematic in isolation, `cargo` currently throws up a parsing error when features exist that depend on a missing dependency declaration in the index:\n\n> failed to parse \"3/s/syn\" registry package: feature test includes syn-test-suite/all-features, but syn-test-suite is not a dependency\n\nThis makes removing the dev-dependencies more complicated, since we can't do it unconditionally anymore and have to check the features declarations first.\n\nI currently see three options:\n\n1) we cancel this effort and keep the dev-dependencies in the index.\n2) we parse the `features` and keep only those dev-dependencies that are used in any of the features.\n3) we (recursively?) remove any features that depend on dev-dependencies.\n\nI guess the latter two options are slightly more risky as we have to ensure that our logic matches that of `cargo`.\n\nIt ultimately becomes a question of whether the risk-benefit-ratio is high enough. I wrote this RFC under the assumption that `cargo` does not use the dev-dependencies in the index in any sort of form, since that was the initial response from the cargo team. Now that we discovered that cargo does indeed need the dev-dependencies in some cases I'm no longer sure whether the risk and additional complexity is worth the benefit anymore.\n\n@rust-lang/crates-io @rust-lang/cargo I'm open to thoughts on how to proceed from here. I'm slightly leaning towards one of these three options, but I'm curious what others think :)"
+    }
+  ]
+}

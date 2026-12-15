@@ -1,0 +1,61 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 44608,
+  "title": "Tracking issue for Rc::downcast (`rc_downcast` feature)",
+  "kind": "issue",
+  "state": "closed",
+  "author": "bluss",
+  "created_at": "2017-09-15T17:16:03Z",
+  "closed_at": "2018-07-07T05:54:50Z",
+  "labels": [
+    "B-unstable",
+    "C-tracking-issue",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 373928976,
+      "author": "SimonSapin",
+      "created_at": "2018-03-17T15:33:14Z",
+      "updated_at": "2018-03-17T15:33:14Z",
+      "body": "Looks good to me to stabilize.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 373928978,
+      "author": "rfcbot",
+      "created_at": "2018-03-17T15:33:15Z",
+      "updated_at": "2018-06-27T14:19:17Z",
+      "body": "Team member @SimonSapin has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @Kimundi\n* [x] @SimonSapin\n* [ ] @alexcrichton\n* [x] @aturon\n* [x] @dtolnay\n* [x] @sfackler\n* [ ] @withoutboats\n\nConcerns:\n\n* ~~arc~~ resolved by https://github.com/rust-lang/rust/issues/44608#issuecomment-400688652\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 374232430,
+      "author": "alexcrichton",
+      "created_at": "2018-03-19T14:31:45Z",
+      "updated_at": "2018-03-19T14:31:45Z",
+      "body": "@rfcbot concern arc\n\nWe should add to `Arc` as well for consistency, right?"
+    },
+    {
+      "id": 394903224,
+      "author": "SimonSapin",
+      "created_at": "2018-06-06T00:35:52Z",
+      "updated_at": "2018-06-06T00:35:52Z",
+      "body": "@rfcbot resolve arc\n\nThe requested feature was implemented in https://github.com/rust-lang/rust/pull/50836."
+    },
+    {
+      "id": 400688652,
+      "author": "alexcrichton",
+      "created_at": "2018-06-27T14:19:16Z",
+      "updated_at": "2018-06-27T14:19:16Z",
+      "body": "@rfcbot resolved arc"
+    },
+    {
+      "id": 400688665,
+      "author": "rfcbot",
+      "created_at": "2018-06-27T14:19:18Z",
+      "updated_at": "2018-06-27T14:19:18Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/44608#issuecomment-373928978). :bell:"
+    }
+  ]
+}

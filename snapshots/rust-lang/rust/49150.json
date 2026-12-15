@@ -1,0 +1,102 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 49150,
+  "title": "Tracking issue for Pin APIs (RFC 2349)",
+  "kind": "issue",
+  "state": "closed",
+  "author": "withoutboats",
+  "created_at": "2018-03-18T22:01:30Z",
+  "closed_at": "2018-12-27T17:45:52Z",
+  "labels": [
+    "B-RFC-approved",
+    "C-tracking-issue",
+    "T-lang",
+    "T-libs-api"
+  ],
+  "comments": [
+    {
+      "id": 409941014,
+      "author": "withoutboats",
+      "created_at": "2018-08-02T14:13:56Z",
+      "updated_at": "2018-08-02T14:13:56Z",
+      "body": "@rfcbot fcp merge\n\nI'm proposing to stabilize the existing pin APIs after some small reorganization. You can read a longer summary in [my previous post](https://github.com/rust-lang/rust/issues/49150#issuecomment-409939585). The TL;DR of my opinion is that the current API is:\n\n* Sound\n* As good as it gets without language changes\n* Forward compatible with language changes that would make it better\n\nWe have worked out all of the major questions regarding the precise guarantees and invariants of pinning over the last few months, the decisions we're currently at (which I think are the decisions we should stabilize on) are documented in the longer post.\n\nI'm proposing a few changes before we actually stabilize things:\n\n1. Reorganize `PinMut` and `PinBox` under a new `std::pin` module, which will contain high level documentation regarding the invariants and guarantees of pinning in general.\n2. Add unconditional implementations of `Unpin` for the types in std which contain generic parameters either behind a pointer indirection or inside an UnsafeCell; the justification for why these implementations are appropriate is in the longer summary."
+    },
+    {
+      "id": 409941018,
+      "author": "rfcbot",
+      "created_at": "2018-08-02T14:13:57Z",
+      "updated_at": "2018-08-02T14:27:16Z",
+      "body": "Team member @withoutboats has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [ ] @Kimundi\n* [ ] @SimonSapin\n* [ ] @alexcrichton\n* [ ] @dtolnay\n* [ ] @sfackler\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 409945498,
+      "author": "withoutboats",
+      "created_at": "2018-08-02T14:26:35Z",
+      "updated_at": "2018-08-02T14:27:28Z",
+      "body": "@rfcbot fcp cancel\n\nI am tagging lang also because of the core invariant decisions we've had to make, so I'm cancelling and restarting the FCP"
+    },
+    {
+      "id": 409945506,
+      "author": "rfcbot",
+      "created_at": "2018-08-02T14:26:36Z",
+      "updated_at": "2018-08-02T14:27:38Z",
+      "body": "@withoutboats proposal cancelled."
+    },
+    {
+      "id": 409945622,
+      "author": "withoutboats",
+      "created_at": "2018-08-02T14:26:53Z",
+      "updated_at": "2018-08-02T14:26:53Z",
+      "body": "@rfcbot fcp merge See previous merge message and long summary, sorry!"
+    },
+    {
+      "id": 409945627,
+      "author": "rfcbot",
+      "created_at": "2018-08-02T14:26:54Z",
+      "updated_at": "2018-08-30T22:15:27Z",
+      "body": "Team member @withoutboats has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @Kimundi\n* [ ] @SimonSapin\n* [x] @alexcrichton\n* [ ] @aturon\n* [x] @cramertj\n* [x] @dtolnay\n* [x] @eddyb\n* [ ] @joshtriplett\n* [ ] @nikomatsakis\n* [x] @nrc\n* [ ] @pnkfelix\n* [x] @scottmcm\n* [ ] @sfackler\n* [x] @withoutboats\n\nConcerns:\n\n* api-refactor (https://github.com/rust-lang/rust/issues/49150#issuecomment-415230837)\n* get_mut_unchecked_mut_mut (https://github.com/rust-lang/rust/issues/49150#issuecomment-417484798)\n* ~~replace~~ resolved by https://github.com/rust-lang/rust/issues/49150#issuecomment-412672704\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 412639957,
+      "author": "RalfJung",
+      "created_at": "2018-08-13T19:44:35Z",
+      "updated_at": "2018-08-13T19:44:35Z",
+      "body": "What about `PinMut::replace`?\n```rust\nimpl<'a, T> PinMut<'a, T> {\n  pub fn replace(&mut self, x: T) { unsafe {\n    ptr::drop_in_place(self.inner as *mut T);\n    ptr::write(self.inner as *mut T, x);\n  } }\n}\n```\nEven if we do not want to add such a method, we should have an answer to the question of whether this is safe -- for `PinMut`, and also for `PinBox` which could have something similar.\n\nI think it is certainly safe for `PinBox`, because I am taking care to call the destructor \"in place\" and then this is just re-using memory. However, I am a bit worried with `PinMut` about the value being dropped early, i.e., before its lifetime is over. It does not seem clear to me that this will always be okay, but I also cannot come up with a counterexample. @cramertj @withoutboats any thoughts?\n\n(I would add this to @rfcbot if I could...)"
+    },
+    {
+      "id": 412651686,
+      "author": "withoutboats",
+      "created_at": "2018-08-13T20:25:54Z",
+      "updated_at": "2018-08-13T20:25:54Z",
+      "body": "@rfcbot concern replace"
+    },
+    {
+      "id": 412672704,
+      "author": "withoutboats",
+      "created_at": "2018-08-13T21:34:41Z",
+      "updated_at": "2018-08-13T21:34:41Z",
+      "body": "@rfcbot resolve replace"
+    },
+    {
+      "id": 412974324,
+      "author": "cramertj",
+      "created_at": "2018-08-14T18:40:00Z",
+      "updated_at": "2018-08-14T18:40:00Z",
+      "body": "@rfcbot variance\n\nI'm writing a decent amount of `PinMut`-based code and one thing that has happened a lot is that i havie an operation that doesn't rely on pinning, but it takes self by `PInMut` rather than `&mut` as a way of saying \"I promise I won't move out of this memory.\" However, this forces all users to have a pinned value, which is unnecessary. I've been thinking it over and couldn't come up with a good API for it, but it'd be wonderful if there was a way to separate \"I need my argument to be pinned\" from \"I can work with a pinned argument\"."
+    },
+    {
+      "id": 415230837,
+      "author": "withoutboats",
+      "created_at": "2018-08-23T00:23:47Z",
+      "updated_at": "2018-08-23T00:23:47Z",
+      "body": "@rfcbot concern api-refactor\n\nA bit of inspiration struct and last night I figured out how we could refactor this API so that there is only one `Pin` type, which wraps a pointer, rather than having to create a pinned version of every single pointer. This isn't a fundamental reshaping of the API in any way, but it feels better to pull the \"pins the memory\" component out into a composable piece.\n\n* [Here's a blog post describing the new API](https://boats.gitlab.io/blog/post/rethinking-pin/)\n* [Here's a gist to show the code](https://gist.github.com/rust-play/4b4b3f7ea39e9668f2e21750a8c9a9b9)"
+    },
+    {
+      "id": 417484798,
+      "author": "cramertj",
+      "created_at": "2018-08-30T22:15:24Z",
+      "updated_at": "2018-08-30T22:15:24Z",
+      "body": "@rfcbot concern get_mut_unchecked_mut_mut"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 3537,
+  "title": "RFC: Make Cargo respect minimum supported Rust version (MSRV) when selecting dependencies",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "epage",
+  "created_at": "2023-11-29T19:14:32Z",
+  "closed_at": "2024-02-28T03:59:55Z",
+  "labels": [
+    "A-edition-2024",
+    "T-cargo",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 1899285501,
+      "author": "epage",
+      "created_at": "2024-01-18T21:56:47Z",
+      "updated_at": "2024-01-19T20:48:41Z",
+      "body": "@rfcbot fcp merge\n\nI think this is in good shape.  The latest update has been out for about a week which includes two office hours to give people the opportunity to dig deeper into their concerns or ideas with no attendees.  Things seem fairly settled down at this point.  If there is more feedback, initiating an FCP is most likely the way to raise visibility to get it.  I want to reiterate that we have [Office Hours](https://github.com/rust-lang/cargo/wiki/Office-Hours) which would likely be a better venue for digging deeper into concerns with more complex roots as the back and forth that has happened so far has proven insufficient.  If those times don't work, feel free to reach out to me on Zulip.\n\n--- \n\n*taken from an earlier [post](https://github.com/rust-lang/rfcs/pull/3537#issuecomment-1889675810)*\n\nIf the proposed resolver solution is still not to your liking, I would recommend focusing the discussion on (in priority order)\n1. Whether there are disagreements on the [core principles](https://github.com/epage/rfcs/blob/msrv/text/3537-msrv-resolver.md#workflows)\n2. If agreement above, whether there is disagreement with the [evaluation of the workflows based on the above principles](https://github.com/epage/rfcs/blob/msrv/text/3537-msrv-resolver.md#latest-rust-with-no-msrv)\n3. If agreement above, whether there is disagreement with the [workflow prioritization based on the above evaluation](https://github.com/epage/rfcs/blob/msrv/text/3537-msrv-resolver.md#latest-rust-with-no-msrv)\n4. If agreement above, whether there is disagreement with the [evaluation of the solutions impact on the workflows, based on the principles](https://github.com/epage/rfcs/blob/msrv/text/3537-msrv-resolver.md#resolver-behavior)\n5. If agreement above, whether there is disagreement with the [selected solution based on the evaluation](https://github.com/epage/rfcs/blob/msrv/text/3537-msrv-resolver.md#resolver-behavior)\n\nWe could possibly split some of this out into separate RFCs or MCPs but, in introducing the workflow analysis, I wanted to paint a more complete vision of a future state."
+    },
+    {
+      "id": 1899285746,
+      "author": "rfcbot",
+      "created_at": "2024-01-18T21:56:52Z",
+      "updated_at": "2024-02-23T17:50:36Z",
+      "body": "Team member @epage has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Eh2406\n* [x] @Muscraft\n* [x] @arlosi\n* [ ] @ehuss\n* [x] @epage\n* [x] @joshtriplett\n* [x] @weihanglo\n\nConcerns:\n\n* ~~ignore-rust-version~~ resolved by https://github.com/rust-lang/rfcs/pull/3537#issuecomment-1906767203\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1901258751,
+      "author": "epage",
+      "created_at": "2024-01-19T22:55:12Z",
+      "updated_at": "2024-01-19T22:55:12Z",
+      "body": "@rfcbot concern ignore-rust-version\n\nCompilation-focused commands (e.g. `cargo check`) already have a `--ignore-rust-version` which means \"bypass the compile error\".\n\nThis RFC adds `--ignore-rust-version` to `cargo add`, `cargo update`, and `cargo generate-lockfile` to affect version selection.\n\nIf dependency resolution happens during  a compilation-focused command, should `--ignore-rust-version` affect both resolution and compilation?"
+    },
+    {
+      "id": 1906767203,
+      "author": "epage",
+      "created_at": "2024-01-23T19:19:06Z",
+      "updated_at": "2024-01-23T19:19:06Z",
+      "body": "@rfcbot resolved ignore-rust-version\n\nSee ce36cf2"
+    },
+    {
+      "id": 1946381890,
+      "author": "rfcbot",
+      "created_at": "2024-02-15T15:51:21Z",
+      "updated_at": "2024-02-15T15:51:21Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3537#issuecomment-1899285746). :bell:"
+    },
+    {
+      "id": 1962982561,
+      "author": "rfcbot",
+      "created_at": "2024-02-25T15:56:42Z",
+      "updated_at": "2024-02-25T15:56:42Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3537#issuecomment-1899285746), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

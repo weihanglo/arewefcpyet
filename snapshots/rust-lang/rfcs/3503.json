@@ -1,0 +1,60 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 3503,
+  "title": "RFC: Syntax for embedding cargo-script manifests",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "epage",
+  "created_at": "2023-09-26T19:40:34Z",
+  "closed_at": "2024-04-23T16:07:54Z",
+  "labels": [
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 1930765966,
+      "author": "tmandry",
+      "created_at": "2024-02-06T21:17:42Z",
+      "updated_at": "2024-02-06T21:17:42Z",
+      "body": "I think @epage has done a great job of considering all the options and evaluating them one-by-one. Personally, I'm happy with the RFC in its current state. I think it is limited in a way that focuses it on the intended use case, general enough that it doesn't assume cargo as the only build system, and flexible enough that it is forward-compatible with all the possible extensions we discussed on the lang team.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 1930766014,
+      "author": "rfcbot",
+      "created_at": "2024-02-06T21:17:44Z",
+      "updated_at": "2024-04-11T11:18:34Z",
+      "body": "Team member @tmandry has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @pnkfelix\n* [ ] @scottmcm\n* [x] @tmandry\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1935684505,
+      "author": "joshtriplett",
+      "created_at": "2024-02-09T10:33:40Z",
+      "updated_at": "2024-02-09T10:33:40Z",
+      "body": "I agree, @epage has spelled out all the alternatives here (viable/reasonable and otherwise), and explored them thoroughly. While the `---` syntax isn't my favorite, I find the primary argument against ```` ``` ```` (namely difficulty of pasting into Markdown) sufficiently compelling, and once that familiar syntax is ruled out, many of the rest are roughly on par with each other and `---` is good enough.\n\nI do personally like the `##` syntax better, and I don't think line prefixes are too much of an imposition, but I *do* think it's problematic that a `#` line prefix plus a TOML `[heading]` looks too much like a Rust `#[attribute]`.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 2049461841,
+      "author": "nikomatsakis",
+      "created_at": "2024-04-11T11:18:30Z",
+      "updated_at": "2024-04-11T11:18:30Z",
+      "body": "@rfcbot reviewed -- thanks for your patience and hard work on this, @epage "
+    },
+    {
+      "id": 2049461996,
+      "author": "rfcbot",
+      "created_at": "2024-04-11T11:18:35Z",
+      "updated_at": "2024-04-11T11:18:35Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3503#issuecomment-1930766014). :bell:"
+    },
+    {
+      "id": 2068010898,
+      "author": "rfcbot",
+      "created_at": "2024-04-21T11:30:44Z",
+      "updated_at": "2024-04-21T11:30:44Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3503#issuecomment-1930766014), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

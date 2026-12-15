@@ -1,0 +1,37 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 37192,
+  "title": "Add `{into,from}_raw` to Rc and Arc",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "cristicbz",
+  "created_at": "2016-10-15T18:13:03Z",
+  "closed_at": "2016-11-08T23:29:53Z",
+  "labels": [
+    "T-libs-api",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 254030844,
+      "author": "alexcrichton",
+      "created_at": "2016-10-16T06:49:00Z",
+      "updated_at": "2016-10-16T06:49:00Z",
+      "body": "Seems quite nifty to me! I like how it mirrors `Box` and I've wanted this myself before in a few odd situations.\n\nLet's see if this works...\n\n@rfcbot fcp merge\n"
+    },
+    {
+      "id": 254030846,
+      "author": "rfcbot",
+      "created_at": "2016-10-16T06:49:01Z",
+      "updated_at": "2016-11-08T19:15:13Z",
+      "body": "Team member @alexcrichton has proposed to merge this. The next step is review by the rest of the tagged teams:\n- [x] @BurntSushi\n- [x] @Kimundi\n- [x] @alexcrichton\n- [x] @aturon\n- [x] @brson\n- [x] @sfackler\n\nNo concerns currently listed.\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/dikaiosune/rust-dashboard/blob/master/RFCBOT.md) for info about what commands tagged team members can give me.\n"
+    },
+    {
+      "id": 255505403,
+      "author": "aturon",
+      "created_at": "2016-10-22T03:49:15Z",
+      "updated_at": "2016-10-22T03:49:15Z",
+      "body": "@rfcbot fcp concern Footgun\n\nI'm a little bit worried that this API is a footgun: the types and names strongly suggest that the only relevant raw representation is the `T` itself. \n\nAt the very least, it's a violation of the usual convention for `raw`, which is to give you the _complete_ raw representation of an object. Perhaps `into_inner_raw`/`from_inner_raw` would be enough to signal what's happening?\n"
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 93050,
+  "title": "Tracking Issue for Option::is_some_and and Result::is_{ok,err}_and",
+  "kind": "issue",
+  "state": "closed",
+  "author": "m-ou-se",
+  "created_at": "2022-01-18T21:17:22Z",
+  "closed_at": "2023-04-07T10:31:11Z",
+  "labels": [
+    "C-tracking-issue",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1160222745,
+      "author": "m-ou-se",
+      "created_at": "2022-06-20T09:46:45Z",
+      "updated_at": "2022-06-20T09:46:45Z",
+      "body": "It seems like everybody is happy with the current names for these methods. I think it's time to consider stabilization.\n\n@rfcbot merge"
+    },
+    {
+      "id": 1160222768,
+      "author": "rfcbot",
+      "created_at": "2022-06-20T09:46:47Z",
+      "updated_at": "2022-07-06T19:51:43Z",
+      "body": "Team member @m-ou-se has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @BurntSushi\n* [ ] @dtolnay\n* [ ] @joshtriplett\n* [x] @m-ou-se\n* [ ] @yaahc\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1165423555,
+      "author": "m-ou-se",
+      "created_at": "2022-06-24T10:11:51Z",
+      "updated_at": "2022-06-24T10:11:51Z",
+      "body": "@rfcbot cancel"
+    },
+    {
+      "id": 1165423573,
+      "author": "rfcbot",
+      "created_at": "2022-06-24T10:11:52Z",
+      "updated_at": "2022-06-24T10:11:52Z",
+      "body": "@m-ou-se proposal cancelled."
+    },
+    {
+      "id": 1176665925,
+      "author": "joshtriplett",
+      "created_at": "2022-07-06T20:13:31Z",
+      "updated_at": "2022-07-06T20:13:31Z",
+      "body": "Meanwhile, let's gauge consensus on adding this method orthogonally to whether it takes `self` or `&self`.\n\nI'm going to FCP this and immediately raise a blocking concern. I intend to leave the concern until we see how the by-value version works out in practice (ideally via a draft of the aforementioned PR).\n\nIf you would approve this either way, or if you would approve whichever version makes for simpler code in practice, go ahead and check your box. If you would only approve one version but not the other, and that doesn't depend on the practical consideration of which one produces simpler code, you may want to raise a separate concern for that.\n\n@rfcbot merge\n@rfcbot concern ref"
+    },
+    {
+      "id": 1176665994,
+      "author": "rfcbot",
+      "created_at": "2022-07-06T20:13:33Z",
+      "updated_at": "2022-07-13T18:10:23Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @BurntSushi\n* [ ] @dtolnay\n* [x] @joshtriplett\n* [x] @m-ou-se\n* [ ] @yaahc\n\nConcerns:\n\n* ~~ref~~ resolved by https://github.com/rust-lang/rust/issues/93050#issuecomment-1183528998\n* should-take-self-by-value (https://github.com/rust-lang/rust/issues/93050#issuecomment-1183528998)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1183528998,
+      "author": "joshtriplett",
+      "created_at": "2022-07-13T18:10:20Z",
+      "updated_at": "2022-07-13T18:10:20Z",
+      "body": "@rfcbot resolved ref\n@rfcbot concern should-take-self-by-value"
+    },
+    {
+      "id": 1458331400,
+      "author": "m-ou-se",
+      "created_at": "2023-03-07T15:05:25Z",
+      "updated_at": "2023-03-07T15:05:25Z",
+      "body": "Looks like this got stuck at some point. I believe the main thing left to do was to change it to take `self` by value, which already happened in #98354.\n\nLet's start a new FCP.\n\n@rfcbot cancel\n\n@rfcbot merge"
+    },
+    {
+      "id": 1458331458,
+      "author": "rfcbot",
+      "created_at": "2023-03-07T15:05:27Z",
+      "updated_at": "2023-03-07T15:05:27Z",
+      "body": "@m-ou-se proposal cancelled."
+    },
+    {
+      "id": 1458331593,
+      "author": "rfcbot",
+      "created_at": "2023-03-07T15:05:32Z",
+      "updated_at": "2023-03-24T06:14:57Z",
+      "body": "Team member @m-ou-se has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @BurntSushi\n* [ ] @dtolnay\n* [x] @joshtriplett\n* [x] @m-ou-se\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1482308125,
+      "author": "rfcbot",
+      "created_at": "2023-03-24T06:16:22Z",
+      "updated_at": "2023-03-24T06:16:22Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/93050#issuecomment-1458331593). :bell:"
+    },
+    {
+      "id": 1493725241,
+      "author": "rfcbot",
+      "created_at": "2023-04-03T06:18:42Z",
+      "updated_at": "2023-04-03T06:18:42Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/93050#issuecomment-1458331593), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

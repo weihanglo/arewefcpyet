@@ -1,0 +1,64 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 73831,
+  "title": "Tracking Issue for `partition_point`",
+  "kind": "issue",
+  "state": "closed",
+  "author": "VillSnow",
+  "created_at": "2020-06-28T08:34:40Z",
+  "closed_at": "2021-03-21T14:30:59Z",
+  "labels": [
+    "A-slice-vec",
+    "B-unstable",
+    "C-tracking-issue",
+    "I-libs-radar",
+    "Libs-Small",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 765976997,
+      "author": "m-ou-se",
+      "created_at": "2021-01-23T12:47:14Z",
+      "updated_at": "2021-01-23T12:47:14Z",
+      "body": "Moved from #81012:\n\n@dtolnay's comment (https://github.com/rust-lang/rust/pull/81012#issuecomment-765887883):\n\n> @rust-lang/libs\n>\n> This method finds the start of the range of elements where pred=false, assuming all elements for which pred=true come before all elements for which pred=false, via binary search.\n>\n> ```rust\n> impl<T> [T] {\n>    pub fn partition_point<P>(&self, pred: P) -> usize\n>     where\n>         P: FnMut(&T) -> bool;\n> }\n> ```\n>\n> This is a special case of binary_search_by, but reasonably common and not all that clear expressed using binary_search_by.\n>\n> ```rust\n> slice.partition_point(pred)\n>\n> // equivalent to\n> slice.binary_search_by(|x| if pred(x) { Less } else { Greater }).unwrap_err()\n> ```\n>\n> The polarity choice for whether false or true elements go first is consistent with the stable Iterator::partition (https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.partition), with STL's std::partition_point in C++ (https://en.cppreference.com/w/cpp/algorithm/partition_point), and with the unstable Iterator::is_partitioned (#62544, https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.is_partitioned).\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 765977022,
+      "author": "rfcbot",
+      "created_at": "2021-01-23T12:47:16Z",
+      "updated_at": "2021-01-30T17:11:02Z",
+      "body": "Team member @m-ou-se has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @KodrAus\n* [x] @dtolnay\n* [x] @m-ou-se\n* [x] @sfackler\n* [ ] @withoutboats\n\nConcerns:\n\n* ~~name~~ resolved by https://github.com/rust-lang/rust/issues/73831#issuecomment-770245512\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 766016723,
+      "author": "m-ou-se",
+      "created_at": "2021-01-23T13:14:11Z",
+      "updated_at": "2021-01-23T13:14:11Z",
+      "body": "@rfcbot concern name\n\nI was completly unaware we even had this function, and even suggested a few times we might want to add something like this. I guess because the name doesn't remind me of a binary search. This at least means that we should update the documentation of `binary_search` to point out the existence of this function, and probably add a `doc(alias)` to this function too. But we might want to consider another name that more people would recognize as this type of binary search."
+    },
+    {
+      "id": 770245512,
+      "author": "m-ou-se",
+      "created_at": "2021-01-30T17:10:58Z",
+      "updated_at": "2021-01-30T17:10:58Z",
+      "body": "Sounds like this is the best name we can come up with.\n\nSo, let's make sure the documentation of the `binary_search` functions point to `partition_point` as an alternative, and maybe add a `doc(alias)` for it as well.\n\nIf anybody feels like updating the documentation here: PRs welcome. ^^\n\nLet's kick off the FCP for stabilizing this:\n\n@rfcbot resolve name"
+    },
+    {
+      "id": 770245521,
+      "author": "rfcbot",
+      "created_at": "2021-01-30T17:11:03Z",
+      "updated_at": "2021-01-30T17:11:03Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/73831#issuecomment-765977022). :bell:"
+    },
+    {
+      "id": 776097833,
+      "author": "rfcbot",
+      "created_at": "2021-02-09T17:15:19Z",
+      "updated_at": "2021-02-09T17:15:19Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/73831#issuecomment-765977022), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 144081,
+  "title": "const-eval: full support for pointer fragments",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "RalfJung",
+  "created_at": "2025-07-17T18:07:04Z",
+  "closed_at": "2025-08-17T07:38:50Z",
+  "labels": [
+    "A-raw-pointers",
+    "I-lang-radar",
+    "S-waiting-on-bors",
+    "T-compiler",
+    "T-lang",
+    "T-opsem",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "needs-fcp"
+  ],
+  "comments": [
+    {
+      "id": 3105250809,
+      "author": "traviscross",
+      "created_at": "2025-07-23T00:39:28Z",
+      "updated_at": "2025-07-23T00:39:28Z",
+      "body": "> This PR implements the logic to properly track how those individual bytes relate to the original pointer, and to recognize when they are in the right order again.\n\nImpressive.  Thanks @RalfJung for following up on this.  I propose we do it.\n\n@rfcbot fcp merge\n\n\n"
+    },
+    {
+      "id": 3105250867,
+      "author": "rfcbot",
+      "created_at": "2025-07-23T00:39:31Z",
+      "updated_at": "2025-08-06T15:32:58Z",
+      "body": "Team member @traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @scottmcm\n* [ ] @tmandry\n* [x] @traviscross\n\nConcerns:\n\n* ~~spec-complexity-implication~~ resolved by https://github.com/rust-lang/rust/pull/144081#issuecomment-3160650572\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3109174643,
+      "author": "nikomatsakis",
+      "created_at": "2025-07-23T15:41:44Z",
+      "updated_at": "2025-07-23T15:41:44Z",
+      "body": "@rfcbot reviewed\n\nSo I'm approving this, but @RalfJung I'd like to update my mental model somehow to better understand what's going on. My feeling is like, const eval has a value like \"opaque pointer N\", and what this does is say, if you are reading a byte of that, you get a value like \"byte 0/4 of opaque pointer N\" (at least some of the time). Then of course if you have a string that has the given bytes adjacent to one another, you can reconstruct the opaque pointer, does that sound...correct? Should I think of it another way?"
+    },
+    {
+      "id": 3109175079,
+      "author": "rfcbot",
+      "created_at": "2025-07-23T15:41:53Z",
+      "updated_at": "2025-07-23T15:41:53Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/144081#issuecomment-3105250867). :bell:"
+    },
+    {
+      "id": 3109209911,
+      "author": "scottmcm",
+      "created_at": "2025-07-23T15:52:27Z",
+      "updated_at": "2025-07-23T15:52:27Z",
+      "body": "We had a bit of a conversation about potential complexity and performance implications of this in the lang meeting, and in the process of that ended up with a question that people were curious about:\n\n**Is doing this fragment tracking a *necessary* thing that all implementations would have to implement?  Or would it be *legal* -- albeit a worse experience for the programmer -- for an alternative implementation of a rust to skip this tracking, under the \"you don't have to catch UB in CTFE\" rule?**\n\nTo make sure that we remember to come back to that conversation (though probably we'll just remove this next week)\n@rfcbot concern spec-complexity-implication\n"
+    },
+    {
+      "id": 3109219565,
+      "author": "scottmcm",
+      "created_at": "2025-07-23T15:54:47Z",
+      "updated_at": "2025-07-23T15:54:47Z",
+      "body": "Personally I want this to remove the separate CTFE path for swap, so despite the previous comment,\n@rfcbot reviewed"
+    },
+    {
+      "id": 3160650572,
+      "author": "scottmcm",
+      "created_at": "2025-08-06T15:32:52Z",
+      "updated_at": "2025-08-06T15:32:52Z",
+      "body": "@rfcbot resolve spec-complexity-implication"
+    },
+    {
+      "id": 3160651052,
+      "author": "rfcbot",
+      "created_at": "2025-08-06T15:33:02Z",
+      "updated_at": "2025-08-06T15:33:02Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/144081#issuecomment-3105250867). :bell:"
+    },
+    {
+      "id": 3193742368,
+      "author": "rfcbot",
+      "created_at": "2025-08-16T15:36:17Z",
+      "updated_at": "2025-08-16T15:36:17Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/144081#issuecomment-3105250867), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

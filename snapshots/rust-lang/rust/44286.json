@@ -1,0 +1,50 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 44286,
+  "title": "Tracking issue for HashMap `OccupiedEntry::{replace_key, replace_entry}`",
+  "kind": "issue",
+  "state": "closed",
+  "author": "Binero",
+  "created_at": "2017-09-03T13:04:30Z",
+  "closed_at": "2024-10-03T03:30:43Z",
+  "labels": [
+    "A-hashtable",
+    "B-unstable",
+    "C-tracking-issue",
+    "I-libs-radar",
+    "Libs-Small",
+    "T-libs-api",
+    "disposition-close",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 2182828319,
+      "author": "Amanieu",
+      "created_at": "2024-06-21T14:08:32Z",
+      "updated_at": "2024-06-21T14:08:32Z",
+      "body": "I think we should remove this feature because it requires `OccupiedEntry` to hold the key that was used when searching for the entry. This conflicts with other was that `OccupiedEntry` can be used, such as the `insert_entry` API which allows converting a `VacantEntry` to an `OccupiedEntry` by inserting a value.\n\nWhile there are valid use cases for modifying the key of an existing entry in a `HashMap`, these use cases usually involve the key type holding additional data in addition to the key itself and are better addressed by using the [`HashTable`](https://docs.rs/hashbrown/latest/hashbrown/struct.HashTable.html) API in hashbrown instead.\n\n@rfcbot fcp close"
+    },
+    {
+      "id": 2182828441,
+      "author": "rfcbot",
+      "created_at": "2024-06-21T14:08:35Z",
+      "updated_at": "2024-08-28T14:18:16Z",
+      "body": "Team member @Amanieu has proposed to close this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [ ] @m-ou-se\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2271709183,
+      "author": "rfcbot",
+      "created_at": "2024-08-06T16:40:56Z",
+      "updated_at": "2024-08-06T16:40:56Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/44286#issuecomment--2112138855). :bell:"
+    },
+    {
+      "id": 2293825619,
+      "author": "rfcbot",
+      "created_at": "2024-08-16T16:42:19Z",
+      "updated_at": "2024-08-16T16:42:19Z",
+      "body": "The final comment period, with a disposition to **close**, as per the [review above](https://github.com/rust-lang/rust/issues/44286#issuecomment--2112138855), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

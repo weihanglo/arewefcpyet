@@ -1,0 +1,46 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 14359,
+  "title": "Fix: `cargo package` failed on bare commit git repo.",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "linyihai",
+  "created_at": "2024-08-06T08:57:14Z",
+  "closed_at": "2024-08-08T21:54:19Z",
+  "labels": [
+    "Command-package",
+    "S-waiting-on-bors",
+    "T-cargo",
+    "beta-nominated"
+  ],
+  "comments": [
+    {
+      "id": 2271204543,
+      "author": "weihanglo",
+      "created_at": "2024-08-06T12:45:14Z",
+      "updated_at": "2024-08-06T19:41:36Z",
+      "body": "@rfcbot fcp merge\n\nThis insta-stabilizes an edge case of `.cargo_vcs_info.json`:\n\nWhen a Git repo has no commits, the file content would be\n\n```json5\n{\n  \"git\": {\n    # there is no \"sha1\" field because `HEAD` is missing\n    \"dirty\": true\n  },\n  \"path_in_vcs\": \"...\"\n}\n```\n\nThinking backward from #13695, the requirement is to have commit hash as well as the `path_in_vcs` field for other tools if they want to post-process further. The current approach this PR takes, generating vcs info file even with no `sha` field, is still useful for preserving `path_in_vcs`.\n"
+    },
+    {
+      "id": 2271204619,
+      "author": "rfcbot",
+      "created_at": "2024-08-06T12:45:16Z",
+      "updated_at": "2024-08-06T12:45:17Z",
+      "body": "Team member @weihanglo has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Eh2406\n* [ ] @Muscraft\n* [ ] @arlosi\n* [ ] @ehuss\n* [ ] @epage\n* [ ] @joshtriplett\n* [x] @weihanglo\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2276025131,
+      "author": "weihanglo",
+      "created_at": "2024-08-08T14:51:15Z",
+      "updated_at": "2024-08-08T14:51:15Z",
+      "body": "@rfcbot fcp cancel"
+    },
+    {
+      "id": 2276025858,
+      "author": "rfcbot",
+      "created_at": "2024-08-08T14:51:32Z",
+      "updated_at": "2024-08-08T14:51:32Z",
+      "body": "@weihanglo proposal cancelled."
+    }
+  ]
+}

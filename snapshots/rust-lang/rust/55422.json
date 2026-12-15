@@ -1,0 +1,47 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 55422,
+  "title": "Tracking issue for `ManuallyDrop::take`",
+  "kind": "issue",
+  "state": "closed",
+  "author": "CAD97",
+  "created_at": "2018-10-27T19:28:08Z",
+  "closed_at": "2020-01-20T23:35:51Z",
+  "labels": [
+    "B-unstable",
+    "C-tracking-issue",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 572653609,
+      "author": "Amanieu",
+      "created_at": "2020-01-09T16:55:19Z",
+      "updated_at": "2020-01-09T16:55:19Z",
+      "body": "I would like to stabilize this function as it is. For reference, here is the signature:\n```rust\nimpl<T> ManuallyDrop<T> {\n    pub unsafe fn take(slot: &mut ManuallyDrop<T>) -> T;\n}\n```\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 572653619,
+      "author": "rfcbot",
+      "created_at": "2020-01-09T16:55:21Z",
+      "updated_at": "2020-01-11T07:28:33Z",
+      "body": "Team member @Amanieu has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @KodrAus\n* [x] @SimonSapin\n* [x] @alexcrichton\n* [x] @dtolnay\n* [x] @sfackler\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 572907748,
+      "author": "rfcbot",
+      "created_at": "2020-01-10T07:25:14Z",
+      "updated_at": "2020-01-10T07:25:14Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/55422#issuecomment-572653619). :bell:"
+    },
+    {
+      "id": 576145110,
+      "author": "rfcbot",
+      "created_at": "2020-01-20T07:38:56Z",
+      "updated_at": "2020-01-20T07:38:56Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/55422#issuecomment-572653619), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

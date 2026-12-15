@@ -1,0 +1,48 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 100824,
+  "title": "use `confstr(_CS_DARWIN_USER_TEMP_DIR, ...)` as a `TMPDIR` fallback on Darwin",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "thomcc",
+  "created_at": "2022-08-20T23:28:50Z",
+  "closed_at": "2024-11-23T18:00:16Z",
+  "labels": [
+    "O-apple",
+    "S-waiting-on-author",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "needs-fcp"
+  ],
+  "comments": [
+    {
+      "id": 1911336662,
+      "author": "dtolnay",
+      "created_at": "2024-01-26T03:08:00Z",
+      "updated_at": "2024-01-26T03:08:00Z",
+      "body": "@rust-lang/libs-api:\n@rfcbot fcp merge\n\nRelevant reading:\n\n1. https://github.com/rust-lang/rust/pull/100196#issuecomment-1207449201\n2. https://github.com/rust-lang/rust/pull/100196#issuecomment-1207440442\n3. https://github.com/rust-lang/rust/issues/99608#issue-1315107148\n\nLink 2 is compelling as to why this PR is the best solution. Link 1 lists our other options, neither of which is better."
+    },
+    {
+      "id": 1911336673,
+      "author": "rfcbot",
+      "created_at": "2024-01-26T03:08:02Z",
+      "updated_at": "2024-02-20T15:58:57Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [ ] @m-ou-se\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1954531585,
+      "author": "rfcbot",
+      "created_at": "2024-02-20T16:00:32Z",
+      "updated_at": "2024-02-20T16:00:32Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/100824#issuecomment-1911336673). :bell:"
+    },
+    {
+      "id": 1973451592,
+      "author": "rfcbot",
+      "created_at": "2024-03-01T16:03:35Z",
+      "updated_at": "2024-03-01T16:03:35Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/100824#issuecomment-1911336673), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

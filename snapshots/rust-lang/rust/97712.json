@@ -1,0 +1,48 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 97712,
+  "title": "ptr::copy and ptr::swap are doing untyped copies",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "RalfJung",
+  "created_at": "2022-06-03T21:19:56Z",
+  "closed_at": "2022-07-05T14:58:42Z",
+  "labels": [
+    "A-raw-pointers",
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "needs-fcp"
+  ],
+  "comments": [
+    {
+      "id": 1146735881,
+      "author": "dtolnay",
+      "created_at": "2022-06-05T03:49:03Z",
+      "updated_at": "2022-06-05T03:49:03Z",
+      "body": "@rust-lang/libs-api:\n@rfcbot fcp merge\n\nThis PR concerns whether code like the following is guaranteed to be okay, or is UB:\n\n```rust\nlet mut x = 5u8;\nlet mut y = 6u8;\n\nunsafe {\n    ptr::swap(&mut x as *mut u8 as *mut bool, &mut y as *mut u8 as *mut bool)\n}\n// and similarly, swap_nonoverlapping, copy, copy_nonoverlapping\n```\n\nDue to x and y not being a valid value of type `bool`, if `ptr::swap::<T>` were doing something like this (a \"typed copy\") then that would be bad:\n\n```rust\nunsafe {\n    let tmp: T = ptr::read(x); // UB if x does not point to valid T\n    ptr::write(x, ptr::read(y));\n    ptr::write(y, tmp);\n}\n```\n\nThis PR adds a guarantee that these core::ptr functions all involve \"untyped copy\" i.e. copying `count * size_of::<T>()` maybe-uninitialized bytes. The behavior of the operation depends only on the static size of `T`, not on the specific choice of `T` in any way other than size. (Technically `T`'s alignment is relevant too. But its validity invariants are not.)\n\nA case more resembling real-world code than the `bool` one above is:\n\n```rust\n#[repr(C)]\nstruct Struct {\n    a: u16,\n    /* padding */\n    b: u32,\n    c: u32,\n}\n\nlet ptr1, ptr2: *mut Struct;\n\nunsafe {\n    // swap the first 8 bytes (a and b)\n    ptr::swap_nonoverlapping(ptr1 as *mut u8, ptr2 as *mut u8, 8)\n}\n```\n\nIf swap_nonoverlapping is a \"typed copy\" then this is 🤷 (https://github.com/rust-lang/unsafe-code-guidelines/issues/71) but most likely not okay. Padding bytes are not necessarily initialized and manipulating a byte with uninitialized contents as `u8` is not currently well-defined.\n\nIf swap_nonoverlapping is an \"untyped copy\" then this is fine independent of the outcome of that integer validity discussion.\n\nAs a related effect, specifying this as an \"untyped copy\" *requires* that the implementation copies *all the padding* in the case of `{copy,swap}{,_nonoverlapping}::<Struct>`, even if it would be more efficient to not copy padding. Thus it's possible that you would get more efficient code from `ptr::write(dst, ptr::read(src))` (typed copy) compared to `ptr::copy_nonoverlapping(src, dst, 1)` (untyped copy). Here is an example in which this is a very significant difference:\n\n```rust\n#[repr(align(128))]\n#[derive(Copy, Clone)]\npub struct A(u8);\n\npub unsafe fn typed_copy(src: *const A, dst: *mut A) {\n    (*dst).0 = (*src).0;\n}\n\npub unsafe fn untyped_copy(src: *const A, dst: *mut A) {\n    std::ptr::copy_nonoverlapping(src, dst, 1);\n}\n```\n\n```asm\nexample::typed_copy:\n        mov     al, byte ptr [rdi]\n        mov     byte ptr [rsi], al\n        ret\n\nexample::untyped_copy:\n        movaps  xmm0, xmmword ptr [rdi + 112]\n        movaps  xmmword ptr [rsi + 112], xmm0\n        movaps  xmm0, xmmword ptr [rdi + 96]\n        movaps  xmmword ptr [rsi + 96], xmm0\n        movaps  xmm0, xmmword ptr [rdi + 80]\n        movaps  xmmword ptr [rsi + 80], xmm0\n        movaps  xmm0, xmmword ptr [rdi + 64]\n        movaps  xmmword ptr [rsi + 64], xmm0\n        movaps  xmm0, xmmword ptr [rdi]\n        movaps  xmm1, xmmword ptr [rdi + 16]\n        movaps  xmm2, xmmword ptr [rdi + 32]\n        movaps  xmm3, xmmword ptr [rdi + 48]\n        movaps  xmmword ptr [rsi + 48], xmm3\n        movaps  xmmword ptr [rsi + 32], xmm2\n        movaps  xmmword ptr [rsi + 16], xmm1\n        movaps  xmmword ptr [rsi], xmm0\n        ret\n```"
+    },
+    {
+      "id": 1146735882,
+      "author": "rfcbot",
+      "created_at": "2022-06-05T03:49:05Z",
+      "updated_at": "2022-06-29T17:10:39Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [x] @m-ou-se\n* [x] @yaahc\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1165011286,
+      "author": "rfcbot",
+      "created_at": "2022-06-23T23:33:21Z",
+      "updated_at": "2022-06-23T23:33:21Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/97712#issuecomment-1146735882). :bell:"
+    },
+    {
+      "id": 1173195541,
+      "author": "rfcbot",
+      "created_at": "2022-07-03T23:33:24Z",
+      "updated_at": "2022-07-03T23:33:24Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/97712#issuecomment-1146735882), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

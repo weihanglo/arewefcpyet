@@ -1,0 +1,97 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 3874,
+  "title": "build-std: always",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "davidtwco",
+  "created_at": "2025-10-31T11:54:34Z",
+  "closed_at": "2026-04-15T22:51:14Z",
+  "labels": [
+    "T-cargo",
+    "T-compiler",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 3715844602,
+      "author": "ehuss",
+      "created_at": "2026-01-06T18:35:10Z",
+      "updated_at": "2026-01-06T18:35:10Z",
+      "body": "Thanks everyone! I think we're at a stage where we can start a proposal for FCP.\n\n@rfcbot fcp merge cargo,compiler,libs-api\n"
+    },
+    {
+      "id": 3715844925,
+      "author": "rust-rfcbot",
+      "created_at": "2026-01-06T18:35:16Z",
+      "updated_at": "2026-04-03T11:32:57Z",
+      "body": "Team member @ehuss has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @0xPoe\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @Eh2406\n* [x] @Mark-Simulacrum\n* [x] @Muscraft\n* [x] @SparrowLii\n* [x] @arlosi\n* [x] @cjgillot\n* [x] @davidtwco\n* [x] @dtolnay\n* [x] @ehuss\n* [x] @epage\n* [x] @estebank\n* [x] @jieyouxu\n* [x] @joshtriplett\n* [x] @matthewjasper\n* [x] @nagisa\n* [x] @oli-obk\n* [x] @petrochenkov\n* [x] @spastorino\n* [ ] @the8472\n* [x] @weihanglo\n* [x] @wesleywiser\n\nConcerns:\n\n* ~~cargo-config-shorthand~~ resolved by https://github.com/rust-lang/rfcs/pull/3874#issuecomment-3968449088\n* ~~rustflags-profile-inconsistency~~ resolved by https://github.com/rust-lang/rfcs/pull/3874#issuecomment-4165330676\n* ~~user-profile~~ resolved by https://github.com/rust-lang/rfcs/pull/3874#issuecomment-4165335846\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3774070307,
+      "author": "epage",
+      "created_at": "2026-01-20T17:22:44Z",
+      "updated_at": "2026-01-20T17:22:44Z",
+      "body": "@rfcbot fcp concern cargo-config-shorthand\n\nSee https://github.com/rust-lang/rfcs/pull/3874#discussion_r2670304203"
+    },
+    {
+      "id": 3968449088,
+      "author": "epage",
+      "created_at": "2026-02-26T18:31:49Z",
+      "updated_at": "2026-02-26T18:31:49Z",
+      "body": "@rfcbot fcp resolve cargo-config-shorthand"
+    },
+    {
+      "id": 3992040925,
+      "author": "epage",
+      "created_at": "2026-03-03T16:06:21Z",
+      "updated_at": "2026-03-03T16:06:21Z",
+      "body": "@rfcbot fcp concern user-profile\n\nSee https://github.com/rust-lang/rfcs/pull/3874/changes#r2879155524"
+    },
+    {
+      "id": 3992066147,
+      "author": "epage",
+      "created_at": "2026-03-03T16:10:38Z",
+      "updated_at": "2026-03-03T16:10:38Z",
+      "body": "@rfcbot fcp concern rustflags-profile-inconsistency\n\nSee https://github.com/rust-lang/rfcs/pull/3874/changes#r2879178332"
+    },
+    {
+      "id": 4161615575,
+      "author": "joshtriplett",
+      "created_at": "2026-03-31T10:33:57Z",
+      "updated_at": "2026-03-31T10:34:19Z",
+      "body": "@rfcbot reviewed\n\nThank you for a very clear and detailed writeup!"
+    },
+    {
+      "id": 4165330676,
+      "author": "epage",
+      "created_at": "2026-03-31T20:32:02Z",
+      "updated_at": "2026-03-31T20:32:02Z",
+      "body": "@rfcbot fcp resolve rustflags-profile-inconsistency"
+    },
+    {
+      "id": 4165335846,
+      "author": "epage",
+      "created_at": "2026-03-31T20:33:04Z",
+      "updated_at": "2026-03-31T20:33:04Z",
+      "body": "@rfcbot fcp resolved user-profile"
+    },
+    {
+      "id": 4165336363,
+      "author": "rust-rfcbot",
+      "created_at": "2026-03-31T20:33:10Z",
+      "updated_at": "2026-03-31T20:33:10Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3874#issuecomment-3715844925). :bell:"
+    },
+    {
+      "id": 4226577671,
+      "author": "rust-rfcbot",
+      "created_at": "2026-04-10T20:33:46Z",
+      "updated_at": "2026-04-10T20:33:46Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3874#issuecomment-3715844925), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

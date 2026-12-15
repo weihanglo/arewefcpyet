@@ -1,0 +1,53 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 2955,
+  "title": "Opt-in Stable Trait VTables",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "chorman0773",
+  "created_at": "2020-07-10T22:03:49Z",
+  "closed_at": "2020-12-28T05:16:50Z",
+  "labels": [
+    "T-lang",
+    "finished-final-comment-period",
+    "postponed",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 714822180,
+      "author": "cramertj",
+      "created_at": "2020-10-22T23:47:59Z",
+      "updated_at": "2020-10-22T23:47:59Z",
+      "body": "We discussed this in the last language team meeting and the consensus was that now isn't the right time for the right time for this feature. For one, our typical vtable representation isn't  yet settled, so it's conceivable we'd wind up with several iterations of in-language vtable representations as a result of making promises here. Additionally, it seems like the functionality proposed here could be emulated at relatively minor ergonomic cost by using a procedural macro to generate a vtable struct and constructor function. This would also allow more flexibility, quick iteration, and evolution than an in-language tool, as well as potentially access to custom features like associated constants and static methods in vtables. With that in mind,\n\n@rfcbot fcp postpone"
+    },
+    {
+      "id": 714822185,
+      "author": "rfcbot",
+      "created_at": "2020-10-22T23:48:00Z",
+      "updated_at": "2020-12-18T04:29:31Z",
+      "body": "Team member @cramertj has proposed to postpone this. The next step is review by the rest of the tagged team members:\n\n* [x] @cramertj\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @pnkfelix\n* [x] @scottmcm\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 720485568,
+      "author": "nikomatsakis",
+      "created_at": "2020-11-02T13:53:32Z",
+      "updated_at": "2020-11-02T13:53:32Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 747865175,
+      "author": "rfcbot",
+      "created_at": "2020-12-18T04:47:26Z",
+      "updated_at": "2020-12-18T04:47:26Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/2955#issuecomment-714822185). :bell:"
+    },
+    {
+      "id": 751579079,
+      "author": "rfcbot",
+      "created_at": "2020-12-28T05:16:49Z",
+      "updated_at": "2020-12-28T05:16:49Z",
+      "body": "The final comment period, with a disposition to **postpone**, as per the [review above](https://github.com/rust-lang/rfcs/pull/2955#issuecomment-714822185), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC is now postponed."
+    }
+  ]
+}

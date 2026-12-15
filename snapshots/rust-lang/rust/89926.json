@@ -1,0 +1,82 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 89926,
+  "title": "make `Instant::{duration_since, elapsed, sub}` saturating and remove workarounds",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "the8472",
+  "created_at": "2021-10-15T22:03:23Z",
+  "closed_at": "2022-02-13T09:29:19Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 965742926,
+      "author": "joshtriplett",
+      "created_at": "2021-11-10T21:02:14Z",
+      "updated_at": "2021-11-10T21:02:14Z",
+      "body": "Proposal from the @rust-lang/libs-api meeting today:\n\n- We'd like `duration_since` and `sub` to saturate in release mode, but still assert when overflow checks are on. This will help catch cases where people get the arguments backwards (so asserts here are not just \"your system is broken\").\n- We'd like `elapsed` to always saturate. This removes a panic that always means either \"your system is broken\" or \"you went out of your way to hand-construct an `Instant` in the future and call `elapsed` on it\".\n\nLet's use an FCP to gauge consensus on this proposal:\n\n@rfcbot merge"
+    },
+    {
+      "id": 965742934,
+      "author": "rfcbot",
+      "created_at": "2021-11-10T21:02:15Z",
+      "updated_at": "2021-12-15T20:38:27Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [ ] @m-ou-se\n* [x] @yaahc\n\nConcerns:\n\n* debug-vs-release / overflowchecks (https://github.com/rust-lang/rust/pull/89926#issuecomment-995195407)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 991253309,
+      "author": "rfcbot",
+      "created_at": "2021-12-10T19:55:02Z",
+      "updated_at": "2021-12-10T19:55:02Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/89926#issuecomment-965742934). :bell:"
+    },
+    {
+      "id": 995195407,
+      "author": "m-ou-se",
+      "created_at": "2021-12-15T20:38:20Z",
+      "updated_at": "2021-12-15T20:38:20Z",
+      "body": "@rfcbot concern debug-vs-release / overflowchecks"
+    },
+    {
+      "id": 999821396,
+      "author": "joshtriplett",
+      "created_at": "2021-12-22T19:44:25Z",
+      "updated_at": "2021-12-22T20:03:26Z",
+      "body": "We discussed this extensively in the last @rust-lang/libs-api meeting, and many people had concerns about tying this to overflow checks. In particular, people may want to have overflow checks enabled (for arithmetic operations) but still not want `Instant` operations to panic (because that will break for reasons outside their control, such as running on buggy VMs/hardware where time appears to go backwards). And we don't want to discourage people from enabling overflow checks at all. The key argument from the meeting: \"if overflow checks were free, we'd always want them enabled, but we don't always want *this* enabled\".\n\nWe subsequently did an informal poll on Zulip. The question of which alternative people would *prefer* had a broader spectrum of preferences. However, the question of which alternatives people *object to* was quite definitive. There was only one option that nobody on the team objected to: Always saturate and return 0 if the \"later\" time is earlier than the \"earlier\" time.\n\nGiven that we've changed out minds before, I don't want to ask @the8472 to proceed down that path without confirming that consensus.\n\nSo, can we establish consensus on the approach of always saturating in `duration_since`, `sub`, and `elapsed`?\n\n@rfcbot cancel\n@rfcbot merge"
+    },
+    {
+      "id": 999821405,
+      "author": "rfcbot",
+      "created_at": "2021-12-22T19:44:26Z",
+      "updated_at": "2021-12-22T19:44:26Z",
+      "body": "@joshtriplett proposal cancelled."
+    },
+    {
+      "id": 999821427,
+      "author": "rfcbot",
+      "created_at": "2021-12-22T19:44:28Z",
+      "updated_at": "2022-01-03T13:39:38Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [ ] @m-ou-se\n* [x] @yaahc\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1003620993,
+      "author": "rfcbot",
+      "created_at": "2022-01-01T21:24:05Z",
+      "updated_at": "2022-01-01T21:24:05Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/89926#issuecomment-999821427). :bell:"
+    },
+    {
+      "id": 1010372953,
+      "author": "rfcbot",
+      "created_at": "2022-01-11T21:25:44Z",
+      "updated_at": "2022-01-11T21:25:44Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/89926#issuecomment-999821427), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

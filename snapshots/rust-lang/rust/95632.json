@@ -1,0 +1,76 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 95632,
+  "title": "impl Read and Write for VecDeque<u8>",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "evanrichter",
+  "created_at": "2022-04-04T03:47:13Z",
+  "closed_at": "2022-06-09T15:39:30Z",
+  "labels": [
+    "A-io",
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "needs-fcp"
+  ],
+  "comments": [
+    {
+      "id": 1112102944,
+      "author": "m-ou-se",
+      "created_at": "2022-04-28T11:42:11Z",
+      "updated_at": "2022-04-28T11:42:11Z",
+      "body": "@rfcbot merge"
+    },
+    {
+      "id": 1112103262,
+      "author": "rfcbot",
+      "created_at": "2022-04-28T11:42:34Z",
+      "updated_at": "2022-05-16T08:51:10Z",
+      "body": "Team member @m-ou-se has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [x] @m-ou-se\n* [x] @yaahc\n\nConcerns:\n\n* ~~write-vs-write_all~~ resolved by https://github.com/rust-lang/rust/pull/95632#issuecomment-1127403064\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1112778120,
+      "author": "rfcbot",
+      "created_at": "2022-04-29T00:38:45Z",
+      "updated_at": "2022-04-29T00:38:45Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/95632#issuecomment-1112103262). :bell:"
+    },
+    {
+      "id": 1118144534,
+      "author": "joshtriplett",
+      "created_at": "2022-05-05T04:13:29Z",
+      "updated_at": "2022-05-05T04:13:29Z",
+      "body": "I *love* this idea, and I really look forward to using it! I also really look forward to when we have async read/write traits in std, and we can add async versions of this, to get a byte-oriented pipe in std.\n\nI do have one concern:\n\n@rfcbot concern write-vs-write_all\n\nI'd like to ask if we should really make `write` do partial writes up to capacity, or if we should make write and write_all behave identically. Currently, the Write impl for `Vec` always writes all the data. Is there an advantage and use case for doing partial writes to `VecDeque`?\n\nI am extremely open to hearing about such a use case, and I'd be happy to drop this concern if so."
+    },
+    {
+      "id": 1127403064,
+      "author": "joshtriplett",
+      "created_at": "2022-05-16T08:51:04Z",
+      "updated_at": "2022-05-16T08:51:04Z",
+      "body": "@rfcbot resolved write-vs-write_all\n\n"
+    },
+    {
+      "id": 1127403182,
+      "author": "rfcbot",
+      "created_at": "2022-05-16T08:51:12Z",
+      "updated_at": "2022-05-16T08:51:12Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/95632#issuecomment-1112103262). :bell:"
+    },
+    {
+      "id": 1128371948,
+      "author": "evanrichter",
+      "created_at": "2022-05-17T03:35:44Z",
+      "updated_at": "2022-05-17T03:35:44Z",
+      "body": "@rfcbot concern trait-impl-behavior\n\nThis is my first code contribution and I'm a little nervous about getting this wrong 😅\n\nAm I right that _how_ a type implements a trait is guaranteed for the future? i.e. if rust 1.62.0 ships and VecDeque<u8> does partial reads, then it's decided it would be better to make read behave the same as read_exact, can we even do that? It's possible crates would have failing tests due to that change, even though VecDeque still implements Read either way.\n\nAlso: I will soon push an update making write behave the same as write_all"
+    },
+    {
+      "id": 1138314676,
+      "author": "rfcbot",
+      "created_at": "2022-05-26T08:53:56Z",
+      "updated_at": "2022-05-26T08:53:56Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/95632#issuecomment-1112103262), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

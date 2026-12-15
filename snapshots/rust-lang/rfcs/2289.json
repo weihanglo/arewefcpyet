@@ -1,0 +1,48 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 2289,
+  "title": "RFC: Associated type bounds of form `MyTrait<AssociatedType: Bounds>`",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "Centril",
+  "created_at": "2018-01-13T15:03:50Z",
+  "closed_at": "2018-07-24T11:47:31Z",
+  "labels": [
+    "A-syntax",
+    "A-traits",
+    "A-typesystem",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 399611121,
+      "author": "aturon",
+      "created_at": "2018-06-22T23:45:43Z",
+      "updated_at": "2018-06-22T23:45:43Z",
+      "body": "The lang team spent a while discussing this RFC in our most recent meeting:\n\n- There was general agreement that this feature is well-motivated, especially for generics-heavy libraries (like Diesel and Tower). \n\n- @nikomatsakis expressed concern about continuing to accrete new bits of syntax.\n  - I argued that there are two important factors at play here. First, as pure syntax sugar, there is very little risk in terms of adding *fundamental* complexity. Second, in general we've had good success in adding shorthands around central features, like lifetimes and generics, that are heavily used (and hence where the payoff is high). And in particular, this feature would extend the reach of the `impl Trait` in argument position shorthand\n  - @joshtriplett further argued that expansions like this often make the language *simpler* by making it more orthogonal -- i.e. having `:` bounds be usable in more places, rather than having to remember exactly where they are usable.\n\n- In general, the lang team is *not* opposed to having multiple ways to express something -- some being more general, others more concise -- as long as the technique is applied only to cases that are common or particularly painful. Lifetime elision, the ability to write bounds directly (rather than in `where` clauses), and `impl Trait` in argument position are all examples.\n\n- @cramertj had previously expressed concern about this RFC compared to writing`Iterator<Item = implSomeTrait>` to express a similar idea. He wasn't present at the meeting, but others felt happy to have *both* forms available, again in the name of orthgonality and convenience of expression.\n\nAll told, we felt ready to move toward final review:\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 399611124,
+      "author": "rfcbot",
+      "created_at": "2018-06-22T23:45:43Z",
+      "updated_at": "2018-07-19T17:14:14Z",
+      "body": "Team member @aturon has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [x] @nrc\n* [x] @pnkfelix\n* [x] @scottmcm\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 404634965,
+      "author": "rfcbot",
+      "created_at": "2018-07-12T20:08:54Z",
+      "updated_at": "2018-07-12T20:08:54Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2289#issuecomment-399611124). :bell:"
+    },
+    {
+      "id": 406893191,
+      "author": "rfcbot",
+      "created_at": "2018-07-22T20:09:45Z",
+      "updated_at": "2018-07-22T20:09:45Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2289#issuecomment-399611124), is now **complete**."
+    }
+  ]
+}

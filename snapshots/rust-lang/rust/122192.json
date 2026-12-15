@@ -1,0 +1,57 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 122192,
+  "title": "Do not try to reveal hidden types when trying to prove auto-traits in the defining scope",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "oli-obk",
+  "created_at": "2024-03-08T12:41:56Z",
+  "closed_at": "2024-07-25T00:59:54Z",
+  "labels": [
+    "A-const-eval",
+    "A-impl-trait",
+    "S-waiting-on-bors",
+    "T-types",
+    "WG-trait-system-refactor",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "needs-fcp"
+  ],
+  "comments": [
+    {
+      "id": 2077394853,
+      "author": "oli-obk",
+      "created_at": "2024-04-25T14:43:41Z",
+      "updated_at": "2024-04-25T14:43:41Z",
+      "body": "I would like to make more code compile by avoiding unnecessary (and false) query cycles in `Freeze` bound checking during const checks. Specifically, the following code snippet should compile (it doesn't before this PR):\n\n```rust\nconst fn f() -> impl Eq {\n    g()\n}\nconst fn g() {}\n```\n\nThe reason is that when checking whether the return type implements `Freeze` we end up trying to reveal the opaque type. Since we're also defining the opaque type, this causes a cycle. What this PR instead does (which is what the new solver already does), is to never reveal opaque types for auto traits if we're in the defining scope. Instead, we just bail out with a non-fatal selection error. This means we do not know the answer, but if the code asking cares only about knowing for sure a trait is implemented, but is fine pessimistically assuming it is not, then we can just do that. This means that even if the hidden type is `Freeze`, we assume it is not, which is always a safe decision, even if it means some code won't compile even though it could.\n\n@rfcbot merge"
+    },
+    {
+      "id": 2077395042,
+      "author": "rfcbot",
+      "created_at": "2024-04-25T14:43:43Z",
+      "updated_at": "2024-05-24T13:56:27Z",
+      "body": "Team member @oli-obk has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @BoxyUwU\n* [ ] @aliemjay\n* [x] @compiler-errors\n* [x] @jackh726\n* [x] @lcnr\n* [ ] @nikomatsakis\n* [x] @oli-obk\n* [x] @spastorino\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2077466224,
+      "author": "lcnr",
+      "created_at": "2024-04-25T14:59:41Z",
+      "updated_at": "2024-04-25T14:59:41Z",
+      "body": "As a quick note: this differs from the new solver in that the new solver instead normalizes the opaque type by looking at the opaque type storage, so the new solver may instead return ambiguity or success instead of `NoSolution`. The important part is that the new solver new gets query cycles here, so moving to the new solver will not cause any breakage.\n\nTheoretically the incompleteness of the old solver may guide type inference, but as there are no trait implementations with `Freeze` bounds this should not happen. Even if it could, it would still be merely a theoretical concern.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 2129605536,
+      "author": "rfcbot",
+      "created_at": "2024-05-24T13:57:08Z",
+      "updated_at": "2024-05-24T13:57:08Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/122192#issuecomment-2077395042). :bell:"
+    },
+    {
+      "id": 2145275373,
+      "author": "rfcbot",
+      "created_at": "2024-06-03T13:57:52Z",
+      "updated_at": "2024-06-03T13:57:52Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/122192#issuecomment-2077395042), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 37111,
+  "title": "Disallow Unsized Enums",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "TimNN",
+  "created_at": "2016-10-12T10:52:45Z",
+  "closed_at": "2016-10-26T00:54:19Z",
+  "labels": [
+    "T-lang",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 254922304,
+      "author": "nikomatsakis",
+      "created_at": "2016-10-19T19:55:03Z",
+      "updated_at": "2016-10-19T19:55:03Z",
+      "body": "Appears to be no regressions. I'm inclined to think we should just make this an error for now. I don't know that I think that an RFC is necessarily required to implement these changes, but it couldn't hurt in any case -- and ICEing is no good.\n\n@rfcbot fcp merge\n"
+    },
+    {
+      "id": 254922446,
+      "author": "rfcbot",
+      "created_at": "2016-10-19T19:55:39Z",
+      "updated_at": "2016-10-25T16:09:45Z",
+      "body": "Team member nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged teams:\n- [x] @aturon\n- [x] @eddyb\n- [x] @nikomatsakis\n- [x] @nrc\n- [x] @pnkfelix\n- [x] @withoutboats\n\nNo concerns currently listed.\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/dikaiosune/rust-dashboard/blob/master/RFCBOT.md) for info about what commands tagged team members can give me.\n"
+    },
+    {
+      "id": 255891275,
+      "author": "withoutboats",
+      "created_at": "2016-10-24T23:08:00Z",
+      "updated_at": "2016-10-24T23:08:00Z",
+      "body": "@rfcbot reviewed\n\nSeems like making this an error is the correct thing to do for now.\n"
+    },
+    {
+      "id": 256081740,
+      "author": "rfcbot",
+      "created_at": "2016-10-25T16:09:45Z",
+      "updated_at": "2016-10-25T16:09:45Z",
+      "body": "All relevant subteam members have reviewed. No concerns remain.\n"
+    }
+  ]
+}

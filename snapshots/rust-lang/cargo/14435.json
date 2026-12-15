@@ -1,0 +1,49 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 14435,
+  "title": "Allow build scripts to report error messages through `cargo::error`",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "torhovland",
+  "created_at": "2024-08-21T12:08:49Z",
+  "closed_at": "2024-10-29T17:16:19Z",
+  "labels": [
+    "A-build-execution",
+    "A-build-scripts",
+    "A-documenting-cargo-itself",
+    "S-waiting-on-review",
+    "T-cargo",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 2307673554,
+      "author": "epage",
+      "created_at": "2024-08-23T19:16:34Z",
+      "updated_at": "2024-08-23T19:16:34Z",
+      "body": "@rfcbot fcp merge\n\n@torhovland is proposing we insta-stabilize `cargo::error=` build directive which was requested in #10159.\n\nThis is following the semantics proposed in a cargo team meeting (https://github.com/rust-lang/cargo/issues/10159#issuecomment-988104375):  `cargo::error=` forces the build script to fail, independent of whether its local or not\n\n@kornelski counters that this means we have two ways to cause a build script to error when we should only have one.  They suggest warning if an error appears without a failure (https://github.com/rust-lang/cargo/issues/10159#issuecomment-2305139091).  However, that does mean that we have error messages that might not be tied to a failure which can cause user confusion and I think we should keep the Cargo team's previous proposal on this.\n\nThis is only supported with `cargo::` syntax and not `cargo:` syntax.  Use of `cargo:error` would create an `error` metadata entry.  As `cargo::` is strictly checked, this will require an MSRV bump to use which is good in this case if people are relying on `cargo::error` causing a bad  exit code.  Because `cargo::error` will fail on previous versions of Cargo, no transition period should be needed for this.\n\nAs for insta-stabiliaze, I can understand that it seems like a lot to create an unstable feature just for this build directive.  We don't have anything like `-Zunstable-options` for build directives.  This is relatively small in scope and low level / mechanism focused, that besides @kornelski's counter proposal, I'm not seeing much we can learn from an extended testing period.  I also don't expect much nightly testing on this."
+    },
+    {
+      "id": 2307673609,
+      "author": "rfcbot",
+      "created_at": "2024-08-23T19:16:37Z",
+      "updated_at": "2024-09-17T13:31:44Z",
+      "body": "Team member @epage has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Eh2406\n* [ ] @Muscraft\n* [x] @arlosi\n* [x] @ehuss\n* [x] @epage\n* [x] @joshtriplett\n* [ ] @weihanglo\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2355816984,
+      "author": "rfcbot",
+      "created_at": "2024-09-17T13:32:38Z",
+      "updated_at": "2024-09-17T13:32:38Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/cargo/pull/14435#issuecomment--1987293687). :bell:"
+    },
+    {
+      "id": 2379303496,
+      "author": "rfcbot",
+      "created_at": "2024-09-27T13:35:47Z",
+      "updated_at": "2024-09-27T13:35:47Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/cargo/pull/14435#issuecomment--1987293687), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

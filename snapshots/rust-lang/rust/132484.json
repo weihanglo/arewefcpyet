@@ -1,0 +1,42 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 132484,
+  "title": "unix: Relax escaping in `Debug` impl on `Command`",
+  "kind": "pull_request",
+  "state": "open",
+  "author": "madsmtm",
+  "created_at": "2024-11-02T02:53:42Z",
+  "closed_at": null,
+  "labels": [
+    "A-run-make",
+    "O-unix",
+    "S-waiting-on-author",
+    "S-waiting-on-fcp",
+    "T-libs",
+    "disposition-merge",
+    "proposed-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 2472310654,
+      "author": "thomcc",
+      "created_at": "2024-11-13T03:43:50Z",
+      "updated_at": "2024-11-13T03:43:50Z",
+      "body": "Fair enough! I was on the fence about it. It probably takes a t-libs FCP though. I think we should do it.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 2472310685,
+      "author": "rfcbot",
+      "created_at": "2024-11-13T03:43:52Z",
+      "updated_at": "2026-09-20T23:29:24Z",
+      "body": "@thomcc has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @cuviper\n* [x] @joshtriplett\n* [x] @m-ou-se\n* [x] @the8472\n* [x] @thomcc\n\nConcerns:\n\n* ! (https://github.com/rust-lang/rust/pull/132484#issuecomment-2474536101)\n* use-single-quotes (https://github.com/rust-lang/rust/pull/132484#issuecomment-2474536101)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/libs-ping: FCP proposed for libs, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2474536101,
+      "author": "joshtriplett",
+      "created_at": "2024-11-13T19:27:28Z",
+      "updated_at": "2024-11-13T19:27:28Z",
+      "body": "@rfcbot reviewed\n\n@rfcbot concern use-single-quotes\n@rfcbot concern !"
+    }
+  ]
+}

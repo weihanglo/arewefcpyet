@@ -1,0 +1,43 @@
+{
+  "repo": "rust-lang/reference",
+  "number": 1424,
+  "title": "Document that <- is a single token",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "mattheww",
+  "created_at": "2023-11-01T22:16:23Z",
+  "closed_at": "2024-01-08T15:18:46Z",
+  "labels": [
+    "T-lang"
+  ],
+  "comments": [
+    {
+      "id": 1812952269,
+      "author": "scottmcm",
+      "created_at": "2023-11-15T17:21:34Z",
+      "updated_at": "2023-11-15T17:21:55Z",
+      "body": "@rfcbot merge\n\nI agree that we should reflect what's actually happening in the reference.\n\n(And I think that it's not worth trying to change the lexing rules for this at this point.)"
+    },
+    {
+      "id": 1812952306,
+      "author": "rfcbot",
+      "created_at": "2023-11-15T17:21:36Z",
+      "updated_at": "2023-12-13T17:09:44Z",
+      "body": "Team member @scottmcm has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @joshtriplett\n* [ ] @nikomatsakis\n* [ ] @pnkfelix\n* [x] @scottmcm\n* [x] @tmandry\n\nConcerns:\n\n* ~~can we still remove the token~~ resolved by https://github.com/rust-lang/reference/pull/1424#issuecomment-1854385567\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1851153158,
+      "author": "tmandry",
+      "created_at": "2023-12-12T01:20:55Z",
+      "updated_at": "2023-12-12T01:20:55Z",
+      "body": "> Since there was an attempt to remove this that was then later backed out, I'm assuming the language team agrees that the emplacement operator has to stay permanently. However, I'm not 100% sure based on [rust-lang/rust#50832 (comment)](https://github.com/rust-lang/rust/issues/50832#issuecomment-389884751).\n\nIt isn't clear to me _why_ the token removal was backed out; the crater run above https://github.com/rust-lang/rust/pull/60803#issuecomment-494661527 didn't find any actual regressions and the comment didn't leave a rationale.\n\nIt seems like it would have been possible to remove the token then, but now it might be harder. It seems worth running crater again to check, if only to make `x<-1` parse correctly. Though if someone knows of crates that will definitely break or wants to argue for why it's a bad idea, we can skip it and I'll resolve the concern.\n\n@rfcbot concern can we still remove the token\n\nOtherwise, I'm not opposed to documenting the current behavior.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 1854385567,
+      "author": "tmandry",
+      "created_at": "2023-12-13T17:09:40Z",
+      "updated_at": "2023-12-13T17:09:40Z",
+      "body": "Discussed in t-lang and we agreed to unblock documenting this for now. @compiler-errors also wants to do a crater run so we can consider removing it, but that doesn't need to block this PR.\n\n@rfcbot resolve can we still remove the token"
+    }
+  ]
+}

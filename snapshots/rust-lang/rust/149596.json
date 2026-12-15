@@ -1,0 +1,71 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 149596,
+  "title": "resolve: Report more visibility-related early resolution ambiguities for imports",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "petrochenkov",
+  "created_at": "2025-12-03T15:01:42Z",
+  "closed_at": "2026-02-03T04:40:39Z",
+  "labels": [
+    "A-resolve",
+    "I-lang-radar",
+    "S-waiting-on-bors",
+    "T-compiler",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 3639248995,
+      "author": "tmandry",
+      "created_at": "2025-12-10T22:40:40Z",
+      "updated_at": "2025-12-10T22:40:54Z",
+      "body": "@petrochenkov thanks for the writeup in https://github.com/rust-lang/rust/pull/149596#issuecomment-3620449013. This seems like a reasonable step to make our model more precise. I hope it eventually helps us unblock efforts on parallel resolution.\n\nAs I detailed in my comment above, the kind of ambiguity this PR catches is going to matter whether we like it or not. So we might as well start cleaning them up now.\n\n@rfcbot fcp merge lang"
+    },
+    {
+      "id": 3639273835,
+      "author": "tmandry",
+      "created_at": "2025-12-10T22:51:07Z",
+      "updated_at": "2025-12-10T22:51:07Z",
+      "body": "@rfcbot fcp merge lang"
+    },
+    {
+      "id": 3639273969,
+      "author": "rust-rfcbot",
+      "created_at": "2025-12-10T22:51:10Z",
+      "updated_at": "2026-01-21T17:04:09Z",
+      "body": "Team member @tmandry has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [ ] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3644408182,
+      "author": "traviscross",
+      "created_at": "2025-12-12T00:40:46Z",
+      "updated_at": "2025-12-12T10:44:31Z",
+      "body": "Let's talk through what we're doing here.  Today, this is an error:\n\n```rust\nmod m {\n    pub struct S {}\n}\nmacro_rules! mac { () => { struct S {} }}\n\npub use m::*;\nmac!();\n\npub use S as _;\n//~^ error[E0659]: `S` is ambiguous\n```\n\nWhy?  What do the rules say?  First:\n\n> r[names.resolution.expansion.imports.ambiguity.intro]\n> Some situations are an error when there is an ambiguity as to which macro definition, `use` declaration, or module an import or macro invocation's name refers to. This happens when there are two name candidates that do not resolve to the same entity where neither candidate is [permitted] to shadow the other.\n\nAre there two name candidates?  Yes; the struct in `m` and the one defined via the macro invocation.\n\nDo they resolve to the same entity?  No; they have two distinct definitions.\n\nIs one permitted to shadow the other?  Let's see.\n\n> r[names.resolution.expansion.imports.shadowing.shared-scope]\n> Shadowing of names introduced via `use` declarations within a single scope is permitted in the following situations:\n>\n> - [`use` glob shadowing]\n> - [Macro textual scope shadowing]\n\nThis is indeed `use` glob shadowing, which says:\n\n> r[items.use.glob.shadowing]\n> Items and named imports are allowed to shadow names from glob imports in the same [namespace]. That is, if there is a name already defined by another item in the same namespace, the glob import will be shadowed.\n\nSo this would be allowed normally.  If `S` were used in a function body during primary name resolution (late resolution), it would be accepted).  But `S` is used in an import, which is resolved during expansion-time resolution (early resolution).\n\n> r[names.resolution.expansion.expansion-order-stability]\n> The resolution of names must be stable. After expansion, names in the fully expanded AST must resolve to the same definition regardless of the order in which macros are expanded and imports are resolved.\n\nBecause the `struct S` is introduced by `mac!()`, it might not be visible when `S` in `pub use S as _` is first resolved.  If the compiler resolves `S` before expanding `mac!()`, it would see `m::S` (from the glob).  If it expands `mac!()` first, it would see the struct from the macro invocation.  Since the resolution depends on the order of expansion, it violates the stability rule and reports an error.\n\nConversely, this is accepted today:\n\n```rust\nmod m {\n    pub struct S {}\n}\nmacro_rules! mac { () => { use m::S; }}\n\npub use m::*;\nmac!();\n\npub use S as _; //~ OK\n```\n\nWhy?  Are there two name candidates?  Yes.  But now they resolve to the same entity.  The ambiguity still exists, but because both resolution paths lead to the same definition, the compiler currently considers it benign and accepts it.\n\nShould we lint about this? @petrochenkov gives three rules:\n\n1. The two declarations are ambiguous.\n2. The two declarations have the same definition but different visibilities.\n3. `min(vis(decl1), vis(import)) != min(vis(decl2), vis(import))`\n\nTaking them in turn:\n\n**One**.  What's ambiguous mean?  As I read this (and, @petrochenkov or @yaahc, correct me if I'm wrong), this is suggesting that two declarations are ambiguous when they are candidates for the same name in the same scope and neither is permitted to shadow the other or the resolution order would make the shadowing unpredictable.  I.e., they  are ambiguous when we would give an error if the definitions of those declarations are not the same.\n\nSo these declarations are ambiguous.\n\n**Two**.  They have the same definition.  Do they have different visibilities?  Yes.  `pub` (from `pub use m::*`) vs private (from `use m::S`).\n\n**Three**. The visibility of the import is `pub` (from `pub use S as _`), so the minimum visibility will be the visibility of each declaration.  As above, the declarations have different visibilities.\n\n*QED*.  We lint this case.\n\n---\n\nNet-net, with this FCW, we're reducing the scope of what we consider to be a benign ambiguity.\n\nBased on that understanding...\n\n@rfcbot reviewed\n"
+    },
+    {
+      "id": 3779740085,
+      "author": "rust-rfcbot",
+      "created_at": "2026-01-21T17:05:07Z",
+      "updated_at": "2026-01-21T17:05:07Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/149596#issuecomment-3639273969). :bell:"
+    },
+    {
+      "id": 3779756473,
+      "author": "nikomatsakis",
+      "created_at": "2026-01-21T17:07:13Z",
+      "updated_at": "2026-01-21T17:08:06Z",
+      "body": "@rfcbot reviewed\n\nI was reluctant to check my box here but I've become convinced that the current behavior is nice in its own way *and* that changing it in the way I proposed might cause private APIs to become \"accidentally\" exposed. The example that @tmandry showed me, which I believe came from @Nadrieril, is:\n\n```rust\nmod internal {\n  mod inner {\n    pub struct Foo;\n  }\n  pub(crate) use inner::Foo;\n  pub struct Bar;\n}\npub use internal::*; // `Foo` would now be part of the public API of the crate\n```\n\nHere, here the intent of the `inner` module is not to think about visibility at all, and to have the visibility defined in the pub-use re-exports from the `internal` module.\n\nPut another way: **what I consider *most* important is \"locality of reasoning\" about visibility**. I want to be able to look at a particular declaration and understand who might be relying on it. And I can see that the model I proposed in fact violates that locality of reasoning in an example like this. Not for the `inner` module but for the `internal` module, where the `pub(crate) use inner::Foo` in fact exposes something publicly but only due to \"action at a distance\" from a pub-use in the root crate. This is *exactly* the kind of thing we wanted to avoid by requiring you to put `pub` on items that may be exported publicly from your crate by other `pub use` statements.\n\nSo, I'm convinced. Thanks all for the discussion. I think it'd be useful to try and capture these notes somewhere for the next time I am confused."
+    },
+    {
+      "id": 3828849857,
+      "author": "rust-rfcbot",
+      "created_at": "2026-01-31T17:07:00Z",
+      "updated_at": "2026-01-31T17:07:00Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/149596#issuecomment-3639273969), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 1699,
+  "title": "Allow uncallable method impls to be omitted",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "canndrew",
+  "created_at": "2016-08-03T14:12:44Z",
+  "closed_at": "2017-03-03T23:59:14Z",
+  "labels": [
+    "T-lang",
+    "final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 265313882,
+      "author": "withoutboats",
+      "created_at": "2016-12-07T00:04:56Z",
+      "updated_at": "2016-12-07T00:05:03Z",
+      "body": "@rfcbot postpone\n\nI'm proposing we postpone this RFC for now. Uninhabited types are currently an in progress feature, and its not obvious how valuable it will be to leverage their uninhabitedness in ways like this. For that reason, I don't think this RFC's motivation is understood enough to justify it in the near term.\n\nAs @canndrew noted, this RFC also raises questions about types which are \"publicly uninhabited\" and \"privately uninhabited,\" which introduces a whole load of additional complexity around uninhabitedness.\n\nIndeed the definition of what is and isn't an uninhabited type itself is not fully agreed on right now (I'm speaking of the issues with `&Void` in FFI libraries).\n\nThat said, some time in the future, if & when uninhabited types become a fully normal part of the language, I could see this RFC as worth revisiting."
+    },
+    {
+      "id": 265329446,
+      "author": "withoutboats",
+      "created_at": "2016-12-07T01:35:57Z",
+      "updated_at": "2016-12-07T01:35:57Z",
+      "body": "@rfcbot fcp postpone\n\nI'm not great at using this interface"
+    },
+    {
+      "id": 265335403,
+      "author": "rfcbot",
+      "created_at": "2016-12-07T02:14:39Z",
+      "updated_at": "2017-01-06T05:10:12Z",
+      "body": "Team member @withoutboats has proposed to postpone this. The next step is review by the rest of the tagged teams:\n\n* [x] @aturon\n* [x] @eddyb\n* [x] @nikomatsakis\n* [x] @nrc\n* [x] @pnkfelix\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/dikaiosune/rust-dashboard/blob/master/RFCBOT.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 270835630,
+      "author": "rfcbot",
+      "created_at": "2017-01-06T05:38:55Z",
+      "updated_at": "2017-01-06T05:38:55Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/1699#issuecomment-265335403). :bell:"
+    },
+    {
+      "id": 274425857,
+      "author": "rfcbot",
+      "created_at": "2017-01-23T08:25:38Z",
+      "updated_at": "2017-01-23T08:25:38Z",
+      "body": "The final comment period is now complete."
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 2040,
+  "title": "RFC - Zero-Sized References",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "EpicatSupercell",
+  "created_at": "2017-06-23T13:45:17Z",
+  "closed_at": "2017-08-23T00:10:31Z",
+  "labels": [
+    "T-lang",
+    "final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 317275303,
+      "author": "nikomatsakis",
+      "created_at": "2017-07-23T19:14:30Z",
+      "updated_at": "2017-07-23T19:14:30Z",
+      "body": "I do find the ideas in this RFC very appealing, but it seems to me that there are some pretty strong backwards compatibility concerns:\n\n- There is tons of precedent that a `&T` and a `*const T` are representation-compatible, and that `&ZST` (or `*const ZST`) is a reasonable encoding of an opaque type.\n- As @eddyb pointed out, we permit transmutes between `&T` and `&U` so long as `T: Sized` and `U: Sized`. The intention of these rules is to guarantee statically that the types have the same size. Clearly these rules would either have to be changed (causing code to stop compiling) or would become far less useful (causing weird errors).\n\nIn short, there seems to be a lot of precedent in favor of the assumption that `&T` (where `T: Sized`) is always a pointer, even if it it's sometimes a dummy one. And while I do think we have some amount of license to specify previously unspecified behaviors, which may cause breakage in unsafe code in the wild, we have to be pragmatic about it, and this change doesn't seem to offer enough upsides. If we did want to do this change, it seems like some more explicit opt-in would be better (e.g., a library type or something).\n\nI therefore move to close this RFC (with thanks to the author for the enlightening discussion). \n\n@rfcbot fcp close"
+    },
+    {
+      "id": 317275304,
+      "author": "rfcbot",
+      "created_at": "2017-07-23T19:14:31Z",
+      "updated_at": "2017-08-09T02:45:03Z",
+      "body": "Team member @nikomatsakis has proposed to close this. The next step is review by the rest of the tagged teams:\n\n* [x] @aturon\n* [x] @eddyb\n* [x] @nikomatsakis\n* [x] @nrc\n* [x] @pnkfelix\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/dikaiosune/rust-dashboard/blob/master/RFCBOT.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 321137108,
+      "author": "rfcbot",
+      "created_at": "2017-08-09T02:45:45Z",
+      "updated_at": "2017-08-09T02:45:45Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2040#issuecomment-317275304). :bell:"
+    },
+    {
+      "id": 323496110,
+      "author": "rfcbot",
+      "created_at": "2017-08-19T03:08:38Z",
+      "updated_at": "2017-08-19T03:08:38Z",
+      "body": "The final comment period is now complete."
+    }
+  ]
+}

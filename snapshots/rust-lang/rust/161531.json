@@ -1,0 +1,47 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 161531,
+  "title": "Remove `T: Send + Sync` bound from `Arc::downcast`",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "maxdexh",
+  "created_at": "2026-08-22T14:08:20Z",
+  "closed_at": "2026-11-27T22:13:19Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-libs",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 5381271609,
+      "author": "Mark-Simulacrum",
+      "created_at": "2026-08-22T15:53:27Z",
+      "updated_at": "2026-08-22T15:53:27Z",
+      "body": "```diff\n impl<A: Allocator> Arc<dyn Any + Send + Sync, A> {\n // stable diff\n-    fn downcast<T: Any + Send + Sync>(self) -> Result<Arc<T, A>, Arc<dyn Any + Send + Sync, A>>;\n+    fn downcast<T: Any>(self) -> Result<Arc<T, A>, Arc<dyn Any + Send + Sync, A>>;\n // unstable diff\n-    fn downcast_unchecked<T: Any + Send + Sync>(self) -> Arc<T, A>;\n+    fn downcast_unchecked<T: Any>(self) -> Arc<T, A>;\n }\n```\n\n@rfcbot fcp merge libs\n\nI think this bound is probably further relaxable to `T: 'static + ?Sized`, but if we do that it can be follow-up across all of the downcast APIs on Box/Arc/Rc."
+    },
+    {
+      "id": 5381271798,
+      "author": "rust-rfcbot",
+      "created_at": "2026-08-22T15:53:30Z",
+      "updated_at": "2026-11-17T17:38:33Z",
+      "body": "@Mark-Simulacrum has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @BurntSushi\n* [x] @cuviper\n* [x] @dtolnay\n* [x] @joshtriplett\n* [ ] @the8472\n* [x] @thomcc\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/libs-ping: FCP proposed for libs, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 6955983974,
+      "author": "rust-rfcbot",
+      "created_at": "2026-11-17T17:40:14Z",
+      "updated_at": "2026-11-17T17:40:14Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/161531#issuecomment-5381271798). :bell:"
+    },
+    {
+      "id": 7224702989,
+      "author": "rust-rfcbot",
+      "created_at": "2026-11-27T17:42:38Z",
+      "updated_at": "2026-11-27T17:42:38Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/161531#issuecomment-5381271798), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

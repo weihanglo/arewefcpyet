@@ -1,0 +1,124 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 94927,
+  "title": "Stabilize `let_chains` in Rust 1.64",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "c410-f3r",
+  "created_at": "2022-03-14T10:35:54Z",
+  "closed_at": "2022-07-17T06:37:37Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-lang",
+    "disposition-merge",
+    "final-comment-period",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1067658430,
+      "author": "joshtriplett",
+      "created_at": "2022-03-15T07:32:45Z",
+      "updated_at": "2022-03-15T07:32:45Z",
+      "body": "@rust-lang/lang, shall we stabilize let chains?\n\n@rfcbot merge\n\n@rfcbot concern irrefutable-lint"
+    },
+    {
+      "id": 1067658436,
+      "author": "rfcbot",
+      "created_at": "2022-03-15T07:32:46Z",
+      "updated_at": "2022-07-13T04:52:50Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @cramertj\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @pnkfelix\n* [x] @scottmcm\n\nConcerns:\n\n* ~~add-test-to-confirm-no-let-else-in-let-chain~~ resolved by https://github.com/rust-lang/rust/pull/94927#issuecomment-1097002002\n* ~~doc-pr~~ resolved by https://github.com/rust-lang/rust/pull/94927#issuecomment-1097001375\n* ~~irrefutable-lint~~ resolved by https://github.com/rust-lang/rust/pull/94927#issuecomment-1097002302\n* ~~let-expressions-in-macros~~ resolved by https://github.com/rust-lang/rust/pull/94927#issuecomment-1182764784\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1068119729,
+      "author": "nikomatsakis",
+      "created_at": "2022-03-15T15:25:45Z",
+      "updated_at": "2022-03-15T15:25:45Z",
+      "body": "@rfcbot fcp reviewed\n\n+1 in general"
+    },
+    {
+      "id": 1068120114,
+      "author": "nikomatsakis",
+      "created_at": "2022-03-15T15:26:05Z",
+      "updated_at": "2022-03-15T15:26:05Z",
+      "body": "@rfcbot concern doc-pr\n\nDo we have a pending update to the Rust reference?"
+    },
+    {
+      "id": 1068195214,
+      "author": "estebank",
+      "created_at": "2022-03-15T16:30:27Z",
+      "updated_at": "2022-03-15T16:30:27Z",
+      "body": "@rfcbot concern let_else-interaction\n\nDo we have existing tests verifying that this feature interacts nicely with `let_else`, both in parsing and semantics? It might be enough to extend https://github.com/rust-lang/rust/blob/master/src/test/ui/rfc-2497-if-let-chains/irrefutable-lets.rs with a single `let`/`else` expression."
+    },
+    {
+      "id": 1068267198,
+      "author": "joshtriplett",
+      "created_at": "2022-03-15T17:40:20Z",
+      "updated_at": "2022-03-15T17:40:20Z",
+      "body": "@rfcbot concern add-test-to-confirm-no-let-else-in-let-chain"
+    },
+    {
+      "id": 1068385804,
+      "author": "c410-f3r",
+      "created_at": "2022-03-15T19:33:19Z",
+      "updated_at": "2022-03-15T19:33:19Z",
+      "body": "> @rfcbot concern doc-pr\n> \n> Do we have a pending update to the Rust reference?\n\nReference needs to be updated.\n\n@ehuss Last time I wrote a reference fate decided to duplicate effort -> https://github.com/rust-lang/reference/pull/657#issuecomment-534664968\n\nThat said, I can copy and adapt https://github.com/rust-lang/rfcs/blob/master/text/2497-if-let-chains.md#reference-level-explanation unless you prefer to do so."
+    },
+    {
+      "id": 1097001375,
+      "author": "nikomatsakis",
+      "created_at": "2022-04-12T17:32:22Z",
+      "updated_at": "2022-04-12T17:32:22Z",
+      "body": "@rfcbot resolve doc-pr"
+    },
+    {
+      "id": 1097002002,
+      "author": "joshtriplett",
+      "created_at": "2022-04-12T17:33:06Z",
+      "updated_at": "2022-04-12T17:33:06Z",
+      "body": "@rfcbot resolve add-test-to-confirm-no-let-else-in-let-chain"
+    },
+    {
+      "id": 1097002302,
+      "author": "joshtriplett",
+      "created_at": "2022-04-12T17:33:29Z",
+      "updated_at": "2022-04-12T17:33:29Z",
+      "body": "@rfcbot resolve irrefutable-lint"
+    },
+    {
+      "id": 1097002645,
+      "author": "rfcbot",
+      "created_at": "2022-04-12T17:33:52Z",
+      "updated_at": "2022-04-12T17:33:52Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/94927#issuecomment-1067658436). :bell:"
+    },
+    {
+      "id": 1106721878,
+      "author": "rfcbot",
+      "created_at": "2022-04-22T17:33:56Z",
+      "updated_at": "2022-04-22T17:33:56Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/94927#issuecomment-1067658436), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    },
+    {
+      "id": 1124073678,
+      "author": "joshtriplett",
+      "created_at": "2022-05-11T17:42:03Z",
+      "updated_at": "2022-05-11T17:42:03Z",
+      "body": "@rfcbot concern let-expressions-in-macros\n\n@rust-lang/lang: Do we want to allow parsing `let` as an expression anywhere expressions can appear, and allow macros or cfg-disabled code to have them? Or do we need to restrict this in the parser to only appear inside if-let or while-let?"
+    },
+    {
+      "id": 1182764784,
+      "author": "joshtriplett",
+      "created_at": "2022-07-13T04:52:47Z",
+      "updated_at": "2022-07-13T04:52:47Z",
+      "body": "@rfcbot resolved let-expressions-in-macros"
+    },
+    {
+      "id": 1182764818,
+      "author": "rfcbot",
+      "created_at": "2022-07-13T04:52:51Z",
+      "updated_at": "2022-07-13T04:52:51Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/94927#issuecomment-1067658436). :bell:"
+    }
+  ]
+}

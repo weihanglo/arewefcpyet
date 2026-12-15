@@ -1,0 +1,46 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 48320,
+  "title": "Tracking issue for non-panicking pow",
+  "kind": "issue",
+  "state": "closed",
+  "author": "milesand",
+  "created_at": "2018-02-18T10:50:00Z",
+  "closed_at": "2019-01-25T00:25:18Z",
+  "labels": [
+    "C-tracking-issue",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 450938238,
+      "author": "alexcrichton",
+      "created_at": "2019-01-02T18:10:35Z",
+      "updated_at": "2019-01-02T18:10:35Z",
+      "body": "@rfcbot fcp merge\n\nSeems reasonable to me! The APIs being stabilized here (as I understand it) are:\n\n```\ni8::checked_pow(self, u32) -> Option<i8>\ni8::saturating_pow(self, u32) -> i8\ni8::wrapping_pow(self, u32) -> i8\ni8::overflowing_pow(self, u32) -> (i8, bool)\n```\n\n(and similar for all other integral types)"
+    },
+    {
+      "id": 450938241,
+      "author": "rfcbot",
+      "created_at": "2019-01-02T18:10:36Z",
+      "updated_at": "2019-01-02T18:53:05Z",
+      "body": "Team member @alexcrichton has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [ ] @Kimundi\n* [x] @SimonSapin\n* [x] @alexcrichton\n* [x] @dtolnay\n* [x] @sfackler\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 450950081,
+      "author": "rfcbot",
+      "created_at": "2019-01-02T18:53:43Z",
+      "updated_at": "2019-01-02T18:53:43Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/48320#issuecomment-450938241). :bell:"
+    },
+    {
+      "id": 453772311,
+      "author": "rfcbot",
+      "created_at": "2019-01-12T18:55:08Z",
+      "updated_at": "2019-01-12T18:55:08Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/48320#issuecomment-450938241), is now **complete**."
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 51994,
+  "title": "Tracking issue for RFC 2302, Tuple struct construction with `Self(v1, v2, ..)`",
+  "kind": "issue",
+  "state": "closed",
+  "author": "Centril",
+  "created_at": "2018-07-02T17:35:56Z",
+  "closed_at": "2018-12-03T09:20:05Z",
+  "labels": [
+    "B-RFC-approved",
+    "B-RFC-implemented",
+    "B-unstable",
+    "C-tracking-issue",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 437641038,
+      "author": "Centril",
+      "created_at": "2018-11-11T03:35:48Z",
+      "updated_at": "2018-11-11T03:35:48Z",
+      "body": "@rfcbot merge\n\n# Stabilization report & proposal\n\nFeature name: `#![feature(self_struct_ctor)]`\nVersion target: 1.32 (2019-01-18)\n\nOriginally accepted in https://github.com/rust-lang/rfcs/pull/2302, I propose that we stabilize `self_struct_ctor`.\nThis has been in nightly since 2018-09-15 which is ~8 weeks ago.\n\nThe proposed change is not a blocker for anyone but it is a nice quality of life feature in some cases and more importantly, it makes the language less surprising and easier to learn. Furthermore, we do already permit `Self { foo: ... }`.\n\n## What is being stabilized\n\nRelevant artefacts:\n\n- [Implementation](https://github.com/rust-lang/rust/pull/53751)\n- [Unstable book](https://github.com/F001/rust/blob/2157958b27b7f1cd471533d71c8e09843aec57ad/src/doc/unstable-book/src/language-features/self-struct-ctor.md)\n- [Feature gate](https://github.com/rust-lang/rust/pull/53751/files#diff-8fe611e80215042c8d89714f4dd6f8baR517)\n- [Main tests](https://github.com/rust-lang/rust/blob/master/src/test/run-pass/rfcs/rfc-2302-self-struct-ctor.rs)\n\nThe changes are:\n\n1. `Self` becomes a legal pattern and expression for unit structs in `impl`s (both inherent and trait impls...).\n\n```rust\nmatch Self {\n    Self => ...\n}\n```\n\n2. `Self(x1, x2, ...)` becomes a legal pattern and expression for tuple structs in `impls` (both inherent and trait impls...).\n\n```rust\nmatch Self(0, 1) {\n    Self(x, y) => ...\n}\n```\n\n3. `Self` becomes a legal function pointer in `impls` (...).\n\n```rust\nopt.map(Self)\n```\n\n4. Points 1-3 work through type aliases just like `Self { field: <thing> }` does.\n\n## What is not being stabilized\n\nMentions of enum variants through `Self` is not being stabilized. For example:\n\n```rust\nenum Foo { Variant(u8), }\n\nimpl Foo {\n    fn bar() {\n        let x = Self::Variant(1);\n    }\n}\n```\n\n## Divergences from RFC\n\nNone"
+    },
+    {
+      "id": 437641039,
+      "author": "rfcbot",
+      "created_at": "2018-11-11T03:35:48Z",
+      "updated_at": "2018-11-23T07:40:53Z",
+      "body": "Team member @Centril has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @Centril\n* [x] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [x] @nrc\n* [ ] @pnkfelix\n* [x] @scottmcm\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 441172911,
+      "author": "rfcbot",
+      "created_at": "2018-11-23T07:50:20Z",
+      "updated_at": "2018-11-23T07:50:20Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/51994#issuecomment-437641039). :bell:"
+    },
+    {
+      "id": 443619480,
+      "author": "rfcbot",
+      "created_at": "2018-12-03T07:54:36Z",
+      "updated_at": "2018-12-03T07:54:36Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/51994#issuecomment-437641039), is now **complete**."
+    }
+  ]
+}

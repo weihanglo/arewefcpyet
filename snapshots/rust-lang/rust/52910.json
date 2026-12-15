@@ -1,0 +1,46 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 52910,
+  "title": "[WIP] Calculate capacity when collecting into Option and Result",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "ljedrz",
+  "created_at": "2018-07-31T16:20:13Z",
+  "closed_at": "2019-03-25T14:50:58Z",
+  "labels": [
+    "S-inactive",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 409334859,
+      "author": "sfackler",
+      "created_at": "2018-07-31T19:11:31Z",
+      "updated_at": "2018-07-31T19:11:31Z",
+      "body": "> but there is no reason why we shouldn't provide a non-zero lower bound when we know the Iterator we are collecting from doesn't contain any None or Err.\n\nWe don't know that the iterator doesn't contain a `None` or `Err`, just that we haven't seen one *yet*. That being said, it does seem pretty reasonable to optimize for the case where there is no `None` or `Err` since that's probably the common case.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 409334863,
+      "author": "rfcbot",
+      "created_at": "2018-07-31T19:11:32Z",
+      "updated_at": "2018-08-01T16:58:43Z",
+      "body": "Team member @sfackler has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @Kimundi\n* [x] @SimonSapin\n* [x] @alexcrichton\n* [x] @dtolnay\n* [x] @sfackler\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 409494016,
+      "author": "rfcbot",
+      "created_at": "2018-08-01T08:26:51Z",
+      "updated_at": "2018-08-01T08:26:51Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/52910#issuecomment-409334863). :bell:"
+    },
+    {
+      "id": 412260806,
+      "author": "rfcbot",
+      "created_at": "2018-08-11T08:34:59Z",
+      "updated_at": "2018-08-11T08:34:59Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/52910#issuecomment-409334863), is now **complete**."
+    }
+  ]
+}

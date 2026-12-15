@@ -1,0 +1,46 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 149834,
+  "title": "Observe `close(2)` errors for `std::fs::{copy, write}`",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "tbu-",
+  "created_at": "2025-12-10T06:31:21Z",
+  "closed_at": "2026-07-11T21:55:41Z",
+  "labels": [
+    "T-libs",
+    "disposition-close",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 3843769543,
+      "author": "the8472",
+      "created_at": "2026-02-03T21:27:47Z",
+      "updated_at": "2026-02-03T21:27:47Z",
+      "body": "With the [ACP closed](https://github.com/rust-lang/libs-team/issues/705#issuecomment-3843647837) I propose to also close this.\n\nThere's technically nothing wrong with returning errors from those places, but we should not create the impression that these convenience methods do anything special resulting in higher reliability than almost all other File APIs in std and that those other APIs should be avoided.\n\nI believe that the error-swallowing behavior in File/OwnedFd's drop impl already is something of a de-facto policy **in std** that we don't treat `close()` as a meaningful/reliable/portable error return channel (other than EBADF) and that we should not start blurring that line.\n\n@rfcbot fcp close libs"
+    },
+    {
+      "id": 3843769715,
+      "author": "rust-rfcbot",
+      "created_at": "2026-02-03T21:27:49Z",
+      "updated_at": "2026-03-01T18:08:33Z",
+      "body": "Team member @the8472 has proposed to close this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @cuviper\n* [x] @joshtriplett\n* [x] @the8472\n* [ ] @thomcc\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3961025117,
+      "author": "rust-rfcbot",
+      "created_at": "2026-02-25T18:02:22Z",
+      "updated_at": "2026-02-25T18:02:22Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/149834#issuecomment-3843769715). :bell:"
+    },
+    {
+      "id": 4017058948,
+      "author": "rust-rfcbot",
+      "created_at": "2026-03-07T18:17:57Z",
+      "updated_at": "2026-03-07T18:17:57Z",
+      "body": "The final comment period, with a disposition to **close**, as per the [review above](https://github.com/rust-lang/rust/pull/149834#issuecomment-3843769715), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

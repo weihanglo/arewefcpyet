@@ -1,0 +1,48 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 58935,
+  "title": "Tracking issue for `alloc::prelude`",
+  "kind": "issue",
+  "state": "closed",
+  "author": "SimonSapin",
+  "created_at": "2019-03-05T10:47:27Z",
+  "closed_at": "2021-10-16T09:35:47Z",
+  "labels": [
+    "B-unstable",
+    "C-tracking-issue",
+    "I-libs-radar",
+    "T-libs-api",
+    "disposition-close",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 925771447,
+      "author": "Amanieu",
+      "created_at": "2021-09-23T12:39:41Z",
+      "updated_at": "2021-09-23T12:39:41Z",
+      "body": "We discussed this in the libs meeting and felt that we shouldn't have a `prelude` module in `alloc` unless it is auto-imported like the preludes in `core` and `std`. This could be implemented in the future as an extension to `#![no_std]` such as `#![no_std(alloc)]` which would also remove the need for `extern crate alloc`.\n\nUntil such a feature is introduced, we don't think `alloc::prelude` should be stabilized.\n\n@rfcbot close"
+    },
+    {
+      "id": 925771459,
+      "author": "rfcbot",
+      "created_at": "2021-09-23T12:39:42Z",
+      "updated_at": "2021-09-29T18:30:53Z",
+      "body": "Team member @Amanieu has proposed to close this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [ ] @dtolnay\n* [ ] @joshtriplett\n* [x] @m-ou-se\n* [x] @yaahc\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 930440575,
+      "author": "rfcbot",
+      "created_at": "2021-09-29T18:34:20Z",
+      "updated_at": "2021-09-29T18:34:20Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/58935#issuecomment-925771459). :bell:"
+    },
+    {
+      "id": 939344257,
+      "author": "rfcbot",
+      "created_at": "2021-10-09T18:47:03Z",
+      "updated_at": "2021-10-09T18:47:03Z",
+      "body": "The final comment period, with a disposition to **close**, as per the [review above](https://github.com/rust-lang/rust/issues/58935#issuecomment-925771459), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

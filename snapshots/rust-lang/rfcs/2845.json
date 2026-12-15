@@ -1,0 +1,69 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 2845,
+  "title": "RFC: Supertrait item shadowing",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "lcdr",
+  "created_at": "2020-01-06T17:22:44Z",
+  "closed_at": "2021-09-21T17:07:53Z",
+  "labels": [
+    "A-trait-object",
+    "A-traits",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 720705642,
+      "author": "scottmcm",
+      "created_at": "2020-11-02T20:27:06Z",
+      "updated_at": "2020-11-02T20:27:06Z",
+      "body": "We discussed this in the recent lang team meetings.\n\nOverall we felt that the motivation of avoiding breaking changes in super-traits was a strong one, and that the rules here were solid.  They should be familiar to people using interfaces in other languages, and the remaining breakages are ones that don't have a good way for the language to know which was meant, so disambiguating in the caller is the appropriate choice.\n\n@rfcbot merge"
+    },
+    {
+      "id": 720705653,
+      "author": "rfcbot",
+      "created_at": "2020-11-02T20:27:07Z",
+      "updated_at": "2021-06-01T17:28:12Z",
+      "body": "Team member @scottmcm has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @cramertj\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n* [ ] @withoutboats\n\nConcerns:\n\n* ~~supertrait~~ resolved by https://github.com/rust-lang/rfcs/pull/2845#issuecomment-852309203\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 722634431,
+      "author": "joshtriplett",
+      "created_at": "2020-11-05T20:46:12Z",
+      "updated_at": "2020-11-05T20:46:12Z",
+      "body": "> Overall we felt that the motivation of avoiding breaking changes in super-traits was a strong one\n\nComplete agreement here; this was very much the point that convinced me as well.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 814290816,
+      "author": "nikomatsakis",
+      "created_at": "2021-04-06T17:16:28Z",
+      "updated_at": "2021-04-06T17:17:19Z",
+      "body": "@rfcbot concern supertrait \n\nI'm registering a concern until I have time to re-read my [comment](https://github.com/rust-lang/rfcs/pull/2845#issuecomment-724304466) and remember what I thought."
+    },
+    {
+      "id": 852309203,
+      "author": "nikomatsakis",
+      "created_at": "2021-06-01T17:28:10Z",
+      "updated_at": "2021-06-01T17:28:10Z",
+      "body": "@rfcbot resolve supertrait\n\nBased on our @rust-lang/lang meeting today, I am feeling good about this. "
+    },
+    {
+      "id": 852309241,
+      "author": "rfcbot",
+      "created_at": "2021-06-01T17:28:13Z",
+      "updated_at": "2021-06-01T17:28:13Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/2845#issuecomment-720705653). :bell:"
+    },
+    {
+      "id": 859734006,
+      "author": "rfcbot",
+      "created_at": "2021-06-11T17:31:05Z",
+      "updated_at": "2021-06-11T17:31:05Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/pull/2845#issuecomment-720705653), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

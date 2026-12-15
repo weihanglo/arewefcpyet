@@ -1,0 +1,81 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 45323,
+  "title": "BufReader/Writer extension methods: is_empty, buffer",
+  "kind": "issue",
+  "state": "closed",
+  "author": "fintelia",
+  "created_at": "2017-10-16T18:43:51Z",
+  "closed_at": "2019-05-29T10:39:45Z",
+  "labels": [
+    "C-tracking-issue",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 373930572,
+      "author": "SimonSapin",
+      "created_at": "2018-03-17T15:54:00Z",
+      "updated_at": "2018-03-17T15:54:00Z",
+      "body": "This is the tracking issue for:\n\n```rust\nimpl<R: Read> BufReader<R> {\n    pub fn is_empty(&self) -> bool { /*…*/ }\n}\n```\n\nLooks good to me to stabilize.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 373930573,
+      "author": "rfcbot",
+      "created_at": "2018-03-17T15:54:01Z",
+      "updated_at": "2018-03-19T13:59:48Z",
+      "body": "Team member @SimonSapin has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @Kimundi\n* [x] @SimonSapin\n* [x] @alexcrichton\n* [ ] @aturon\n* [x] @dtolnay\n* [x] @sfackler\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 374222265,
+      "author": "rfcbot",
+      "created_at": "2018-03-19T14:02:58Z",
+      "updated_at": "2018-03-19T14:02:58Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/45323#issuecomment-373930573). :bell:"
+    },
+    {
+      "id": 374278682,
+      "author": "SimonSapin",
+      "created_at": "2018-03-19T16:38:25Z",
+      "updated_at": "2018-03-19T16:38:25Z",
+      "body": "@rfcbot fcp cancel\n\nLet’s start again after `buffer()` has landed."
+    },
+    {
+      "id": 374278684,
+      "author": "rfcbot",
+      "created_at": "2018-03-19T16:38:25Z",
+      "updated_at": "2018-03-19T16:38:25Z",
+      "body": "@SimonSapin proposal cancelled."
+    },
+    {
+      "id": 491297143,
+      "author": "SimonSapin",
+      "created_at": "2019-05-10T13:54:31Z",
+      "updated_at": "2019-05-10T13:54:31Z",
+      "body": "Sorry we dropped the ball here. This is now one method on the `BufReader` and `BufWriter` structs. \n\n```rust\nimpl<R> BufReader<R> {\n    pub fn buffer(&self) -> &[u8] {…}\n}\nimpl<W: Write> BufWriter<W> {\n    pub fn buffer(&self) -> &[u8] {…}\n}\n```\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 491297147,
+      "author": "rfcbot",
+      "created_at": "2019-05-10T13:54:31Z",
+      "updated_at": "2019-05-15T17:48:56Z",
+      "body": "Team member @SimonSapin has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Amanieu\n* [x] @Kimundi\n* [x] @SimonSapin\n* [x] @alexcrichton\n* [x] @dtolnay\n* [x] @sfackler\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 492757796,
+      "author": "rfcbot",
+      "created_at": "2019-05-15T17:54:58Z",
+      "updated_at": "2019-05-15T17:54:58Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/45323#issuecomment-491297147). :bell:"
+    },
+    {
+      "id": 495937047,
+      "author": "rfcbot",
+      "created_at": "2019-05-25T17:59:32Z",
+      "updated_at": "2019-05-25T17:59:32Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/45323#issuecomment-491297147), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

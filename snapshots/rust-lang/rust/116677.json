@@ -1,0 +1,31 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 116677,
+  "title": "References refer to allocated objects",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "joshlf",
+  "created_at": "2023-10-12T22:35:42Z",
+  "closed_at": "2024-01-29T23:53:31Z",
+  "labels": [
+    "A-docs",
+    "S-waiting-on-bors",
+    "T-lang"
+  ],
+  "comments": [
+    {
+      "id": 1832369695,
+      "author": "scottmcm",
+      "created_at": "2023-11-29T17:16:44Z",
+      "updated_at": "2023-11-29T17:16:44Z",
+      "body": "While I do have those wording concerns, I do agree with all the safety requirements mentioned here, as the `?Sized` versions of the kinds of things that are implied for `Sized` types by `slice::from_ref` and similar.  Not being able to `.add(size_of_val)`, for example, seems like it would clearly be intolerable.\n\n@rfcbot fcp merge\n"
+    },
+    {
+      "id": 1832369760,
+      "author": "rfcbot",
+      "created_at": "2023-11-29T17:16:47Z",
+      "updated_at": "2023-11-29T17:16:50Z",
+      "body": "Team member @scottmcm has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @joshtriplett\n* [ ] @nikomatsakis\n* [ ] @pnkfelix\n* [x] @scottmcm\n* [ ] @tmandry\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    }
+  ]
+}

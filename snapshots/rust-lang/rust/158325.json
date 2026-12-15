@@ -1,0 +1,48 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 158325,
+  "title": "Document NonNull layout guarantees",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "0xEgao",
+  "created_at": "2026-06-23T18:51:11Z",
+  "closed_at": "2026-07-13T14:57:23Z",
+  "labels": [
+    "A-raw-pointers",
+    "S-waiting-on-bors",
+    "T-libs",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 4865555801,
+      "author": "RalfJung",
+      "created_at": "2026-07-02T12:14:33Z",
+      "updated_at": "2026-07-02T12:14:33Z",
+      "body": "@bors r-\nHm, actually, I think we didn't spell out this layout anywhere before. Though giving an ABI guarantee without a layout guarantee makes very little sense. But still, let's go the official route.\n@rfcbot fcp merge opsem\n\nCc @rust-lang/lang in case you have an opinion/concern"
+    },
+    {
+      "id": 4865556132,
+      "author": "rust-rfcbot",
+      "created_at": "2026-07-02T12:14:35Z",
+      "updated_at": "2026-07-03T03:01:20Z",
+      "body": "@RalfJung has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @CAD97\n* [x] @RalfJung\n* [ ] @digama0\n* [x] @joshlf\n* [x] @saethlin\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 4871341798,
+      "author": "rust-rfcbot",
+      "created_at": "2026-07-02T23:42:34Z",
+      "updated_at": "2026-07-02T23:42:34Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/158325#issuecomment-4865556132). :bell:"
+    },
+    {
+      "id": 4953275398,
+      "author": "rust-rfcbot",
+      "created_at": "2026-07-12T23:52:40Z",
+      "updated_at": "2026-07-12T23:52:40Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/158325#issuecomment-4865556132), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

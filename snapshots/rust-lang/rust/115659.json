@@ -1,0 +1,105 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 115659,
+  "title": "Stabilize `impl_trait_projections`",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "compiler-errors",
+  "created_at": "2023-09-08T03:12:44Z",
+  "closed_at": "2023-09-28T23:23:35Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "S-waiting-on-fcp",
+    "T-types",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "needs-fcp"
+  ],
+  "comments": [
+    {
+      "id": 1711023196,
+      "author": "compiler-errors",
+      "created_at": "2023-09-08T03:26:00Z",
+      "updated_at": "2023-09-13T20:13:48Z",
+      "body": "@rfcbot fcp merge (see stabilization report above)"
+    },
+    {
+      "id": 1711023204,
+      "author": "rfcbot",
+      "created_at": "2023-09-08T03:26:01Z",
+      "updated_at": "2023-09-13T20:13:43Z",
+      "body": "Team member @compiler-errors has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @BoxyUwU\n* [ ] @aliemjay\n* [x] @compiler-errors\n* [ ] @jackh726\n* [x] @joshtriplett\n* [ ] @lcnr\n* [ ] @nikomatsakis\n* [x] @oli-obk\n* [ ] @pnkfelix\n* [ ] @scottmcm\n* [ ] @spastorino\n* [x] @tmandry\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1716379765,
+      "author": "compiler-errors",
+      "created_at": "2023-09-12T20:26:45Z",
+      "updated_at": "2023-09-12T20:26:45Z",
+      "body": "@rfcbot fcp cancel"
+    },
+    {
+      "id": 1716379796,
+      "author": "rfcbot",
+      "created_at": "2023-09-12T20:26:47Z",
+      "updated_at": "2023-09-12T20:26:47Z",
+      "body": "@compiler-errors proposal cancelled."
+    },
+    {
+      "id": 1716380442,
+      "author": "compiler-errors",
+      "created_at": "2023-09-12T20:27:21Z",
+      "updated_at": "2023-09-12T20:27:21Z",
+      "body": "New T-types only FCP\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 1716380472,
+      "author": "rfcbot",
+      "created_at": "2023-09-12T20:27:22Z",
+      "updated_at": "2023-09-18T13:56:22Z",
+      "body": "Team member @compiler-errors has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @BoxyUwU\n* [ ] @aliemjay\n* [x] @compiler-errors\n* [x] @jackh726\n* [x] @lcnr\n* [x] @nikomatsakis\n* [x] @oli-obk\n* [ ] @spastorino\n\nConcerns:\n\n* ~~lcnr wants to review this (at some point this week)~~ resolved by https://github.com/rust-lang/rust/pull/115659#issuecomment-1718264485\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1716383107,
+      "author": "nikomatsakis",
+      "created_at": "2023-09-12T20:29:28Z",
+      "updated_at": "2023-09-12T20:29:28Z",
+      "body": "@rfcbot merge"
+    },
+    {
+      "id": 1716383378,
+      "author": "nikomatsakis",
+      "created_at": "2023-09-12T20:29:42Z",
+      "updated_at": "2023-09-12T20:29:42Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 1718259565,
+      "author": "lcnr",
+      "created_at": "2023-09-13T20:16:09Z",
+      "updated_at": "2023-09-13T20:20:02Z",
+      "body": "*edit: woops, thought #115822 and this issue were the same somehow and #115822 was already close to being merged*\n\nskimmed through it today and found some parts which were unclear to me. Will try to review this in-depth this week. While not strictly necessary:\n\n@rfcbot concern lcnr wants to review this (at some point this week)\n"
+    },
+    {
+      "id": 1718264485,
+      "author": "lcnr",
+      "created_at": "2023-09-13T20:20:18Z",
+      "updated_at": "2023-09-13T20:20:18Z",
+      "body": "@rfcbot resolve lcnr wants to review this (at some point this week)"
+    },
+    {
+      "id": 1723480788,
+      "author": "rfcbot",
+      "created_at": "2023-09-18T13:58:32Z",
+      "updated_at": "2023-09-18T13:58:32Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/115659#issuecomment-1716380472). :bell:"
+    },
+    {
+      "id": 1739274651,
+      "author": "rfcbot",
+      "created_at": "2023-09-28T13:59:08Z",
+      "updated_at": "2023-09-28T13:59:08Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/115659#issuecomment-1716380472), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

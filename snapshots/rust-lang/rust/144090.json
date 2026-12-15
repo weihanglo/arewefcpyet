@@ -1,0 +1,46 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 144090,
+  "title": "Make `IoSlice` and `IoSliceMut` methods unstably const",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "thaliaarchi",
+  "created_at": "2025-07-17T21:59:34Z",
+  "closed_at": "2026-10-29T22:53:10Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-libs",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 3299731198,
+      "author": "Amanieu",
+      "created_at": "2025-09-16T17:37:36Z",
+      "updated_at": "2025-09-16T17:37:36Z",
+      "body": "FCP since this requires that any iovec-like structure is always const-constructible without calling any system API functions. This is already the case for unix and Windows.\n\n@rfcbot merge"
+    },
+    {
+      "id": 3299731301,
+      "author": "rust-rfcbot",
+      "created_at": "2025-09-16T17:37:38Z",
+      "updated_at": "2025-10-15T15:20:40Z",
+      "body": "Team member @Amanieu has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [x] @m-ou-se\n* [ ] @the8472\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3407036753,
+      "author": "rust-rfcbot",
+      "created_at": "2025-10-15T15:28:34Z",
+      "updated_at": "2025-10-15T15:28:34Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/144090#issuecomment-3299731301). :bell:"
+    },
+    {
+      "id": 3446838861,
+      "author": "rust-rfcbot",
+      "created_at": "2025-10-25T15:30:39Z",
+      "updated_at": "2025-10-25T15:30:39Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/144090#issuecomment-3299731301), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

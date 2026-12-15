@@ -1,0 +1,39 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 8994,
+  "title": "metadata: Supply local path for path dependencies",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "jonhoo",
+  "created_at": "2020-12-17T21:28:05Z",
+  "closed_at": "2021-01-06T00:36:11Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-cargo",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 748331444,
+      "author": "alexcrichton",
+      "created_at": "2020-12-18T21:36:54Z",
+      "updated_at": "2020-12-18T21:36:54Z",
+      "body": "@rfcbot fcp merge\n\nThis is adding a new `path` key to the dependencies arrays for `cargo metadata` to determine where path sources point. Currently Cargo just simply says `null` for the `path` so consumers know that existing dependencies are path dependencies but they don't know where the edges point to. This means that non-workspace-members which are path dependencies cannot be found with `cargo metadata --no-deps`, which is a use-case that `rustfmt` would like to support."
+    },
+    {
+      "id": 748331448,
+      "author": "rfcbot",
+      "created_at": "2020-12-18T21:36:55Z",
+      "updated_at": "2021-01-05T23:58:43Z",
+      "body": "Team member @alexcrichton has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Eh2406\n* [x] @alexcrichton\n* [x] @ehuss\n* [x] @joshtriplett\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 754181471,
+      "author": "rfcbot",
+      "created_at": "2021-01-04T19:52:22Z",
+      "updated_at": "2021-01-04T19:52:22Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/cargo/pull/8994#issuecomment-748331448). :bell:"
+    }
+  ]
+}

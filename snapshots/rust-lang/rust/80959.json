@@ -1,0 +1,48 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 80959,
+  "title": "Stabilize `unsigned_abs`",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "jhpratt",
+  "created_at": "2021-01-13T01:16:53Z",
+  "closed_at": "2021-01-30T13:58:13Z",
+  "labels": [
+    "A-const-eval",
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 760215650,
+      "author": "KodrAus",
+      "created_at": "2021-01-14T14:02:17Z",
+      "updated_at": "2021-01-14T14:02:17Z",
+      "body": "@rfcbot fcp merge\n\nThis stabilizes `i*.unsigned_abs()`, which returns a `u*` instead of an `i*` and avoids a nasty little edge-case where `i*::MIN.abs() == i*::MIN` due to wrapping. It encapsulates a few dubious looking operations in a nice safe way."
+    },
+    {
+      "id": 760215662,
+      "author": "rfcbot",
+      "created_at": "2021-01-14T14:02:19Z",
+      "updated_at": "2021-01-15T01:00:13Z",
+      "body": "Team member @KodrAus has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @KodrAus\n* [x] @dtolnay\n* [x] @m-ou-se\n* [x] @sfackler\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 760556078,
+      "author": "rfcbot",
+      "created_at": "2021-01-15T00:08:16Z",
+      "updated_at": "2021-01-15T00:08:16Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/80959#issuecomment-760215662). :bell:"
+    },
+    {
+      "id": 766465959,
+      "author": "rfcbot",
+      "created_at": "2021-01-25T00:10:41Z",
+      "updated_at": "2021-01-25T00:10:41Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/80959#issuecomment-760215662), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

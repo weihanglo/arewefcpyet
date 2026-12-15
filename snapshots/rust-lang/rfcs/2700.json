@@ -1,0 +1,67 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 2700,
+  "title": "Deprecate stdlib modules dedicated to numeric constants and move those constants to associated consts",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "bstrie",
+  "created_at": "2019-05-13T21:47:28Z",
+  "closed_at": "2020-01-23T20:37:11Z",
+  "labels": [
+    "A-const",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 492003224,
+      "author": "SimonSapin",
+      "created_at": "2019-05-13T22:00:57Z",
+      "updated_at": "2019-05-14T07:37:43Z",
+      "body": "Thanks @bstrie for extensively documenting the intent that we collectively had all along. I don’t expect this to be controversial, but this is what the FCP period is for:\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 492003226,
+      "author": "rfcbot",
+      "created_at": "2019-05-13T22:00:57Z",
+      "updated_at": "2020-01-07T12:09:12Z",
+      "body": "Team member @SimonSapin has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @Kimundi\n* [x] @SimonSapin\n* [x] @alexcrichton\n* [x] @dtolnay\n* [x] @sfackler\n* [x] @withoutboats\n\nConcerns:\n\n* ~~importing~~ resolved by https://github.com/rust-lang/rfcs/pull/2700#issuecomment-571560980\n* ~~more discussion before FCP start~~ resolved by https://github.com/rust-lang/rfcs/pull/2700#issuecomment-496302311\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 492116450,
+      "author": "SimonSapin",
+      "created_at": "2019-05-14T07:40:44Z",
+      "updated_at": "2019-05-14T07:40:44Z",
+      "body": "> I think it's premature to jump to PFCP so quickly when no discussion has been had at all.\n\nI took the links in the motivation section as showing there had been ample discussion elsewhere already. That said, let’s register this as a concern to give more time:\n\n@rfcbot concern more discussion before FCP start"
+    },
+    {
+      "id": 496302311,
+      "author": "SimonSapin",
+      "created_at": "2019-05-27T20:43:08Z",
+      "updated_at": "2019-05-27T20:43:08Z",
+      "body": "Indeed!\n\n@rfcbot resolve more discussion before FCP start\n\nHowever I think that the regression of not being able to import these constants is a valid concern. At least for the math constants, since for example `MAX` without context is arguably not a good idea.\n\n@rfcbot concern importing\n\n@bstrie, What do you think of having the RFC propose adding associated constants now, but only deprecating the other constants after associated items can be imported with `use`?\n\nI couldn’t find an RFC for that, anyone would like to write it? https://internals.rust-lang.org/t/importing-associated-constants/6610 asked for it, and https://rust-lang.github.io/rfcs/0195-associated-items.html#scoping-of-trait-and-impl-items suggests it as a future extension."
+    },
+    {
+      "id": 571560980,
+      "author": "SimonSapin",
+      "created_at": "2020-01-07T12:09:09Z",
+      "updated_at": "2020-01-07T12:09:09Z",
+      "body": "@rfcbot resolve importing"
+    },
+    {
+      "id": 571560995,
+      "author": "rfcbot",
+      "created_at": "2020-01-07T12:09:14Z",
+      "updated_at": "2020-01-07T12:09:14Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/2700#issuecomment-492003226). :bell:"
+    },
+    {
+      "id": 575601783,
+      "author": "rfcbot",
+      "created_at": "2020-01-17T12:10:35Z",
+      "updated_at": "2020-01-17T12:10:35Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/pull/2700#issuecomment-492003226), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

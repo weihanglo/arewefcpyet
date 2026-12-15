@@ -1,0 +1,46 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 50800,
+  "title": "adds Default impl for Instant",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "jonathanstrong",
+  "created_at": "2018-05-16T08:36:12Z",
+  "closed_at": "2018-07-21T18:55:42Z",
+  "labels": [
+    "S-blocked",
+    "T-libs-api",
+    "disposition-close",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 400787987,
+      "author": "SimonSapin",
+      "created_at": "2018-06-27T18:40:51Z",
+      "updated_at": "2018-06-27T18:40:51Z",
+      "body": "The libs team discussed this and consensus was that the given use case would be better served by a field attribute that instructs `#[derive(Default)]` what value to use. The field’s type would not be required to implement `Default` when this attribute is given.\n\n@rfcbot fcp close\n\n@jonathanstrong, would you feel up to writing an RFC to propose this feature?"
+    },
+    {
+      "id": 400787990,
+      "author": "rfcbot",
+      "created_at": "2018-06-27T18:40:51Z",
+      "updated_at": "2018-07-24T11:12:02Z",
+      "body": "Team member @SimonSapin has proposed to close this. The next step is review by the rest of the tagged teams:\n\n* [x] @Kimundi\n* [x] @SimonSapin\n* [x] @alexcrichton\n* [x] @dtolnay\n* [x] @sfackler\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 404250749,
+      "author": "rfcbot",
+      "created_at": "2018-07-11T17:33:29Z",
+      "updated_at": "2018-07-11T17:33:29Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/50800#issuecomment-400787990). :bell:"
+    },
+    {
+      "id": 406811927,
+      "author": "rfcbot",
+      "created_at": "2018-07-21T17:38:09Z",
+      "updated_at": "2018-07-21T17:38:09Z",
+      "body": "The final comment period, with a disposition to **close**, as per the [review above](https://github.com/rust-lang/rust/issues/50800#issuecomment-400787990), is now **complete**."
+    }
+  ]
+}

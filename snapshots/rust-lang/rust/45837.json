@@ -1,0 +1,57 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 45837,
+  "title": "Add read, read_string, and write functions to std::fs",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "SimonSapin",
+  "created_at": "2017-11-07T16:43:24Z",
+  "closed_at": "2017-12-09T00:09:31Z",
+  "labels": [
+    "T-libs-api"
+  ],
+  "comments": [
+    {
+      "id": 345461612,
+      "author": "dtolnay",
+      "created_at": "2017-11-18T18:34:31Z",
+      "updated_at": "2017-11-18T18:34:31Z",
+      "body": "I like this and I agree there is value in providing simple conveniences for the 90% use case where you don't care why reading from a file failed, whether you failed to open the file or failed to read bytes or the bytes weren't UTF-8. This resolves the idea Brian expressed in #34857 -- \"be more aggressive about identifying and adding simple ergonomic improvements.\"\n\nThis is a significant enough new API that I would appreciate a few more eyes.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 345461614,
+      "author": "rfcbot",
+      "created_at": "2017-11-18T18:34:32Z",
+      "updated_at": "2017-12-05T21:43:14Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @BurntSushi\n* [x] @Kimundi\n* [x] @alexcrichton\n* [x] @aturon\n* [x] @dtolnay\n* [x] @sfackler\n\nConcerns:\n\n* ~~naming~~ resolved by https://github.com/rust-lang/rust/issues/45837#issuecomment-349451000\n* write (https://github.com/rust-lang/rust/issues/45837#issuecomment-345477984)\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/dikaiosune/rfcbot-rs/blob/master/RFCBOT.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 345477984,
+      "author": "sfackler",
+      "created_at": "2017-11-18T23:04:06Z",
+      "updated_at": "2017-11-18T23:04:06Z",
+      "body": "@rfcbot concern write\n\nI'm definitely on board with read and read_utf8, but I'm a worried about write due to the ambiguity around how it would behave with respect to file creation and truncation."
+    },
+    {
+      "id": 345716675,
+      "author": "alexcrichton",
+      "created_at": "2017-11-20T14:46:34Z",
+      "updated_at": "2017-11-20T14:46:34Z",
+      "body": "@rfcbot concern naming\n\nI think I understand the rationale for `read_utf8` as a name but I feel like that just gets confusing if you're otherwise used to `Read`-the-trait. This is a case where I feel like consistency may buy us more than being extra explicit."
+    },
+    {
+      "id": 349451000,
+      "author": "alexcrichton",
+      "created_at": "2017-12-05T21:42:21Z",
+      "updated_at": "2017-12-05T21:42:21Z",
+      "body": "@rfcbot resolved naming"
+    },
+    {
+      "id": 349711559,
+      "author": "dtolnay",
+      "created_at": "2017-12-06T17:21:28Z",
+      "updated_at": "2017-12-06T17:21:28Z",
+      "body": "@rfcbot resolved write"
+    }
+  ]
+}

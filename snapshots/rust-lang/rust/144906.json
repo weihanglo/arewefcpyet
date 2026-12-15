@@ -1,0 +1,54 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 144906,
+  "title": "Require approval from t-infra instead of t-release on tier bumps",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "Kobzol",
+  "created_at": "2025-08-04T14:23:28Z",
+  "closed_at": "2025-08-19T18:24:39Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-infra",
+    "T-release",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 3152427049,
+      "author": "Mark-Simulacrum",
+      "created_at": "2025-08-04T21:14:46Z",
+      "updated_at": "2025-08-04T21:14:46Z",
+      "body": "@rfcbot fcp merge\n\nHistorically the release team was on the FCP because early discussions imagined we'd be checking the \"value\" of a target, but I think T-compiler and T-infra are better positioned for this anyway (e.g., pulling statistics on usage, deciding how different individual targets are - and so how much usage of one indicates reason to promote others) and T-release doesn't have a large body of stakeholders in various platforms. T-compiler also has established processes for exploring these questions as part of tier 2 and 3 target proposals.\n\nSo proposing we merge this, happy to see any concerns registered."
+    },
+    {
+      "id": 3152427110,
+      "author": "rfcbot",
+      "created_at": "2025-08-04T21:14:48Z",
+      "updated_at": "2025-08-11T15:30:00Z",
+      "body": "Team member @Mark-Simulacrum has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @BoxyUwU\n* [x] @Dylan-DPC\n* [x] @Kobzol\n* [x] @Mark-Simulacrum\n* [x] @cuviper\n* [ ] @jdno\n* [x] @jieyouxu\n* [x] @marcoieni\n* [x] @pietroalbini\n* [x] @shepmaster\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3152636998,
+      "author": "cuviper",
+      "created_at": "2025-08-04T22:40:27Z",
+      "updated_at": "2025-08-04T22:40:27Z",
+      "body": "@rfcbot reviewed\n\nI don't have a problem with switching release to infra here. However, on a tangent, I wonder why the \"value\" question has been delegated to compiler and not also libs, especially when non-host targets are considered.\n(although I do realized that adding _another_ team to fcps would be hard)"
+    },
+    {
+      "id": 3163244742,
+      "author": "rfcbot",
+      "created_at": "2025-08-07T09:15:15Z",
+      "updated_at": "2025-08-07T09:15:15Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/144906#issuecomment-3152427110). :bell:"
+    },
+    {
+      "id": 3194251607,
+      "author": "rfcbot",
+      "created_at": "2025-08-17T09:16:20Z",
+      "updated_at": "2025-08-17T09:16:20Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/144906#issuecomment-3152427110), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

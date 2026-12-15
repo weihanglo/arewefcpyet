@@ -1,0 +1,74 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 2843,
+  "title": "Add llvm_asm! and deprecate asm!",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "Amanieu",
+  "created_at": "2020-01-04T13:02:21Z",
+  "closed_at": "2020-03-20T07:14:24Z",
+  "labels": [
+    "A-ASM",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 592030268,
+      "author": "nikomatsakis",
+      "created_at": "2020-02-27T15:50:21Z",
+      "updated_at": "2020-02-27T16:17:41Z",
+      "body": "Skimming the comments here, I think I see a few main strains:\n\n* @bstrie is asking questions about our ultimate trajectory -- e.g., do we want a keyword `asm`? \n* The precise name of the new macro (`llvm_asm`, `clang_asm`, etc)\n\nMy personal take on these issues is:\n\n* I think the change is good on its own merits. It signals to people that \"changes are afoot\", but I don't think we're particularly committed (at least, not by this RFC) to anything in particular as regards to what replaces for `llvm_asm`.  In other words, I don't think we need to argue about keywords vs macros and so forth on this RFC. Heck, we could eventually even rename `llvm_asm` back to `asm` if we wanted to.\n* As far as the name goes, I think `llvm_asm` is fine -- `clang_asm` would be fine too, but doesn't seem substantially better. Not worth updating the RFC for, particularly as the macro is meant to eventually go away entirely.\n* In terms of a migration story, I am 👍 on having the \"old assembly\" and \"new assembly\" both available for some period of time.\n\nIt's worth noting that we still haven't \"officially declared\" our intention to replace inline assembly by merging the project group RFC. Nonetheless, I think we can merge this PR. My reasoning is that this change seems fine -- again! -- on its own merits, as it helps to highlight that our current inline assembly syntax is linked to LLVM and (to my mind) also that it is likely to be replaced with something more native. In other words, I'd be fine with this change *even if* we weren't doing a larger effort around inline assembly.\n\nFor these reasons, and in the interest of expediency, I am going to go ahead and move to \n\n@rfcbot fcp merge\n\nBut please do feel free to raise points I overlooked or concerns with my summary above!"
+    },
+    {
+      "id": 592030298,
+      "author": "rfcbot",
+      "created_at": "2020-02-27T15:50:23Z",
+      "updated_at": "2020-02-27T16:53:06Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Zoxc\n* [ ] @cramertj\n* [ ] @eddyb\n* [ ] @estebank\n* [ ] @matthewjasper\n* [ ] @michaelwoerister\n* [ ] @nagisa\n* [x] @nikomatsakis\n* [ ] @oli-obk\n* [ ] @petrochenkov\n* [ ] @pnkfelix\n* [ ] @varkor\n* [ ] @wesleywiser\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 592030666,
+      "author": "nikomatsakis",
+      "created_at": "2020-02-27T15:51:04Z",
+      "updated_at": "2020-02-27T16:17:47Z",
+      "body": "@rfcbot fcp cancel\n\nI see now that this is tagged as T-compiler. I actually don't think that's correct, as inline-assembly is a language feature. (But this is something that @Centril and I were just discussing in the compiler meeting.) "
+    },
+    {
+      "id": 592030685,
+      "author": "rfcbot",
+      "created_at": "2020-02-27T15:51:06Z",
+      "updated_at": "2020-02-27T16:17:52Z",
+      "body": "@nikomatsakis proposal cancelled."
+    },
+    {
+      "id": 592045176,
+      "author": "nikomatsakis",
+      "created_at": "2020-02-27T16:17:57Z",
+      "updated_at": "2020-02-27T16:17:57Z",
+      "body": "Skimming the comments here, I think I see a few main strains:\n\n* @bstrie is asking questions about our ultimate trajectory -- e.g., do we want a keyword `asm`? \n* The precise name of the new macro (`llvm_asm`, `clang_asm`, etc)\n\nMy personal take on these issues is:\n\n* I think the change is good on its own merits. It signals to people that \"changes are afoot\", but I don't think we're particularly committed (at least, not by this RFC) to anything in particular as regards to what replaces for `llvm_asm`.  In other words, I don't think we need to argue about keywords vs macros and so forth on this RFC. Heck, we could eventually even rename `llvm_asm` back to `asm` if we wanted to.\n* As far as the name goes, I think `llvm_asm` is fine -- `clang_asm` would be fine too, but doesn't seem substantially better. Not worth updating the RFC for, particularly as the macro is meant to eventually go away entirely.\n* In terms of a migration story, I am 👍 on having the \"old assembly\" and \"new assembly\" both available for some period of time.\n\nIt's worth noting that we still haven't \"officially declared\" our intention to replace inline assembly by merging the project group RFC. Nonetheless, I think we can merge this PR. My reasoning is that this change seems fine -- again! -- on its own merits, as it helps to highlight that our current inline assembly syntax is linked to LLVM and (to my mind) also that it is likely to be replaced with something more native. In other words, I'd be fine with this change *even if* we weren't doing a larger effort around inline assembly.\n\nFor these reasons, and in the interest of expediency, I am going to go ahead and move to \n\n@rfcbot fcp merge\n\nBut please do feel free to raise points I overlooked or concerns with my summary above!"
+    },
+    {
+      "id": 592062304,
+      "author": "rfcbot",
+      "created_at": "2020-02-27T16:50:54Z",
+      "updated_at": "2020-02-27T20:32:09Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Centril\n* [x] @cramertj\n* [ ] @eddyb\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 592163185,
+      "author": "rfcbot",
+      "created_at": "2020-02-27T20:32:55Z",
+      "updated_at": "2020-02-27T20:32:55Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/2843#issuecomment-592062304). :bell:"
+    },
+    {
+      "id": 596249320,
+      "author": "rfcbot",
+      "created_at": "2020-03-08T20:33:31Z",
+      "updated_at": "2020-03-08T20:33:31Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/pull/2843#issuecomment-592062304), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

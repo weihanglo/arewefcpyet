@@ -1,0 +1,112 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 3668,
+  "title": "Async closures",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "compiler-errors",
+  "created_at": "2024-07-01T21:44:59Z",
+  "closed_at": "2024-08-03T03:53:39Z",
+  "labels": [
+    "A-async-await",
+    "A-closures",
+    "T-lang",
+    "WG-async",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 2201152736,
+      "author": "traviscross",
+      "created_at": "2024-07-01T22:01:19Z",
+      "updated_at": "2024-07-01T22:05:22Z",
+      "body": "@rfcbot fcp merge\n\nThis important work has been a long time coming.  The RFC is well motivated, well written, and well specified.  This solves a real problem, and by solving it, we'll be supporting libraries to innovate in new and interesting ways across the async Rust ecosystem.\n\nBy carefully limiting what is exposed as part of the stable interface, the RFC leaves us future room to maneuver.\n\nThanks to @compiler-errors for putting together this RFC and the currently-experimental implementation.\n"
+    },
+    {
+      "id": 2201153665,
+      "author": "rfcbot",
+      "created_at": "2024-07-01T22:02:08Z",
+      "updated_at": "2024-07-23T22:51:20Z",
+      "body": "Team member @traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @pnkfelix\n* [ ] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nConcerns:\n\n* ~~need-time-to-read~~ resolved by https://github.com/rust-lang/rfcs/pull/3668#issuecomment--2065136768\n* ~~should-it-be-into-future~~ resolved by https://github.com/rust-lang/rfcs/pull/3668#issuecomment--2088224649\n* ~~use-AsyncFn-rather-than-async-Fn~~ resolved by https://github.com/rust-lang/rfcs/pull/3668#issuecomment--2048531759\n* ~~wait-till-july-9~~ resolved by https://github.com/rust-lang/rfcs/pull/3668#issuecomment--2071271654\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2201164115,
+      "author": "traviscross",
+      "created_at": "2024-07-01T22:10:33Z",
+      "updated_at": "2024-07-01T22:10:33Z",
+      "body": "@programmerjake: That's a great point to raise.\n\n@rfcbot concern should-it-be-into-future\n"
+    },
+    {
+      "id": 2201479228,
+      "author": "tmandry",
+      "created_at": "2024-07-02T00:03:27Z",
+      "updated_at": "2024-07-02T00:03:27Z",
+      "body": "I think this RFC is great as-is. Thanks for writing this RFC _and_ the implementation, @compiler-errors!\n\n@rfcbot reviewed\n\n> I think you should use `IntoFuture` instead of `Future` here, since it will allow passing more functions as `impl async Fn(..) -> ..` and will also allow the idea for replacing `Pin` with `!Move` as outlined [here](https://rust-lang.zulipchat.com/#narrow/stream/213817-t-lang/topic/.5Bblog.5D.20ergonomic.20self-referential.20types/near/448271773)\n\nInteresting question. I [replied](https://rust-lang.zulipchat.com/#narrow/stream/213817-t-lang/topic/.5Bblog.5D.20ergonomic.20self-referential.20types/near/448460902) in the thread but so far I do not see a compelling reason to do this. I think the compatibility headaches mentioned above and the general inconvenience of another layer of indirection are good reasons to avoid it."
+    },
+    {
+      "id": 2203722981,
+      "author": "nikomatsakis",
+      "created_at": "2024-07-02T16:13:26Z",
+      "updated_at": "2024-07-02T16:14:52Z",
+      "body": "@rfcbot concern wait-till-july-9\n\nI'm all in on this, but I think this is a big enough feature that I want to have time for some more discussion before we actually start counting down the FCP. I'm lodging this concern for a week, can revisit then."
+    },
+    {
+      "id": 2203724500,
+      "author": "nikomatsakis",
+      "created_at": "2024-07-02T16:13:50Z",
+      "updated_at": "2024-07-02T16:13:50Z",
+      "body": "@rfcbot reviewed\n\n...that said, I know I want to accept this feature in some form. I'm going to check my box and I'll register concerns if I see anything that seems like it has to be changed at the RFC level."
+    },
+    {
+      "id": 2206742647,
+      "author": "traviscross",
+      "created_at": "2024-07-03T16:22:45Z",
+      "updated_at": "2024-07-03T16:22:45Z",
+      "body": "@rfcbot resolve should-it-be-into-future\n\nWe discussed the question in the triage meeting today of what an `F: async Fn()` bound should mean.  Does it mean that the type, when called, returns a type that implements `Future`?  Or should it mean that, when called, it returns a type that implements `IntoFuture`?\n\nWe did feel generally that people should take `IntoFuture` (and `IntoIterator`, etc.) bounds on input arguments to functions.\n\nBut at the same time, we wanted to preserve a kind of equivalence of what `async Fn*` means, that it's what async closures return, and that's also what people can expect in a generic context.\n\nThere were some more things that people wanted to look into here, e.g. with respect to pinning and generators, but it seems likely enough that `Future` is what we want to go with here that, on the basis of the discussion, we can go ahead and resolve the filed concern.\n"
+    },
+    {
+      "id": 2206744280,
+      "author": "joshtriplett",
+      "created_at": "2024-07-03T16:23:46Z",
+      "updated_at": "2024-07-03T16:23:46Z",
+      "body": "@rfcbot concern need-time-to-read\n\nI am *very* excited about this, but like @nikomatsakis I think it'll take some time to review.\n\n(One thing I'm expecting to look for in the RFC: the explanation for whether `async Fn` syntax is an essential part of making this viable and implementable, or a syntactic convenience that is non-essential for this feature if we're comfortable shipping an `AsyncFn` trait that is stable-to-name but not stable-to-implement, like `Fn` currently is.)"
+    },
+    {
+      "id": 2223695642,
+      "author": "nikomatsakis",
+      "created_at": "2024-07-11T19:10:31Z",
+      "updated_at": "2024-07-11T19:10:31Z",
+      "body": "@rfcbot resolve wait-till-july-9\n\nI think there's been a fair bit of feedback, so I don't feel the need to \"pump the brakes\" anymore. I'm still reading and digesting it all though!"
+    },
+    {
+      "id": 2229830528,
+      "author": "joshtriplett",
+      "created_at": "2024-07-16T01:48:00Z",
+      "updated_at": "2024-07-16T01:48:00Z",
+      "body": "I've now gotten a chance to read through the entire RFC.\n\n@rfcbot resolved need-time-to-read\n@rfcbot reviewed\n\nThank you for working on this, @compiler-errors!\n\n---\n\nI appreciate the explanation of why we need `async ||` and why `|| async` does not suffice and cannot be made to suffice. And even in a hypothetical world in which we *did* somehow solve that, `async ||` also has the advantage of being able to write a type signature that includes the future's output type, like an `async fn`: `async |args| -> Type { ... }`. As long as we have `async fn`, it makes sense for us to have `async ||`.\n\nSo, :+1: for adding the `async ||` and `async move ||` closure syntaxes.\n\n---\n\nI also think it makes sense, for now, to avoid stabilizing the methods, associated types, and generic parameters of the `AsyncFn*` traits. We're likely to want some of those eventually, but they're not critical to have immediately. And we can potentially extend RTN syntax to let people name these types, as well, whether or not we expose them directly as associated types.\n\n---\n\nAfter reading through the RFC and thinking about the experience of potential users, I don't think we should introduce the `async FnOnce(Args) -> Ret` syntax (and the analogous syntax for `FnMut` and `Fn`. Instead, I think we should use `AsyncFnOnce(Args) -> Ret` and similar, allowing people to name the trait using that syntax (but *not* the methods or associated types). That syntax is already a syntactic sugar, like the one for the `Fn*` traits, so there are *multiple* ways we can keep that syntax working regardless of what future trait changes we make. If we change the contents of the traits the syntax continues working; if we manage to completely replace the traits with `LendingFn*` instead, we can make the `AsyncFn*` syntax be an alias for that and continue working.\n\n@rfcbot concern use-AsyncFn-rather-than-async-Fn\n\nMy rationale:\n\nThis would be the very first time we've ever introduced something that looks like a \"trait modifier\". In doing so, we'd be spending a certain amount of \"innovation tokens\" for people to start recognizing this syntax and mapping it to the underlying `AsyncFn*` family of traits. But while the proposed `async Fn*(...) -> T` syntax looks like it's an `async` modifier on the `Fn*` traits, it isn't; it's an entirely separate family of traits.\n\nI think this is likely to produce confusion, and I think on balance `async Fn(...) -> T` isn't adding enough *value* above and beyond `AsyncFn(...) -> T` to be worth the special case.\n\nThis would cause problems for people looking this up (e.g. we'd have to add rustdoc notes on `Fn*` traits saying something like \"if you're looking for `async Fn` it's over here on `AsyncFn`\"). But even more importantly, and more difficult to solve, this would give people the impression of an `async` modifier on a trait and how it should behave.\n\nThere are multiple possible uses we might envision for `async Identifier` syntax in the type system, and I think it'd be a problem if this RFC conflicted with such usage or served as a one-off exception.\n\nIn a world in which we used `async Trait` to refer to the async version of `Trait` (which, for the record, I don't think we should do), shipping `async Fn(...) -> T` syntax as specified would imply that `async Trait` is always just a syntactic sugar that maps onto a completely different trait. Which seems like the most *practical* way we'd ever end up with `async Trait`, but it also feels largely unnecessary.\n\nThis syntax would generally conflict with using `async Ident` for anything *else* in the type system.\n\nAnd in a world in which we *don't* use `async Ident` for anything else in the type system, I think `async Fn` seems like a one-off exception that would on balance cause more confusion than help, compared to `AsyncFn`.\n\nI think we should have the syntactic sugar of `AsyncFn*(...) -> T`, as we do with `Fn(...) -> T`, where the `T` for an AsyncFn is the output type of the future (matching `async fn`, because sadly anything else would be confusing at this point)."
+    },
+    {
+      "id": 2246435537,
+      "author": "joshtriplett",
+      "created_at": "2024-07-23T22:51:08Z",
+      "updated_at": "2024-07-23T22:51:08Z",
+      "body": "The concern about the proposed `async Fn` syntax has been captured in the RFC as an unresolved question, together with a note ahead of the first use of that syntax making it clear it's unresolved. Furthermore, @compiler-errors stated that it'd be straightforward to have both syntaxes work on nightly behind the same feature gate, and that any blog posts calling for testing that occur before this question is resolved will not favor one syntax over the other, to avoid creating inertia behind one syntax. On that basis, I'm deferring that question as something that can be settled before stabilization, and resolving the concern:\n\n@rfcbot resolved use-AsyncFn-rather-than-async-Fn"
+    },
+    {
+      "id": 2246435719,
+      "author": "rfcbot",
+      "created_at": "2024-07-23T22:51:22Z",
+      "updated_at": "2024-07-23T22:51:22Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3668#issuecomment--2093813631). :bell:"
+    },
+    {
+      "id": 2266236688,
+      "author": "rfcbot",
+      "created_at": "2024-08-02T22:56:30Z",
+      "updated_at": "2024-08-02T22:56:30Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3668#issuecomment--2093813631), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

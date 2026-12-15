@@ -1,0 +1,45 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 2443,
+  "title": "RFC: Reserve `f(a = b)` in Rust 2018",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "kennytm",
+  "created_at": "2018-05-18T19:13:59Z",
+  "closed_at": "2018-07-02T17:52:10Z",
+  "labels": [
+    "T-lang",
+    "closed",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 397425633,
+      "author": "joshtriplett",
+      "created_at": "2018-06-14T20:20:20Z",
+      "updated_at": "2018-06-14T20:20:20Z",
+      "body": "We discussed this a bit in the lang team meeting. Rough summary of that discussion:\n\n- We're open to seeing a warning lint for this, because it seems extremely unlikely that the user intended to execute `a=b` and then pass `()` to a function. We weren't sure whether this should be a clippy lint or a rustc lint, but we think it makes sense for one or the other of those to add a warn-by-default lint on this.\n- For the same reason as the recent keyword reservation discussions, we think @aturon's statement about not pre-reserving keywords prior to the definition of the feature using those keywords also applies to pre-reserving syntax like this. Based on that, we don't want to pre-reserve this syntax for named arguments; we'd want to see a full RFC for named arguments first and evaluate the proposed syntax as one component of that RFC.\n\nBased on that:\n\n@rfcbot fcp close"
+    },
+    {
+      "id": 397425637,
+      "author": "rfcbot",
+      "created_at": "2018-06-14T20:20:21Z",
+      "updated_at": "2018-06-22T17:50:49Z",
+      "body": "Team member @joshtriplett has proposed to close this. The next step is review by the rest of the tagged teams:\n\n* [x] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [x] @nrc\n* [ ] @pnkfelix\n* [x] @scottmcm\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 399524906,
+      "author": "rfcbot",
+      "created_at": "2018-06-22T17:51:09Z",
+      "updated_at": "2018-06-22T17:51:09Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2443#issuecomment-397425637). :bell:"
+    },
+    {
+      "id": 401883553,
+      "author": "rfcbot",
+      "created_at": "2018-07-02T17:52:09Z",
+      "updated_at": "2018-07-02T17:52:09Z",
+      "body": "The final comment period, with a disposition to **close**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2443#issuecomment-397425637), is now **complete**.\n\nBy the power vested in me by Rust, I hereby close this RFC."
+    }
+  ]
+}

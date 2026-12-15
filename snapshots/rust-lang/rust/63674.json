@@ -1,0 +1,47 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 63674,
+  "title": "syntax: Support modern attribute syntax in the `meta` matcher",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "petrochenkov",
+  "created_at": "2019-08-17T23:17:57Z",
+  "closed_at": "2019-10-01T11:51:16Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 531316692,
+      "author": "Centril",
+      "created_at": "2019-09-13T17:06:24Z",
+      "updated_at": "2019-09-13T17:06:24Z",
+      "body": "This PR provides some cleanup both in the compiler and the language unifying the `meta` and attribute grammars (as in https://github.com/rust-lang/rust/pull/57367) into one form as per the PR description. This makes for an overall more consistent UX using Rust with fewer surprises.\n\nAs crater (which has recently been extended with a lot more crates) is green, and our usual policy (https://github.com/rust-lang/rust/pull/63674#issuecomment-522353095) is to be practical rather than absolutist about breakage, I think that we should:\n\n@rfcbot merge"
+    },
+    {
+      "id": 531317158,
+      "author": "rfcbot",
+      "created_at": "2019-09-13T17:07:51Z",
+      "updated_at": "2019-09-29T22:13:18Z",
+      "body": "Team member @Centril has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Centril\n* [x] @cramertj\n* [x] @eddyb\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 533267086,
+      "author": "rfcbot",
+      "created_at": "2019-09-19T19:06:29Z",
+      "updated_at": "2019-09-19T19:06:29Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/63674#issuecomment-531317158). :bell:"
+    },
+    {
+      "id": 536332881,
+      "author": "rfcbot",
+      "created_at": "2019-09-29T19:24:06Z",
+      "updated_at": "2019-09-29T19:24:06Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/63674#issuecomment-531317158), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

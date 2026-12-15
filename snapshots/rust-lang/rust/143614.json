@@ -1,0 +1,39 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 143614,
+  "title": "take into account the num of processes by ulimit",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "klim-iv",
+  "created_at": "2025-07-07T21:36:02Z",
+  "closed_at": "2025-07-28T08:57:15Z",
+  "labels": [
+    "O-unix",
+    "T-libs",
+    "disposition-close",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 3085057902,
+      "author": "Amanieu",
+      "created_at": "2025-07-17T18:38:18Z",
+      "updated_at": "2025-07-17T18:38:18Z",
+      "body": "We discussed this in the @rust-lang/libs meeting. There are many reasons why thread creation may fail, and fundamentally `available_parallelism` cannot cover all of them. In your particular case you have a rather contrived setup with a process count limit. Rather than trying to support all the ways in which parallelism can be limited, it would be better to instead offer a generic way to limit parallelism, possibly via an environment variable. This could be proposed via an [ACP](https://std-dev-guide.rust-lang.org/development/feature-lifecycle.html).\n\n@rfcbot close"
+    },
+    {
+      "id": 3085057964,
+      "author": "rfcbot",
+      "created_at": "2025-07-17T18:38:20Z",
+      "updated_at": "2025-07-19T17:57:05Z",
+      "body": "Team member @Amanieu has proposed to close this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @cuviper\n* [x] @joshtriplett\n* [ ] @m-ou-se\n* [x] @the8472\n* [ ] @thomcc\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3092484934,
+      "author": "rfcbot",
+      "created_at": "2025-07-19T17:58:21Z",
+      "updated_at": "2025-07-19T17:58:21Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/143614#issuecomment-3085057964). :bell:"
+    }
+  ]
+}

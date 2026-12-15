@@ -1,0 +1,55 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 78068,
+  "title": "consider assignments of union field of ManuallyDrop type safe",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "RalfJung",
+  "created_at": "2020-10-18T11:58:08Z",
+  "closed_at": "2020-12-15T14:22:28Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 716827623,
+      "author": "scottmcm",
+      "created_at": "2020-10-26T21:14:40Z",
+      "updated_at": "2020-10-26T21:14:40Z",
+      "body": "This sounds good to me.\n\nI agree that it _can_ be safe (which is itself a weak _should_), and I don't think it's materially more likely to lead to accidental leaking than other things that have already been made safe.  Notably, if you have `union(u32, ManuallyDrop<String>)`, the safe assignment to the `u32` is already a safe way to leak that String.  And the assignment `some_union.f = some_manually_drop;` is just as leak-inducing as if it were `some_local = some_manually_drop;` -- the \"lint\" about leaking is the `ManuallyDrop::new` call.\n\nAnd the fact that it's wrapped in `ManuallyDrop` means it can never need dropping, so there are no semver worries.\n\nSo while we haven't actually talked about this in a meeting yet, let's see what happens with \n@rfcbot merge\n(I see at least one other lang thumb right now.)"
+    },
+    {
+      "id": 716827630,
+      "author": "rfcbot",
+      "created_at": "2020-10-26T21:14:41Z",
+      "updated_at": "2020-10-27T13:15:23Z",
+      "body": "Team member @scottmcm has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @cramertj\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @pnkfelix\n* [x] @scottmcm\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 717234957,
+      "author": "nikomatsakis",
+      "created_at": "2020-10-27T13:15:16Z",
+      "updated_at": "2020-10-27T13:15:16Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 717235056,
+      "author": "rfcbot",
+      "created_at": "2020-10-27T13:15:24Z",
+      "updated_at": "2020-10-27T13:15:24Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/78068#issuecomment-716827630). :bell:"
+    },
+    {
+      "id": 723090236,
+      "author": "rfcbot",
+      "created_at": "2020-11-06T13:49:18Z",
+      "updated_at": "2020-11-06T13:49:18Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/78068#issuecomment-716827630), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

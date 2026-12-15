@@ -1,0 +1,54 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 81942,
+  "title": "reduce threads spawned by ui-tests",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "the8472",
+  "created_at": "2021-02-09T23:21:32Z",
+  "closed_at": "2021-04-09T18:47:58Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-compiler",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors"
+  ],
+  "comments": [
+    {
+      "id": 790717782,
+      "author": "pnkfelix",
+      "created_at": "2021-03-04T15:51:47Z",
+      "updated_at": "2021-03-04T15:51:47Z",
+      "body": "Discussed at T-compiler triage meeting.\n\nThere is some concern about introducing even more system-specific behavior, and also concern about whether we are making our tests more flaky (vs just exposing existing flakiness).\n\nBut I think I want to try to give merging this a shot. Or rather, I want people to register concrete concerns on the PR thread itself.\n\nSo\n\n@rfcbot fcp merge\n"
+    },
+    {
+      "id": 790717796,
+      "author": "rfcbot",
+      "created_at": "2021-03-04T15:51:48Z",
+      "updated_at": "2021-03-25T14:10:36Z",
+      "body": "Team member @pnkfelix has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @davidtwco\n* [ ] @eddyb\n* [x] @estebank\n* [x] @lcnr\n* [x] @matthewjasper\n* [x] @nagisa\n* [ ] @nikomatsakis\n* [x] @oli-obk\n* [x] @petrochenkov\n* [x] @pnkfelix\n* [x] @varkor\n* [x] @wesleywiser\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 806831968,
+      "author": "rfcbot",
+      "created_at": "2021-03-25T14:15:57Z",
+      "updated_at": "2021-03-25T14:15:57Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/81942#issuecomment-790717796). :bell:"
+    },
+    {
+      "id": 807118609,
+      "author": "nikomatsakis",
+      "created_at": "2021-03-25T17:12:31Z",
+      "updated_at": "2021-03-25T17:12:31Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 813041059,
+      "author": "rfcbot",
+      "created_at": "2021-04-04T14:17:26Z",
+      "updated_at": "2021-04-04T14:17:26Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/81942#issuecomment-790717796), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

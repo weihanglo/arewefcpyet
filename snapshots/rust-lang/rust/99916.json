@@ -1,0 +1,61 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 99916,
+  "title": "Stabilize raw-dylib for non-x86",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "dpaoliello",
+  "created_at": "2022-07-29T18:20:10Z",
+  "closed_at": "2022-09-10T06:55:47Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors"
+  ],
+  "comments": [
+    {
+      "id": 1212863777,
+      "author": "michaelwoerister",
+      "created_at": "2022-08-12T08:30:43Z",
+      "updated_at": "2022-08-12T08:30:43Z",
+      "body": "OK, I think we can start the FCP. @dpaoliello has written an extensive stabilization report at https://github.com/rust-lang/rust/issues/58713#issuecomment-1199827352.\n\nAs the PR description and stabilization report say, this is about stabilizing the raw-dylib feature everywhere except x86 (which means that it *will* be stabilized on x86_64).\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 1212863953,
+      "author": "rfcbot",
+      "created_at": "2022-08-12T08:30:56Z",
+      "updated_at": "2022-08-25T19:32:33Z",
+      "body": "Team member @michaelwoerister has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Aaron1011\n* [x] @cjgillot\n* [x] @davidtwco\n* [x] @eddyb\n* [x] @estebank\n* [x] @lcnr\n* [x] @matthewjasper\n* [x] @michaelwoerister\n* [ ] @nagisa\n* [ ] @nikomatsakis\n* [x] @oli-obk\n* [x] @petrochenkov\n* [x] @pnkfelix\n* [x] @wesleywiser\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1227679367,
+      "author": "pnkfelix",
+      "created_at": "2022-08-25T19:32:18Z",
+      "updated_at": "2022-08-25T19:32:18Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 1227679570,
+      "author": "rfcbot",
+      "created_at": "2022-08-25T19:32:34Z",
+      "updated_at": "2022-08-25T19:32:34Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/99916#issuecomment-1212863953). :bell:"
+    },
+    {
+      "id": 1236401649,
+      "author": "rfcbot",
+      "created_at": "2022-09-04T19:32:53Z",
+      "updated_at": "2022-09-04T19:32:53Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/99916#issuecomment-1212863953), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    },
+    {
+      "id": 1252602333,
+      "author": "wesleywiser",
+      "created_at": "2022-09-20T16:28:13Z",
+      "updated_at": "2022-09-20T16:28:13Z",
+      "body": "The FCP should have also included the Lang Team so let's start an FCP for them now. Apologies for missing that!\n\n@rfcbot fcp merge"
+    }
+  ]
+}

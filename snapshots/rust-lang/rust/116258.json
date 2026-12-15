@@ -1,0 +1,54 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 116258,
+  "title": "Tracking Issue for explicit-endian String::from_utf16",
+  "kind": "issue",
+  "state": "closed",
+  "author": "CAD97",
+  "created_at": "2023-09-29T03:42:12Z",
+  "closed_at": "2026-06-18T12:01:06Z",
+  "labels": [
+    "C-tracking-issue",
+    "S-waiting-on-fcp",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 3155639278,
+      "author": "joshtriplett",
+      "created_at": "2025-08-05T15:15:51Z",
+      "updated_at": "2025-08-05T15:15:51Z",
+      "body": "We discussed this in today's @rust-lang/libs-api meeting.\n\nWe'd like to see these stabilized. We're happy with the current proposed names.\n\n@rfcbot merge\n\nWe do want to see the error improved, either by making the single error message more generic or by adding internal variants for multiple different errors.\n\n@rfcbot concern fix-error-message"
+    },
+    {
+      "id": 3155639428,
+      "author": "rfcbot",
+      "created_at": "2025-08-05T15:15:53Z",
+      "updated_at": "2026-06-02T15:06:46Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [x] @m-ou-se\n\nConcerns:\n\n* ~~fix-error-message~~ resolved by https://github.com/rust-lang/rust/issues/116258#issuecomment-4603771075\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 4603771075,
+      "author": "joshtriplett",
+      "created_at": "2026-06-02T15:06:37Z",
+      "updated_at": "2026-06-02T15:06:37Z",
+      "body": "@rfcbot resolved fix-error-message"
+    },
+    {
+      "id": 4603773007,
+      "author": "rust-rfcbot",
+      "created_at": "2026-06-02T15:06:50Z",
+      "updated_at": "2026-06-02T15:06:50Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/116258#issuecomment-3155639428). :bell:"
+    },
+    {
+      "id": 4692552798,
+      "author": "rust-rfcbot",
+      "created_at": "2026-06-12T15:12:39Z",
+      "updated_at": "2026-06-12T15:12:39Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/116258#issuecomment-3155639428), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 90473,
+  "title": "stabilize format args capture",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "joshtriplett",
+  "created_at": "2021-11-01T15:24:12Z",
+  "closed_at": "2021-11-15T19:14:59Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 956332500,
+      "author": "joshtriplett",
+      "created_at": "2021-11-01T15:28:06Z",
+      "updated_at": "2021-11-01T15:28:06Z",
+      "body": "@rust-lang/lang, shall we stabilize `println!(\"{local_variable}\")` and family, now that we've shipped Rust 2021 with working `panic!(\"{local_variable}\")` support?\n\n@rfcbot merge"
+    },
+    {
+      "id": 956332519,
+      "author": "rfcbot",
+      "created_at": "2021-11-01T15:28:07Z",
+      "updated_at": "2021-11-02T17:50:54Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @cramertj\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @pnkfelix\n* [x] @scottmcm\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 957988233,
+      "author": "nikomatsakis",
+      "created_at": "2021-11-02T17:50:51Z",
+      "updated_at": "2021-11-02T17:50:51Z",
+      "body": "@rfcbot reviewed\n\nJosh pointed out in the lang team meeting that this doesn't need to appear in the rust-lang reference, as it's (conceptually, at least) a library feature, and those docs are updated. Huzzah!"
+    },
+    {
+      "id": 957988288,
+      "author": "rfcbot",
+      "created_at": "2021-11-02T17:50:56Z",
+      "updated_at": "2021-11-02T17:50:56Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/90473#issuecomment-956332519). :bell:"
+    },
+    {
+      "id": 967306943,
+      "author": "rfcbot",
+      "created_at": "2021-11-12T17:55:36Z",
+      "updated_at": "2021-11-12T17:55:36Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/90473#issuecomment-956332519), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 79285,
+  "title": "Stabilize Arc::{increment,decrement}_strong_count",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "yoshuawuyts",
+  "created_at": "2020-11-22T00:15:23Z",
+  "closed_at": "2021-01-31T05:58:25Z",
+  "labels": [
+    "A-rc",
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "needs-fcp"
+  ],
+  "comments": [
+    {
+      "id": 739437473,
+      "author": "dtolnay",
+      "created_at": "2020-12-06T00:50:38Z",
+      "updated_at": "2020-12-06T00:50:38Z",
+      "body": "I am on board with these. #70733 has compelling discussion that this functionality is worth exposing in the standard library, and that these signatures involving `*const T` are the best ones.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 739437474,
+      "author": "rfcbot",
+      "created_at": "2020-12-06T00:50:39Z",
+      "updated_at": "2021-01-20T19:56:47Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @KodrAus\n* [x] @dtolnay\n* [x] @m-ou-se\n* [x] @sfackler\n* [x] @withoutboats\n\nConcerns:\n\n* ~~clone_from_raw instead~~ resolved by https://github.com/rust-lang/rust/pull/79285#issuecomment-763895013\n* ~~naming~~ resolved by https://github.com/rust-lang/rust/pull/79285#issuecomment-748351103\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 740117064,
+      "author": "m-ou-se",
+      "created_at": "2020-12-07T19:03:47Z",
+      "updated_at": "2020-12-07T19:03:47Z",
+      "body": "@rfcbot concern naming\n\nSee <https://github.com/rust-lang/rust/pull/79285#issuecomment-739438411>.\n\nI agree not abbreviating the names would be a bit better. Registering it as a concern so we don't forget."
+    },
+    {
+      "id": 748351103,
+      "author": "m-ou-se",
+      "created_at": "2020-12-18T22:31:22Z",
+      "updated_at": "2020-12-18T22:31:22Z",
+      "body": "@rfcbot resolve naming"
+    },
+    {
+      "id": 748351129,
+      "author": "rfcbot",
+      "created_at": "2020-12-18T22:31:26Z",
+      "updated_at": "2020-12-18T22:31:26Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/79285#issuecomment-739437474). :bell:"
+    },
+    {
+      "id": 751333368,
+      "author": "SimonSapin",
+      "created_at": "2020-12-26T08:04:00Z",
+      "updated_at": "2020-12-26T08:04:00Z",
+      "body": "Sorry I’m so late in the process but I feel this design is flawed.\n\nReasoning in terms of counter manipulation can lead to off-by-one errors, I think it’s better (especially with Rust’s move semantics) to consider a strong reference as a resource whose ownership can be transferred (or even borrowed, with `&Arc<T>`). Like `Box::from_raw`, `Arc::from_raw` takes ownership away from its input pointer such that it shouldn’t be used anymore.\n\nThe motivation discussed in https://github.com/rust-lang/rust/pull/68700#discussion_r396169064 is that unlike `Box`, with `Arc` we can and in some cases want to keep the pointer valid and make a new strong reference out of it instead of \"consuming\" it. Yes using `Arc::clone` + `mem::forget` is a clunky and confusing way to do this, but I feel that `Arc::increment_strong_count` is also unsafely patching things up at a lower level than necessary.\n\nI don’t see a legitimate use of `increment_strong_count` that is not paired together with `Arc::from_raw`. Is there one? If not I feel that we’d be better off *not* exposing direct counter manipulation and instead add a variation of `from_raw` with the semantics desired here in terms of strong reference ownership.\n\n```rust\nimpl<T: ?Sized> Arc<T> {\n    pub unsafe fn clone_from_raw(ptr: *const T) -> Arc<T> {…}\n}\n```\n\n(As to `decrement_strong_count`, it looks like it was mostly added for symmetry?)\n\nThis might not work, but:\n\n@rfcbot concern clone_from_raw instead"
+    },
+    {
+      "id": 751838424,
+      "author": "m-ou-se",
+      "created_at": "2020-12-28T19:32:12Z",
+      "updated_at": "2020-12-28T19:32:12Z",
+      "body": "@SimonSapin I think you have to be on rfcbot's list to add concerns.\n\n@rfcbot concern clone_from_raw instead\n\nhttps://github.com/rust-lang/rust/pull/79285#issuecomment-751333368\n"
+    },
+    {
+      "id": 763895013,
+      "author": "m-ou-se",
+      "created_at": "2021-01-20T19:56:44Z",
+      "updated_at": "2021-01-20T19:56:44Z",
+      "body": "@rfcbot resolve clone_from_raw instead"
+    },
+    {
+      "id": 763895049,
+      "author": "rfcbot",
+      "created_at": "2021-01-20T19:56:49Z",
+      "updated_at": "2021-01-20T19:56:49Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/79285#issuecomment-739437474). :bell:"
+    },
+    {
+      "id": 770272298,
+      "author": "rfcbot",
+      "created_at": "2021-01-30T19:59:28Z",
+      "updated_at": "2021-01-30T19:59:28Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/79285#issuecomment-739437474), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

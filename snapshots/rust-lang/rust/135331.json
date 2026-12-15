@@ -1,0 +1,90 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 135331,
+  "title": "Reject relaxed bounds inside associated type bounds (ATB)",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "fmease",
+  "created_at": "2025-01-10T12:21:32Z",
+  "closed_at": "2025-08-11T12:14:45Z",
+  "labels": [
+    "I-lang-radar",
+    "S-waiting-on-bors",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "needs-fcp"
+  ],
+  "comments": [
+    {
+      "id": 3089272667,
+      "author": "lcnr",
+      "created_at": "2025-07-18T12:07:58Z",
+      "updated_at": "2025-07-18T12:07:58Z",
+      "body": "@rfcbot fcp merge"
+    },
+    {
+      "id": 3089272811,
+      "author": "rfcbot",
+      "created_at": "2025-07-18T12:08:00Z",
+      "updated_at": "2025-07-28T13:30:03Z",
+      "body": "Team member @lcnr has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @BoxyUwU\n* [ ] @compiler-errors\n* [x] @jackh726\n* [x] @lcnr\n* [ ] @nikomatsakis\n* [x] @oli-obk\n* [ ] @spastorino\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3127432559,
+      "author": "lcnr",
+      "created_at": "2025-07-28T14:13:12Z",
+      "updated_at": "2025-07-28T14:13:12Z",
+      "body": "@rfcbot fcp cancel"
+    },
+    {
+      "id": 3127432873,
+      "author": "rfcbot",
+      "created_at": "2025-07-28T14:13:17Z",
+      "updated_at": "2025-07-28T14:13:17Z",
+      "body": "@lcnr proposal cancelled."
+    },
+    {
+      "id": 3127442776,
+      "author": "traviscross",
+      "created_at": "2025-07-28T14:15:33Z",
+      "updated_at": "2025-07-28T14:15:33Z",
+      "body": "@rust-lang/lang: This is about rejecting code like this:\n\n```rust\nfn f<T>() where T: Trait<Ty: ?Sized> {}\ntrait Trait { type Ty; }\n```\n\nWe already reject this:\n\n```rust\nfn f<T>() where T: Trait, T::Ty: ?Sized {} //~ ERROR\ntrait Trait { type Ty; }\n```\n\nThe crater run is apparently clean.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 3127442962,
+      "author": "rfcbot",
+      "created_at": "2025-07-28T14:15:36Z",
+      "updated_at": "2025-07-30T15:05:23Z",
+      "body": "Team member @traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3134594486,
+      "author": "tmandry",
+      "created_at": "2025-07-30T01:38:52Z",
+      "updated_at": "2025-07-30T01:38:52Z",
+      "body": "I'd feel more comfortable if we had a more recent crater run than 6 months. I think it is unlikely that that would surface anything to block this PR, maybe prompt some more PRs to existing projects. I would especially want to know if it hits anything on crates.io with deps. We can do that asynchronously with getting this landed, so\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 3136756817,
+      "author": "nikomatsakis",
+      "created_at": "2025-07-30T15:05:16Z",
+      "updated_at": "2025-07-30T15:05:16Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 3136757308,
+      "author": "rfcbot",
+      "created_at": "2025-07-30T15:05:25Z",
+      "updated_at": "2025-07-30T15:05:25Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/135331#issuecomment-3127442962). :bell:"
+    },
+    {
+      "id": 3171483056,
+      "author": "rfcbot",
+      "created_at": "2025-08-09T15:08:06Z",
+      "updated_at": "2025-08-09T15:08:06Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/135331#issuecomment-3127442962), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

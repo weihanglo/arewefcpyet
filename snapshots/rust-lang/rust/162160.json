@@ -1,0 +1,72 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 162160,
+  "title": "Turn aligned-in-packed error into lint",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "RalfJung",
+  "created_at": "2026-09-01T21:16:31Z",
+  "closed_at": "2026-09-14T16:28:38Z",
+  "labels": [
+    "I-lang-radar",
+    "S-waiting-on-bors",
+    "T-compiler",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "missed-reference-pr",
+    "needs-reference-pr",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 5511888045,
+      "author": "traviscross",
+      "created_at": "2026-09-02T15:18:24Z",
+      "updated_at": "2026-09-02T15:18:24Z",
+      "body": "Makes sense to me.  I propose to adopt your recommended answers to the questions you raised.  Thanks @RalfJung.\n\n@rfcbot fcp merge lang\n"
+    },
+    {
+      "id": 5511888976,
+      "author": "rust-rfcbot",
+      "created_at": "2026-09-02T15:18:29Z",
+      "updated_at": "2026-09-02T15:20:41Z",
+      "body": "@traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 5511897651,
+      "author": "nikomatsakis",
+      "created_at": "2026-09-02T15:19:05Z",
+      "updated_at": "2026-09-02T15:19:05Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 5511913540,
+      "author": "rust-rfcbot",
+      "created_at": "2026-09-02T15:20:12Z",
+      "updated_at": "2026-09-02T15:20:12Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/162160#issuecomment-5511888976). :bell:"
+    },
+    {
+      "id": 5511919330,
+      "author": "tmandry",
+      "created_at": "2026-09-02T15:20:37Z",
+      "updated_at": "2026-09-02T15:20:37Z",
+      "body": "@rfcbot reviewed\n\nI had to think about it, but I agree with not linting on `#[repr(Rust)]` types. Scott brought up the great point that including a `u32` in your type also modifies the alignment and we won't lint in that case. Also, if you're relying on the alignment in your unsafe code you should really start from a reference, and you can't get that from a field in a `#[repr(packed)]` struct.\n\nFor deny-by-default, it's a reasonable choice since this misbehaves on a Tier 1 platform."
+    },
+    {
+      "id": 5512122046,
+      "author": "scottmcm",
+      "created_at": "2026-09-02T15:34:53Z",
+      "updated_at": "2026-09-02T15:34:53Z",
+      "body": "Given that if it's generic or if you get the alignment via, say, `[u16; 0]` instead of `align(2)` then we wouldn't lint about it, I agree that treating this like \"this is of course what it should do but MSVC is weird\" sounds good.\n\n@rfcbot reviewed "
+    },
+    {
+      "id": 5646784074,
+      "author": "rust-rfcbot",
+      "created_at": "2026-09-12T15:20:39Z",
+      "updated_at": "2026-09-12T15:20:39Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/162160#issuecomment-5511888976), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

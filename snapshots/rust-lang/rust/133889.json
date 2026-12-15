@@ -1,0 +1,71 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 133889,
+  "title": "Consider fields to be inhabited if they are unstable",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "compiler-errors",
+  "created_at": "2024-12-05T04:04:19Z",
+  "closed_at": "2025-03-20T17:40:42Z",
+  "labels": [
+    "I-lang-easy-decision",
+    "S-waiting-on-bors",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "perf-regression",
+    "perf-regression-triaged"
+  ],
+  "comments": [
+    {
+      "id": 2578110191,
+      "author": "traviscross",
+      "created_at": "2025-01-08T16:31:26Z",
+      "updated_at": "2025-01-08T16:31:26Z",
+      "body": "@rfcbot fcp merge\n"
+    },
+    {
+      "id": 2578110639,
+      "author": "rfcbot",
+      "created_at": "2025-01-08T16:31:38Z",
+      "updated_at": "2025-01-08T16:33:33Z",
+      "body": "Team member @traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @joshtriplett\n* [ ] @nikomatsakis\n* [x] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2578111508,
+      "author": "tmandry",
+      "created_at": "2025-01-08T16:32:04Z",
+      "updated_at": "2025-01-08T16:32:04Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 2578112851,
+      "author": "scottmcm",
+      "created_at": "2025-01-08T16:32:42Z",
+      "updated_at": "2025-01-08T16:32:42Z",
+      "body": "Makes me wish for a better way of doing things like this than `allow_internal_unstable`, but\n@rfcbot reviewed"
+    },
+    {
+      "id": 2578114577,
+      "author": "rfcbot",
+      "created_at": "2025-01-08T16:33:35Z",
+      "updated_at": "2025-01-08T16:33:35Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/133889#issuecomment--1716856657). :bell:"
+    },
+    {
+      "id": 2578115195,
+      "author": "nikomatsakis",
+      "created_at": "2025-01-08T16:33:54Z",
+      "updated_at": "2025-01-08T16:33:54Z",
+      "body": "@rfcbot reviewed\n\nSome thoughts that I said aloud in the lang team meeting but might as well state out loud:\n\n* This PR seems correct in isolation. I think the \"spirit\" of our rules is that inhabitedness is something you can't rely on unless it's in a semver-committed part of your interface.\n* It does highlight an interesting gap that we don't have a way for `Pin` (or other types...like `Arc`...) to declare that they are \"uninhabited if their type argument is uninhabited\". But that's a separate thing."
+    },
+    {
+      "id": 2599778704,
+      "author": "rfcbot",
+      "created_at": "2025-01-18T16:33:57Z",
+      "updated_at": "2025-01-18T16:33:57Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/133889#issuecomment--1716856657), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

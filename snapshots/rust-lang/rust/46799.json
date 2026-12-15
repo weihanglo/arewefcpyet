@@ -1,0 +1,50 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 46799,
+  "title": "Fix windows home dir implementation",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "Diggsey",
+  "created_at": "2017-12-18T01:58:52Z",
+  "closed_at": "2018-01-29T07:06:01Z",
+  "labels": [
+    "T-libs-api"
+  ],
+  "comments": [
+    {
+      "id": 352318102,
+      "author": "dtolnay",
+      "created_at": "2017-12-18T03:38:48Z",
+      "updated_at": "2017-12-18T03:38:48Z",
+      "body": "@rust-lang/libs Check out the linked issue, especially https://github.com/rust-lang/rust/issues/28940#issuecomment-147285575 and https://github.com/rust-lang/rust/issues/28940#issuecomment-286546676. I believe this is going to hinge on whether fixing the incorrect behavior of `home_dir` is an acceptable level of breakage, or whether we need to come up with a fun new name under which to expose the correct behavior.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 352318105,
+      "author": "rfcbot",
+      "created_at": "2017-12-18T03:38:48Z",
+      "updated_at": "2018-01-04T18:52:01Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [ ] @BurntSushi\n* [ ] @Kimundi\n* [ ] @alexcrichton\n* [ ] @aturon\n* [x] @dtolnay\n* [ ] @sfackler\n\nConcerns:\n\n* cargo-rustup-breakage (https://github.com/rust-lang/rust/issues/46799#issuecomment-352450398)\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/RFCBOT.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 352450398,
+      "author": "alexcrichton",
+      "created_at": "2017-12-18T15:03:06Z",
+      "updated_at": "2017-12-18T15:03:06Z",
+      "body": "@rfcbot concern cargo-rustup-breakage\n\n(see previous comment)"
+    },
+    {
+      "id": 361156935,
+      "author": "dtolnay",
+      "created_at": "2018-01-29T07:05:17Z",
+      "updated_at": "2018-01-29T07:05:17Z",
+      "body": "@rfcbot fcp cancel\n\nEchoing https://github.com/rust-lang/rust/pull/46799#issuecomment-356428813 -- breaking a stable API this way is not going to work even if the current behavior is allegedly never what someone should want. Let's work on figuring out a better API in an external crate. The `home` crate (which currently implements `home_dir()` on Windows *not* the way this PR does, because it considers [%USERPROFILE%](https://github.com/brson/home/blob/c6432703f9a0f0a10d71d0962866186c8af7eedf/src/lib.rs#L82)) would be a good place to try to get this right, and less disruptive than iterating on this in the standard library.\n\nAs a first step I would recommend cataloguing as many use cases as possible among the crates that currently call `home::home_dir` or `env::home_dir`. From those we can see if there is a pattern of why they need to know the home dir. Are they trying to figure out where to save a downloaded file? Are they writing a dotfile? Are they implementing a cache? All of those are more cross-platform concepts than the concept of a \"home dir\" so it may make sense to serve such use cases individually, in line with what the `home` crate is already doing with `cargo_home` and `rustup_home`."
+    },
+    {
+      "id": 361156936,
+      "author": "rfcbot",
+      "created_at": "2018-01-29T07:05:18Z",
+      "updated_at": "2018-01-29T07:05:18Z",
+      "body": "@dtolnay proposal cancelled."
+    }
+  ]
+}

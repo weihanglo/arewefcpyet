@@ -1,0 +1,37 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 48989,
+  "title": "Make signature of Path::strip_prefix accept non-references",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "ExpHP",
+  "created_at": "2018-03-13T19:02:17Z",
+  "closed_at": "2018-04-24T03:31:13Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-libs-api"
+  ],
+  "comments": [
+    {
+      "id": 373958403,
+      "author": "dtolnay",
+      "created_at": "2018-03-17T22:45:10Z",
+      "updated_at": "2018-03-17T22:45:10Z",
+      "body": "I would be on board with attempting to land this. The original signature is indeed strange, and the way `strip_prefix` is typically used I would expect nothing to break.\n\n```diff\n  impl Path {\n-     pub fn strip_prefix<'a, P: ?Sized>(&'a self, base: &'a P) -> Result<&'a Path, StripPrefixError>\n+     pub fn strip_prefix<P>(&self, base: P) -> Result<&Path, StripPrefixError>\n          where P: AsRef<Path>;\n  }\n```\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 373958405,
+      "author": "rfcbot",
+      "created_at": "2018-03-17T22:45:10Z",
+      "updated_at": "2018-03-18T15:40:17Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @Kimundi\n* [x] @SimonSapin\n* [x] @alexcrichton\n* [ ] @aturon\n* [x] @dtolnay\n* [x] @sfackler\n* [ ] @withoutboats\n\nConcerns:\n\n* crater (https://github.com/rust-lang/rust/issues/48989#issuecomment-373958935)\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 373958935,
+      "author": "SimonSapin",
+      "created_at": "2018-03-17T22:55:33Z",
+      "updated_at": "2018-03-17T22:55:33Z",
+      "body": "@rfcbot concern crater"
+    }
+  ]
+}

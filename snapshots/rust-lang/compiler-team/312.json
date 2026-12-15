@@ -1,0 +1,45 @@
+{
+  "repo": "rust-lang/compiler-team",
+  "number": 312,
+  "title": "RISC-V Linux Tier 2 Host support",
+  "kind": "issue",
+  "state": "closed",
+  "author": "tblah",
+  "created_at": "2020-06-17T15:20:44Z",
+  "closed_at": "2020-07-09T12:35:34Z",
+  "labels": [
+    "T-compiler",
+    "major-change",
+    "major-change-accepted"
+  ],
+  "comments": [
+    {
+      "id": 645467304,
+      "author": "nikomatsakis",
+      "created_at": "2020-06-17T16:05:54Z",
+      "updated_at": "2020-06-17T16:05:54Z",
+      "body": "OK, I'm not sure the best way to make approvals for Tier 2, but I propose that we go with FCP for now. To that end, I would like to propose to @rust-lang/compiler that we elevate RISC-V Linux to Tier 2 support. This would mean that we would check that it continues to build and that we can build it not only in cross-compiling mode but also on a RISC-V system, self-hosted.\n\nThe @rust-lang/infra team already [gave their assent](https://github.com/rust-lang/rust/pull/72973#issuecomment-645434400) here. We have a [proposed notification group](https://github.com/rust-lang/team/pull/362) of folks that would help with maintenance. \n\nMoving to Tier 2 is certainly not irreversible, but it will mean that we distribute binaries with rustup, so withdrawing support would be quite noticeable. The main risk I see is that if we start getting more RISC-V specific bug reports, it will be hard for us to reproduce: but we're not committed to support at this tier, and the notification group should help with resolving such issues.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 645467720,
+      "author": "rfcbot",
+      "created_at": "2020-06-17T16:06:42Z",
+      "updated_at": "2020-06-28T21:12:05Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @eddyb\n* [ ] @estebank\n* [x] @matthewjasper\n* [x] @nagisa\n* [x] @nikomatsakis\n* [x] @oli-obk\n* [x] @petrochenkov\n* [ ] @pnkfelix\n* [x] @varkor\n* [x] @wesleywiser\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 650823488,
+      "author": "rfcbot",
+      "created_at": "2020-06-28T21:21:24Z",
+      "updated_at": "2020-06-28T21:21:24Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/compiler-team/issues/312#issuecomment-645467720). :bell:\n\n*psst @nikomatsakis, I wasn't able to add the `final-comment-period` label, please do so.*"
+    },
+    {
+      "id": 655764729,
+      "author": "rfcbot",
+      "created_at": "2020-07-08T21:22:12Z",
+      "updated_at": "2020-07-08T21:22:12Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/compiler-team/issues/312#issuecomment-645467720), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon.\n\n*psst @nikomatsakis, I wasn't able to add the `finished-final-comment-period` label, please do so.*"
+    }
+  ]
+}

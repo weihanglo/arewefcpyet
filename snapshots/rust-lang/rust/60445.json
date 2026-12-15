@@ -1,0 +1,49 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 60445,
+  "title": "stabilize core parts of MaybeUninit",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "RalfJung",
+  "created_at": "2019-05-01T18:03:31Z",
+  "closed_at": "2019-05-20T18:07:36Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-lang",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 488626308,
+      "author": "Centril",
+      "created_at": "2019-05-02T10:37:57Z",
+      "updated_at": "2019-05-02T10:37:57Z",
+      "body": "# Stabilization proposal\n\nI propose that we stabilize the following API:\n\n```rust\n#[derive(Copy)]\npub union MaybeUninit<T> {\n    uninit: (),\n    value: ManuallyDrop<T>,\n}\n\nimpl<T: Copy> Clone for MaybeUninit<T> { ... }\n\nimpl<T> MaybeUninit<T> {\n    pub const fn new(val: T) -> MaybeUninit<T> { ... }\n\n    pub const fn uninit() -> MaybeUninit<T> { ... }\n\n    pub fn zeroed() -> MaybeUninit<T> { ... }\n\n    pub fn as_ptr(&self) -> *const T { ... }\n\n    pub fn as_mut_ptr(&mut self) -> *mut T { ... }\n\n    pub unsafe fn assume_init(self) -> T { ... }\n}\n```\n\nThe proposed interface is minimal yet still useful as noted in the PR description:\n> This type is currently primarily useful when dealing with partially initialized arrays. In libstd, it is used e.g. in `BTreeMap` (with some unstable APIs that however can all be replaced, less ergonomically, by stable ones). What we stabilize should also be enough for `SmallVec` (Cc @bluss).\n\nAs the description notes, the API has also been tested inside the standard library and elsewhere.\n\nThe name of the type, `MaybeUninit`, has already gone through the FCP process and the other parts have been extensively bikeshedded.  As such, I believe we are ready to commit to this today with more to come eventually.\n\nThe documentation for `MaybeUninit<T>` is already thorough, with more documentation being added in this PR.\n\nA further note: https://github.com/rust-lang/rfcs/pull/2582 has not been accepted yet and therefore we leave in place a warning in the documentation for anyone that tries to rely on those semantics with current surface syntax. Or as the PR description notes:\n> Making this useful for structs requires rust-lang/rfcs#2582 or a commitment that references to uninitialized data are not insta-UB.\n\nAs for the deprecation of `mem::uninitialized`, I propose that we schedule to deprecate `uninitialized` in 1.38. The function is widely used, but 3 months on stable should still be ample time to allow people to migrate.\n\nWith all that said:\n\n@rfcbot merge\n\n"
+    },
+    {
+      "id": 488626310,
+      "author": "rfcbot",
+      "created_at": "2019-05-02T10:37:58Z",
+      "updated_at": "2019-05-10T05:28:26Z",
+      "body": "Team member @Centril has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @Centril\n* [x] @Kimundi\n* [x] @SimonSapin\n* [x] @alexcrichton\n* [x] @aturon\n* [x] @cramertj\n* [x] @dtolnay\n* [x] @eddyb\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n* [x] @sfackler\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 491104799,
+      "author": "rfcbot",
+      "created_at": "2019-05-09T23:42:39Z",
+      "updated_at": "2019-05-09T23:42:39Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/60445#issuecomment-488626310). :bell:"
+    },
+    {
+      "id": 493802737,
+      "author": "rfcbot",
+      "created_at": "2019-05-19T23:49:44Z",
+      "updated_at": "2019-05-19T23:49:44Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/60445#issuecomment-488626310), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

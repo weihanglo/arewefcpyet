@@ -1,0 +1,83 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 124661,
+  "title": "Turn remaining non-structural-const-in-pattern lints into hard errors",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "RalfJung",
+  "created_at": "2024-05-03T13:52:53Z",
+  "closed_at": "2024-05-26T10:01:08Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 2110800918,
+      "author": "pnkfelix",
+      "created_at": "2024-05-14T17:52:11Z",
+      "updated_at": "2024-05-14T17:52:11Z",
+      "body": "@rustbot label: -T-compiler\n\n@rfcbot fcp merge\n\n(I'm just preemptively firing up a T-lang FCP to approve this change.)"
+    },
+    {
+      "id": 2110800962,
+      "author": "rfcbot",
+      "created_at": "2024-05-14T17:52:13Z",
+      "updated_at": "2024-05-14T17:53:22Z",
+      "body": "<details><summary> This was a mistake</summary>\nTeam member @pnkfelix has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Aaron1011\n* [ ] @cjgillot\n* [ ] @compiler-errors\n* [ ] @davidtwco\n* [ ] @eddyb\n* [ ] @estebank\n* [ ] @jackh726\n* [ ] @joshtriplett\n* [ ] @lcnr\n* [ ] @matthewjasper\n* [ ] @michaelwoerister\n* [ ] @nagisa\n* [ ] @nikomatsakis\n* [ ] @oli-obk\n* [ ] @petrochenkov\n* [x] @pnkfelix\n* [ ] @scottmcm\n* [ ] @tmandry\n* [ ] @wesleywiser\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me.\n\n</details>"
+    },
+    {
+      "id": 2110801956,
+      "author": "pnkfelix",
+      "created_at": "2024-05-14T17:52:52Z",
+      "updated_at": "2024-05-14T17:52:52Z",
+      "body": "Oh noes, it doesn't sequence the commands to remove the label before firing off the rfcbot command!\n\n@rfcbot cancel"
+    },
+    {
+      "id": 2110802010,
+      "author": "rfcbot",
+      "created_at": "2024-05-14T17:52:54Z",
+      "updated_at": "2024-05-14T17:52:54Z",
+      "body": "@pnkfelix proposal cancelled."
+    },
+    {
+      "id": 2110803948,
+      "author": "pnkfelix",
+      "created_at": "2024-05-14T17:53:54Z",
+      "updated_at": "2024-05-14T17:53:54Z",
+      "body": "@rfcbot fcp merge\n\n(I'm just preemptively firing up a T-lang FCP to approve this change.)"
+    },
+    {
+      "id": 2110804001,
+      "author": "rfcbot",
+      "created_at": "2024-05-14T17:53:57Z",
+      "updated_at": "2024-05-15T15:18:24Z",
+      "body": "Team member @pnkfelix has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n* [ ] @tmandry\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2112472654,
+      "author": "nikomatsakis",
+      "created_at": "2024-05-15T13:08:32Z",
+      "updated_at": "2024-05-15T13:08:32Z",
+      "body": "@rfcbot reviewed\n\nOn Tue, May 14, 2024, at 1:54 PM, Rust RFC bot wrote:\n> \n> \n> Team member @pnkfelix <https://github.com/pnkfelix> has proposed to merge this. The next step is review by the rest of the tagged team members:\n> \n>  • @joshtriplett <https://github.com/joshtriplett>\n>  • @nikomatsakis <https://github.com/nikomatsakis>\n>  • @pnkfelix <https://github.com/pnkfelix>\n>  • @scottmcm <https://github.com/scottmcm>\n>  • @tmandry <https://github.com/tmandry>\n> No concerns currently listed.\n> \n> Once a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n> \n> \n> cc @rust-lang/lang-advisors <https://github.com/orgs/rust-lang/teams/lang-advisors>: FCP proposed for lang, please feel free to register concerns.\n> See this document <https://github.com/rust-lang/rfcbot-rs/blob/master/README.md> for info about what commands tagged team members can give me.\n> \n> \n> —\n> Reply to this email directly, view it on GitHub <https://github.com/rust-lang/rust/pull/124661#issuecomment-2110804001>, or unsubscribe <https://github.com/notifications/unsubscribe-auth/AABF4ZXIYZS3B6MPDUODVBLZCJFUZAVCNFSM6AAAAABHFSCSYGVHI2DSMVQWIX3LMV43OSLTON2WKQ3PNVWWK3TUHMZDCMJQHAYDIMBQGE>.\n> You are receiving this because you were mentioned.Message ID: ***@***.***>\n> "
+    },
+    {
+      "id": 2112877613,
+      "author": "rfcbot",
+      "created_at": "2024-05-15T15:36:21Z",
+      "updated_at": "2024-05-15T15:36:21Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/124661#issuecomment-2110804001). :bell:"
+    },
+    {
+      "id": 2131312695,
+      "author": "rfcbot",
+      "created_at": "2024-05-25T15:43:45Z",
+      "updated_at": "2024-05-25T15:43:45Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/124661#issuecomment-2110804001), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

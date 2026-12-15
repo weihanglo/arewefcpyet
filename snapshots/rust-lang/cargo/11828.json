@@ -1,0 +1,38 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 11828,
+  "title": "clippy: warn `disallowed_methods` for `std::env::var` and friends ",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "weihanglo",
+  "created_at": "2023-03-10T12:44:19Z",
+  "closed_at": "2023-03-17T19:24:57Z",
+  "labels": [
+    "A-build-scripts",
+    "A-cli",
+    "A-configuration",
+    "A-console-output",
+    "A-dependency-resolution",
+    "A-rebuild-detection",
+    "A-unstable",
+    "Command-fix",
+    "S-waiting-on-bors",
+    "T-cargo"
+  ],
+  "comments": [
+    {
+      "id": 1464119793,
+      "author": "weihanglo",
+      "created_at": "2023-03-10T17:16:41Z",
+      "updated_at": "2023-03-10T17:16:41Z",
+      "body": "Before starting the scrutiny of all environment variable access. Let's see if we agree on this:\n\n@rfcbot poll T-cargo \"Should we leverage `clippy::disallowed_methods` in our codebase?\"\n\n\n"
+    },
+    {
+      "id": 1464119818,
+      "author": "rfcbot",
+      "created_at": "2023-03-10T17:16:42Z",
+      "updated_at": "2023-03-16T12:13:59Z",
+      "body": "Team member @weihanglo has asked teams: T-cargo, for consensus on: \n > \"Should we leverage `clippy::disallowed_methods` in our codebase?\"\n\n* [ ] @Eh2406\n* [x] @Muscraft\n* [ ] @arlosi\n* [x] @ehuss\n* [x] @epage\n* [ ] @joshtriplett\n* [x] @weihanglo\n"
+    }
+  ]
+}

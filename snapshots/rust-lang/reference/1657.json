@@ -1,0 +1,143 @@
+{
+  "repo": "rust-lang/reference",
+  "number": 1657,
+  "title": "distinct 'static' items never overlap",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "RalfJung",
+  "created_at": "2024-10-20T08:31:16Z",
+  "closed_at": "2025-01-25T22:01:46Z",
+  "labels": [
+    "T-lang",
+    "T-opsem",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 2424756483,
+      "author": "RalfJung",
+      "created_at": "2024-10-20T09:19:15Z",
+      "updated_at": "2024-10-20T09:19:15Z",
+      "body": "@rfcbot merge\nsince so far it seems like we haven't actually documented \"different statics are disjoint\".\nCc @rust-lang/lang "
+    },
+    {
+      "id": 2424756490,
+      "author": "rfcbot",
+      "created_at": "2024-10-20T09:19:17Z",
+      "updated_at": "2024-11-06T13:23:16Z",
+      "body": "Team member @RalfJung has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @CAD97\n* [x] @JakobDegen\n* [x] @RalfJung\n* [x] @digama0\n* [x] @saethlin\n\nConcerns:\n\n* ~~clarify-optimization-of-consts~~ resolved by https://github.com/rust-lang/reference/pull/1657#issuecomment--1835224703\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2424771366,
+      "author": "JakobDegen",
+      "created_at": "2024-10-20T09:33:01Z",
+      "updated_at": "2024-10-20T09:33:01Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 2424840656,
+      "author": "saethlin",
+      "created_at": "2024-10-20T10:56:57Z",
+      "updated_at": "2024-10-20T10:56:57Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 2424840710,
+      "author": "rfcbot",
+      "created_at": "2024-10-20T10:57:09Z",
+      "updated_at": "2024-10-20T10:57:09Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/reference/pull/1657#issuecomment--1870210806). :bell:\n\n*psst @RalfJung, I wasn't able to add the `final-comment-period` label, please do so.*"
+    },
+    {
+      "id": 2424959577,
+      "author": "digama0",
+      "created_at": "2024-10-20T13:23:28Z",
+      "updated_at": "2024-10-20T13:23:28Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 2425017213,
+      "author": "CAD97",
+      "created_at": "2024-10-20T14:36:08Z",
+      "updated_at": "2024-10-20T14:36:08Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 2435271616,
+      "author": "saethlin",
+      "created_at": "2024-10-24T13:16:13Z",
+      "updated_at": "2024-10-24T13:16:13Z",
+      "body": "@rfcbot concern clarify-optimization-of-consts\n\nI think the proposed text and the previous text have the same meaning, which is unfortunate because I think that we'd already specified that consts are not merged into statics. But given the participation on this PR, and its title which seems to be about overlap of statics, and the fact that I think rustc currently does not implement what is documented here, I would like the implications for consts to be spelled out clearly."
+    },
+    {
+      "id": 2458866253,
+      "author": "RalfJung",
+      "created_at": "2024-11-06T07:09:36Z",
+      "updated_at": "2024-11-06T07:09:36Z",
+      "body": "> @rustbot resolve clarify-optimization-of-consts\n\nThat was the wrong bot. :)\n\nLet's see if I can also do this...\n\n@rfcbot resolve clarify-optimization-of-consts"
+    },
+    {
+      "id": 2459742593,
+      "author": "saethlin",
+      "created_at": "2024-11-06T13:23:06Z",
+      "updated_at": "2024-11-06T13:23:06Z",
+      "body": "🤦 \n\n@rfcbot resolve clarify-optimization-of-consts"
+    },
+    {
+      "id": 2459743028,
+      "author": "rfcbot",
+      "created_at": "2024-11-06T13:23:17Z",
+      "updated_at": "2024-11-06T13:23:17Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/reference/pull/1657#issuecomment--1870210806). :bell:\n\n*psst @RalfJung, I wasn't able to add the `final-comment-period` label, please do so.*"
+    },
+    {
+      "id": 2460252813,
+      "author": "traviscross",
+      "created_at": "2024-11-06T16:33:03Z",
+      "updated_at": "2024-11-06T16:33:03Z",
+      "body": "@rfcbot fcp cancel"
+    },
+    {
+      "id": 2460252922,
+      "author": "rfcbot",
+      "created_at": "2024-11-06T16:33:06Z",
+      "updated_at": "2024-11-06T16:33:06Z",
+      "body": "@traviscross proposal cancelled."
+    },
+    {
+      "id": 2489020624,
+      "author": "traviscross",
+      "created_at": "2024-11-20T16:19:14Z",
+      "updated_at": "2024-11-20T16:19:14Z",
+      "body": "Given the change in 8dde3eba9aadaa2c0a054da731a91f2ef55c6a33 that excludes the challenging bit under discussion here with respect to ZSTs, let's...\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 2489020688,
+      "author": "rfcbot",
+      "created_at": "2024-11-20T16:19:16Z",
+      "updated_at": "2025-01-09T22:42:03Z",
+      "body": "Team member @traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @CAD97\n* [x] @JakobDegen\n* [x] @RalfJung\n* [x] @digama0\n* [ ] @joshtriplett\n* [x] @nikomatsakis\n* [x] @pnkfelix\n* [x] @saethlin\n* [ ] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2489025742,
+      "author": "tmandry",
+      "created_at": "2024-11-20T16:20:53Z",
+      "updated_at": "2024-11-20T16:20:53Z",
+      "body": "I think the clarification proposed by @joshtriplett (or something more explicit) should be included, but otherwise I'm happy to go ahead with this.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 2581386827,
+      "author": "rfcbot",
+      "created_at": "2025-01-09T22:45:31Z",
+      "updated_at": "2025-01-09T22:45:31Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/reference/pull/1657#issuecomment--1805946608). :bell:\n\n*psst @traviscross, I wasn't able to add the `final-comment-period` label, please do so.*"
+    },
+    {
+      "id": 2601052230,
+      "author": "rfcbot",
+      "created_at": "2025-01-19T22:45:59Z",
+      "updated_at": "2025-01-19T22:45:59Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/reference/pull/1657#issuecomment--1805946608), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon.\n\n*psst @traviscross, I wasn't able to add the `finished-final-comment-period` label, please do so.*"
+    }
+  ]
+}

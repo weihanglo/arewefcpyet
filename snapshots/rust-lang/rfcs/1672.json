@@ -1,0 +1,86 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 1672,
+  "title": "Disjointness based on associated types.",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "withoutboats",
+  "created_at": "2016-07-11T05:25:13Z",
+  "closed_at": "2017-03-26T03:36:08Z",
+  "labels": [
+    "T-lang",
+    "final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 258275537,
+      "author": "withoutboats",
+      "created_at": "2016-11-03T21:12:37Z",
+      "updated_at": "2016-11-03T21:12:37Z",
+      "body": "@rfcbot fcp merge\n"
+    },
+    {
+      "id": 258284952,
+      "author": "rfcbot",
+      "created_at": "2016-11-03T21:51:03Z",
+      "updated_at": "2016-11-20T23:23:59Z",
+      "body": "Team member @withoutboats has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [ ] @aturon\n* [x] @eddyb\n* [ ] @nikomatsakis\n* [ ] @nrc\n* [ ] @pnkfelix\n* [x] @withoutboats\n\nConcerns:\n\n* negative reasoning (https://github.com/rust-lang/rfcs/issues/1672#issuecomment-260059962)\n* underspecified (https://github.com/rust-lang/rfcs/issues/1672#issuecomment-260079661)\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/dikaiosune/rust-dashboard/blob/master/RFCBOT.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 260059962,
+      "author": "nikomatsakis",
+      "created_at": "2016-11-11T21:30:17Z",
+      "updated_at": "2016-11-11T21:30:17Z",
+      "body": "Hmm. I would like to see something like this proposal go forward, but I'm a bit wary here. \n\n@rfcbot concern negative reasoning\n\nThis seems to be strongly connected to negative reasoning. Basically the argument here is that we can prove that two where clauses are mutually incompatible, which isn't how our coherence check works now.  I do think it makes sense to go in this direction, but I want to approach it with a somewhat more formal approach.\n\nAlong those lines, I've been working on converting our trait system into a lambda-prolog-based logic in [this repository](https://github.com/nikomatsakis/rust-teyjus). I'm not all that far along yet, but I hope that it can give us a basis for reasoning better about negative reasoning and its impact.\n\nThat said, I think that these changes likely fit fairly well with our trait system logic (modulo my \"underspecified\" concern below). Basically I think what we should be shooting for is something that relies only on [minimal logic](https://en.wikipedia.org/wiki/Minimal_logic). Essentially, in prolog terms, somewhere we can define an \"inconsistent\" predicate. I think we would translate this RFC as follows:\n\n```\ninconsistent :- \n    <P[0] as Trait<P[1]...P[n]>>::Item = X,\n    <P[0] as Trait<P[1]...P[n]>>::Item = Y,\n    not_equal X Y. // note that this is a predicate we have to define =)\n```\n\n@rfcbot concern underspecified\n\nToday we only have `X = Y` constraints in our system. This would introduce `X != Y` -- even if only limited to cherence -- and the RFC doesn't specify very clearly what this means. It gives some simple examples (`u32` and `i32` are unequal) but (for example) what about `&'a u32` and `&'b u32`, or `T` and `U`?\n\nPresumably the answer is that all variables would be considered potentially equal, and the only way to prove two types are disjoint is if they are unified with distinct nominal types (i.e., `u32` vs `i32`, or `Rc` vs `Arc`), right?\n\nIn any case, more examples are certainly needed. But I do think we'll be able to specify this nicely.\n"
+    },
+    {
+      "id": 260079661,
+      "author": "nikomatsakis",
+      "created_at": "2016-11-11T23:30:52Z",
+      "updated_at": "2016-11-11T23:30:52Z",
+      "body": "@rfcbot concern underspecified\n\nToday we only have X = Y constraints in our system. This would introduce X != Y -- even if only limited to cherence -- and the RFC doesn't specify very clearly what this means. It gives some simple examples (u32 and i32 are unequal) but (for example) what about &'a u32 and &'b u32, or T and U?\n\nPresumably the answer is that all variables would be considered potentially equal, and the only way to prove two types are disjoint is if they are unified with distinct nominal types (i.e., u32 vs i32, or Rc vs Arc), right?\n\nIn any case, more examples are certainly needed. But I do think we'll be able to specify this nicely.\n"
+    },
+    {
+      "id": 271053632,
+      "author": "withoutboats",
+      "created_at": "2017-01-07T01:45:13Z",
+      "updated_at": "2017-01-07T01:45:13Z",
+      "body": "@rfcbot fcp cancel"
+    },
+    {
+      "id": 271053912,
+      "author": "rfcbot",
+      "created_at": "2017-01-07T01:48:48Z",
+      "updated_at": "2017-01-07T01:48:48Z",
+      "body": "@withoutboats proposal cancelled."
+    },
+    {
+      "id": 281878658,
+      "author": "withoutboats",
+      "created_at": "2017-02-23T02:59:52Z",
+      "updated_at": "2017-02-23T02:59:52Z",
+      "body": "@rfcbot fcp postpone\n\nI'm proposing we postpone this and #1658 for a later date, when chalk is up and running, and we can put forward a unified proposal for how to expand the negative reasoning performed by our coherence system.\n\nI still want something like this RFC someday, but keeping this RFC open is not tracking progress toward that goal at all, and I think these two RFCs will want to be majorly revised into a single proposal."
+    },
+    {
+      "id": 281878662,
+      "author": "rfcbot",
+      "created_at": "2017-02-23T02:59:53Z",
+      "updated_at": "2017-03-15T14:32:53Z",
+      "body": "Team member @withoutboats has proposed to postpone this. The next step is review by the rest of the tagged teams:\n\n* [x] @aturon\n* [x] @eddyb\n* [x] @nikomatsakis\n* [x] @nrc\n* [x] @pnkfelix\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/dikaiosune/rust-dashboard/blob/master/RFCBOT.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 286761598,
+      "author": "rfcbot",
+      "created_at": "2017-03-15T14:38:22Z",
+      "updated_at": "2017-03-15T14:38:22Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/1672#issuecomment-281878662). :bell:"
+    },
+    {
+      "id": 289215758,
+      "author": "rfcbot",
+      "created_at": "2017-03-25T14:39:03Z",
+      "updated_at": "2017-03-25T14:39:03Z",
+      "body": "The final comment period is now complete."
+    }
+  ]
+}

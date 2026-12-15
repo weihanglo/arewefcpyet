@@ -1,0 +1,49 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 17577,
+  "title": "Tracking Issue for `-Zmem-stats`",
+  "kind": "issue",
+  "state": "closed",
+  "author": "weihanglo",
+  "created_at": "2026-10-10T15:31:54Z",
+  "closed_at": "2026-12-02T03:23:10Z",
+  "labels": [
+    "A-timings",
+    "C-tracking-issue",
+    "S-waiting-on-review",
+    "T-cargo",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 6833113204,
+      "author": "weihanglo",
+      "created_at": "2026-11-12T19:01:44Z",
+      "updated_at": "2026-11-12T19:01:44Z",
+      "body": "@rfcbot fcp merge cargo\n\nI'd like to propose we stabilize the track of \"peak memory usage per unit\" in Cargo timing HTML.\n\n#### What is stabilized\n\n`--timings` always collects peak memory (rss) for every unit on supported plaforms, including Windows, macOS, and Linux.\n\n* The data shows up as \"Memory\" column in the HTML report unit table.\n* If peak rss metrics not present, the \"Memory\" column is hidden.\n\n#### Reasons to do this\n\n* Memory is the missing dimension in HTML timing reprot, especially when we need to inspect the OOM-kill issue (like rust-lang/cargo#9157).\n* Having pick memory at hand also help some experiments for memory-aware scheduling: [#t-cargo > cargo#9157: Restrict parallel linker executions](https://rust-lang.zulipchat.com/#narrow/channel/246057-t-cargo/topic/cargo.239157.3A.20Restrict.20parallel.20linker.20executions/with/624981334)\n* This is not a one-way-door decision, as we don't have strong stability guarantee in the HTML output.\n* Negligible performance impact as OS usually already tracks it per process, and we only collect the metric when process exit.\n\n#### Reasons not to do this\n\n* The semantic of peak memory usage is slightly different on different platforms\n\n\t| Platform | Source | What it covers |\n\t|---|---|---|\n\t| Unix | `wait4` + `ru_maxrss` | Largest single process among unit's process tree it waited for. Not a \"sum\" of a point of time |\n\t| Windows | `GetProcessMemoryInfo` + `PeakWorkingSetSize` | The unit's process only. Has no visibility to child process like linker invocation that rustc runs |\n\t| Solaris family (and probably some tier 2 or 3 targets) | unsupported | - |\n\t\n\tIn both cases the value is the lower bound on the unit's \"true\" peak.\n\tI don't think this blocks stabilization, since we can improve it later without compatibility concerns.\n* This has only been on nightly for one release.\n\n---\n\nI will update the HTML timing docs later this week to include the current semantic. Starting FCP now just to get things ready early.\n\ncc @celinval \n"
+    },
+    {
+      "id": 6833115268,
+      "author": "rust-rfcbot",
+      "created_at": "2026-11-12T19:01:50Z",
+      "updated_at": "2026-11-18T19:57:02Z",
+      "body": "@weihanglo has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @0xPoe\n* [x] @Eh2406\n* [x] @Muscraft\n* [ ] @arlosi\n* [x] @epage\n* [x] @joshtriplett\n* [x] @ranger-ross\n* [x] @weihanglo\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 6989940391,
+      "author": "rust-rfcbot",
+      "created_at": "2026-11-18T19:58:42Z",
+      "updated_at": "2026-11-18T19:58:42Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/cargo/issues/17577#issuecomment-6833115268). :bell:"
+    },
+    {
+      "id": 7244998196,
+      "author": "rust-rfcbot",
+      "created_at": "2026-11-28T20:03:05Z",
+      "updated_at": "2026-11-28T20:03:05Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/cargo/issues/17577#issuecomment-6833115268), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

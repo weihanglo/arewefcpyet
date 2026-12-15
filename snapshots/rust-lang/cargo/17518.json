@@ -1,0 +1,48 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 17518,
+  "title": "perf(compile)!: Switch dev profile to debug=lines-and-tables-only",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "epage",
+  "created_at": "2026-09-26T02:20:10Z",
+  "closed_at": "2026-11-14T13:52:17Z",
+  "labels": [
+    "A-documenting-cargo-itself",
+    "A-profiles",
+    "T-cargo",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 6590238752,
+      "author": "weihanglo",
+      "created_at": "2026-11-02T22:36:25Z",
+      "updated_at": "2026-11-02T22:36:25Z",
+      "body": "@rfcbot fcp merge T-cargo\n\nThis proposes to change the default debug level to `\"line-table-only\"` from `\"full\"` debuginfo.\n\n### Reasons to merge this\n\n* This saves quite a lot disk space\n* The also has non-neglectable build time improvement\n* We have `build.profile` stabilized in 1.101. It provides a transition story if people want to keep the old behavior <https://github.com/rust-lang/cargo/pull/17215>.\n* We have changed some default profile settings. It is not an area we committed forever (see <https://github.com/rust-lang/cargo/issues/17586> for some history)\n\nSee the above <https://github.com/rust-lang/cargo/pull/17518#issuecomment-6589957032> benchmark result.\n\n### Reasons not to merge this\n\n* This makes the default debugger experience regress, like\n  * local variables and argument information are gone\n  * set breakpoint based on function name\n  <!-- -->\n  panic bracktrace and debuginfo still has `file:line` info, so general pinpointing the bad code location still works.\n* This may confuse people switching between toolchain version and has different default\n  * People can use profile in Cargo config.toml file to override the default, or use the new `build.profile` to restore back the old defaults.\n* We may want to bundle other profile settings change like `trim-paths` and `opt-level` together in one version to reduce cross-version confusions."
+    },
+    {
+      "id": 6590239889,
+      "author": "rust-rfcbot",
+      "created_at": "2026-11-02T22:36:29Z",
+      "updated_at": "2026-11-05T22:19:57Z",
+      "body": "@weihanglo has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @0xPoe\n* [x] @Eh2406\n* [x] @Muscraft\n* [x] @arlosi\n* [x] @epage\n* [x] @joshtriplett\n* [x] @ranger-ross\n* [x] @weihanglo\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 6620521318,
+      "author": "rust-rfcbot",
+      "created_at": "2026-11-04T02:02:08Z",
+      "updated_at": "2026-11-04T02:02:08Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/cargo/pull/17518#issuecomment-6590239889). :bell:"
+    },
+    {
+      "id": 6869854895,
+      "author": "rust-rfcbot",
+      "created_at": "2026-11-14T02:02:42Z",
+      "updated_at": "2026-11-14T02:02:42Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/cargo/pull/17518#issuecomment-6590239889), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

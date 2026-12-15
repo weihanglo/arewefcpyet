@@ -1,0 +1,84 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 1558,
+  "title": "RFC: Allow coercing non-capturing closures to function pointers.",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "archshift",
+  "created_at": "2016-03-25T22:57:42Z",
+  "closed_at": "2017-02-14T14:53:32Z",
+  "labels": [
+    "A-closures",
+    "A-coercions",
+    "A-expressions",
+    "A-function-pointers",
+    "A-typesystem",
+    "T-lang",
+    "final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 260035134,
+      "author": "withoutboats",
+      "created_at": "2016-11-11T19:24:16Z",
+      "updated_at": "2016-11-11T19:26:09Z",
+      "body": "@rfcbot fcp close\n\nWe discussed this at the lang meeting this week. We considered both the coercion option the RFC proposed and the alternative function literal syntax, as well as allowing only explicit `as` casts of closures into fn types, but ultimately we felt that there was not strong enough motivation to adopt any of these.\n\nIn general, folks felt most favorably about the function syntax (though speaking personally I think I'm more against it than other people were), but there were concerns about how it would work. If the function syntax infers your types (especially the return type), it behaves significantly differently from named function declarations. If it doesn't, it doesn't save you much in comparison to writing out a named function.\n\nNo one loves the current situation, but we felt that the language as it exists right now does not strongly encourage you to use fn pointers, so its not clear how often some new syntax or coercion would actually be used for its intended purpose.\n"
+    },
+    {
+      "id": 260041794,
+      "author": "rfcbot",
+      "created_at": "2016-11-11T19:56:02Z",
+      "updated_at": "2016-12-20T20:48:51Z",
+      "body": "Team member @withoutboats has proposed to close this. The next step is review by the rest of the tagged teams:\n\n* [x] @aturon\n* [x] @eddyb\n* [x] @nikomatsakis\n* [x] @nrc\n* [x] @pnkfelix\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/dikaiosune/rust-dashboard/blob/master/RFCBOT.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 268357700,
+      "author": "rfcbot",
+      "created_at": "2016-12-20T20:57:36Z",
+      "updated_at": "2016-12-20T20:57:36Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/1558#issuecomment-260041794). :bell:"
+    },
+    {
+      "id": 271722017,
+      "author": "withoutboats",
+      "created_at": "2017-01-10T22:43:58Z",
+      "updated_at": "2017-01-10T22:43:58Z",
+      "body": "@rfcbot fcp cancel\n\nI hate to say I'm still inclined against this RFC though. I don't feel like function literals are a missing syntax; I feel like closures *are* our function literals. I am more of a fan of the coercion, but I am concerned about the ability to get yourself into a bind with it where you need to add some environment to your function and you can't."
+    },
+    {
+      "id": 271722716,
+      "author": "rfcbot",
+      "created_at": "2017-01-10T22:46:55Z",
+      "updated_at": "2017-01-10T22:46:55Z",
+      "body": "@withoutboats proposal cancelled."
+    },
+    {
+      "id": 271937236,
+      "author": "aturon",
+      "created_at": "2017-01-11T17:39:56Z",
+      "updated_at": "2017-01-11T17:39:56Z",
+      "body": "@nikomatsakis I agree. I'd also note that `fn` as a type is not something that people get exposed to early on in learning Rust, so I'm not sure how much temptation there would be to use it in APIs before one understands the implications.\n\nI'm going to go ahead and move toward *acceptance* of this RFC, given recent discussion, but of course @withoutboats and others should feel free to raise concerns.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 271938025,
+      "author": "rfcbot",
+      "created_at": "2017-01-11T17:43:03Z",
+      "updated_at": "2017-02-01T13:42:39Z",
+      "body": "Team member @aturon has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @aturon\n* [x] @eddyb\n* [x] @nikomatsakis\n* [x] @nrc\n* [x] @pnkfelix\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/dikaiosune/rust-dashboard/blob/master/RFCBOT.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 276674820,
+      "author": "rfcbot",
+      "created_at": "2017-02-01T14:44:32Z",
+      "updated_at": "2017-02-01T14:44:32Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/1558#issuecomment-271938025). :bell:"
+    },
+    {
+      "id": 279148515,
+      "author": "rfcbot",
+      "created_at": "2017-02-11T14:49:19Z",
+      "updated_at": "2017-02-11T14:49:19Z",
+      "body": "The final comment period is now complete."
+    }
+  ]
+}

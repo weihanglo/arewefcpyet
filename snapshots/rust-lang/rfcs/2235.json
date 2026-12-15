@@ -1,0 +1,62 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 2235,
+  "title": "RFC: Implement Debug, Eq, PartialEq, and Hash for libc structs",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "Susurrus",
+  "created_at": "2017-12-06T05:49:34Z",
+  "closed_at": "2019-01-17T22:14:25Z",
+  "labels": [
+    "A-libc",
+    "A-traits",
+    "A-traits-libstd",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 442197488,
+      "author": "alexcrichton",
+      "created_at": "2018-11-27T20:03:35Z",
+      "updated_at": "2018-11-27T20:03:35Z",
+      "body": "Ok sorry for the delay here, and thanks for doing all the analysis! This looks good to me, so I'm going to propose to merge this:\n\n@rfcbot fcp merge\n\nAs a slight alternative, perhaps we could have features like:\n\n```toml\n[features]\ntrait-debug = []\ntrait-eq = []\ntrait-hash = []\ntraits = ['trait-debug', 'trait-eq', 'trait-hash']\n```\n\nand then eventually we could change `default` if necessary? That way they can also be selectively opted-in to if necessary"
+    },
+    {
+      "id": 442197495,
+      "author": "rfcbot",
+      "created_at": "2018-11-27T20:03:36Z",
+      "updated_at": "2019-01-03T05:57:23Z",
+      "body": "Team member @alexcrichton has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @Kimundi\n* [x] @SimonSapin\n* [x] @alexcrichton\n* [ ] @dtolnay\n* [ ] @sfackler\n* [x] @withoutboats\n\nConcerns:\n\n* ~~`traits = ['trait-debug', 'trait-eq', 'trait-hash']`~~ resolved by https://github.com/rust-lang/rfcs/issues/2235#issuecomment-451061092\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 442220431,
+      "author": "dtolnay",
+      "created_at": "2018-11-27T21:17:58Z",
+      "updated_at": "2018-11-27T21:17:58Z",
+      "body": "+1 for the approach in https://github.com/rust-lang/rfcs/pull/2235#issuecomment-442197488. `derive_all` is not the right name -- there is no reason to expose in the API whether traits are being derived or implemented by hand.\n\n@rfcbot concern `traits = ['trait-debug', 'trait-eq', 'trait-hash']`"
+    },
+    {
+      "id": 451061092,
+      "author": "dtolnay",
+      "created_at": "2019-01-03T05:57:21Z",
+      "updated_at": "2019-01-03T05:57:21Z",
+      "body": "@rfcbot resolve `traits = ['trait-debug', 'trait-eq', 'trait-hash']`"
+    },
+    {
+      "id": 451061097,
+      "author": "rfcbot",
+      "created_at": "2019-01-03T05:57:24Z",
+      "updated_at": "2019-01-03T05:57:24Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2235#issuecomment-442197495). :bell:"
+    },
+    {
+      "id": 453804894,
+      "author": "rfcbot",
+      "created_at": "2019-01-13T06:03:58Z",
+      "updated_at": "2019-01-13T06:03:58Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2235#issuecomment-442197495), is now **complete**."
+    }
+  ]
+}

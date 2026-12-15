@@ -1,0 +1,45 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 2233,
+  "title": "RFC: String Reflection",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "mzabaluev",
+  "created_at": "2017-12-03T23:36:50Z",
+  "closed_at": "2018-07-07T17:51:49Z",
+  "labels": [
+    "T-libs-api",
+    "finished-final-comment-period",
+    "postponed"
+  ],
+  "comments": [
+    {
+      "id": 400648506,
+      "author": "SimonSapin",
+      "created_at": "2018-06-27T12:06:58Z",
+      "updated_at": "2018-06-27T12:08:36Z",
+      "body": "This sounds like consensus to postpone until specialization is stable and have an alternative solution that uses it.\n\n@rfcbot postpone\n\n(Personally I’d prefer this to rely on some trait other than `Debug` so that the string’s contents can be accessed without escaping. Maybe `Display` or `AsRef<str>`. But that’s discussion for a future RFC.)"
+    },
+    {
+      "id": 400648508,
+      "author": "rfcbot",
+      "created_at": "2018-06-27T12:06:59Z",
+      "updated_at": "2018-07-24T12:40:36Z",
+      "body": "Team member @SimonSapin has proposed to postpone this. The next step is review by the rest of the tagged teams:\n\n* [x] @Kimundi\n* [x] @SimonSapin\n* [ ] @alexcrichton\n* [x] @dtolnay\n* [x] @sfackler\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 400767561,
+      "author": "rfcbot",
+      "created_at": "2018-06-27T17:33:54Z",
+      "updated_at": "2018-06-27T17:33:54Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2233#issuecomment-400648508). :bell:"
+    },
+    {
+      "id": 403232641,
+      "author": "rfcbot",
+      "created_at": "2018-07-07T17:51:49Z",
+      "updated_at": "2018-07-07T17:51:49Z",
+      "body": "The final comment period, with a disposition to **postpone**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2233#issuecomment-400648508), is now **complete**.\n\nBy the power vested in me by Rust, I hereby postpone this RFC."
+    }
+  ]
+}

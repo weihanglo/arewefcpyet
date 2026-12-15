@@ -1,0 +1,58 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 114740,
+  "title": "Check RPIT and AFIT hidden types are well-formed considering regions",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "compiler-errors",
+  "created_at": "2023-08-11T18:10:18Z",
+  "closed_at": "2023-09-11T17:20:20Z",
+  "labels": [
+    "S-blocked",
+    "T-types"
+  ],
+  "comments": [
+    {
+      "id": 1677961021,
+      "author": "lcnr",
+      "created_at": "2023-08-14T19:46:49Z",
+      "updated_at": "2023-08-14T19:46:49Z",
+      "body": "r? @lcnr\nr=me after crater + fcp\n\n@rust-lang/types we previously did not regionck RPITs and async function return types because we assumed that they would already be checked by their parent function.\n\nThis is not the case in case we end up \"subtyping\" into an RPIT, see https://github.com/rust-lang/rust/issues/114728. This PR causes us to now always check regions for RPITs as well.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 1677961049,
+      "author": "rfcbot",
+      "created_at": "2023-08-14T19:46:50Z",
+      "updated_at": "2023-08-14T19:47:34Z",
+      "body": "Team member @lcnr has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Aaron1011\n* [ ] @cjgillot\n* [ ] @compiler-errors\n* [ ] @davidtwco\n* [ ] @eddyb\n* [ ] @estebank\n* [ ] @jackh726\n* [x] @lcnr\n* [ ] @matthewjasper\n* [ ] @michaelwoerister\n* [ ] @nagisa\n* [ ] @oli-obk\n* [ ] @petrochenkov\n* [ ] @pnkfelix\n* [ ] @wesleywiser\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1677961532,
+      "author": "lcnr",
+      "created_at": "2023-08-14T19:47:16Z",
+      "updated_at": "2023-08-14T19:47:16Z",
+      "body": "sorry\n\n@rfcbot cancel"
+    },
+    {
+      "id": 1677961558,
+      "author": "rfcbot",
+      "created_at": "2023-08-14T19:47:18Z",
+      "updated_at": "2023-08-14T19:47:18Z",
+      "body": "@lcnr proposal cancelled."
+    },
+    {
+      "id": 1677961789,
+      "author": "lcnr",
+      "created_at": "2023-08-14T19:47:30Z",
+      "updated_at": "2023-08-14T19:47:30Z",
+      "body": "https://github.com/rust-lang/rust/pull/114740#issuecomment-1677961021\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 1677961830,
+      "author": "rfcbot",
+      "created_at": "2023-08-14T19:47:31Z",
+      "updated_at": "2023-08-18T14:20:09Z",
+      "body": "Team member @lcnr has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @BoxyUwU\n* [ ] @aliemjay\n* [x] @compiler-errors\n* [ ] @jackh726\n* [x] @lcnr\n* [ ] @nikomatsakis\n* [ ] @oli-obk\n* [x] @spastorino\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    }
+  ]
+}

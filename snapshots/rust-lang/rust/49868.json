@@ -1,0 +1,37 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 49868,
+  "title": "Implement `Display` for `Path` and `PathBuf`",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "withoutboats",
+  "created_at": "2018-04-11T10:12:23Z",
+  "closed_at": "2018-07-13T17:16:30Z",
+  "labels": [
+    "C-enhancement",
+    "T-libs-api"
+  ],
+  "comments": [
+    {
+      "id": 380401526,
+      "author": "withoutboats",
+      "created_at": "2018-04-11T10:15:05Z",
+      "updated_at": "2018-04-11T10:15:05Z",
+      "body": "Probably checkboxes are justified for this:\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 380401554,
+      "author": "rfcbot",
+      "created_at": "2018-04-11T10:15:09Z",
+      "updated_at": "2018-04-11T10:57:13Z",
+      "body": "Team member @withoutboats has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [ ] @Kimundi\n* [ ] @SimonSapin\n* [ ] @alexcrichton\n* [ ] @aturon\n* [ ] @dtolnay\n* [ ] @sfackler\n* [x] @withoutboats\n\nConcerns:\n\n* correctness (https://github.com/rust-lang/rust/issues/49868#issuecomment-380411585)\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 380411585,
+      "author": "SimonSapin",
+      "created_at": "2018-04-11T10:57:09Z",
+      "updated_at": "2018-04-11T10:57:09Z",
+      "body": "In general, we shouldn’t emit deprecation warnings in Nightly before the recommended replacement is available at least in the Stable channel.\n\nBut I’m not convinced we should mako this specific change.\n\n@rfcbot concern correctness\n\nI believe that the reason not to implement `Display` is that, since `std::fmt` is Unicode-based, an implementation must be lossy: its behavior cannot be relied on to later go back to `&Path` or `PathBuf`. The concern was that this could cause bugs that would be hard to diagnose because they only occur with non-Unicode paths."
+    }
+  ]
+}

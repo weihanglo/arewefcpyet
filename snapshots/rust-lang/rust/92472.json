@@ -1,0 +1,77 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 92472,
+  "title": "proc-macro: Stop wrapping `ident` matchers into groups",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "petrochenkov",
+  "created_at": "2022-01-01T09:55:39Z",
+  "closed_at": "2022-03-27T01:25:10Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-lang",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 1033086188,
+      "author": "dtolnay",
+      "created_at": "2022-02-08T21:37:34Z",
+      "updated_at": "2022-02-08T21:37:34Z",
+      "body": "@rust-lang/lang, @rust-lang/libs-api:\n@rfcbot fcp merge\n\nSee petrochenkov's summary of the change in https://github.com/rust-lang/rust/pull/92472#issuecomment-1022807468.\n\nWe discussed this change in the libs-api meeting on February 2 and I believe those present had no objections at the time."
+    },
+    {
+      "id": 1033086212,
+      "author": "rfcbot",
+      "created_at": "2022-02-08T21:37:35Z",
+      "updated_at": "2022-03-01T18:17:59Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @BurntSushi\n* [x] @cramertj\n* [x] @dtolnay\n* [x] @joshtriplett\n* [x] @m-ou-se\n* [x] @nikomatsakis\n* [ ] @pnkfelix\n* [x] @scottmcm\n* [x] @yaahc\n\nConcerns:\n\n* ~~documentation~~ resolved by https://github.com/rust-lang/rust/pull/92472#issuecomment-1055724530\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1033866775,
+      "author": "nikomatsakis",
+      "created_at": "2022-02-09T15:13:23Z",
+      "updated_at": "2022-02-09T15:13:23Z",
+      "body": "@rfcbot concern documentation\n\n@petrochenkov are the current tokenization rules documented somewhere (e.g., the rust reference?). Some quick searching did not find them, if so. \n\nI am happy to make this change but I'd like the current tokenization rules to be documented in the reference (or in some location linked to by the reference)."
+    },
+    {
+      "id": 1034557120,
+      "author": "scottmcm",
+      "created_at": "2022-02-10T06:53:18Z",
+      "updated_at": "2022-02-10T06:53:18Z",
+      "body": "The references says, regarding `macro_rules` <https://doc.rust-lang.org/reference/macros-by-example.html#transcribing>\n\n> The `ident`, `lifetime`, and `tt` fragment types are an exception, and can be matched by literal tokens.\n\nThat implies to me that something like this behaviour has basically already happened for MBE, and thus it makes sense to do for proc macros too.\n\n(Please correct me if I'm understanding this wrong.  I'm pretty new to looking at macro details.)\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 1040619025,
+      "author": "nikomatsakis",
+      "created_at": "2022-02-15T18:18:42Z",
+      "updated_at": "2022-02-15T18:18:42Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 1055724530,
+      "author": "nikomatsakis",
+      "created_at": "2022-03-01T18:17:56Z",
+      "updated_at": "2022-03-01T18:17:56Z",
+      "body": "@rfcbot resolve documentation"
+    },
+    {
+      "id": 1055724599,
+      "author": "rfcbot",
+      "created_at": "2022-03-01T18:18:01Z",
+      "updated_at": "2022-03-01T18:18:01Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/92472#issuecomment-1033086212). :bell:"
+    },
+    {
+      "id": 1065375045,
+      "author": "rfcbot",
+      "created_at": "2022-03-11T18:30:08Z",
+      "updated_at": "2022-03-11T18:30:08Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/92472#issuecomment-1033086212), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

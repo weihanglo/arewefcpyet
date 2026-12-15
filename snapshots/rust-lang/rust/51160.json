@@ -1,0 +1,37 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 51160,
+  "title": "Changes to GlobalAlloc",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "Amanieu",
+  "created_at": "2018-05-29T10:34:07Z",
+  "closed_at": "2018-05-30T18:18:39Z",
+  "labels": [
+    "S-waiting-on-review",
+    "T-libs-api"
+  ],
+  "comments": [
+    {
+      "id": 392740958,
+      "author": "SimonSapin",
+      "created_at": "2018-05-29T11:17:26Z",
+      "updated_at": "2018-05-29T11:17:26Z",
+      "body": "r=me\n\nSince we’ve already done FCP to stabilize in https://github.com/rust-lang/rust/issues/49668 (which may have been premature but oh well), let’s get team sign off:\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 392740959,
+      "author": "rfcbot",
+      "created_at": "2018-05-29T11:17:27Z",
+      "updated_at": "2018-05-29T17:43:08Z",
+      "body": "Team member @SimonSapin has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [ ] @Kimundi\n* [x] @SimonSapin\n* [ ] @alexcrichton\n* [ ] @aturon\n* [ ] @dtolnay\n* [ ] @sfackler\n* [ ] @withoutboats\n\nConcerns:\n\n* typesafe-to-a-fault (https://github.com/rust-lang/rust/issues/51160#issuecomment-392871051)\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 392871051,
+      "author": "alexcrichton",
+      "created_at": "2018-05-29T17:43:06Z",
+      "updated_at": "2018-05-29T17:43:06Z",
+      "body": "@rfcbot concern typesafe-to-a-fault\n\nI have yet to be personally convinced that `Result<NonNull<Foo>, AllocErr>` offers benefit over `*mut Foo`. They both have the same memory representation and convey the same meaning. The former, `Result`, has the advantage of allowing you to extract a value that is statically known to be non-null and also works with `?`. \n\nThe cons of this approach, however, I feel are:\n\n* This is a wordy signature. Four separate types are mentioned here (`Result`, `NonNull`, `Foo`, and `AllocErr`). Two of these probably have to be imported (`NonNull` and `AllocErr`).\n* The actual tangible benefit of this seems like it's very small. It seems like allocators would have to do *a lot* of juggling to make sure the types are all aligned and mentioned in the right place.\n* For global allocators, this is a signature that's practically never called. Instead users are almost always *implementing* a global allocator rather than invoking one. In that sense I don't seen much real need to optimize for ergonomics of callers here. \n* Most global allocator impementations today are actually coming from raw pointers. Things like malloc itself, jemalloc, dlmalloc, etc. None of them use `Result` as they're all defined in C, so it's yet another layer of extra work to do to add these Rust-specific interfaces.\n\nOverall I feel the cons outweigh the pros for global allocators. I personally feel the same way for the `Alloc` trait as well (which has not been stabilized) in that raw pointers would be better suited than `Result`. In any case, though, we have not stabilized `Alloc` and AFAIK we're still somewhat far away from that, so there's no need for its unstable designed to influence something that's already had an FCP for stabilization.\n\nFinally I believe the intention with `*mut Opaque` was to add `impl *mut Opaque { fn offset(...) }`. I'm not sure if this has been attempted though, but does it not work?"
+    }
+  ]
+}

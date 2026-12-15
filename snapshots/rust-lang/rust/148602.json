@@ -1,0 +1,57 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 148602,
+  "title": "misc coercion cleanups and handle safety correctly",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "BoxyUwU",
+  "created_at": "2025-11-06T18:56:18Z",
+  "closed_at": "2025-12-05T14:56:02Z",
+  "labels": [
+    "A-coercions",
+    "I-lang-radar",
+    "S-waiting-on-bors",
+    "T-clippy",
+    "T-types",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors"
+  ],
+  "comments": [
+    {
+      "id": 3503497467,
+      "author": "BoxyUwU",
+      "created_at": "2025-11-07T16:22:52Z",
+      "updated_at": "2025-11-16T10:20:30Z",
+      "body": "Hi @rust-lang/types. I've recently gone over our implementation of coercions and discovered a few things which I'd like to change which need to go through an FCP. I'm not really sure if it makes sense to split this into three separate FCPs or not so I've just kept it all together. Let me know if you'd rather me split them apart :)\n\nI am not including lang on this FCP as this is either clear bug fixes that make our behaviour more consistent and agree with what is already in the reference, or its just incredibly minor type checking stuff :)\n\n@rfcbot merge\n\n# Leak Checks in `coerce-lub` to `fn`-pointers\n\n## Background Context\n\nFor misc context on the leak checking see a previous FCP by lcnr: [#119820](https://github.com/rust-lang/rust/pull/119820). Also note that due to not having implied bounds on binders the leak check can incorrectly produce errors that would be satisfied if we took implied bounds into account.\n\n## leak check `fndef lub fndef`\n\nWhen performing a `coerce-lub` between two `FnDef`s we first attempt to see if they have some common supertype (`infcx.lub`). If there is a common supertype we return that instead of coercing the `FnDef`s to `fn`-pointers.\n\n```rust\nmacro_rules! lub {\n    ($lhs:expr, $rhs:expr) => {\n        if true { $lhs } else { $rhs }\n    };\n}\n\nfn foo<T: ?Sized>() {}\n\n// This performs a `coerce-lub(foo<?lhs>, foo<?rhs)` operation, which\n// will infer `?lubbed_ty = foo<?lhs>, ?lhs=?rhs`.\nlet r: /* ?lubbed_ty */ = lub!(foo::<_ /* ?lhs */>, foo::<_ /* ?rhs */>);\n\n// assert that `r` is a ZST/`FnDef`\nunsafe { std::mem::transmute::<_, ()>(r) }\n```\n\nOn stable we do not leak check after this `infcx.lub` operation. This can lead us to incorrectly believe two `FnDef`s have a mutual supertype and avoid coercing to `fn`-pointers. \n\nThis FCP proposes that we start leak checking there. See this test for a code example that will go from error->compile with this change: [tests/ui/coercion/leak_check_fndef_lub.rs](https://github.com/rust-lang/rust/pull/148602/files#diff-048e6501dd1ec461b64ba45c587d4de3bf76a5cffb85263b63eb380467587d0b)\n\nThis is theoretically breaking. There could exist deadcode which performs a `coerce-lub` of two unequal-by-binders `FnDef`s and then only typechecks due to the lubbed type being a `FnDef`.\n\nWith this change we would now (correctly) coerce those `FnDef`s to `fn`-pointers resulting in an error. See this test for a code example that will go from compile->error with this change: [tests/ui/coercion/leak_check_fndef_lub_deadcode_breakage.rs](https://github.com/rust-lang/rust/pull/148602/files#diff-6b4720512808df24b3c3bbb571a8939d24be341b0bbee79aafed9037bb3eabf7)\n\nI believe this theoeretical breakage to be acceptable. I do not expect this to be encountered in practice let alone often, crater results agree with this showing no regressions due to this change.\n\nIf someone does wind up encountering this I still think this is acceptable. This feels like a clear bug fix to me and certainly falls under \"allowable\" inference breakage.\n\n## perform `closure lub closure`\n\nWhen performing a `coerce-lub` between two closures we now handle it the same way we do `FnDef`s (including the proposed leak check addition). We first try to determine if the two closure types have a mutual supertype and if so we return that instead of coercing both to a `fn`-pointer.\n\nI don't believe this is observable on stable but *can* be observed on nightly via `type_alias_impl_trait` hacks under the new trait solver: [tests/ui/coercion/lub_closures_before_fnptr_coercion.rs](https://github.com/rust-lang/rust/pull/148602/files#diff-ab25c78945af5dc48de97d54f22f8827fd0fb8f72475b3cfcdeb5cb355610fc9)\n\n# Safety and Target Features in coerce-lub\n\n## Background Context\n\nSee the reference header describing target features for an explanation of how target features interact with the safety of the function: [r-attributes.codegen.target_feature](https://doc.rust-lang.org/stable/reference/attributes/codegen.html#r-attributes.codegen.target_feature)\n\n## safe target feature fns are `fn` not `unsafe fn` \n\nOn stable when performing a `coerce-lub` operation between closures and `FnDef`s we do not treat the `FnDef`'s signature as being safe if it has target features enabled. This differs from normal `coerce` operations.\n\nThis differs from normal `coerce` operations where when coercing an `FnDef` to a `fn`-pointer we will produce a safe `fn`-pointer if the target features of the `FnDef` are also enabled in the current body:\n```rust\n#[target_feature(enable = \"avx512\")]\nfn my_fn() {}\n\n#[target_feature(enable = \"avx512\")]\nfn test() {\n    let a: fn() = my_fn;\n}\n```\nIt also differs from other `coerce-lub` operations when coercing between a `FnDef` and a `fn`-pointer, which does correctly allow the `FnDef` to coerce to a safe `fn`-pointer.\n\nThis FCP proposes that when acquiring the signature of a `FnDef` during a `coerce-lub` operation, we give a safe signature if all of the target features of the `FnDef` are enabled in the current body.\n\nSee this test for examples of the proposed behaviour: [tests/ui/coercion/lub_coercion_handles_safety.rs](https://github.com/rust-lang/rust/pull/148602/files#diff-5fcbf1c6b303372370637d8b7abaa37716efe98126c3116b17bf8821437f516b)\n\nThis is theoretically a breaking change as there could be code that relies on us incorrectly coercing safe target feature functions to `unsafe fn`pointers when we will now coerce them to safe `fn`-pointers.\n\nI expect this to be quite unlikely as safe target features are a relatively new addition to the language (1.86.0) and also a somewhat niche feature.\n\nThe crater runs confirm this showing no breakage due to this change.\n\nIf someone does wind up encountering this it still feels acceptable to me as it is a clear bug fix and certainly falls under \"allowable\" inference breakage.\n\n## `fn`->`unsafe fn` in `coerce-lub` of fndefs and closures\n\nOn stable when performing a `coerce-lub` operation between closures and `FnDef`s we do not allow coercing closures or `FnDef`s of safe functons to `unsafe fn`-pointers directly.\n\nThis differs from normal `coerce` operations where when coercing n safe `FnDef`/closure to an `unsafe fn`-pointer we will produce an `unsafe fn`-pointer:\n```rust\nfn my_fn() {}\n\nfn test() {\n    let a: unsafe fn() = my_fn;\n}\n```\nIt also differs from other `coerce-lub` operations when coercing between a safe `FnDef`/closure and a `unsafe fn`-pointer, which does correctly allow the `FnDef`/closure to coerce to an `unsafe fn`-pointer.\n\nThis FCP proposes that after acquiring the signatures of both sides of the `coerce-lub` operation, if they have mismatched safeties we coerce the safe signature to an unsafe signature.\n\nSee this test for examples of the proposed behaviour: [tests/ui/coercion/lub_coercion_handles_safety.rs](https://github.com/rust-lang/rust/pull/148602/files#diff-5fcbf1c6b303372370637d8b7abaa37716efe98126c3116b17bf8821437f516b)\n\nI don't expect this to be able to break code as any code involving `coerce-lub`s of signatures with differing safeties is currently an error on stable.\n\n# Removing an unnecessary normalize call\n\nWe currently have a redundant normalize call inside of coercion logic to re-normalize an already normalized type. This was mostly a code tidyup but happend to fix an ICE.\n\nThis is theoretically breaking as re-normalizing already normalized types is not necessarily a no-op under the old solver due to ambiguous aliases inside of binders. I don't expect this to really be encountered in practice and this is backed up by the lack of crater regressions. If there are regressions we can always just re-add a normalize call somewhere.\n\n# Crater Regressions\n\nThere were no crater regressions detected for this set of changes. The crater run can be found here: [#147565#issuecomment-3492623733](https://github.com/rust-lang/rust/pull/147565#issuecomment-3492623733). This crater run had an additional change part of it which *does* cause regressions and is not included in this PR. An analysis of those regressions can be found here: [#147565#issuecomment-3486416652](https://github.com/rust-lang/rust/pull/147565#issuecomment-3486416652), which should hopefully show that those regressions are not a problem without the additional changes that PR has.\n"
+    },
+    {
+      "id": 3503497702,
+      "author": "rust-rfcbot",
+      "created_at": "2025-11-07T16:22:54Z",
+      "updated_at": "2025-11-21T15:22:28Z",
+      "body": "Team member @BoxyUwU has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @BoxyUwU\n* [x] @jackh726\n* [x] @lcnr\n* [ ] @oli-obk\n* [x] @spastorino\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3538503338,
+      "author": "lcnr",
+      "created_at": "2025-11-16T10:21:21Z",
+      "updated_at": "2025-11-16T10:21:21Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 3544223684,
+      "author": "rust-rfcbot",
+      "created_at": "2025-11-17T23:07:25Z",
+      "updated_at": "2025-11-17T23:07:25Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/148602#issuecomment-3503497702). :bell:"
+    },
+    {
+      "id": 3587469296,
+      "author": "rust-rfcbot",
+      "created_at": "2025-11-27T23:09:50Z",
+      "updated_at": "2025-11-27T23:09:50Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/148602#issuecomment-3503497702), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

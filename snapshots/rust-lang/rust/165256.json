@@ -1,0 +1,57 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 165256,
+  "title": "Fix where clause parsing of type aliases & const items",
+  "kind": "pull_request",
+  "state": "open",
+  "author": "fmease",
+  "created_at": "2026-10-31T21:12:53Z",
+  "closed_at": null,
+  "labels": [
+    "I-lang-radar",
+    "S-waiting-on-author",
+    "S-waiting-on-t-lang",
+    "T-compiler",
+    "T-lang",
+    "disposition-merge",
+    "final-comment-period",
+    "waived-reference-pr"
+  ],
+  "comments": [
+    {
+      "id": 7354488432,
+      "author": "fmease",
+      "created_at": "2026-12-02T18:23:06Z",
+      "updated_at": "2026-12-10T14:45:56Z",
+      "body": "I joined the T-lang triage meeting and got to know that the consensus is to reject `where where` on type aliases (i.e., empty leading where-clause immediately followed by trailing where-clause (so the type alias is bodiless).\n\nThis represents a tiny theoretical breaking change. IMO a crater run would be disproportionate.\n\nFor context, on stable, due to an oversight, we only reject consecutive where-clauses if the leading where-clause is non-empty (e.g., `where T: A where U: B`). The Reference doesn't need to be updated since it already reflects the intended syntax.\n\nPlease consult the PR description, bullet point (1) for the historical context and further comments.\n\n---\n\n@rfcbot merge lang"
+    },
+    {
+      "id": 7354867141,
+      "author": "rust-rfcbot",
+      "created_at": "2026-12-02T18:36:25Z",
+      "updated_at": "2026-12-09T16:55:12Z",
+      "body": "@fmease has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [x] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 7357008864,
+      "author": "traviscross",
+      "created_at": "2026-12-02T19:58:08Z",
+      "updated_at": "2026-12-02T19:58:08Z",
+      "body": "Thanks @fmease.\n\n@rfcbot reviewed\n"
+    },
+    {
+      "id": 7533021927,
+      "author": "tmandry",
+      "created_at": "2026-12-08T22:17:29Z",
+      "updated_at": "2026-12-08T22:17:29Z",
+      "body": "Special thanks @fmease for including a summary + pointers in your FCP comment; it really helps ease the context switching the team needs to do in triage.\n\nAnd, of course, thank you for pushing the fix!\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 7559045189,
+      "author": "rust-rfcbot",
+      "created_at": "2026-12-09T16:56:35Z",
+      "updated_at": "2026-12-09T16:56:35Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/165256#issuecomment-7354867141). :bell:"
+    }
+  ]
+}

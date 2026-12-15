@@ -1,0 +1,46 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 1909,
+  "title": "Unsized Rvalues",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "arielb1",
+  "created_at": "2017-02-19T17:42:04Z",
+  "closed_at": "2018-02-08T19:56:04Z",
+  "labels": [
+    "A-dst",
+    "A-typesystem",
+    "T-lang",
+    "final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 328177448,
+      "author": "nikomatsakis",
+      "created_at": "2017-09-08T18:17:43Z",
+      "updated_at": "2017-09-08T18:17:54Z",
+      "body": "@rfcbot fcp merge\n\nBased on my [summary comment](https://github.com/rust-lang/rfcs/pull/1909#issuecomment-327565150), I propose that we **merge** this RFC, subject to the [unresolved questions I laid out here](https://github.com/rust-lang/rfcs/pull/1909#issuecomment-327872398). I think that with this RFC more than some others, we should be prepared to revise the approach in various ways during the stabilization period -- either by placing some limitations or lifting others -- based on the feedback we get. (In particular, we would want to see how often it happens that the feature gets misused to accidentally overrun the stack or do things that were not expected.) We could add an explicit question in this regard, though I think this doens't feel like a specific question, more of a general \"how well is this idae working\" sort of thing.\n\nI am not recommending an experimental RFC because I don't think we'll be making vast changes to the technical plan laid out here -- in other words, I don't think we have to come back with another full RFC once we know more details, it's rather that we just need to gain experience and maybe tweak a few things before making final decision. That's more the realm of stabilization.\n\n"
+    },
+    {
+      "id": 328177450,
+      "author": "rfcbot",
+      "created_at": "2017-09-08T18:17:43Z",
+      "updated_at": "2017-09-20T00:48:33Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [x] @nikomatsakis\n* [x] @nrc\n* [x] @pnkfelix\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/dikaiosune/rust-dashboard/blob/master/RFCBOT.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 330719344,
+      "author": "rfcbot",
+      "created_at": "2017-09-20T01:32:03Z",
+      "updated_at": "2017-09-20T01:32:03Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/1909#issuecomment-328177450). :bell:"
+    },
+    {
+      "id": 333274626,
+      "author": "rfcbot",
+      "created_at": "2017-09-30T02:03:29Z",
+      "updated_at": "2017-09-30T02:03:29Z",
+      "body": "The final comment period is now complete."
+    }
+  ]
+}

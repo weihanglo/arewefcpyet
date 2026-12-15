@@ -1,0 +1,54 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 3808,
+  "title": "`#![register_{attribute,lint}_tool]`",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "jyn514",
+  "created_at": "2025-05-06T04:30:58Z",
+  "closed_at": "2026-06-10T07:06:20Z",
+  "labels": [
+    "I-lang-radar",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 3629768522,
+      "author": "tmandry",
+      "created_at": "2025-12-09T01:19:28Z",
+      "updated_at": "2025-12-09T01:19:28Z",
+      "body": "@rfcbot fcp merge lang\n\nThis RFC would allow code to use tool-defined attributes and lints without relying on nightly features. These are used during development with custom tools that are specially configured to run on that codebase. The RFC proposes the simplest thing that can work for this purpose, and indeed one that exists unstably in the compiler today.\n\n### Future possibilities\n\nI have suggested some [future possibilities](https://github.com/rust-lang/rfcs/pull/3808#discussion_r2600619092) that make sense to me, noting some drawbacks that came up in the [Zulip discussion](https://rust-lang.zulipchat.com/#narrow/channel/213817-t-lang/topic/namespaced.20tool.20attrs/with/562544172). These would have to overcome implementation complexity involving name resolution in attributes, or find a way to avoid doing that.\n\nWhile I find these possibilities appealing, I don't think we should let the perfect be the enemy of the good. First, because we might not need it. Second, because there aren't significant ecosystem effects of someone adopting `#![register_tool]` in their own codebase. If we release a more fancy version of this feature in the future, users will be free to migrate to it independent of their dependencies or dependents. In the less-common case where a tool operates on attribute metadata from multiple crates in a crate graph, it should still be possible to define a migration story that supports both schemes simultaneously."
+    },
+    {
+      "id": 3629768600,
+      "author": "rust-rfcbot",
+      "created_at": "2025-12-09T01:19:30Z",
+      "updated_at": "2026-05-27T06:40:09Z",
+      "body": "Team member @tmandry has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [ ] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 4552043323,
+      "author": "traviscross",
+      "created_at": "2026-05-27T06:40:04Z",
+      "updated_at": "2026-05-27T06:40:04Z",
+      "body": "@rfcbot reviewed\n\nThanks @jyn514 for pushing this forward and for the care that clearly went into this RFC.\n\nAdmittedly, this RFC leaves me a bit dissatisfied.  In other places, we've been pushing toward more pervasive path-based resolution and away from the exceptions to that.  This goes a bit the other way.  But having now looked this over carefully, I see why.  I don't have any better ideas.  And this use case is important.  So let's do it.\n"
+    },
+    {
+      "id": 4552044273,
+      "author": "rust-rfcbot",
+      "created_at": "2026-05-27T06:40:11Z",
+      "updated_at": "2026-05-27T06:40:11Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3808#issuecomment-3629768600). :bell:"
+    },
+    {
+      "id": 4637709548,
+      "author": "rust-rfcbot",
+      "created_at": "2026-06-06T06:41:49Z",
+      "updated_at": "2026-06-06T06:41:49Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3808#issuecomment-3629768600), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

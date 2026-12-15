@@ -1,0 +1,52 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 2010,
+  "title": "Const/static type annotation elision",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "schuster",
+  "created_at": "2017-05-29T15:00:06Z",
+  "closed_at": "2017-09-11T16:02:34Z",
+  "labels": [
+    "Ergonomics Initiative",
+    "T-lang",
+    "final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 325827854,
+      "author": "nikomatsakis",
+      "created_at": "2017-08-29T22:56:01Z",
+      "updated_at": "2017-08-29T22:56:01Z",
+      "body": "@rfcbot fcp postpone\n\nI'm moving to **postpone** the RFC. Overall, while I still think that there's a problem here to be solved, I'm not sure that we've quite found the right formula for doing it. I think we should put this off and return to it in the future, once some of the dust has settled. \n\nOne point that sticks out in my mind is that, based on [the data](https://github.com/rust-lang/rfcs/pull/2010#issuecomment-322345570) that @schuster gathered, it looks like enabling `i32` fallback would basically always pick the wrong type for simple things like `const FOO = 22`. **This means you would still have to annotate cases of simple integer literals, and yet those appears to be the vast majority of constants!**\n\nOn the other hand, there are two other non-trivial cases that would be helped:\n\n- The `const SOMETHING: Foo = Foo { }` and `const SOMETHING: Foo = Foo(...)` repetition (fairly common, based on @schuster's statistics).\n- Array literals where you have to say the length `const Foo: [u8; 3] = [...]`; often you can do `const Foo: &[u8] = &[...]` instead here though.\n\nThe alternatives I see:\n\n- Broader inference could help with integers, but I'd not want to go there just now. *Maybe* later, after we gain more experience in other areas (e.g. impl Trait), where it appears that broader inference will be needed.\n- Perhaps [something syntactic like @petrochenkov suggested](https://github.com/rust-lang/rfcs/pull/2010#issuecomment-312753841) would be better, but that feels kind of scary to me. It's not something we have precedent for. I don't think we have a good idea what it's corner cases are, or how it would feel to have two distinct kinds of inference co-existing in the compiler."
+    },
+    {
+      "id": 325827859,
+      "author": "rfcbot",
+      "created_at": "2017-08-29T22:56:01Z",
+      "updated_at": "2017-08-30T22:55:09Z",
+      "body": "Team member @nikomatsakis has proposed to postpone this. The next step is review by the rest of the tagged teams:\n\n* [x] @aturon\n* [x] @eddyb\n* [x] @nikomatsakis\n* [x] @nrc\n* [x] @pnkfelix\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/dikaiosune/rust-dashboard/blob/master/RFCBOT.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 326145054,
+      "author": "rfcbot",
+      "created_at": "2017-08-30T23:15:47Z",
+      "updated_at": "2017-08-30T23:15:47Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2010#issuecomment-325827859). :bell:"
+    },
+    {
+      "id": 326145055,
+      "author": "rfcbot",
+      "created_at": "2017-08-30T23:15:47Z",
+      "updated_at": "2017-08-30T23:15:47Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2010#issuecomment-325827859). :bell:"
+    },
+    {
+      "id": 328310016,
+      "author": "rfcbot",
+      "created_at": "2017-09-09T23:41:21Z",
+      "updated_at": "2017-09-09T23:41:21Z",
+      "body": "The final comment period is now complete."
+    }
+  ]
+}

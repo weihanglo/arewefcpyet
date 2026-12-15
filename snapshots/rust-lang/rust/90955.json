@@ -1,0 +1,82 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 90955,
+  "title": "Rename `FilenameTooLong` to `InvalidFilename` and also use it for Windows' `ERROR_INVALID_NAME`",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "JohnTitor",
+  "created_at": "2021-11-16T18:25:27Z",
+  "closed_at": "2022-02-12T01:23:38Z",
+  "labels": [
+    "O-windows",
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 971818665,
+      "author": "m-ou-se",
+      "created_at": "2021-11-17T17:54:07Z",
+      "updated_at": "2021-11-17T17:54:07Z",
+      "body": "Seems reasonable to me. Since the ErrorKind mapping is something we keep stable, let's quickly get some more eyes on it before merging it:\n\n@rfcbot merge"
+    },
+    {
+      "id": 971882634,
+      "author": "kennytm",
+      "created_at": "2021-11-17T19:01:25Z",
+      "updated_at": "2021-11-18T03:02:58Z",
+      "body": "😕 rfcbot not responding ↑\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 971978699,
+      "author": "rfcbot",
+      "created_at": "2021-11-17T20:37:09Z",
+      "updated_at": "2022-01-31T11:16:17Z",
+      "body": "Team member @m-ou-se has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @BurntSushi\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [x] @m-ou-se\n* [x] @yaahc\n\nConcerns:\n\n* ~~broken symlinks~~ resolved by https://github.com/rust-lang/rust/pull/90955#issuecomment-1025630346\n* ~~should-map-to-FilenameInvalid-renamed-from-FilenameTooLong~~ resolved by https://github.com/rust-lang/rust/pull/90955#issuecomment-1025598968\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 977782173,
+      "author": "m-ou-se",
+      "created_at": "2021-11-24T11:22:34Z",
+      "updated_at": "2021-11-24T11:22:34Z",
+      "body": "@rfcbot concern broken symlinks\n\nSee https://github.com/rust-lang/rust/pull/90955#issuecomment-977738545"
+    },
+    {
+      "id": 1016867010,
+      "author": "joshtriplett",
+      "created_at": "2022-01-19T21:04:40Z",
+      "updated_at": "2022-01-19T21:04:40Z",
+      "body": "@rfcbot concern should-map-to-FilenameInvalid-renamed-from-FilenameTooLong"
+    },
+    {
+      "id": 1025598968,
+      "author": "joshtriplett",
+      "created_at": "2022-01-31T10:38:55Z",
+      "updated_at": "2022-01-31T10:38:55Z",
+      "body": "@rfcbot resolved should-map-to-FilenameInvalid-renamed-from-FilenameTooLong"
+    },
+    {
+      "id": 1025630346,
+      "author": "m-ou-se",
+      "created_at": "2022-01-31T11:16:15Z",
+      "updated_at": "2022-01-31T11:16:15Z",
+      "body": "@rfcbot resolve broken symlinks"
+    },
+    {
+      "id": 1025630414,
+      "author": "rfcbot",
+      "created_at": "2022-01-31T11:16:18Z",
+      "updated_at": "2022-01-31T11:16:18Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/90955#issuecomment-971978699). :bell:"
+    },
+    {
+      "id": 1034796342,
+      "author": "rfcbot",
+      "created_at": "2022-02-10T11:16:45Z",
+      "updated_at": "2022-02-10T11:16:45Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/90955#issuecomment-971978699), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

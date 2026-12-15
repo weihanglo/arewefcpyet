@@ -1,0 +1,47 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 68206,
+  "title": "Mutex and RwLock are unsound in presence of discriminant elision",
+  "kind": "issue",
+  "state": "closed",
+  "author": "tmiasko",
+  "created_at": "2020-01-14T07:11:48Z",
+  "closed_at": "2020-02-11T23:56:02Z",
+  "labels": [
+    "I-unsound",
+    "P-high",
+    "T-compiler",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 575406571,
+      "author": "nikomatsakis",
+      "created_at": "2020-01-17T00:12:18Z",
+      "updated_at": "2020-01-17T00:12:18Z",
+      "body": "@rfcbot fcp merge\n\nWe discussed this in [today's @rust-lang/lang meeting](https://github.com/rust-lang/lang-team/blob/master/minutes/2020-01-16.md). The consensus was that we should inhibit niches from propagating out from `UnsafeCell<T>` in order to resolve this unsoundness. I'm doing an fcp merge to make this decision official.\n\nI've prepared a [write-up of the situation that covers reasoning and implications](https://hackmd.io/7rk-0h8WTqKQgaWB6aaeaw). Please review it and see if there are things missing from this thread.\n\nIn particular, I outlined the problems and implications of the decision, but I'd like to add anything I've overlooked. One aspect I'd like some feedback on in particular is my summary of @RalfJung's comment, in the [What about cell](https://hackmd.io/7rk-0h8WTqKQgaWB6aaeaw#What-about-Cell) section.\n\nPresuming we decide to 'merge' this proposal, I would think that we could close the bug by:\n\n* Implementing the change\n* Adding a \"normative\" section to the discussion of niches in the unsafe code guidelines reference"
+    },
+    {
+      "id": 575406577,
+      "author": "rfcbot",
+      "created_at": "2020-01-17T00:12:19Z",
+      "updated_at": "2020-01-23T03:10:19Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Centril\n* [x] @cramertj\n* [x] @eddyb\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 577326908,
+      "author": "rfcbot",
+      "created_at": "2020-01-22T18:41:35Z",
+      "updated_at": "2020-01-22T18:41:35Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/68206#issuecomment-575406577). :bell:"
+    },
+    {
+      "id": 581057797,
+      "author": "rfcbot",
+      "created_at": "2020-02-01T18:42:28Z",
+      "updated_at": "2020-02-01T18:42:28Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/68206#issuecomment-575406577), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

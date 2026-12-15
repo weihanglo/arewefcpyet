@@ -1,0 +1,50 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 128261,
+  "title": "impl `Default` for collection iterators that don't already have it",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "clarfonthey",
+  "created_at": "2024-07-27T06:06:20Z",
+  "closed_at": "2024-08-07T22:29:25Z",
+  "labels": [
+    "A-binaryheap",
+    "A-btree",
+    "A-collections",
+    "A-vecdeque",
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 2254580326,
+      "author": "Amanieu",
+      "created_at": "2024-07-28T16:58:25Z",
+      "updated_at": "2024-07-28T16:58:25Z",
+      "body": "This implements `Default` for:\n- `VecDeque`'s `Iter` and `IterMut`\n- `BTreeMap`'s `RangeMut` and `ValuesMut`\n- `BinaryHeap`'s `Iter`\n\nThese are trait impls and therefore instantly stable.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 2254580347,
+      "author": "rfcbot",
+      "created_at": "2024-07-28T16:58:27Z",
+      "updated_at": "2024-07-28T17:16:33Z",
+      "body": "Team member @Amanieu has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [ ] @m-ou-se\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2254585768,
+      "author": "rfcbot",
+      "created_at": "2024-07-28T17:17:43Z",
+      "updated_at": "2024-07-28T17:17:43Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/128261#issuecomment--2040386949). :bell:"
+    },
+    {
+      "id": 2273962180,
+      "author": "rfcbot",
+      "created_at": "2024-08-07T17:23:09Z",
+      "updated_at": "2024-08-07T17:23:09Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/128261#issuecomment--2040386949), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 52090,
+  "title": "Tracking issue for #[wasm_import_module]",
+  "kind": "issue",
+  "state": "closed",
+  "author": "alexcrichton",
+  "created_at": "2018-07-06T00:32:34Z",
+  "closed_at": "2018-07-20T08:40:11Z",
+  "labels": [
+    "B-unstable",
+    "C-tracking-issue",
+    "O-wasm",
+    "T-compiler"
+  ],
+  "comments": [
+    {
+      "id": 402956687,
+      "author": "nagisa",
+      "created_at": "2018-07-06T07:53:13Z",
+      "updated_at": "2018-07-06T07:53:13Z",
+      "body": "@rfcbot merge\n\nSeems fairly uncontroversial change to me. @alexcrichton summarized this better than I could above, so read that.\n\nAFAIK `env` is also the most common \"section\" in use, so this attribute would not see too much of an use, but when some library uses a section other than `env`, this becomes critical for interop with that library."
+    },
+    {
+      "id": 402956691,
+      "author": "rfcbot",
+      "created_at": "2018-07-06T07:53:13Z",
+      "updated_at": "2018-07-11T16:42:40Z",
+      "body": "Team member @nagisa has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [ ] @Zoxc\n* [x] @cramertj\n* [ ] @eddyb\n* [x] @estebank\n* [ ] @michaelwoerister\n* [x] @nagisa\n* [ ] @nikomatsakis\n* [ ] @oli-obk\n* [x] @petrochenkov\n* [ ] @pnkfelix\n* [ ] @varkor\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    }
+  ]
+}

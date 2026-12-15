@@ -1,0 +1,50 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 142682,
+  "title": "Update bundled musl to 1.2.5",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "Gankra",
+  "created_at": "2025-06-18T15:22:20Z",
+  "closed_at": "2025-11-01T20:09:15Z",
+  "labels": [
+    "A-CI",
+    "A-testsuite",
+    "S-waiting-on-bors",
+    "T-compiler",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "needs-crater",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 3386987408,
+      "author": "wesleywiser",
+      "created_at": "2025-10-09T18:08:10Z",
+      "updated_at": "2025-10-09T18:08:10Z",
+      "body": "Looking a few of the random failures, all are related to the (now missing) `open64` symbol however, `cargo update && cargo build` succeeds as newer `getrandom` and `libc` libraries resolve this issue. At this point, I don't see any reason to delay this update to wait for more of the ecosystem to update as many of the regressed crates seem to be completely inactive or abandoned.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 3386987576,
+      "author": "rust-rfcbot",
+      "created_at": "2025-10-09T18:08:13Z",
+      "updated_at": "2025-10-21T16:21:14Z",
+      "body": "Team member @wesleywiser has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Mark-Simulacrum\n* [x] @Noratrieb\n* [ ] @SparrowLii\n* [x] @cjgillot\n* [x] @davidtwco\n* [x] @estebank\n* [x] @jieyouxu\n* [x] @matthewjasper\n* [ ] @nagisa\n* [x] @oli-obk\n* [x] @petrochenkov\n* [x] @spastorino\n* [x] @wesleywiser\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3427538580,
+      "author": "rust-rfcbot",
+      "created_at": "2025-10-21T16:27:03Z",
+      "updated_at": "2025-10-21T16:27:03Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/142682#issuecomment-3386987576). :bell:"
+    },
+    {
+      "id": 3473885059,
+      "author": "rust-rfcbot",
+      "created_at": "2025-10-31T16:30:36Z",
+      "updated_at": "2025-10-31T16:30:36Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/142682#issuecomment-3386987576), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

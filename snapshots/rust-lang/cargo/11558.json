@@ -1,0 +1,46 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 11558,
+  "title": "feat: stabilize auto fix note",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "Muscraft",
+  "created_at": "2023-01-10T20:03:17Z",
+  "closed_at": "2023-01-22T01:36:44Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-cargo",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1377797661,
+      "author": "epage",
+      "created_at": "2023-01-10T20:18:11Z",
+      "updated_at": "2023-01-10T20:18:11Z",
+      "body": "@rfcbot fcp merge\n\nExample output\n```\nwarning: `foo` (lib) generated 1 warning (run `cargo fix --lib -p foo` to apply 1 suggestion)\nwarning: `foo` (lib test) generated 1 warning (1 duplicate)\n```\n\nFrom last time, our open questions were\n- Should the message stay in the summary line or be on its own line?\n  - The summary line can be very long with the current implementation\n- Should the command be specific or genera?\n- Should the command to run be per target or shown once at the end?\n- Should version control specific flags be added to the command to run?\n\nbut not having seen any talk of this feature, we have no way to progress without just stablizing it and refining it from there (or reverting this PR). "
+    },
+    {
+      "id": 1377797681,
+      "author": "rfcbot",
+      "created_at": "2023-01-10T20:18:12Z",
+      "updated_at": "2023-01-11T11:19:07Z",
+      "body": "Team member @epage has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Eh2406\n* [x] @ehuss\n* [x] @epage\n* [ ] @joshtriplett\n* [x] @weihanglo\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1378599123,
+      "author": "rfcbot",
+      "created_at": "2023-01-11T11:19:45Z",
+      "updated_at": "2023-01-11T11:19:45Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/cargo/pull/11558#issuecomment-1377797681). :bell:"
+    },
+    {
+      "id": 1399232241,
+      "author": "rfcbot",
+      "created_at": "2023-01-21T11:22:24Z",
+      "updated_at": "2023-01-21T11:22:24Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/cargo/pull/11558#issuecomment-1377797681), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

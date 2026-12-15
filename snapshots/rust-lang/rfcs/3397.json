@@ -1,0 +1,50 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 3397,
+  "title": "Bundle local images in rustdoc output",
+  "kind": "pull_request",
+  "state": "open",
+  "author": "GuillaumeGomez",
+  "created_at": "2023-02-27T09:58:56Z",
+  "closed_at": null,
+  "labels": [
+    "T-rustdoc"
+  ],
+  "comments": [
+    {
+      "id": 1485009099,
+      "author": "GuillaumeGomez",
+      "created_at": "2023-03-27T11:54:41Z",
+      "updated_at": "2023-03-27T11:54:41Z",
+      "body": "There weren't many comments so I guess we can start the last part of the process.\n\n@rfcbot merge"
+    },
+    {
+      "id": 1485009119,
+      "author": "rfcbot",
+      "created_at": "2023-03-27T11:54:43Z",
+      "updated_at": "2026-06-07T15:04:38Z",
+      "body": "@GuillaumeGomez has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @GuillaumeGomez\n* [ ] @Manishearth\n* [x] @Nemo157\n* [ ] @aDotInTheVoid\n* [ ] @camelid\n* [ ] @jsha\n* [x] @notriddle\n\nConcerns:\n\n* Crate size (https://github.com/rust-lang/rfcs/pull/3397#issuecomment-1553461246)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1553461246,
+      "author": "jsha",
+      "created_at": "2023-05-18T18:31:08Z",
+      "updated_at": "2023-05-18T18:31:08Z",
+      "body": "Thanks for working on this. I really support the goals - consistent reliable images and scripts across local, self-hosted, and docs.rs.\n\nBut I'm dissatisfied with the implementation plan for docs.rs: embedding images in the .crate file uploaded to crates.io. I think it unnecessarily bloats .crate files, which wastes bandwidth for crates.io, for end-users, and for CI platforms. Docs.rs downloads each crate once; the various other users of crates download them millions of times. We shouldn't include bytes that are only useful for documentation. Can we find a different solution?\n\nWhen we first started talking about this issue I was not worried about crate size because I figured this would be mostly used for project icons, and they would be ~5kB of SVG. But thinking about it more I realize some crates will want larger images to illustrate complex concepts. Most doc authors are not experts in minimizing image files, and rustdoc won't have any way to automatically minimize them. And I'd really like to have a rigorous way to use scripts, too; and useful scripts like KaTeX are in the ~200kB range.\n\nIIRC crates.io's limit on crate size is 50MB. In some sense that's good since it means there's plenty of room for doc resources. But on the other hand it's bad since it would allow making very big crate files filled up with doc resources. Of course it is currently allowed to make very big crates anyhow, but this feature would create more incentive to do so.\n\n@rfcbot concern Crate size\n\nThe main constraints that are challenging:\n\n - For docs.rs, we would like the doc build process to not have network access. It should receive a .crate file as input on the filesytem, and output documentation on the filesystem.\n - Local / self-hosted doc builds sometimes include docs for dependencies. When building dependencies, rustdoc only \"knows\" about the .crate file for that dependency.\n\nFor the first problem, docs.rs would have to introduce another input. We could make that input predictable, and pre-fetch it to the filesystem before running the build rather than having the doc build process fetch it. I don't love having another input in docs.rs but I think it would be better than making packages bigger for all non-doc uses. We could reduce the operational problems by only fetching that alternate input from one specific host - like crates.io, or another host created for the purpose.\n\nFor the second problem, there would have to be a well-known place to fetch additional resources for a given .crate file.\n\nFor user experience, we would want to avoid doc authors needing to create separate credentials for uploading doc resources. That argues in favor of having a way to upload additional files to crates.io, specifically linked to a crate version and using the same credentials as the crate itself. I know this makes for a much more complex project. I'd love to find a better way but am having trouble thinking of one!"
+    },
+    {
+      "id": 6151869152,
+      "author": "camelid",
+      "created_at": "2026-10-13T17:59:41Z",
+      "updated_at": "2026-10-13T17:59:41Z",
+      "body": "I'm cancelling the FCP here since this hasn't seen activity in a long time (and the team itself has changed since then).\n\n@rfcbot fcp cancel"
+    },
+    {
+      "id": 6151869828,
+      "author": "rust-rfcbot",
+      "created_at": "2026-10-13T17:59:43Z",
+      "updated_at": "2026-10-13T17:59:43Z",
+      "body": "@camelid proposal cancelled."
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 113510,
+  "title": "Document soundness of Integer -> Pointer -> Integer conversions in `const` contexts.",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "onestacked",
+  "created_at": "2023-07-09T16:39:10Z",
+  "closed_at": "2023-09-05T15:31:03Z",
+  "labels": [
+    "A-const-eval",
+    "S-waiting-on-bors",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1660907114,
+      "author": "joshtriplett",
+      "created_at": "2023-08-01T18:57:58Z",
+      "updated_at": "2023-08-01T18:57:58Z",
+      "body": "@rfcbot merge\n\n@scottmcm has a suggestion/concern he's going to raise, but since we know this needs an FCP I'm going ahead and starting one."
+    },
+    {
+      "id": 1660907140,
+      "author": "rfcbot",
+      "created_at": "2023-08-01T18:58:00Z",
+      "updated_at": "2023-08-01T19:50:02Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [ ] @pnkfelix\n* [x] @scottmcm\n* [x] @tmandry\n\nConcerns:\n\n* ~~concept-vs-method~~ resolved by https://github.com/rust-lang/rust/pull/113510#issuecomment-1660980590\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1660933568,
+      "author": "scottmcm",
+      "created_at": "2023-08-01T19:15:04Z",
+      "updated_at": "2023-08-01T19:15:04Z",
+      "body": "Absolutely in favour in the abstract 👍\n\nI do think, though, that we want it to be able to general idea of transmuting, rather than limiting the text to allowing it only via `mem::transmute` and `ptr::invalid`.  (For example, `mem::transmute_copy` feels like it ought not to be UB.)\n\nI've proposed some alternative text above to kick of discussion about the best way to phrase such a guarantee.\n@rfcbot concern concept-vs-method\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 1660980590,
+      "author": "scottmcm",
+      "created_at": "2023-08-01T19:49:58Z",
+      "updated_at": "2023-08-01T19:49:58Z",
+      "body": "@rfcbot resolve concept-vs-method\n\nThough, other folks, please review the text to ensure it's still something with which you're ok."
+    },
+    {
+      "id": 1660980741,
+      "author": "rfcbot",
+      "created_at": "2023-08-01T19:50:05Z",
+      "updated_at": "2023-08-01T19:50:05Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/113510#issuecomment-1660907140). :bell:"
+    },
+    {
+      "id": 1675291782,
+      "author": "rfcbot",
+      "created_at": "2023-08-11T19:51:09Z",
+      "updated_at": "2023-08-11T19:51:09Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/113510#issuecomment-1660907140), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

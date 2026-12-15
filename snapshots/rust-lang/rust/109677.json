@@ -1,0 +1,71 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 109677,
+  "title": "Stabilize raw-dylib, link_ordinal, import_name_type and -Cdlltool",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "dpaoliello",
+  "created_at": "2023-03-27T20:32:35Z",
+  "closed_at": "2023-05-06T03:17:40Z",
+  "labels": [
+    "A-testsuite",
+    "S-waiting-on-bors",
+    "T-bootstrap",
+    "T-compiler",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 1491574605,
+      "author": "michaelwoerister",
+      "created_at": "2023-03-31T09:00:20Z",
+      "updated_at": "2023-03-31T09:00:20Z",
+      "body": "Thanks, @dpaoliello! Let's start the FCP then. This includes the lang team for final sign off on the `import_name_type` field of the `#[link]` attribute. In https://github.com/rust-lang/rust/pull/100732#issuecomment-1225873457, @joshtriplett gave a general OK for the new key, but let's make it part of an FCP.\n\n@dpaoliello's extensive stabilization report is in the tracking issue at https://github.com/rust-lang/rust/issues/58713#issuecomment-1485826095.\n\n@rfcbot fcp merge\n"
+    },
+    {
+      "id": 1491574659,
+      "author": "rfcbot",
+      "created_at": "2023-03-31T09:00:22Z",
+      "updated_at": "2023-04-21T16:43:33Z",
+      "body": "Team member @michaelwoerister has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Aaron1011\n* [x] @cjgillot\n* [x] @davidtwco\n* [x] @eddyb\n* [x] @estebank\n* [x] @joshtriplett\n* [x] @lcnr\n* [x] @matthewjasper\n* [x] @michaelwoerister\n* [x] @nagisa\n* [x] @nikomatsakis\n* [x] @oli-obk\n* [x] @petrochenkov\n* [x] @pnkfelix\n* [x] @scottmcm\n* [x] @tmandry\n* [x] @wesleywiser\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1496401392,
+      "author": "nikomatsakis",
+      "created_at": "2023-04-04T18:16:52Z",
+      "updated_at": "2023-04-04T18:16:52Z",
+      "body": "@rfcbot fcp reviewed "
+    },
+    {
+      "id": 1496789825,
+      "author": "tmandry",
+      "created_at": "2023-04-05T01:09:05Z",
+      "updated_at": "2023-04-05T01:09:05Z",
+      "body": "I think it's a bit unfortunate that in the compiler we use `dylib` to mean Rust and `cdylib` to mean native, but here `dylib` is used to mean native. That said this was already stabilized for most platforms, so we won't revisit that here (and perhaps it was already discussed).\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 1517099821,
+      "author": "pnkfelix",
+      "created_at": "2023-04-21T00:40:12Z",
+      "updated_at": "2023-04-21T00:40:12Z",
+      "body": "@rfcbot fcp reviewed"
+    },
+    {
+      "id": 1517099887,
+      "author": "rfcbot",
+      "created_at": "2023-04-21T00:40:18Z",
+      "updated_at": "2023-04-21T00:40:18Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/109677#issuecomment-1491574659). :bell:"
+    },
+    {
+      "id": 1529201449,
+      "author": "rfcbot",
+      "created_at": "2023-05-01T00:40:19Z",
+      "updated_at": "2023-05-01T00:40:19Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/109677#issuecomment-1491574659), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

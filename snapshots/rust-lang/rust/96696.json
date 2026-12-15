@@ -1,0 +1,39 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 96696,
+  "title": "Add `DirEntry::symlink_metadata` to replace `DirEntry::metadata`",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "tbu-",
+  "created_at": "2022-05-04T08:28:00Z",
+  "closed_at": "2022-05-11T22:07:45Z",
+  "labels": [
+    "S-waiting-on-review",
+    "T-libs-api",
+    "disposition-close",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1122957941,
+      "author": "dtolnay",
+      "created_at": "2022-05-10T22:25:31Z",
+      "updated_at": "2022-05-10T22:25:31Z",
+      "body": "@rfcbot fcp close\n\nI think I would prefer not to make this change. To me, conceptually `DirEntry` refers strongly to the filesystem entry in the specific directory whose `read_dir` you are iterating over. When you get its metadata, you get the metadata of the thing in that directory, which is the symlink.\n\nIn contrast, it makes sense to me that `fs::metadata` (which takes a `Path` argument) looks at the thing behind the symlink. The filesystem path of the symlink is just \"another name for\" the thing that the link refers to. Whether you request the metadata using one name or another, you are referring to the same object just by different names (different paths). A separate `fs::symlink_metadata` is warranted to get the metadata of the symlink instead.\n\nNot to say that unix naming is terrific, but the names here seem analogous to me to the naming of `stat` + `lstat` + `fstat`, which I think are fine names. `stat`, the short/default name, follows symlinks, because you give it a path and we think of symlinks as just \"a name for\" the thing pointed to. If you want the metadata of the symlink itself, that's made explicit by `lstat`, just like `symlink_metadata`. Finally for `fstat` which takes fd and not a path, we're talking about the metadata of that specific file, not what it points to if it's a symlink, just like we're talking about the metadata of that specific DirEntry, without that needing to be clarified in the function name."
+    },
+    {
+      "id": 1122957954,
+      "author": "rfcbot",
+      "created_at": "2022-05-10T22:25:32Z",
+      "updated_at": "2022-05-11T16:58:41Z",
+      "body": "Team member @dtolnay has proposed to close this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [x] @m-ou-se\n* [x] @yaahc\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1124021409,
+      "author": "rfcbot",
+      "created_at": "2022-05-11T17:00:25Z",
+      "updated_at": "2022-05-11T17:00:25Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/96696#issuecomment-1122957954). :bell:"
+    }
+  ]
+}

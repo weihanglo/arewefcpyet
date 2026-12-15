@@ -1,0 +1,89 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 132325,
+  "title": "rework winnowing to sensibly handle global where-bounds",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "lcnr",
+  "created_at": "2024-10-29T16:43:33Z",
+  "closed_at": "2024-12-17T12:06:28Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-types",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors"
+  ],
+  "comments": [
+    {
+      "id": 2477104235,
+      "author": "lcnr",
+      "created_at": "2024-11-14T18:12:54Z",
+      "updated_at": "2024-11-14T18:13:27Z",
+      "body": "hello there :3\n\nsee the PR description for an in-depth summary of what's going on there. The actual changes in this PR are very limited, see the \"How does this differ from stable\" section.\n\n@rfcbot fcp merge\n\n"
+    },
+    {
+      "id": 2477106750,
+      "author": "lcnr",
+      "created_at": "2024-11-14T18:14:12Z",
+      "updated_at": "2024-11-14T18:15:19Z",
+      "body": "@rfcbot fcp merge"
+    },
+    {
+      "id": 2477108514,
+      "author": "rfcbot",
+      "created_at": "2024-11-14T18:15:10Z",
+      "updated_at": "2024-12-04T14:18:37Z",
+      "body": "Team member @lcnr has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @BoxyUwU\n* [x] @compiler-errors\n* [ ] @jackh726\n* [x] @lcnr\n* [ ] @nikomatsakis\n* [x] @oli-obk\n* [x] @spastorino\n\nConcerns:\n\n* ~~crater-analysis~~ resolved by https://github.com/rust-lang/rust/pull/132325#issuecomment--1777398058\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2492627236,
+      "author": "compiler-errors",
+      "created_at": "2024-11-22T00:29:09Z",
+      "updated_at": "2024-11-22T00:29:09Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 2514350159,
+      "author": "rfcbot",
+      "created_at": "2024-12-03T11:57:11Z",
+      "updated_at": "2024-12-03T11:57:11Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/132325#issuecomment--1817858782). :bell:"
+    },
+    {
+      "id": 2515634384,
+      "author": "nikomatsakis",
+      "created_at": "2024-12-03T21:58:16Z",
+      "updated_at": "2024-12-03T21:58:16Z",
+      "body": "@rfcbot concern crater-analysis\n\nI may be missing it, but I don't see much discussion of the crater results. I'm trying to understand what I'm looking at. For example, what accounts for the [failures here](https://crater-reports.s3.amazonaws.com/pr-132325/try%236d565b71a096078f59574161a2a382ec4a1eb751/gh/Siiir.rust-lang_reco/log.txt) and why are they ok?\n\n```\n[INFO] [stdout] error[E0283]: type annotations needed: cannot satisfy `for<'a> Self: Fn(&'a Matrix<f32, Const<26>, Const<1>, ArrayStorage<f32, 26, 1>>)`\n[INFO] [stdout]   |\n[INFO] [stdout]   = note: cannot satisfy `for<'a> Self: Fn(&'a Matrix<f32, Const<26>, Const<1>, ArrayStorage<f32, 26, 1>>)`\n[INFO] [stdout]   = help: the trait `Fn(&Matrix<f32, Const<26>, Const<1>, ArrayStorage<f32, 26, 1>>)` is implemented for `&_`\n[INFO] [stdout]   = help: for that trait implementation, expected `&_`, found `Self`\n[INFO] [stdout] note: required by a bound in `LClassifier`\n[INFO] [stdout]  --> src/ty.rs:4:28\n[INFO] [stdout]   |\n[INFO] [stdout] 4 |     pub trait LClassifier: Fn(&crate::CpCounterFVec) -> Vec<crate::LangName> {}\n[INFO] [stdout]   |                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `LClassifier`\n[INFO] [stdout] \n[INFO] [stdout] \n[INFO] [stdout] error[E0283]: type annotations needed: cannot satisfy `for<'a> Self: Fn(&'a Matrix<f32, Const<26>, Const<1>, ArrayStorage<f32, 26, 1>>)`\n[INFO] [stdout]   |\n[INFO] [stdout]   = note: cannot satisfy `for<'a> Self: Fn(&'a Matrix<f32, Const<26>, Const<1>, ArrayStorage<f32, 26, 1>>)`\n[INFO] [stdout]   = help: the trait `Fn(&Matrix<f32, Const<26>, Const<1>, ArrayStorage<f32, 26, 1>>)` is implemented for `&_`\n[INFO] [stdout]   = help: for that trait implementation, expected `&_`, found `Self`\n[INFO] [stdout] note: required by a bound in `LClassifier`\n[INFO] [stdout]  --> src/ty.rs:4:28\n[INFO] [stdout]   |\n[INFO] [stdout] 4 |     pub trait LClassifier: Fn(&crate::CpCounterFVec) -> Vec<crate::LangName> {}\n[INFO] [stdout]   |                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `LClassifier`\n[INFO] [stdout] \n```"
+    },
+    {
+      "id": 2517569238,
+      "author": "nikomatsakis",
+      "created_at": "2024-12-04T14:18:23Z",
+      "updated_at": "2024-12-04T14:18:23Z",
+      "body": "@rfcbot resolve crater-analysis\n\nOK, it seems I was confused, good!"
+    },
+    {
+      "id": 2517569653,
+      "author": "nikomatsakis",
+      "created_at": "2024-12-04T14:18:33Z",
+      "updated_at": "2024-12-04T14:18:33Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 2517569947,
+      "author": "rfcbot",
+      "created_at": "2024-12-04T14:18:39Z",
+      "updated_at": "2024-12-04T14:18:39Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/132325#issuecomment--1817858782). :bell:"
+    },
+    {
+      "id": 2543127812,
+      "author": "rfcbot",
+      "created_at": "2024-12-14T14:19:26Z",
+      "updated_at": "2024-12-14T14:19:26Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/132325#issuecomment--1817858782), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

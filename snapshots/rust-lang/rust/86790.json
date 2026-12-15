@@ -1,0 +1,49 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 86790,
+  "title": "Document iteration order of `retain` functions",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "janikrabe",
+  "created_at": "2021-07-01T21:18:03Z",
+  "closed_at": "2021-07-23T23:17:41Z",
+  "labels": [
+    "A-btree",
+    "A-collections",
+    "A-hashtable",
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 874019441,
+      "author": "m-ou-se",
+      "created_at": "2021-07-05T10:59:32Z",
+      "updated_at": "2021-07-05T10:59:32Z",
+      "body": "This promises .retain() on BTreeMap and BTreeSet visits the elements in order, as they already do right now.\n\nMy thoughts: I can imagine there might be some more efficient implementation that calls the predicate in a different order based on the structure of the tree, but there are probably already people depending on the order of .retain(), since we have the same promise for some other data structures. If we find out about an optimized version that does not call the predicate in order, we can consider adding a `retain_unordered` if the difference is significant. But for `retain`, it'd be good to promise the current behaviour as stable, since that's most likely what many users already expect and assume.\n\n@rfcbot merge"
+    },
+    {
+      "id": 874019445,
+      "author": "rfcbot",
+      "created_at": "2021-07-05T10:59:33Z",
+      "updated_at": "2021-07-12T19:03:49Z",
+      "body": "Team member @m-ou-se has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [x] @m-ou-se\n* [x] @yaahc\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 875858871,
+      "author": "rfcbot",
+      "created_at": "2021-07-07T19:07:52Z",
+      "updated_at": "2021-07-07T19:07:52Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/86790#issuecomment-874019445). :bell:"
+    },
+    {
+      "id": 881946501,
+      "author": "rfcbot",
+      "created_at": "2021-07-17T19:11:28Z",
+      "updated_at": "2021-07-17T19:11:28Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/86790#issuecomment-874019445), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

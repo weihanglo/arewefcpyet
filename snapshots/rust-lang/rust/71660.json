@@ -1,0 +1,42 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 71660,
+  "title": "impl PartialEq<Vec<B>> for &[A], &mut [A]",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "sollyucko",
+  "created_at": "2020-04-29T02:13:43Z",
+  "closed_at": "2020-06-22T16:39:28Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "S-waiting-on-fcp",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "needs-fcp",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 643575553,
+      "author": "dtolnay",
+      "created_at": "2020-06-13T05:59:48Z",
+      "updated_at": "2020-06-13T05:59:48Z",
+      "body": "@rust-lang/libs:\n@rfcbot fcp merge\n\n```rust\nimpl PartialEq<Vec<B>> for &[A] where A: PartialEq<B> {...}\nimpl PartialEq<Vec<B>> for &mut [A] where A: PartialEq<B> {...}\n```\n\nhttps://github.com/rust-lang/rfcs/issues/2917#issue-608440680 calls out that the reverse direction already exists: Vec\\<A\\> implements PartialEq\\<&amp;\\[B\\]\\> and PartialEq\\<&amp;mut \\[B\\]\\>. In addition the other PartialEq impls involving \\[T\\], &amp;\\[T\\], &amp;mut \\[T\\], and \\[T; N\\] are implemented symmetrically.\n\nProbably the reason these two were left out was that it would have been disallowed by the orphan rule prior to Rust 1.41:\n\n```console\nerror[E0210]: type parameter `A` must be used as the type parameter for some local type (e.g., `MyStruct<A>`)\n    --> src/liballoc/vec.rs:2260:1\n     |\n2260 | impl<A, B> PartialEq<Vec<B>> for &[A] where A: PartialEq<B> {\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ type parameter `A` must be used as the type parameter for some local type\n     |\n     = note: only traits defined in the current crate can be implemented for a type parameter\n```"
+    },
+    {
+      "id": 643575558,
+      "author": "rfcbot",
+      "created_at": "2020-06-13T05:59:49Z",
+      "updated_at": "2020-06-13T13:07:08Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @SimonSapin\n* [x] @dtolnay\n* [x] @sfackler\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 643621804,
+      "author": "rfcbot",
+      "created_at": "2020-06-13T13:10:30Z",
+      "updated_at": "2020-06-13T13:10:30Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/71660#issuecomment-643575558). :bell:"
+    }
+  ]
+}

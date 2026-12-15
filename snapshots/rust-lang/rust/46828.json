@@ -1,0 +1,38 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 46828,
+  "title": "Add Hash impl for SystemTime and Instant",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "vi",
+  "created_at": "2017-12-18T21:40:06Z",
+  "closed_at": "2017-12-20T17:34:22Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 352627629,
+      "author": "dtolnay",
+      "created_at": "2017-12-19T03:14:45Z",
+      "updated_at": "2017-12-19T03:14:45Z",
+      "body": "Since this is adding some new stable trait impls, let's run it by the rest of @rust-lang/libs as well.\n\n```rust\nimpl Hash for std::time::Instant { /* ... */ }\nimpl Hash for std::time::SystemTime { /* ... */ }\n```\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 352627632,
+      "author": "rfcbot",
+      "created_at": "2017-12-19T03:14:46Z",
+      "updated_at": "2017-12-19T21:20:19Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @BurntSushi\n* [x] @Kimundi\n* [x] @alexcrichton\n* [x] @aturon\n* [x] @dtolnay\n* [x] @sfackler\n\nNo concerns currently listed.\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/dikaiosune/rfcbot-rs/blob/master/RFCBOT.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 352889802,
+      "author": "rfcbot",
+      "created_at": "2017-12-19T21:20:35Z",
+      "updated_at": "2017-12-19T21:20:35Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/46828#issuecomment-352627632). :bell:"
+    }
+  ]
+}

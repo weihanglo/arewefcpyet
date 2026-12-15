@@ -1,0 +1,42 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 10147,
+  "title": "release cargo test helper crate to crates-io",
+  "kind": "issue",
+  "state": "closed",
+  "author": "drahnr",
+  "created_at": "2021-12-01T06:58:27Z",
+  "closed_at": "2024-03-26T13:16:33Z",
+  "labels": [
+    "A-cargo-api",
+    "A-testing-cargo-itself",
+    "C-enhancement",
+    "S-accepted",
+    "T-cargo",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1935295426,
+      "author": "weihanglo",
+      "created_at": "2024-02-09T03:53:00Z",
+      "updated_at": "2024-02-09T15:55:00Z",
+      "body": "I have no objection to publishing those two crates, but would like to see some warning in their doc like \n\n> WARNING: You might not want to use this. \n> \n> * This is designed for testing Cargo itself. Use at your own risk.\n> * No guarantee on any stability across versions. \n> * No feature request would be accepted unless proved useful for testing Cargo.\n\n---\n\nLet's see how others on the team think about it.\n\n@rfcbot fcp merge\n\nThis proposes we publish `cargo-test-support` and `cargo-test-macro` to crates.io along with the Rust release process. We won't guarantee stability and won't accept any feature request for these two crates.\n\n"
+    },
+    {
+      "id": 1935295448,
+      "author": "rfcbot",
+      "created_at": "2024-02-09T03:53:03Z",
+      "updated_at": "2024-03-19T15:48:59Z",
+      "body": "Team member @weihanglo has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Eh2406\n* [x] @Muscraft\n* [x] @arlosi\n* [x] @ehuss\n* [x] @epage\n* [ ] @joshtriplett\n* [x] @weihanglo\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2007476252,
+      "author": "rfcbot",
+      "created_at": "2024-03-19T15:20:44Z",
+      "updated_at": "2024-03-19T15:20:44Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/cargo/issues/10147#issuecomment-1935295448). :bell:"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 88805,
+  "title": "Clarification of default socket flags",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "krhancoc",
+  "created_at": "2021-09-10T00:49:33Z",
+  "closed_at": "2022-03-04T05:15:20Z",
+  "labels": [
+    "A-networking",
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 949078405,
+      "author": "yaahc",
+      "created_at": "2021-10-21T23:34:15Z",
+      "updated_at": "2021-10-21T23:35:13Z",
+      "body": "> As an additional comment, I was unsure where this form of documentation belongs as its a design decision that is done throughout the Rust networking stack, but also is an implementation detail.\n\nThis seems like as good a place as any. The other option I can think of would be to copy-paste this same explanation into the docs of every function where this info applies.\n\n> I do think default options/flags should be explicitly stated somewhere though.\n\nThat's fair, though I want to note that we treat comments like these in our documentations as part of our stable API so this will require approval from the entire libs-api team. Also (mostly unrelated) thanks for the first contribution!\n\n@rust-lang/libs-api do we want to document a commitment to disable socket inheritance where possible?\n\n@rfcbot merge"
+    },
+    {
+      "id": 949078415,
+      "author": "rfcbot",
+      "created_at": "2021-10-21T23:34:16Z",
+      "updated_at": "2021-11-16T04:14:29Z",
+      "body": "Team member @yaahc has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [x] @m-ou-se\n* [x] @yaahc\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 949082770,
+      "author": "joshtriplett",
+      "created_at": "2021-10-21T23:47:44Z",
+      "updated_at": "2021-10-21T23:47:44Z",
+      "body": "This is generally true for any kind of handle or file descriptor: we always set cloexec or equivalent. This doesn't seem like a change in our policy, just documentation of the existing policy.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 953107459,
+      "author": "rfcbot",
+      "created_at": "2021-10-27T16:39:34Z",
+      "updated_at": "2021-10-27T16:39:34Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/88805#issuecomment-949078415). :bell:"
+    },
+    {
+      "id": 962477044,
+      "author": "rfcbot",
+      "created_at": "2021-11-06T16:39:37Z",
+      "updated_at": "2021-11-06T16:39:37Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/88805#issuecomment-949078415), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

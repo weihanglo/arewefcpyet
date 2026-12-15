@@ -1,0 +1,63 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 137323,
+  "title": "Guarantee behavior of transmuting `Option::<T>::None` subject to NPO",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "joshlf",
+  "created_at": "2025-02-20T16:24:11Z",
+  "closed_at": "2025-05-24T17:37:48Z",
+  "labels": [
+    "A-option-result",
+    "I-lang-radar",
+    "S-waiting-on-bors",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "needs-fcp"
+  ],
+  "comments": [
+    {
+      "id": 2859224508,
+      "author": "joshtriplett",
+      "created_at": "2025-05-07T16:23:35Z",
+      "updated_at": "2025-05-07T16:23:35Z",
+      "body": "Per the above, we already *have* to guarantee this and there'd be widespread breakage if we ever failed to uphold it. So, let's write it down.\n\n@rfcbot merge"
+    },
+    {
+      "id": 2859224615,
+      "author": "rfcbot",
+      "created_at": "2025-05-07T16:23:37Z",
+      "updated_at": "2025-05-07T16:27:47Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [x] @scottmcm\n* [ ] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2859230065,
+      "author": "traviscross",
+      "created_at": "2025-05-07T16:26:04Z",
+      "updated_at": "2025-05-07T16:26:04Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 2859233503,
+      "author": "scottmcm",
+      "created_at": "2025-05-07T16:27:42Z",
+      "updated_at": "2025-05-07T16:27:42Z",
+      "body": "Under the restriction (that's in the docs) of the very specific list of NPO types, 100% agreed.\n\n@rfcbot reviewed\n\n(Just wanted to double-check that we weren't accidentally guaranteeing anything for `Option<char>` or `Option<CustomEnumOneOrTwo>` or similar.)"
+    },
+    {
+      "id": 2859233758,
+      "author": "rfcbot",
+      "created_at": "2025-05-07T16:27:49Z",
+      "updated_at": "2025-05-07T16:27:49Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/137323#issuecomment-2859224615). :bell:"
+    },
+    {
+      "id": 2888481798,
+      "author": "rfcbot",
+      "created_at": "2025-05-17T16:28:25Z",
+      "updated_at": "2025-05-17T16:28:25Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/137323#issuecomment-2859224615), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

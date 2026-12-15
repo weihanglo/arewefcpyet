@@ -1,0 +1,64 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 156807,
+  "title": "Add `T: PartialEq` bounds to derived `StructuralPartialEq` impls.",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "kpreid",
+  "created_at": "2026-05-21T21:25:35Z",
+  "closed_at": "2026-06-16T23:47:33Z",
+  "labels": [
+    "I-lang-radar",
+    "S-waiting-on-bors",
+    "T-compiler",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce",
+    "waived-reference-pr"
+  ],
+  "comments": [
+    {
+      "id": 4609822276,
+      "author": "traviscross",
+      "created_at": "2026-06-03T06:51:31Z",
+      "updated_at": "2026-06-03T06:51:31Z",
+      "body": "This makes sense to me.  Good (and subtle) call, in particular, on the bound being `T: PartialEq` rather than `T: StructuralPartialEq`.  Thanks to @kpreid and @theemathas on this.\n\n@rfcbot fcp merge lang"
+    },
+    {
+      "id": 4609822537,
+      "author": "rust-rfcbot",
+      "created_at": "2026-06-03T06:51:34Z",
+      "updated_at": "2026-06-03T15:52:10Z",
+      "body": "Team member @traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 4614235630,
+      "author": "rust-rfcbot",
+      "created_at": "2026-06-03T15:49:39Z",
+      "updated_at": "2026-06-03T15:49:39Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/156807#issuecomment-4609822537). :bell:"
+    },
+    {
+      "id": 4614240207,
+      "author": "nikomatsakis",
+      "created_at": "2026-06-03T15:50:09Z",
+      "updated_at": "2026-06-03T15:50:09Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 4614256558,
+      "author": "tmandry",
+      "created_at": "2026-06-03T15:52:00Z",
+      "updated_at": "2026-06-03T15:52:00Z",
+      "body": "> We want StructuralPartialEq to apply exactly at the same time that the derived PartialEq applies. That way, the promise made by StructuralPartialEq is always fulfilled by the derive.\n\nIn other words, iiuc, we want StructuralPartialEq to have the same bounds as PartialEq, so that the impls apply for the same types. That makes sense to me.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 4699032346,
+      "author": "rust-rfcbot",
+      "created_at": "2026-06-13T16:00:48Z",
+      "updated_at": "2026-06-13T16:00:48Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/156807#issuecomment-4609822537), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

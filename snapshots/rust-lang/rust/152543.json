@@ -1,0 +1,71 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 152543,
+  "title": "privacy: Fix type privacy holes in RPITITs",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "petrochenkov",
+  "created_at": "2026-02-12T15:36:53Z",
+  "closed_at": "2026-03-23T14:35:58Z",
+  "labels": [
+    "I-lang-radar",
+    "S-waiting-on-bors",
+    "T-compiler",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce",
+    "waived-reference-pr"
+  ],
+  "comments": [
+    {
+      "id": 4036681127,
+      "author": "traviscross",
+      "created_at": "2026-03-11T05:52:04Z",
+      "updated_at": "2026-03-11T05:53:22Z",
+      "body": "Thanks for that.  For my part, I'm still motivated to fix the asymmetry with RPIT, so:\n\n@rfcbot fcp merge lang\n\nIt is a bit inelegant that we're left, for now, with an asymmetry between RPITIT and associated types.  If we were to turn out to need this space, e.g., to make a future feature sound, we'd need to fix that.\n"
+    },
+    {
+      "id": 4036681270,
+      "author": "rust-rfcbot",
+      "created_at": "2026-03-11T05:52:07Z",
+      "updated_at": "2026-03-11T22:46:14Z",
+      "body": "Team member @traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 4040172603,
+      "author": "scottmcm",
+      "created_at": "2026-03-11T15:48:03Z",
+      "updated_at": "2026-03-11T15:49:15Z",
+      "body": "Making RPITIT match the RPIT behaviour makes sense to me.\n\n(TBH it's not obvious to me that private *bounds* on an associated type are even a \"problem\" that we'd need to fix, but now that this isn't changing that, sure, happy to make it consistent in function return position.  Especially if the public trait is sealed, having various non-public bounds on things doesn't seem unreasonable.)\n\n@rfcbot reviewed "
+    },
+    {
+      "id": 4040179376,
+      "author": "tmandry",
+      "created_at": "2026-03-11T15:49:07Z",
+      "updated_at": "2026-03-11T15:49:07Z",
+      "body": "Agreed with @scottmcm. I'm happy to make things more consistent and save space for another model in the future. Not sure we'll need this restriction in the long run.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 4040180880,
+      "author": "rust-rfcbot",
+      "created_at": "2026-03-11T15:49:20Z",
+      "updated_at": "2026-03-11T15:49:20Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/152543#issuecomment-4036681270). :bell:"
+    },
+    {
+      "id": 4040181673,
+      "author": "nikomatsakis",
+      "created_at": "2026-03-11T15:49:27Z",
+      "updated_at": "2026-03-11T15:50:46Z",
+      "body": "Soooooo I still feel like I am missing a [mental model for what we are *attempting to achieve*](https://github.com/rust-lang/rust/pull/146470#issuecomment-3554060965) with our rules around privacy and private traits. It makes all of these changes feel kind of random to me. That said, I think we previously decided to move forward here, and this seems consistent with that, and RPITIT/RPIT consistency is good, and it seems like this will give us room to make more decisions in the future, so....\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 4103622533,
+      "author": "rust-rfcbot",
+      "created_at": "2026-03-21T16:00:21Z",
+      "updated_at": "2026-03-21T16:00:21Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/152543#issuecomment-4036681270), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

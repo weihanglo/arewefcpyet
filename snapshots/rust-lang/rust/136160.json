@@ -1,0 +1,54 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 136160,
+  "title": "Remove backticks from `ShouldPanic::YesWithMessage`'s `TrFailedMsg`",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "ShE3py",
+  "created_at": "2025-01-27T23:04:39Z",
+  "closed_at": "2025-04-30T15:23:03Z",
+  "labels": [
+    "A-libtest",
+    "S-waiting-on-bors",
+    "T-testing-devex",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 2727126967,
+      "author": "thomcc",
+      "created_at": "2025-03-16T02:07:56Z",
+      "updated_at": "2025-03-16T02:07:56Z",
+      "body": "I doubt anybody feels strongly about this, but I guess it is superfluous.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 2727127015,
+      "author": "rfcbot",
+      "created_at": "2025-03-16T02:07:59Z",
+      "updated_at": "2025-03-19T16:47:18Z",
+      "body": "Team member @thomcc has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Muscraft\n* [x] @calebcartwright\n* [x] @epage\n* [x] @thomcc\n* [x] @weihanglo\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2733917515,
+      "author": "weihanglo",
+      "created_at": "2025-03-18T16:28:21Z",
+      "updated_at": "2025-03-18T16:28:21Z",
+      "body": "@rfcbot reviewed\n\nI am okay with either way.\n\nTo check whether Cargo's test suite need to change any output snapshot, I am going to do a try build.\n\n@bors try"
+    },
+    {
+      "id": 2733917905,
+      "author": "rfcbot",
+      "created_at": "2025-03-18T16:28:27Z",
+      "updated_at": "2025-03-18T16:28:27Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/136160#issuecomment-2727127015). :bell:"
+    },
+    {
+      "id": 2761869359,
+      "author": "rfcbot",
+      "created_at": "2025-03-28T16:32:12Z",
+      "updated_at": "2025-03-28T16:32:12Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/136160#issuecomment-2727127015), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

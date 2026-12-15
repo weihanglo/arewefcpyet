@@ -1,0 +1,61 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 134090,
+  "title": "Stabilize target_feature_11",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "veluca93",
+  "created_at": "2024-12-09T18:59:36Z",
+  "closed_at": "2025-02-13T05:03:46Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-compiler",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 2593441349,
+      "author": "traviscross",
+      "created_at": "2025-01-15T16:52:10Z",
+      "updated_at": "2025-01-15T16:52:10Z",
+      "body": "@rfcbot fcp merge\n\nWe talked about this in the lang meeting today.  We were feeling positively toward this, so let's propose FCP.\n\nNote that we're FCPing what's in the description, inclusive the assumption of #135504 landing, and there's still some work to do to put that all together in the implementation.\n\ncc @rust-lang/opsem\ncc @rust-lang/types\n"
+    },
+    {
+      "id": 2593441956,
+      "author": "rfcbot",
+      "created_at": "2025-01-15T16:52:25Z",
+      "updated_at": "2025-01-16T09:04:01Z",
+      "body": "Team member @traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2593448353,
+      "author": "nikomatsakis",
+      "created_at": "2025-01-15T16:54:29Z",
+      "updated_at": "2025-01-15T16:54:29Z",
+      "body": "@rfcbot reviewed\n\nWe discussed a number of things in the lang-team meeting. The thing that worries me the most is the decision about closures \"inheriting\" the scope, since it seems that the assumption that target features, once set, remain set is not 100% true. I still think though that we're making the right call, targeting what is by far the most common case, and if there are common issues we can add lints to target them.\n\nI also agree with a point made by @tmandry that ultimately it would be nice for target features to be handled via some sort of effect system, if that were a thing."
+    },
+    {
+      "id": 2593450081,
+      "author": "tmandry",
+      "created_at": "2025-01-15T16:55:09Z",
+      "updated_at": "2025-01-15T16:55:09Z",
+      "body": "My feeling is that this is a limited kind of effects/contexts system and we will want to build it into a broader picture one day. But it's okay to do something one-off to unblock the use case, and either make it fit in a bigger picture later, or worst case, deprecate `#[target_feature]` and replace it with something else.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 2593452345,
+      "author": "rfcbot",
+      "created_at": "2025-01-15T16:55:49Z",
+      "updated_at": "2025-01-15T16:55:49Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/134090#issuecomment--1701525340). :bell:"
+    },
+    {
+      "id": 2614031676,
+      "author": "rfcbot",
+      "created_at": "2025-01-25T17:03:03Z",
+      "updated_at": "2025-01-25T17:03:03Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/134090#issuecomment--1701525340), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

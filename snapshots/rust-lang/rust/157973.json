@@ -1,0 +1,88 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 157973,
+  "title": "Distinguish `repr(C)` ZSTs from others in ABI compatibility rules",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "Jules-Bertholet",
+  "created_at": "2026-06-16T14:10:10Z",
+  "closed_at": "2026-10-03T06:14:55Z",
+  "labels": [
+    "A-ABI",
+    "I-lang-nominated",
+    "P-lang-drag-1",
+    "S-waiting-on-bors",
+    "T-lang",
+    "T-libs",
+    "T-opsem",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce",
+    "waived-reference-pr"
+  ],
+  "comments": [
+    {
+      "id": 4982310470,
+      "author": "RalfJung",
+      "created_at": "2026-07-15T15:25:18Z",
+      "updated_at": "2026-07-15T15:25:18Z",
+      "body": "Let's just ask opsem officially. :)\n@rfcbot merge opsem"
+    },
+    {
+      "id": 4982310872,
+      "author": "rust-rfcbot",
+      "created_at": "2026-07-15T15:25:20Z",
+      "updated_at": "2026-07-15T19:42:18Z",
+      "body": "@RalfJung has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @CAD97\n* [x] @RalfJung\n* [ ] @digama0\n* [ ] @joshlf\n* [ ] @saethlin\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 4984491399,
+      "author": "traviscross",
+      "created_at": "2026-07-15T19:27:06Z",
+      "updated_at": "2026-07-15T19:28:03Z",
+      "body": "Let's poll both in parallel.\n\n@rfcbot cancel"
+    },
+    {
+      "id": 4984491696,
+      "author": "rust-rfcbot",
+      "created_at": "2026-07-15T19:27:08Z",
+      "updated_at": "2026-07-15T19:27:08Z",
+      "body": "@traviscross proposal cancelled."
+    },
+    {
+      "id": 4984493401,
+      "author": "traviscross",
+      "created_at": "2026-07-15T19:27:22Z",
+      "updated_at": "2026-07-15T19:27:22Z",
+      "body": "@rfcbot fcp merge lang,opsem"
+    },
+    {
+      "id": 4984495034,
+      "author": "rust-rfcbot",
+      "created_at": "2026-07-15T19:27:34Z",
+      "updated_at": "2026-09-19T23:03:18Z",
+      "body": "@traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @CAD97\n* [x] @RalfJung\n* [x] @digama0\n* [ ] @joshlf\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [x] @saethlin\n* [x] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 5700395645,
+      "author": "tmandry",
+      "created_at": "2026-09-16T15:50:28Z",
+      "updated_at": "2026-09-16T15:50:28Z",
+      "body": "> Some C ABIs pass and return ZSTs by pointer.\n\nEven though standard C doesn't have these, they nonetheless come up in actual implementations of C. We're removing these `repr(C)` structs and enums from the trivial ABI category so they're no longer considered ABI-compatible with `()` and other types, which they are not actually ABI-compatible with.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 5745981929,
+      "author": "rust-rfcbot",
+      "created_at": "2026-09-19T23:04:12Z",
+      "updated_at": "2026-09-19T23:04:12Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/157973#issuecomment-4984495034). :bell:"
+    },
+    {
+      "id": 5900845509,
+      "author": "rust-rfcbot",
+      "created_at": "2026-09-29T23:12:35Z",
+      "updated_at": "2026-09-29T23:12:35Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/157973#issuecomment-4984495034), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

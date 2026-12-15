@@ -1,0 +1,93 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 149978,
+  "title": "deprecate `Eq::assert_receiver_is_total_eq` and emit FCW on manual impls",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "cyrgani",
+  "created_at": "2025-12-14T09:00:21Z",
+  "closed_at": "2026-02-26T07:57:18Z",
+  "labels": [
+    "I-lang-radar",
+    "S-waiting-on-bors",
+    "T-lang",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "perf-regression",
+    "relnotes",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 3715845292,
+      "author": "Amanieu",
+      "created_at": "2026-01-06T18:35:24Z",
+      "updated_at": "2026-01-06T18:35:24Z",
+      "body": "Since there's never a valid reason to manually implement this method, having an FCW urging people to remove their manual implementation seems like the best way to go.\n\n@rfcbot merge libs-api lang"
+    },
+    {
+      "id": 3715845397,
+      "author": "rust-rfcbot",
+      "created_at": "2026-01-06T18:35:26Z",
+      "updated_at": "2026-01-06T18:35:26Z",
+      "body": "Error encounted:\nProvided team `libs-api lang` is invalid"
+    },
+    {
+      "id": 3715849308,
+      "author": "Amanieu",
+      "created_at": "2026-01-06T18:36:47Z",
+      "updated_at": "2026-01-06T18:36:47Z",
+      "body": "@rfcbot merge"
+    },
+    {
+      "id": 3715849415,
+      "author": "rust-rfcbot",
+      "created_at": "2026-01-06T18:36:49Z",
+      "updated_at": "2026-01-06T18:36:49Z",
+      "body": "Error encounted:\nProvided team `` is invalid"
+    },
+    {
+      "id": 3715850385,
+      "author": "Amanieu",
+      "created_at": "2026-01-06T18:37:08Z",
+      "updated_at": "2026-01-06T18:37:08Z",
+      "body": "@rfcbot merge libs-api,lang"
+    },
+    {
+      "id": 3715850489,
+      "author": "rust-rfcbot",
+      "created_at": "2026-01-06T18:37:09Z",
+      "updated_at": "2026-02-03T16:12:33Z",
+      "body": "Team member @Amanieu has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [x] @scottmcm\n* [x] @the8472\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3780344213,
+      "author": "tmandry",
+      "created_at": "2026-01-21T18:21:07Z",
+      "updated_at": "2026-01-21T18:21:07Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 3812578283,
+      "author": "scottmcm",
+      "created_at": "2026-01-28T17:00:47Z",
+      "updated_at": "2026-01-28T17:00:47Z",
+      "body": "I'm happy to consider this like it was a bug -- it might not have been pre-1.0 when it was first written, but today it clearly would have been done as unstable or something so that it'd be impossible to call or implement on stable.  So if we have a good alternative to move to today, sounds great.\n\n@rfcbot reviewed "
+    },
+    {
+      "id": 3812579168,
+      "author": "rust-rfcbot",
+      "created_at": "2026-01-28T17:00:55Z",
+      "updated_at": "2026-01-28T17:00:55Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/149978#issuecomment-3715850489). :bell:"
+    },
+    {
+      "id": 3864848095,
+      "author": "rust-rfcbot",
+      "created_at": "2026-02-07T17:03:10Z",
+      "updated_at": "2026-02-07T17:03:10Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/149978#issuecomment-3715850489), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

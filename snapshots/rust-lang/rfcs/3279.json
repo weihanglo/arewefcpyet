@@ -1,0 +1,52 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 3279,
+  "title": "Cargo and Rustup safe file discovery.",
+  "kind": "pull_request",
+  "state": "open",
+  "author": "ehuss",
+  "created_at": "2022-06-08T20:10:37Z",
+  "closed_at": null,
+  "labels": [
+    "T-cargo",
+    "disposition-merge",
+    "proposed-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1579302510,
+      "author": "ehuss",
+      "created_at": "2023-06-06T19:05:09Z",
+      "updated_at": "2023-06-06T19:05:09Z",
+      "body": "I'm moving to go ahead and move to merge this.\n\nThis will also require the approval of the rustup team. However, since they are not configured for rfcbot, and rfcbot does not handle multi-team approvals very well, I'm going to handle them manually. This will not be merged without similar approval from that team.  (rustup team: feel free to check a box, or leave a comment, or any blocking concerns.)\n\n@rfcbot fcp merge\n"
+    },
+    {
+      "id": 1579302539,
+      "author": "rfcbot",
+      "created_at": "2023-06-06T19:05:11Z",
+      "updated_at": "2026-06-07T15:04:40Z",
+      "body": "@ehuss has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Eh2406\n* [x] @Muscraft\n* [x] @arlosi\n* [x] @ehuss\n* [x] @epage\n* [x] @joshtriplett\n* [x] @weihanglo\n\nConcerns:\n\n* ceiling-directories (https://github.com/rust-lang/rfcs/pull/3279#issuecomment-2748342169)\n* rustup-approval (https://github.com/rust-lang/rfcs/pull/3279#issuecomment-1579355014)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1579355014,
+      "author": "ehuss",
+      "created_at": "2023-06-06T19:50:46Z",
+      "updated_at": "2023-06-06T19:50:46Z",
+      "body": "@rfcbot concern rustup-approval"
+    },
+    {
+      "id": 1579360018,
+      "author": "rbtcollins",
+      "created_at": "2023-06-06T19:55:18Z",
+      "updated_at": "2023-06-06T19:55:18Z",
+      "body": "@ChrisDenton that would be good - I'm not quite sure how to do that - I haven't interacted with the RFC automation so far. https://www.rust-lang.org/governance/teams/dev-tools#Rustup%20team is up to datish (I'm not sure if @kinnison wants to step down until he's more available or not), so any leadership bits that need to be set should be set already.\n\nI will try the bot though, just in case.\n\n@rfcbot concern rustup hasn't reviewed\n\nContext for that: This started while @kinnison was active, but he's stepped away for a while, and I haven't had time to read or think about this thing end to end. I've given it a quick glance, and I think its not clear what the threat model we're actually tackling is (for instance, if its 'shared parent directories can permit injection of arbitrary code via toolchain files', then the next release of rustup will correct that. But a toolchain file could still pick a pre-safe-aware version of cargo, and *then* attack that. But neither of these address the things that vscode and I presume other IDEs aim at with their 'trusted directory' UI, which is downloading of arbitrary git repos from the internet.\n\nIntroducing this will be a breaking change (by definition - an opt in security feature rarely works), so I'd like us to at least consider all the cases that are clear and visible today, which I will prioritise amongst the time I have available to do rustup contributions. \n\nI appreciate the RFC has been around for a while, but this is the nature of volunteer personal-time contributions."
+    },
+    {
+      "id": 2748342169,
+      "author": "epage",
+      "created_at": "2025-03-24T14:34:19Z",
+      "updated_at": "2025-06-03T15:08:11Z",
+      "body": "@rfcbot concern ceiling-directories\n\n> Btw, I do like the suggestion of something akin to GIT_CEILING_DIRECTORIES as an enforced stopping point. A rustup/cargo version could default to the home directory. But I think that can be implemented (or not) independently of this RFC.\n\nThere is talk of this at rust-lang/cargo#7871.  My main question around this is more about whether supporting some mechanism like that would change the design of this feature.\n\nMirroring [GIT_CEILING_DIRECTORIES](https://git-scm.com/book/en/v2/Git-Internals-Environment-Variables) wouldn't require any change to this proposal.\n\nBefore I saw that mention of `GIT_CEILING_DIRECTORIES`, I was wondering if we should decouple\n- what directories can be read\n- how we should react when trying to read one (read, read with warning, ignore, ignore with warning, error)\n\nI guess something like `GIT_CEILING_DIRECTORIES` could still be useful but would be more the \"exclude\" half of `RUSTUP_SAFE_DIRECTORIES`s \"include\", rather than also having a separate way of reacting.  Of course when you have separate include/exclude mechanisms, you have to deal with how they interact.\n\nThis would also make the rollout specified in this RFC a question of changing defaults (\"read\" to \"read with warning\" to \"error\").  Is \"error\" even the right final destination then rather than \"ignore\" or \"ignore with warnings\"?"
+    }
+  ]
+}

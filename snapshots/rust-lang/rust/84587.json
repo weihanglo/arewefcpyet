@@ -1,0 +1,54 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 84587,
+  "title": "rustdoc: Make \"rust code block is empty\" and \"could not parse code block\" warnings a lint (`INVALID_RUST_CODEBLOCKS`)",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "jyn514",
+  "created_at": "2021-04-26T13:13:55Z",
+  "closed_at": "2021-05-18T17:30:28Z",
+  "labels": [
+    "A-lints",
+    "S-waiting-on-bors",
+    "T-rustdoc",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 830483770,
+      "author": "jyn514",
+      "created_at": "2021-05-01T01:31:11Z",
+      "updated_at": "2021-05-01T01:31:11Z",
+      "body": "@rfcbot fcp merge\n\nThis adds a new lint `INVALID_RUST_CODEBLOCKS`. These warnings were already being emitting, but as a hard warning and not a lint, so they couldn't be allowed or denied.\n\nI'm open to renaming the lint, but I do think changing these from a warning to a lint is the right decision."
+    },
+    {
+      "id": 830483772,
+      "author": "rfcbot",
+      "created_at": "2021-05-01T01:31:12Z",
+      "updated_at": "2021-05-02T12:41:01Z",
+      "body": "Team member @jyn514 has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @CraftSpider\n* [x] @GuillaumeGomez\n* [x] @Manishearth\n* [x] @Nemo157\n* [x] @camelid\n* [ ] @jsha\n* [x] @jyn514\n* [ ] @ollie27\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 830709045,
+      "author": "camelid",
+      "created_at": "2021-05-01T23:31:11Z",
+      "updated_at": "2021-05-01T23:31:11Z",
+      "body": "@rfcbot reviewed\n\nI agree with making this a lint, but why was https://github.com/rust-lang/rust/pull/84587#discussion_r624580967 changed in this PR? I would prefer it to be a separate change."
+    },
+    {
+      "id": 830804749,
+      "author": "rfcbot",
+      "created_at": "2021-05-02T12:50:10Z",
+      "updated_at": "2021-05-02T12:50:10Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/84587#issuecomment-830483772). :bell:"
+    },
+    {
+      "id": 839749574,
+      "author": "rfcbot",
+      "created_at": "2021-05-12T12:56:14Z",
+      "updated_at": "2021-05-12T12:56:14Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/84587#issuecomment-830483772), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

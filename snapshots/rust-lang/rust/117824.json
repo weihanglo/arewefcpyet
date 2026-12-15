@@ -1,0 +1,47 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 117824,
+  "title": "Stabilize `ptr::{from_ref, from_mut}`",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "WaffleLapkin",
+  "created_at": "2023-11-12T00:17:51Z",
+  "closed_at": "2023-12-15T21:29:07Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "needs-fcp"
+  ],
+  "comments": [
+    {
+      "id": 1817592571,
+      "author": "dtolnay",
+      "created_at": "2023-11-18T18:38:06Z",
+      "updated_at": "2023-11-18T18:38:06Z",
+      "body": "@rust-lang/libs-api:\n@rfcbot fcp merge\n\nNotes from the tracking issue:\n\nhttps://github.com/rust-lang/rust/issues/106116#issuecomment-1641700155 is worth considering: currently you can take a `&mut T` and use `ptr::from_mut` to cast to `*mut T` then coerce to `*const T`, or you can take `&mut T` and coerce to `&T` followed by `ptr::from_ref` to cast to `*const T`. These are easy to confuse and appear to accomplish the same thing, but they do not. One of them produces a pointer that is okay to write to (after casting back to `*mut`) while the other produces a pointer that is UB to write to.\n\n```rust\nuse core::ptr;\n\nfn main() {\n    let m: &mut i32 = &mut 0;\n    \n    let p1: *const i32 = ptr::from_ref(m);\n    let p2: *const i32 = ptr::from_mut(m);\n}\n```\n\nhttps://github.com/rust-lang/rust/issues/106116#issuecomment-1407914335 regarding `fn from_ptr(Option<&T>) -> *const T` &mdash; I think it's fine for callers to express this as `opt_reference.map_or_else(ptr::null, ptr::from_ref)`."
+    },
+    {
+      "id": 1817592578,
+      "author": "rfcbot",
+      "created_at": "2023-11-18T18:38:08Z",
+      "updated_at": "2023-12-05T15:16:02Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [x] @m-ou-se\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1840997520,
+      "author": "rfcbot",
+      "created_at": "2023-12-05T15:16:07Z",
+      "updated_at": "2023-12-05T15:16:07Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/117824#issuecomment-1817592578). :bell:"
+    },
+    {
+      "id": 1858043376,
+      "author": "rfcbot",
+      "created_at": "2023-12-15T15:16:25Z",
+      "updated_at": "2023-12-15T15:16:25Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/117824#issuecomment-1817592578), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 148756,
+  "title": "Warn on codegen attributes on required trait methods",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "JonathanBrouwer",
+  "created_at": "2025-11-09T17:46:11Z",
+  "closed_at": "2025-12-16T09:37:14Z",
+  "labels": [
+    "A-attributes",
+    "I-lang-radar",
+    "S-waiting-on-bors",
+    "T-compiler",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 3523712606,
+      "author": "traviscross",
+      "created_at": "2025-11-12T20:08:28Z",
+      "updated_at": "2025-11-12T20:08:28Z",
+      "body": "@rfcbot fcp merge lang"
+    },
+    {
+      "id": 3523712714,
+      "author": "rust-rfcbot",
+      "created_at": "2025-11-12T20:08:30Z",
+      "updated_at": "2025-12-03T18:42:08Z",
+      "body": "Team member @traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nConcerns:\n\n* ~~jackh726-concern~~ resolved by https://github.com/rust-lang/rust/pull/148756#issuecomment-3608275144\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3554112978,
+      "author": "tmandry",
+      "created_at": "2025-11-19T18:32:35Z",
+      "updated_at": "2025-11-19T18:32:35Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 3554113842,
+      "author": "rust-rfcbot",
+      "created_at": "2025-11-19T18:32:51Z",
+      "updated_at": "2025-11-19T18:32:51Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/148756#issuecomment-3523712714). :bell:"
+    },
+    {
+      "id": 3554318576,
+      "author": "nikomatsakis",
+      "created_at": "2025-11-19T19:33:13Z",
+      "updated_at": "2025-11-19T19:33:13Z",
+      "body": "@rfcbot concern jackh726-concern\n\n"
+    },
+    {
+      "id": 3582204243,
+      "author": "scottmcm",
+      "created_at": "2025-11-26T16:44:03Z",
+      "updated_at": "2025-11-26T16:44:03Z",
+      "body": "I still think we should do this, as it's consistent with other things that we've done previously (like breaking `struct Foo { #[inline] x: u32 }`).\n\nGiven that this has never worked and the fix is removing something that doesn't do anything -- and thus has no semver concerns -- I don't have concerns.  It would be nice to send PRs to rhai (and any of the others that are \"real\", at least), of course.\n\n@rfcbot  reviewed "
+    },
+    {
+      "id": 3608275144,
+      "author": "nikomatsakis",
+      "created_at": "2025-12-03T18:37:57Z",
+      "updated_at": "2025-12-03T18:37:57Z",
+      "body": "@rfcbot resolve jackh726-concern"
+    },
+    {
+      "id": 3608275566,
+      "author": "rust-rfcbot",
+      "created_at": "2025-12-03T18:38:05Z",
+      "updated_at": "2025-12-03T18:38:05Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/148756#issuecomment-3523712714). :bell:"
+    },
+    {
+      "id": 3608276081,
+      "author": "nikomatsakis",
+      "created_at": "2025-12-03T18:38:10Z",
+      "updated_at": "2025-12-03T18:38:10Z",
+      "body": "@rust-rfcbot reviewed"
+    },
+    {
+      "id": 3649696716,
+      "author": "rust-rfcbot",
+      "created_at": "2025-12-13T18:38:45Z",
+      "updated_at": "2025-12-13T18:38:45Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/148756#issuecomment-3523712714), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

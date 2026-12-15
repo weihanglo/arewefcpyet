@@ -1,0 +1,48 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 9554,
+  "title": "rustc-link-arg does not propagate transitively",
+  "kind": "issue",
+  "state": "closed",
+  "author": "tronical",
+  "created_at": "2021-06-07T12:31:16Z",
+  "closed_at": "2022-01-15T04:51:03Z",
+  "labels": [
+    "A-build-scripts",
+    "A-linkage",
+    "C-bug",
+    "T-cargo",
+    "disposition-close",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 886947404,
+      "author": "joshtriplett",
+      "created_at": "2021-07-26T18:57:33Z",
+      "updated_at": "2021-07-26T18:57:33Z",
+      "body": "Opening a poll to check consensus among the rest of the team.\n\nShould we confirm that the current behavior is correct, and dependencies shouldn't be able to affect the linker command-line of the depending crate without some kind of explicit opt-in from the depending crate?\n\n@rfcbot close"
+    },
+    {
+      "id": 886947409,
+      "author": "rfcbot",
+      "created_at": "2021-07-26T18:57:34Z",
+      "updated_at": "2022-01-15T04:50:42Z",
+      "body": "Team member @joshtriplett has proposed to close this. The next step is review by the rest of the tagged team members:\n\n* [x] @Eh2406\n* [x] @alexcrichton\n* [x] @ehuss\n* [x] @joshtriplett\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 887055942,
+      "author": "rfcbot",
+      "created_at": "2021-07-26T22:01:24Z",
+      "updated_at": "2021-07-26T22:01:24Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/cargo/issues/9554#issuecomment-886947409). :bell:"
+    },
+    {
+      "id": 893840317,
+      "author": "rfcbot",
+      "created_at": "2021-08-05T22:10:37Z",
+      "updated_at": "2021-08-05T22:10:37Z",
+      "body": "The final comment period, with a disposition to **close**, as per the [review above](https://github.com/rust-lang/cargo/issues/9554#issuecomment-886947409), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

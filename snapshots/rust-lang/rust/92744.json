@@ -1,0 +1,82 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 92744,
+  "title": "Check if enum from foreign crate has any non exhaustive variants when attempting a cast",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "lambinoo",
+  "created_at": "2022-01-10T21:06:56Z",
+  "closed_at": "2022-08-11T20:49:25Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "needs-fcp"
+  ],
+  "comments": [
+    {
+      "id": 1027188389,
+      "author": "scottmcm",
+      "created_at": "2022-02-01T19:05:31Z",
+      "updated_at": "2022-02-01T19:09:19Z",
+      "body": "Given the crater results look clean, I think we should just do this!\n\n@rfcbot fcp merge\n\nThis is for the case where a variant has `#[non_exhaustive]`, which is supposed to allow adding fields.  But if fields are added to the variant, `as` casting becomes illegal, so we shouldn't allow `as` casting even if there aren't any fields *right now*.\n"
+    },
+    {
+      "id": 1027188404,
+      "author": "rfcbot",
+      "created_at": "2022-02-01T19:05:32Z",
+      "updated_at": "2022-02-01T19:09:24Z",
+      "body": "Team member @scottmcm has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Aaron1011\n* [ ] @cjgillot\n* [ ] @cramertj\n* [ ] @davidtwco\n* [ ] @eddyb\n* [ ] @estebank\n* [ ] @joshtriplett\n* [ ] @lcnr\n* [ ] @matthewjasper\n* [ ] @michaelwoerister\n* [ ] @nagisa\n* [ ] @nikomatsakis\n* [ ] @oli-obk\n* [ ] @petrochenkov\n* [ ] @pnkfelix\n* [x] @scottmcm\n* [ ] @wesleywiser\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1027189186,
+      "author": "scottmcm",
+      "created_at": "2022-02-01T19:06:23Z",
+      "updated_at": "2022-02-01T19:09:32Z",
+      "body": "Sorry compiler folks; I don't think this change is big enough to bother all of you about an FCP.\n\n@rfcbot fcp cancel"
+    },
+    {
+      "id": 1027189217,
+      "author": "rfcbot",
+      "created_at": "2022-02-01T19:06:26Z",
+      "updated_at": "2022-02-01T19:09:38Z",
+      "body": "@scottmcm proposal cancelled."
+    },
+    {
+      "id": 1027191379,
+      "author": "scottmcm",
+      "created_at": "2022-02-01T19:08:44Z",
+      "updated_at": "2022-02-01T19:08:44Z",
+      "body": "Given the crater results look clean, I think we should just do this!\n\n@rfcbot fcp merge\n\nThis is for the case where a variant has `#[non_exhaustive]`, which is supposed to allow adding fields.  But if fields are added to the variant, `as` casting becomes illegal, so we shouldn't allow `as` casting even if there aren't any fields *right now*.\n\nGiven that the upstream crate had to take explicit action to add the `#[non_exhaustive]` here, I feel particularly fine just doing this.  It's not a place where anyone should be *surprised*."
+    },
+    {
+      "id": 1027191392,
+      "author": "rfcbot",
+      "created_at": "2022-02-01T19:08:45Z",
+      "updated_at": "2022-02-08T18:27:14Z",
+      "body": "Team member @scottmcm has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @cramertj\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1032929538,
+      "author": "rfcbot",
+      "created_at": "2022-02-08T18:28:12Z",
+      "updated_at": "2022-02-08T18:28:12Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/92744#issuecomment-1027191392). :bell:"
+    },
+    {
+      "id": 1033868501,
+      "author": "nikomatsakis",
+      "created_at": "2022-02-09T15:15:00Z",
+      "updated_at": "2022-02-09T15:15:00Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 1045003028,
+      "author": "rfcbot",
+      "created_at": "2022-02-18T18:49:24Z",
+      "updated_at": "2022-02-18T18:49:24Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/92744#issuecomment-1027191392), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

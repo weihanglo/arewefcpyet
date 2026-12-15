@@ -1,0 +1,73 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 106655,
+  "title": "Tracking Issue for `#![feature(offset_of)]`",
+  "kind": "issue",
+  "state": "closed",
+  "author": "WaffleLapkin",
+  "created_at": "2023-01-09T22:56:35Z",
+  "closed_at": "2024-01-20T21:45:19Z",
+  "labels": [
+    "C-tracking-issue",
+    "F-offset_of",
+    "T-libs-api"
+  ],
+  "comments": [
+    {
+      "id": 1546837386,
+      "author": "Amanieu",
+      "created_at": "2023-05-14T08:10:19Z",
+      "updated_at": "2023-05-14T08:10:19Z",
+      "body": "Small nit on the docs: I don't think \"stable\" is the right word to use for describing the output on non-`repr(C)` structs since this causes confusion with Rust's concept of stable APIs.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 1546837391,
+      "author": "rfcbot",
+      "created_at": "2023-05-14T08:10:20Z",
+      "updated_at": "2023-11-02T17:03:07Z",
+      "body": "Team member @Amanieu has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [x] @m-ou-se\n\nConcerns:\n\n* ~~docs~~ resolved by https://github.com/rust-lang/rust/issues/106655#issuecomment-1791131547\n* ~~implementation quality~~ resolved by https://github.com/rust-lang/rust/issues/106655#issuecomment-1790799759\n* syntax (https://github.com/rust-lang/rust/issues/106655#issuecomment-1790810410)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1546840497,
+      "author": "rfcbot",
+      "created_at": "2023-05-14T08:27:34Z",
+      "updated_at": "2023-05-14T08:27:34Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/106655#issuecomment-1546837391). :bell:"
+    },
+    {
+      "id": 1550041499,
+      "author": "BurntSushi",
+      "created_at": "2023-05-16T16:58:24Z",
+      "updated_at": "2023-05-16T17:01:29Z",
+      "body": "@rfcbot concern docs\n\nThe documentation for this macro is woefully incomplete. I would expect it to be full of interesting bits about what guarantees are provided and which aren't. I'd love to see someone comb through the RFC discussion at https://github.com/rust-lang/rfcs/pull/3308 and extract the salient and interesting points, then convert them somehow into API docs for this macro. I would pay special attention to anything @RalfJung had to say on the matter. :-)\n\nI also find the existing docs somewhat confounding. The reference to C's `offsetof` is only going to help C programmers. I'm okay with references like that personally, but I think they need to be properly contextualized such that anyone who isn't familiar with C's `offsetof` will understand what is meant."
+    },
+    {
+      "id": 1550043146,
+      "author": "BurntSushi",
+      "created_at": "2023-05-16T16:59:33Z",
+      "updated_at": "2023-05-16T16:59:33Z",
+      "body": "@rfcbot concern implementation quality\n\nI like @est31's idea above about putting this through its paces before we commit to it. I don't see anything changing about the API, but it doesn't feel right to stabilize something that hasn't seen some kind of use in anger yet."
+    },
+    {
+      "id": 1790799759,
+      "author": "BurntSushi",
+      "created_at": "2023-11-02T14:03:56Z",
+      "updated_at": "2023-11-02T14:03:56Z",
+      "body": "Given the testing work @est31 has put in (and a DM from them noting that they think this concern can be resolved), I'll resolve the implementation quality concern. :-)\n\n@rfcbot resolve implementation quality"
+    },
+    {
+      "id": 1790810410,
+      "author": "BurntSushi",
+      "created_at": "2023-11-02T14:10:09Z",
+      "updated_at": "2023-11-02T14:10:09Z",
+      "body": "There is also a fair bit of discussion around the syntax here on Zulip: https://rust-lang.zulipchat.com/#narrow/stream/213817-t-lang/topic/.60offset_of!.60.20Syntax\n\nIs there a summary of that discussion anywhere? cc @scottmcm \n\nI'll mark a concern for it just in case.\n\n@rfcbot concern syntax"
+    },
+    {
+      "id": 1791131547,
+      "author": "BurntSushi",
+      "created_at": "2023-11-02T17:03:03Z",
+      "updated_at": "2023-11-02T17:03:03Z",
+      "body": "@rfcbot resolve docs"
+    }
+  ]
+}

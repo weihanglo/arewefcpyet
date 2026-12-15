@@ -1,0 +1,72 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 117693,
+  "title": "Tracking Issue for `core_io_borrowed_buf`",
+  "kind": "issue",
+  "state": "open",
+  "author": "jmillikin",
+  "created_at": "2023-11-08T00:16:49Z",
+  "closed_at": null,
+  "labels": [
+    "C-tracking-issue",
+    "T-libs"
+  ],
+  "comments": [
+    {
+      "id": 5076437607,
+      "author": "joshtriplett",
+      "created_at": "2026-07-25T02:31:09Z",
+      "updated_at": "2026-07-25T02:31:09Z",
+      "body": "Shall we stabilize the `core_io_borrowed_buf` and `read_buf` features?\n\n@rfcbot merge libs-api"
+    },
+    {
+      "id": 5076437797,
+      "author": "rust-rfcbot",
+      "created_at": "2026-07-25T02:31:12Z",
+      "updated_at": "2026-08-02T01:17:28Z",
+      "body": "@joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [ ] @the8472\n\nConcerns:\n\n* ~~must-implement-one-of~~ resolved by https://github.com/rust-lang/rust/issues/117693#issuecomment-5154383915\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 5106792214,
+      "author": "rust-rfcbot",
+      "created_at": "2026-07-28T16:18:56Z",
+      "updated_at": "2026-07-28T16:18:56Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/117693#issuecomment-5076437797). :bell:"
+    },
+    {
+      "id": 5106922411,
+      "author": "joshtriplett",
+      "created_at": "2026-07-28T16:30:52Z",
+      "updated_at": "2026-07-28T16:30:52Z",
+      "body": "@rfcbot concern must-implement-one-of"
+    },
+    {
+      "id": 5154383915,
+      "author": "joshtriplett",
+      "created_at": "2026-08-02T01:17:22Z",
+      "updated_at": "2026-08-02T01:17:22Z",
+      "body": "@rfcbot resolved must-implement-one-of\n\nAddressed in https://github.com/rust-lang/rust/pull/106643 , along with https://github.com/rust-lang/rust/pull/160106 and https://github.com/rust-lang/rust/pull/160250 . See https://github.com/rust-lang/rust/pull/106643#issuecomment-5153499337 for a summary."
+    },
+    {
+      "id": 5154384333,
+      "author": "rust-rfcbot",
+      "created_at": "2026-08-02T01:17:29Z",
+      "updated_at": "2026-08-02T01:17:29Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/117693#issuecomment-5076437797). :bell:"
+    },
+    {
+      "id": 5255876453,
+      "author": "Amanieu",
+      "created_at": "2026-08-11T16:25:07Z",
+      "updated_at": "2026-08-11T16:25:07Z",
+      "body": "We discussed this in the libs meeting, and given the concerns we will cancel this FCP and restart it on a stabilization PR.\n\n@rfcbot cancel"
+    },
+    {
+      "id": 5255876934,
+      "author": "rust-rfcbot",
+      "created_at": "2026-08-11T16:25:09Z",
+      "updated_at": "2026-08-11T16:25:09Z",
+      "body": "@Amanieu proposal cancelled."
+    }
+  ]
+}

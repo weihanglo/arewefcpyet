@@ -1,0 +1,84 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 3983,
+  "title": "`f16b` type",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "Jamesbarford",
+  "created_at": "2026-07-15T12:35:53Z",
+  "closed_at": "2026-10-05T10:04:14Z",
+  "labels": [
+    "I-lang-radar",
+    "S-waiting-on-review",
+    "T-lang",
+    "T-libs",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 5196867183,
+      "author": "tmandry",
+      "created_at": "2026-08-05T20:17:02Z",
+      "updated_at": "2026-08-05T20:17:02Z",
+      "body": "I'm kicking off a joint FCP between lang and libs-api to start collecting checkboxes. Filing concerns based on the feedback above.\n\n@rfcbot fcp merge lang,libs-api\n\n@rfcbot concern naming\n@rfcbot concern defer-formatting-trait-behavior\n@rfcbot concern commit-to-no-other-bf16"
+    },
+    {
+      "id": 5196867494,
+      "author": "rust-rfcbot",
+      "created_at": "2026-08-05T20:17:04Z",
+      "updated_at": "2026-09-23T13:18:52Z",
+      "body": "@tmandry has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @scottmcm\n* [ ] @the8472\n* [x] @tmandry\n* [x] @traviscross\n\nConcerns:\n\n* ~~commit-to-no-other-bf16~~ resolved by https://github.com/rust-lang/rfcs/pull/3983#issuecomment-5590816150\n* ~~defer-formatting-trait-behavior~~ resolved by https://github.com/rust-lang/rfcs/pull/3983#issuecomment-5272001359\n* ~~naming~~ resolved by https://github.com/rust-lang/rfcs/pull/3983#issuecomment-5221926525\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\ncc @rust-lang/libs-ping: FCP proposed for libs, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 5197752672,
+      "author": "traviscross",
+      "created_at": "2026-08-05T21:45:36Z",
+      "updated_at": "2026-08-05T21:45:36Z",
+      "body": "Thanks @Jamesbarford for the RFC, and thanks @tmandry for writing that out.\n\n@rfcbot reviewed\n"
+    },
+    {
+      "id": 5221926525,
+      "author": "tmandry",
+      "created_at": "2026-08-07T20:57:20Z",
+      "updated_at": "2026-08-07T20:57:20Z",
+      "body": "@rfcbot resolve naming\n\nNote that the other two concerns are still in effect."
+    },
+    {
+      "id": 5272001359,
+      "author": "tmandry",
+      "created_at": "2026-08-12T19:44:42Z",
+      "updated_at": "2026-08-12T19:44:42Z",
+      "body": "@rfcbot resolve defer-formatting-trait-behavior"
+    },
+    {
+      "id": 5590816150,
+      "author": "tmandry",
+      "created_at": "2026-09-08T19:41:39Z",
+      "updated_at": "2026-09-08T19:41:39Z",
+      "body": "@rfcbot resolve commit-to-no-other-bf16"
+    },
+    {
+      "id": 5792487813,
+      "author": "nikomatsakis",
+      "created_at": "2026-09-23T09:37:05Z",
+      "updated_at": "2026-09-23T09:37:05Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 5792489711,
+      "author": "rust-rfcbot",
+      "created_at": "2026-09-23T09:37:12Z",
+      "updated_at": "2026-09-23T09:37:12Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3983#issuecomment-5196867494). :bell:"
+    },
+    {
+      "id": 5967880958,
+      "author": "rust-rfcbot",
+      "created_at": "2026-10-03T09:41:45Z",
+      "updated_at": "2026-10-03T09:41:45Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3983#issuecomment-5196867494), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

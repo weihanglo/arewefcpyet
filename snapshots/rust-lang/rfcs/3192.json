@@ -1,0 +1,90 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 3192,
+  "title": "Add provide_any module to core",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "nrc",
+  "created_at": "2021-11-04T11:31:13Z",
+  "closed_at": "2022-04-13T20:54:20Z",
+  "labels": [
+    "A-error-handling",
+    "PG-error-handling",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 1015775918,
+      "author": "yaahc",
+      "created_at": "2022-01-18T19:45:30Z",
+      "updated_at": "2022-01-18T19:45:30Z",
+      "body": "This RFC is now ready to be reviewed and merged. In addition to this RFC we have a few PRs setup that implement and utilize the API suggested here. I'm linking them here in case reading them helps with the review process.\n\n- Implementation: https://github.com/rust-lang/rust/pull/91970\n- Error in Core implementation using Provider to implement Generic Member Access: https://github.com/rust-lang/rust/pull/90328\n- Error in Panic implementation using error in core implementation: https://github.com/yaahc/rust/pull/1\n\nOnce this goes in I will update the generic member access [RFC](https://github.com/rust-lang/rfcs/pull/2895) which will be dramatically simplified given that most of it's content was devoted to describing how provider would work. Once that lands we should hopefully be able to immediately land Error in core and error in panic as new unstable APIs :tada:.\n\n@rfcbot merge"
+    },
+    {
+      "id": 1015775980,
+      "author": "rfcbot",
+      "created_at": "2022-01-18T19:45:34Z",
+      "updated_at": "2022-03-16T19:00:40Z",
+      "body": "Team member @yaahc has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [x] @m-ou-se\n* [x] @yaahc\n\nConcerns:\n\n* ~~in-rfc-example-for-non-error~~ resolved by https://github.com/rust-lang/rfcs/pull/3192#issuecomment-1057408306\n* ~~lang-feature~~ resolved by https://github.com/rust-lang/rfcs/pull/3192#issuecomment-1057408306\n* ~~typetag~~ resolved by https://github.com/rust-lang/rfcs/pull/3192#issuecomment-1057408739\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1016839273,
+      "author": "m-ou-se",
+      "created_at": "2022-01-19T20:24:20Z",
+      "updated_at": "2022-01-19T21:08:34Z",
+      "body": "@rfcbot reviewed\n\nThree things I'd like to see discussed (on the tracking issue, or in the rfc):\n\n- The TypeTag trick feels like it's a workdaround for some missing language feature. I'm not sure what that feature exactly looks like, but we should investigate what that might look like.\n- The TypeTag allows for using exactly one lifetime. Are there use cases for more than one lifetime?\n- The word 'Requisition' was new to me. Let's also consider some more common (almost-)synonyms like 'request' and 'demand'."
+    },
+    {
+      "id": 1016844758,
+      "author": "joshtriplett",
+      "created_at": "2022-01-19T20:32:15Z",
+      "updated_at": "2022-01-19T20:32:15Z",
+      "body": "@rfcbot concern lang-feature\n\nI agree with Mara that it *feels* like there's a lang feature that might help here.\n\n@rfcbot concern in-rfc-example-for-non-error\n\nI also feel like, if we're going to have a more generalized API with type tags to enable use cases that are not `Error`, the text of the RFC needs an example that *doesn't* involve `Error`, to help motivate that."
+    },
+    {
+      "id": 1020815797,
+      "author": "joshtriplett",
+      "created_at": "2022-01-25T05:06:16Z",
+      "updated_at": "2022-01-25T05:06:16Z",
+      "body": "@rfcbot resolved lang-feature\n\n@rfcbot concern typetag\n\nBased on a careful review of the RFC, and further conversation with Jane about it, I'm withdrawing the \"lang-feature\" concern (I don't see an obvious way that a language feature would help here, though I'm open to hearing otherwise), and I'm opening a separate concern for the typetag mechanism. Jane suggested that it should be possible to avoid exposing typetags at all, and just having three different methods for `_ref` and `_mut` and value variants. I'd prefer that implementation if possible, rather than exposing typetags in the API."
+    },
+    {
+      "id": 1057402774,
+      "author": "yaahc",
+      "created_at": "2022-03-02T21:19:42Z",
+      "updated_at": "2022-03-02T21:19:42Z",
+      "body": "> @rfcbot concern lang-feature\n> \n> I agree with Mara that it _feels_ like there's a lang feature that might help here.\n> \n> @rfcbot concern in-rfc-example-for-non-error\n> \n> I also feel like, if we're going to have a more generalized API with type tags to enable use cases that are not `Error`, the text of the RFC needs an example that _doesn't_ involve `Error`, to help motivate that.\n\n@joshtriplett are these concerns resolved now that the type tags have been turned into an implementation detail?"
+    },
+    {
+      "id": 1057408306,
+      "author": "joshtriplett",
+      "created_at": "2022-03-02T21:26:21Z",
+      "updated_at": "2022-03-02T21:26:21Z",
+      "body": "Yes, I think these have both been resolved, and the new version looks great!\n\n@rfcbot resolved lang-feature\n@rfcbot resolved in-rfc-example-for-non-error"
+    },
+    {
+      "id": 1057408739,
+      "author": "joshtriplett",
+      "created_at": "2022-03-02T21:26:52Z",
+      "updated_at": "2022-03-02T21:26:52Z",
+      "body": "@rfcbot resolved typetag"
+    },
+    {
+      "id": 1069489924,
+      "author": "rfcbot",
+      "created_at": "2022-03-16T18:59:55Z",
+      "updated_at": "2022-03-16T18:59:55Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3192#issuecomment-1015775980). :bell:"
+    },
+    {
+      "id": 1079755241,
+      "author": "rfcbot",
+      "created_at": "2022-03-26T19:01:37Z",
+      "updated_at": "2022-03-26T19:01:37Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3192#issuecomment-1015775980), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

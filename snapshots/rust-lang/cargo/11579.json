@@ -1,0 +1,39 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 11579,
+  "title": "Show progress of crates.io index update even `net.git-fetch-with-cli` option enabled",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "kawaemon",
+  "created_at": "2023-01-14T14:47:13Z",
+  "closed_at": "2023-01-16T17:37:20Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-cargo",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1383016011,
+      "author": "weihanglo",
+      "created_at": "2023-01-15T01:31:43Z",
+      "updated_at": "2023-01-15T01:31:43Z",
+      "body": "@rfcbot fcp merge\n\nSince this is a UI change, I'd like to reach a consensus among team members.\n\nWhen `net.git-fetch-with-cli` is enabled, `git` process now is spawned with inherited stdin/stdout/stderr in order to show the fetch progress.\n\nThere is an alternative approach, showing the progress bar by parsing output of `git fetch`. I don't see the necessity to do so with such a complexity.\n\n"
+    },
+    {
+      "id": 1383016015,
+      "author": "rfcbot",
+      "created_at": "2023-01-15T01:31:44Z",
+      "updated_at": "2023-01-16T13:48:30Z",
+      "body": "Team member @weihanglo has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Eh2406\n* [x] @ehuss\n* [x] @epage\n* [ ] @joshtriplett\n* [x] @weihanglo\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1383033586,
+      "author": "rfcbot",
+      "created_at": "2023-01-15T02:32:34Z",
+      "updated_at": "2023-01-15T02:32:34Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/cargo/pull/11579#issuecomment-1383016015). :bell:"
+    }
+  ]
+}

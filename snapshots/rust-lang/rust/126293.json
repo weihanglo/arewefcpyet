@@ -1,0 +1,44 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 126293,
+  "title": "Remove the `missing_copy_implementations` lint.",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "nnethercote",
+  "created_at": "2024-06-12T02:21:54Z",
+  "closed_at": "2024-07-29T04:23:41Z",
+  "labels": [
+    "S-waiting-on-fcp",
+    "T-compiler"
+  ],
+  "comments": [
+    {
+      "id": 2162328768,
+      "author": "lcnr",
+      "created_at": "2024-06-12T07:43:39Z",
+      "updated_at": "2024-06-12T07:43:39Z",
+      "body": "r=me on the code changes themselves, however, I am less certain about removing this lint.\n\nI definitely wouldn't be in favor of adding it to rustc right now, but unlike `box_pointers`, I can at least imagine a somewhat coherent argument for why this lint should exist. There are some people who use it https://github.com/search?q=missing_copy_implementations+language%3ARust&type=code&l=Rust&p=3.\n\notoh, It does have false positives and if people are unhappy about us removing it, it can get added to clippy (where it belongs)\n\n@rfcbot fcp merge\n\n"
+    },
+    {
+      "id": 2162328824,
+      "author": "rfcbot",
+      "created_at": "2024-06-12T07:43:41Z",
+      "updated_at": "2024-07-25T11:14:01Z",
+      "body": "Team member @lcnr has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Aaron1011\n* [x] @cjgillot\n* [ ] @compiler-errors\n* [x] @davidtwco\n* [x] @eddyb\n* [x] @estebank\n* [x] @jackh726\n* [x] @lcnr\n* [x] @matthewjasper\n* [x] @michaelwoerister\n* [x] @nagisa\n* [x] @oli-obk\n* [ ] @petrochenkov\n* [x] @pnkfelix\n* [ ] @wesleywiser\n\nConcerns:\n\n* lint-actually-useful (https://github.com/rust-lang/rust/pull/126293#issuecomment--2044890292)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2249856347,
+      "author": "apiraino",
+      "created_at": "2024-07-25T09:12:56Z",
+      "updated_at": "2024-07-25T09:16:13Z",
+      "body": "@rfcbot concern lint-actually-useful\n\nFrom [comment](https://github.com/rust-lang/rust/pull/126293#issuecomment-2192690954): _I have personally found this lint to be useful in the past. I don't agree with the motivation at all_"
+    },
+    {
+      "id": 2250077004,
+      "author": "oli-obk",
+      "created_at": "2024-07-25T11:13:45Z",
+      "updated_at": "2024-07-25T11:13:45Z",
+      "body": "@rfcbot concern lint-actually-useful\n\n    From https://github.com/rust-lang/rust/pull/126293#issuecomment-2192690954: I have personally found this lint to be useful in the past. I don't agree with the motivation at all\n\nbot wasn't listening"
+    }
+  ]
+}

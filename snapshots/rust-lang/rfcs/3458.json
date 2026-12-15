@@ -1,0 +1,68 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 3458,
+  "title": "Unsafe fields",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "jhpratt",
+  "created_at": "2023-07-13T04:45:33Z",
+  "closed_at": "2026-02-01T00:23:16Z",
+  "labels": [
+    "I-lang-radar",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 2917140820,
+      "author": "joshtriplett",
+      "created_at": "2025-05-28T17:48:18Z",
+      "updated_at": "2025-05-28T17:58:54Z",
+      "body": "I would definitely love to *also* have the future work of defining \"unsafe to write but safe to read\" fields. But I think this initial proposal as written is *great* and provides a good solution for many cases.\n\n@rfcbot merge"
+    },
+    {
+      "id": 2917140906,
+      "author": "rfcbot",
+      "created_at": "2025-05-28T17:48:20Z",
+      "updated_at": "2025-12-17T20:03:15Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [x] @scottmcm\n* [ ] @tmandry\n* [x] @traviscross\n\nConcerns:\n\n* ~~decision-on-unsafe-mut~~ resolved by https://github.com/rust-lang/rfcs/pull/3458#issuecomment-3666956399\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3308870180,
+      "author": "scottmcm",
+      "created_at": "2025-09-18T18:04:47Z",
+      "updated_at": "2025-12-17T19:35:05Z",
+      "body": "> So, within this demographic: How significant is the risk that they're alienated by a grueling copy-paste of `// SAFETY: it's just a read`?\n\nI really don't think it's slim, because you can look at `alloc` to see code with what I'd consider a pretty strong safety culture that *still* doesn't mark things as `unsafe fn` that arguably ought to be because it's annoying to deal with.  Similarly, one reason I think this feature (in general) is good is that right now people in practice often prefer struct literals to `Self::new_unchecked` *because* it means less noise in the code, so at least it'll remove the backwards incentives (even if it still won't actually incentive the *better* version really).\n\nThe risk isn't \"they're annoyed by copy-pasting\", the risk is that they say \"this feature is too annoying\" and just don't mark it as `unsafe` at all, since that's always still possible (just like there's nothing making someone make their function an `unsafe fn`).\n\n---\n\nThat said, I was convinced by the lang meeting that at least at the RFC level it's fine for the short syntax to be the \"absolutely everything you do with this is unsafe\", with carveouts as `unsafe(bikeshed)` later, so\n\n@rfcbot reviewed\n\nBut I do strongly expect that we'll want at least some version of that before *stabilizing* because I don't really want to de-facto encourage everyone in one release to add a bazillion `unsafe` blocks for their unsafe fields, then a couple months later have them remove most of them again because they're now using `unsafe(mut)` (or whatever it becomes).\n\nImportantly, the one piece of unsafe fields that I think is critical is that it can be used to disallow *bypassing* a library wrapper (via `mem::replace` or whatever) without needing to use `unsafe`.  But once they can't bypass it, I think having a way to use that field without needing extra unsafe (or wrapper functions that don't work with borrowck) is great, and really want a form of unsafe fields allowing that.\n\n---\n\nEDIT quite a bit later: reflecting on this, I think the way I phrased this was stronger than how I was actually feeling about it.  Here's an attempt at saying it better: with other hats on, like as a libs reviewer, I don't know that I'd actually want to start using this in this form, because the blast radius of using it is so substantial (and, for the problems I really want this to solve, excessive).  But I'm checking my box here with my lang hat on because it's useful functionality that the design meeting we had about it convinced me makes sense to spell in this way.\n"
+    },
+    {
+      "id": 3309611480,
+      "author": "traviscross",
+      "created_at": "2025-09-18T20:32:39Z",
+      "updated_at": "2025-09-19T00:00:46Z",
+      "body": "I'd like to see us resolve this question, so:\n\n@rfcbot concern decision-on-unsafe-mut\n\nI'm going off of @scottmcm's [language](https://github.com/rust-lang/rfcs/pull/3458#issuecomment-3308870180) on what he would \"strongly expect that we'll want... before stabilizing\".  Let's see how others feel about this.  If we wouldn't stabilize what's in this RFC without more design work, that's a discussion I'd want to have now.\n"
+    },
+    {
+      "id": 3666956399,
+      "author": "traviscross",
+      "created_at": "2025-12-17T20:03:10Z",
+      "updated_at": "2025-12-17T20:03:10Z",
+      "body": "We talked about this in the lang call today, in our champion updates.  This RFC has been sitting with two checkboxes and one concern.\n\nThe concern, which I had filed, was due to @scottmcm's [language](https://github.com/rust-lang/rfcs/pull/3458#issuecomment-3308870180) on what he would \"strongly expect that we'll want... before stabilizing\".  Essentially, I don't want us to accept an RFC knowing we would just then block the stabilization.\n\nIn discussing that today, the mood within the team seemed to favor incremental progress and not blocking the stabilization on this.  In particular, @scottmcm mentioned that, though he'd still overall like to see more data about how this would be used, he wasn't feeling that he would block at the stabilization step.\n\nThat's good enough for me, so I'll resolve the concern:\n\n@rfcbot resolve decision-on-unsafe-mut\n\nSeparately, I'll go ahead and check a box -- which will put this into FCP -- as the general idea of the RFC seems right to me at this point.  Looking again at the RFC, I may still leave some review comments and requests regarding editorial matters that can be handled during the FCP and before we merge this.\n\n@rfcbot reviewed\n\nThanks to @jhpratt and @jswrenn for writing this RFC and pushing it forward.  Thanks too to them for bearing with us on the lang side.  It took us some time to circle back and have this discussion, and we know the uncertainty that results doesn't always create the best experience.  Thanks for your patience.\n"
+    },
+    {
+      "id": 3666956815,
+      "author": "rust-rfcbot",
+      "created_at": "2025-12-17T20:03:18Z",
+      "updated_at": "2025-12-17T20:03:18Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3458#issuecomment-2917140906). :bell:"
+    },
+    {
+      "id": 3694193087,
+      "author": "rust-rfcbot",
+      "created_at": "2025-12-27T20:04:00Z",
+      "updated_at": "2025-12-27T20:04:00Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3458#issuecomment-2917140906), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

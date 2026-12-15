@@ -1,0 +1,57 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 142071,
+  "title": "`apply_member_constraints`: fix placeholder check",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "lcnr",
+  "created_at": "2025-06-05T10:27:39Z",
+  "closed_at": "2025-08-15T23:09:26Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "S-waiting-on-fcp",
+    "T-types",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "perf-regression",
+    "perf-regression-triaged"
+  ],
+  "comments": [
+    {
+      "id": 2943675112,
+      "author": "lcnr",
+      "created_at": "2025-06-05T10:40:52Z",
+      "updated_at": "2025-06-05T10:40:52Z",
+      "body": "@rfcbot fcp merge"
+    },
+    {
+      "id": 2943675184,
+      "author": "rfcbot",
+      "created_at": "2025-06-05T10:40:54Z",
+      "updated_at": "2025-07-28T13:50:11Z",
+      "body": "Team member @lcnr has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @BoxyUwU\n* [x] @compiler-errors\n* [x] @jackh726\n* [x] @lcnr\n* [ ] @nikomatsakis\n* [x] @oli-obk\n* [x] @spastorino\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3127348069,
+      "author": "rfcbot",
+      "created_at": "2025-07-28T13:52:41Z",
+      "updated_at": "2025-07-28T13:52:41Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/142071#issuecomment-2943675184). :bell:"
+    },
+    {
+      "id": 3129761884,
+      "author": "nikomatsakis",
+      "created_at": "2025-07-28T20:42:59Z",
+      "updated_at": "2025-07-28T20:42:59Z",
+      "body": "@rfcbot reviewed\n\nThat example is pretty mind-binding -- the key thing that took me a while to understand was that the universal variable created by proving `for<'a> Proj<'a>` is *not* the thing you are talking about which gets constrained by `'a` -- it is rather the extra `'b` that appears in the self type. OK."
+    },
+    {
+      "id": 3164297635,
+      "author": "rfcbot",
+      "created_at": "2025-08-07T13:52:45Z",
+      "updated_at": "2025-08-07T13:52:45Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/142071#issuecomment-2943675184), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

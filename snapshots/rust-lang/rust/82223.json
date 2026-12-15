@@ -1,0 +1,81 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 82223,
+  "title": "Tracking Issue for `Result::into_ok_or_err` / `feature(result_into_ok_or_err)`",
+  "kind": "issue",
+  "state": "closed",
+  "author": "thomcc",
+  "created_at": "2021-02-17T17:03:21Z",
+  "closed_at": "2022-09-13T22:02:23Z",
+  "labels": [
+    "C-tracking-issue",
+    "T-libs-api",
+    "disposition-close",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1065947789,
+      "author": "m-ou-se",
+      "created_at": "2022-03-12T19:24:39Z",
+      "updated_at": "2022-03-12T19:24:39Z",
+      "body": "@rfcbot merge\n\nThis is `Result<T, T>::into_ok_or_err()`, which consumes `self` and returns the `T` that was either in `Ok` or `Err`. It is useful for things like `Atomic*::fetch_update` where there are many situations where you simply don't care whether an update happened, but are only interested in the (new) value.\n\n```rust\nimpl<T> Result<T, T> {\n    pub const fn into_ok_or_err(self) -> T;\n}\n```\n\nThere are a lot of possible names for this function, but I think `into_ok_or_err` is the clearest description of what it does, although maybe a tiny bit verbose. It also matches nicely with the (unstable) [into_ok](https://doc.rust-lang.org/stable/std/result/enum.Result.html#method.into_ok) and [into_err](https://doc.rust-lang.org/stable/std/result/enum.Result.html#method.into_err) functions."
+    },
+    {
+      "id": 1065947793,
+      "author": "rfcbot",
+      "created_at": "2022-03-12T19:24:40Z",
+      "updated_at": "2022-03-16T21:03:25Z",
+      "body": "Team member @m-ou-se has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @BurntSushi\n* [ ] @dtolnay\n* [ ] @joshtriplett\n* [x] @m-ou-se\n* [ ] @yaahc\n\nConcerns:\n\n* rather not (https://github.com/rust-lang/rust/issues/82223#issuecomment-1065985610)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1065985610,
+      "author": "dtolnay",
+      "created_at": "2022-03-12T23:44:52Z",
+      "updated_at": "2022-03-12T23:44:52Z",
+      "body": "Of the above comments, I think my perspective most closely matches https://github.com/rust-lang/rust/issues/82223#issuecomment-780822417 and https://github.com/rust-lang/rust/issues/82223#issuecomment-808796940. The bar for whether a method goes on `Result` isn't about how simple the transformation it's expressing is (which this one obviously is). In other words our job isn't to assign a name to every \"sufficiently simple\" transformation that people want. Rather we look at how ubiquitous the need for that transformation is (things like `unwrap_or`) and how significantly giving that a name helps readability of code over the alternative way of expressing (like `as_ref` or `flatten`), as a comparison against the cost of users of the type all familiarizing themselves with a larger API. In the case of this method, my feeling is that it doesn't deserve a spot.\n\n`compare_exchange` and `binary_search` were mentioned above as examples of core APIs that create Result\\<T, T\\>. I tried skimming [\".compare_exchange(\" language:rust](https://cs.github.com/?scopeName=All+repos&scope=&q=%22.compare_exchange%28%22+language%3Arust) and [\".binary_search(\" language:rust](https://cs.github.com/?scopeName=All+repos&scope=&q=%22.binary_search%28%22+language%3Arust) and in both cases my impression is that it's only about 15% of call sites where `into_ok_or_err` would even be applicable, and the significant majority of those would be equally clear with `let Ok(i) | Err(i) = ...` as suggested above. Or-pattern syntax was not available yet at the time that `into_ok_or_err` was added, but has since been stabilized in Rust 1.53.\n\nSo we're starting with a niche set of methods (a few percent of crates ever encounter a Result\\<T, T\\>), and a fraction of the call sites of those methods, and not really offering a substantial improvement to even those. From the perspective of looking at how ubiquitously a transformation is needed and how much giving it a name can facilitate understandability of the code, I would prefer `Result` not to get this one added.\n\n> I think that broadly the current design of these types (and many other APIs in libcore, Iterator as an example, or the functions on the numeric types) favor functionality over minimalism in the API\n\nThis is not a convincing justification for `into_ok_or_err` unless functionality always takes precedence over minimalism in the standard library, which it doesn't. The library designers negotiate an optimum on that continuum, and we regularly conclude that some things are over the line. Minimalism of the number of patterns one must learn and combine (e.g. the `*`/`*_or`/`*_or_else` or `*`/`*_by`/`*_by_key` or `as_`/`to_`/`into_`) and the number of never-relevant-to-you methods in rustdoc one needs to scroll past remain important considerations.\n\n@rfcbot concern rather not"
+    },
+    {
+      "id": 1141573802,
+      "author": "dtolnay",
+      "created_at": "2022-05-31T01:14:14Z",
+      "updated_at": "2022-05-31T01:14:14Z",
+      "body": "@rfcbot fcp cancel\nCancelling because I am not anticipating sufficient traction behind this FCP at this point."
+    },
+    {
+      "id": 1141573814,
+      "author": "rfcbot",
+      "created_at": "2022-05-31T01:14:15Z",
+      "updated_at": "2022-05-31T01:14:15Z",
+      "body": "@dtolnay proposal cancelled."
+    },
+    {
+      "id": 1214920169,
+      "author": "dtolnay",
+      "created_at": "2022-08-15T11:42:19Z",
+      "updated_at": "2022-08-15T11:42:19Z",
+      "body": "@rfcbot fcp close\n\nhttps://github.com/rust-lang/rust/issues/82223#issuecomment-1065985610\n\nNothing compelling has been brought forth since then. I would like to remove this method.\n\n<img src=\"https://user-images.githubusercontent.com/1940490/184628178-63b7a177-db7b-43bd-bcba-ba4986185638.png\" width=\"500\">\n\nThat's right; I don't understand how this would possibly be controversial."
+    },
+    {
+      "id": 1214920203,
+      "author": "rfcbot",
+      "created_at": "2022-08-15T11:42:20Z",
+      "updated_at": "2022-08-15T21:31:35Z",
+      "body": "Team member @dtolnay has proposed to close this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [x] @m-ou-se\n* [x] @yaahc\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1215869807,
+      "author": "rfcbot",
+      "created_at": "2022-08-15T21:31:58Z",
+      "updated_at": "2022-08-15T21:31:58Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/82223#issuecomment-1214920203). :bell:"
+    },
+    {
+      "id": 1227790554,
+      "author": "rfcbot",
+      "created_at": "2022-08-25T21:43:31Z",
+      "updated_at": "2022-08-25T21:43:31Z",
+      "body": "The final comment period, with a disposition to **close**, as per the [review above](https://github.com/rust-lang/rust/issues/82223#issuecomment-1214920203), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

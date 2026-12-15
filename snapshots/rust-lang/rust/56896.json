@@ -1,0 +1,30 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 56896,
+  "title": "provide suggestion for incorrect deprecated syntax",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "euclio",
+  "created_at": "2018-12-16T22:43:18Z",
+  "closed_at": "2019-01-31T20:35:38Z",
+  "labels": [
+    "S-waiting-on-author",
+    "T-lang"
+  ],
+  "comments": [
+    {
+      "id": 450258787,
+      "author": "Centril",
+      "created_at": "2018-12-28T00:10:22Z",
+      "updated_at": "2018-12-28T00:10:22Z",
+      "body": "@euclio \n\n> I would prefer going with a future-incompat lint here instead of deviating from the RFC.\n\nThat has to be measured against a) the churn to libraries it will cause, b) the negative reputation wrt. stability. It does not seem clear to me that making it an eventual error is right.\n\n> `deprecated = \"1.2.3\"` seems just as reasonable to me syntactically and that would be incorrectly interpreted as the note if we begin to accept that syntax.\n\nI don't think `deprecated = \"1.2.3\"` is too problematic; the worst thing that could happen is that the user sees:\n\n```\nwarning: use of deprecated item 'foo': 1.2.3\n```\n\nwhich while not obvious to everyone wrt. intent is still better than nothing.\n\nWe could also implement a heuristic in the compiler that understands the format `\\d+.\\d+(.\\d+)?`.\n\nGiven @cramertj's concurrence I move that we:\n\n@rfcbot close"
+    },
+    {
+      "id": 450258789,
+      "author": "rfcbot",
+      "created_at": "2018-12-28T00:10:23Z",
+      "updated_at": "2019-01-31T20:18:24Z",
+      "body": "Team member @Centril has proposed to close this. The next step is review by the rest of the tagged team members:\n\n* [x] @Centril\n* [x] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [ ] @joshtriplett\n* [ ] @nikomatsakis\n* [x] @nrc\n* [x] @pnkfelix\n* [ ] @scottmcm\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    }
+  ]
+}

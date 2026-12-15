@@ -1,0 +1,82 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 1733,
+  "title": "Trait alias.",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "hadronized",
+  "created_at": "2016-08-31T12:19:43Z",
+  "closed_at": "2017-04-24T22:46:56Z",
+  "labels": [
+    "A-syntax",
+    "A-traits",
+    "A-typesystem",
+    "T-lang",
+    "final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 284882391,
+      "author": "withoutboats",
+      "created_at": "2017-03-07T22:33:40Z",
+      "updated_at": "2017-03-07T22:33:40Z",
+      "body": "As @nikomatsakis's comments are resolved I think the big questions about this RFC are finished. Feels like time to move this toward FCP.\n\n@rfcbot fcp merge\n\nTo summarize the state of the RFC in just a few lines (since its gone back and forth on a number of points):\n\n* \"Trait (or bound) aliases\" can be created using this syntax: `trait Foo<T> = Bar<Assoc = T> + Baz;`\n* These aliases are valid any position a bound is valid - primarily the rhs of a `Type: Trait` constraint or as a trait object.\n* These aliases are not valid in impl position, because bounds are not valid there.\n* These aliases inherit bounds in the same was traits - meaning they don't inherit bounds on values other than `Self` today. Bounds on other params are only allowed in order to access assoc types (e.g. `trait Foo<T: Iterator> = Bar<T::Item>`), and those bounds are not implicitly propagated.\n* From now on, any extension (such as #1927) to which bounds are propagated with a trait bound also will apply to trait aliases."
+    },
+    {
+      "id": 284882393,
+      "author": "rfcbot",
+      "created_at": "2017-03-07T22:33:41Z",
+      "updated_at": "2017-04-13T10:47:45Z",
+      "body": "Team member @withoutboats has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @aturon\n* [x] @eddyb\n* [x] @nikomatsakis\n* [x] @nrc\n* [x] @pnkfelix\n* [x] @withoutboats\n\nConcerns:\n\n* ~~no-examples-of-parameterized-trait-aliases~~ resolved by https://github.com/rust-lang/rfcs/issues/1733#issuecomment-293854288\n* ~~supplying-subset-of-assoc-types~~ resolved by https://github.com/rust-lang/rfcs/issues/1733#issuecomment-293845642\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/dikaiosune/rust-dashboard/blob/master/RFCBOT.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 288063425,
+      "author": "pnkfelix",
+      "created_at": "2017-03-21T12:27:47Z",
+      "updated_at": "2017-03-21T12:27:47Z",
+      "body": "@rfcbot concern supplying-subset-of-assoc-types\n\nThe RFC should explicit describe whether supplying a subset of the associated types is allowed. See further discussion starting in [comment here](https://github.com/rust-lang/rfcs/pull/1733#discussion_r106238572)."
+    },
+    {
+      "id": 293831588,
+      "author": "pnkfelix",
+      "created_at": "2017-04-13T08:52:13Z",
+      "updated_at": "2017-04-13T09:02:26Z",
+      "body": "@rfcbot concern no-examples-of-parameterized-trait-aliases\n\nThe current RFC draft's summary says \"Type parameters and lifetimes can be added to the *trait alias* if needed.\" I infer this is describing the ability to write a parametric trait alias, e.g.:\n```rust\ntrait LifetimeParametric<'a> = AnotherTrait<'a, i32>;\n//                      ~~~~\n```\nor:\n```rust\ntrait TypeParametric<T> = AnotherTrait<static, T>;\n//                  ~~~\n```\n\nBut the only discussion of this capability within the RFC text, from what I can tell, is in the description of the change to the grammar, where it says:\n\n> Specifically, the grammar being added is, in informal notation:\n> \n> ```\n> ATTRIBUTE* VISIBILITY? trait IDENTIFIER(<GENERIC_PARAMS>)? = GENERIC_BOUNDS (where PREDICATES)?;\n> ```\n> \n> `GENERIC_BOUNDS` is a list of zero or more traits and lifetimes separated by `+`, the same as the current syntax for bounds on a type parameter, and `PREDICATES` is a comma-separated list of zero or more predicates, just like any other `where` clause.\n\nThere's no examples of it in the Detailed Design (all of the examples of instantiating an alias with parameters in the \"Use semantics\" section are cases where it is constraining an associated type, not providing a type parameter).\n\n----\n\nI don't know how I overlooked this omission before. (Did an earlier version of the document include examples of parametric trait aliases?)\n\nReading it this time, I honestly wondered to myself \"Wait, did the author remove the capability to define parametric aliases for some reason?\" It was only when I got to the \"Unresolved Questions\" section and saw \"What about bounds on type variable declaration in the trait alias\" that I became certain that the author did *intend* for parametric aliases to be supported, and it just hasn't been sufficiently documented.\n\n* Update: I see that @petrochenkov [had the same concern](https://github.com/rust-lang/rfcs/pull/1733#issuecomment-284252196)"
+    },
+    {
+      "id": 293845642,
+      "author": "pnkfelix",
+      "created_at": "2017-04-13T09:55:46Z",
+      "updated_at": "2017-04-13T19:59:17Z",
+      "body": "@rfcbot resolved supplying-subset-of-assoc-types\n\nThis concern was mostly resolved by the addition from https://github.com/rust-lang/rfcs/commit/4d99e23cf5065c989bd9f22b480a641ae50066b7 (there was some followup discussion regarding how to handle multiple underlying traits that have associated items with the same names; I'll make a PR against the RFC with this as an unresolved question, since I am already making other PR's here...)"
+    },
+    {
+      "id": 293854288,
+      "author": "pnkfelix",
+      "created_at": "2017-04-13T10:37:49Z",
+      "updated_at": "2017-04-13T10:37:49Z",
+      "body": "@rfcbot resolved  no-examples-of-parameterized-trait-aliases\n\nI'm going to mark this issue resolved under the assumption that phaazon#3 or something analogous to it will be added to the RFC text before we merge it into the repo."
+    },
+    {
+      "id": 293854310,
+      "author": "pnkfelix",
+      "created_at": "2017-04-13T10:37:55Z",
+      "updated_at": "2017-04-13T10:37:55Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 293856401,
+      "author": "rfcbot",
+      "created_at": "2017-04-13T10:47:45Z",
+      "updated_at": "2017-04-13T10:47:45Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/1733#issuecomment-284882393). :bell:"
+    },
+    {
+      "id": 296434608,
+      "author": "rfcbot",
+      "created_at": "2017-04-23T10:48:54Z",
+      "updated_at": "2017-04-23T10:48:54Z",
+      "body": "The final comment period is now complete."
+    }
+  ]
+}

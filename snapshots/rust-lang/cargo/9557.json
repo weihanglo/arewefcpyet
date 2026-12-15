@@ -1,0 +1,40 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 9557,
+  "title": "Stabilize the rustc-link-arg option",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "danielframpton",
+  "created_at": "2021-06-08T23:35:28Z",
+  "closed_at": "2021-07-26T19:24:33Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-cargo",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 884285242,
+      "author": "ehuss",
+      "created_at": "2021-07-21T15:34:12Z",
+      "updated_at": "2021-07-21T15:34:12Z",
+      "body": "@rfcbot fcp merge\n\n@rust-lang/cargo, this is a stabilization for the extra-link-arg feature. This allows build scripts to pass additional linker arguments to rustc. This has been historically allowed for cdylibs, and this stabilizes for some other crate types:\n\n* `cargo:rustc-link-arg-bins=FLAG`:  Pass the flag for all `[[bin]]` targets.\n* `cargo:rustc-link-arg-bin=BIN=FLAG`: Pass the flag for a specific `[[bin]]` target.\n* `cargo:rustc-link-arg=FLAG`: Pass the flag for all cargo targets of this package.\n"
+    },
+    {
+      "id": 884285255,
+      "author": "rfcbot",
+      "created_at": "2021-07-21T15:34:13Z",
+      "updated_at": "2021-07-21T16:09:12Z",
+      "body": "Team member @ehuss has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Eh2406\n* [x] @alexcrichton\n* [x] @ehuss\n* [x] @joshtriplett\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 884313895,
+      "author": "rfcbot",
+      "created_at": "2021-07-21T16:13:29Z",
+      "updated_at": "2021-07-21T16:13:29Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/cargo/pull/9557#issuecomment-884285255). :bell:"
+    }
+  ]
+}

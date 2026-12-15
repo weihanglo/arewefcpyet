@@ -1,0 +1,62 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 111567,
+  "title": "Uplift `clippy::cast_ref_to_mut` lint",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "Urgau",
+  "created_at": "2023-05-14T17:15:20Z",
+  "closed_at": "2023-06-01T04:27:47Z",
+  "labels": [
+    "A-raw-pointers",
+    "S-waiting-on-bors",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors"
+  ],
+  "comments": [
+    {
+      "id": 1550181612,
+      "author": "tmandry",
+      "created_at": "2023-05-16T18:42:11Z",
+      "updated_at": "2023-05-16T18:42:11Z",
+      "body": "@rfcbot fcp merge"
+    },
+    {
+      "id": 1550181634,
+      "author": "rfcbot",
+      "created_at": "2023-05-16T18:42:12Z",
+      "updated_at": "2023-05-16T21:56:40Z",
+      "body": "Team member @tmandry has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @pnkfelix\n* [x] @scottmcm\n* [x] @tmandry\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1550183344,
+      "author": "scottmcm",
+      "created_at": "2023-05-16T18:43:43Z",
+      "updated_at": "2023-05-16T18:43:43Z",
+      "body": "Sadly this wouldn't catch the <https://blog.rust-lang.org/2017/02/09/Rust-1.15.1.html#whats-in-1151-stable> issue, but still sounds like a good lint.\n\nIt would be nice if it could also catch things like\n```rust=\n*ptr::from_ref(r).cast_mut() += 1;\n```\nbut that doesn't need to block accepting this.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 1550405720,
+      "author": "nikomatsakis",
+      "created_at": "2023-05-16T21:56:37Z",
+      "updated_at": "2023-05-16T21:56:37Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 1550405801,
+      "author": "rfcbot",
+      "created_at": "2023-05-16T21:56:42Z",
+      "updated_at": "2023-05-16T21:56:42Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/111567#issuecomment-1550181634). :bell:"
+    },
+    {
+      "id": 1565005519,
+      "author": "rfcbot",
+      "created_at": "2023-05-26T21:59:46Z",
+      "updated_at": "2023-05-26T21:59:46Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/111567#issuecomment-1550181634), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 124339,
+  "title": "allow overwriting the output of `rustc --version`",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "oli-obk",
+  "created_at": "2024-04-24T16:52:39Z",
+  "closed_at": "2024-07-30T17:48:03Z",
+  "labels": [
+    "A-testsuite",
+    "S-waiting-on-bors",
+    "T-bootstrap",
+    "T-compiler",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 2075414852,
+      "author": "oli-obk",
+      "created_at": "2024-04-24T16:52:55Z",
+      "updated_at": "2024-04-24T16:52:55Z",
+      "body": "@rfcbot merge"
+    },
+    {
+      "id": 2075414901,
+      "author": "rfcbot",
+      "created_at": "2024-04-24T16:52:57Z",
+      "updated_at": "2024-06-13T14:09:12Z",
+      "body": "Team member @oli-obk has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Aaron1011\n* [x] @cjgillot\n* [ ] @compiler-errors\n* [x] @davidtwco\n* [x] @eddyb\n* [x] @estebank\n* [x] @jackh726\n* [x] @lcnr\n* [x] @matthewjasper\n* [x] @michaelwoerister\n* [x] @nagisa\n* [x] @oli-obk\n* [x] @petrochenkov\n* [x] @pnkfelix\n* [x] @wesleywiser\n\nConcerns:\n\n* ~~subsequent-crates-io-policy~~ resolved by https://github.com/rust-lang/rust/pull/124339#issuecomment-2127220890\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2113331348,
+      "author": "wesleywiser",
+      "created_at": "2024-05-15T19:42:53Z",
+      "updated_at": "2024-05-15T19:42:53Z",
+      "body": "> I mainly want to establish a compiler team policy:\n>> We do not consider feature detection on nightly (on stable via compiler version numbering is fine) a valid use case that we need to support, and to actively work to prevent it if it causes problems and the author is not responsive or cooperative.\n\n> Should they subvert the workarounds that nightly users or cargo-bisect-rustc can use, we should be able to land rustc PRs that target the specific crates that cause issues for us and outright replace their build script's logic to disable nightly detection.\n> If we as T-compiler establish such a policy, I will also talk with T-crates-io whether this can be considered part of of their usage policy (or become explicitly mentioned in there). That way we have a much faster path to resolving such issues (getting publish access to the relevant crates and disabling their nightly-feature detection logic).\n\nThe proposed compiler-team policy makes sense to me especially for crates that actively try to circumvent https://github.com/rust-lang/cargo-bisect-rustc/pull/335. \n\nI don't think we should ask T-crates-io to adopt the later usage policy. Seizing control of packages that attempt to circumvent \n`RUSTC_FORCE_RUSTC_VERSION` feels like an unreasonably strong action to take and will likely provoke a strong community response. _If_ we're ever in such a situation, we can always take additional technical measures and we could also ban such crates from crater and publish the list of banned crates with rationale on either forge.rlo or even the Rust blog itself. \n\n@rfcbot concern subsequent-crates-io-policy"
+    },
+    {
+      "id": 2127220890,
+      "author": "wesleywiser",
+      "created_at": "2024-05-23T14:07:44Z",
+      "updated_at": "2024-05-23T14:07:44Z",
+      "body": "@rfcbot resolve subsequent-crates-io-policy"
+    },
+    {
+      "id": 2165154507,
+      "author": "rfcbot",
+      "created_at": "2024-06-13T09:45:44Z",
+      "updated_at": "2024-06-13T09:45:44Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/124339#issuecomment-2075414901). :bell:"
+    },
+    {
+      "id": 2184923681,
+      "author": "rfcbot",
+      "created_at": "2024-06-23T09:49:25Z",
+      "updated_at": "2024-06-23T09:49:25Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/124339#issuecomment-2075414901), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

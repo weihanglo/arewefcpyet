@@ -1,0 +1,77 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 118441,
+  "title": "Always display stability version even if it's the same as the containing item",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "GuillaumeGomez",
+  "created_at": "2023-11-29T11:19:00Z",
+  "closed_at": "2024-04-19T16:26:43Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-rustdoc",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "perf-regression",
+    "perf-regression-triaged"
+  ],
+  "comments": [
+    {
+      "id": 1832702744,
+      "author": "notriddle",
+      "created_at": "2023-11-29T21:08:30Z",
+      "updated_at": "2023-11-29T21:18:37Z",
+      "body": "@rfcbot fcp close\n\nI have to say it's not worth it. There's reasonable arguments for both perspectives, and I don't want to be flip-flopping back and forth."
+    },
+    {
+      "id": 1832702820,
+      "author": "rfcbot",
+      "created_at": "2023-11-29T21:08:33Z",
+      "updated_at": "2024-04-08T19:19:59Z",
+      "body": "Team member @notriddle has proposed to close this. The next step is review by the rest of the tagged team members:\n\n* [x] @GuillaumeGomez\n* [x] @Manishearth\n* [ ] @Nemo157\n* [ ] @aDotInTheVoid\n* [ ] @camelid\n* [x] @jsha\n* [x] @notriddle\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2043555725,
+      "author": "GuillaumeGomez",
+      "created_at": "2024-04-08T20:09:06Z",
+      "updated_at": "2024-04-08T20:09:06Z",
+      "body": "As discussed [on zulip](https://rust-lang.zulipchat.com/#narrow/stream/393423-t-rustdoc.2Fmeetings/topic/meeting.202024-04-08/near/432047911), seems like the majority of the rustdoc team would prefer to have this feature.\n\nThe original reason (in 2016, so very shortly after the 1.0) for not displaying the version in case it was the same as the parent's was because it was too much noise. At the time, it was much more common for the majority of sub-items to be from 1.0. Now there's a much wider spread of version numbers so the items which don't have a version number on them are probably the minority.\n\nBut also, since then, the number of items grew quite a lot and it's not rare to land on a page to a given item and then you need to scroll to the top to see the version of the parent item to see from which version it can be used if it was not marked.\n\nFor these reasons, I'll cancel the closing FCP and open a merge FCP instead.\n\n@rfcbot cancel\n\n@rfcbot merge"
+    },
+    {
+      "id": 2043555757,
+      "author": "rfcbot",
+      "created_at": "2024-04-08T20:09:08Z",
+      "updated_at": "2024-04-08T20:09:08Z",
+      "body": "@GuillaumeGomez proposal cancelled."
+    },
+    {
+      "id": 2043555803,
+      "author": "rfcbot",
+      "created_at": "2024-04-08T20:09:10Z",
+      "updated_at": "2024-04-10T23:12:07Z",
+      "body": "Team member @GuillaumeGomez has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @GuillaumeGomez\n* [x] @Manishearth\n* [x] @Nemo157\n* [x] @aDotInTheVoid\n* [x] @camelid\n* [ ] @jsha\n* [x] @notriddle\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2044107426,
+      "author": "camelid",
+      "created_at": "2024-04-09T04:01:02Z",
+      "updated_at": "2024-04-09T04:01:02Z",
+      "body": "rfcbot seems to be glitching...\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 2044107500,
+      "author": "rfcbot",
+      "created_at": "2024-04-09T04:01:08Z",
+      "updated_at": "2024-04-09T04:01:08Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/118441#issuecomment-2043555803). :bell:"
+    },
+    {
+      "id": 2065721398,
+      "author": "rfcbot",
+      "created_at": "2024-04-19T04:15:36Z",
+      "updated_at": "2024-04-19T04:15:36Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/118441#issuecomment-2043555803), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

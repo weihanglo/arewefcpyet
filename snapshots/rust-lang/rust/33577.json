@@ -1,0 +1,49 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 33577,
+  "title": "Tracking issue for std::sync::Once poisoning",
+  "kind": "issue",
+  "state": "closed",
+  "author": "durka",
+  "created_at": "2016-05-12T00:58:42Z",
+  "closed_at": "2021-02-05T02:08:55Z",
+  "labels": [
+    "A-concurrency",
+    "B-unstable",
+    "C-tracking-issue",
+    "I-libs-radar",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 622062686,
+      "author": "Amanieu",
+      "created_at": "2020-04-30T19:37:19Z",
+      "updated_at": "2020-04-30T19:37:19Z",
+      "body": "I think this API is well designed and worth stabilizing. Note that parking_lot uses a [difference `OnceState`](https://docs.rs/parking_lot/0.10.2/parking_lot/enum.OnceState.html), but I think the current one we have in libstd is fine as it is.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 622062697,
+      "author": "rfcbot",
+      "created_at": "2020-04-30T19:37:20Z",
+      "updated_at": "2020-05-01T18:07:41Z",
+      "body": "Team member @Amanieu has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @SimonSapin\n* [x] @dtolnay\n* [x] @sfackler\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 622498694,
+      "author": "rfcbot",
+      "created_at": "2020-05-01T18:09:40Z",
+      "updated_at": "2020-05-01T18:09:40Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/33577#issuecomment-622062697). :bell:"
+    },
+    {
+      "id": 626872902,
+      "author": "rfcbot",
+      "created_at": "2020-05-11T18:23:04Z",
+      "updated_at": "2020-05-11T18:23:04Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/33577#issuecomment-622062697), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

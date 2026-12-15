@@ -1,0 +1,53 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 3114,
+  "title": "A new prelude for the 2021 edition (trait-only edition)",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "djc",
+  "created_at": "2021-04-26T20:39:49Z",
+  "closed_at": "2021-05-25T17:52:40Z",
+  "labels": [
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 828345084,
+      "author": "m-ou-se",
+      "created_at": "2021-04-28T10:28:50Z",
+      "updated_at": "2021-04-28T10:28:50Z",
+      "body": "There's a few comments and small details that need to be addressed before we can merge this. But I'm starting the libs FCP process now to not delay this any further. We already discussed these additions in a meeting earlier this year, but we still need formal approval for these prelude additions.\n\nSpecifically, this RFC proposes to make the prelude dependent on the edition, and to add to add three traits to the Rust 2021 prelude:\n- `TryInto`\n- `TryFrom`\n- `FromIterator`\n\n@rfcbot merge"
+    },
+    {
+      "id": 828345093,
+      "author": "rfcbot",
+      "created_at": "2021-04-28T10:28:50Z",
+      "updated_at": "2021-05-11T02:03:46Z",
+      "body": "Team member @m-ou-se has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [x] @m-ou-se\n* [ ] @sfackler\n* [x] @yaahc\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 829460558,
+      "author": "yaahc",
+      "created_at": "2021-04-29T17:42:37Z",
+      "updated_at": "2021-04-29T17:42:37Z",
+      "body": "Looks good to me.\n\nConditional based on the existing comments all being resolved:\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 831274178,
+      "author": "rfcbot",
+      "created_at": "2021-05-03T13:53:11Z",
+      "updated_at": "2021-05-03T13:53:11Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3114#issuecomment-828345093). :bell:"
+    },
+    {
+      "id": 840577395,
+      "author": "rfcbot",
+      "created_at": "2021-05-13T13:54:32Z",
+      "updated_at": "2021-05-13T13:54:32Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3114#issuecomment-828345093), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

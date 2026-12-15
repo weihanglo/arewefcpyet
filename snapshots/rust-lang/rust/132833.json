@@ -1,0 +1,107 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 132833,
+  "title": "Stabilize let chains in the 2024 edition",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "est31",
+  "created_at": "2024-11-10T05:50:30Z",
+  "closed_at": "2025-04-22T11:04:49Z",
+  "labels": [
+    "A-edition-2024",
+    "A-let-chains",
+    "I-lang-radar",
+    "S-waiting-on-bors",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 2474134957,
+      "author": "traviscross",
+      "created_at": "2024-11-13T16:34:31Z",
+      "updated_at": "2024-11-13T16:34:31Z",
+      "body": "@rfcbot fcp merge"
+    },
+    {
+      "id": 2474135474,
+      "author": "rfcbot",
+      "created_at": "2024-11-13T16:34:34Z",
+      "updated_at": "2025-04-07T06:15:11Z",
+      "body": "Team member @traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @pnkfelix\n* [x] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nConcerns:\n\n* ~~reference-pr~~ resolved by https://github.com/rust-lang/rust/pull/132833#issuecomment-2504278736\n* ~~resolve-open-items~~ resolved by https://github.com/rust-lang/rust/pull/132833#issuecomment-2782130154\n* ~~temporary-lifetimes~~ resolved by https://github.com/rust-lang/rust/pull/132833#issuecomment-2504279360\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2474136472,
+      "author": "traviscross",
+      "created_at": "2024-11-13T16:34:50Z",
+      "updated_at": "2024-11-13T16:34:50Z",
+      "body": "@rfcbot concern resolve-open-items"
+    },
+    {
+      "id": 2474222350,
+      "author": "tmandry",
+      "created_at": "2024-11-13T17:03:11Z",
+      "updated_at": "2024-11-13T17:03:11Z",
+      "body": "Thanks for putting this together, @est31!\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 2479969599,
+      "author": "nikomatsakis",
+      "created_at": "2024-11-15T21:36:34Z",
+      "updated_at": "2024-11-15T21:36:34Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 2479973422,
+      "author": "nikomatsakis",
+      "created_at": "2024-11-15T21:38:58Z",
+      "updated_at": "2024-11-15T21:38:58Z",
+      "body": "@rfcbot concern temporary-lifetimes\n\nReading over the stabilization report I see this:\n\n> * An instance where a temporary lives shorter than with nested ifs, breaking compilation: https://github.com/rust-lang/rust/issues/103476. Personally I don't think this is a blocker either, as it's an edge case.\n\n@est31 I am nervous about this, the precise example in the issue may be an edge case, but if we think the temporary lifetimes will need to be changed, it seems like we should resolve that first. What am I missing here?"
+    },
+    {
+      "id": 2479974270,
+      "author": "nikomatsakis",
+      "created_at": "2024-11-15T21:39:32Z",
+      "updated_at": "2024-11-15T21:39:32Z",
+      "body": "@rfcbot concern reference-pr\n\nThe issue notes the need for a reference PR. Has that been resolved? If so, I didn't see it."
+    },
+    {
+      "id": 2504278736,
+      "author": "nikomatsakis",
+      "created_at": "2024-11-27T16:16:10Z",
+      "updated_at": "2024-11-27T16:16:10Z",
+      "body": "@rfcbot resolve reference-pr"
+    },
+    {
+      "id": 2504279360,
+      "author": "nikomatsakis",
+      "created_at": "2024-11-27T16:16:29Z",
+      "updated_at": "2024-11-27T16:16:29Z",
+      "body": "@rfcbot resolve temporary-lifetimes\n\nI will review."
+    },
+    {
+      "id": 2782130154,
+      "author": "traviscross",
+      "created_at": "2025-04-07T06:15:06Z",
+      "updated_at": "2025-04-07T06:15:06Z",
+      "body": "@rfcbot resolve resolve-open-items\n\nOK.  Thanks to @est31 and to @calebcartwright for knocking off all the items here.  Time to start the last call.\n"
+    },
+    {
+      "id": 2782130392,
+      "author": "rfcbot",
+      "created_at": "2025-04-07T06:15:13Z",
+      "updated_at": "2025-04-07T06:15:13Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/132833#issuecomment-2474135474). :bell:"
+    },
+    {
+      "id": 2811880512,
+      "author": "rfcbot",
+      "created_at": "2025-04-17T06:16:26Z",
+      "updated_at": "2025-04-17T06:16:26Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/132833#issuecomment-2474135474), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

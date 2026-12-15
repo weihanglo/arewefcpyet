@@ -1,0 +1,46 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 3546,
+  "title": "RFC: Allow type inference for const or static",
+  "kind": "pull_request",
+  "state": "open",
+  "author": "PixelDust22",
+  "created_at": "2023-12-21T12:19:16Z",
+  "closed_at": null,
+  "labels": [
+    "I-lang-radar",
+    "T-lang",
+    "disposition-close",
+    "proposed-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 2569458421,
+      "author": "scottmcm",
+      "created_at": "2025-01-03T15:58:13Z",
+      "updated_at": "2025-01-03T15:58:13Z",
+      "body": "I think this is too broad, and we shouldn't do it for the same reason we're not planning on accepting leaving off function return types.\n\nWe've talked about similar things in the past, like we once discussed `fn foo(MyType { a, b })` without needing the `: MyType` -- which can be inferred from the pattern -- ended up not accepting that.  Nor did we accept the simpler case of just eliding array sizes in consts, where I still think the same thing I did in https://github.com/rust-lang/rfcs/pull/2545#issuecomment-661305546\n\nSo rather than just leaving this open for another year, I propose\n@rfcbot fcp close\n\n---\n\nNote that I see that as \"not this way\", not that we'd be rejecting anything at all in this space.\n\nSpecifically, I think that allowing `static FOO: impl Trait = ...;` would be good -- like we allow `-> impl Trait`! -- for the situations where you don't want to write or commit to an exact type.\n\nAnd I also look forward to other things that allow simplifying the RHS of the `static`/`const` while still keeping a type annotation.  For example, if we had something like\n```rust\nstatic HIGH_COMPRESSION: CompressionOptions = .{\n    lookback_size: 1 << 20,\n    symbol_size: 9,\n    dictionary_length: 1 << 10,\n};\n```\nThen you'd still be able to avoid re-mentioning the `CompressionOptions` name, but there'd also still be a type annotation in the normal way."
+    },
+    {
+      "id": 2569458480,
+      "author": "rfcbot",
+      "created_at": "2025-01-03T15:58:16Z",
+      "updated_at": "2026-06-07T15:05:30Z",
+      "body": "@scottmcm has proposed to close this. The next step is review by the rest of the tagged team members:\n\n* [ ] @joshtriplett\n* [ ] @nikomatsakis\n* [x] @scottmcm\n* [ ] @tmandry\n* [x] @traviscross\n\nConcerns:\n\n* but what if we did (https://github.com/rust-lang/rfcs/pull/3546#issuecomment-2634927550)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2569694102,
+      "author": "traviscross",
+      "created_at": "2025-01-03T19:10:45Z",
+      "updated_at": "2025-01-03T19:30:34Z",
+      "body": "@rfcbot reviewed\n\nAgreed it's a worthwhile problem but that it's not going to be this particular solution.\n\nAs @scottmcm said, making the type opaque as with `impl Trait` and further type inference on the right-hand side are among the directions that seem plausible."
+    },
+    {
+      "id": 2634927550,
+      "author": "tmandry",
+      "created_at": "2025-02-04T19:53:46Z",
+      "updated_at": "2025-02-04T19:57:36Z",
+      "body": "I'm open to this happening in the future and don't think it should be closed as \"never going to do this\" from the team.\n\nThis is a weird situation for our process – do I file a concern to block closing the RFC and likely continue to leave it open indefinitely without resolution? I feel funny doing that, but it would be better than making a statement from the team that I don't agree with.\n\n@rfcbot concern but what if we did\n\nThe most important property of item types being explicit in Rust, in my view, is that there is no global type inference taking place across the entire program. This RFC is not proposing that. If the type of a const is clear from its definition site, it's a matter of style and clarity whether to include it.\n\nWe can go on making this choice for our users, or we can be open to cases where it's not helping and let users make it themselves. I find an example like this well-motivating:\n\n```rust\nconst WRAPPED_PI: MyStruct<f32> = MyStruct(3.1415_f32);\n```\n\nThe type annotation is not adding clarity or value there.\n\nFurthermore, since bidirectional type inference has limited power in this context (we would not infer types based on usage of the const), the definition site is forced to be explicit about any ambiguous types that are not specified on the annotation itself. And we already have type inference within const sub-expressions today: If `MyStruct` were not generic but had a single `f32` field, it would be inferred as that type without any explicit annotation on the const item.\n\nDo I think there will be cases where this makes code _less_ clear? I'm sure there will, but don't expect them to be very common given the limited power of type inference in this context and the fact that we already do inference for sub-expressions. With that said, I would be _enthusiastic_ about restricting the fallback behavior of type inference for integers and floats on const items, so that without the type annotation the `_f32` suffix is required above.\n\nOn the [precedent arguments](https://github.com/rust-lang/rfcs/pull/3546#issuecomment-2569458421), it looks like we didn't accept a special case for array lengths because const generics were supposed to fix it – but they haven't yet. I know some work is happening on const generics in H1 but we should really consider accepting a special case if it's not looking much closer by the end. I don't know the earlier reasoning for not accepting `fn foo(MyType { a, b })`, nor am I clear on whether it applies here, and without knowing it doesn't seem obvious to me we should have rejected that either."
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 57617,
+  "title": "Error on duplicate matcher bindings",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "mark-i-m",
+  "created_at": "2019-01-15T01:16:50Z",
+  "closed_at": "2019-02-09T12:39:09Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors"
+  ],
+  "comments": [
+    {
+      "id": 455487863,
+      "author": "Centril",
+      "created_at": "2019-01-18T09:47:26Z",
+      "updated_at": "2019-01-18T09:47:26Z",
+      "body": "> @petrochenkov @Centril This is now a future incompatibility lint. Should we have an FCP or something?\n\nSure, let's do it...\n\nI propose that we introduce this [**C-future-compatibility**](https://github.com/rust-lang/rust/labels/C-future-compatibility) warning ([*1 regression on crater*](https://github.com/rust-lang/rust/pull/57617#issuecomment-455341547)) that catches *multiple macro metavariables with the same name*, e.g. `macro_rules! b { ($a:expr, $a:expr) => {} }`.\n\nThis seems clearly like a bug to me and [@nikomatsakis thought so too](https://github.com/rust-lang/rust/issues/57593#issuecomment-454119940).\n\nAs usual with C-future-compatibility warnings, this will become a hard error eventually. In this case we should be able to do it fairly quickly given the sole regression found in crater.\n\n@rfcbot merge"
+    },
+    {
+      "id": 455487867,
+      "author": "rfcbot",
+      "created_at": "2019-01-18T09:47:26Z",
+      "updated_at": "2019-01-29T19:20:44Z",
+      "body": "Team member @Centril has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Centril\n* [x] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @pnkfelix\n* [x] @scottmcm\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 458674508,
+      "author": "rfcbot",
+      "created_at": "2019-01-29T19:29:00Z",
+      "updated_at": "2019-01-29T19:29:00Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/57617#issuecomment-455487867). :bell:"
+    },
+    {
+      "id": 461920408,
+      "author": "rfcbot",
+      "created_at": "2019-02-08T19:36:04Z",
+      "updated_at": "2019-02-08T19:36:04Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/57617#issuecomment-455487867), is now **complete**."
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 99587,
+  "title": "Document memory orderings of `thread::{park, unpark}`",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "ibraheemdev",
+  "created_at": "2022-07-22T03:06:34Z",
+  "closed_at": "2023-06-21T16:41:24Z",
+  "labels": [
+    "A-atomic",
+    "A-thread",
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1505479918,
+      "author": "m-ou-se",
+      "created_at": "2023-04-12T15:30:36Z",
+      "updated_at": "2023-04-12T15:30:36Z",
+      "body": "@rfcbot merge\n\n@rust-lang/libs-api: This adds the guarantee that this won't deadlock:\n\nThread 1:\n```rust\nwhile !flag.load(Ordering::Relaxed) {\n   thread::park();\n}\n```\n\nThread 2:\n```rust\nflag.store(true, Ordering::Relaxed);\nthread1.unpark();\n```\n\nThat is, *if* `park()` consumes the token from `unpark()`, everything before that unpark will be visible. Without this guarantee, this leads to subtle deadlocks. (Not only when using Relaxed for the flag, but also when using Acquire+Release with multiple flags/unpark()s. See above.)\n\nThe implementations of park() and unpark() on every single platform we have already guarantee this. Much code in the wild already relies on this. This is assumed to be how thread parking works. We just didn't properly document that.\n\nHere is the comment in one of the implementations explaining the same guarantee: https://github.com/rust-lang/rust/blob/661b33f5247debc4e0cd948caa388997e18e9cb8/library/std/src/sys_common/thread_parking/futex.rs#L24-L30\n\n"
+    },
+    {
+      "id": 1505479970,
+      "author": "rfcbot",
+      "created_at": "2023-04-12T15:30:38Z",
+      "updated_at": "2023-05-14T13:09:11Z",
+      "body": "Team member @m-ou-se has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [x] @m-ou-se\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1546897690,
+      "author": "rfcbot",
+      "created_at": "2023-05-14T13:11:56Z",
+      "updated_at": "2023-05-14T13:11:56Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/99587#issuecomment-1505479970). :bell:"
+    },
+    {
+      "id": 1561125826,
+      "author": "rfcbot",
+      "created_at": "2023-05-24T13:13:49Z",
+      "updated_at": "2023-05-24T13:13:49Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/99587#issuecomment-1505479970), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

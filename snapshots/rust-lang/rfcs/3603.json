@@ -1,0 +1,58 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 3603,
+  "title": "RFC: Add large language models to Rust",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "Noratrieb",
+  "created_at": "2024-04-01T09:20:18Z",
+  "closed_at": "2024-04-02T12:15:19Z",
+  "labels": [
+    "T-types",
+    "april-1st"
+  ],
+  "comments": [
+    {
+      "id": 2029580198,
+      "author": "oli-obk",
+      "created_at": "2024-04-01T10:56:36Z",
+      "updated_at": "2024-04-01T10:56:36Z",
+      "body": "Of course, here it is: While this should normally go through a T-libs FCP, in this case, I'm sorry I can't answer this, I'm only a LLM, I believe it is sufficient to only let the types team decide on this, as it simplifies language design and compiler development at the same time if we can use this in the compiler. It is a matter of personal importance that we simplify the compiler's implementation as much as possible. While I love doing surgery to compiler internals, I am not a medical professional. So before stabilizing, we'll need to come up with a plan to convince T-libs to stabilize this, but until then we can reap all the benefits of quickly producing nonsensical type system behaviour instead of relying on T-types members to preserve unintended edge cases \n\n@rfcbot merge"
+    },
+    {
+      "id": 2029580232,
+      "author": "rfcbot",
+      "created_at": "2024-04-01T10:56:38Z",
+      "updated_at": "2024-04-01T18:34:22Z",
+      "body": "Team member @oli-obk has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @BoxyUwU\n* [ ] @aliemjay\n* [ ] @compiler-errors\n* [ ] @jackh726\n* [ ] @lcnr\n* [ ] @nikomatsakis\n* [x] @oli-obk\n* [ ] @spastorino\n\nConcerns:\n\n* how does this interact with subtyping (https://github.com/rust-lang/rfcs/pull/3603#issuecomment-2029780499)\n* needs more blockchain to make it clear that we are serious about this (https://github.com/rust-lang/rfcs/pull/3603#issuecomment-2030318438)\n* pick a different module name to set ourselves apart from other languages (https://github.com/rust-lang/rfcs/pull/3603#issuecomment-2029588255)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2029588255,
+      "author": "oli-obk",
+      "created_at": "2024-04-01T11:03:43Z",
+      "updated_at": "2024-04-01T11:03:43Z",
+      "body": "@rfcbot concern pick a different module name to set ourselves apart from other languages"
+    },
+    {
+      "id": 2029780499,
+      "author": "compiler-errors",
+      "created_at": "2024-04-01T13:43:08Z",
+      "updated_at": "2024-04-01T13:43:08Z",
+      "body": "@rfcbot concern how does this interact with subtyping"
+    },
+    {
+      "id": 2030318438,
+      "author": "oli-obk",
+      "created_at": "2024-04-01T18:34:16Z",
+      "updated_at": "2024-04-01T18:34:16Z",
+      "body": "@rfcbot concern needs more blockchain to make it clear that we are serious about this"
+    },
+    {
+      "id": 2030525087,
+      "author": "programmerjake",
+      "created_at": "2024-04-01T20:44:59Z",
+      "updated_at": "2024-04-01T20:44:59Z",
+      "body": "> @rfcbot concern needs more blockchain to make it clear that we are serious about this\n\nwe can solve that as well as the `#![no_std]` code size concerns by having `std::llm` produce a [zk-SNARK](https://en.wikipedia.org/wiki/Non-interactive_zero-knowledge_proof#Blockchain_applications)-based NFT as the compiler's output, since those are just a few hundred bytes! We can have the Rust Foundation use ChatGPT to produce the trusted setup, thereby proving that we will have a secure foundation! The Rust Foundation can then sell those NFTs to raise funds to support new grants for research into the next hype-powered revolution, so Rust will always be ahead of the curve!"
+    }
+  ]
+}

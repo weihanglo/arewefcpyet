@@ -1,0 +1,47 @@
+{
+  "repo": "rust-lang/unsafe-code-guidelines",
+  "number": 558,
+  "title": "Do the bytes of a pointer have to stay in the same order?",
+  "kind": "issue",
+  "state": "open",
+  "author": "RalfJung",
+  "created_at": "2025-02-20T18:39:19Z",
+  "closed_at": null,
+  "labels": [
+    "A-provenance",
+    "S-waiting-on-review",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 5032185145,
+      "author": "RalfJung",
+      "created_at": "2026-07-21T09:12:36Z",
+      "updated_at": "2026-07-21T11:56:36Z",
+      "body": "I propose we officially resolve this by saying \"yes the bytes have to stay in the same order\"\n- the motivation for allowing reordering is weak (XOR linked lists -- note those are still possible via exposed provenance, this is about supporting them entirely within strict provenance)\n- LLVM requires bytes to stay in the same order, at least for now, also due to lack of motivation for allowing reordering\n- const-eval fundamentally has to require them to stay in the order, so this keeps our two Abstract Machines (compile-time and run-time) more similar\n- We have this in Miri for a while and nobody complained\n\n@rfcbot merge opsem"
+    },
+    {
+      "id": 5032185546,
+      "author": "rust-rfcbot",
+      "created_at": "2026-07-21T09:12:39Z",
+      "updated_at": "2026-07-21T15:41:35Z",
+      "body": "@RalfJung has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @CAD97\n* [x] @RalfJung\n* [ ] @digama0\n* [x] @joshlf\n* [x] @saethlin\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 5035998225,
+      "author": "rust-rfcbot",
+      "created_at": "2026-07-21T15:37:13Z",
+      "updated_at": "2026-07-21T15:37:13Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/unsafe-code-guidelines/issues/558#issuecomment-5032185546). :bell:"
+    },
+    {
+      "id": 5144668429,
+      "author": "rust-rfcbot",
+      "created_at": "2026-07-31T15:37:24Z",
+      "updated_at": "2026-07-31T15:37:24Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/unsafe-code-guidelines/issues/558#issuecomment-5032185546), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

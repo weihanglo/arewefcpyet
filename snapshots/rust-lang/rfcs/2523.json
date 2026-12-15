@@ -1,0 +1,125 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 2523,
+  "title": "RFC: #[cfg(accessible(..) / version(..))]",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "Centril",
+  "created_at": "2018-08-12T05:24:48Z",
+  "closed_at": "2019-09-26T02:36:27Z",
+  "labels": [
+    "A-cfg",
+    "A-paths",
+    "A-versioning",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 417811787,
+      "author": "joshtriplett",
+      "created_at": "2018-08-31T23:17:34Z",
+      "updated_at": "2018-08-31T23:17:34Z",
+      "body": "I'd very much like to see the followup RFC for `has_attr` (and other related items like `has_lint`) as soon as possible, to avoid having `cfg(version(...))` propagate through the ecosystem for that use case. But I do feel that what's proposed in this RFC is ready.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 417811790,
+      "author": "rfcbot",
+      "created_at": "2018-08-31T23:17:35Z",
+      "updated_at": "2019-06-26T17:48:05Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Centril\n* [x] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @nrc\n* [x] @pnkfelix\n* [x] @scottmcm\n* [ ] @withoutboats\n\nConcerns:\n\n* feature-detection (https://github.com/rust-lang/rfcs/pull/2523#issuecomment-424888369)\n* ~~macros-and-attributes~~ resolved by https://github.com/rust-lang/rfcs/pull/2523#issuecomment-442970178\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 424859744,
+      "author": "Centril",
+      "created_at": "2018-09-26T20:32:44Z",
+      "updated_at": "2018-09-26T20:32:44Z",
+      "body": "For future reference and note-to-self:\n\n@rfcbot concern macros-and-attributes\n\nWhat is the story with `accessible($path)` where `$path` refers to a macro which is of the a) derive variety, b) attribute variety, c) bang variety?"
+    },
+    {
+      "id": 424888369,
+      "author": "nrc",
+      "created_at": "2018-09-26T22:19:44Z",
+      "updated_at": "2018-09-26T22:19:44Z",
+      "body": "@rfcbot concern feature-detection\n\nI back the motivation for this, but not the solution. I think feature detection is a much better solution. For one it means we only need one new attribute, not two (and importantly that there is only one thing to choose/think about, not two). Second, it could be much more powerful - if a crate has opted in to a feature (presumably through some other cfg) and is compiled on nightly, then we could use one path, and otherwise use another, rather than tying to versions (which I don't think handles different channels very elegantly). It also handles the potential removal of a feature better, which while we intend for this not to happen, we might one day need to do.\n\n> it has been argued that allowing this would essentially stabilize the names of the gates which we've historically not done\n\nI don't think think this should be a concern. We already preserve feature gates forever, so I think going the extra step of making them stable would not be such a big thing (note that we would not be requiring that a feature gate gates exactly the same library code or language feature until it is stabilised, since code could only be broken if it works on nightly and the author has opted-in to the feature."
+    },
+    {
+      "id": 442970178,
+      "author": "Centril",
+      "created_at": "2018-11-29T19:51:53Z",
+      "updated_at": "2018-11-29T19:51:53Z",
+      "body": "For greater flexibility, usefulness, and user facing simplicity, I have specified that `accessible(...)` will consider macros and attributes.\n\n@rfcbot resolve macros-and-attributes\n\n@Nemo157 I have changed the language in the RFC and examples to favor uses of `accessible(..)` which are less risky and I have also left a note about the risks."
+    },
+    {
+      "id": 464535110,
+      "author": "scottmcm",
+      "created_at": "2019-02-18T00:35:39Z",
+      "updated_at": "2019-02-18T00:35:39Z",
+      "body": "The updates cover what I wanted.  Agreed that specific details of the wording can be worked out later.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 526954944,
+      "author": "nrc",
+      "created_at": "2019-09-01T21:37:58Z",
+      "updated_at": "2019-09-01T21:37:58Z",
+      "body": "@rfcbot resolved feature-detection\n\nI'm no longer on the team and don't have the time to page-in the conversation, sorry."
+    },
+    {
+      "id": 526960182,
+      "author": "Centril",
+      "created_at": "2019-09-01T22:53:16Z",
+      "updated_at": "2019-09-01T22:53:16Z",
+      "body": "@rfcbot reviewed\n\nPlease wake up bot..."
+    },
+    {
+      "id": 530976037,
+      "author": "joshtriplett",
+      "created_at": "2019-09-12T19:42:13Z",
+      "updated_at": "2019-09-12T19:42:13Z",
+      "body": "Trying this on behalf of @nrc:\n\n@rfcbot resolved feature-detection"
+    },
+    {
+      "id": 530977174,
+      "author": "joshtriplett",
+      "created_at": "2019-09-12T19:45:07Z",
+      "updated_at": "2019-09-12T19:45:07Z",
+      "body": "Looks like that didn't work either; rfcbot seems unhappy and stuck.\n\nSo let's try this instead:\n\n@rfcbot fcp cancel"
+    },
+    {
+      "id": 530979579,
+      "author": "rfcbot",
+      "created_at": "2019-09-12T19:52:00Z",
+      "updated_at": "2019-09-12T19:52:00Z",
+      "body": "@joshtriplett proposal cancelled."
+    },
+    {
+      "id": 530984118,
+      "author": "joshtriplett",
+      "created_at": "2019-09-12T20:04:48Z",
+      "updated_at": "2019-09-12T20:04:48Z",
+      "body": "Re-doing the FCP and checking the same boxes, as it had been effectively completed except for the rfcbot bug:\n\n@rfcbot merge"
+    },
+    {
+      "id": 530984821,
+      "author": "rfcbot",
+      "created_at": "2019-09-12T20:06:48Z",
+      "updated_at": "2019-09-12T20:10:18Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Centril\n* [x] @cramertj\n* [x] @eddyb\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 530987935,
+      "author": "rfcbot",
+      "created_at": "2019-09-12T20:15:25Z",
+      "updated_at": "2019-09-12T20:15:25Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/2523#issuecomment-530984821). :bell:"
+    },
+    {
+      "id": 533915982,
+      "author": "rfcbot",
+      "created_at": "2019-09-22T20:30:03Z",
+      "updated_at": "2019-09-22T20:30:03Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/pull/2523#issuecomment-530984821), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

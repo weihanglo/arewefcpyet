@@ -1,0 +1,46 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 90292,
+  "title": "Document `setgroups` call caused by `std::os::unix::process::CommandExt.uid`",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "Elliot-Roberts",
+  "created_at": "2021-10-26T02:32:30Z",
+  "closed_at": "2022-04-12T15:49:27Z",
+  "labels": [
+    "S-waiting-on-review",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 952021440,
+      "author": "joshtriplett",
+      "created_at": "2021-10-26T14:52:34Z",
+      "updated_at": "2021-10-26T14:52:34Z",
+      "body": "I do think this warrants an FCP.\n\nI think if we're going to have behavior this specific (and potentially unexpected), we should document it.\n\n@rfcbot merge"
+    },
+    {
+      "id": 952021460,
+      "author": "rfcbot",
+      "created_at": "2021-10-26T14:52:35Z",
+      "updated_at": "2021-11-18T22:56:13Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [x] @m-ou-se\n* [ ] @yaahc\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 973367625,
+      "author": "rfcbot",
+      "created_at": "2021-11-18T22:56:43Z",
+      "updated_at": "2021-11-18T22:56:43Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/90292#issuecomment-952021460). :bell:"
+    },
+    {
+      "id": 981169748,
+      "author": "rfcbot",
+      "created_at": "2021-11-28T23:05:10Z",
+      "updated_at": "2021-11-28T23:05:10Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/90292#issuecomment-952021460), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

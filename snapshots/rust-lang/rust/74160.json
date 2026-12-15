@@ -1,0 +1,77 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 74160,
+  "title": "Allow Weak::as_ptr and friends for unsized T",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "CAD97",
+  "created_at": "2020-07-08T20:26:40Z",
+  "closed_at": "2020-10-03T16:30:51Z",
+  "labels": [
+    "A-rc",
+    "S-waiting-on-bors",
+    "T-lang",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors"
+  ],
+  "comments": [
+    {
+      "id": 659304107,
+      "author": "Amanieu",
+      "created_at": "2020-07-16T09:50:19Z",
+      "updated_at": "2020-07-16T09:50:19Z",
+      "body": "@rfcbot fcp merge\n\n`Weak::from_raw`, `Weak::into_raw`, `Weak::as_raw` now support pointers to DSTs."
+    },
+    {
+      "id": 659304120,
+      "author": "rfcbot",
+      "created_at": "2020-07-16T09:50:20Z",
+      "updated_at": "2020-08-07T12:04:54Z",
+      "body": "Team member @Amanieu has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @SimonSapin\n* [ ] @dtolnay\n* [ ] @sfackler\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 660539268,
+      "author": "dtolnay",
+      "created_at": "2020-07-18T20:39:11Z",
+      "updated_at": "2020-07-18T20:39:11Z",
+      "body": "I think I am going to restart this with T-lang on here as well. :/\n\n@rfcbot fcp cancel"
+    },
+    {
+      "id": 660539272,
+      "author": "rfcbot",
+      "created_at": "2020-07-18T20:39:12Z",
+      "updated_at": "2020-07-18T20:39:12Z",
+      "body": "@dtolnay proposal cancelled."
+    },
+    {
+      "id": 660539373,
+      "author": "dtolnay",
+      "created_at": "2020-07-18T20:39:58Z",
+      "updated_at": "2020-07-18T20:39:58Z",
+      "body": "@rust-lang/libs: This makes the following usable with `T: ?Sized`:\n\n- https://doc.rust-lang.org/nightly/alloc/rc/struct.Weak.html#method.as_ptr\n- https://doc.rust-lang.org/nightly/alloc/rc/struct.Weak.html#method.into_raw\n- https://doc.rust-lang.org/nightly/alloc/rc/struct.Weak.html#method.from_raw\n- https://doc.rust-lang.org/nightly/alloc/sync/struct.Weak.html#method.as_ptr\n- https://doc.rust-lang.org/nightly/alloc/sync/struct.Weak.html#method.into_raw\n- https://doc.rust-lang.org/nightly/alloc/sync/struct.Weak.html#method.from_raw\n\n@rust-lang/lang: Calling attention to the following callout in the PR description:\n\n> This technically stabilizes that \"something like `size_of_val_raw`\" is possible to do. However, I believe the part of the functionality required by these methods here -- specifically, getting the size of a pointee from a pointer where it may be dangling iff the pointee is `Sized` -- is uncontroversial enough to stabilize these methods without a way to implement them on stable Rust.\n\n(From skimming the implementation I think they might have meant `align_of_val_raw` not `size_of_val_raw`, or maybe both? @CAD97 could you confirm how `size_of_val_raw` is involved in the implementation?)\n\nHere is the code in question:\n\nhttps://github.com/rust-lang/rust/blob/f244725afda8e124705356f40f75f15ea3af81d3/src/liballoc/rc.rs#L2121-L2137\n\nEffectively this stabilization is committing to the following semantic being implementable internally to std:\n\n```rust\nunsafe fn align_of_val_raw<T: ?Sized>(val: *const T) -> usize {\n    if T is Sized {\n        mem::align_of::<T>()\n    } else {\n        mem::align_of_val::<T>(&*val)\n    }\n}\n```\n\nRight now we expose the same thing unstably in https://doc.rust-lang.org/nightly/std/mem/fn.align_of_val_raw.html which is tracked by https://github.com/rust-lang/rust/issues/69835.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 660539375,
+      "author": "rfcbot",
+      "created_at": "2020-07-18T20:39:59Z",
+      "updated_at": "2020-08-27T22:18:05Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @SimonSapin\n* [x] @cramertj\n* [x] @dtolnay\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @pnkfelix\n* [x] @scottmcm\n* [x] @sfackler\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 682223290,
+      "author": "rfcbot",
+      "created_at": "2020-08-27T22:30:23Z",
+      "updated_at": "2020-08-27T22:30:23Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/74160#issuecomment-660539375). :bell:"
+    },
+    {
+      "id": 687922357,
+      "author": "rfcbot",
+      "created_at": "2020-09-06T22:42:18Z",
+      "updated_at": "2020-09-06T22:42:18Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/74160#issuecomment-660539375), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

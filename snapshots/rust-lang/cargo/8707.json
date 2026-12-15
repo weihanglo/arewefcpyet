@@ -1,0 +1,46 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 8707,
+  "title": "Add plain message format for locate-project",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "dtolnay",
+  "created_at": "2020-09-16T06:34:29Z",
+  "closed_at": "2020-09-23T22:18:13Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-cargo",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 693623246,
+      "author": "ehuss",
+      "created_at": "2020-09-16T19:37:51Z",
+      "updated_at": "2020-09-16T19:37:51Z",
+      "body": "Thanks!\n\n@rfcbot fcp merge\n\n@rust-lang/cargo This adds a new, **stable** command-line option to the `cargo locate-project` command to change the output format. `--message-format=plain` will print the project path without needing to parse JSON, which makes it much easier to use from a script (or really any tool).  I think this is minor enough that I don't think it needs to go through the unstable process, but feel free to disagree. \n\nI think `--message-format` is a good choice to maintain consistency with other commands. It is unfortunately inconsistent that the default is `json`, whereas other commands use different defaults. I think that's fine, and the docs are pretty straightforward.  The only other concern is if the `locate-project` command is extended to print more information in the future, that will require adding additional command-line flags to control what is printed. I'm not too concerned about that, as I don't think there is much desire for additional information, and adding command-line flags is easy.\n"
+    },
+    {
+      "id": 693623371,
+      "author": "ehuss",
+      "created_at": "2020-09-16T19:38:08Z",
+      "updated_at": "2020-09-16T19:38:08Z",
+      "body": "@rfcbot fcp merge"
+    },
+    {
+      "id": 693623380,
+      "author": "rfcbot",
+      "created_at": "2020-09-16T19:38:09Z",
+      "updated_at": "2020-09-16T22:18:26Z",
+      "body": "Team member @ehuss has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Eh2406\n* [x] @alexcrichton\n* [x] @ehuss\n* [x] @joshtriplett\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 693634315,
+      "author": "rfcbot",
+      "created_at": "2020-09-16T20:01:10Z",
+      "updated_at": "2020-09-16T20:01:10Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/cargo/pull/8707#issuecomment-693623380). :bell:"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 2483,
+  "title": "Add new channels for long term support (LTS) releases",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "withoutboats",
+  "created_at": "2018-06-21T23:16:02Z",
+  "closed_at": "2018-10-11T14:13:00Z",
+  "labels": [
+    "T-core"
+  ],
+  "comments": [
+    {
+      "id": 404321715,
+      "author": "steveklabnik",
+      "created_at": "2018-07-11T21:49:51Z",
+      "updated_at": "2018-07-11T21:49:51Z",
+      "body": "@rfcbot postpone\n\nThanks for this RFC @withoutboats ! The core team agrees that the concept of LTS is important, and we want to address this question, but don't have the bandwidth to address until after the edition ships."
+    },
+    {
+      "id": 404321720,
+      "author": "rfcbot",
+      "created_at": "2018-07-11T21:49:51Z",
+      "updated_at": "2018-07-16T14:15:56Z",
+      "body": "Team member @steveklabnik has proposed to postpone this. The next step is review by the rest of the tagged teams:\n\n* [x] @Mark-Simulacrum\n* [x] @aidanhs\n* [x] @alexcrichton\n* [x] @ashleygwilliams\n* [ ] @aturon\n* [x] @carols10cents\n* [x] @nikomatsakis\n* [x] @nrc\n* [x] @steveklabnik\n* [ ] @wycats\n\nConcerns:\n\n* edition (https://github.com/rust-lang/rfcs/issues/2483#issuecomment-404359248)\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 404359248,
+      "author": "aturon",
+      "created_at": "2018-07-12T01:19:05Z",
+      "updated_at": "2018-07-12T01:19:05Z",
+      "body": "@rfcbot concern edition\n\nOne of the major motivations for this RFC is establishing a clear \"baseline\" for libraries that aim for maximum compatibility; right now, most fundamental libraries shoot for \"as old a version as possible\", which prevents adoption of new features and idioms.\n\nI worry that delaying setting up the release channels described here will also substantially delay the point at which fundamental libraries can/will transition their code to the new edition. While they will of course be *compatible* with all editions, it seems highly desireable for our most visible libraries to adopt new idioms relatively quickly."
+    }
+  ]
+}

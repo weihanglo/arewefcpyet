@@ -1,0 +1,85 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 153261,
+  "title": "Partially stabilize `ptr_alignment_type` as `alignment_type`",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "GrigorenkoPV",
+  "created_at": "2026-03-01T18:32:17Z",
+  "closed_at": "2026-11-10T20:29:26Z",
+  "labels": [
+    "A-allocators",
+    "A-raw-pointers",
+    "S-waiting-on-bors",
+    "T-libs",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "relnotes",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 4164135955,
+      "author": "Amanieu",
+      "created_at": "2026-03-31T17:09:44Z",
+      "updated_at": "2026-03-31T17:09:44Z",
+      "body": "@rfcbot merge libs-api"
+    },
+    {
+      "id": 4164136648,
+      "author": "rust-rfcbot",
+      "created_at": "2026-03-31T17:09:52Z",
+      "updated_at": "2026-09-20T23:29:43Z",
+      "body": "@Amanieu has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [ ] @the8472\n\nConcerns:\n\n* non_zero_name_consistency (https://github.com/rust-lang/rust/pull/153261#issuecomment-4608729444)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/libs-ping: FCP proposed for libs, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 4608729444,
+      "author": "BurntSushi",
+      "created_at": "2026-06-03T03:05:31Z",
+      "updated_at": "2026-06-03T03:05:31Z",
+      "body": "In https://github.com/rust-lang/rust/pull/157226, we seem poised to stabilize on `non_null` naming. But here, we have `nonzero`. I don't think we have any stable methods containing `non_null`, `nonnull`, `non_zero` or `nonzero`. So we have a chance here to pick a precedent and stick to it. I think the underscore is most consistent. i.e., go with what's in #157226 and rename `nonzero` here to `non_zero`.\n\n@rfcbot concern non_zero_name_consistency"
+    },
+    {
+      "id": 6149683357,
+      "author": "nia-e",
+      "created_at": "2026-10-13T15:59:42Z",
+      "updated_at": "2026-10-13T15:59:42Z",
+      "body": "Per today's meeting, let's restart FCP for the `nonzero` name. This wasn't exactly a strongly-held opinion, for what it's worth, but the FCP list has changed.\n\n@rfcbot fcp cancel"
+    },
+    {
+      "id": 6149684068,
+      "author": "rust-rfcbot",
+      "created_at": "2026-10-13T15:59:45Z",
+      "updated_at": "2026-10-13T15:59:45Z",
+      "body": "@nia-e proposal cancelled."
+    },
+    {
+      "id": 6149686831,
+      "author": "nia-e",
+      "created_at": "2026-10-13T15:59:53Z",
+      "updated_at": "2026-10-13T15:59:53Z",
+      "body": "@rfcbot fcp merge libs"
+    },
+    {
+      "id": 6149691718,
+      "author": "rust-rfcbot",
+      "created_at": "2026-10-13T16:00:09Z",
+      "updated_at": "2026-10-24T15:16:36Z",
+      "body": "@nia-e has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @ChrisDenton\n* [x] @Mark-Simulacrum\n* [x] @cuviper\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [x] @nia-e\n* [ ] @the8472\n* [x] @thomcc\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/libs-ping: FCP proposed for libs, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 6385899722,
+      "author": "rust-rfcbot",
+      "created_at": "2026-10-24T15:16:45Z",
+      "updated_at": "2026-10-24T15:16:45Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/153261#issuecomment-6149691718). :bell:"
+    },
+    {
+      "id": 6607723165,
+      "author": "rust-rfcbot",
+      "created_at": "2026-11-03T15:22:24Z",
+      "updated_at": "2026-11-03T15:22:24Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/153261#issuecomment-6149691718), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

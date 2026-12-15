@@ -1,0 +1,44 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 47245,
+  "title": "Implement TryFrom<Box<[T]>> for Box<[T; N]>",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "nvzqz",
+  "created_at": "2018-01-07T00:45:55Z",
+  "closed_at": "2018-03-12T10:23:26Z",
+  "labels": [
+    "S-waiting-on-author",
+    "T-libs-api"
+  ],
+  "comments": [
+    {
+      "id": 365364359,
+      "author": "dtolnay",
+      "created_at": "2018-02-13T18:46:26Z",
+      "updated_at": "2018-02-13T18:46:26Z",
+      "body": "I would be inclined to accept this by analogy with #44764. If we decide that array stuff is not worth doing until const generics are available, let's roll back the &[T]⟶&[T; N] conversion impls.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 365364363,
+      "author": "rfcbot",
+      "created_at": "2018-02-13T18:46:27Z",
+      "updated_at": "2018-03-03T19:02:57Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @Kimundi\n* [x] @alexcrichton\n* [x] @dtolnay\n* [ ] @sfackler\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 366305001,
+      "author": "dtolnay",
+      "created_at": "2018-02-16T17:37:06Z",
+      "updated_at": "2018-02-16T17:37:06Z",
+      "body": "TryFrom is unstable so I am going to unilaterally accept these and we can consider more closely as a team when stabilizing TryFrom. Thanks @nvzqz!\n\n@rfcbot fcp cancel"
+    },
+    {
+      "id": 366305003,
+      "author": "rfcbot",
+      "created_at": "2018-02-16T17:37:07Z",
+      "updated_at": "2018-02-16T17:37:07Z",
+      "body": "@dtolnay proposal cancelled."
+    }
+  ]
+}

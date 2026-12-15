@@ -1,0 +1,48 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 2203,
+  "title": "RFC: Constants in array repeat expressions",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "Centril",
+  "created_at": "2017-11-03T15:47:35Z",
+  "closed_at": "2018-03-18T20:55:04Z",
+  "labels": [
+    "A-array",
+    "A-const-eval",
+    "A-expressions",
+    "A-typesystem",
+    "T-lang",
+    "final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 370285965,
+      "author": "nikomatsakis",
+      "created_at": "2018-03-05T01:36:11Z",
+      "updated_at": "2018-03-05T01:36:11Z",
+      "body": "@rfcbot fcp merge\n\nI propose that we accept this RFC. The RFC expands `[expr; N]` expressions such that *expr* must be either a constant *or* a value of type `Copy`. More specifically, the expression must either be the sort of expression that we would already be giving `'static` lifetime through the existing rvalue promotion rules, as [@eddyb and I discussed here](https://github.com/rust-lang/rfcs/pull/2203#issuecomment-360580374). (This mollifies my main concerns around implementability: the idea is roughly that the borrow checker would be responsible for enforcing the constraint on the type of this value, and it runs after constant promotion and hence can see whether the expression is a constant.)"
+    },
+    {
+      "id": 370285969,
+      "author": "rfcbot",
+      "created_at": "2018-03-05T01:36:12Z",
+      "updated_at": "2018-03-19T02:09:27Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [x] @nikomatsakis\n* [x] @nrc\n* [x] @pnkfelix\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 371610926,
+      "author": "rfcbot",
+      "created_at": "2018-03-08T20:17:12Z",
+      "updated_at": "2018-03-08T20:17:12Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2203#issuecomment-370285969). :bell:"
+    },
+    {
+      "id": 374043955,
+      "author": "rfcbot",
+      "created_at": "2018-03-18T20:38:38Z",
+      "updated_at": "2018-03-18T20:38:38Z",
+      "body": "The final comment period is now complete."
+    }
+  ]
+}

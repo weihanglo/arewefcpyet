@@ -1,0 +1,47 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 59211,
+  "title": "Introduce RefCell::try_borrow_unguarded",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "nox",
+  "created_at": "2019-03-15T14:32:38Z",
+  "closed_at": "2019-04-11T15:44:17Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors"
+  ],
+  "comments": [
+    {
+      "id": 473940686,
+      "author": "SimonSapin",
+      "created_at": "2019-03-18T14:46:48Z",
+      "updated_at": "2019-03-18T14:46:48Z",
+      "body": "This method has existed before, and was removed because:\n\n> We've added/stabilized `try_borrow` and `try_borrow_mut`, these should no longer be needed\n\nBut now there is a new use case that was not known at the time and that is not covered by the `try_` methods. (More on this below.) Usually we tend to accept PRs for new unstable APIs without more process, but since this reverts a previous decision let’s get team sign off:\n\n@rfcbot fcp merge\n\nHaving two methods that return booleans instead of one that returns an enum sounds fine in terms of functionality. (Or maybe just one? If there is no use case without UB for the other one…) Naming them might be awkward, but *`.borrow()` would succeed* might be easier to document than “state” semantics of each enum variant.\n\n----\n\nImagine that some code has access to `&mut RefCell<T>`. By definition, no access to the refcell other than through this borrow is possible, as long as this borrow exists. Through `.get_mut()`, we can obtain `&mut T` and from that `&T`. If `T: Sync`, we can send that `&T` to multiple threads and operate on the value from there.\n\nThe Servo use case is similar: in that we want to do multi-threaded computation on `&T` with `T: Sync`, but different in that we start from only `&RefCell<T>`. We have external synchronization ensuring that no other access to that refcell are going to be made for the duration of this computation, because the thread that the refcell belongs to is blocked while waiting for those computation results. But it remains that accessing `&T` is still UB if there is `cell::RefMut<T>` (effectively `&mut T`) somewhere on the stack of the original thread. There shouldn’t be, but bugs happen. A runtime check helps catch this kind of bug before it causes UB.\n\nAdditionally there isn’t just one refcell, but a whole tree of nodes that each contain multiple refcells. Tree traversal is where we have parallelism, so we can’t do the runtime check on each refcell on the original thread. (What we send to computation threads is `struct WrapperWithCarefullyLimitedApi<'a>(&'a Node)`.) Therefore, to avoid a need for atomic access or other synchronization, the check can only read the refcell’s borrow flag/counter, without writing like `refcell.try_borrow().is_ok()` would."
+    },
+    {
+      "id": 473940692,
+      "author": "rfcbot",
+      "created_at": "2019-03-18T14:46:49Z",
+      "updated_at": "2019-03-21T21:29:42Z",
+      "body": "Team member @SimonSapin has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @Kimundi\n* [x] @SimonSapin\n* [x] @alexcrichton\n* [x] @dtolnay\n* [ ] @sfackler\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 475413479,
+      "author": "rfcbot",
+      "created_at": "2019-03-21T21:39:58Z",
+      "updated_at": "2019-03-21T21:39:58Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/59211#issuecomment-473940692). :bell:"
+    },
+    {
+      "id": 478389145,
+      "author": "rfcbot",
+      "created_at": "2019-03-31T21:56:55Z",
+      "updated_at": "2019-03-31T21:56:55Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/59211#issuecomment-473940692), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

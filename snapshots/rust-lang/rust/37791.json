@@ -1,0 +1,37 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 37791,
+  "title": "Support `?Sized` in where clauses",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "petrochenkov",
+  "created_at": "2016-11-16T00:33:13Z",
+  "closed_at": "2016-11-29T01:54:47Z",
+  "labels": [
+    "T-lang",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 262385544,
+      "author": "nikomatsakis",
+      "created_at": "2016-11-22T22:30:34Z",
+      "updated_at": "2016-11-22T22:30:34Z",
+      "body": "@rfcbot fcp merge\n\nStrictly speaking, this is an \"insta-stable\" lang change. We could use a stability period, not sure if it is necessary in this case. I propose we merge, as this feels more like a bugfix to me, but am amenable to a stability period as well. But let's FCP it.\n\nOK @rust-lang/lang, what do you think? The change is to permit `fn foo<T>() where T: ?Sized` and not require that it be declared like `fn foo<T: ?Sized>()` (i.e., allow `T: ?Sized` to be moved into a where-clause on the item where `T` is declared."
+    },
+    {
+      "id": 262389953,
+      "author": "rfcbot",
+      "created_at": "2016-11-22T22:51:37Z",
+      "updated_at": "2016-11-28T21:03:22Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @aturon\n* [x] @eddyb\n* [x] @nikomatsakis\n* [x] @nrc\n* [x] @pnkfelix (checked by @nikomatsakis after verbal discussion)\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/dikaiosune/rust-dashboard/blob/master/RFCBOT.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 262390992,
+      "author": "withoutboats",
+      "created_at": "2016-11-22T22:56:47Z",
+      "updated_at": "2016-11-22T22:57:11Z",
+      "body": "@rfcbot reviewed\n\nSeems like a bug fix to me. It should always be possible to transpose bounds from the parameter introduction clause to the where clause. \"Special cases aren't special enough to break the rules.\" etc"
+    }
+  ]
+}

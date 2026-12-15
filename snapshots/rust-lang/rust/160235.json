@@ -1,0 +1,57 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 160235,
+  "title": "parser: Feature-gate ambiguous attributes on expressions (take 2)",
+  "kind": "pull_request",
+  "state": "open",
+  "author": "petrochenkov",
+  "created_at": "2026-07-30T21:15:13Z",
+  "closed_at": null,
+  "labels": [
+    "I-lang-radar",
+    "S-waiting-on-review",
+    "T-compiler",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce",
+    "waived-reference-pr"
+  ],
+  "comments": [
+    {
+      "id": 6793532145,
+      "author": "traviscross",
+      "created_at": "2026-11-11T10:35:17Z",
+      "updated_at": "2026-11-11T10:35:17Z",
+      "body": "Thanks @petrochenkov, @fmease.\n\nHere's my understanding.  Today, an outer attribute on an expression binds in much the same way as a unary prefix operator.  E.g., `#[attr] a + b` is `(#[attr] a) + b`, and `#[attr] a.b()` is `#[attr] (a.b())`.  The trouble is that at the start of a statement it can be read as applying to the entire statement.  And this reading is reasonable, since in other contexts we do apply attributes to the larger grouping (e.g., applying attributes to match arms and function parameters rather than just to the pattern, and applying attributes to generic parameters rather than just to the type).  @petrochenkov argues, in fact, that it would be reasonable to change things such that when attributes start a statement they would apply to the entire statement.\n\nNone of these ambiguous cases are accepted in code *postexpansion*, but we do accept these *preexpansion*.\n\nThis PR adds preexpansion gates for every position where an attributed expression is the operand of a unary or binary operator (read broadly so as to include assignments (and compound ones), ranges, casts, and borrows) and for `let` scrutinees in conditions, match guard conditions, range pattern bounds, and const generic arguments without braces.  For the last two, these are already preexpansion errors unless they come from within an `expr` macro fragment.\n\nCrater found two forms in use: `#[attr] lhs = rhs` and `#[attr] value as Type`.  For these, this PR warns rather than errors, with the `unstable_syntax_pre_expansion` lint.  The lint is an FCW (warn-by-default, does not report in deps), but the warning doesn't go through the lint machinery, so it can't be specifically allowed or denied.\n\nFor other cases, the PR gates in the normal way and we report a hard error preexpansion.\n\n(All of this is suppressed if the nightly `stmt_expr_attributes` feature is enabled.)\n\nAdding this gating will allow us to then move forward with stabilizing inert attributes on the remaining unambiguous expressions.\n\nThis makes sense to me.\n\n@rfcbot fcp merge lang\n"
+    },
+    {
+      "id": 6793533227,
+      "author": "rust-rfcbot",
+      "created_at": "2026-11-11T10:35:20Z",
+      "updated_at": "2026-11-11T16:39:50Z",
+      "body": "@traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @scottmcm\n* [ ] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 6801509175,
+      "author": "scottmcm",
+      "created_at": "2026-11-11T16:37:04Z",
+      "updated_at": "2026-11-11T16:37:04Z",
+      "body": "I'm a big fan of blocking stuff like this.\n\n@rfcbot reviewed\n\n---\n\nIf we ever wanted to stabilize on general expressions, personally I'd be happy even with a much stronger version like requiring parens -- maybe even pushing to inner attributes in blocks.  But that's a bigger conversation than here."
+    },
+    {
+      "id": 6801581411,
+      "author": "rust-rfcbot",
+      "created_at": "2026-11-11T16:40:18Z",
+      "updated_at": "2026-11-11T16:40:18Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/160235#issuecomment-6793533227). :bell:"
+    },
+    {
+      "id": 7065879686,
+      "author": "rust-rfcbot",
+      "created_at": "2026-11-21T16:44:35Z",
+      "updated_at": "2026-11-21T16:44:35Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/160235#issuecomment-6793533227), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

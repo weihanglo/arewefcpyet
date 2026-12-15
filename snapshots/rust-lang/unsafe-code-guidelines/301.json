@@ -1,0 +1,46 @@
+{
+  "repo": "rust-lang/unsafe-code-guidelines",
+  "number": 301,
+  "title": "When does copying an uninitialized byte poison the destination?",
+  "kind": "issue",
+  "state": "closed",
+  "author": "mcy",
+  "created_at": "2021-08-09T21:41:57Z",
+  "closed_at": "2023-08-19T10:07:45Z",
+  "labels": [
+    "T-opsem",
+    "disposition-close",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 1661617803,
+      "author": "RalfJung",
+      "created_at": "2023-08-02T07:03:05Z",
+      "updated_at": "2023-08-02T13:37:44Z",
+      "body": "I think this question has a pretty clear answer: after a typed copy, all padding bytes in the destination are `Uninit`. Preserving source bytes does not work since we want to allow field-by-field copy, and preserving target bytes does not work since we want to allow doing a plain memcpy of the entire type. We could say \"non-deterministically use source or target byte value\", but I'd rather avoid non-determinism without a good motivation (non-determinism is subtle to reason about in the compiler since it needs to make consistent choices), and also the decode/encode way that MiniRust handles typed copies fundamentally cannot represent this -- it makes the spec of assignment a lot more complicated than currently, which I don't think we have sufficient motivation for.\n\nThe validity invariant for padding imposes no requirements at all, so we also can't rely on it always being 0 or something like that.\n\nIn other words, even this is UB:\n```rust\n#[repr(C)]\nstruct HasPadding(u8, u16);\nassert_eq!(size_of::<HasPadding>(), 4);\n\nlet src = 0u32;\nlet mut dst = 0u32;\nlet srcptr = addr_of!(src).cast::<HasPadding>();\nlet dstptr = addr_of_mut!(dst).cast::<HasPadding>();\n*dstptr = *srcptr; // copy at type `HasPadding`\nassert!(dst == 0); // UB! `dst` has an uninit byte, validity invariant violated\n```\n\nIn the hope that we have consensus on this question...\n@rfcbot close"
+    },
+    {
+      "id": 1661685999,
+      "author": "rfcbot",
+      "created_at": "2023-08-02T07:48:13Z",
+      "updated_at": "2023-08-08T08:41:53Z",
+      "body": "Team member @RalfJung has proposed to close this. The next step is review by the rest of the tagged team members:\n\n* [x] @CAD97\n* [x] @JakobDegen\n* [x] @RalfJung\n* [x] @digama0\n* [x] @saethlin\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1668434992,
+      "author": "rfcbot",
+      "created_at": "2023-08-07T19:08:21Z",
+      "updated_at": "2023-08-07T19:08:21Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/unsafe-code-guidelines/issues/301#issuecomment-1661685999). :bell:"
+    },
+    {
+      "id": 1682819923,
+      "author": "rfcbot",
+      "created_at": "2023-08-17T19:09:49Z",
+      "updated_at": "2023-08-17T19:09:49Z",
+      "body": "The final comment period, with a disposition to **close**, as per the [review above](https://github.com/rust-lang/unsafe-code-guidelines/issues/301#issuecomment-1661685999), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

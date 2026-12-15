@@ -1,0 +1,82 @@
+{
+  "repo": "rust-lang/compiler-team",
+  "number": 649,
+  "title": "Retire the mailing list and make all decisions on zulip",
+  "kind": "issue",
+  "state": "closed",
+  "author": "oli-obk",
+  "created_at": "2023-07-03T16:00:22Z",
+  "closed_at": "2025-03-28T15:19:32Z",
+  "labels": [
+    "T-compiler",
+    "disposition-merge",
+    "major-change",
+    "major-change-accepted",
+    "proposed-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1618781723,
+      "author": "compiler-errors",
+      "created_at": "2023-07-03T16:01:50Z",
+      "updated_at": "2023-07-03T16:01:50Z",
+      "body": "@rfcbot fcp merge"
+    },
+    {
+      "id": 1618781780,
+      "author": "rfcbot",
+      "created_at": "2023-07-03T16:01:51Z",
+      "updated_at": "2025-03-28T15:17:04Z",
+      "body": "Team member @compiler-errors has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Aaron1011\n* [x] @cjgillot\n* [x] @compiler-errors\n* [x] @davidtwco\n* [x] @eddyb\n* [x] @estebank\n* [x] @jackh726\n* [x] @lcnr\n* [x] @matthewjasper\n* [x] @michaelwoerister\n* [x] @nagisa\n* [x] @oli-obk\n* [x] @petrochenkov\n* [x] @pnkfelix\n* [x] @wesleywiser\n\nConcerns:\n\n* ~~automatic-sync~~ (https://github.com/rust-lang/compiler-team/issues/649#issuecomment-1618902660)\n* ~~single-point-of-failure-via-stream-archival~~ resolved by (https://github.com/rust-lang/compiler-team/issues/649#issuecomment-2115443107)\n* ~~unanimous-approval~~ resolved by https://github.com/rust-lang/compiler-team/issues/649#issuecomment-1779537550\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1618796951,
+      "author": "compiler-errors",
+      "created_at": "2023-07-03T16:08:26Z",
+      "updated_at": "2023-07-03T16:08:26Z",
+      "body": "Per comment above, I'll mark a concern that this is waiting on unanimous approval.\n\n@rfcbot concern unanimous-approval"
+    },
+    {
+      "id": 1618902660,
+      "author": "compiler-errors",
+      "created_at": "2023-07-03T17:10:25Z",
+      "updated_at": "2023-07-03T17:10:36Z",
+      "body": "adding another concern:\n\nWe preferably want to have automatic sync between zulip and folks joining/leaving `T-compiler{,-contributors}` to make sure these things like membership conversations remain private and also we don't accidentally exclude folks. I've noted in the past that we're not super great at making sure this stays in sync.\n\n@rfcbot concern automatic-sync"
+    },
+    {
+      "id": 1664056989,
+      "author": "pnkfelix",
+      "created_at": "2023-08-03T14:10:18Z",
+      "updated_at": "2023-08-03T14:10:18Z",
+      "body": "@rfcbot concern single-point-of-failure-via-stream-archival\n\nAs I [noted in Zulip](https://rust-lang.zulipchat.com/#narrow/stream/233931-t-compiler.2Fmajor-changes/topic/Retire.20the.20mailing.20list.20and.20make.20all.20deci.E2.80.A6.20compiler-team.23649/near/379246041), I'm a little nervous about the semi-destructive nature of Zulip's archive command. It might be good for us to have some backup mechanism for streams that are used to capture long-term decisions. (I feel email is fundamentally different here due to its distributed nature, in that we all sort of have a \"shared backup\", collectively...)\n\n(I'm still torn about whether to treat this as a *formal concern*, i.e. something that should block progress here, or just as a warniing that all archive actions need to be done with care, at least until/unless zulip adds an \"undo\" for archive commands...)"
+    },
+    {
+      "id": 1779537550,
+      "author": "compiler-errors",
+      "created_at": "2023-10-25T15:28:39Z",
+      "updated_at": "2023-10-25T15:28:39Z",
+      "body": "@rfcbot resolve unanimous-approval"
+    },
+    {
+      "id": 2127031682,
+      "author": "apiraino",
+      "created_at": "2024-05-23T12:52:00Z",
+      "updated_at": "2024-05-23T12:52:00Z",
+      "body": "@rfcbot resolve single-point-of-failure-via-stream-archival"
+    },
+    {
+      "id": 2761607741,
+      "author": "compiler-errors",
+      "created_at": "2025-03-28T14:56:00Z",
+      "updated_at": "2025-03-28T14:56:00Z",
+      "body": "@rfcbot resolve automatic-sync\n\n@rfcbot resolve unanimous-approval"
+    },
+    {
+      "id": 2761664942,
+      "author": "apiraino",
+      "created_at": "2025-03-28T15:16:00Z",
+      "updated_at": "2025-03-28T15:16:00Z",
+      "body": "@rfcbot resolve automatic-sync\n\nin the meanwhile we just changed our mind about which bot to talk to :-)"
+    }
+  ]
+}

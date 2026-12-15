@@ -1,0 +1,68 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 137944,
+  "title": "Sized Hierarchy: Part I",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "davidtwco",
+  "created_at": "2025-03-03T14:51:33Z",
+  "closed_at": "2025-06-17T18:13:04Z",
+  "labels": [
+    "-Clink-dead-code",
+    "A-attributes",
+    "A-run-make",
+    "A-rustdoc-json",
+    "A-rustdoc-search",
+    "A-test-infra-minicore",
+    "A-testsuite",
+    "F-autodiff",
+    "PG-exploit-mitigations",
+    "S-waiting-on-bors",
+    "T-bootstrap",
+    "T-rustdoc-frontend",
+    "T-types",
+    "WG-trait-system-refactor",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "perf-regression",
+    "perf-regression-triaged"
+  ],
+  "comments": [
+    {
+      "id": 2912210492,
+      "author": "oli-obk",
+      "created_at": "2025-05-27T11:45:33Z",
+      "updated_at": "2025-05-27T11:45:33Z",
+      "body": "@rfcbot fcp merge"
+    },
+    {
+      "id": 2912210570,
+      "author": "rfcbot",
+      "created_at": "2025-05-27T11:45:35Z",
+      "updated_at": "2025-06-03T16:02:20Z",
+      "body": "Team member @oli-obk has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @BoxyUwU\n* [x] @compiler-errors\n* [x] @jackh726\n* [x] @lcnr\n* [ ] @nikomatsakis\n* [x] @oli-obk\n* [ ] @spastorino\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2919170990,
+      "author": "lcnr",
+      "created_at": "2025-05-29T11:52:28Z",
+      "updated_at": "2025-05-29T11:52:28Z",
+      "body": "I am slightly uncomfortable about breaking the pattern in https://github.com/red-lightning123/hwc. We could land this while just blanket assuming `T: MetaSized` for all `T` unless `feature(extern_types)` or `feature(sized_hierarchy)` is enabled and then wait for the new solver to actually stabilize the new traits. Esp because I cannot actually fix this error as a crate author without significantly restructuring these impls from what I can tell.\n\nAs a concrete question, what's the expected timeline to properly stabilize this feature? If it's expected to take at least half a year, I would like to block enabling this by default on the new solver. Otherwise I am fine as is. Either way, I don't feel strongly enough for this to be blocking, so \n\n@rfcbot reviewed"
+    },
+    {
+      "id": 2936120044,
+      "author": "rfcbot",
+      "created_at": "2025-06-03T16:03:00Z",
+      "updated_at": "2025-06-03T16:03:00Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/137944#issuecomment-2912210570). :bell:"
+    },
+    {
+      "id": 2970842359,
+      "author": "rfcbot",
+      "created_at": "2025-06-13T16:03:30Z",
+      "updated_at": "2025-06-13T16:03:30Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/137944#issuecomment-2912210570), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

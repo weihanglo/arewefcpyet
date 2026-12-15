@@ -1,0 +1,75 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 140283,
+  "title": "Fix accidental type inference in array coercion",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "adwinwhite",
+  "created_at": "2025-04-25T05:54:39Z",
+  "closed_at": "2026-01-30T00:44:07Z",
+  "labels": [
+    "T-types",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "needs-fcp"
+  ],
+  "comments": [
+    {
+      "id": 2933771068,
+      "author": "oli-obk",
+      "created_at": "2025-06-03T06:53:53Z",
+      "updated_at": "2025-06-03T06:53:53Z",
+      "body": "Array expressions normally lub their element expressions' types to ensure that things like `[5, 5_u8]` work and don't result in type mismatches. When invoking a generic function `fn foo<T>(_: [T; N])` with an array expression, we end up with an infer var for the element type of the array in the signature. So when typecking the first array element we compare its type with the infer var and thus subsequently require all other elements to be the same type.\n\nThis PR changes that to instead fall back to \"not knowing\" that the argument type is array of infer var, but just having an infer var for the entire argument. Thus we typeck the array expression normally, lubbing the element expressions, and then in the end comparing the array expression's type with the array of infer var type.\n\nThings like\n\n```rust\nfn foo() {}\nfn bar() {} \nfn f<T>(_: [T; 2]) {}\n\nf([foo, bar]);\n```\n\nand\n\n\n```rust\nstruct Foo;\nstruct Bar;\ntrait Trait {}\nimpl Trait for Foo {}\nimpl Trait for Bar {} \nfn f<T>(_: [T; 2]) {}\n\nf([&Foo, &Bar as &dyn Trait]);\n```\n\n@rfcbot merge"
+    },
+    {
+      "id": 2933771138,
+      "author": "rfcbot",
+      "created_at": "2025-06-03T06:53:55Z",
+      "updated_at": "2025-09-26T18:37:59Z",
+      "body": "Team member @oli-obk has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @BoxyUwU\n* [x] @compiler-errors\n* [x] @jackh726\n* [x] @lcnr\n* [ ] @nikomatsakis\n* [x] @oli-obk\n* [x] @spastorino\n\nConcerns:\n\n* ~~try going all the way, no expectation~~ resolved by https://github.com/rust-lang/rust/pull/140283#issuecomment-3223681505\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3159782948,
+      "author": "lcnr",
+      "created_at": "2025-08-06T11:31:56Z",
+      "updated_at": "2025-08-06T11:31:56Z",
+      "body": "hmm, I don't feel like I've got a good grasp of the way this works rn (and it's definitely not in cache for me rn)\n\nI do think treating array expressions teh same as `if` and `match` is better than the status quo however and I think I agree with you after thinking about it for a while, I am not yet totally confident that there does not exist a nice and more powerful alternative here.\n\n@rfcbot fcp reviewed"
+    },
+    {
+      "id": 3167726539,
+      "author": "lcnr",
+      "created_at": "2025-08-08T12:30:09Z",
+      "updated_at": "2025-08-08T12:30:09Z",
+      "body": "@rfcbot concern try going all the way, no expectation"
+    },
+    {
+      "id": 3195596204,
+      "author": "lcnr",
+      "created_at": "2025-08-18T08:12:37Z",
+      "updated_at": "2025-08-18T08:12:37Z",
+      "body": "woops\n\n@rfcbot resolve concern try going all the way, no expectation\n\n> Would it be possible/desired to add a FCW for the \"all the way\" case?\n\nseems hard :thinking: this doesn't impact the coercion itself, having an infer var as expectation influences recursively type checking the element. We currently eagerly error in `FnCtxt::check_X` and to FCW we'd need to be able to somehow use these functions without getting eager errors if it goes wrong.\n\nI feel like having a mode where we stash errors during HIR typeck would be generally nice, but I expect that to be a larger change"
+    },
+    {
+      "id": 3223681505,
+      "author": "lcnr",
+      "created_at": "2025-08-26T10:58:36Z",
+      "updated_at": "2025-08-26T10:58:36Z",
+      "body": "@rfcbot resolve try going all the way, no expectation"
+    },
+    {
+      "id": 3340014593,
+      "author": "rust-rfcbot",
+      "created_at": "2025-09-26T18:44:05Z",
+      "updated_at": "2025-09-26T18:44:05Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/140283#issuecomment-2933771138). :bell:"
+    },
+    {
+      "id": 3373349109,
+      "author": "rust-rfcbot",
+      "created_at": "2025-10-06T18:45:13Z",
+      "updated_at": "2025-10-06T18:45:13Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/140283#issuecomment-2933771138), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

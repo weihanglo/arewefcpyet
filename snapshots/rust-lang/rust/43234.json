@@ -1,0 +1,135 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 43234,
+  "title": "non-lexical lifetimes (NLL) tracking issue",
+  "kind": "issue",
+  "state": "closed",
+  "author": "nikomatsakis",
+  "created_at": "2017-07-14T11:19:52Z",
+  "closed_at": "2022-06-07T07:45:04Z",
+  "labels": [
+    "A-NLL",
+    "A-lifetimes",
+    "C-tracking-issue",
+    "S-tracking-impl-incomplete",
+    "T-compiler",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "metabug"
+  ],
+  "comments": [
+    {
+      "id": 410263033,
+      "author": "pnkfelix",
+      "created_at": "2018-08-03T14:00:59Z",
+      "updated_at": "2018-08-03T14:48:54Z",
+      "body": "Based on a conversation in the language design team meeting last night, and based on my evaluation of the current state of NLL (as well as the forward trajectory of its development), I think it would be good to encourage the stake-holders on T-compiler and T-lang to weigh in on whether they are comfortable with NLL riding the trains to stabilization.\n\nThe way things currently stand:\n   * there is an unstable `#![feature(nll)]` you can opt into to get NLL with hard errors on either the 2015 or 2018 edition \n   * if you don't do that, then currently the 2018 edition toggles on a \"migration mode\" (#52681) which is meant to be NLL with future-compatibilty warnings when warranted (modulo bugs like #53026); that's why I'm saying NLL will currently ride the trains to stabilization.\n   * if things look good overall, in some near-term future release we will turn on migration mode for *both* editions. But the timing for when we do that has not been established, in part because we want to first get feedback from the initial deployment as part of the 2018 edition.\n\nSo, lets see what people think about that plan given the [status report immediately above](https://github.com/rust-lang/rust/issues/43234#issuecomment-410260951).\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 410263039,
+      "author": "rfcbot",
+      "created_at": "2018-08-03T14:01:01Z",
+      "updated_at": "2018-09-07T08:30:32Z",
+      "body": "Team member @pnkfelix has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [ ] @Zoxc\n* [x] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [ ] @estebank\n* [x] @joshtriplett\n* [x] @michaelwoerister\n* [x] @nagisa\n* [x] @nikomatsakis\n* [x] @nrc\n* [x] @oli-obk\n* [x] @petrochenkov\n* [x] @pnkfelix\n* [x] @scottmcm\n* [x] @varkor\n* [x] @withoutboats\n\nConcerns:\n\n* ~~box-is-special~~ resolved by https://github.com/rust-lang/rust/issues/43234#issuecomment-411873910\n* ~~disjoint-liveness-ranges~~ resolved by https://github.com/rust-lang/rust/issues/43234#issuecomment-411873978\n* ~~lifetime-annotations-get-no-respect~~ resolved by https://github.com/rust-lang/rust/issues/43234#issuecomment-419058149\n* ~~match-vs-let~~ resolved by https://github.com/rust-lang/rust/issues/43234#issuecomment-418832780\n* ~~need-perf-comparison-against-incremental~~ resolved by https://github.com/rust-lang/rust/issues/43234#issuecomment-419058173\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 410699433,
+      "author": "pnkfelix",
+      "created_at": "2018-08-06T12:59:27Z",
+      "updated_at": "2018-08-06T12:59:27Z",
+      "body": "@rfcbot concern lifetime-annotations-get-no-respect\n\nWe should resolve #47184 before stabilizing NLL"
+    },
+    {
+      "id": 410720455,
+      "author": "nikomatsakis",
+      "created_at": "2018-08-06T14:08:19Z",
+      "updated_at": "2018-08-06T14:08:19Z",
+      "body": "@rfcbot concern disjoint-liveness-ranges\n\nThere are some things I am concerned about with NLL that I'd like to resolve before we make any final decision regarding stabilization. These are cases where NLL perhaps accepts \"too much\". One such item has to do with the use of liveness, and in particular the implications of disjoint liveness ranges.\n\nConsider this program, which is [**accepted** by NLL today](https://play.rust-lang.org/?gist=fba658ab4d4557850288cb59f117f4c0&version=nightly&mode=debug&edition=2015):\n\n```rust\n#![feature(nll)]\n\nfn main() {\n    let mut x;\n\n    {\n        let y = 33;\n        x = &y;\n        println!(\"{:?}\", x);\n    }\n\n    {\n        let z = 33;\n        x = &z;\n        println!(\"{:?}\", x);\n    }\n}\n```\n\nYou might ask, what is the lifetime of `x` here? The answer is that, since `x` is assigned twice, it has in a sense two disjoint lifetimes -- one covering part of the first block, where it references `y`, and one covering part of the second block, where it references `z`. It does not carry a live value anywhere else and hence it is not an error that `y` gets dropped while `x` is still \"in use\".\n\nHowever, this treatment only extends to local variables. If you e.g. reassign *fields*, we still consider the local variable to be live. Therefore, [this variant of the above program gets an error](https://play.rust-lang.org/?gist=930d5076145a946f3942649e25721421&version=nightly&mode=debug&edition=2015):\n\n```rust\n#![feature(nll)]\n\nfn main() {\n    let mut x = (&22,);\n\n    {\n        let y = 33;\n        x.0 = &y;\n        println!(\"{:?}\", x);\n    }\n\n    {\n        let z = 33;\n        x.0 = &z;\n        println!(\"{:?}\", x);\n    }\n}\n```\n\nHere, we are assigning to `x.0` -- this is considered a \"use\" of `x`, and hence `x` is still \"live\" in between blocks. Therefore, we get an error:\n\n```\nerror[E0597]: `y` does not live long enough\n  --> src/main.rs:8:15\n   |\n8  |         x.0 = &y;\n   |               ^^ borrowed value does not live long enough\n9  |         println!(\"{:?}\", x);\n10 |     }\n   |     - `y` dropped here while still borrowed\n...\n14 |         x.0 = &y;\n   |         -------- borrow later used here\n```\n\nI'm not sure yet how I feel about all of this.\n\nI'm not sure how to be more conservative or what the impact would be. I could imagine trying to do something like forcing the variable to be \"live\" from the point where it is declared until its last use -- or perhaps forcing it to be live from the first assignment until final use, and not allowing it to get dead in between.\n\nAs an alternative, it is plausible that we could -- in the future -- extend the liveness analysis to operate not on entire variables (like `x`) but also on fields like `x.0`, which would allow us to accept the second program. @pnkfelix and I had rejected that idea because it seemed like it would  be more complex and might also be surprising in cases like `struct Foo<'a> { f: &'a u32, g: &'a u32 }` -- here, if *either* `f` *or* `g` is live, they will link to the same lifetime (`'a`), and hence the user might be surprised by some of the resulting interactions."
+    },
+    {
+      "id": 410801977,
+      "author": "nikomatsakis",
+      "created_at": "2018-08-06T18:15:46Z",
+      "updated_at": "2018-08-06T18:15:46Z",
+      "body": "@rfcbot concern match-vs-let\n\nThis is not really specific to NLL, but I'm going to add that we should definitively resolve #53114 -- the behavior around `match foo { _ => () }` and `let _ = ...`."
+    },
+    {
+      "id": 411012051,
+      "author": "nikomatsakis",
+      "created_at": "2018-08-07T10:32:23Z",
+      "updated_at": "2018-08-07T10:32:23Z",
+      "body": "@rfcbot resolve disjoint-live-ranges\n\nPer the comments of @joshtriplett @shepmaster, I am going to mark my concern as resolved. To elaborate a bit on what I'm thinking right now:\n\n> That seems like the compiler understanding the code well enough to confirm safety in one case, and just not in all similar cases.\n\nI tend to agree, though I think it's tricky to figure out where to draw the line here.\n\nAs a bit of background, the lexical regions we have today were motivated by the idea that the workings of the **borrow checker itself** should be simple, so that people could understand the rules, even if they were imprecise, and have a clear model for how to fix them when errors arose.\n\nI think time has shown that more precise rules would be better: people already have a sort of fuzzy view of how the inference and rules work as is, and having fewer errors can only help; besides, once you *do* have a precise picture, the limitations of the current rules are fairly substantial and hence even more annoying. **That seems to suggest that having smarter and smarter rules is generally good.**\n\nBut I do feel like there is *some* limit. I want the rules to be something where you can develop an \"intuitive feel\", hopefully, that works most of the time. This -- coupled hopefully with better and better error messages that help elucidate on how the compiler views things -- seems like the golden target.\n\nI think what makes me feel ok about \"disjoint uses\" is basically that we are **achieving this intuitive feel but not more**. That is, the outlier here is really the `x.0 = ...` case, where we lose precision relative to this intuitive definition.\n\nThis gives us some metric now to judge various extensions: do they enable us to reach this \"intuitive story\" I told above in more cases, or do they go *beyond* that intuitive story? The former feel like \"corrections\" to the current NLL implementation in a sense (they are not fixing *bugs* of course, but they basically smooth out the mental model). The latter feel like \"extensions\". \n\nI feel like our goal should be that deviations from the \"intuitive story\" are something you encounter relatively late and/or don't notice at first. Too many extensions and exceptions will be quite confusing.\n\n(As an example of what I see as an \"extension\", 2-phase borrows goes beyond that mental model. It feels like an extension. This relates e.g. to the question of #51915 -- basically how often to apply 2PB. But I'll leave that for another comment.)\n\n"
+    },
+    {
+      "id": 411017233,
+      "author": "nikomatsakis",
+      "created_at": "2018-08-07T10:54:51Z",
+      "updated_at": "2018-08-07T10:54:51Z",
+      "body": "@rfcbot concern box-is-special\n\nSomething else I want to highlight is that the NLL codebase in general made the decision to stop trying to pretend that `Box` is not special. This affects other language design points as well so I want to get people's \"blessing\" here and make sure it doesn't occur silently.\n\nLet me give an example. The following snippet [only compiles with NLL enabled](https://play.rust-lang.org/?gist=2640c44ae6bf4f24587ff084f60141d5&version=nightly&mode=debug&edition=2015):\n\n```rust\nfn main() {\n    let mut x = Box::new((vec![22], vec![44]));\n    \n    let y = &mut x.0;\n    let z = &mut x.1;\n    \n    println!(\"{:?}\", y);\n    println!(\"{:?}\", z);    \n}\n```\n\nHere, the old AST-based borrow checker treats a borrow of `x.0` as being a borrow of all of `x`, because `x` is a box. The NLL-based checker does **not** do that.\n\nHowever, these AST-based checks are actually inconsistent. There are some cases where it still treats `Box` as special. For example, you can move out of a box with `let y = x.0` (not true of any other \"smart pointer\" type). And [this compiles](https://play.rust-lang.org/?gist=5cd100f6c4f9d33dc62f2d17abb6f69a&version=nightly&mode=debug&edition=2015):\n\n```rust\nfn foo(x: Box<&mut u32>) -> &mut u32 {\n    &mut **x\n}\n```\n\nThe reason that this example is interesting is subtle: note that **the box `x` will be freed** when `foo` returns -- but we are returning a borrowed reference to the `&mut` within. This would ordinarily not be permitted. You can't have a destructor execute while the contents of the type are borrowed. However, we've [since special-cased this for boxes](https://github.com/rust-lang/rust/pull/52782). It can be considered (imo) a derived property of the `#[may_dangle]` attribute ([\"dangly paths\"](https://github.com/nikomatsakis/nll-rfc/issues/40)), but for the moment we've special-cased `Box` here rather than shoot for a more general extension (it's not relevant to things like `Rc`, since they only permit shared borrows; one could imagine though that writing a similar function that uses `Vec<&mut u32>` and having it work).\n\nThis also comes up with moves. For example, [the AST-based checker rejects this program](https://play.rust-lang.org/?gist=3fa08be0a5c0a0f72c252a77c1acd89a&version=nightly&mode=debug&edition=2015), but the MIR-based checker does not:\n\n```rust\n// #![feature(nll)]\n#![allow(unused)]\n\nfn foo(x: Box<(&mut u32, &mut u32)>) {\n    let a = x.0;\n    let b = x.1;\n}\n```\n\n(I think there are still some cases where the MIR-based checker fails to treat `Box` as special -- and probably still other cases where the AST-based checker *accidentally* treats `Box` as a special. Presuming that we have decided to treat Box specially, though, this leaves us room to make improvements around Box.)\n\n(I also think that it would be possible to extend this same treatment to other types in a fairly straightforward way. Some kind of \"pure\" trait or annotation would suffice. Basically what we need to know that dereferencing said smart pointer will act like a true pointer, and hence have no side-effects, always return the same memory, etc. But I'd rather approach that as a future extension.)"
+    },
+    {
+      "id": 411873910,
+      "author": "nikomatsakis",
+      "created_at": "2018-08-09T19:42:52Z",
+      "updated_at": "2018-08-09T19:42:52Z",
+      "body": "@rfcbot resolve box-is-special "
+    },
+    {
+      "id": 411873978,
+      "author": "nikomatsakis",
+      "created_at": "2018-08-09T19:43:11Z",
+      "updated_at": "2018-08-09T19:43:11Z",
+      "body": "@rfcbot resolve disjoint-liveness-ranges"
+    },
+    {
+      "id": 412337926,
+      "author": "pnkfelix",
+      "created_at": "2018-08-12T11:57:19Z",
+      "updated_at": "2018-08-12T11:57:57Z",
+      "body": "@rfcbot concern need-perf-comparison-against-incremental\n\n@michaelwoerister wrote in a [comment above](https://github.com/rust-lang/rust/issues/43234#issuecomment-410659149)\n\n> I think we should measure how NLL performance stacks up with incremental builds. Right now, we only seem to measure NLL build times with non-incremental builds, but the two use-cases where it has the most impact (cargo check and debug builds) are incremental by default. cc @rust-lang/wg-compiler-performance\n\nThis seems like a legitimate concern, in that we should at least be able to easily *evaluate* the performance impact of NLL in these common cases before we stabilize it."
+    },
+    {
+      "id": 417689752,
+      "author": "petrochenkov",
+      "created_at": "2018-08-31T14:55:36Z",
+      "updated_at": "2018-08-31T14:55:36Z",
+      "body": "My only large concern with this was performance, namely:\n- whether it regresses compilation speed on average.\n- whether this regresses compilation speed in important special cases - auto-generated code with large control flow graphs - huge switches, or huge number of branches.\n\nI see there's  some work this direction happens regularly, and there's a dashboard tracking performance, although I'm not sure whether it cover the second case.\nAssuming there are no noticeable performance regressions, @rfcbot reviewed."
+    },
+    {
+      "id": 418832780,
+      "author": "nikomatsakis",
+      "created_at": "2018-09-05T18:27:35Z",
+      "updated_at": "2018-09-05T18:27:35Z",
+      "body": "@rfcbot resolved match-vs-let\n\nI mostly filed this concern to raise https://github.com/rust-lang/rust/issues/53114 to everyone's attention. It's actually a fairly minor point though and we did discuss in lang team so I am going to remove my concern. (Feel free to comment on that issue if you have an opinion about the desired resolution.)"
+    },
+    {
+      "id": 419058149,
+      "author": "pnkfelix",
+      "created_at": "2018-09-06T11:19:53Z",
+      "updated_at": "2018-09-06T11:19:53Z",
+      "body": "@rfcbot resolved lifetime-annotations-get-no-respect\n\nWe've made progress on #47184 and it seems on track to be fully resolved before the actual release."
+    },
+    {
+      "id": 419058173,
+      "author": "pnkfelix",
+      "created_at": "2018-09-06T11:20:00Z",
+      "updated_at": "2018-09-06T11:20:00Z",
+      "body": "@rfcbot resolved need-perf-comparison-against-incremental\n\ndiscussion within WG-compiler-nll leads me to conclude that this issue should not block stabilization of NLL."
+    },
+    {
+      "id": 419364618,
+      "author": "rfcbot",
+      "created_at": "2018-09-07T08:30:46Z",
+      "updated_at": "2018-09-07T08:30:46Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/43234#issuecomment-410263039). :bell:"
+    },
+    {
+      "id": 421927268,
+      "author": "rfcbot",
+      "created_at": "2018-09-17T08:32:19Z",
+      "updated_at": "2018-09-17T08:32:19Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/43234#issuecomment-410263039), is now **complete**."
+    }
+  ]
+}

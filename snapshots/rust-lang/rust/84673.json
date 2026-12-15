@@ -1,0 +1,55 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 84673,
+  "title": "Tracking Issue for `-Z terminal-width`",
+  "kind": "issue",
+  "state": "closed",
+  "author": "ehuss",
+  "created_at": "2021-04-28T21:34:33Z",
+  "closed_at": "2022-12-20T00:39:37Z",
+  "labels": [
+    "A-diagnostics",
+    "C-tracking-issue",
+    "T-compiler",
+    "WG-diagnostics",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1087141656,
+      "author": "davidtwco",
+      "created_at": "2022-04-04T05:48:28Z",
+      "updated_at": "2022-04-04T05:50:13Z",
+      "body": "I think that we should go ahead with stabilizing this, it's a small compiler feature that hasn't seen any major changes since it was implemented, and is useful for people invoking rustc through build systems other than Cargo.\n\n**Stabilization PR:** rust-lang/rust#95635\n\n@rfcbot fcp merge\n\n## Brief summary\nrustc currently detects the width of the terminal and will truncate diagnostic output when it includes source code lines which are longer than the terminal width.\n\n```\nerror[E0308]: mismatched types\n  --> $DIR/flag-human.rs:7:17\n   |\nLL | ..._: () = 42;\n   |       --   ^^ expected `()`, found integer\n   |       |\n   |       expected due to this\n\nerror: aborting due to previous error\n\nFor more information about this error, try `rustc --explain E0308`.\n```\n\nHowever, rustc is unable to detect the terminal width when it is being invoked indirectly (i.e. through a build tool like Cargo). `--terminal-width` (currently `-Zterminal-width`) enables build tools to provide the terminal width to rustc so that it can continue to perform this truncation.\n\n## Implementation History\n\n- **Original issue:** rust-lang/rust#62999\n- rust-lang/rust#63402 (@estebank, Aug 2019) implemented diagnostic truncation and introduced `-Zterminal-width`\n- rust-lang/rust#73763 (@davidtwco, Jun 2020) updated the JSON emitter to use `-Zterminal-width` in the `rendered` field\n- rust-lang/cargo#8427 (@davidtwco, Jun 2020) added support to Cargo for providing this flag.\n\n## Test Coverage\n\n- [`src/test/ui/terminal-width`](https://github.com/rust-lang/rust/tree/master/src/test/ui/terminal-width) (9 tests)\n\n## FAQ\n**1. Is a flag necessary to turn this behaviour off?**\n`--terminal-width` doesn't do anything if it hasn't been explicitly provided to the compiler. When emitting an error and deciding whether to truncate output, rustc uses (in priority order):\n\n1. `--terminal-width` (if provided)\n2. If the compiler is being invoked for UI testing, then the terminal width is fixed at 140 columns.\n3. Using `term_size` to determine the current terminal width, and if that fails, defaulting to 140 columns.\n\nHaving this flag on stable won't change any behaviour, just allow tools to tell rustc the terminal width.\n\n**2. Can the terminal width be determined through environment variables?**\nShells don't provide the terminal size to processes as an environment variable. There are \"fake\" environment variables available in the shell - namely `COLUMNS` and `LINES` - from some shells, but the shell wouldn't be able to keep these variables up to date if they were provided to a process, so it doesn't give them to the process at all. Processes can determine the terminal width by sending `ioctl` commands, asking `stty size`, or by listening for `SIGWINCH` signals. rustc uses the `term_size` crate to determine the terminal width when possible.\n\n## Outstanding bugs\n- #95432\n  - This isn't a major blocker and could be addressed after stabilization (it relates more to diagnostic truncation in general rather than the specific flag for build tools to indicate the terminal width, which is what this stabilization concerns).\n\n## Notes\n- If this is stabilized, then Cargo will need to be updated to use the stable flag, cc @ehuss"
+    },
+    {
+      "id": 1087141663,
+      "author": "rfcbot",
+      "created_at": "2022-04-04T05:48:29Z",
+      "updated_at": "2022-05-19T19:46:04Z",
+      "body": "Team member @davidtwco has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Aaron1011\n* [x] @cjgillot\n* [x] @davidtwco\n* [x] @eddyb\n* [x] @estebank\n* [x] @lcnr\n* [x] @matthewjasper\n* [x] @michaelwoerister\n* [ ] @nagisa\n* [x] @nikomatsakis\n* [x] @oli-obk\n* [x] @petrochenkov\n* [x] @pnkfelix\n* [ ] @wesleywiser\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1132131878,
+      "author": "nikomatsakis",
+      "created_at": "2022-05-19T19:46:38Z",
+      "updated_at": "2022-05-19T19:46:38Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 1132131917,
+      "author": "rfcbot",
+      "created_at": "2022-05-19T19:46:40Z",
+      "updated_at": "2022-05-19T19:46:40Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/84673#issuecomment-1087141663). :bell:"
+    },
+    {
+      "id": 1140513253,
+      "author": "rfcbot",
+      "created_at": "2022-05-29T19:46:58Z",
+      "updated_at": "2022-05-29T19:46:58Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/84673#issuecomment-1087141663), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

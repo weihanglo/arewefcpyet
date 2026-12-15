@@ -1,0 +1,61 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 115585,
+  "title": "Tracking issue for `cfg_select` (formerly `cfg_match`)",
+  "kind": "issue",
+  "state": "closed",
+  "author": "c410-f3r",
+  "created_at": "2023-09-06T01:39:02Z",
+  "closed_at": "2026-02-23T06:18:26Z",
+  "labels": [
+    "A-cfg_select",
+    "C-tracking-issue",
+    "I-lang-radar",
+    "T-lang",
+    "T-libs-api"
+  ],
+  "comments": [
+    {
+      "id": 2659608498,
+      "author": "joshtriplett",
+      "created_at": "2025-02-14T15:21:25Z",
+      "updated_at": "2025-02-14T15:21:25Z",
+      "body": "I tested this, and trailing commas seem to work:\n\n```rust\ncfg_match! {\n    unix => {\n        fn f1() {\n            println!(\"unix\");\n        }\n    },\n    _ => {\n        fn f1() {\n            println!(\"not unix\");\n        }\n    },\n}\n```\n\nIt also works in function bodies, for whole statements.\n\n```rust\nfn f2() {\n    cfg_match! {\n        unix => {\n            println!(\"unix\");\n        },\n        _ => {\n            println!(\"not unix\");\n        },\n    }\n}\n```\n\nIt doesn't seem to work in expression position, but that's something that could be added compatibly in the future.\n\nBased on all of that, I *think* this is ready to consider stabilizing:\n\n@rfcbot merge"
+    },
+    {
+      "id": 2659608651,
+      "author": "rfcbot",
+      "created_at": "2025-02-14T15:21:29Z",
+      "updated_at": "2025-05-06T16:59:54Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [ ] @m-ou-se\n\nConcerns:\n\n* let-bindings (https://github.com/rust-lang/rust/issues/115585#issuecomment-2753215492)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2751806957,
+      "author": "rfcbot",
+      "created_at": "2025-03-25T16:15:37Z",
+      "updated_at": "2025-03-25T16:15:37Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/115585#issuecomment-2659608651). :bell:"
+    },
+    {
+      "id": 2753215492,
+      "author": "joshtriplett",
+      "created_at": "2025-03-26T04:32:24Z",
+      "updated_at": "2025-03-26T04:32:24Z",
+      "body": "@jplatte wrote:\n> Not sure whether there are any forward-compat issues with adding this later, but when I tried to use this (the crates.io crate), I pretty quickly ran into not being able to conditionally introduce `let` bindings into the surrounding scope, which `cfg_if!` supports. The [upstream issue](https://github.com/arcnmx/cfg-match-rs/issues/1) has not received any attention.\n\nI believe that would indeed be a forward-compatibility concern. It'd be quite easy to construct code that would change meaning if that were introduced, by shadowing.\n\n@rfcbot concern let-bindings"
+    },
+    {
+      "id": 2855318738,
+      "author": "Amanieu",
+      "created_at": "2025-05-06T17:04:53Z",
+      "updated_at": "2025-05-06T17:04:53Z",
+      "body": "@rfcbot cancel"
+    },
+    {
+      "id": 2855318821,
+      "author": "rfcbot",
+      "created_at": "2025-05-06T17:04:56Z",
+      "updated_at": "2025-05-06T17:04:56Z",
+      "body": "@Amanieu proposal cancelled."
+    }
+  ]
+}

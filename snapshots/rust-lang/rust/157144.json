@@ -1,0 +1,50 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 157144,
+  "title": "Prevent mutating the global environment pointer in `CommandExt::exec` and opt to use execve and resolve path manually",
+  "kind": "pull_request",
+  "state": "open",
+  "author": "asder8215",
+  "created_at": "2026-05-30T07:04:28Z",
+  "closed_at": null,
+  "labels": [
+    "A-path",
+    "A-process",
+    "O-unix",
+    "S-waiting-on-author",
+    "T-libs",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 4857690554,
+      "author": "Amanieu",
+      "created_at": "2026-07-01T16:29:55Z",
+      "updated_at": "2026-07-01T16:29:55Z",
+      "body": "Based on the discussion in the meeting, I'm going to propose FCP on the following:\n- We are happy to move forward with this since it seems to be the only proper solution to the problem.\n- We don't want to change path lookup on posix_spawn. If we discover inconsistency in behavior, we should fix the exec-side path lookup.\n\n@rfcbot merge libs"
+    },
+    {
+      "id": 4857691030,
+      "author": "rust-rfcbot",
+      "created_at": "2026-07-01T16:29:57Z",
+      "updated_at": "2026-09-15T16:48:18Z",
+      "body": "@Amanieu has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @cuviper\n* [ ] @joshtriplett\n* [ ] @the8472\n* [x] @thomcc\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 5684330303,
+      "author": "rust-rfcbot",
+      "created_at": "2026-09-15T16:49:35Z",
+      "updated_at": "2026-09-15T16:49:35Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/157144#issuecomment-4857691030). :bell:"
+    },
+    {
+      "id": 5836113082,
+      "author": "rust-rfcbot",
+      "created_at": "2026-09-25T16:50:17Z",
+      "updated_at": "2026-09-25T16:50:17Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/157144#issuecomment-4857691030), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

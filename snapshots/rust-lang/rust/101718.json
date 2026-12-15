@@ -1,0 +1,96 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 101718,
+  "title": "Stablize `trait_upcasting` feature",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "crlf0710",
+  "created_at": "2022-09-12T11:49:42Z",
+  "closed_at": "2022-09-20T18:37:14Z",
+  "labels": [
+    "F-trait_upcasting",
+    "S-waiting-on-review",
+    "T-lang",
+    "needs-fcp",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 1251185243,
+      "author": "nikomatsakis",
+      "created_at": "2022-09-19T15:31:47Z",
+      "updated_at": "2022-09-19T15:34:45Z",
+      "body": "@rfcbot fcp merge\n\nNow that the FCP in https://github.com/rust-lang/rust/issues/101336 has ended, I'm going to move to stabilize dyn upcasting. @crlf0710 has provided a [stabilization report here](https://github.com/rust-lang/rust/pull/101718#issuecomment-1244925635)."
+    },
+    {
+      "id": 1251185274,
+      "author": "rfcbot",
+      "created_at": "2022-09-19T15:31:48Z",
+      "updated_at": "2022-09-19T15:34:51Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @compiler-errors\n* [ ] @jackh726\n* [ ] @lcnr\n* [x] @nikomatsakis\n* [ ] @oli-obk\n* [ ] @spastorino\n\nConcerns:\n\n* doc-pr (https://github.com/rust-lang/rust/pull/101718#issuecomment-1251186014)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1251186014,
+      "author": "nikomatsakis",
+      "created_at": "2022-09-19T15:32:23Z",
+      "updated_at": "2022-09-19T15:35:58Z",
+      "body": "@rfcbot concern doc-pr\n\nI believe we need a PR against the reference describing when upcasts are allowed (it doesn't, I think, have to document the vtable layout or anything like that). \n\nI'm not sure if the reference also talks at all about validity/unsafety invariants, though."
+    },
+    {
+      "id": 1251187075,
+      "author": "nikomatsakis",
+      "created_at": "2022-09-19T15:33:18Z",
+      "updated_at": "2022-09-19T15:36:04Z",
+      "body": "Oh, hmm, I see this was tagged with @rust-lang/types -- but it seems like it is more of a @rust-lang/lang decision? \n\n@rfcbot fcp cancel "
+    },
+    {
+      "id": 1251187105,
+      "author": "rfcbot",
+      "created_at": "2022-09-19T15:33:19Z",
+      "updated_at": "2022-09-19T15:36:09Z",
+      "body": "@nikomatsakis proposal cancelled."
+    },
+    {
+      "id": 1251188519,
+      "author": "nikomatsakis",
+      "created_at": "2022-09-19T15:34:31Z",
+      "updated_at": "2022-09-19T15:34:31Z",
+      "body": "@rfcbot fcp merge\n\nNow that the FCP in https://github.com/rust-lang/rust/issues/101336 has ended, I'm going to move to stabilize dyn upcasting. @crlf0710 has provided a [stabilization report here](https://github.com/rust-lang/rust/pull/101718#issuecomment-1244925635)."
+    },
+    {
+      "id": 1251188553,
+      "author": "rfcbot",
+      "created_at": "2022-09-19T15:34:33Z",
+      "updated_at": "2022-09-20T18:35:07Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @cramertj\n* [ ] @joshtriplett\n* [x] @nikomatsakis\n* [x] @pnkfelix\n* [ ] @scottmcm\n\nConcerns:\n\n* doc-pr (https://github.com/rust-lang/rust/pull/101718#issuecomment-1251189105)\n* rfc (https://github.com/rust-lang/rust/pull/101718#issuecomment-1252758988)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1251189105,
+      "author": "nikomatsakis",
+      "created_at": "2022-09-19T15:34:58Z",
+      "updated_at": "2022-09-19T15:34:58Z",
+      "body": "@rfcbot concern doc-pr\n\nI believe we need a PR against the reference describing when upcasts are allowed (it doesn't, I think, have to document the vtable layout or anything like that).\n\nI'm not sure if the reference also talks at all about validity/unsafety invariants, though."
+    },
+    {
+      "id": 1252758988,
+      "author": "joshtriplett",
+      "created_at": "2022-09-20T18:35:03Z",
+      "updated_at": "2022-09-20T18:35:03Z",
+      "body": "@rfcbot concern rfc\n\nThis has been the subject of a great deal of discussion and iteration, and I really do think this should have an RFC before stabilization. I've been expecting that it would get an RFC."
+    },
+    {
+      "id": 1252761159,
+      "author": "nikomatsakis",
+      "created_at": "2022-09-20T18:37:04Z",
+      "updated_at": "2022-09-20T18:37:04Z",
+      "body": "Per discussion in the meeting, we're going to author an RFC for this change, so I'm canceling the FCP and closing the PR for now. @crlf0710 let's talk!\n\n@rfcbot fcp cancel"
+    },
+    {
+      "id": 1252761177,
+      "author": "rfcbot",
+      "created_at": "2022-09-20T18:37:05Z",
+      "updated_at": "2022-09-20T18:37:05Z",
+      "body": "@nikomatsakis proposal cancelled."
+    }
+  ]
+}

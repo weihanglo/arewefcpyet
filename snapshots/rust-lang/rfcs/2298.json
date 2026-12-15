@@ -1,0 +1,53 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 2298,
+  "title": "RFC: `?` repetition in macro rules",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "mark-i-m",
+  "created_at": "2018-01-17T17:31:07Z",
+  "closed_at": "2018-02-27T19:05:31Z",
+  "labels": [
+    "A-macros",
+    "A-syntax",
+    "T-lang",
+    "final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 360582667,
+      "author": "nikomatsakis",
+      "created_at": "2018-01-25T19:59:10Z",
+      "updated_at": "2018-01-25T19:59:10Z",
+      "body": "@rfcbot fcp merge\n\nIs there an ambiguity like `$(foo)?*` (ie., a `?`-separated list...). [Playing around on play I got some very strange errors](https://play.rust-lang.org/?gist=dbead816fb0f8f7d48fab58f98b941e9&version=stable) so maybe not? (I had sort of expected that to work?)\n\nThat said, I bang my head against this all the time. I think that having `+` and `*` work but **not** `?` is definitely more confusing than having it. Therefore, I propose to merge unless somebody has some obvious reason this wouldn't work.\n\nWe should address who will implement it (or mentor an implementation of it)."
+    },
+    {
+      "id": 360582668,
+      "author": "rfcbot",
+      "created_at": "2018-01-25T19:59:10Z",
+      "updated_at": "2018-01-31T21:11:28Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [x] @nikomatsakis\n* [x] @nrc\n* [x] @pnkfelix\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/RFCBOT.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 362074956,
+      "author": "rfcbot",
+      "created_at": "2018-01-31T21:22:35Z",
+      "updated_at": "2018-01-31T21:22:35Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2298#issuecomment-360582668). :bell:"
+    },
+    {
+      "id": 362074958,
+      "author": "rfcbot",
+      "created_at": "2018-01-31T21:22:35Z",
+      "updated_at": "2018-01-31T21:22:35Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2298#issuecomment-360582668). :bell:"
+    },
+    {
+      "id": 364694073,
+      "author": "rfcbot",
+      "created_at": "2018-02-10T21:24:37Z",
+      "updated_at": "2018-02-10T21:24:37Z",
+      "body": "The final comment period is now complete."
+    }
+  ]
+}

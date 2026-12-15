@@ -1,0 +1,74 @@
+{
+  "repo": "rust-lang/style-team",
+  "number": 201,
+  "title": "Formatting for cfg_select",
+  "kind": "issue",
+  "state": "open",
+  "author": "joshtriplett",
+  "created_at": "2024-11-26T18:09:40Z",
+  "closed_at": null,
+  "labels": [
+    "T-style",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 2843199321,
+      "author": "traviscross",
+      "created_at": "2025-04-30T20:24:59Z",
+      "updated_at": "2025-09-24T19:31:19Z",
+      "body": "We talked about this in the @rust-lang/style call today.  We agreed as follows:\n\n- The arms must be wrapped in braces, so `rustfmt` will have to ensure to not remove those.\n- The LHS of each arm should be formatted according to the rules that we use to format the inside of a `#[cfg(..)]` today, in terms of where to break if the line gets too long.\n  - Since we want to change the rule (over a style edition, or maybe as a bug fix) for `match` to always break `=> {` together as one unit, we maybe could do that here now, following the rule that we prioritize inter-edition consistency over intra-edition consistency.\n    - If we can achieve this by fixing `match` ahead of doing `cfg_match!`, that would be best.\n    - If it would delay things too much or be too hard in the implementation to do this for `cfg_match!`, then it'd be OK to do the same (undesirable) thing that we do with `match`.\n- The RHS, following the `=>` is a Rust [`BlockExpression`](https://doc.rust-lang.org/nightly/reference/expressions/block-expr.html#railroad-BlockExpression) and should be formatted in the usual way for that.\n- If it seems that it might be too difficult for `rustfmt` to implement this soon, which is a possibility, we'll need to consider whether to ship `cfg_match!` ahead of `rustfmt` support.\n\nThis FCP is amended to include the set of decisions in (and overriding any conflicting points above):\n\n- https://github.com/rust-lang/rust/pull/144323#issuecomment-3208197563\n\n@rfcbot fcp merge\n"
+    },
+    {
+      "id": 2843199395,
+      "author": "rfcbot",
+      "created_at": "2025-04-30T20:25:01Z",
+      "updated_at": "2025-11-10T23:38:55Z",
+      "body": "Team member @traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @calebcartwright\n* [x] @joshtriplett\n* [x] @traviscross\n\nConcerns:\n\n* ~~wrapping~~ resolved by https://github.com/rust-lang/style-team/issues/201#issuecomment-3382624262\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2843207446,
+      "author": "rfcbot",
+      "created_at": "2025-04-30T20:29:33Z",
+      "updated_at": "2025-04-30T20:29:33Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/style-team/issues/201#issuecomment-2843199395). :bell:\n\n*psst @traviscross, I wasn't able to add the `final-comment-period` label, please do so.*"
+    },
+    {
+      "id": 2844920182,
+      "author": "calebcartwright",
+      "created_at": "2025-05-01T14:12:19Z",
+      "updated_at": "2025-05-01T14:12:19Z",
+      "body": "@rfcbot concern wrapping"
+    },
+    {
+      "id": 3356733896,
+      "author": "calebcartwright",
+      "created_at": "2025-10-01T14:38:30Z",
+      "updated_at": "2025-10-08T17:54:00Z",
+      "body": "@rfcbot resolved wrapping\n\nteam has discussed and agreed on an approach to wrapping behavior which provides rustfmt the necessary clarity and guidance "
+    },
+    {
+      "id": 3382624262,
+      "author": "calebcartwright",
+      "created_at": "2025-10-08T17:54:41Z",
+      "updated_at": "2025-10-08T17:54:41Z",
+      "body": "hmmm\n\n@rfcbot resolved wrapping"
+    },
+    {
+      "id": 3514360488,
+      "author": "rust-rfcbot",
+      "created_at": "2025-11-10T23:38:56Z",
+      "updated_at": "2025-11-10T23:38:56Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/style-team/issues/201#issuecomment-2843199395). :bell:"
+    },
+    {
+      "id": 3560665125,
+      "author": "rust-rfcbot",
+      "created_at": "2025-11-20T23:43:28Z",
+      "updated_at": "2025-11-20T23:43:28Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/style-team/issues/201#issuecomment-2843199395), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

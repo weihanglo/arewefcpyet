@@ -1,0 +1,79 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 151576,
+  "title": "Stabilize `core::hint::cold_path`",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "tgross35",
+  "created_at": "2026-01-24T07:26:02Z",
+  "closed_at": "2026-02-07T15:19:59Z",
+  "labels": [
+    "I-lang-radar",
+    "S-waiting-on-bors",
+    "T-lang",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "needs-fcp",
+    "relnotes",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 3795446103,
+      "author": "BurntSushi",
+      "created_at": "2026-01-24T20:10:09Z",
+      "updated_at": "2026-01-24T20:10:09Z",
+      "body": "@rfcbot fcp merge"
+    },
+    {
+      "id": 3795446157,
+      "author": "rust-rfcbot",
+      "created_at": "2026-01-24T20:10:12Z",
+      "updated_at": "2026-01-24T20:10:12Z",
+      "body": "Error encounted:\nProvided team `` is invalid"
+    },
+    {
+      "id": 3795446779,
+      "author": "BurntSushi",
+      "created_at": "2026-01-24T20:10:40Z",
+      "updated_at": "2026-01-24T20:10:40Z",
+      "body": "@rfcbot fcp merge libs-api,lang"
+    },
+    {
+      "id": 3795446823,
+      "author": "rust-rfcbot",
+      "created_at": "2026-01-24T20:10:42Z",
+      "updated_at": "2026-01-28T16:57:10Z",
+      "body": "Team member @BurntSushi has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [x] @scottmcm\n* [x] @the8472\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3795513098,
+      "author": "traviscross",
+      "created_at": "2026-01-24T21:07:27Z",
+      "updated_at": "2026-01-24T21:07:27Z",
+      "body": "> I have opted to exclude `likely` and `unlikely` for now since they have had some concerns about ease of use that `cold_path` doesn't suffer from....\n> \n> Tracking issue: #136873\n\n@tgross35: As a tracking matter, I'd suggest moving `likely` and `unlikely` to a new tracking issue so that https://github.com/rust-lang/rust/issues/136873 is just for `cold_path` and can be closed and milestoned when this is merged (or the opposite; forking `cold_path` to a separate tracking issue).\n\n> `likely` and `unlikely` are also possible to implement in user code via `cold_path`, if desired.\n\nAs a documentation matter, I'd suggest demonstrating this in the docs for `cold_path`.\n\n> Does stabilizing this impact design space for hinting that there are multiple paths with different coldness? The current lowering just produces a magic branch weight, but it could be possible to pass through the weight you want.\n\nI would like to see us later add some manner of `core::hint::branch_prob<const P: ..>()` or `branch_weight` or whatnot.  I don't see that as being in tension with adding this [small](https://github.com/time-rs/time/blob/14da652cc731cbe86afbc5b99442f3a0cd747e60/time-core/src/hint.rs) convenience now.\n\n@rfcbot reviewed\n"
+    },
+    {
+      "id": 3807185679,
+      "author": "rust-rfcbot",
+      "created_at": "2026-01-27T19:45:57Z",
+      "updated_at": "2026-01-27T19:45:57Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/151576#issuecomment-3795446823). :bell:"
+    },
+    {
+      "id": 3812546805,
+      "author": "tmandry",
+      "created_at": "2026-01-28T16:56:59Z",
+      "updated_at": "2026-01-28T16:56:59Z",
+      "body": "This seems like a useful hint and one that requires less of the optimizer to understand the branch weights.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 3862270937,
+      "author": "rust-rfcbot",
+      "created_at": "2026-02-06T19:47:28Z",
+      "updated_at": "2026-02-06T19:47:28Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/151576#issuecomment-3795446823), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

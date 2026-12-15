@@ -1,0 +1,55 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 12381,
+  "title": "fix: Set MSRV for internal packages",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "epage",
+  "created_at": "2023-07-19T14:23:52Z",
+  "closed_at": "2023-08-24T11:54:43Z",
+  "labels": [
+    "A-cfg-expr",
+    "A-cli-help",
+    "A-dependency-resolution",
+    "A-environment-variables",
+    "A-infrastructure",
+    "A-interacts-with-crates.io",
+    "A-registry-authentication",
+    "A-semver",
+    "A-testing-cargo-itself",
+    "S-waiting-on-bors",
+    "T-cargo",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1646077053,
+      "author": "weihanglo",
+      "created_at": "2023-07-21T18:15:49Z",
+      "updated_at": "2023-07-21T18:15:49Z",
+      "body": "From the point of view of maintenance, I agree on all the points above. However, I believe this will frustrate some people, especially `home` crate users, though I doubt we will have any significant release they want in any future 😆. Besides, developers of crates depending on `cargo` or `cargo-util` should have known they live on the bleeding edge.\n\nThat is to say, I think the approach is pretty acceptable. And yes, if cargo-the-library ends up being more modularized, we can explore a more fine-grained MSRV control.\n\nI'd like to do a quick poll before proceeding.\n\n@rfcbot fcp merge\n\n"
+    },
+    {
+      "id": 1646077077,
+      "author": "rfcbot",
+      "created_at": "2023-07-21T18:15:50Z",
+      "updated_at": "2023-08-22T17:34:14Z",
+      "body": "Team member @weihanglo has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Eh2406\n* [x] @Muscraft\n* [x] @arlosi\n* [x] @ehuss\n* [x] @epage\n* [x] @joshtriplett\n* [x] @weihanglo\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1668500096,
+      "author": "rfcbot",
+      "created_at": "2023-08-07T20:05:59Z",
+      "updated_at": "2023-08-07T20:05:59Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/cargo/pull/12381#issuecomment-1646077077). :bell:"
+    },
+    {
+      "id": 1682909332,
+      "author": "rfcbot",
+      "created_at": "2023-08-17T20:10:18Z",
+      "updated_at": "2023-08-17T20:10:18Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/cargo/pull/12381#issuecomment-1646077077), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

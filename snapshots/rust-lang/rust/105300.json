@@ -1,0 +1,53 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 105300,
+  "title": "rework min_choice algorithm of member constraints",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "aliemjay",
+  "created_at": "2022-12-05T13:14:38Z",
+  "closed_at": "2023-02-15T12:02:13Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-types",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1383926588,
+      "author": "oli-obk",
+      "created_at": "2023-01-16T11:42:55Z",
+      "updated_at": "2023-01-16T11:42:55Z",
+      "body": "@rfcbot fcp merge. This PR (similarly, and building on top of https://github.com/rust-lang/rust/pull/104765) allows RPITs and async fns to untangle their lifetime bounds to figure out the set of lifetimes that actually get caputed instead of falling back to a larger one or even `'static`. For most cases it was was already possible for users to manually reorder their lifetimes to make their code compile, this PR just makes that automatic, as the order of generic params and bounds should not matter."
+    },
+    {
+      "id": 1387236020,
+      "author": "compiler-errors",
+      "created_at": "2023-01-18T15:15:15Z",
+      "updated_at": "2023-01-18T15:15:15Z",
+      "body": "@rfcbot fcp merge\n\noli's FCP didn't start -- copied from that:\n\n> This PR (similarly, and building on top of https://github.com/rust-lang/rust/pull/104765) allows RPITs and async fns to untangle their lifetime bounds to figure out the set of lifetimes that actually get caputed instead of falling back to a larger one or even 'static. For most cases it was was already possible for users to manually reorder their lifetimes to make their code compile, this PR just makes that automatic, as the order of generic params and bounds should not matter."
+    },
+    {
+      "id": 1387236064,
+      "author": "rfcbot",
+      "created_at": "2023-01-18T15:15:17Z",
+      "updated_at": "2023-02-02T14:08:53Z",
+      "body": "Team member @compiler-errors has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @compiler-errors\n* [x] @jackh726\n* [ ] @lcnr\n* [ ] @nikomatsakis\n* [x] @oli-obk\n* [x] @spastorino\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1413804487,
+      "author": "rfcbot",
+      "created_at": "2023-02-02T14:09:01Z",
+      "updated_at": "2023-02-02T14:09:01Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/105300#issuecomment-1387236064). :bell:"
+    },
+    {
+      "id": 1427043020,
+      "author": "rfcbot",
+      "created_at": "2023-02-12T14:09:08Z",
+      "updated_at": "2023-02-12T14:09:08Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/105300#issuecomment-1387236064), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

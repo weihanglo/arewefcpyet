@@ -1,0 +1,47 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 113312,
+  "title": "discard default auto trait impls if explicit ones exist (rebase of #85048)",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "Ddystopia",
+  "created_at": "2023-07-04T06:40:48Z",
+  "closed_at": "2023-07-28T12:30:28Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-types",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors"
+  ],
+  "comments": [
+    {
+      "id": 1629190080,
+      "author": "lcnr",
+      "created_at": "2023-07-10T15:24:32Z",
+      "updated_at": "2023-07-10T15:24:32Z",
+      "body": "The current auto trait behavior is unsound, see #84857. We decide whether we should emit a builtin structural auto trait impl for a given self type by checking whether there exists no another candidate which could apply to this self type (ignoring where clauses). This causes us to incorrectly emit an auto trait candidate when in a generic context and there is an impl which applies to only some of the instantiation of the generic parameters.\n\nWe should instead change the behavior to only add a builtin structural auto trait impl if there is no impl for the given self type at all. I tried this in https://github.com/rust-lang/rust/pull/85048 which broke some existing crates so I instead implemented a future compatibility lint against impls whose behavior would change once we fix this (#93367). This lint was merged nearly 1.5 years ago. In this time all crates directly affected have either been updated or \"should not work\".\n\nFor a summary of the affected crates see https://github.com/rust-lang/rust/pull/113312#issuecomment-1623493630 and https://github.com/rust-lang/rust/pull/113312#issuecomment-1628589144.\n\n@Ddystopia has opened PRs bumping the minor version of `imagequant` in the remaining projects found which break due to this change.\n\nThe only other breakage is caused by the removal of the following pattern and seems to only affect crates using nightly, even though this pattern can also be emulated using stable code:\n```rust\nstruct Distinct<T, T>(T, T);\nunsafe impl<T> !Send for Distinct<T, T> {}\n// with the old rules `Distinct` implemented\n// `Send` whenever its generic arguments were different.\n//\n// This behavior cannot really be emulated in Rust without auto traits.\n```\n\nThe new solver also only implements the new behavior as emulating the old one is more annoying there. Given that this is an unsound issue and we've now linted against this pattern for more than a year and all regressions found via crater have either been fixed or are acceptable imo, I propose merging the new solution.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 1629190176,
+      "author": "rfcbot",
+      "created_at": "2023-07-10T15:24:34Z",
+      "updated_at": "2023-07-18T03:28:23Z",
+      "body": "Team member @lcnr has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @BoxyUwU\n* [x] @aliemjay\n* [x] @compiler-errors\n* [x] @jackh726\n* [x] @lcnr\n* [ ] @nikomatsakis\n* [x] @oli-obk\n* [x] @spastorino\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1639203627,
+      "author": "rfcbot",
+      "created_at": "2023-07-18T02:43:38Z",
+      "updated_at": "2023-07-18T02:43:38Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/113312#issuecomment-1629190176). :bell:"
+    },
+    {
+      "id": 1654896146,
+      "author": "rfcbot",
+      "created_at": "2023-07-28T02:47:08Z",
+      "updated_at": "2023-07-28T02:47:08Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/113312#issuecomment-1629190176), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

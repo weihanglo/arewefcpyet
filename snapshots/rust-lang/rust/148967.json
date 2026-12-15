@@ -1,0 +1,64 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 148967,
+  "title": "const-eval: always do mem-to-mem copies if there might be padding involved",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "RalfJung",
+  "created_at": "2025-11-15T09:04:44Z",
+  "closed_at": "2026-02-04T04:36:04Z",
+  "labels": [
+    "I-lang-radar",
+    "S-waiting-on-bors",
+    "T-compiler",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "needs-fcp",
+    "perf-regression"
+  ],
+  "comments": [
+    {
+      "id": 3647768200,
+      "author": "traviscross",
+      "created_at": "2025-12-12T19:02:46Z",
+      "updated_at": "2025-12-16T07:17:07Z",
+      "body": "> But meanwhile, this PR doesn't really make things any worse than they are already, and it avoids accidentally changing behavior when the layout algorithm changes.\n\nFor concreteness, the proposal I'd put before us, then, would be to accept this PR and to document in the Reference:\n\n> * We say that basically any uninit byte in the result may actually end up being a pointer fragment. This means the compiler could legally fail to compile any time there's an uninit byte in the result -- which of course it won't, but we make no hard stable guarantees for when exactly this will or will not fail. It's kind of a cop-out but also avoids us having to nail down details of the const-eval interpreter that cannot be observed in the AM.\n\nWe would be explicit that this remains part of our RFC 1122 underspecified language semantics and that we remain within our rights to change the behavior of typed copies within consteval.\n\n@rfcbot fcp merge lang\n@rustbot label +S-waiting-on-documentation\n"
+    },
+    {
+      "id": 3647768288,
+      "author": "rust-rfcbot",
+      "created_at": "2025-12-12T19:02:48Z",
+      "updated_at": "2026-01-07T18:15:40Z",
+      "body": "Team member @traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3656879000,
+      "author": "tmandry",
+      "created_at": "2025-12-15T17:48:16Z",
+      "updated_at": "2025-12-15T17:48:16Z",
+      "body": "@rfcbot reviewed\n\nOk, the proposal on the table sounds reasonable. Options I can see for having a more satisfying story in the future:\n\n1. Uninitialize padding on typed copy (if we can improve the performance enough).\n2. Tracking type information + Ralf's suggestion in https://github.com/rust-lang/rust/pull/148967#issuecomment-3591914653 for a typed \"carry alloc to runtime\" operation – that sounds like it would be very visible to end-users. I could imagine making optional to users for more precise tracking if this error becomes a problem for them.\n\nThe second brings to mind a more general typed allocator API, which also would have to be optional. Then we could have typed/untyped allocations just as we have typed/untyped copies. That could be useful e.g. for heap profiling applications, among other things.\n\nI'm certain I'm not the first to think of this though. I guess the reasons not to go down this path are some combination of the following; are there others?\n\n1. Not wanting added monomorphization; needing a TypeId mechanism that works for non-`'static` types to avoid it\n2. Not being usable in 100% of applications\n3. Prior art\n4. Lack of need"
+    },
+    {
+      "id": 3720136512,
+      "author": "nikomatsakis",
+      "created_at": "2026-01-07T18:15:34Z",
+      "updated_at": "2026-01-07T18:15:34Z",
+      "body": "@rfcbot reviewed\n\n"
+    },
+    {
+      "id": 3720136899,
+      "author": "rust-rfcbot",
+      "created_at": "2026-01-07T18:15:42Z",
+      "updated_at": "2026-01-07T18:15:42Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/148967#issuecomment-3647768288). :bell:"
+    },
+    {
+      "id": 3764177466,
+      "author": "rust-rfcbot",
+      "created_at": "2026-01-17T18:16:00Z",
+      "updated_at": "2026-01-17T18:16:00Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/148967#issuecomment-3647768288), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

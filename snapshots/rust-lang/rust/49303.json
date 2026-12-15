@@ -1,0 +1,49 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 49303,
+  "title": "Tracking issue for RFC 2300, \"`Self` in type definitions\"",
+  "kind": "issue",
+  "state": "closed",
+  "author": "Centril",
+  "created_at": "2018-03-23T13:22:54Z",
+  "closed_at": "2018-12-10T15:27:31Z",
+  "labels": [
+    "B-RFC-approved",
+    "B-RFC-implemented",
+    "B-unstable",
+    "C-tracking-issue",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 437642096,
+      "author": "Centril",
+      "created_at": "2018-11-11T04:03:47Z",
+      "updated_at": "2018-11-30T01:06:14Z",
+      "body": "@rfcbot merge\n\n# Stabilization report & proposal\n\nFeature name: `#![feature(self_in_typedefs)]`\nVersion target: 1.32 (2019-01-18)\n\nOriginally accepted in https://github.com/rust-lang/rfcs/pull/2300, I propose that we stabilize `self_in_typedefs`.\nThis has been in nightly since 2018-08-19 which is ~12 weeks ago.\n\nThe proposed change is not a blocker for anyone but it is a nice quality of life feature in some cases.\nSee the [motivation](https://github.com/rust-lang/rfcs/blob/master/text/2300-self-in-typedefs.md#motivation) of the RFC for reasons why we would want to do this.\n\n## What is being stabilized\n\nRelevant artefacts:\n\n- [Implementation](https://github.com/rust-lang/rust/pull/53324)\n- [Unstable book](https://github.com/rust-lang/rust/blob/4e7d3f5a5eb9db95194cbb672f081c2ad9647674/src/doc/unstable-book/src/language-features/self-in-typedefs.md)\n- [Feature gate](https://github.com/rust-lang/rust/blob/218189536d95c12d7abbe01af3725c84a628bc51/src/test/ui/feature-gates/feature-gate-self_in_typedefs.rs)\n- [Main tests](https://github.com/rust-lang/rust/blob/6408162ea13446852cb45d9e781e64ba85ec7bb1/src/test/run-pass/self/self-in-typedefs.rs)\n\nThe changes are:\n\n1. `Self` becomes a legal type in `struct`, `enum`, and `union` type definitions and refers to the type being defined. `Self` is permitted both in fields and in `where` clauses; For example:\n\n```rust\nenum List<T>\nwhere\n    // In where clauses, both on the side of types being constrained and on the bounds side.\n    Self: PartialOrd<Self>\n{\n    Nil,\n    Cons(T, Box<Self>) // In fields. The usual rules re. infinite types apply.\n}\n```\n\n## What is not being stabilized\n\nMentions of `Self` in `trait`, and`type` aliases, and `existential type`s are not being stabilized here.\n\n## Divergences from RFC\n\nNone\n\n## Unresolved questions\n\nThere is currently one unresolved question, it reads as:\n\n> This syntax creates ambiguity if we ever permit types to be declared directly within impls (for example, as the value for an associated type). Do we ever want to support that, and if so, how should we resolve the ambiguity? A possible, interpretation and way to solve the ambiguity consistently is discussed in the rationale.\n\nAt this point I believe that the discussion [in the RFC](https://github.com/rust-lang/rfcs/blob/master/text/2300-self-in-typedefs.md#the-consistency-of-what-self-refers-to) is sufficient and that there is no problem should we ever want to pursue the extension aforementioned.\n\nThus, I suggest that we resolve the question as a footnote that may have some value in the future but does not impact us now."
+    },
+    {
+      "id": 437642097,
+      "author": "rfcbot",
+      "created_at": "2018-11-11T04:03:48Z",
+      "updated_at": "2018-11-30T15:46:52Z",
+      "body": "Team member @Centril has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @Centril\n* [x] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @nrc\n* [x] @pnkfelix\n* [x] @scottmcm\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 443236198,
+      "author": "rfcbot",
+      "created_at": "2018-11-30T15:20:48Z",
+      "updated_at": "2018-11-30T15:20:48Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/49303#issuecomment-437642097). :bell:"
+    },
+    {
+      "id": 445854532,
+      "author": "rfcbot",
+      "created_at": "2018-12-10T15:24:52Z",
+      "updated_at": "2018-12-10T15:24:52Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/49303#issuecomment-437642097), is now **complete**."
+    }
+  ]
+}

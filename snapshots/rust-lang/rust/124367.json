@@ -1,0 +1,40 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 124367,
+  "title": "Fix #124275: Implemented Default for Arc<str>",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "Aityz",
+  "created_at": "2024-04-25T10:02:34Z",
+  "closed_at": "2024-05-09T05:41:42Z",
+  "labels": [
+    "S-waiting-on-review",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "needs-fcp"
+  ],
+  "comments": [
+    {
+      "id": 2085664179,
+      "author": "joshtriplett",
+      "created_at": "2024-04-30T15:25:22Z",
+      "updated_at": "2024-04-30T15:25:22Z",
+      "body": "We discussed this in today's libs-api meeting and it seems reasonable.\n\nWe *would* like to see the additional impls for:\n\n- `Arc<CStr>`\n- `Arc<OsStr>`\n- `Rc<str>`\n- `Rc<CStr>`\n- `Rc<OsStr>`\n\nStarting a libs-api FCP to confirm that we want to approve these six impls:\n\n@rfcbot merge"
+    },
+    {
+      "id": 2085664310,
+      "author": "rfcbot",
+      "created_at": "2024-04-30T15:25:24Z",
+      "updated_at": "2024-04-30T21:31:37Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [ ] @m-ou-se\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2085724472,
+      "author": "rfcbot",
+      "created_at": "2024-04-30T15:44:37Z",
+      "updated_at": "2024-04-30T15:44:37Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/124367#issuecomment-2085664310). :bell:"
+    }
+  ]
+}

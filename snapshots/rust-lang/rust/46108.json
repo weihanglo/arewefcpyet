@@ -1,0 +1,45 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 46108,
+  "title": "Add DynSized trait (rebase of #44469)",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "mikeyhew",
+  "created_at": "2017-11-20T05:46:22Z",
+  "closed_at": "2018-02-15T17:18:04Z",
+  "labels": [
+    "T-compiler",
+    "T-lang",
+    "final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 360903211,
+      "author": "nikomatsakis",
+      "created_at": "2018-01-26T21:01:38Z",
+      "updated_at": "2018-01-26T21:01:38Z",
+      "body": "@rfcbot fcp close\n\nWe discussed this in the @rust-lang/lang meeting today. As a result of that conversation, I'm going to move to close this PR. The general feeling was that the \"jury is still out\" on what approach to use for handling `extern` types and the related problems -- as @withoutboats and I have shared here, there is a general concern about the complexity costs of a `?DynSized`-based solution (and `?`-trait-bounds in general), particularly when weighed against the relative obscurity of extern types (it's a lot of language baggage for a corner case). On the other hand, @mikeyhew and others make a strong case for static guarantees. \n\nGiven this uncertainty, I at least am reluctant to land deep changes to the compiler at this time, and in particular not to the trait system (which I think is due for some overhauls). Past experience (e.g., with the `!` type) shows that this often has unexpected consequences, causing regressions and other maintenance burden, which then distracts from higher priority goals. \n\nSpeaking personally: I do intend to leave a comment on rust-lang/rfcs#2255 \"real soon now\" trying to spell out some of the specific confusion that can arise from `?DynSized`. I am also still intrigued by the possibility of finding an \"ownership-based\" way of thinking about optional traits [along the lines I outlined before](https://github.com/rust-lang/rust/pull/46108#issuecomment-356755051), though I don't know if that really leads anywhere.\n\n"
+    },
+    {
+      "id": 360903218,
+      "author": "rfcbot",
+      "created_at": "2018-01-26T21:01:39Z",
+      "updated_at": "2018-02-05T17:10:00Z",
+      "body": "Team member @nikomatsakis has proposed to close this. The next step is review by the rest of the tagged teams:\n\n* [x] @Zoxc\n* [x] @arielb1\n* [x] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [x] @estebank\n* [x] @jseyfried\n* [x] @michaelwoerister\n* [x] @nikomatsakis\n* [x] @nrc\n* [x] @petrochenkov\n* [x] @pnkfelix\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 363152097,
+      "author": "rfcbot",
+      "created_at": "2018-02-05T17:10:26Z",
+      "updated_at": "2018-02-05T17:10:26Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/46108#issuecomment-360903218). :bell:"
+    },
+    {
+      "id": 365996112,
+      "author": "rfcbot",
+      "created_at": "2018-02-15T17:11:25Z",
+      "updated_at": "2018-02-15T17:11:25Z",
+      "body": "The final comment period is now complete."
+    }
+  ]
+}

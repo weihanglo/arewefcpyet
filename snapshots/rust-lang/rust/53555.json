@@ -1,0 +1,55 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 53555,
+  "title": "Tracking issue for a minimal subset of RFC 911, const fn",
+  "kind": "issue",
+  "state": "closed",
+  "author": "Centril",
+  "created_at": "2018-08-21T09:13:00Z",
+  "closed_at": "2018-10-13T00:52:35Z",
+  "labels": [
+    "B-RFC-approved",
+    "B-RFC-implemented",
+    "C-tracking-issue",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 414840831,
+      "author": "Centril",
+      "created_at": "2018-08-21T22:21:58Z",
+      "updated_at": "2018-08-21T22:21:58Z",
+      "body": "@rfcbot merge\n\nI believe we have carved out a quite conservative and sufficiently minimal subset of `const fn` in this `#![feature(min_const_fn)]` (per description in the issue OP) that we can ensure that all open design questions will remain open in the future and that we do not foreclose on possibilities we want to preserve for ourselves. With respect to the bits that we do decide on here and the options that are settled, a rationale is given by @oli-obk in https://github.com/rust-lang/rust/issues/53555#issuecomment-414647732.\n\n@nikomatsakis noted that:\n\n> I'd like to see a better outline of what the implications are regarding the \"const system in general\".\n\nThis was then done by @oli-obk in https://github.com/rust-lang/rust/issues/53555#issuecomment-414698907 where they noted in particular that:\n\n> This means we are fully forward compatible with any scheme that we choose wrt promotion failures (or lack thereof).\n\n@mark-i-m noted wrt. UX that:\n\n> Some of the limitations might be surprising to people. For example, being able to write a generic but not bounds.\n\nI personally think that this is bound to happen. However, @oli-obk noted that:\n\n> We have so many const features that users are surprised about not being stable although very similar features are. I don't think extending the group of stable features will make ppl unhappy.\n\nI very much agree with this sentiment. Particularly, I think that we must start somewhere because otherwise, we will likely get nowhere (RFC 911 was merged 3+ years ago, that's long enough...).\n\nI think the natural next step after stabilizing `min_const_fn` would be to focus on getting control flow (`if`, `match`, `loop`, `while`, ..) working. That I believe would open up a lot more abilities for users, and it also does not directly touch upon issues with bounds which have been thorny.\n\nFinally, @durka noted that:\n\n> Also, has there been an audit of which const fns in std/crates.io can be implemented according to these restrictions?\n\nI believe that at least for the standard library, this should be feasible to do in short order (I'll get right on that).\n\n--------------------------------\n\nIf we are fast enough to implement the feature gate, the tests, and so on, I believe it might be possible to ship this with the Rust 2018 release. That would be quite the achievement and shine a positive light on Rust I believe.\n\nHowever, while the implementation and restriction tests are pending, let's note:\n\n@rfcbot concern implementation\n\nand\n\n@rfcbot concern tests"
+    },
+    {
+      "id": 414840836,
+      "author": "rfcbot",
+      "created_at": "2018-08-21T22:21:59Z",
+      "updated_at": "2018-09-01T16:56:57Z",
+      "body": "Team member @Centril has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @Centril\n* [x] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @nrc\n* [x] @pnkfelix\n* [x] @scottmcm\n* [ ] @withoutboats\n\nConcerns:\n\n* ~~implementation~~ resolved by https://github.com/rust-lang/rust/issues/53555#issuecomment-417872748\n* ~~tests~~ resolved by https://github.com/rust-lang/rust/issues/53555#issuecomment-417872748\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 417872748,
+      "author": "Centril",
+      "created_at": "2018-09-01T16:56:55Z",
+      "updated_at": "2018-09-01T16:56:55Z",
+      "body": "@rfcbot resolve implementation\n@rfcbot resolve tests\n\nImplementation and tests were added in #53604."
+    },
+    {
+      "id": 417872752,
+      "author": "rfcbot",
+      "created_at": "2018-09-01T16:56:58Z",
+      "updated_at": "2018-09-01T16:56:58Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/53555#issuecomment-414840836). :bell:"
+    },
+    {
+      "id": 420345766,
+      "author": "rfcbot",
+      "created_at": "2018-09-11T17:00:51Z",
+      "updated_at": "2018-09-11T17:00:51Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/53555#issuecomment-414840836), is now **complete**."
+    }
+  ]
+}

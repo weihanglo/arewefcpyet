@@ -1,0 +1,37 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 7382,
+  "title": "Rename clippy-preview to clippy and stabilize it",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "yaahc",
+  "created_at": "2019-09-18T20:52:40Z",
+  "closed_at": "2020-02-20T22:34:39Z",
+  "labels": [
+    "S-waiting-on-review",
+    "T-cargo"
+  ],
+  "comments": [
+    {
+      "id": 535235526,
+      "author": "ehuss",
+      "created_at": "2019-09-25T21:48:53Z",
+      "updated_at": "2019-09-25T21:48:53Z",
+      "body": "Proposal to merge this PR to make `cargo clippy` a built-in command.\n\n@rfcbot merge\n\n## What is stabilized\n\nThis adds a new built-in command named `cargo clippy`. This replaces the `cargo-clippy` plugin that ships with the `clippy` rustup component.\n\n## Why?\n\nThis makes it easier to provide a better experience using the `cargo clippy` command by taking advantage of some internal aspects of cargo and making it behave in a more similar fashion to other Cargo commands.\n\nSome specific differences:\n\n- Forces clippy to run, avoiding confusing behavior where if you run `cargo check` and then `cargo clippy`, Cargo fails to do anything because Cargo believes it is \"fresh\".\n- Avoids running the clippy driver on unrelated dependencies.\n- Makes it easier to integrate with the `-Zcache-messages` feature.\n- Command-line help and documentation more closely match the underlying command (`cargo check`).\n\n## Impact\n\nIn my belief this will have negligible maintenance burden.\n\n## Notes\n\n- Not yet implemented: In the future the clippy flags may be promoted to be parsed by Cargo. The `-W`, `-A`, `-D`, and `-F` flags can control lint levels. Currently they must be passed after a double dash (such as `cargo clippy -- -Wclippy::style`). There may be a future enhancement that would allow skipping the double dash by having Cargo parse them.\n- Basically unrelated to this (though made much easier to implement due to the work here), `cargo fix --clippy` is now available as an unstable feature, and will be stabilized independently. This is currently waiting for the clippy team to be comfortable with the reliability of the \"machine-applicable\" lints.\n\n## References\n\n- Initial implementation: https://github.com/rust-lang/cargo/pull/6759\n- Tracking issue: https://github.com/rust-lang/rust-clippy/issues/3837\n"
+    },
+    {
+      "id": 535237687,
+      "author": "rfcbot",
+      "created_at": "2019-09-25T21:54:59Z",
+      "updated_at": "2019-10-09T20:03:28Z",
+      "body": "Team member @ehuss has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Eh2406\n* [x] @alexcrichton\n* [x] @ehuss\n* [x] @joshtriplett\n* [x] @nrc\n* [ ] @withoutboats\n\nConcerns:\n\n* overall-ux-of-cargo (https://github.com/rust-lang/cargo/pull/7382#issuecomment-535405965)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 535405965,
+      "author": "withoutboats",
+      "created_at": "2019-09-26T08:48:23Z",
+      "updated_at": "2019-09-26T08:48:23Z",
+      "body": "@rfcbot concern overall-ux-of-cargo\n\nI've skimmed through the issues tracking the work on cargo/clippy integration this year and I can see that a lot has been done. I think that's great, and I'd like the lints in clippy to be accessible through cargo on stable Rust.\n\nBut here's my comment from about a year ago in rust-lang/rust-clippy#1358, all of which I still think today:\n\n> I think clippy is a great name for this project and wouldn't suggest changing it, but I'm somewhat concerned about the overall Rust + cargo interface implications of what's happened here.\n>\n> I know this is implemented as a custom subcommand, but if we start shipping this component by default, we've functionally added a new (official) subcommand to cargo. Is that the intention for devtools in general? - any new devtool with a CLI will just be accessed by a `cargo <project-name>` interface? Where is the step where we think holistically about the interface our tools present to the user?\n>\n> If we are going to eventually ship clippy by default, I'd be more comfortable with some sort of unified `cargo lint` interface, possibly with some way to configure sources of lints, of which clippy would be a default source. Or possibly there shouldn't be a subcommand at all once its shipped by default, and you should instead just say you want these lint passes run in addition as part of cargo build.\n>\n> I don't care about the interface to the clippy-preview optional subcomponent, but once we start shipping components by default I think we need to revisit how they fit into the overall Rust toolchain experience: given that they will be on equal footing with Rust and cargo at that point, there is both a need for further revision and less constraints on what kind of interface you can have (i.e. at that point you can make PRs to cargo and rustc that are necessary to get the interface you want).\n\nUnfortunately, this post didn't get a lot of engagement from people involved in clippy a year ago. I don't know if there are other threads that are relevant that I should read that would contain more information on this subject that would convince me these concerns should not be blocking on stabilizing the `cargo clippy` command.\n\nI don't think we need to have a fully configurable linting infrastructure today. But I do think we need to design the interface to be forward compatible with that. I think `cargo test` provides a good model - though the test harness has not been configurable, the interface is intended to support use with a different test harness someday in the future.\n\nConcretely, I think my concern boils down to two things:\n\n* The use of `clippy` in the interface name. I think this command should be named `cargo lint` (and the flag to `cargo fix` should be similarly `--lint` or something along those lines). I don't think the clippy project should be renamed, but I expect cargo subcommands to be neutral and descriptive, not to contain branding. The meaning of this command would be very opaque to a user who doesn't have pre-existing knowledge of Rust community history.\n* The pass through of clippy arguments concerns me a bit, because I am concerned it could create a barrier to using other lint sources in the future. I'm not saying I think this is bad *per se*, I'm saying I'd like to see written up an explanation of how this pass through is forward compatible with other lint providers in the future.\n\nI know that I've been a very absentee member of the cargo team this past year, and I apologize if this has been discussed at length in cargo team meetings I've not been present for. I'll gladly make resolving this concern a priority for me and I hope clippy's lints can be accessible by default to all users of stable Rust very soon."
+    }
+  ]
+}

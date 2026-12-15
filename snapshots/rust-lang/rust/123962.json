@@ -1,0 +1,68 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 123962,
+  "title": "change method resolution to constrain hidden types instead of rejecting method candidates",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "oli-obk",
+  "created_at": "2024-04-15T11:48:49Z",
+  "closed_at": "2024-06-14T09:18:38Z",
+  "labels": [
+    "A-impl-trait",
+    "S-waiting-on-bors",
+    "T-types",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 2056647601,
+      "author": "oli-obk",
+      "created_at": "2024-04-15T11:53:09Z",
+      "updated_at": "2024-04-15T11:53:09Z",
+      "body": "@rfcbot merge\n\nThis allows new code to compile on stable. It is a necessary step towards making the old solver more similar to the new solver (and subsequently unblocking stabilizing impl-trait-in-associated-types). See the PR's main post for an example of the new kind of code that is now accepted"
+    },
+    {
+      "id": 2056647644,
+      "author": "rfcbot",
+      "created_at": "2024-04-15T11:53:11Z",
+      "updated_at": "2024-05-20T11:00:19Z",
+      "body": "Team member @oli-obk has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @BoxyUwU\n* [ ] @aliemjay\n* [x] @compiler-errors\n* [ ] @jackh726\n* [x] @lcnr\n* [x] @nikomatsakis\n* [x] @oli-obk\n* [x] @spastorino\n\nConcerns:\n\n* ~~unexpected-self-constraint~~ resolved by https://github.com/rust-lang/rust/pull/123962#issuecomment-2070606166\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2057617269,
+      "author": "jackh726",
+      "created_at": "2024-04-15T19:08:13Z",
+      "updated_at": "2024-04-15T19:08:13Z",
+      "body": "I actually do feel strongly about this, so I'm going to go ahead and raise a concern.\n\n@rfcbot concern unexpected-self-constraint"
+    },
+    {
+      "id": 2070606166,
+      "author": "jackh726",
+      "created_at": "2024-04-22T18:42:20Z",
+      "updated_at": "2024-04-22T18:42:20Z",
+      "body": "@rfcbot resolve unexpected-self-constraint\n\nThis seems fixed according to tests and the previous crater run. Have some inline comments to add though."
+    },
+    {
+      "id": 2077367911,
+      "author": "nikomatsakis",
+      "created_at": "2024-04-25T14:38:04Z",
+      "updated_at": "2024-04-25T14:38:22Z",
+      "body": "@rfcbot reviewed\n\nOK, I just spent an hour with @oli-obk and @lcnr and came to the conclusion that this PR is a step in the right direction and, even though the specific change is hacky, I don't think it accepts anything we don't *want* to accept. It does reject *some* code that we accept today and accept some code we reject today. We don't know of a case that changes the behavior of code we accept today. But all these cases are extreme edge cases that are difficult to devise and which strike as quite unlikely to exist in the wild or to have an impact.\n\nTo put down my thoughts for posterity:\n\nIn general, we want in-scope opaque types to behave like inference variables. Which would imply that invoking `opaque.method()` should give you an error unless the `opaque` type has been constrained. *But* that's kind of inconsistent and annoying. If you have \n\n```rust\nfn foo(mut x: impl Iterator) {\n    x.next()\n}\n```\n\nit works, so it'd be nice if this code would work too\n\n```rust\nfn foo(n: usize) -> impl Iterator<Item = u32> {\n    if n > 0 {\n        let mut iter = foo(n - 1);\n        iter.next();\n    }\n    None\n}\n```\n\nBut here `iter` is an unbound opaque type (`impl Iterator<Item = u32>`) and so, naively, treating that like an inference variable would give us an unbound error. This broke some crates and generally seems undesirable. (@jackh726's concern)\n\nHowever, if we go ahead and *allow* execution to continue, we also get into a weird place. This is because `iter` is effectively an unbound inf var `impl Iterator = ?0`. The candidate for `Iterator` is instantiated with `&mut ?1`. We try to unify `?0 = &mut ?1`. This succeeds, but then we later try to `impl Iterator = Option<u32>` on the last line, and so we get an error. So @jackh726's concern is not resolved, because the code still fails to compile.\n\nOli then introduced a special change that ignores candidates when, in effect, (a) the self type (perhaps after derefs) is an in-scope, unconstrained opaque variable; (b) we are not doing auto-ref or other adjustments; and (c) the method is not by-value self. This is a kind of odd rule but it has the impact that we skip over the problematic candidate above, because it fails criteria (c). We then try auto-mut-ref, and hence the self type is `&mut impl Iterator`. This gets unified with the candidate's `&mut ?1`, and so `?1 = impl Iterator`. Great. Later on we also constrain `impl Iterator = Option<u32>`. Great. No problems.\n\nYou can observe edge cases that fail to compile or begin compiling but you have to work at it. For example, to get more things to compile, you need exactly one impl, in which case we may infer a value for the opaque type. But that's ok and in line with us treating it like an inference variable. On the other hand, if you invoke not `opaque.method()` but `(&opaque).method()`, then when we consider that first candidate we decide that `&?O = &&?1` and so we get the same kind of error that we added the hack to avoid. Seems ok.\n\nPS, this hopefully got the details right here!"
+    },
+    {
+      "id": 2120223512,
+      "author": "rfcbot",
+      "created_at": "2024-05-20T11:09:02Z",
+      "updated_at": "2024-05-20T11:09:02Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/123962#issuecomment-2056647644). :bell:"
+    },
+    {
+      "id": 2139324428,
+      "author": "rfcbot",
+      "created_at": "2024-05-30T11:12:01Z",
+      "updated_at": "2024-05-30T11:12:01Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/123962#issuecomment-2056647644), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

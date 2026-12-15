@@ -1,0 +1,60 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 80988,
+  "title": "regression 1.50: deny after forbid breaks build",
+  "kind": "issue",
+  "state": "closed",
+  "author": "rylev",
+  "created_at": "2021-01-13T17:53:02Z",
+  "closed_at": "2021-02-08T11:12:26Z",
+  "labels": [
+    "P-high",
+    "T-lang",
+    "regression-from-stable-to-beta",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 763096218,
+      "author": "scottmcm",
+      "created_at": "2021-01-19T20:05:44Z",
+      "updated_at": "2021-01-19T20:06:27Z",
+      "body": "We discussed this in the @rust-lang/lang triage meeting today.\n\nGiven that:\n- This is about lint levels, so breakage is officially \"minor\" -- and thus allowed -- per https://rust-lang.github.io/rfcs/1105-api-evolution.html#minor-change-introducing-new-lint-warningserrors\n- Cap lints correctly applies to these cases, so one is not impacted by a dependency that encounters this\n- This only applies to `forbid`, the entire purpose of which (compared to `deny`) is to be a massive hammer that prevents bypassing\n- The change to avoid this, if `allow`ing lints later was desired in a particular codebase, is a simple update to use `deny` instead\n\nThe outcome was to **stay with the behaviour as implemented in 1.50** as by-design, and not attempt to make-and-backport fixes to change the semantics involved.  To make sure we have consensus across more than just the subset that was in the meeting,\n\n@rfcbot fcp close\n\n---\n\nFor extra clarity, this FCP is about this regression issue only, not a statement that everything is perfect about these scenarios.  There were a variety of conversations about potential tweaks that might be interesting, from never triggered stylistic lints in derive-generated code, to finding a way to report stylistic lints in the definitions of macros, to full lint hygiene.  But those are future possibilities that should be discussed and tracked elsewhere, not considered as part of this 1.50.0-milestone issue."
+    },
+    {
+      "id": 763096231,
+      "author": "rfcbot",
+      "created_at": "2021-01-19T20:05:46Z",
+      "updated_at": "2021-01-26T18:21:21Z",
+      "body": "Team member @scottmcm has proposed to close this. The next step is review by the rest of the tagged team members:\n\n* [ ] @cramertj\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 767735035,
+      "author": "nikomatsakis",
+      "created_at": "2021-01-26T18:21:18Z",
+      "updated_at": "2021-01-26T18:21:18Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 767735082,
+      "author": "rfcbot",
+      "created_at": "2021-01-26T18:21:23Z",
+      "updated_at": "2021-01-26T18:21:23Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/80988#issuecomment-763096231). :bell:"
+    },
+    {
+      "id": 767760255,
+      "author": "scottmcm",
+      "created_at": "2021-01-26T19:03:53Z",
+      "updated_at": "2021-01-26T19:03:53Z",
+      "body": "@rfcbot cancel\n\nWe discussed this in the meeting today, and decided that forcing this to break immediately is too strong.  @pnkfelix is going to be filing a backportable PR to make at least `forbid(warnings)` a future-incompatibility thing, so it'll complain on 1.50 but not immediately require code changes on the update.  (But likely will require code changes at some point in the future.)"
+    },
+    {
+      "id": 767760268,
+      "author": "rfcbot",
+      "created_at": "2021-01-26T19:03:54Z",
+      "updated_at": "2021-01-26T19:03:54Z",
+      "body": "@scottmcm proposal cancelled."
+    }
+  ]
+}

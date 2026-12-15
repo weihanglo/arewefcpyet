@@ -1,0 +1,62 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 17329,
+  "title": "fix(git)!: Default to net.git-fetch-with-cli if git is present",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "epage",
+  "created_at": "2026-08-06T22:15:53Z",
+  "closed_at": "2026-10-03T15:02:03Z",
+  "labels": [
+    "A-documenting-cargo-itself",
+    "A-git",
+    "T-cargo",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 5531132234,
+      "author": "weihanglo",
+      "created_at": "2026-09-03T19:39:24Z",
+      "updated_at": "2026-09-03T20:01:23Z",
+      "body": "@rfcbot fcp merge\n\nThis proposes changing Cargo default backend for network Git fetches.\n\nBefore this\n\n* When `net.git-fetch-with-cli` is unset, Cargo uses the builtin backend (libgit2 as of 1.100-nightly)\n* `net.git-fetch-with-cli=true` to opt-in Git CLI for fetches.\n\nAfter this\n\n* When `net.git-fetch-with-cli` is unset, Cargo uses Git CLI by default, and falls back to the builtin backend if the Git CLI is not present.\n* `net.git-fetch-with-cli=false` to switch back to the builtin backend.\n\nThis affects both fetching git dependencies and Git registry index, and only network fetching. Repo checkout is still run on libgit2.\n\n### Benefits\n\n* Address long-standing fetch issue like proxies or SSH authentication that libgit2 doesn't support well. \n* Git CLI is performant, and doesn't need to pay for startup loading cost if not used (this was already partially addressed outside this switch)\n* Reduce the support burden on chasing extra Git configuration supports in upstream libgit2\n* Git CLI is the reference implementation and used by most Git users\n* See https://github.com/rust-lang/cargo/issues/17227 for more\n* Eventually like the PR description has said, we may be able to remove away libgit2 C dep from Cargo.\n\n\n### Downsides\n\n* Cargo now relies on external tools, and fetches behavior may vary on different systems, user configs, and `PATH` env vars\n  * The expectation is that most dev machines has Git installed, and we also added Git CLI version detection. We can also unset more user configs that may impact on fetch behavior.\n* Due to the lack of programmable output, Git CLI diagnostics slightly regresses, and could be more verbose when `--verbose` flag is present.\n* With Git CLI, git fetches now doesn't retry for non HTTP 429 transient errors. Previously libgit2 retries 3 times for both network and spurious errors.\n"
+    },
+    {
+      "id": 5531132786,
+      "author": "rust-rfcbot",
+      "created_at": "2026-09-03T19:39:27Z",
+      "updated_at": "2026-09-21T15:18:57Z",
+      "body": "@weihanglo has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @0xPoe\n* [x] @Eh2406\n* [ ] @Muscraft\n* [x] @arlosi\n* [x] @epage\n* [ ] @joshtriplett\n* [x] @ranger-ross\n* [x] @weihanglo\n\nConcerns:\n\n* ~~config-value-boolean-or-enum~~ resolved by https://github.com/rust-lang/cargo/pull/17329#issuecomment-5627178850\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 5625533046,
+      "author": "weihanglo",
+      "created_at": "2026-09-10T21:14:41Z",
+      "updated_at": "2026-09-10T21:14:41Z",
+      "body": "@rfcbot concern config-value-boolean-or-enum\n\nSee https://github.com/rust-lang/cargo/pull/17329#discussion_r3983548639"
+    },
+    {
+      "id": 5627178850,
+      "author": "weihanglo",
+      "created_at": "2026-09-11T00:00:54Z",
+      "updated_at": "2026-09-11T00:00:54Z",
+      "body": "@rfcbot resolve config-value-boolean-or-enum"
+    },
+    {
+      "id": 5762910009,
+      "author": "rust-rfcbot",
+      "created_at": "2026-09-21T15:19:37Z",
+      "updated_at": "2026-09-21T15:19:37Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/cargo/pull/17329#issuecomment-5531132786). :bell:"
+    },
+    {
+      "id": 5934487890,
+      "author": "rust-rfcbot",
+      "created_at": "2026-10-01T15:20:13Z",
+      "updated_at": "2026-10-01T15:20:13Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/cargo/pull/17329#issuecomment-5531132786), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

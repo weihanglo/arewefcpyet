@@ -1,0 +1,46 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 140567,
+  "title": "Implement operations for Wrapping<T> where Rhs = T",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "Kriskras99",
+  "created_at": "2025-05-01T20:48:26Z",
+  "closed_at": "2025-06-08T14:16:40Z",
+  "labels": [
+    "S-waiting-on-review",
+    "T-libs-api",
+    "disposition-close",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 2908108290,
+      "author": "dtolnay",
+      "created_at": "2025-05-25T21:53:02Z",
+      "updated_at": "2025-05-25T21:53:02Z",
+      "body": "Thanks for the PR!\n\nThis comment explains why these impls were initially not provided: https://github.com/rust-lang/rust/pull/93208#issuecomment-1019310634.\n\nI think the rationale still holds, but I don't have a strong opinion either way. Adding the set of impls in this PR would make things slightly worse for some users and slightly better for some users.\n\n@rfcbot fcp close"
+    },
+    {
+      "id": 2908108322,
+      "author": "rfcbot",
+      "created_at": "2025-05-25T21:53:03Z",
+      "updated_at": "2025-05-29T12:23:11Z",
+      "body": "Team member @dtolnay has proposed to close this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [x] @m-ou-se\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2919238398,
+      "author": "rfcbot",
+      "created_at": "2025-05-29T12:23:45Z",
+      "updated_at": "2025-05-29T12:23:45Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/140567#issuecomment-2908108322). :bell:"
+    },
+    {
+      "id": 2954030827,
+      "author": "rfcbot",
+      "created_at": "2025-06-08T12:28:16Z",
+      "updated_at": "2025-06-08T12:28:16Z",
+      "body": "The final comment period, with a disposition to **close**, as per the [review above](https://github.com/rust-lang/rust/pull/140567#issuecomment-2908108322), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 167397,
+  "title": "JoinHandle: mention that is_finished does not account for TLS destructors",
+  "kind": "pull_request",
+  "state": "open",
+  "author": "RalfJung",
+  "created_at": "2026-12-10T17:19:22Z",
+  "closed_at": null,
+  "labels": [
+    "A-thread",
+    "I-libs-nominated",
+    "S-waiting-on-review",
+    "T-libs",
+    "disposition-merge",
+    "final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 7598305980,
+      "author": "maxdexh",
+      "created_at": "2026-12-10T19:45:18Z",
+      "updated_at": "2026-12-10T19:57:15Z",
+      "body": "I've created an issue about this in #167407. TL;DR, the documented behavior of [`is_finished`](https://doc.rust-lang.org/std/thread/struct.JoinHandle.html#method.is_finished) is wrong:\n> This might return true for a brief moment after the thread’s main function has returned, but before the thread itself has stopped running. However, once this returns true, [join](https://doc.rust-lang.org/std/thread/struct.JoinHandle.html#method.join) can be expected to return quickly, without blocking for any significant amount of time.\n\nbecause TLS destructors can take an arbitrary amount of time on `join`, after `is_finished` has already returned `true`. \n\nIt is unlikely that we can fix this on all platforms (though I think we should try wherever we can), so it seems like the best course of action for now is to weaken the guarantee to match reality, which is what this PR does. Since this means changing the contract of a stable function, it should go through FCP.\n\n@rfcbot fcp merge libs"
+    },
+    {
+      "id": 7598307693,
+      "author": "rust-rfcbot",
+      "created_at": "2026-12-10T19:45:22Z",
+      "updated_at": "2026-12-12T13:22:25Z",
+      "body": "@maxdexh has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @ChrisDenton\n* [x] @Mark-Simulacrum\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [x] @nia-e\n* [x] @the8472\n* [ ] @thomcc\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/libs-ping: FCP proposed for libs, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 7652627166,
+      "author": "rust-rfcbot",
+      "created_at": "2026-12-12T13:43:01Z",
+      "updated_at": "2026-12-12T13:43:01Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/167397#issuecomment-7598307693). :bell:"
+    }
+  ]
+}

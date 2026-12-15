@@ -1,0 +1,52 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 86369,
+  "title": "Tracking Issue for `io::Cursor::{split, split_mut}`",
+  "kind": "issue",
+  "state": "open",
+  "author": "soerenmeier",
+  "created_at": "2021-06-16T15:20:28Z",
+  "closed_at": null,
+  "labels": [
+    "A-io",
+    "C-tracking-issue",
+    "T-libs"
+  ],
+  "comments": [
+    {
+      "id": 934899651,
+      "author": "yaahc",
+      "created_at": "2021-10-05T21:52:03Z",
+      "updated_at": "2021-10-05T21:52:03Z",
+      "body": "sure.\n\n@rfcbot merge"
+    },
+    {
+      "id": 934899667,
+      "author": "rfcbot",
+      "created_at": "2021-10-05T21:52:04Z",
+      "updated_at": "2021-11-17T21:48:24Z",
+      "body": "Team member @yaahc has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @BurntSushi\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [ ] @m-ou-se\n* [x] @yaahc\n\nConcerns:\n\n* is_empty (https://github.com/rust-lang/rust/issues/86369#issuecomment-953092148)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 953092148,
+      "author": "m-ou-se",
+      "created_at": "2021-10-27T16:23:17Z",
+      "updated_at": "2021-10-27T16:23:17Z",
+      "body": "@rfcbot concern is_empty\n\nAs pointed out above, the meaning of `is_empty` can be confusing:\n\n```rust\n#![feature(cursor_remaining)]\n\nuse std::io::Write;\n\nfn main() {\n    let mut buf = [0u8; 10];\n    let mut cursor = std::io::Cursor::new(&mut buf[..]);\n    dbg!(cursor.is_empty()); // false\n    cursor.write_all(b\"1234567\").unwrap();\n    dbg!(cursor.is_empty()); // false\n    cursor.write_all(b\"890\").unwrap();\n    dbg!(cursor.is_empty()); // true\n}\n```\n\nHere, `is_empty` returns `false` when nothing is written yet, and `true` when the buffer is completely full."
+    },
+    {
+      "id": 1011125962,
+      "author": "m-ou-se",
+      "created_at": "2022-01-12T14:53:12Z",
+      "updated_at": "2022-01-12T14:53:12Z",
+      "body": "It doesn't look like this will go through in its current form, so I'm cancelling the proposed FCP.\n\n@rfcbot cancel\n\n@jkugelman Yeah, something like that. Or `before_cursor`, `after_cursor` and `split_at_cursor` or something in that direction. As long as it makes sense from both a Read and Write perspective (+Seek)."
+    },
+    {
+      "id": 1011125976,
+      "author": "rfcbot",
+      "created_at": "2022-01-12T14:53:13Z",
+      "updated_at": "2022-01-12T14:53:13Z",
+      "body": "@m-ou-se proposal cancelled."
+    }
+  ]
+}

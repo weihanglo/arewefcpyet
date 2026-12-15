@@ -1,0 +1,83 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 115476,
+  "title": "document ABI compatibility",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "RalfJung",
+  "created_at": "2023-09-02T10:57:01Z",
+  "closed_at": "2023-11-17T10:15:41Z",
+  "labels": [
+    "A-option-result",
+    "S-waiting-on-bors",
+    "T-lang",
+    "T-opsem",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1707138705,
+      "author": "pnkfelix",
+      "created_at": "2023-09-05T18:39:58Z",
+      "updated_at": "2023-09-05T18:39:58Z",
+      "body": "The T-lang design team discussed this PR briefly in triage meeting.\n\nWe agreed with @RalfJung that this is something that needs documentation, and it appears that this text is not adding anything new, but rather documenting the existing rules as they are understood. Therefore, we are happy to go ahead with a T-lang FCP.\n\nIn addition, however, we thought that this seemed like it may overlap with the expertise of T-opsem, and therefore in addition to the T-lang FCP, we also are nominating this for T-opsem to look at to ensure that they have a chance to sign off on the text as written here.\n\n@rfcbot fcp merge \n\n"
+    },
+    {
+      "id": 1707138758,
+      "author": "rfcbot",
+      "created_at": "2023-09-05T18:40:01Z",
+      "updated_at": "2023-10-11T00:06:56Z",
+      "body": "Team member @pnkfelix has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n* [x] @tmandry\n\nConcerns:\n\n* ~~make-sure-t-opsem-has-chance-to-look-at-this-before-merging-it~~ resolved by https://github.com/rust-lang/rust/pull/115476#issuecomment-1755986052\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1707146613,
+      "author": "pnkfelix",
+      "created_at": "2023-09-05T18:46:42Z",
+      "updated_at": "2023-09-05T18:46:42Z",
+      "body": "@rfcbot concern make-sure-t-opsem-has-chance-to-look-at-this-before-merging-it\n\nAs noted above:\n\n> In addition, however, we thought that this seemed like it may overlap with the expertise of T-opsem, and therefore in addition to the T-lang FCP, we also are nominating this for T-opsem to look at to ensure that they have a chance to sign off on the text as written here."
+    },
+    {
+      "id": 1708851043,
+      "author": "nikomatsakis",
+      "created_at": "2023-09-06T18:01:17Z",
+      "updated_at": "2023-09-06T18:01:17Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 1730299345,
+      "author": "RalfJung",
+      "created_at": "2023-09-21T21:03:23Z",
+      "updated_at": "2023-09-21T21:03:23Z",
+      "body": "> @rfcbot concern make-sure-t-opsem-has-chance-to-look-at-this-before-merging-it\n> \n> As noted above:\n> \n> > In addition, however, we thought that this seemed like it may overlap with the expertise of T-opsem, and therefore in addition to the T-lang FCP, we also are nominating this for T-opsem to look at to ensure that they have a chance to sign off on the text as written here.\n\nHow do we want to handle this (currently blocking) concern? Do we need separate t-opsem FCP somewhere? We had both @chorman0773 and @digama0 post reviews here so in my view, some of our main experts for this kind of question have had their feedback incorporated. Would be good to get an explicit :+1: from @CAD97 as well.\n\nWe do have one open thread though where I am not entirely sure:\ncalling functions when caller and callee have a mismatch in their `-unwind` (e.g. `C` vs `C-unwind`), discussed [here](https://github.com/rust-lang/rust/pull/115476#discussion_r1323773156). @BatmanAoD seemed fine with this but @CAD97 has some concerns. I guess another option would be to require full ABI string equality for now, and try to weaken this (allow more calls) in the future."
+    },
+    {
+      "id": 1752460662,
+      "author": "RalfJung",
+      "created_at": "2023-10-09T07:17:19Z",
+      "updated_at": "2023-10-09T07:17:55Z",
+      "body": "I think all concerns raised by opsem have been resolved.\n\nI probably cannot do this but let's try...\n@rfcbot resolve make-sure-t-opsem-has-chance-to-look-at-this-before-merging-it\nIf it doesn't work then maybe @pnkfelix or @nikomatsakis can help us out. :)\n\n(The FCP comment sadly got hidden, it is [here](https://github.com/rust-lang/rust/pull/115476#issuecomment-1707138758).)"
+    },
+    {
+      "id": 1755986052,
+      "author": "pnkfelix",
+      "created_at": "2023-10-10T18:18:35Z",
+      "updated_at": "2023-10-10T18:18:35Z",
+      "body": "@rfcbot resolve make-sure-t-opsem-has-chance-to-look-at-this-before-merging-it"
+    },
+    {
+      "id": 1755986170,
+      "author": "rfcbot",
+      "created_at": "2023-10-10T18:18:41Z",
+      "updated_at": "2023-10-10T18:18:41Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/115476#issuecomment-1707138758). :bell:"
+    },
+    {
+      "id": 1773200208,
+      "author": "rfcbot",
+      "created_at": "2023-10-20T18:24:28Z",
+      "updated_at": "2023-10-20T18:24:28Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/115476#issuecomment-1707138758), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

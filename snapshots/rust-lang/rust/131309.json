@@ -1,0 +1,47 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 131309,
+  "title": "Warn about C-style octal literals",
+  "kind": "pull_request",
+  "state": "open",
+  "author": "GrigorenkoPV",
+  "created_at": "2024-10-05T22:37:55Z",
+  "closed_at": null,
+  "labels": [
+    "I-lang-radar",
+    "S-waiting-on-t-lang",
+    "T-lang",
+    "disposition-merge",
+    "proposed-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 2585706488,
+      "author": "joshtriplett",
+      "created_at": "2025-01-12T12:04:59Z",
+      "updated_at": "2025-01-12T12:04:59Z",
+      "body": "Starting a lang FCP for this.\n\n@rfcbot merge"
+    },
+    {
+      "id": 2585706492,
+      "author": "rfcbot",
+      "created_at": "2025-01-12T12:05:01Z",
+      "updated_at": "2026-06-07T15:05:34Z",
+      "body": "@joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @scottmcm\n* [ ] @tmandry\n* [ ] @traviscross\n\nConcerns:\n\n* allow-by-default (https://github.com/rust-lang/rust/pull/131309#issuecomment-2592241917)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2592241041,
+      "author": "nikomatsakis",
+      "created_at": "2025-01-15T10:21:25Z",
+      "updated_at": "2025-01-15T10:21:25Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 2592241917,
+      "author": "nikomatsakis",
+      "created_at": "2025-01-15T10:21:48Z",
+      "updated_at": "2025-01-15T10:22:35Z",
+      "body": "@rfcbot concern allow-by-default\n\nPer @joshtriplett's comment, the FCP has changed to allow-by-default, but the OP on the PR (and afaik the impl) is still warn-by-default. Filing this concern until those are updated."
+    }
+  ]
+}

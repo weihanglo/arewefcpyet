@@ -1,0 +1,89 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 117673,
+  "title": "Stabilize THIR unsafeck",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "matthewjasper",
+  "created_at": "2023-11-07T15:23:29Z",
+  "closed_at": "2024-01-05T14:31:43Z",
+  "labels": [
+    "-Zthir-unsafeck",
+    "A-testsuite",
+    "S-waiting-on-bors",
+    "T-bootstrap",
+    "T-compiler",
+    "T-lang",
+    "T-opsem",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "perf-regression",
+    "perf-regression-triaged"
+  ],
+  "comments": [
+    {
+      "id": 1843232249,
+      "author": "pnkfelix",
+      "created_at": "2023-12-06T16:21:41Z",
+      "updated_at": "2023-12-06T16:21:41Z",
+      "body": "We discussed this in the T-Lang triage meeting today.\n\nThe team members present were are all on board for stabilizing THIR unsafeck, including the semantic changes described by @matthewjasper in their [comment above](https://github.com/rust-lang/rust/pull/117673#issuecomment-1812659390).\n\nWe are assuming that this PR will be updated in the manner described such that it focuses solely on stabilizing THIR unsafeck, and will not include the changes to MIR construction. (We also expect that the removal of MIR unsafeck will be delayed for a later PR, e.g. so that we can trivially flip back to MIR unsafeck during the beta evaluation in case some problem is found with THIR unsafeck during that time.)\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 1843232318,
+      "author": "rfcbot",
+      "created_at": "2023-12-06T16:21:44Z",
+      "updated_at": "2023-12-06T16:22:55Z",
+      "body": "(accident follows)\n\n<details>\n\nTeam member @pnkfelix has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Aaron1011\n* [ ] @CAD97\n* [ ] @JakobDegen\n* [ ] @RalfJung\n* [ ] @cjgillot\n* [ ] @compiler-errors\n* [ ] @davidtwco\n* [ ] @digama0\n* [ ] @eddyb\n* [ ] @estebank\n* [ ] @jackh726\n* [ ] @joshtriplett\n* [ ] @lcnr\n* [ ] @matthewjasper\n* [ ] @michaelwoerister\n* [ ] @nagisa\n* [ ] @nikomatsakis\n* [ ] @oli-obk\n* [ ] @petrochenkov\n* [x] @pnkfelix\n* [ ] @saethlin\n* [ ] @scottmcm\n* [ ] @tmandry\n* [ ] @wesleywiser\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me.\n\n</details>\n\n"
+    },
+    {
+      "id": 1843233266,
+      "author": "pnkfelix",
+      "created_at": "2023-12-06T16:22:19Z",
+      "updated_at": "2023-12-06T16:22:19Z",
+      "body": "omg sorry about that.\n\n@rfcbot fcp cancel"
+    },
+    {
+      "id": 1843233316,
+      "author": "rfcbot",
+      "created_at": "2023-12-06T16:22:21Z",
+      "updated_at": "2023-12-06T16:22:21Z",
+      "body": "@pnkfelix proposal cancelled."
+    },
+    {
+      "id": 1843236675,
+      "author": "pnkfelix",
+      "created_at": "2023-12-06T16:24:24Z",
+      "updated_at": "2023-12-06T16:24:24Z",
+      "body": "We discussed this in the T-Lang triage meeting today.\n\nThe team members present were are all on board for stabilizing THIR unsafeck, including the semantic changes described by @matthewjasper in their [comment above](https://github.com/rust-lang/rust/pull/117673#issuecomment-1812659390).\n\nWe are assuming that this PR will be updated in the manner described such that it focuses solely on stabilizing THIR unsafeck, and will not include the changes to MIR construction. (We also expect that the removal of MIR unsafeck will be delayed for a later PR, e.g. so that we can trivially flip back to MIR unsafeck during the beta evaluation in case some problem is found with THIR unsafeck during that time.)\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 1843236728,
+      "author": "rfcbot",
+      "created_at": "2023-12-06T16:24:26Z",
+      "updated_at": "2023-12-06T17:23:11Z",
+      "body": "Team member @pnkfelix has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @joshtriplett\n* [ ] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n* [x] @tmandry\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1843335241,
+      "author": "scottmcm",
+      "created_at": "2023-12-06T17:23:06Z",
+      "updated_at": "2023-12-06T17:23:06Z",
+      "body": "Very excited to have unsafeck be lexical!\n@rfcbot reviewed\n\n(Signing-off under the constraint that, as felix said, this doesn't change MIR building.)"
+    },
+    {
+      "id": 1843335436,
+      "author": "rfcbot",
+      "created_at": "2023-12-06T17:23:14Z",
+      "updated_at": "2023-12-06T17:23:14Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/117673#issuecomment-1843236728). :bell:"
+    },
+    {
+      "id": 1858878134,
+      "author": "rfcbot",
+      "created_at": "2023-12-16T17:33:08Z",
+      "updated_at": "2023-12-16T17:33:08Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/117673#issuecomment-1843236728), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

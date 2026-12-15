@@ -1,0 +1,54 @@
+{
+  "repo": "rust-lang/compiler-team",
+  "number": 1022,
+  "title": "Promote riscv64a23-unknown-linux-gnu to Tier 2 with host tools",
+  "kind": "issue",
+  "state": "closed",
+  "author": "ZhongyaoChen",
+  "created_at": "2026-07-23T06:48:26Z",
+  "closed_at": "2026-08-19T04:36:12Z",
+  "labels": [
+    "S-waiting-on-review",
+    "T-compiler",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "major-change"
+  ],
+  "comments": [
+    {
+      "id": 5082632057,
+      "author": "jieyouxu",
+      "created_at": "2026-07-26T07:59:39Z",
+      "updated_at": "2026-07-26T07:59:39Z",
+      "body": "The Ubuntu 26.04 LTS https://documentation.ubuntu.com/release-notes/26.04/summary-for-lts-users/#new-risc-v-requirements\n\n> The RISC-V version of Ubuntu 26.04 LTS only supports hardware that implements the RVA23S64 ISA profile. You can’t run Ubuntu 26.04 LTS on systems that don’t satisfy this requirement. Ubuntu 24.04 LTS continues to support boards with the earlier RVA20 processor cores.\n> \n> As of April 2026, no RVA23S64 hardware is available yet. The only supported RISC-V platform is the QEMU virtualization with the -cpu rva23s64 CPU profile.\n\nIt does look like there's at least [*a* commercial board available, the SpacemiT K3](https://www.theregister.com/systems/2026/06/10/spacemit-shows-off-usably-quick-risc-v-mini-desktop/5252935) (as mentioned), which is strictly more convincing than zero commercial hardware available.\n\nRe. justification, see also https://github.com/rust-lang/compiler-team/issues/910#issuecomment-3400365237.\n\nInfra wise, the usual CI time impact can be assessed per usual.\n\n@rust-rfcbot fcp merge"
+    },
+    {
+      "id": 5082632158,
+      "author": "rust-rfcbot",
+      "created_at": "2026-07-26T07:59:41Z",
+      "updated_at": "2026-08-09T03:49:44Z",
+      "body": "@jieyouxu has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Mark-Simulacrum\n* [x] @TaKO8Ki\n* [x] @davidtwco\n* [x] @estebank\n* [ ] @jdonszelmann\n* [x] @jieyouxu\n* [x] @nnethercote\n* [x] @oli-obk\n* [x] @petrochenkov\n* [x] @spastorino\n* [ ] @wesleywiser\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 5092013945,
+      "author": "petrochenkov",
+      "created_at": "2026-07-27T13:35:34Z",
+      "updated_at": "2026-07-27T13:35:34Z",
+      "body": "https://github.com/rust-lang/compiler-team/issues/910#issuecomment-3333659484\n@rfcbot reviewed"
+    },
+    {
+      "id": 5229640716,
+      "author": "rust-rfcbot",
+      "created_at": "2026-08-09T03:50:25Z",
+      "updated_at": "2026-08-09T03:50:25Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/compiler-team/issues/1022#issuecomment-5082632158). :bell:"
+    },
+    {
+      "id": 5337304891,
+      "author": "rust-rfcbot",
+      "created_at": "2026-08-19T03:52:07Z",
+      "updated_at": "2026-08-19T03:52:07Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/compiler-team/issues/1022#issuecomment-5082632158), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

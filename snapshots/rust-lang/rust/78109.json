@@ -1,0 +1,42 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 78109,
+  "title": "Check for exhaustion in RangeInclusive::contains and slicing",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "cuviper",
+  "created_at": "2020-10-19T17:05:42Z",
+  "closed_at": "2020-10-24T18:21:48Z",
+  "labels": [
+    "A-iterators",
+    "A-slice-vec",
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 713155902,
+      "author": "dtolnay",
+      "created_at": "2020-10-20T21:40:33Z",
+      "updated_at": "2020-10-20T21:40:33Z",
+      "body": "@rust-lang/libs: this PR changes the implementation of RangeBounds for RangeInclusive in such a way that the following assertions succeed. Previously `range.contains(end)` continued returning true even after `range.is_empty()` was true.\n\n```rust\nfn main() {\n    let mut range = 0..=0;\n    assert!(!range.is_empty());\n    assert!(range.contains(&0));\n\n    range.next();\n    assert!(range.is_empty());\n    assert!(!range.contains(&0));\n}\n```\n\nAnother example of the behavior change:\n\n```rust\nfn main() {\n    let array = ['w', 'x', 'y', 'z'];\n    let mut range = 0..=3;\n    while let Some(i) = range.next() {\n        println!(\n            \"after i={}, the remaining elements are {:?}\",\n            i, &array[range.clone()],\n        );\n    }\n}\n```\n\nOld behavior:\n\n<pre>\nafter i=0, the remaining elements are ['x', 'y', 'z']\nafter i=1, the remaining elements are ['y', 'z']\nafter i=2, the remaining elements are ['z']\n<b>after i=3, the remaining elements are ['z']</b>\n</pre>\n\nNew behavior:\n\n<pre>\nafter i=0, the remaining elements are ['x', 'y', 'z']\nafter i=1, the remaining elements are ['y', 'z']\nafter i=2, the remaining elements are ['z']\n<b>after i=3, the remaining elements are []</b>\n</pre>\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 713155909,
+      "author": "rfcbot",
+      "created_at": "2020-10-20T21:40:34Z",
+      "updated_at": "2020-10-23T03:33:49Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Amanieu\n* [x] @BurntSushi\n* [x] @KodrAus\n* [x] @dtolnay\n* [x] @sfackler\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 714887968,
+      "author": "rfcbot",
+      "created_at": "2020-10-23T03:36:14Z",
+      "updated_at": "2020-10-23T03:36:14Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/78109#issuecomment-713155909). :bell:"
+    }
+  ]
+}

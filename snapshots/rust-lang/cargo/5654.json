@@ -1,0 +1,39 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 5654,
+  "title": "Publish lockfile for binary crates",
+  "kind": "issue",
+  "state": "closed",
+  "author": "matklad",
+  "created_at": "2018-06-26T15:20:11Z",
+  "closed_at": "2019-06-11T14:33:09Z",
+  "labels": [
+    "C-tracking-issue",
+    "T-cargo",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 497863987,
+      "author": "ehuss",
+      "created_at": "2019-05-31T21:20:59Z",
+      "updated_at": "2019-05-31T21:20:59Z",
+      "body": "This is a proposal to stabilize the publish-lockfile feature (in a limited sense).\n\n@rfcbot fcp merge\n\nStabilization Target: 1.37 — Release date August 15th 2019\n\n## What is being stabilized\n\nCargo will be changed to always include `Cargo.lock` in the `.crate` file if the package has binaries or examples.\n\nThis has no immediate impact on users. `cargo install` ignores the lock file by default. A user must use `cargo install --locked` to use the packaged lock file.\n\nNOTE: The `publish-lockfile` key in `Cargo.toml` is specifically **not** being stabilized, and will be removed at some date in the future if we decide it is ultimately not useful. At this time there does not seem to be compelling use cases to forcefully prevent `Cargo.lock` from being included.\n\nStabilization will also include documentation updates to make note of this change, and calling out the use of `cargo install --locked`.\n\nThe primary motivation for this feature is to allow `cargo install` to use the same set of dependencies that was tested when the crate is published. This can be useful for automated environments to always install the same thing. It is also useful when a semver-incompatible change is accidentally published, providing a way for users to fall back to a compatible set.\n\n### More details\n\n- `Cargo.lock` is regenerated when the `.crate` file is created, guided by any existing `Cargo.lock`. The general consequence is that the `Cargo.lock` may be different from the one in the current workspace. The published version will not include unrelated workspace members or `[patch]` entries, and some things like `path` dependencies may resolve differently.\n- Warnings have [previously](https://github.com/rust-lang/cargo/pull/6840) been added for:\n    - Creating a `.crate` file with yanked dependencies.\n    - `cargo install --locked` where an entry in the `Cargo.lock` is yanked.\n"
+    },
+    {
+      "id": 497863990,
+      "author": "rfcbot",
+      "created_at": "2019-05-31T21:21:00Z",
+      "updated_at": "2019-06-05T19:41:59Z",
+      "body": "Team member @ehuss has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Eh2406\n* [x] @alexcrichton\n* [x] @ehuss\n* [ ] @joshtriplett\n* [x] @nrc\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 499228120,
+      "author": "rfcbot",
+      "created_at": "2019-06-05T19:46:12Z",
+      "updated_at": "2019-06-05T19:46:12Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/cargo/issues/5654#issuecomment-497863990). :bell:"
+    }
+  ]
+}

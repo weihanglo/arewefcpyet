@@ -1,0 +1,50 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 84083,
+  "title": "Clarify the guarantees that ThreadId does and doesn't make.",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "ltratt",
+  "created_at": "2021-04-11T08:47:06Z",
+  "closed_at": "2022-01-02T03:21:36Z",
+  "labels": [
+    "A-docs",
+    "A-thread",
+    "I-needs-decision",
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "needs-fcp"
+  ],
+  "comments": [
+    {
+      "id": 999846713,
+      "author": "joshtriplett",
+      "created_at": "2021-12-22T20:27:58Z",
+      "updated_at": "2021-12-22T20:27:58Z",
+      "body": "We discussed this again in today's @rust-lang/libs-api meeting. I decided to withdraw my objection, since you can only get the ID for a random non-Rust thread via `thread::current`, and we already have things like thread *names* that require thread-local storage (at least for lazy initialization).\n\n@rfcbot merge"
+    },
+    {
+      "id": 999846749,
+      "author": "rfcbot",
+      "created_at": "2021-12-22T20:27:59Z",
+      "updated_at": "2022-01-03T13:41:20Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [x] @m-ou-se\n* [x] @yaahc\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 999881995,
+      "author": "rfcbot",
+      "created_at": "2021-12-22T21:10:40Z",
+      "updated_at": "2021-12-22T21:10:40Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/84083#issuecomment-999846749). :bell:"
+    },
+    {
+      "id": 1003619522,
+      "author": "rfcbot",
+      "created_at": "2022-01-01T21:11:27Z",
+      "updated_at": "2022-01-01T21:11:27Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/84083#issuecomment-999846749), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

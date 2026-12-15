@@ -1,0 +1,60 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 1636,
+  "title": "RFC: Require documentation for all new features.",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "chriskrycho",
+  "created_at": "2016-06-04T02:36:04Z",
+  "closed_at": "2016-12-02T23:38:50Z",
+  "labels": [
+    "A-governance",
+    "A-meta",
+    "T-core",
+    "final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 246524506,
+      "author": "aturon",
+      "created_at": "2016-09-12T23:11:02Z",
+      "updated_at": "2016-09-12T23:11:02Z",
+      "body": "Sorry, this got lost in the RustConf shuffle. Let's try out the fancy new RFC bot!\n\n@rfcbot fcp merge\n"
+    },
+    {
+      "id": 246524645,
+      "author": "rfcbot",
+      "created_at": "2016-09-12T23:11:50Z",
+      "updated_at": "2016-09-12T23:11:50Z",
+      "body": "FCP proposed with disposition to merge. Review requested from:\n\nNo concerns currently listed.\n"
+    },
+    {
+      "id": 247046941,
+      "author": "aturon",
+      "created_at": "2016-09-14T15:14:22Z",
+      "updated_at": "2016-09-14T15:14:22Z",
+      "body": "Let's try it again!\n\n@rfcbot: fcp merge\n"
+    },
+    {
+      "id": 247046954,
+      "author": "rfcbot",
+      "created_at": "2016-09-14T15:14:24Z",
+      "updated_at": "2016-11-20T23:24:15Z",
+      "body": "Team member @aturon has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @alexcrichton\n* [x] @aturon\n* [x] @brson\n* [x] @erickt\n* [x] @nikomatsakis\n* [x] @pcwalton\n* [x] @steveklabnik\n* [x] @wycats\n\nConcerns:\n\n* The state of the books (https://github.com/rust-lang/rfcs/issues/1636#issuecomment-247080984)\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/dikaiosune/rust-dashboard/blob/master/RFCBOT.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 247080984,
+      "author": "aturon",
+      "created_at": "2016-09-14T16:57:24Z",
+      "updated_at": "2016-09-14T16:57:24Z",
+      "body": "@rfcbot concern The state of the books\n\nI'm a little worried about a couple aspects of the detailed design for lang features:\n- It cements _three_ separate books as requirements for documentation, which feels like a very ambitious starting point. I hadn't quite realized that Rust by Example had reached this stature -- though, it's also of the three the easiest to update, I suspect.\n- Both the main book and the reference are in problematic shape. For the book, we're in the middle of a re-write, and I'm not sure how this RFC should interact with that. For the reference, as the RFC itself mentions, things are already quite out of date. I want to have very concrete plans about how the requirements of this RFC are going to be fulfilled in practice.\n- Of the books mentioned, the main book is the one that gets the most care in terms of having a steady voice, consistent style and approach. The new book, in particular, is being _very_ carefully crafted. I worry that it won't work well to have major contributions not coming from its original authors -- that it will lose its voice and careful construction. The other resources, on the other hand, already have a more \"crowd-sourced\" flavor.\n\nI'm not _so_ worried about the gating pushing back features. Small features are quick to document. Large features require a long stabilization period anyway -- this RFC just ensures that we work out the logistics to document them prior to stabilization. In other words, I think the basic idea is sound, I just want to get greater clarity on the precise mechanics given the current state of play. And @steveklabnik, I'm particularly interested to hear your take on the \"voice\" of the book and related issues.\n"
+    },
+    {
+      "id": 247156400,
+      "author": "brson",
+      "created_at": "2016-09-14T21:15:06Z",
+      "updated_at": "2016-09-14T21:30:16Z",
+      "body": "Let's see how this works...\n\n@rfcbot concern Unrelated changes to documentation infrastructure.\n\nBoth \"add an 'edit' link to the documentation pages\" and \"visually distinguish nightly vs. stable build docs\" seem like wishlist items unrelated to the thrust of the RFC. The RFC says we \"might\" do these things. I suggest removing them.\n\nThere's a whole section \"add an 'edit' link\". This section instead of saying \"might\" says \"should\". Again, I think this is simply a feature request and largely unrelated to this RFC. Likewise the \"support with infrastructure change\" and \"visually distinguish nightly\" sections.\n\n@rfcbot concern Unclear language about change reviews\n\n\"Changes will now be reviewed for changes to the documentation prior to being merged\". This is an awkward sentence and unclear. Of course \"changes\" are reviewed for \"changes\". Probably this should be something like \"prior to approving pull requests that stabilize features reviewers must verify that the feature is properly documented in the following places\".\n\n@rfcbot concern Write a blog post\n\nThis RFC demands that a blog post be written about the RFC: \"Write a blog post discussing the new process should be written discussing why we are making this change to the process, and especially explaining both the current problems and the benefits of making the change\". Seems nice, but I wouldn't require it as criteria for accepting the RFC.\n\n@rfcbot concern Strikeouts in \"how do we teach this\" section\n\nThere are two sentences with strikouts. A final RFC doesn't need to show these edits from the in-process RFC.\n\n@rfcbot concern Incorrect mentions of core team\n\nThere are many references to \"the core team\" in this document that are overly precise, referring to functions that are performed by more than the core team. In many cases \"the Rust team\" would be more appropriate.\n- \"When the core team discusses whether to stabilize a feature\". Not the core team's responsibility. Individual subteams.\n- \"From the process and core team side of things\". A few of the bullets here _may_ be the responsibility of the core team, but it's not obvious. Updating the RFC template and description certainly has to be approved by the core team, but others can do it. Writing a blog post about process changes would be best done by the core team. This sentence is kinda casual and could be reworded to avoid the problem.\n- \"Core team members are already very good at this\". Lots of people are involved in the RFC process and good at this.\n- \"under the leadership of the relevant core team representative\". Not particularly relevant to mention the core team here.\n- \"This is also an opportunity to allow/enable non-core-team members ... to contribute\". non-core team members can and do contribute to all aspects of documentation today.\n- \"rather than it falling entirely on the shoulders of a single core team member\". I think this whole paragraph is superfluous really. It's just saying \"it would be great if other people felt responsible for docs\".\n\nIt's good to not invoke the core team when possible since some people have a strong negative reaction to appeals to authority.\n\n@rfcbot concern Release notes\n\nThis mentions release notes in passing. It would be great if you are not allowed to stabilize a feature without writing a line for the changelog and a section for the long-form release announcement. Doing this after the fact is tedious and results in poor quality.\n\n@rfcbot concern Mandating changes to the book\n\nThis is fairly unclear about the requirements for updating the book. It says \"We will document all language features in the Rust Reference, as well as making some updates to The Rust Programming Language and Rust by Example as necessary\". It's not clear though when updating the book and rbe is \"necessary\".\n\nI'm reluctant to mandate updates to the book. The book is a cohesive work with an editorial vision, and it is not appropriate to cram everything about Rust into it. That is what the reference is for. On the other hand, I don't see much downside to mandating updates to RBE.\n\nNeeds to be clarified what the criteria are for making these decisions.\n\n@rfcbot concern Validation of feature coverage and cross-referencing\n\nBesides suggesting that the reference contain an appendix containing links to uncovered RFCs this doesn't talk much about the mechanics of ensuring feature coverage. If we're going to to put policy in place demanding such coverage then I would like it to be enforced automatically. It's easy to imagine a system that validates that every stable feature (which we track) is mentioned in the reference, and fails the test suite if not. And while we're adding a validator we might as well validate that those features are cross-referenced, in the manual, with their RFC. It may be reasonable to leave this to future work.\n\n@rfcbot concern State of the reference\n\nThe RFC acknowledges that the reference is in a bad state and suggests how we \"might\" fix that while also acknowledging that \"it is probably a necessity\". This section is all \"might\"s and \"could\"s - basically has no effect on the RFC. I'm not sure if it should be removed or strengthened.\n"
+    }
+  ]
+}

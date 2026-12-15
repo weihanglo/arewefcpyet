@@ -1,0 +1,46 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 161785,
+  "title": "[rustdoc]  Correctly handle \"conflict\" between markdown case insensitive link definitions",
+  "kind": "pull_request",
+  "state": "open",
+  "author": "GuillaumeGomez",
+  "created_at": "2026-08-25T21:25:42Z",
+  "closed_at": null,
+  "labels": [
+    "S-waiting-on-t-rustdoc",
+    "T-rustdoc",
+    "disposition-merge",
+    "proposed-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 6770091265,
+      "author": "GuillaumeGomez",
+      "created_at": "2026-11-10T14:34:21Z",
+      "updated_at": "2026-11-10T14:34:21Z",
+      "body": "Let's start the FCP then.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 6770318283,
+      "author": "GuillaumeGomez",
+      "created_at": "2026-11-10T14:43:34Z",
+      "updated_at": "2026-11-10T14:43:34Z",
+      "body": "@rfcbot fcp merge"
+    },
+    {
+      "id": 6770325524,
+      "author": "rust-rfcbot",
+      "created_at": "2026-11-10T14:43:52Z",
+      "updated_at": "2026-11-30T05:23:46Z",
+      "body": "@GuillaumeGomez has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @GuillaumeGomez\n* [x] @Manishearth\n* [x] @Urgau\n* [x] @camelid\n* [x] @fmease\n* [ ] @lolbinarycat\n* [ ] @notriddle\n* [ ] @yotamofek\n\nConcerns:\n\n* overloads-an-explicit-link (https://github.com/rust-lang/rust/pull/161785#issuecomment-7269626908)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 7269626908,
+      "author": "notriddle",
+      "created_at": "2026-11-30T05:23:43Z",
+      "updated_at": "2026-11-30T05:23:43Z",
+      "body": "@rfcbot concern overloads-an-explicit-link\n\nWhile I agree that there is a problem worth solving here, the solution in this PR can give results that seem blatantly wrong. Here's an example, written as a rustdoc-html test:\n\n```rust\n#![crate_name=\"foo\"]\n\n//! Link to a [third-party file][file] and the standard library [macro named file](file).\n//!\n//! [file]: https://en.wikipedia.org/wiki/File\n\n//@ has 'foo/index.html' '//a[@href=\"https://en.wikipedia.org/wiki/File\"]' 'third-party file'\n//@ has 'foo/index.html' '//a[@href=\"{{channel}}/core/macro.file.html\"]' 'macro named file'\n```\n\nThis passes on the current version of rustdoc. It fails if I run it on the PR's branch.\n\n```text\n7: has check failed\n        `XPATH PATTERN` did not match\n        //@ has 'foo/index.html' '//a[@href=\"https://en.wikipedia.org/wiki/File\"]' 'third-party file'\n\nEncountered 1 errors\n```\n\nThere are two solutions I'm exploring:\n\n- I've opened a PR against pulldown-cmark to [just bite the bullet and add a way to willfully violate commonmark here](https://github.com/pulldown-cmark/pulldown-cmark/pull/1197). That way, we don't have to play games with *partial case-sensitivity.* It's just case-sensitive.\n- We could, alternatively, write a lint that *warns* on links that have mismatched case with their refdef, but not actually change the parser. You can always use `[inline](intra-doc link)` syntax, which doesn't have any special commonmark case folding, to work around this."
+    }
+  ]
+}

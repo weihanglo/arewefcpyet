@@ -1,0 +1,55 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 2886,
+  "title": "Access to traits' associated functions and constants from trait objects",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "kotauskas",
+  "created_at": "2020-03-20T12:39:22Z",
+  "closed_at": "2020-10-24T19:06:32Z",
+  "labels": [
+    "A-trait-object",
+    "A-traits",
+    "T-lang",
+    "closed",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 708598804,
+      "author": "nikomatsakis",
+      "created_at": "2020-10-14T19:00:00Z",
+      "updated_at": "2020-10-14T19:00:00Z",
+      "body": "Hello! In [today's \"Backlog Bonanza\" meeting](https://youtu.be/Ypgix8rEIQI), we discussed this RFC. Our consensus was that while we do feel the pain of having to add methods for access to constants and so forth from `dyn` types, we think that fixing this would be a non-trivial undertaking and that we don't really have the \"time budget\" to do that work properly right now. It's also true that the object safety rules have some known flaws (e.g., rust-lang/rust#57893) and that we are reluctant to make changes to them until we've gotten a better handle on their current state. In short, the time is not ripe to pursue this right now, though it may be something we would want to pursue later.\n\nFor those reasons, I am going to move to close. Thanks to the author for the suggestion.\n\n@rfcbot fcp close\n\n"
+    },
+    {
+      "id": 708598820,
+      "author": "rfcbot",
+      "created_at": "2020-10-14T19:00:02Z",
+      "updated_at": "2020-10-18T02:50:52Z",
+      "body": "Team member @nikomatsakis has proposed to close this. The next step is review by the rest of the tagged team members:\n\n* [x] @cramertj\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 708599218,
+      "author": "nikomatsakis",
+      "created_at": "2020-10-14T19:00:49Z",
+      "updated_at": "2020-10-14T19:00:49Z",
+      "body": "@rfcbot fcp reviewed -- I checked the boxes for those folks who were in the backlog bonanza meeting."
+    },
+    {
+      "id": 708599233,
+      "author": "rfcbot",
+      "created_at": "2020-10-14T19:00:51Z",
+      "updated_at": "2020-10-14T19:00:51Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/2886#issuecomment-708598820). :bell:"
+    },
+    {
+      "id": 716040725,
+      "author": "rfcbot",
+      "created_at": "2020-10-24T19:06:30Z",
+      "updated_at": "2020-10-24T19:06:30Z",
+      "body": "The final comment period, with a disposition to **close**, as per the [review above](https://github.com/rust-lang/rfcs/pull/2886#issuecomment-708598820), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC is now closed."
+    }
+  ]
+}

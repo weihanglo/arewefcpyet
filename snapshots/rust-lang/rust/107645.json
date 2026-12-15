@@ -1,0 +1,124 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 107645,
+  "title": "TAIT defining scope options",
+  "kind": "issue",
+  "state": "closed",
+  "author": "oli-obk",
+  "created_at": "2023-02-03T18:35:06Z",
+  "closed_at": "2025-03-12T06:27:30Z",
+  "labels": [
+    "A-impl-trait",
+    "F-type_alias_impl_trait",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1468727751,
+      "author": "nikomatsakis",
+      "created_at": "2023-03-14T19:48:14Z",
+      "updated_at": "2023-03-14T19:48:44Z",
+      "body": "@rfcbot fcp merge\n\nI propose that we accept https://github.com/rust-lang/rust/pull/107809. It implements a conservative path forward. Basically any function that constraints a TAIT but doesn't list the TAIT in its arguments/return type is a hard error, giving us room to change the behavior in the future.\n\n### Final behavior as I understand it\n\n* A TAIT has a *defining scope* that corresponds to the enclosing module or item.\n* A *defining use* for a TAIT is any item that (a) is within the defining scope and (b) contains a function that lists the TAIT in the argument or return types, either before or after normalization (*see edge case below).\n* Within the defining scope, an item is called *constraining* if it puts constraints on the value of the TAIT. i.e., for the item to type check, the hidden type of the TAIT must have a particular value. This could occur because of a `let` (e.g., `let x: TAIT = 22_u32`), a return (e.g., `return 22_u32` in a function whose return type is `TAIT`), or in other ways.\n* Any *constraining* item within the defining scope that is not a *defining use* is a hard error. This means we can later opt to allow such a use; or to allow it with an annotation of some kind; or to make other such changes.\n* All *defining uses* must fully infer the hidden type of the TAIT and must infer the same type for the TAIT.\n* WIthin the defining scope, TAITs must always be given generic arguments (e.g., `fn foo<T>() -> TAIT<T>` and not `fn foo() -> TAIT<u32>`). This ensures inference is tractable and well-defined.\n\n### Current bugs and limitations (forwards compatible to change)\n\n* Within the defining scope, attempts to check whether `TAIT` implements an auto-trait will yield a cycle error unless the auto-trait is listed in the TAIT's bounds. This is suboptimal, but the ideal fix is unclear.\n* A function that has an argument which is an associated type referencing a TAIT (e.g. `<TAIT as SomeTrait>::SomeItem`) ought to be considered a *defining use*. However, in the compiler today, if that associated type can be normalized, and the normalized form does not reference the TAIT, the function is not. This can only cause more errors.\n"
+    },
+    {
+      "id": 1468728409,
+      "author": "nikomatsakis",
+      "created_at": "2023-03-14T19:48:54Z",
+      "updated_at": "2023-03-14T19:48:54Z",
+      "body": "@rfcbot fcp merge\n\nI propose that we accept https://github.com/rust-lang/rust/pull/107809. It implements a conservative path forward. Basically any function that constraints a TAIT but doesn't list the TAIT in its arguments/return type is a hard error, giving us room to change the behavior in the future.\n\n### Final behavior as I understand it\n\n* A TAIT has a *defining scope* that corresponds to the enclosing module or item.\n* A *defining use* for a TAIT is any item that (a) is within the defining scope and (b) contains a function that lists the TAIT in the argument or return types, either before or after normalization (*see edge case below).\n* Within the defining scope, an item is called *constraining* if it puts constraints on the value of the TAIT. i.e., for the item to type check, the hidden type of the TAIT must have a particular value. This could occur because of a `let` (e.g., `let x: TAIT = 22_u32`), a return (e.g., `return 22_u32` in a function whose return type is `TAIT`), or in other ways.\n* Any *constraining* item within the defining scope that is not a *defining use* is a hard error. This means we can later opt to allow such a use; or to allow it with an annotation of some kind; or to make other such changes.\n* All *defining uses* must fully infer the hidden type of the TAIT and must infer the same type for the TAIT.\n* WIthin the defining scope, TAITs must always be given generic arguments (e.g., `fn foo<T>() -> TAIT<T>` and not `fn foo() -> TAIT<u32>`). This ensures inference is tractable and well-defined.\n\n### Current bugs and limitations (forwards compatible to change)\n\n* Within the defining scope, attempts to check whether `TAIT` implements an auto-trait will yield a cycle error unless the auto-trait is listed in the TAIT's bounds. This is suboptimal, but the ideal fix is unclear.\n* A function that has an argument which is an associated type referencing a TAIT (e.g. `<TAIT as SomeTrait>::SomeItem`) ought to be considered a *defining use*. However, in the compiler today, if that associated type can be normalized, and the normalized form does not reference the TAIT, the function is not. This can only cause more errors.\n\n@rustbot labels -I-lang-nominated"
+    },
+    {
+      "id": 1468728438,
+      "author": "rfcbot",
+      "created_at": "2023-03-14T19:48:55Z",
+      "updated_at": "2023-03-16T02:12:25Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n* [x] @tmandry\n\nConcerns:\n\n* explicit-alternative (https://github.com/rust-lang/rust/issues/107645#issuecomment-1469979788)\n* why-not-just-the-return-type (https://github.com/rust-lang/rust/issues/107645#issuecomment-1468796621)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1468796621,
+      "author": "tmandry",
+      "created_at": "2023-03-14T20:30:32Z",
+      "updated_at": "2023-03-14T20:30:32Z",
+      "body": "@rfcbot concern why-not-just-the-return-type\n\nCan we restrict to only the return type, instead of the return type and arguments? Are there major use cases that wouldn't be satisfied by this?\n\ncc @oli-obk "
+    },
+    {
+      "id": 1469979788,
+      "author": "nikomatsakis",
+      "created_at": "2023-03-15T13:08:28Z",
+      "updated_at": "2023-03-15T13:08:28Z",
+      "body": "@rfcbot concern explicit-alternative\n\nMarking a concern since my preference has shifted to [this alternative](https://github.com/rust-lang/rust/issues/107645#issuecomment-1469972682). =)"
+    },
+    {
+      "id": 1571787849,
+      "author": "nikomatsakis",
+      "created_at": "2023-06-01T10:34:40Z",
+      "updated_at": "2023-06-01T10:36:03Z",
+      "body": "@rfcbot fcp merge\n\nWe held a design meeting yesterday where we reviewed [this document](https://github.com/rust-lang/lang-team/blob/master/design-meeting-minutes/2023-05-31-TAIT-stabilization.md) prepared by @oli-obk and TC (not sure github name) but also with feedback/input from @matklad and others, particularly around IDE requirements.\n\nThe document proposed the following resolution to this issue:\n\n- The hidden type may be constrained only within the scope of the item (e.g. module) in which it was introduced, and within any sub-scopes thereof, except that:\n  - Functions and methods must have the hidden type that they intend to constrain within their signature -- within the type of their return value, within the type of one or more of their arguments, or within a type in a bound.\n  - Nested functions may not constrain a hidden type from an outer scope unless the outer function also includes the hidden type in its signature.\n  - A hidden type is considered to appear within the signature if it appears directly or is reachable via traversing field or other element types or via normalization. \n- The hidden type may be constrained by functions, methods, constants, and statics.\n\nThe doc goes into more detail about the justifications and alternatives.\n\nGiven all this, I propose to merge and accept this proposal."
+    },
+    {
+      "id": 1571789150,
+      "author": "nikomatsakis",
+      "created_at": "2023-06-01T10:35:42Z",
+      "updated_at": "2023-06-01T10:35:42Z",
+      "body": "@rfcbot fcp cancel"
+    },
+    {
+      "id": 1571789172,
+      "author": "rfcbot",
+      "created_at": "2023-06-01T10:35:43Z",
+      "updated_at": "2023-06-01T10:35:43Z",
+      "body": "@nikomatsakis proposal cancelled."
+    },
+    {
+      "id": 1571789814,
+      "author": "nikomatsakis",
+      "created_at": "2023-06-01T10:36:06Z",
+      "updated_at": "2023-06-01T10:36:06Z",
+      "body": "@rfcbot fcp merge\n\nWe held a design meeting yesterday where we reviewed [this document](https://github.com/rust-lang/lang-team/blob/master/design-meeting-minutes/2023-05-31-TAIT-stabilization.md) prepared by @oli-obk and TC (not sure github name) but also with feedback/input from @matklad and others, particularly around IDE requirements.\n\nThe document proposed the following resolution to this issue:\n\n- The hidden type may be constrained only within the scope of the item (e.g. module) in which it was introduced, and within any sub-scopes thereof, except that:\n  - Functions and methods must have the hidden type that they intend to constrain within their signature -- within the type of their return value, within the type of one or more of their arguments, or within a type in a bound.\n  - Nested functions may not constrain a hidden type from an outer scope unless the outer function also includes the hidden type in its signature.\n  - A hidden type is considered to appear within the signature if it appears directly or is reachable via traversing field or other element types or via normalization. \n- The hidden type may be constrained by functions, methods, constants, and statics.\n\nThe doc goes into more detail about the justifications and alternatives.\n\nGiven all this, I propose to merge and accept this proposal."
+    },
+    {
+      "id": 1571789843,
+      "author": "rfcbot",
+      "created_at": "2023-06-01T10:36:08Z",
+      "updated_at": "2023-11-01T00:26:25Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @joshtriplett\n* [x] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n* [x] @tmandry\n\nConcerns:\n\n* ~~encapsulation-is-too-powerful~~ resolved by https://github.com/rust-lang/rust/issues/107645#issuecomment-1788214757\n* ~~nested-modules-can-always-define-but-nested-functions-cannot~~ resolved by https://github.com/rust-lang/rust/issues/107645#issuecomment-1788214757\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1571790232,
+      "author": "rfcbot",
+      "created_at": "2023-06-01T10:36:24Z",
+      "updated_at": "2023-06-01T10:36:24Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/107645#issuecomment-1571789843). :bell:"
+    },
+    {
+      "id": 1585420743,
+      "author": "tmandry",
+      "created_at": "2023-06-10T01:53:19Z",
+      "updated_at": "2023-06-10T01:53:19Z",
+      "body": "In the meeting I requested a motivation for each position or capability being stabilized (I would've registered a concern had I checked the box myself). @traviscross has helpfully added these to the doc, so I'm responding to them now.\n\n---\n\n### [Constraining through encapsulation](https://hackmd.io/oTC4J-2XRnukxC7lSq_PVA?view#Example-Constraining-through-encapsulation)\n\n> It’s important that constraining through encapsulation works, as it would be a very severe usability and expressiveness limitation if it did not, as it would considerably restrict normal abstraction; see [Motivation 1](https://hackmd.io/oTC4J-2XRnukxC7lSq_PVA?view#Motivation-1-Closing-the-expressiveness-gap-on-unnameable-types) for an example of this.\n\nWould this restriction really be so severe? It seems like a function could always be factored out that constrains the type parameter and also mentions the type alias. So we would factor the function `send_job` from Motivation 1 into three functions, like so (obviously this is a contrived example where the defining functions have no inputs, but it should generalize fine):\n\n```rust\ntype Iter = impl Iterator<Item = u8>;\n\nfn iter() -> Iter {\n    std::iter::once(42u8)\n}\n\ntype Fut = impl Future<Output = impl FnOnce() -> Iter>;\n\nasync fn process_job() -> Fut {\n    move || iter()\n}\n\nstruct Job {\n    id: u64,\n    fut: Fut,\n}\n\nasync fn send_job(tx: mpsc::Sender<Job>) {\n    let job = Job { id: 0, fut: process_job() };\n    let _ = tx.send(job).await;\n}\n```\n\nDoing this might be annoying, but it preserves the valuable property that **one only needs to grep for the type alias to find defining uses**. I would be open to recovering the convenience by adding `#[defines]` later on for the non-obvious cases where the alias does not appear in the signature.\n\nPerhaps I could be convinced that this property isn't so important, but I don't see this encapsulation capability as vital to the proposal, and in my opinion it could lead to code that's quite difficult to understand. Adding encapsulation creates a layer of obfuscation on top of an already-implicit inference mechanism that risks paying too much in reasoning overhead in the name of convenience.\n\nThis is exacerbated by the fact that we allow defining uses in child modules, leading to a potentially large body of code that can define a TAIT. We need to keep Rust's principles of locally bounded reasoning in mind here.\n\n> Remember, we’re constraining the hidden type, not the type alias, so it’s totally OK to constrain the hidden type through some other type that encapsulates it.\n\nI don't buy this as justification for allowing encapsulation, because I don't think anyone but a compiler engineer or type theorist is going to think of it this way.\n\n> This behavior is also required for a future “impl Trait everywhere” to work as we would expect.\n\nThis hints at a \"design coherence\" argument, which I think deserves a lot of weight, but I think it warrants further explanation. Oh...I found some in the [minutes](https://github.com/rust-lang/lang-team/blob/master/design-meeting-minutes/2023-05-31-TAIT-stabilization.md#constraining-through-encapsulation):\n\n> this is important for \"impl trait everywhere\" to work as you expect, since the opaque type in `struct Foo(impl Trait)` requires `Foo`.\n\nWe can resolve that by requiring the nominal type that declares the `impl Trait` (in this case, `Foo`) to appear in the signature. It would be consistent with the notion that a type alias can define multiple `impl Trait`s, but you still need to mention the type alias to constrain any of the hidden types.\n\n@rfcbot concern encapsulation-is-too-powerful\n\n---\n\n### [Nested inner functions](https://hackmd.io/oTC4J-2XRnukxC7lSq_PVA?view#How-it-works-The-signature-restriction)\n\nThis was mentioned in the meeting: The restriction for nested inner functions feels inconsistent with making inner modules unrestricted, so I think we should resolve the inconsistency or provide more of a rationale before stabilizing.\n\n@rfcbot concern nested-modules-can-always-define-but-nested-functions-cannot"
+    },
+    {
+      "id": 1788214757,
+      "author": "tmandry",
+      "created_at": "2023-11-01T00:26:20Z",
+      "updated_at": "2023-11-01T00:36:16Z",
+      "body": "After much helpful discussion with @traviscross and @compiler-errors, I'm resolving my outstanding concerns.\n\n@rfcbot resolve nested-modules-can-always-define-but-nested-functions-cannot\n\nI'm not too concerned about this inconsistency, and only ever wanted some reason it should be this way. I believe the reason was that tools such as rust-analyzer would want to be able to skip parsing function bodies. On the other hand, it seems likely that we will change it anyway, given its interactions with [rules recently proposed](https://hackmd.io/mHmsSToOSkCFP5cOezFScw?view#From-the-T-types-meeting-Proposal-preferred) by @rust-lang/types.\n\n@rfcbot resolve encapsulation-is-too-powerful\n\nMy reason for resolving this concern is the combination of the following:\n\n1. We **must decide**, from the point of stabilization, which functions are allowed to constrain. This is because changing the rule would affect type inference in those functions, and cause existing code to break.[^constraining] If \"allowed to constrain\" is based on an implicit rule like the signature restriction, it has to be fully defined from the beginning, though it could later be expanded to include more cases using explicit syntax like `#[defines]`.\n2. There's a case to be made that the **signature restriction** covers a large portion of use cases and is a reasonable compromise between explicitness and ease of use; that is in large part what [the doc that prompted this FCP](https://github.com/rust-lang/lang-team/blob/master/design-meeting-minutes/2023-05-31-TAIT-stabilization.md) is about, and all the lang team members present in the meeting checked their boxes.\n3. There's a [case to be made](https://hackmd.io/mHmsSToOSkCFP5cOezFScw?view#Signature-restriction-allows-ADTs) that not allowing \"**constraining through encapsulation**\" would be too annoying. If we can't change our minds to allow it in the future, we might as well allow it now.\n4. While I would prefer to use `#[defines]` to resolve this, it seems **unlikely that we will have `#[defines]` soon**. The reason is that there are significant open design questions around the syntax, and that there are implementation challenges that prevent us from implementing it today. This presents a substantial risk to our ability to ship TAITs in 2024, which in addition to being desirable on its own, is required to ship https://github.com/rust-lang/rfcs/pull/3498.\n5. Allowing implicit constraining via the signature restriction with encapsulation is **forward-compatible** with requiring `#[defines]` later on signatures of functions that constrain via encapsulation (or all functions that constrain, for that matter). This could be done as a lint, or even a hard requirement over an edition. On the other hand, if we required `#[defines]` now, it would _not_ be forward-compatible with relaxing to the signature restriction later, for the reason described in (1).[^both] It is also forward-compatible with allowing functions to constrain from _outside_ the defining module with `#[defines]`.\n\nI feel a bit weird about basing a decision on so many factors I consider necessary for that decision, but it seems like this is just a complex problem space. I'm laying them out here so I (and others) can refer back to them.\n\nWith all that said, we do need another t-lang meeting before stabilizing TAIT. I've asked for the future possibility of `#[defines]` to be included in that meeting so the full team understands the problem space around it at a high level.\n\n[^constraining]:  @rust-lang/types determined that \"constraining or not\" must be an input to type inference to make the feature work as intended.\n[^both]: There is another maximally forward-compatible option we ruled out that does not require lints or an edition, which would be to require that every function that meets the signature restriction _also_ has `#[defines]`. This would be required even if the user did not need or want the function to define the hidden type. It would allow us to defer the decision of whether to require `#[defines]` always, or allow functions which pass the signature restriction to constrain implicitly. On the other hand, in the meantime it would be annoying, confusing, and loud (syntax-wise), and it suffers from the problem in point (4) above – not implementable in a reasonable time frame."
+    },
+    {
+      "id": 1788214846,
+      "author": "rfcbot",
+      "created_at": "2023-11-01T00:26:27Z",
+      "updated_at": "2023-11-01T00:26:27Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/107645#issuecomment-1571789843). :bell:"
+    },
+    {
+      "id": 1806593399,
+      "author": "rfcbot",
+      "created_at": "2023-11-11T00:27:31Z",
+      "updated_at": "2023-11-11T00:27:31Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/107645#issuecomment-1571789843), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 1940,
+  "title": "Updated RFC #886 with lessons learned from #1812",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "iopq",
+  "created_at": "2017-03-02T12:58:56Z",
+  "closed_at": "2017-07-17T22:42:09Z",
+  "labels": [
+    "A-attributes",
+    "A-lint",
+    "T-lang",
+    "final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 298136064,
+      "author": "withoutboats",
+      "created_at": "2017-04-29T00:48:05Z",
+      "updated_at": "2017-04-29T00:48:05Z",
+      "body": "@rfcbot fcp merge"
+    },
+    {
+      "id": 298136086,
+      "author": "withoutboats",
+      "created_at": "2017-04-29T00:48:22Z",
+      "updated_at": "2017-04-29T00:48:57Z",
+      "body": "@rfcbot concern \"partial_eq\"\n\nThe detailed design doesn't mention attaching this attribute to `PartialEq::partial_eq`, which is something I think we know we want to do."
+    },
+    {
+      "id": 298136196,
+      "author": "withoutboats",
+      "created_at": "2017-04-29T00:49:15Z",
+      "updated_at": "2017-04-29T00:49:15Z",
+      "body": "@rfcbot concern \"Result::ok\"\n\nThe drawback and motivation sections still contain a lot of the original commentary about `Result::ok`. Probably that should be trimmed down, since we aren't considering adding this attribute to `Result::ok` right now."
+    },
+    {
+      "id": 298136204,
+      "author": "withoutboats",
+      "created_at": "2017-04-29T00:49:24Z",
+      "updated_at": "2017-04-29T00:49:24Z",
+      "body": "@rfcbot concern \"traits\"\n\nOne thing this RFC doesn't mention is how this plays out with traits and impls - clearly we want to support applying this attribute to trait declarations, but can you apply it to methods in a trait impl block, so that only that particular impl warns? I don't know what implementation concerns that would raise and I'd like to hear from someone about whether or not it would be hard to allow that."
+    },
+    {
+      "id": 298137061,
+      "author": "rfcbot",
+      "created_at": "2017-04-29T01:02:38Z",
+      "updated_at": "2017-07-06T19:59:20Z",
+      "body": "Team member @withoutboats has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @aturon\n* [x] @eddyb\n* [x] @nikomatsakis\n* [x] @nrc\n* [x] @pnkfelix\n* [x] @withoutboats\n\nConcerns:\n\n* ~~\"partial_eq\"~~ resolved by https://github.com/rust-lang/rfcs/issues/1940#issuecomment-309295487\n* ~~\"Result::ok\"~~ resolved by https://github.com/rust-lang/rfcs/issues/1940#issuecomment-309295496\n* ~~\"traits\"~~ resolved by https://github.com/rust-lang/rfcs/issues/1940#issuecomment-309295543\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/dikaiosune/rust-dashboard/blob/master/RFCBOT.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 309295487,
+      "author": "withoutboats",
+      "created_at": "2017-06-18T18:49:17Z",
+      "updated_at": "2017-06-18T18:49:17Z",
+      "body": "@rfcbot resolved \"partial_eq\""
+    },
+    {
+      "id": 309295496,
+      "author": "withoutboats",
+      "created_at": "2017-06-18T18:49:25Z",
+      "updated_at": "2017-06-18T18:49:25Z",
+      "body": "@rfcbot resolved \"Result::ok\""
+    },
+    {
+      "id": 309295543,
+      "author": "withoutboats",
+      "created_at": "2017-06-18T18:50:25Z",
+      "updated_at": "2017-06-18T18:50:25Z",
+      "body": "@rfcbot resolved \"traits\""
+    },
+    {
+      "id": 313508099,
+      "author": "rfcbot",
+      "created_at": "2017-07-06T20:20:34Z",
+      "updated_at": "2017-07-06T20:20:34Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/1940#issuecomment-298137061). :bell:"
+    },
+    {
+      "id": 315635100,
+      "author": "rfcbot",
+      "created_at": "2017-07-16T20:32:40Z",
+      "updated_at": "2017-07-16T20:32:40Z",
+      "body": "The final comment period is now complete."
+    }
+  ]
+}

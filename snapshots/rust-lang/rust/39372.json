@@ -1,0 +1,29 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 39372,
+  "title": "A few ergonomic From impls for SocketAddr/IpAddr",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "seanmonstar",
+  "created_at": "2017-01-28T21:12:59Z",
+  "closed_at": "2017-02-08T06:37:44Z",
+  "labels": [
+    "T-libs-api"
+  ],
+  "comments": [
+    {
+      "id": 276129264,
+      "author": "alexcrichton",
+      "created_at": "2017-01-30T17:31:58Z",
+      "updated_at": "2017-01-30T17:31:58Z",
+      "body": "I worry slightly that this seems \"too clever\" but we've got precedent elsewhere in the standard library for working with `(&str, u16)` as a \"socket address\" with a `ToSocketAddrs` impl. In that case this seems reasonable to me, so:\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 276129266,
+      "author": "rfcbot",
+      "created_at": "2017-01-30T17:31:58Z",
+      "updated_at": "2017-02-06T11:50:36Z",
+      "body": "Team member @alexcrichton has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @BurntSushi\n* [x] @Kimundi\n* [x] @alexcrichton\n* [x] @aturon\n* [ ] @brson\n* [x] @sfackler\n\nNo concerns currently listed.\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/dikaiosune/rust-dashboard/blob/master/RFCBOT.md) for info about what commands tagged team members can give me."
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 158320,
+  "title": "Prefer inherent over supertrait methods in trait object method resolution",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "Jules-Bertholet",
+  "created_at": "2026-06-23T18:15:31Z",
+  "closed_at": "2026-11-14T02:05:46Z",
+  "labels": [
+    "A-dyn-trait",
+    "I-lang-radar",
+    "T-lang",
+    "T-types"
+  ],
+  "comments": [
+    {
+      "id": 4900457143,
+      "author": "oli-obk",
+      "created_at": "2026-07-07T05:25:11Z",
+      "updated_at": "2026-07-07T05:25:11Z",
+      "body": "@rfcbot fcp merge types "
+    },
+    {
+      "id": 4900457695,
+      "author": "rust-rfcbot",
+      "created_at": "2026-07-07T05:25:17Z",
+      "updated_at": "2026-07-07T07:55:27Z",
+      "body": "@oli-obk has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @BoxyUwU\n* [ ] @jackh726\n* [x] @lcnr\n* [x] @oli-obk\n* [ ] @spastorino\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 4901447947,
+      "author": "lcnr",
+      "created_at": "2026-07-07T07:55:23Z",
+      "updated_at": "2026-07-07T07:55:23Z",
+      "body": "Was there any specific reason you've working on this. I agree this feels vaguely desirable, but don't have a concrete use case in mind right now.\n\nThere are a few interesting cases here :thinking: \n\nWhich method to use already depends on the self type\n```rust\ntrait Trait<T> {\n    fn func(&mut self) {\n        println!(\"trait\");\n    }\n}\nimpl<T> Trait<T> for i32 {}\n\nimpl dyn Trait<u32> {\n    fn func(&self) {\n        println!(\"inherent\");\n    }\n}\n\nfn foo(mut x: Box<dyn Trait<u32>>) {\n    x.func(); // inherent\n    (&mut *x).func(); // trait\n}\n\nfn main() {\n    foo(Box::new(1));\n}\n```\n\nThis candidate preference guides inference\n```rust\ntrait Trait<T> {\n    fn func(&self) {\n        println!(\"trait\");\n    }\n}\n\nimpl<T> Trait<T> for i32 {}\nimpl dyn Trait<u32> {\n    fn func(&self) {\n        println!(\"inherent\");\n    }\n}\n\nfn foo() {\n    let x: Box<dyn Trait<_>> = Box::new(1);\n    x.func(); // ambiguity error -> now constrains the infer var to `u32`\n}\n\nfn main() {\n    foo();\n}\n```\nBoth of these feel acceptable to me and aren't really new issues\n\n@rfcbot reviewed\n\nAlso, while I consider this (and want it to be) a bit more Types than Lang, this has definitely a stronger Lang overlap @rust-lang/lang "
+    },
+    {
+      "id": 4917656372,
+      "author": "oli-obk",
+      "created_at": "2026-07-08T17:53:00Z",
+      "updated_at": "2026-07-08T17:53:00Z",
+      "body": "@rfcbot fcp cancel"
+    },
+    {
+      "id": 4917656666,
+      "author": "rust-rfcbot",
+      "created_at": "2026-07-08T17:53:02Z",
+      "updated_at": "2026-07-08T17:53:02Z",
+      "body": "@oli-obk proposal cancelled."
+    },
+    {
+      "id": 4917663365,
+      "author": "oli-obk",
+      "created_at": "2026-07-08T17:53:52Z",
+      "updated_at": "2026-07-08T17:53:52Z",
+      "body": "@rfcbot fcp merge lang,types"
+    },
+    {
+      "id": 4917663647,
+      "author": "rust-rfcbot",
+      "created_at": "2026-07-08T17:53:54Z",
+      "updated_at": "2026-09-01T14:46:51Z",
+      "body": "@oli-obk has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @BoxyUwU\n* [ ] @jackh726\n* [ ] @joshtriplett\n* [x] @lcnr\n* [ ] @nikomatsakis\n* [x] @oli-obk\n* [ ] @scottmcm\n* [ ] @spastorino\n* [ ] @tmandry\n* [ ] @traviscross\n\nConcerns:\n\n* not-now (https://github.com/rust-lang/rust/pull/158320#issuecomment-5495757780)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 5495738081,
+      "author": "jackh726",
+      "created_at": "2026-09-01T14:45:20Z",
+      "updated_at": "2026-09-02T03:07:49Z",
+      "body": "@rfcbot concern not-now\n\n> My vibe here is that the concern by Niko about future language work related to non dyn-compatible trait objects together with the fact that the reasoning to land this change being fairly weak means that I don't really see us merging this change.\n\nI agree here. I think we could do this eventually, but I don't want to make any changes to dyn more complicated with a \"because we can\" change.\n\n(I am not canceling FCP or closing PR - to give people time to convince me/lcnr)"
+    },
+    {
+      "id": 5495757780,
+      "author": "jackh726",
+      "created_at": "2026-09-01T14:46:47Z",
+      "updated_at": "2026-09-01T14:46:47Z",
+      "body": "@rfcbot concern not-now\n\n> My vibe here is that the concern by Niko about future language work related to non dyn-compatible trait objects together with the fact that the reasoning to land this change being fairly weak means that I don't really see us merging this change.\n\nI agree here. I think we could do this eventually, but I don't want to make any changes to dyn more complicated with a \"because we can\" change.\n\n(I am not canceling FCP or closing PR - to give people time to convince me/lcnr)"
+    }
+  ]
+}

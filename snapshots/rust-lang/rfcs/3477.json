@@ -1,0 +1,67 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 3477,
+  "title": "Cargo Check T-lang Policy",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "Lokathor",
+  "created_at": "2023-08-22T20:59:31Z",
+  "closed_at": "2023-09-20T00:58:51Z",
+  "labels": [
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 1688925175,
+      "author": "Lokathor",
+      "created_at": "2023-08-22T20:59:45Z",
+      "updated_at": "2023-08-22T20:59:45Z",
+      "body": "@rfcbot label +I-lang-nominated"
+    },
+    {
+      "id": 1697985719,
+      "author": "tmandry",
+      "created_at": "2023-08-29T19:08:01Z",
+      "updated_at": "2023-08-29T19:08:01Z",
+      "body": "This was discussed in today's lang triage meeting ([notes](https://hackmd.io/4br69DHGRy2EIm-JY5dTgw?view#%E2%80%9CCargo-Check-T-lang-Policy%E2%80%9D-rfcs3477)). The consensus was that we should do it, after the updates in 309c26f2b0e458ad8c0fd051dcc063c9d349bbe2. In particular, we can't guarantee that no optimization-dependent errors will ever exist, but we want the default to be that they shouldn't exist and are considered a bug (and to document the exceptions).\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 1697985863,
+      "author": "rfcbot",
+      "created_at": "2023-08-29T19:08:08Z",
+      "updated_at": "2023-09-05T19:04:58Z",
+      "body": "Team member @tmandry has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [ ] @pnkfelix\n* [x] @scottmcm\n* [x] @tmandry\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1698019425,
+      "author": "scottmcm",
+      "created_at": "2023-08-29T19:34:51Z",
+      "updated_at": "2023-08-29T19:34:51Z",
+      "body": "I do think that it would be nice to have more non-normative references and examples (like https://github.com/rust-lang/rfcs/pull/3477#issuecomment-1689213021 brought up), but I agree with the actual policy.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 1707170648,
+      "author": "rfcbot",
+      "created_at": "2023-09-05T19:06:48Z",
+      "updated_at": "2023-09-05T19:06:48Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3477#issuecomment-1697985863). :bell:"
+    },
+    {
+      "id": 1707184172,
+      "author": "nikomatsakis",
+      "created_at": "2023-09-05T19:16:57Z",
+      "updated_at": "2023-09-05T19:16:57Z",
+      "body": "@rfcbot fcp reviewed\n\nI am happy with this being the lang policy. In short, the \"official\" semantics of Rust come with `cargo build`, and lang team still controls what is or is not an error on that; but the compiler can offer convenience modes (like `check`) that do a subset of those checks. It's up to the compiler team then to keep that subset useful. "
+    },
+    {
+      "id": 1721728908,
+      "author": "rfcbot",
+      "created_at": "2023-09-15T19:14:13Z",
+      "updated_at": "2023-09-15T19:14:13Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3477#issuecomment-1697985863), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

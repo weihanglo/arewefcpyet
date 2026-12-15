@@ -1,0 +1,74 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 115575,
+  "title": "Add a `default` flag for enum documentation",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "omid",
+  "created_at": "2023-09-05T17:45:25Z",
+  "closed_at": "2024-01-31T14:18:22Z",
+  "labels": [
+    "S-waiting-on-fcp",
+    "T-rustdoc",
+    "disposition-close",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1784129902,
+      "author": "notriddle",
+      "created_at": "2023-10-29T14:30:15Z",
+      "updated_at": "2023-10-29T14:30:15Z",
+      "body": "@rfcbot fcp merge"
+    },
+    {
+      "id": 1784129906,
+      "author": "rfcbot",
+      "created_at": "2023-10-29T14:30:16Z",
+      "updated_at": "2024-01-08T21:12:51Z",
+      "body": "Team member @notriddle has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @GuillaumeGomez\n* [ ] @Manishearth\n* [x] @Nemo157\n* [ ] @aDotInTheVoid\n* [ ] @camelid\n* [ ] @jsha\n* [x] @notriddle\n\nConcerns:\n\n* usefulness (https://github.com/rust-lang/rust/pull/115575#issuecomment-1839484868)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1839484868,
+      "author": "camelid",
+      "created_at": "2023-12-04T21:12:27Z",
+      "updated_at": "2023-12-04T21:12:27Z",
+      "body": "@rfcbot concern usefulness\n\nI think this is an interesting feature, but I'm concerned about its usefulness and its possibility of causing confusion. The chip only appears on variants that are marked with the relatively new `#[default]` attribute, and the attribute only supports fieldless variants. So it only appears in a small subset of cases. But then, if the author used a manual `Default` impl (either because they wrote the code before `#[default]`, or because the default needs to have fields), it won't have a \"Default\" chip. IMO this could be confusing to (especially new) users, who see \"Default\" chips on some variants but not others, even though the others also have `Default` impls. They may not realize that enums that don't have the chip on them can (and often do) still have defaults on them."
+    },
+    {
+      "id": 1849129735,
+      "author": "notriddle",
+      "created_at": "2023-12-10T23:44:29Z",
+      "updated_at": "2023-12-10T23:44:29Z",
+      "body": "@rfcbot fcp cancel\n\n@rfcbot fcp close"
+    },
+    {
+      "id": 1849129738,
+      "author": "rfcbot",
+      "created_at": "2023-12-10T23:44:31Z",
+      "updated_at": "2023-12-10T23:44:31Z",
+      "body": "@notriddle proposal cancelled."
+    },
+    {
+      "id": 1849129748,
+      "author": "rfcbot",
+      "created_at": "2023-12-10T23:44:33Z",
+      "updated_at": "2024-01-21T14:14:44Z",
+      "body": "Team member @notriddle has proposed to close this. The next step is review by the rest of the tagged team members:\n\n* [x] @GuillaumeGomez\n* [x] @Manishearth\n* [x] @Nemo157\n* [x] @aDotInTheVoid\n* [ ] @camelid\n* [ ] @jsha\n* [x] @notriddle\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1902643132,
+      "author": "rfcbot",
+      "created_at": "2024-01-21T14:16:22Z",
+      "updated_at": "2024-01-21T14:16:22Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/115575#issuecomment-1849129748). :bell:"
+    },
+    {
+      "id": 1919192398,
+      "author": "rfcbot",
+      "created_at": "2024-01-31T14:16:32Z",
+      "updated_at": "2024-01-31T14:16:32Z",
+      "body": "The final comment period, with a disposition to **close**, as per the [review above](https://github.com/rust-lang/rust/pull/115575#issuecomment-1849129748), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 57391,
+  "title": "Tracking issue for duration_constants",
+  "kind": "issue",
+  "state": "open",
+  "author": "frewsxcv",
+  "created_at": "2019-01-06T23:35:01Z",
+  "closed_at": null,
+  "labels": [
+    "A-time",
+    "B-unstable",
+    "C-tracking-issue",
+    "S-tracking-needs-to-bake",
+    "T-libs"
+  ],
+  "comments": [
+    {
+      "id": 467966008,
+      "author": "SimonSapin",
+      "created_at": "2019-02-27T18:00:06Z",
+      "updated_at": "2019-02-27T18:00:06Z",
+      "body": "Updated the issue description.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 467966013,
+      "author": "rfcbot",
+      "created_at": "2019-02-27T18:00:07Z",
+      "updated_at": "2021-09-22T19:58:29Z",
+      "body": "Team member @SimonSapin has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @Kimundi\n* [x] @SimonSapin\n* [x] @alexcrichton\n* [ ] @dtolnay\n* [x] @sfackler\n* [ ] @withoutboats\n\nConcerns:\n\n* ~~clippy~~ resolved by https://github.com/rust-lang/rust/issues/57391#issuecomment-471393839\n* ~~consider unit structs~~ resolved by https://github.com/rust-lang/rust/issues/57391#issuecomment-471393839\n* documentation (https://github.com/rust-lang/rust/issues/57391#issuecomment-471393839)\n* ~~missed the point~~ resolved by https://github.com/rust-lang/rust/issues/57391#issuecomment-471393839\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 468101577,
+      "author": "dtolnay",
+      "created_at": "2019-02-28T01:39:33Z",
+      "updated_at": "2019-02-28T01:39:33Z",
+      "body": "@rfcbot concern missed the point\n\nAs I understand it, the point of duration constants when they were suggested in https://github.com/rust-lang/rust/pull/51610#issuecomment-398459098 was to enable pithy code like:\n\n```rust\nthread::sleep(2 * SECOND);\n```\n\nAs currently implemented, this would not be supported because associated constants cannot currently be imported.\n\n```console\nerror[E0432]: unresolved import `std::time::Duration`\n --> src/main.rs:3:16\n  |\n3 | use std::time::Duration::SECOND;\n  |                ^^^^^^^^ not a module `Duration`\n```\n\nSo what we have is:\n\n```rust\nthread::sleep(2 * Duration::SECOND);\n```\n\nwhich may not be sufficiently better than:\n\n```rust\nthread::sleep(Duration::from_secs(2));\n```\n\nWould it make sense to revisit whether module level constants would be better? Or is there work in progress on making associated constants importable?"
+    },
+    {
+      "id": 468102950,
+      "author": "dtolnay",
+      "created_at": "2019-02-28T01:46:22Z",
+      "updated_at": "2019-02-28T01:46:22Z",
+      "body": "@rfcbot concern consider unit structs\n\nThis looks weird:\n\n```rust\nthread::sleep(SECOND);\n```\n\nIn practice hopefully people would realize to write:\n\n```rust\nthread::sleep(1 * SECOND);\n```\n\nI haven't thought through this fully, but maybe it would be better to define units as unit structs rather than constants of type Duration?\n\n```rust\nthread::sleep(Second); // does not compile\n\nthread::sleep(1 * Second);\n```\n\nWorth it, or too confusing?"
+    },
+    {
+      "id": 468103225,
+      "author": "dtolnay",
+      "created_at": "2019-02-28T01:47:46Z",
+      "updated_at": "2019-02-28T01:49:32Z",
+      "body": "@rfcbot concern clippy\n\nIt would be nice if Clippy didn't lint 1 * Duration::CONSTANT at stabilization.\n\n```console\nwarning: the operation is ineffective. Consider reducing it to `Duration::SECOND`\n --> src/main.rs:7:19\n  |\n7 |     thread::sleep(1 * Duration::SECOND);\n  |                   ^^^^^^^^^^^^^^^^^^^^\n  |\n  = note: #[warn(clippy::identity_op)] on by default\n  = help: for further information visit https://rust-lang.github.io/rust-clippy/master/index.html#identity_op\n```"
+    },
+    {
+      "id": 471393839,
+      "author": "dtolnay",
+      "created_at": "2019-03-11T03:37:34Z",
+      "updated_at": "2019-03-11T03:37:34Z",
+      "body": "@rfcbot resolve consider unit structs\n\nToo confusing.\n\n<br>\n\n@rfcbot resolve clippy\n\nI filed https://github.com/rust-lang/rust-clippy/issues/3866 to follow up in Clippy. This does not need to block stabilization.\n\n<br>\n\n@rfcbot resolve missed the point\n\nI don't want to block on this if others feel that these constants are a better idiom than Duration::from_N. I would ask that we please not stabilize under the hope that they become directly importable. If we stabilize, it should be because we believe the constants are good to have even if importing them never ends up happening. What do you think @stjepang?\n\nThe most recent I could find on importing associated items is [this i.r-l.o comment](https://internals.rust-lang.org/t/importing-associated-constants/6610/5?u=dtolnay) by @petrochenkov and it does not sound imminent.\n\nI would slightly favor moving these out to `std::time`. I would prefer not to stabilize them in both places up front.\n\n<br>\n\n@rfcbot concern documentation\n\nOne thing I would still like to block on is better documentation before I would be comfortable with these appearing in release notes. The current example code for these constants looks like:\n\n```rust\nuse std::time::Duration;\n\nassert_eq!(Duration::SECOND, Duration::from_secs(1));\n```\n\nExample code is supposed to communicate *why* someone would want to use a thing, not only *how* to refer to it. These examples only show how to import and refer to the constant but not why anyone would want to do that."
+    },
+    {
+      "id": 635054844,
+      "author": "dtolnay",
+      "created_at": "2020-05-28T02:22:40Z",
+      "updated_at": "2020-05-28T02:22:40Z",
+      "body": "Cancelling because this stalled out, but a significant amount of design discussion happened after the first FCP proposal. It would be good if someone could put together a recap of the alternatives and tradeoffs and based on that propose how it's best to move forward\n\n@rfcbot fcp cancel"
+    },
+    {
+      "id": 635054850,
+      "author": "rfcbot",
+      "created_at": "2020-05-28T02:22:41Z",
+      "updated_at": "2020-05-28T02:22:41Z",
+      "body": "@dtolnay proposal cancelled."
+    }
+  ]
+}

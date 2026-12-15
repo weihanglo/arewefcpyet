@@ -1,0 +1,55 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 124297,
+  "title": "Allow coercing functions whose signature differs in opaque types in their defining scope into a shared function pointer type",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "oli-obk",
+  "created_at": "2024-04-23T16:22:53Z",
+  "closed_at": "2024-05-23T14:52:40Z",
+  "labels": [
+    "A-impl-trait",
+    "S-waiting-on-bors",
+    "S-waiting-on-fcp",
+    "T-types",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 2072865929,
+      "author": "oli-obk",
+      "created_at": "2024-04-23T16:24:33Z",
+      "updated_at": "2024-04-23T16:24:33Z",
+      "body": "@rfcbot merge\n\nSee main post for an explanation of the new behaviour. Imo this is the expected behaviour, especially as we already do this for other types:\n\n```rust\nfn k() -> impl Sized {\n    let x = match true {\n        true => {\n            (k(),)\n        }\n        false => ((),),\n    };\n    todo!()\n}\n```"
+    },
+    {
+      "id": 2072865977,
+      "author": "rfcbot",
+      "created_at": "2024-04-23T16:24:35Z",
+      "updated_at": "2024-04-26T15:46:47Z",
+      "body": "Team member @oli-obk has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @BoxyUwU\n* [ ] @aliemjay\n* [x] @compiler-errors\n* [x] @jackh726\n* [x] @lcnr\n* [x] @nikomatsakis\n* [x] @oli-obk\n* [ ] @spastorino\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2079484352,
+      "author": "nikomatsakis",
+      "created_at": "2024-04-26T14:15:50Z",
+      "updated_at": "2024-04-26T14:15:50Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 2079653022,
+      "author": "rfcbot",
+      "created_at": "2024-04-26T15:48:55Z",
+      "updated_at": "2024-04-26T15:48:55Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/124297#issuecomment-2072865977). :bell:"
+    },
+    {
+      "id": 2096367966,
+      "author": "rfcbot",
+      "created_at": "2024-05-06T15:50:44Z",
+      "updated_at": "2024-05-06T15:50:44Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/124297#issuecomment-2072865977), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

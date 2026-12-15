@@ -1,0 +1,44 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 10461,
+  "title": "Handle Windows-reserved paths consistently on all platforms",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "eholk",
+  "created_at": "2022-03-04T23:44:38Z",
+  "closed_at": "2022-03-07T20:31:48Z",
+  "labels": [
+    "S-waiting-on-review",
+    "T-cargo"
+  ],
+  "comments": [
+    {
+      "id": 1059711767,
+      "author": "joshtriplett",
+      "created_at": "2022-03-05T07:21:10Z",
+      "updated_at": "2022-03-05T07:21:10Z",
+      "body": "This looks reasonable to me.\n\nIt is, technically, a breaking change for non-Windows platforms, on which crates could otherwise work with such paths as long as they didn't publish to crates.io and didn't need to run on Windows.\n\nSo, let's see if we have consensus for this.\n\n(The other reasonable alternative would be making this same change but keeping the `cfg(windows)`, which would make it independent of Windows version but not apply the limitation to non-Windows platforms. I personally think, since we don't allow publishing crates with these paths, that we should go ahead and apply that restriction, at least until the future in which our minimum supported Windows version is Windows 11.)\n\n@rfcbot merge"
+    },
+    {
+      "id": 1059711770,
+      "author": "rfcbot",
+      "created_at": "2022-03-05T07:21:11Z",
+      "updated_at": "2022-03-05T07:21:13Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Eh2406\n* [ ] @alexcrichton\n* [ ] @ehuss\n* [x] @joshtriplett\n* [ ] @weihanglo\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1061107708,
+      "author": "joshtriplett",
+      "created_at": "2022-03-07T20:31:31Z",
+      "updated_at": "2022-03-07T20:31:31Z",
+      "body": "Per discussion on Zulip, I agree that it's alright to just test if the OS actually reserves these filenames, as long as the code used to test that is not the same implementation as the code used for that purpose when unpacking (which would be circular).\n\n@rfcbot cancel"
+    },
+    {
+      "id": 1061107723,
+      "author": "rfcbot",
+      "created_at": "2022-03-07T20:31:32Z",
+      "updated_at": "2022-03-07T20:31:32Z",
+      "body": "@joshtriplett proposal cancelled."
+    }
+  ]
+}

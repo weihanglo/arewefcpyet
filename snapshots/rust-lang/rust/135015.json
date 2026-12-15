@@ -1,0 +1,79 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 135015,
+  "title": "Partially stabilize LoongArch target features",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "heiher",
+  "created_at": "2025-01-02T07:33:20Z",
+  "closed_at": "2025-05-11T09:21:46Z",
+  "labels": [
+    "A-target-feature",
+    "I-lang-radar",
+    "O-loongarch",
+    "S-waiting-on-bors",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 2809966777,
+      "author": "traviscross",
+      "created_at": "2025-04-16T15:34:12Z",
+      "updated_at": "2025-04-16T15:34:12Z",
+      "body": "Amanieu joined us on the call today to talk us through this.  This seems fine, modulo what @RalfJung had mentioned about \"d\" and \"f\", so I'm going to propose FCP merge and file an immediate concern to that effect.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 2809966888,
+      "author": "rfcbot",
+      "created_at": "2025-04-16T15:34:14Z",
+      "updated_at": "2025-04-28T13:13:45Z",
+      "body": "Team member @traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nConcerns:\n\n* ~~what-about-d-and-f~~ resolved by https://github.com/rust-lang/rust/pull/135015#issuecomment-2835202746\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2809968141,
+      "author": "tmandry",
+      "created_at": "2025-04-16T15:34:40Z",
+      "updated_at": "2025-04-16T15:34:40Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 2809969539,
+      "author": "traviscross",
+      "created_at": "2025-04-16T15:35:09Z",
+      "updated_at": "2025-04-16T15:35:09Z",
+      "body": "@rfcbot concern what-about-d-and-f\n\nIn https://github.com/rust-lang/rust/pull/135015#issuecomment-2567489339, @RalfJung raised a concern:\n\n> If \"d\" and \"f\" work anything like the RISC-V features of the same name, they should _not_ be stabilized yet. We need to figure out #116344 and #131799 for LoongArch first.\n> \n> Does any of the other features ever have any effect on calling conventions or ABI?\n\nLet's figure out the answer to that."
+    },
+    {
+      "id": 2812757472,
+      "author": "nikomatsakis",
+      "created_at": "2025-04-17T12:47:12Z",
+      "updated_at": "2025-04-17T12:47:12Z",
+      "body": "@rfcbot reviewed \n\n"
+    },
+    {
+      "id": 2835202746,
+      "author": "traviscross",
+      "created_at": "2025-04-28T13:13:40Z",
+      "updated_at": "2025-04-28T13:13:40Z",
+      "body": "If you're happy then I'm happy, and we can...\n\n@rfcbot resolve what-about-d-and-f\n"
+    },
+    {
+      "id": 2835203113,
+      "author": "rfcbot",
+      "created_at": "2025-04-28T13:13:48Z",
+      "updated_at": "2025-04-28T13:13:48Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/135015#issuecomment-2809966888). :bell:"
+    },
+    {
+      "id": 2863029764,
+      "author": "rfcbot",
+      "created_at": "2025-05-08T13:15:10Z",
+      "updated_at": "2025-05-08T13:15:10Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/135015#issuecomment-2809966888), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

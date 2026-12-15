@@ -1,0 +1,33 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 167412,
+  "title": "`JoinHandle::is_finished`: check if the thread has exited on Windows",
+  "kind": "pull_request",
+  "state": "open",
+  "author": "ChrisDenton",
+  "created_at": "2026-12-10T20:54:41Z",
+  "closed_at": null,
+  "labels": [
+    "A-thread",
+    "S-waiting-on-fcp",
+    "T-libs",
+    "disposition-merge",
+    "proposed-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 7601117023,
+      "author": "ChrisDenton",
+      "created_at": "2026-12-10T21:30:30Z",
+      "updated_at": "2026-12-10T21:30:30Z",
+      "body": "Ok, the question for libs is if `JoinHandle::is_finished` should make a best effort to check if the thread has truly finished. The status quo is that it only waits for the thread's main function to exit. This PR only implements it for Windows but it may be possible on other platforms too.\n\nDiscussing this generally should probably happen on #167407 but this can serve as a place for the FCP so libs can look at some code (even if limited atm).\n\n@rfcbot fcp merge libs"
+    },
+    {
+      "id": 7601120483,
+      "author": "rust-rfcbot",
+      "created_at": "2026-12-10T21:30:37Z",
+      "updated_at": "2026-12-14T13:20:49Z",
+      "body": "@ChrisDenton has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @ChrisDenton\n* [x] @Mark-Simulacrum\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [x] @nia-e\n* [ ] @the8472\n* [ ] @thomcc\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/libs-ping: FCP proposed for libs, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    }
+  ]
+}

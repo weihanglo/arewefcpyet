@@ -1,0 +1,68 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 73583,
+  "title": "Derive common traits for panic::Location.",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "anp",
+  "created_at": "2020-06-21T15:00:53Z",
+  "closed_at": "2020-07-28T00:43:19Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors"
+  ],
+  "comments": [
+    {
+      "id": 647171931,
+      "author": "dtolnay",
+      "created_at": "2020-06-21T19:37:06Z",
+      "updated_at": "2020-06-21T19:37:06Z",
+      "body": "These all seem fine to me. @rust-lang/libs: this adds the following impls for https://doc.rust-lang.org/nightly/std/panic/struct.Location.html:\n\n- Copy\n- Clone\n- Eq\n- Hash\n- Ord\n- PartialEq\n- PartialOrd\n\n@rfcbot fcp merge\n\nSome notes:\n\n- PartialOrd is based on comparing file, line, column in that order.\n\n- PartialEq is equivalent to what you would get by calling `file()`, `line()`, `column()` and comparing the resulting &amp;str, u32, u32. It is possible for the same location on the filesystem to have different `file()` in different places and thus compare unequal to itself, but this should be unusual. Example:\n\n    ```rust\n    // src/main.rs\n\n    #![feature(track_caller)]\n\n    #[path = \"module.rs\"]\n    mod a;\n\n    #[path = \"../src/module.rs\"]\n    mod b;\n\n    fn main() {\n        println!(\"{}\", a::get().file());\n        println!(\"{}\", b::get().file());\n    }\n    ```\n\n    ```rust\n    // src/module.rs\n\n    use std::panic::Location;\n\n    pub fn get() -> &'static Location<'static> {\n        f()\n    }\n\n    #[track_caller]\n    fn f() -> &'static Location<'static> {\n        Location::caller()\n    }\n    ```\n\n    ```console\n    src/module.rs\n    src/../src/module.rs\n    ```"
+    },
+    {
+      "id": 647171933,
+      "author": "rfcbot",
+      "created_at": "2020-06-21T19:37:07Z",
+      "updated_at": "2020-07-17T19:48:11Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @SimonSapin\n* [x] @dtolnay\n* [x] @sfackler\n* [ ] @withoutboats\n\nConcerns:\n\n* ~~file ordering~~ resolved by https://github.com/rust-lang/rust/pull/73583#issuecomment-660306420\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 647175324,
+      "author": "rfcbot",
+      "created_at": "2020-06-21T20:07:19Z",
+      "updated_at": "2020-06-21T20:07:19Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/73583#issuecomment-647171933). :bell:"
+    },
+    {
+      "id": 647188652,
+      "author": "SimonSapin",
+      "created_at": "2020-06-21T22:15:40Z",
+      "updated_at": "2020-06-21T22:15:40Z",
+      "body": "@rfcbot concern file ordering\n\nIn `Location::ord` (and `partial_ord`), should the `file` component be compared with `Path::ord` (component-wise) instead of `str::ord`? I think it would make more sense in the \"happy\" case, but `Path` is platform-specific and when cross compiling `Location::file` is meaningful for the host platform, not the target platform."
+    },
+    {
+      "id": 660306420,
+      "author": "SimonSapin",
+      "created_at": "2020-07-17T19:47:56Z",
+      "updated_at": "2020-07-17T19:47:56Z",
+      "body": "This shows an example of `Path` ordering (which compares component-wise) being different from string ordering:\n\n```rust\nuse std::path::Path;\npub fn main() {\n    dbg!(\"foo-bar\" < \"foo/bar\");\n    dbg!(Path::new(\"foo-bar\") < Path::new(\"foo/bar\"));\n    dbg!(vec![\"foo-bar\"] < vec![\"foo\", \"bar\"]);\n}\n```\n\n([Playground](https://play.rust-lang.org/?version=stable&mode=debug&edition=2018&gist=2156e2d1e041998f53768570bfb5a32a))\n\n```rust\n[src/main.rs:3] \"foo-bar\" < \"foo/bar\" = true\n[src/main.rs:4] Path::new(\"foo-bar\") < Path::new(\"foo/bar\") = false\n[src/main.rs:5] vec![\"foo-bar\"] < vec![\"foo\", \"bar\"] = false\n```\n\nI couldn’t find examples other than where a path component on one side is a prefix of the same-position component on the other side, and the next character in the longer component is ordered before the path separator.\n\nThe only characters before `/` (the path separator on Unix) in ASCII are not allowed in a Rust identifier, so having them in a Rust source file path would require `include!(\"…\")` or `#[path = \"…\"] mod foo;`. (On Windows the default separator is `\\`, which sorts after digits and upper-case letter in ASCII.)\n\nIt looks like having a different ordering would be rather uncommon, so I think we can live with the slightly-incorrect one.\n\n@rfcbot resolve file ordering"
+    },
+    {
+      "id": 660306445,
+      "author": "rfcbot",
+      "created_at": "2020-07-17T19:48:00Z",
+      "updated_at": "2020-07-17T19:48:00Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/73583#issuecomment-647171933). :bell:"
+    },
+    {
+      "id": 664603264,
+      "author": "rfcbot",
+      "created_at": "2020-07-27T19:50:36Z",
+      "updated_at": "2020-07-27T19:50:36Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/73583#issuecomment-647171933), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

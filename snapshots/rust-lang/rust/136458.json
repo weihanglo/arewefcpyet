@@ -1,0 +1,53 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 136458,
+  "title": "Do not deduplicate list of associated types provided by dyn principal",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "compiler-errors",
+  "created_at": "2025-02-03T02:39:17Z",
+  "closed_at": "2025-02-22T06:08:09Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-types",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 2633740285,
+      "author": "lcnr",
+      "created_at": "2025-02-04T12:18:54Z",
+      "updated_at": "2025-02-04T12:18:54Z",
+      "body": "This is a far simpler and less breaking solution than #133397. I still feel quite surprised why we did not arrive at this solution originally. It results in no breakage found via crater while fixing the incompleteness when relating trait objects.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 2633740386,
+      "author": "rfcbot",
+      "created_at": "2025-02-04T12:18:56Z",
+      "updated_at": "2025-02-12T19:50:18Z",
+      "body": "Team member @lcnr has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @BoxyUwU\n* [x] @compiler-errors\n* [x] @jackh726\n* [x] @lcnr\n* [x] @nikomatsakis\n* [x] @oli-obk\n* [x] @spastorino\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2648933147,
+      "author": "nikomatsakis",
+      "created_at": "2025-02-10T18:46:04Z",
+      "updated_at": "2025-02-10T18:46:04Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 2649121184,
+      "author": "rfcbot",
+      "created_at": "2025-02-10T20:07:24Z",
+      "updated_at": "2025-02-10T20:07:24Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/136458#issuecomment--1661226910). :bell:"
+    },
+    {
+      "id": 2672566007,
+      "author": "rfcbot",
+      "created_at": "2025-02-20T20:07:51Z",
+      "updated_at": "2025-02-20T20:07:51Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/136458#issuecomment-2633740386), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

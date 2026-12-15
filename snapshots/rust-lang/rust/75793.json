@@ -1,0 +1,41 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 75793,
+  "title": "Impl task::Wake for Fn",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "a1phyr",
+  "created_at": "2020-08-21T23:34:15Z",
+  "closed_at": "2021-02-08T07:20:40Z",
+  "labels": [
+    "A-async-await",
+    "S-waiting-on-review",
+    "T-libs-api",
+    "disposition-close",
+    "finished-final-comment-period",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 769762113,
+      "author": "KodrAus",
+      "created_at": "2021-01-29T11:56:29Z",
+      "updated_at": "2021-01-29T11:56:29Z",
+      "body": "Thanks for the PR @a1phyr!\n\n@rfcbot fcp close\n\nI think we should not add a blanket impl of `Fn` for `Wake` (at least not now), and instead consider an inherent method that wraps up an implementation for you. It seems convenient to add a blanket impl, but its utility doesn't seem to outweigh the limitations of betting on the blanket.\n\nSo instead of writing this:\n\n```rust\nuse std::{sync::Arc, task::Waker};\n\nlet waker = Waker::from(Arc::new(|| {\n    println!(\"Woken !\");\n}));\n```\n\nYou would instead write this:\n\n```rust\nuse std::task::Waker;\n\nlet waker = Waker::from_fn(|| {\n    println!(\"Woken !\");\n});\n```\n\nSince we already have a completed FCP for the `Wake` trait itself in #74304 if we did want to reconsider a blanket `Fn` impl in the future then we'd do it with backwards compatibility in mind there."
+    },
+    {
+      "id": 769762122,
+      "author": "rfcbot",
+      "created_at": "2021-01-29T11:56:30Z",
+      "updated_at": "2021-02-04T11:14:39Z",
+      "body": "Team member @KodrAus has proposed to close this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @KodrAus\n* [x] @dtolnay\n* [x] @m-ou-se\n* [ ] @sfackler\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 773233611,
+      "author": "rfcbot",
+      "created_at": "2021-02-04T11:20:33Z",
+      "updated_at": "2021-02-04T11:20:33Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/75793#issuecomment-769762122). :bell:"
+    }
+  ]
+}

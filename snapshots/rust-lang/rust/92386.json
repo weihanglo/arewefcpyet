@@ -1,0 +1,79 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 92386,
+  "title": "Make `unused_lifetimes` lint warn-by-default",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "Aaron1011",
+  "created_at": "2021-12-29T03:25:48Z",
+  "closed_at": "2022-02-16T02:29:37Z",
+  "labels": [
+    "S-waiting-on-author",
+    "T-lang"
+  ],
+  "comments": [
+    {
+      "id": 1015722122,
+      "author": "joshtriplett",
+      "created_at": "2022-01-18T18:49:39Z",
+      "updated_at": "2022-01-18T18:49:39Z",
+      "body": "We discussed this in today's @rust-lang/rust meeting. We're in favor of making this warn by default, *despite* the large number of warnings. It'll catch a very common issue.\n\nHowever, we do want to address the issues that @Mark-Simulacrum and @scottmcm raised above. So, we'll start an FCP to gauge consensus, but add some blocking concerns for those issues.\n\n@rfcbot merge"
+    },
+    {
+      "id": 1015722133,
+      "author": "rfcbot",
+      "created_at": "2022-01-18T18:49:40Z",
+      "updated_at": "2022-01-18T18:50:35Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Aaron1011\n* [ ] @cramertj\n* [ ] @davidtwco\n* [ ] @eddyb\n* [ ] @estebank\n* [x] @joshtriplett\n* [ ] @lcnr\n* [ ] @matthewjasper\n* [ ] @michaelwoerister\n* [ ] @nagisa\n* [ ] @nikomatsakis\n* [ ] @oli-obk\n* [ ] @petrochenkov\n* [ ] @pnkfelix\n* [ ] @scottmcm\n* [ ] @wesleywiser\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1015722493,
+      "author": "joshtriplett",
+      "created_at": "2022-01-18T18:50:13Z",
+      "updated_at": "2022-01-18T18:50:13Z",
+      "body": "@rfcbot cancel"
+    },
+    {
+      "id": 1015722502,
+      "author": "rfcbot",
+      "created_at": "2022-01-18T18:50:14Z",
+      "updated_at": "2022-01-18T18:50:14Z",
+      "body": "@joshtriplett proposal cancelled."
+    },
+    {
+      "id": 1015722566,
+      "author": "joshtriplett",
+      "created_at": "2022-01-18T18:50:18Z",
+      "updated_at": "2022-01-18T18:50:18Z",
+      "body": "@rfcbot merge"
+    },
+    {
+      "id": 1015722615,
+      "author": "rfcbot",
+      "created_at": "2022-01-18T18:50:22Z",
+      "updated_at": "2022-01-18T20:21:04Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @cramertj\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @pnkfelix\n* [x] @scottmcm\n\nConcerns:\n\n* allow-underscores-to-silence-the-lint (https://github.com/rust-lang/rust/pull/92386#issuecomment-1015740199)\n* lifetimes-are-semver-exposed-in-pub-traits (https://github.com/rust-lang/rust/pull/92386#issuecomment-1015723902)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1015723902,
+      "author": "pnkfelix",
+      "created_at": "2022-01-18T18:52:08Z",
+      "updated_at": "2022-01-18T18:52:08Z",
+      "body": "@rfcbot concern lifetimes-are-semver-exposed-in-pub-traits\n\nSee https://github.com/rust-lang/rust/pull/92386#issuecomment-1013507194 : we may want to revise how the lint is dealing with `pub trait Trait<'a> { fn with_method(&self); }`, since 1. that may provide utility that we are currently overlooking and 2. we don't want to encourage authors to silently break semver without due consideration."
+    },
+    {
+      "id": 1015740199,
+      "author": "scottmcm",
+      "created_at": "2022-01-18T19:13:54Z",
+      "updated_at": "2022-01-18T19:13:54Z",
+      "body": "First, I absolutely want to get this as warn-by-default.  But\n\n@rfcbot concern allow-underscores-to-silence-the-lint\n\nRelated to pnkfelix's concern, I think it's important to give a way to silence the lint other than `allow`ing it.  We compile `let _foo = ...;` and `fn _bar() { ... }` without linting, so it should also be ok to have `'_quz`.\n\nI think that also helps provide hints/fixes compliant with felix's concern, too.  It could always suggest removing an unused lifetime from a `fn`, since that can't be turbofished, but in other places -- especially on `pub` items -- it could instead give a machine-applicable suggestion to rename it with a `_` in front, as that's non-breaking.\n\nPrecedent: `let foo = 4;` suggests \"if this is intentional, prefix it with an underscore: `_foo`\", not \"remove it\".\n\n(Resolving this concern doesn't require fancy complicated suggestions, though.  So long as names starting with underscores don't lint, I'll resolve it.  Additional QoL stuff after that doesn't need to block FCP.)"
+    },
+    {
+      "id": 1015802526,
+      "author": "nikomatsakis",
+      "created_at": "2022-01-18T20:21:01Z",
+      "updated_at": "2022-01-18T20:21:01Z",
+      "body": "@rfcbot reviewed"
+    }
+  ]
+}

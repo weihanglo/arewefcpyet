@@ -1,0 +1,65 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 165366,
+  "title": "Add lint against duplicate parameter names in fns without body",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "annieversary",
+  "created_at": "2026-11-02T17:25:28Z",
+  "closed_at": "2026-11-22T23:52:19Z",
+  "labels": [
+    "I-lang-radar",
+    "S-waiting-on-bors",
+    "T-compiler",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "perf-regression",
+    "perf-regression-triaged",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 6783353726,
+      "author": "traviscross",
+      "created_at": "2026-11-11T00:36:03Z",
+      "updated_at": "2026-11-11T00:36:03Z",
+      "body": "The lint we'd be adopting here is named `DUPLICATE_PARAMETER_NAMES` and is warn-by-default.\n\nMakes sense to me.  Thanks @annieversary, @JonathanBrouwer.\n\n@rfcbot fcp merge lang\n"
+    },
+    {
+      "id": 6783354700,
+      "author": "rust-rfcbot",
+      "created_at": "2026-11-11T00:36:07Z",
+      "updated_at": "2026-11-11T16:46:41Z",
+      "body": "@traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @scottmcm\n* [ ] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 6801595418,
+      "author": "scottmcm",
+      "created_at": "2026-11-11T16:40:54Z",
+      "updated_at": "2026-11-11T16:42:09Z",
+      "body": "Big fan.  A great example of my \"well the behaviour is obviously defined but it's not what you want, so lint\" heuristic.\n\nAnd if people don't want to write a specific name they have the option of using `_` instead, rather than suppressing. \n\n@rfcbot reviewed\n\n---\n\nPersonally I'd probably like to move this to deny, even, since I can't imagine that this is ever intentional, but that should wait a couple releases to give people some time.  So warn right now is good."
+    },
+    {
+      "id": 6801728183,
+      "author": "joshtriplett",
+      "created_at": "2026-11-11T16:46:37Z",
+      "updated_at": "2026-11-11T16:46:37Z",
+      "body": "Do we already have a test case for `fn func(_: bool, _: bool)`, to make sure it doesn't lint? Skimmed through the test cases, and didn't see it, but it might already exist in code that wasn't in context.\n\nSeems fine otherwise:\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 6801730757,
+      "author": "rust-rfcbot",
+      "created_at": "2026-11-11T16:46:44Z",
+      "updated_at": "2026-11-11T16:46:44Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/165366#issuecomment-6783354700). :bell:"
+    },
+    {
+      "id": 7065943204,
+      "author": "rust-rfcbot",
+      "created_at": "2026-11-21T16:48:41Z",
+      "updated_at": "2026-11-21T16:48:41Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/165366#issuecomment-6783354700), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

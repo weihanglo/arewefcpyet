@@ -1,0 +1,60 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 115660,
+  "title": "rustdoc: allow resizing the sidebar / hiding the top bar",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "notriddle",
+  "created_at": "2023-09-08T04:29:50Z",
+  "closed_at": "2023-12-15T14:47:45Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-rustdoc",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1737948735,
+      "author": "GuillaumeGomez",
+      "created_at": "2023-09-27T19:19:11Z",
+      "updated_at": "2023-09-27T19:19:11Z",
+      "body": "Looks all good to me, thanks!\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 1737948762,
+      "author": "rfcbot",
+      "created_at": "2023-09-27T19:19:13Z",
+      "updated_at": "2023-12-04T20:51:23Z",
+      "body": "Team member @GuillaumeGomez has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @GuillaumeGomez\n* [ ] @Manishearth\n* [x] @Nemo157\n* [ ] @aDotInTheVoid\n* [x] @camelid\n* [x] @jsha\n* [x] @notriddle\n\nConcerns:\n\n* ~~sidebar-icon~~ resolved by https://github.com/rust-lang/rust/pull/115660#issuecomment-1751789382\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1742419684,
+      "author": "notriddle",
+      "created_at": "2023-10-02T05:30:05Z",
+      "updated_at": "2023-10-02T05:30:05Z",
+      "body": "@rfcbot concern sidebar-icon\n\nI should fix this PR so that the SVG for hide-sidebar-button is only downloaded if it's visible."
+    },
+    {
+      "id": 1751789382,
+      "author": "notriddle",
+      "created_at": "2023-10-07T18:29:14Z",
+      "updated_at": "2023-10-07T23:20:54Z",
+      "body": "@rfcbot resolve sidebar-icon\n\nI've pushed two commits to resolve perf problems. One of them is inlining the sidebar icon into the CSS file (optimizing it so it takes less space).\n\nThe other change works around a problem I noticed while testing this on a few different browsers and pages: layout jank. This change works around the slowness of reflowing very large pages by having the sidebar resize separately from the content area.\n\nThe below video demonstrates the difference (old version on left, new version on right):\n\nhttps://github.com/rust-lang/rust/assets/1593513/43627eb5-5ce7-44bf-a3ed-2718d4441da4"
+    },
+    {
+      "id": 1839457048,
+      "author": "rfcbot",
+      "created_at": "2023-12-04T20:52:07Z",
+      "updated_at": "2023-12-04T20:52:07Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/115660#issuecomment-1737948762). :bell:"
+    },
+    {
+      "id": 1856574909,
+      "author": "rfcbot",
+      "created_at": "2023-12-14T20:55:00Z",
+      "updated_at": "2023-12-14T20:55:00Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/115660#issuecomment-1737948762), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

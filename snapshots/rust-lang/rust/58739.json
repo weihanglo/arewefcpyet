@@ -1,0 +1,69 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 58739,
+  "title": "More restrictive 2 phase borrows - take 2",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "matthewjasper",
+  "created_at": "2019-02-25T20:45:00Z",
+  "closed_at": "2019-04-07T03:37:59Z",
+  "labels": [
+    "A-NLL",
+    "S-waiting-on-bors",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors"
+  ],
+  "comments": [
+    {
+      "id": 470676858,
+      "author": "pnkfelix",
+      "created_at": "2019-03-07T20:14:23Z",
+      "updated_at": "2019-03-07T20:14:23Z",
+      "body": "A (proper) subset of the language team discussed this at the weekly meeting. The people present agreed that a warning-cycled future compatibility lint makes sense here; the cases of breakage outlined by the crater run above justify not jumping straight to a hard error, while the need to accommodate the formal model justify working towards making it a hard error eventually.\n\n(The rough plan, as we understand it, is that we will deploy with a warning initially, and the upgrade to a hard error will in some manner be tied to the timing of when we go from NLL migration mode to so-called \"full NLL\".)\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 470676860,
+      "author": "rfcbot",
+      "created_at": "2019-03-07T20:14:23Z",
+      "updated_at": "2019-03-25T21:55:15Z",
+      "body": "Team member @pnkfelix has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Centril\n* [x] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n* [x] @withoutboats\n\nConcerns:\n\n* ~~breaks-existing-users~~ resolved by https://github.com/rust-lang/rust/issues/58739#issuecomment-476392774\n* ~~documentation~~ resolved by https://github.com/rust-lang/rust/issues/58739#issuecomment-476392774\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 470682840,
+      "author": "joshtriplett",
+      "created_at": "2019-03-07T20:32:41Z",
+      "updated_at": "2019-03-07T20:32:41Z",
+      "body": "@rfcbot concern documentation\n\nThis issue seems to assume a pre-existing understanding of the change semantics. Could you please document, somewhere, *exactly* what cases this changes?\n\nI thought our disposition of #56254 resulted in saying we didn't want to make things more restrictive after all. What's the new proposal for \"take 2\"? I'm not seeing that anywhere."
+    },
+    {
+      "id": 472447825,
+      "author": "joshtriplett",
+      "created_at": "2019-03-13T14:35:03Z",
+      "updated_at": "2019-03-13T14:35:03Z",
+      "body": "@rfcbot concern breaks-existing-users\n\nReading this issue more closely, I can see that the crater run shows that we have known breakage of existing users. (And, of course, crater is just an early warning system, and if we have known breakage in crater we may well have further breakage invisible to crater.)\n\nI don't consider it acceptable for us to break existing users in order to change the language semantics to make it easier to model.\n\nI deeply appreciate the substantial amount of effort people are going through to model the language. I'd love to see a model of Rust.\n\nWe don't break existing users of Rust."
+    },
+    {
+      "id": 476392774,
+      "author": "joshtriplett",
+      "created_at": "2019-03-25T21:55:13Z",
+      "updated_at": "2019-03-25T21:55:13Z",
+      "body": "@rfcbot resolve breaks-existing-users\n@rfcbot resolve documentation\n@rfcbot reviewed\n\nWith the note above from @nikomatsakis, this seems reasonable to me.\n\nI would also add that we should not ship any future stable feature with a known bug that accepts code we know we may want to reject in the future, as it would lead to a similar issue."
+    },
+    {
+      "id": 476392798,
+      "author": "rfcbot",
+      "created_at": "2019-03-25T21:55:16Z",
+      "updated_at": "2019-03-25T21:55:16Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/58739#issuecomment-470676860). :bell:"
+    },
+    {
+      "id": 480078588,
+      "author": "rfcbot",
+      "created_at": "2019-04-04T21:57:07Z",
+      "updated_at": "2019-04-04T21:57:07Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/58739#issuecomment-470676860), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

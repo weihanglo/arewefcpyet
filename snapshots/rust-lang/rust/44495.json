@@ -1,0 +1,56 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 44495,
+  "title": "Tracking issue for RFC 2086: Allow Irrefutable Patterns in if-let and while-let statements",
+  "kind": "issue",
+  "state": "closed",
+  "author": "aturon",
+  "created_at": "2017-09-11T16:14:34Z",
+  "closed_at": "2019-01-12T23:24:56Z",
+  "labels": [
+    "B-RFC-approved",
+    "C-tracking-issue",
+    "E-mentor",
+    "T-compiler",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 421592215,
+      "author": "Centril",
+      "created_at": "2018-09-15T16:06:57Z",
+      "updated_at": "2018-09-15T16:06:57Z",
+      "body": "@rfcbot merge\n\nThis was implemented in https://github.com/rust-lang/rust/pull/49469 which was merged on 2018-06-26 which was 11 weeks ago (more than enough...). I thus propose that we stabilize it with an amendment to make the default lint level `Warn` instead of `Deny` (reasons outlined in https://github.com/rust-lang/rust/issues/44495#issuecomment-421588956).\n\nUnstable book:\n+ https://github.com/rust-lang/rust/blob/master/src/doc/unstable-book/src/language-features/irrefutable-let-patterns.md\n\nTests:\n+ https://github.com/rust-lang/rust/blob/master/src/test/ui/should-fail-with_gate_irrefutable_pattern_deny.rs\n+ https://github.com/rust-lang/rust/blob/master/src/test/ui/run-pass/binding/allow_irrefutable_let_patterns.rs"
+    },
+    {
+      "id": 421592217,
+      "author": "rfcbot",
+      "created_at": "2018-09-15T16:06:57Z",
+      "updated_at": "2018-09-27T01:56:31Z",
+      "body": "Team member @Centril has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @Centril\n* [x] @Zoxc\n* [x] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [x] @estebank\n* [x] @joshtriplett\n* [x] @michaelwoerister\n* [x] @nagisa\n* [ ] @nikomatsakis\n* [x] @nrc\n* [x] @oli-obk\n* [x] @petrochenkov\n* [x] @pnkfelix\n* [x] @scottmcm\n* [x] @varkor\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 424917495,
+      "author": "scottmcm",
+      "created_at": "2018-09-27T00:44:55Z",
+      "updated_at": "2018-09-27T00:44:55Z",
+      "body": "@rfcbot reviewed\n\nThat said, I still lean towards deny here.  I don't think my \"WIP reasoning\" is a strong argument for warn here, because there obviously aren't any more alternatives that you could be intending to add later.  "
+    },
+    {
+      "id": 424931494,
+      "author": "rfcbot",
+      "created_at": "2018-09-27T02:00:34Z",
+      "updated_at": "2018-09-27T02:00:34Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/44495#issuecomment-421592217). :bell:"
+    },
+    {
+      "id": 427620879,
+      "author": "rfcbot",
+      "created_at": "2018-10-07T02:35:40Z",
+      "updated_at": "2018-10-07T02:35:40Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/44495#issuecomment-421592217), is now **complete**."
+    }
+  ]
+}

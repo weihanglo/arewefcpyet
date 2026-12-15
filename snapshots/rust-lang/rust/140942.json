@@ -1,0 +1,82 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 140942,
+  "title": "const-eval: allow constants to refer to mutable/external memory, but reject such constants as patterns",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "RalfJung",
+  "created_at": "2025-05-12T12:01:31Z",
+  "closed_at": "2025-06-27T03:56:40Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 2874623224,
+      "author": "traviscross",
+      "created_at": "2025-05-13T00:13:59Z",
+      "updated_at": "2025-05-13T00:16:30Z",
+      "body": "As discussed in https://github.com/rust-lang/rust/issues/140653#issuecomment-2860131843, this sounds right to me, and I propose that we do it.\n\n@rfcbot fcp merge\n"
+    },
+    {
+      "id": 2874623279,
+      "author": "rfcbot",
+      "created_at": "2025-05-13T00:14:01Z",
+      "updated_at": "2025-06-04T15:27:09Z",
+      "body": "Team member @traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nConcerns:\n\n* ~~whole team signoff~~ resolved by https://github.com/rust-lang/rust/pull/140942#issuecomment-2940463079\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2898460751,
+      "author": "tmandry",
+      "created_at": "2025-05-21T15:53:14Z",
+      "updated_at": "2025-05-21T15:53:14Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 2898463488,
+      "author": "rfcbot",
+      "created_at": "2025-05-21T15:54:14Z",
+      "updated_at": "2025-05-21T15:54:14Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/140942#issuecomment-2874623279). :bell:"
+    },
+    {
+      "id": 2899390328,
+      "author": "tmandry",
+      "created_at": "2025-05-21T22:19:50Z",
+      "updated_at": "2025-05-21T22:19:50Z",
+      "body": "@rfcbot concern whole team signoff\n\nThe proposal is to allow shared references to mutable memory in consts, but not to allow those consts to be used in patterns. This is a notable expansion and it is (to my knowledge) the first time we are not allowing a const to be used in a pattern, which constrains future decisions. I don't have a problem with it, and I think we probably should do it, but I would like the full team to know about it because it didn't have an RFC.\n\n---\n\nOn a meta note, I keep having the feeling that this cluster of features is being \"designed just in time\". That is not to criticize anyone. Every decision we make seems reasonable and has good rationale, but it makes me nervous because I can't tell where we will ultimately end up as we go down this road. The path we are committing to here is something I'd ideally love to have considered in an RFC.\n\nOn the other hand, maybe this is working as intended? There are a lot of details to work out, and I don't know of anyone with a crystal ball who can foresee every implication. And if we did consider every implication it might overwhelm the lang team into indecision :).\n\nI think we are far enough down this path that there's nothing to be done here, but it's something to think about."
+    },
+    {
+      "id": 2940462484,
+      "author": "nikomatsakis",
+      "created_at": "2025-06-04T15:26:52Z",
+      "updated_at": "2025-06-04T15:26:52Z",
+      "body": "@rfcbot fcp reviewed\n\nThis feels like it should work to me-- i'll leave a more extended comment with some thoughts."
+    },
+    {
+      "id": 2940463079,
+      "author": "tmandry",
+      "created_at": "2025-06-04T15:27:04Z",
+      "updated_at": "2025-06-04T15:27:04Z",
+      "body": "@rfcbot resolve whole team signoff"
+    },
+    {
+      "id": 2940463482,
+      "author": "rfcbot",
+      "created_at": "2025-06-04T15:27:11Z",
+      "updated_at": "2025-06-04T15:27:11Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/140942#issuecomment-2874623279). :bell:"
+    },
+    {
+      "id": 2972839130,
+      "author": "rfcbot",
+      "created_at": "2025-06-14T15:41:39Z",
+      "updated_at": "2025-06-14T15:41:39Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/140942#issuecomment-2874623279), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

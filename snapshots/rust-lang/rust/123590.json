@@ -1,0 +1,147 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 123590,
+  "title": "Edition 2024: don't special-case diverging blocks as much",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "WaffleLapkin",
+  "created_at": "2024-04-07T10:57:15Z",
+  "closed_at": "2024-06-03T06:06:25Z",
+  "labels": [
+    "A-edition-2024",
+    "A-never-type",
+    "T-lang",
+    "T-rustfmt",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "needs-fcp"
+  ],
+  "comments": [
+    {
+      "id": 2047930178,
+      "author": "nikomatsakis",
+      "created_at": "2024-04-10T16:00:39Z",
+      "updated_at": "2024-04-10T16:04:08Z",
+      "body": "@rfcbot merge\n\nWe discussed this in @rust-lang/lang today. My takeaways from the meeting (and I think roughly meeting consensus) was...\n\n* We agree that the current behavior can be confusing. In general, people find the rules around when a `;` is required confusing, and this special case can make things even more so. In practice many people seem to just add or remove `;` as prompted by the compiler until they get a feel for it, and so it seems likely that this may not be noticeable, or might even make developing those intutions easier, since the underlying system will be more straightforward.\n* But there are some examples where adding a `;` *felt* like the obvious thing to do, e.g., `{return foo;}` or `{panic!(\"foo\");}` -- to the extent that `rustfmt` even adds the `;` automatically.\n* If we change the behavior in a future Rust edition, keeping with the Edition tenet that \"Rust should feel like one language\", we also want to add lints to adjust code in past editions even if its not needed.\n\nImmediate next step being merged here: land this on nightly so that we can begin experimenting and make sure there aren't cases we've overlooked where this rule is important."
+    },
+    {
+      "id": 2047930257,
+      "author": "rfcbot",
+      "created_at": "2024-04-10T16:00:42Z",
+      "updated_at": "2024-04-10T16:01:39Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Aaron1011\n* [ ] @calebcartwright\n* [ ] @cjgillot\n* [ ] @compiler-errors\n* [ ] @davidtwco\n* [ ] @eddyb\n* [ ] @estebank\n* [ ] @jackh726\n* [ ] @joshtriplett\n* [ ] @lcnr\n* [ ] @matthewjasper\n* [ ] @michaelwoerister\n* [ ] @nagisa\n* [x] @nikomatsakis\n* [ ] @oli-obk\n* [ ] @petrochenkov\n* [ ] @pnkfelix\n* [ ] @scottmcm\n* [ ] @tmandry\n* [ ] @wesleywiser\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2047930956,
+      "author": "nikomatsakis",
+      "created_at": "2024-04-10T16:01:04Z",
+      "updated_at": "2024-04-10T16:04:04Z",
+      "body": "@rfcbot fcp cancel\n\n1@#!$! too many teams."
+    },
+    {
+      "id": 2047931006,
+      "author": "rfcbot",
+      "created_at": "2024-04-10T16:01:05Z",
+      "updated_at": "2024-04-10T16:03:59Z",
+      "body": "@nikomatsakis proposal cancelled."
+    },
+    {
+      "id": 2047931721,
+      "author": "nikomatsakis",
+      "created_at": "2024-04-10T16:01:27Z",
+      "updated_at": "2024-04-10T16:03:50Z",
+      "body": "@rfcbot merge\n\nWe discussed this in @rust-lang/lang today. My takeaways from the meeting (and I think roughly meeting consensus) was...\n\n* We agree that the current behavior can be confusing. In general, people find the rules around when a `;` is required confusing, and this special case can make things even more so. In practice many people seem to just add or remove `;` as prompted by the compiler until they get a feel for it, and so it seems likely that this may not be noticeable, or might even make developing those intutions easier, since the underlying system will be more straightforward.\n* But there are some examples where adding a `;` *felt* like the obvious thing to do, e.g., `{return foo;}` or `{panic!(\"foo\");}` -- to the extent that `rustfmt` even adds the `;` automatically.\n* If we change the behavior in a future Rust edition, keeping with the Edition tenet that \"Rust should feel like one language\", we also want to add lints to adjust code in past editions even if its not needed.\n\nImmediate next step being merged here: land this on nightly so that we can begin experimenting and make sure there aren't cases we've overlooked where this rule is important."
+    },
+    {
+      "id": 2047931798,
+      "author": "rfcbot",
+      "created_at": "2024-04-10T16:01:29Z",
+      "updated_at": "2024-04-10T16:03:46Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @calebcartwright\n* [ ] @compiler-errors\n* [ ] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @pnkfelix\n* [ ] @scottmcm\n* [ ] @tmandry\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2047933381,
+      "author": "compiler-errors",
+      "created_at": "2024-04-10T16:02:17Z",
+      "updated_at": "2024-04-10T16:03:36Z",
+      "body": "@rfcbot fcp cancel"
+    },
+    {
+      "id": 2047933432,
+      "author": "nikomatsakis",
+      "created_at": "2024-04-10T16:02:18Z",
+      "updated_at": "2024-04-10T16:03:32Z",
+      "body": "Oh dear, this still includes @rust-lang/style ... good lord. This is annoying.\n\n@rfcbot fcp cancel\n\n@rustbot labels -T-style"
+    },
+    {
+      "id": 2047933465,
+      "author": "rfcbot",
+      "created_at": "2024-04-10T16:02:19Z",
+      "updated_at": "2024-04-10T16:03:28Z",
+      "body": "@compiler-errors proposal cancelled."
+    },
+    {
+      "id": 2047934103,
+      "author": "nikomatsakis",
+      "created_at": "2024-04-10T16:02:39Z",
+      "updated_at": "2024-04-10T16:02:39Z",
+      "body": "@rfcbot merge\n\nWe discussed this in @rust-lang/lang today. My takeaways from the meeting (and I think roughly meeting consensus) was...\n\n* We agree that the current behavior can be confusing. In general, people find the rules around when a `;` is required confusing, and this special case can make things even more so. In practice many people seem to just add or remove `;` as prompted by the compiler until they get a feel for it, and so it seems likely that this may not be noticeable, or might even make developing those intutions easier, since the underlying system will be more straightforward.\n* But there are some examples where adding a `;` *felt* like the obvious thing to do, e.g., `{return foo;}` or `{panic!(\"foo\");}` -- to the extent that `rustfmt` even adds the `;` automatically.\n* If we change the behavior in a future Rust edition, keeping with the Edition tenet that \"Rust should feel like one language\", we also want to add lints to adjust code in past editions even if its not needed.\n\nImmediate next step being merged here: land this on nightly so that we can begin experimenting and make sure there aren't cases we've overlooked where this rule is important."
+    },
+    {
+      "id": 2047934150,
+      "author": "rfcbot",
+      "created_at": "2024-04-10T16:02:41Z",
+      "updated_at": "2024-05-15T03:30:27Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @joshtriplett\n* [x] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n* [x] @tmandry\n\nConcerns:\n\n* ~~is it worth the churn~~ resolved by https://github.com/rust-lang/rust/pull/123590#issuecomment-2101648787\n* ~~return-churn~~ resolved by https://github.com/rust-lang/rust/pull/123590#issuecomment-2075284203\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2047979770,
+      "author": "scottmcm",
+      "created_at": "2024-04-10T16:19:35Z",
+      "updated_at": "2024-04-10T16:19:35Z",
+      "body": "@rfcbot concern return-churn\n\nGiven that we're been encouraging\n```rust\nlet … else {\n    return;\n};\n```\nin the current edition, I think jumping directly to \"nope, hard error\" on an edition edge is too severe.\n\nSince as I read this it would make this part of the 2024 edition and I think right now that I'd block on that going to stable, I think a concern is procedurally right here?  I don't want to get to Sept and raise a concern then on the whole edition.\n\nI'm absolutely in favour of experimenting with this in nightly, but maybe as a `-Z` flag or feature flag or lint or … instead?\n\n(Or, as described above in https://github.com/rust-lang/rust/pull/123590#issuecomment-2047920995 , I'd also be happy with a less strong version of this that doesn't break *keyworded* divergence.)"
+    },
+    {
+      "id": 2075284203,
+      "author": "scottmcm",
+      "created_at": "2024-04-24T15:54:44Z",
+      "updated_at": "2024-04-24T15:54:44Z",
+      "body": "The \"hard edge\" problem sounds like it's resolved, so that it's possible to check in rustfmt-compliant code that compiles before and after the edition, with the `;` being optional, so I guess I can \n@rfcbot resolve return-churn\n\n(We might get a new one from the discussion in triage today, but I want to acknowledge the work done already.)"
+    },
+    {
+      "id": 2075381076,
+      "author": "tmandry",
+      "created_at": "2024-04-24T16:33:21Z",
+      "updated_at": "2024-04-24T16:33:21Z",
+      "body": "@rfcbot concern is it worth the churn\n\nI'd like to get an idea of how much churn there is, so we can make a decision about the tradeoffs. So far this feels like more of a theoretical improvement, but one that has very concrete churn (though it is automated at least). I'm not sure if that churn is worth it.\n\nIn the lang team meeting today we discussed using the standard library as a testing ground.\n\n> First, I would expect this change to be much bigger than the examples given in this thread already.\n\nMost tests are not using edition 2024, which is one reason the change wouldn't be large."
+    },
+    {
+      "id": 2101648787,
+      "author": "tmandry",
+      "created_at": "2024-05-08T23:16:48Z",
+      "updated_at": "2024-05-08T23:16:48Z",
+      "body": "On the basis of choosing Option 2 above,\n\n@rfcbot resolve is it worth the churn\n\n@calebcartwright To your question about rustfmt, I personally lean toward the feeling that rustfmt should _have an opinion_ about how to do this, especially if we aren't committing to changing it in the future. This seems consistent with rustfmt's role of making style consistent across a codebase (and eliminating annoying code review comments!)\n\nClearly there are people who prefer one and people who prefer the other, so perhaps this would be an option they could set."
+    },
+    {
+      "id": 2111335955,
+      "author": "tmandry",
+      "created_at": "2024-05-14T23:45:29Z",
+      "updated_at": "2024-05-14T23:45:29Z",
+      "body": "@rfcbot reviewed\n\nI'm good to move forward on this change, because it gives Rust's type system a simpler and more syntactic rule for when a block has the type `!`. While we use (and want) CFG analysis for borrow checking, there's no reason it needs to be used for regular types.\n\nThis is a minor improvement, but one that makes the language more consistent, and those kinds of improvements compound. Unless there's a significant downside we don't know about yet, I think we should do it."
+    },
+    {
+      "id": 2111336224,
+      "author": "rfcbot",
+      "created_at": "2024-05-14T23:45:35Z",
+      "updated_at": "2024-05-14T23:45:35Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/123590#issuecomment-2047934150). :bell:"
+    },
+    {
+      "id": 2130522442,
+      "author": "rfcbot",
+      "created_at": "2024-05-24T23:45:47Z",
+      "updated_at": "2024-05-24T23:45:47Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/123590#issuecomment-2047934150), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

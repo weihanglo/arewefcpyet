@@ -1,0 +1,69 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 132611,
+  "title": "Add `AsyncFn*` to the prelude in all editions",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "compiler-errors",
+  "created_at": "2024-11-04T19:42:07Z",
+  "closed_at": "2024-11-24T07:36:27Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-lang",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors"
+  ],
+  "comments": [
+    {
+      "id": 2455589108,
+      "author": "traviscross",
+      "created_at": "2024-11-04T19:59:35Z",
+      "updated_at": "2024-11-04T20:19:26Z",
+      "body": "@rfcbot fcp merge\n@rustbot labels +I-lang-nominated +I-libs-api-nominated\n\nWith both the `Fn` traits and `Future` in the prelude (the latter in Rust 2024+), it makes a lot of sense to me to include these in the prelude also.  There's no reason we can't include these traits in the prelude across all editions, especially by doing this at the time of stabilization, and so that seems best in terms of maximizing consistency across editions."
+    },
+    {
+      "id": 2455589182,
+      "author": "rfcbot",
+      "created_at": "2024-11-04T19:59:38Z",
+      "updated_at": "2024-11-13T16:34:40Z",
+      "body": "Team member @traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [x] @m-ou-se\n* [x] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2455988827,
+      "author": "tmandry",
+      "created_at": "2024-11-05T00:41:05Z",
+      "updated_at": "2024-11-05T00:41:05Z",
+      "body": "Yes, I think `AsyncFn*` (however we spell it) should be on par with the `Fn*` traits and we should put them in the prelude for every edition if possible.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 2458123418,
+      "author": "nikomatsakis",
+      "created_at": "2024-11-05T20:47:52Z",
+      "updated_at": "2024-11-05T20:47:52Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 2474105305,
+      "author": "scottmcm",
+      "created_at": "2024-11-13T16:24:53Z",
+      "updated_at": "2024-11-13T16:24:53Z",
+      "body": "I'm extremely ambivalent, but I don't want to block, so whatever, niko says I can check a box while abstaining.\n@rfcbot reviewed "
+    },
+    {
+      "id": 2474105994,
+      "author": "rfcbot",
+      "created_at": "2024-11-13T16:25:07Z",
+      "updated_at": "2024-11-13T16:25:07Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/132611#issuecomment--1839378114). :bell:"
+    },
+    {
+      "id": 2495530600,
+      "author": "rfcbot",
+      "created_at": "2024-11-23T16:27:22Z",
+      "updated_at": "2024-11-23T16:27:22Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/132611#issuecomment--1839378114), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

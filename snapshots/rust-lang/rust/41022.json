@@ -1,0 +1,70 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 41022,
+  "title": "Tracking issue for `:vis` macro matcher",
+  "kind": "issue",
+  "state": "closed",
+  "author": "durka",
+  "created_at": "2017-04-02T19:56:39Z",
+  "closed_at": "2018-09-15T12:13:42Z",
+  "labels": [
+    "B-unstable",
+    "C-tracking-issue",
+    "E-easy",
+    "E-mentor",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 358159818,
+      "author": "cramertj",
+      "created_at": "2018-01-17T01:01:39Z",
+      "updated_at": "2018-01-17T01:01:59Z",
+      "body": "This feature was implemented and tested in https://github.com/rust-lang/rust/pull/41012. AFAICT there have been no issues or problems since then.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 358159824,
+      "author": "rfcbot",
+      "created_at": "2018-01-17T01:01:39Z",
+      "updated_at": "2018-07-27T07:00:56Z",
+      "body": "Team member @cramertj has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [x] @nikomatsakis\n* [x] @nrc\n* [x] @pnkfelix\n* [x] @withoutboats\n\nConcerns:\n\n* ~~if we make further changes to the visibility modifiers as we continue to evolve the module system, will this cause back compat issues here?~~ resolved by https://github.com/rust-lang/rust/issues/41022#issuecomment-408330588\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 358519542,
+      "author": "nrc",
+      "created_at": "2018-01-18T02:39:19Z",
+      "updated_at": "2018-01-18T02:39:19Z",
+      "body": "@rfcbot concern if we make further changes to the visibility modifiers as we continue to evolve the module system, will this cause back compat issues here?"
+    },
+    {
+      "id": 358529572,
+      "author": "durka",
+      "created_at": "2018-01-18T03:50:17Z",
+      "updated_at": "2018-01-18T03:50:17Z",
+      "body": "I would assume that `:vis` will continue to match whatever visibility\nspecifiers are added. Such further changes should be carefully designed to\navoid introducing ambiguities.\n\nOn Wed, Jan 17, 2018 at 9:39 PM, Nick Cameron <notifications@github.com>\nwrote:\n\n> @rfcbot <https://github.com/rfcbot> concern if we make further changes to\n> the visibility modifiers as we continue to evolve the module system, will\n> this cause back compat issues here?\n>\n> —\n> You are receiving this because you authored the thread.\n> Reply to this email directly, view it on GitHub\n> <https://github.com/rust-lang/rust/issues/41022#issuecomment-358519542>,\n> or mute the thread\n> <https://github.com/notifications/unsubscribe-auth/AAC3n525WWXDYbK-7vTJc8J9D2cVRXflks5tLq7tgaJpZM4Mw6bP>\n> .\n>\n"
+    },
+    {
+      "id": 408330588,
+      "author": "nrc",
+      "created_at": "2018-07-27T07:00:54Z",
+      "updated_at": "2018-07-27T07:00:54Z",
+      "body": "@rfcbot resolved if we make further changes to the visibility modifiers as we continue to evolve the module system, will this cause back compat issues here?\n\n(Assuming that `:vis` will match `crate` like `pub(crate)`)"
+    },
+    {
+      "id": 408330594,
+      "author": "rfcbot",
+      "created_at": "2018-07-27T07:00:57Z",
+      "updated_at": "2018-07-27T07:00:57Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/41022#issuecomment-358159824). :bell:"
+    },
+    {
+      "id": 410608447,
+      "author": "rfcbot",
+      "created_at": "2018-08-06T07:02:12Z",
+      "updated_at": "2018-08-06T07:02:12Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/41022#issuecomment-358159824), is now **complete**."
+    }
+  ]
+}

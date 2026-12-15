@@ -1,0 +1,48 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 69813,
+  "title": "Implement BitOr and BitOrAssign for the NonZero integer types",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "thomcc",
+  "created_at": "2020-03-08T00:23:42Z",
+  "closed_at": "2020-04-25T20:54:46Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "S-waiting-on-fcp",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 599168508,
+      "author": "dtolnay",
+      "created_at": "2020-03-15T05:03:37Z",
+      "updated_at": "2020-03-15T05:04:02Z",
+      "body": "@rust-lang/libs: this adds the following **stable** impls, which rely on nonzero integers or'd together being nonzero and previously would have involved unsafe code to encode that knowledge:\n\n```rust\nimpl BitOr<NonZeroU8> for NonZeroU8 {         // NonZeroU8 | NonZeroU8\n    type Output = NonZeroU8;\n}\n\nimpl BitOr<u8> for NonZeroU8 {                // NonZeroU8 | u8\n    type Output = NonZeroU8;\n}\n\nimpl BitOr<NonZeroU8> for u8 {                // u8 | NonZeroU8\n    type Output = NonZeroU8;\n}\n\nimpl BitOrAssign<NonZeroU8> for NonZeroU8 {}  // NonZeroU8 |= NonZeroU8\nimpl BitOrAssign<u8> for NonZeroU8 {}         // NonZeroU8 |= u8\n```\n\nand equivalent for u16, u32, u64, u128, usize, i8, i16, i32, i64, i128, isize.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 599168510,
+      "author": "rfcbot",
+      "created_at": "2020-03-15T05:03:38Z",
+      "updated_at": "2020-04-16T00:34:38Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @KodrAus\n* [x] @SimonSapin\n* [x] @dtolnay\n* [x] @sfackler\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 613974984,
+      "author": "rfcbot",
+      "created_at": "2020-04-15T11:11:50Z",
+      "updated_at": "2020-04-15T11:11:50Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/69813#issuecomment-599168510). :bell:"
+    },
+    {
+      "id": 619363020,
+      "author": "rfcbot",
+      "created_at": "2020-04-25T11:14:04Z",
+      "updated_at": "2020-04-25T11:14:04Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/69813#issuecomment-599168510), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

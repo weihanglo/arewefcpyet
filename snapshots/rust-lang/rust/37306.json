@@ -1,0 +1,37 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 37306,
+  "title": "Add Iterator trait TrustedLen to enable better FromIterator / Extend",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "bluss",
+  "created_at": "2016-10-20T13:15:08Z",
+  "closed_at": "2016-11-04T21:14:52Z",
+  "labels": [
+    "T-libs-api",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 255923951,
+      "author": "alexcrichton",
+      "created_at": "2016-10-25T03:06:04Z",
+      "updated_at": "2016-10-25T03:06:04Z",
+      "body": "@rfcbot fcp merge\n\nI personally feel that we should get rid of the other specialization of `Vec::extend(Vec<T>) -> Vec::append`, but that's a pretty minor concern. Curious what others think!\n\n> Vec::append is moving all the elements by calling memcpy. We give llvm more to chew on if that's replaced by the two loops in .extend().\n\nRight it gives LLVM more to chew on, but we've practically _never_ optimized the standard library for minimizing the amount of code we send to LLVM, so I don't think now's really the time to start. Removing the extra specialization keeps it a little more understandable as there's only one specialization to consider, not multiple.\n"
+    },
+    {
+      "id": 255924386,
+      "author": "rfcbot",
+      "created_at": "2016-10-25T03:09:24Z",
+      "updated_at": "2016-11-03T23:55:26Z",
+      "body": "Team member @alexcrichton has proposed to merge this. The next step is review by the rest of the tagged teams:\n- [x] @BurntSushi\n- [x] @Kimundi\n- [x] @alexcrichton\n- [x] @aturon\n- [x] @brson\n- [x] @sfackler\n\nNo concerns currently listed.\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/dikaiosune/rust-dashboard/blob/master/RFCBOT.md) for info about what commands tagged team members can give me.\n"
+    },
+    {
+      "id": 258309049,
+      "author": "rfcbot",
+      "created_at": "2016-11-03T23:55:27Z",
+      "updated_at": "2016-11-03T23:55:27Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/37306#issuecomment-255924386). :bell:\n\n_psst @alexcrichton, I wasn't able to add the `final-comment-period` label, please do so._\n"
+    }
+  ]
+}

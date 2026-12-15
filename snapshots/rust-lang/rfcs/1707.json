@@ -1,0 +1,50 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 1707,
+  "title": "RFC: Support versioned dependencies on build tools, such as cargo and rustc",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "joshtriplett",
+  "created_at": "2016-08-09T04:37:01Z",
+  "closed_at": "2017-04-29T04:35:30Z",
+  "labels": [
+    "T-dev-tools"
+  ],
+  "comments": [
+    {
+      "id": 269719814,
+      "author": "nrc",
+      "created_at": "2016-12-30T01:35:51Z",
+      "updated_at": "2016-12-30T01:35:51Z",
+      "body": "Thanks for the PR! We discussed this at the tools meeting this week. We agree there is merit in being able to tie projects to working versions of tools;  this has been brought up in the past particularly in the case of nightly, where crates will sometimes only build with certain versions of Rust. However, we saw several downsides to this approach:\n\n* in general, Cargo won't be able to install versions of tools, so all the user gets is an error message\n* since the relationship between tools can be complex, users could easily make mistakes identifying which tools and versions matter\n* its a lot of implementation work to effectively just show an error message\n* this gets somewhat ugly in the extreme of specifying multiple tools and versions\n* there seems much more motivation for specifying the 'Rust' version (including the language, libs, compiler, and Cargo), than any other tools.\n\nTherefore we prefer the approach in #1709 and I propose closing this PR in favour of that one.\n\n@rfcbot: fcp close"
+    },
+    {
+      "id": 269719930,
+      "author": "rfcbot",
+      "created_at": "2016-12-30T01:37:21Z",
+      "updated_at": "2017-01-20T23:14:37Z",
+      "body": "Team member @nrc has proposed to close this. The next step is review by the rest of the tagged teams:\n\n* [x] @alexcrichton\n* [ ] @brson\n* [x] @japaric\n* [x] @michaelwoerister\n* [x] @nrc\n* [x] @vadimcn\n* [x] @wycats\n\nNo concerns currently listed.\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/dikaiosune/rust-dashboard/blob/master/RFCBOT.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 269721224,
+      "author": "japaric",
+      "created_at": "2016-12-30T01:54:45Z",
+      "updated_at": "2016-12-30T01:54:45Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 270205468,
+      "author": "vadimcn",
+      "created_at": "2017-01-03T19:45:49Z",
+      "updated_at": "2017-01-03T19:45:49Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 270672692,
+      "author": "michaelwoerister",
+      "created_at": "2017-01-05T15:35:03Z",
+      "updated_at": "2017-01-05T15:35:03Z",
+      "body": "@rfcbot reviewed"
+    }
+  ]
+}

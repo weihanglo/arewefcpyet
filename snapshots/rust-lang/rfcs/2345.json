@@ -1,0 +1,70 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 2345,
+  "title": "Allow panicking in constants",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "oli-obk",
+  "created_at": "2018-02-22T16:12:45Z",
+  "closed_at": "2018-07-02T18:27:09Z",
+  "labels": [
+    "A-const-eval",
+    "A-machine",
+    "A-panic",
+    "A-typesystem",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 388821628,
+      "author": "pnkfelix",
+      "created_at": "2018-05-14T13:44:42Z",
+      "updated_at": "2018-05-14T13:44:42Z",
+      "body": "@rfcbot fcp merge"
+    },
+    {
+      "id": 388821778,
+      "author": "pnkfelix",
+      "created_at": "2018-05-14T13:45:12Z",
+      "updated_at": "2018-05-14T13:45:12Z",
+      "body": "@rfcbot fcp merge"
+    },
+    {
+      "id": 388821782,
+      "author": "rfcbot",
+      "created_at": "2018-05-14T13:45:12Z",
+      "updated_at": "2018-06-22T17:42:06Z",
+      "body": "Team member @pnkfelix has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [x] @nrc\n* [x] @pnkfelix\n* [x] @scottmcm\n* [ ] @withoutboats\n\nConcerns:\n\n* ~~feature-scoped-to-macros-or-to-their-expansion~~ resolved by https://github.com/rust-lang/rfcs/issues/2345#issuecomment-389104786\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 388824927,
+      "author": "pnkfelix",
+      "created_at": "2018-05-14T13:54:35Z",
+      "updated_at": "2018-05-14T13:54:35Z",
+      "body": "@rfcbot concern feature-scoped-to-macros-or-to-their-expansion\n\nThe change as described in this RFC is written as if it is to solely change the const evaluator to allow the use of the macros `panic!`, `assert!` and `assert_eq!`.\n\nThis is probably just me being pedantic, but: Macros expand at compile time into core expressions. My understanding is that the const-evaluator operates on fully-expanded code (which does include information about how the code was expanded, at least in the AST intermediate representation (HIR); in the MIR I do not think things are quite as simple.\n\nSo: Is the actual change going to be:\n 1. All functions used in the expansions of `panic!`, `assert!` and `assert_eq!` will be marked as `const fn`; thus, if a developer were to manually expand such macro invocations in their own source code, the expressions would continue to be treated as const expressions by the const-eval? Or,\n 2. The const-eval will be able to match the expanded forms of `panic!`, `assert!`, and `assert_eq!`, *including* the meta-data that marks that they came from such macro invocations, and will *only* treat such macro invocations as potential constant expressions. In this scenario, manually expanded instances of these macros will be flagged as *not* constant expressions.\n\nI *assume* that the intention is 1.  It is arguably an implementation detail, except I *think* these functions are part of the public stable `libstd` API, and thus it might be of interest for people making their own variations on `panic!` et al?\n\nAnyway it wasn't quite spelled out in the RFC, so I thought I should make a note of it."
+    },
+    {
+      "id": 389104786,
+      "author": "pnkfelix",
+      "created_at": "2018-05-15T09:32:19Z",
+      "updated_at": "2018-05-15T09:32:19Z",
+      "body": "@rfcbot resolved feature-scoped-to-macros-or-to-their-expansion"
+    },
+    {
+      "id": 399524583,
+      "author": "rfcbot",
+      "created_at": "2018-06-22T17:50:00Z",
+      "updated_at": "2018-06-22T17:50:00Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2345#issuecomment-388821782). :bell:"
+    },
+    {
+      "id": 401883143,
+      "author": "rfcbot",
+      "created_at": "2018-07-02T17:50:36Z",
+      "updated_at": "2018-07-02T17:50:36Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2345#issuecomment-388821782), is now **complete**."
+    }
+  ]
+}

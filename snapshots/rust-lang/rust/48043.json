@@ -1,0 +1,51 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 48043,
+  "title": "Tracking issue for `try_reserve`: RFC 2116 fallible collection allocation",
+  "kind": "issue",
+  "state": "open",
+  "author": "aturon",
+  "created_at": "2018-02-07T03:48:29Z",
+  "closed_at": null,
+  "labels": [
+    "A-allocators",
+    "A-slice-vec",
+    "A-str",
+    "A-vecdeque",
+    "B-RFC-approved",
+    "B-unstable",
+    "C-tracking-issue",
+    "I-libs-radar",
+    "T-libs"
+  ],
+  "comments": [
+    {
+      "id": 522643373,
+      "author": "SimonSapin",
+      "created_at": "2019-08-19T16:03:36Z",
+      "updated_at": "2019-08-19T16:03:36Z",
+      "body": "https://github.com/rust-lang/rust/pull/61780 has merged. I believe it resolves the remaining issues. I’ve updated the API signatures in the issue description.\n\nIs there anything else to tweak here before stabilization? CC @Manishearth for the `hashglobe` crate, @rillian for `mp4parse_fallible`\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 522643377,
+      "author": "rfcbot",
+      "created_at": "2019-08-19T16:03:37Z",
+      "updated_at": "2019-08-19T23:11:19Z",
+      "body": "Team member @SimonSapin has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @Kimundi\n* [x] @SimonSapin\n* [ ] @alexcrichton\n* [ ] @dtolnay\n* [ ] @sfackler\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 522740501,
+      "author": "SimonSapin",
+      "created_at": "2019-08-19T20:27:47Z",
+      "updated_at": "2019-08-19T20:27:47Z",
+      "body": "> Does that involve later possibly adding a type parameter with a default value to TryReserveError?\n\nCorrect.\n\n> If so, that would break code that constructs CapacityOverflow because default type parameters only come into play in type position not expression position.\n\nUgh, that’s a good point. Back to the drawing board I guess.\n\n@rfcbot fcp cancel"
+    },
+    {
+      "id": 522740516,
+      "author": "rfcbot",
+      "created_at": "2019-08-19T20:27:48Z",
+      "updated_at": "2019-08-19T20:27:48Z",
+      "body": "@SimonSapin proposal cancelled."
+    }
+  ]
+}

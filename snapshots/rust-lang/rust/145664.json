@@ -1,0 +1,78 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 145664,
+  "title": "Stabilize `std::panic::Location::file_as_c_str`",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "Darksonn",
+  "created_at": "2025-08-20T15:36:28Z",
+  "closed_at": "2025-09-21T07:50:42Z",
+  "labels": [
+    "A-panic",
+    "I-lang-radar",
+    "S-waiting-on-bors",
+    "S-waiting-on-documentation",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "needs-fcp"
+  ],
+  "comments": [
+    {
+      "id": 3207616291,
+      "author": "traviscross",
+      "created_at": "2025-08-20T18:41:35Z",
+      "updated_at": "2025-08-20T18:41:35Z",
+      "body": "For context, we're making a language guarantee here about how the Rust compiler must work.  After we accept this, it must null-terminate the file names it stores for source location information in the binary.  This guarantee is being relied upon and exposed for the first time with the stabilization of `Location::file_with_nul`, so as with intrinsics, where we must approve the first exposure of the intrinsic on stable, we are here approving the first use of this new guarantee.\n\nGiven the benefits of this to interoperability, and the negligible cost of it, I propose that we do this.\n\n@rfcbot fcp merge\n\nWe should find a place to document this guarantee in the Reference.  @Darksonn, open to ideas and a PR here.\n\ncc @rust-lang/lang-docs\n"
+    },
+    {
+      "id": 3207616400,
+      "author": "rfcbot",
+      "created_at": "2025-08-20T18:41:37Z",
+      "updated_at": "2025-08-29T04:32:59Z",
+      "body": "Team member @traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [ ] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nConcerns:\n\n* ~~name~~ resolved by https://github.com/rust-lang/rust/pull/145664#issuecomment-3235686003\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3211190717,
+      "author": "tmandry",
+      "created_at": "2025-08-21T15:53:45Z",
+      "updated_at": "2025-08-21T15:53:45Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 3211191111,
+      "author": "rfcbot",
+      "created_at": "2025-08-21T15:53:53Z",
+      "updated_at": "2025-08-21T15:53:53Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/145664#issuecomment-3207616400). :bell:"
+    },
+    {
+      "id": 3215655643,
+      "author": "traviscross",
+      "created_at": "2025-08-22T21:04:26Z",
+      "updated_at": "2025-08-22T23:58:01Z",
+      "body": "@rfcbot concern name\n@rustbot labels +I-libs-api-nominated\n\n@jdahlstrom raises a good point.  Let's hold this with a concern and nominate for libs-api for consideration.\n\nMentioned this on the tracking issue here:\n\n- https://github.com/rust-lang/rust/issues/141727#issuecomment-3215660529\n"
+    },
+    {
+      "id": 3235686003,
+      "author": "traviscross",
+      "created_at": "2025-08-29T04:32:54Z",
+      "updated_at": "2025-08-29T04:32:54Z",
+      "body": "@rfcbot resolve name\n\nWhen this is rebased, it'll be updated to what's in:\n\n- https://github.com/rust-lang/rust/pull/145928\n"
+    },
+    {
+      "id": 3235686397,
+      "author": "rust-rfcbot",
+      "created_at": "2025-08-29T04:33:01Z",
+      "updated_at": "2025-08-29T04:33:01Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/145664#issuecomment-3207616400). :bell:"
+    },
+    {
+      "id": 3264562830,
+      "author": "rust-rfcbot",
+      "created_at": "2025-09-08T04:33:26Z",
+      "updated_at": "2025-09-08T04:33:26Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/145664#issuecomment-3207616400), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 79078,
+  "title": "expand/resolve: Turn `#[derive]` into a regular macro attribute",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "petrochenkov",
+  "created_at": "2020-11-15T19:33:14Z",
+  "closed_at": "2021-02-07T22:25:15Z",
+  "labels": [
+    "A-attributes",
+    "A-macros",
+    "S-waiting-on-bors",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors"
+  ],
+  "comments": [
+    {
+      "id": 736749581,
+      "author": "joshtriplett",
+      "created_at": "2020-12-01T18:53:24Z",
+      "updated_at": "2020-12-01T18:53:24Z",
+      "body": "This seems reasonable, and @rust-lang/lang consensus was that we'd be in favor.\n\n@rfcbot merge\n\nI've kicked off a perf run to make sure this doesn't regress. rustc-perf now has a [benchmark for derive performance](https://github.com/rust-lang/rustc-perf/pull/791). Registering a concern to block on the results of that perf run.\n\n@rfcbot concern perf"
+    },
+    {
+      "id": 736749596,
+      "author": "rfcbot",
+      "created_at": "2020-12-01T18:53:25Z",
+      "updated_at": "2021-01-26T17:53:52Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @cramertj\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n* [ ] @withoutboats\n\nConcerns:\n\n* ~~perf~~ resolved by https://github.com/rust-lang/rust/pull/79078#issuecomment-757335432\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 754817815,
+      "author": "joshtriplett",
+      "created_at": "2021-01-05T18:30:33Z",
+      "updated_at": "2021-01-09T16:59:58Z",
+      "body": "I'd registered the concern originally to make sure that we gave due consideration to the performance regression. I'm going to resolve that concern now, and cc @rust-lang/compiler to make the call about whether the performance regression (together with the suggestion of recovering that performance via follow-up changes) is acceptable.\n\n@rfcbot resolved perf"
+    },
+    {
+      "id": 757335432,
+      "author": "joshtriplett",
+      "created_at": "2021-01-09T17:00:40Z",
+      "updated_at": "2021-01-09T17:00:40Z",
+      "body": "@rfcbot resolved perf"
+    },
+    {
+      "id": 763048673,
+      "author": "scottmcm",
+      "created_at": "2021-01-19T18:49:55Z",
+      "updated_at": "2021-01-19T18:49:55Z",
+      "body": "I'd like to make sure that @cramertj is happy with the resolution of [their questions from earlier](https://github.com/rust-lang/rust/pull/79078#issuecomment-754795425), but I'll\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 767717621,
+      "author": "nikomatsakis",
+      "created_at": "2021-01-26T17:53:49Z",
+      "updated_at": "2021-01-26T17:53:49Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 767717664,
+      "author": "rfcbot",
+      "created_at": "2021-01-26T17:53:53Z",
+      "updated_at": "2021-01-26T17:53:53Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/79078#issuecomment-736749596). :bell:"
+    },
+    {
+      "id": 774192182,
+      "author": "rfcbot",
+      "created_at": "2021-02-05T18:01:01Z",
+      "updated_at": "2021-02-05T18:01:01Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/79078#issuecomment-736749596), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 115583,
+  "title": "fix detecting references to packed unsized fields",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "RalfJung",
+  "created_at": "2023-09-05T20:30:22Z",
+  "closed_at": "2023-10-07T12:39:45Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 1733497725,
+      "author": "lcnr",
+      "created_at": "2023-09-25T11:41:09Z",
+      "updated_at": "2023-09-25T12:58:31Z",
+      "body": "We do not know the actual alignment of trait objects at compile time. Unsized types containing trait objects therefore do not have a known alignment. This means that we don't know whether the unsized tail of a packed struct is correctly aligned when accessing it.\n\nThis PR fixes the check to emit an error when taking a reference to the tail in that case.\n\nSee #115396 and the added tests for more context.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 1733497763,
+      "author": "rfcbot",
+      "created_at": "2023-09-25T11:41:11Z",
+      "updated_at": "2023-09-25T12:51:20Z",
+      "body": "Team member @lcnr has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Aaron1011\n* [ ] @cjgillot\n* [ ] @compiler-errors\n* [ ] @davidtwco\n* [ ] @eddyb\n* [ ] @estebank\n* [ ] @jackh726\n* [x] @lcnr\n* [ ] @matthewjasper\n* [ ] @michaelwoerister\n* [ ] @nagisa\n* [ ] @oli-obk\n* [ ] @petrochenkov\n* [ ] @pnkfelix\n* [ ] @wesleywiser\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1733649724,
+      "author": "lcnr",
+      "created_at": "2023-09-25T12:50:58Z",
+      "updated_at": "2023-09-25T12:51:27Z",
+      "body": "@rfcbot cancel"
+    },
+    {
+      "id": 1733649747,
+      "author": "rfcbot",
+      "created_at": "2023-09-25T12:50:59Z",
+      "updated_at": "2023-09-25T12:51:32Z",
+      "body": "@lcnr proposal cancelled."
+    },
+    {
+      "id": 1733662108,
+      "author": "lcnr",
+      "created_at": "2023-09-25T12:58:34Z",
+      "updated_at": "2023-09-25T12:58:34Z",
+      "body": "We do not know the actual alignment of trait objects at compile time. Unsized types containing trait objects therefore do not have a known alignment. This means that we don't know whether the unsized tail of a packed struct is correctly aligned when accessing it.\n\nThis PR fixes the check to emit an error when taking a reference to the tail in that case.\n\nSee #115396 and the added tests for more context.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 1736107897,
+      "author": "tmandry",
+      "created_at": "2023-09-26T18:57:46Z",
+      "updated_at": "2023-09-26T18:57:46Z",
+      "body": "@rfcbot fcp merge"
+    },
+    {
+      "id": 1736107957,
+      "author": "rfcbot",
+      "created_at": "2023-09-26T18:57:48Z",
+      "updated_at": "2023-09-26T19:00:29Z",
+      "body": "Team member @tmandry has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @pnkfelix\n* [x] @scottmcm\n* [x] @tmandry\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1736114819,
+      "author": "nikomatsakis",
+      "created_at": "2023-09-26T19:00:24Z",
+      "updated_at": "2023-09-26T19:00:24Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 1736115135,
+      "author": "rfcbot",
+      "created_at": "2023-09-26T19:00:31Z",
+      "updated_at": "2023-09-26T19:00:31Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/115583#issuecomment-1736107957). :bell:"
+    },
+    {
+      "id": 1751280089,
+      "author": "rfcbot",
+      "created_at": "2023-10-06T19:02:06Z",
+      "updated_at": "2023-10-06T19:02:06Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/115583#issuecomment-1736107957), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

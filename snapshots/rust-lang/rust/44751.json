@@ -1,0 +1,29 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 44751,
+  "title": "Added additional formatting options for slices",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "Gilnaa",
+  "created_at": "2017-09-21T18:20:53Z",
+  "closed_at": "2017-09-26T22:36:05Z",
+  "labels": [
+    "T-libs-api"
+  ],
+  "comments": [
+    {
+      "id": 331473114,
+      "author": "alexcrichton",
+      "created_at": "2017-09-22T15:05:10Z",
+      "updated_at": "2017-09-22T15:05:10Z",
+      "body": "Thanks for the PR @Gilnaa! Unfortunately stability attributes right now don't cover trait implementations, so this would be \"insta stable\" in the sense of we *can't* mark this unstable to start out. In any case though this looks great! I'm personally a fan of these implementations.\n\nCould you update the `#[unstable]` tag to `#[stable]` to reflect how they'll be stable on landing?\n\nThe next step here would then be to get a sign-off from the @rust-lang/libs team for approval, and to do that I'll...\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 331488058,
+      "author": "rfcbot",
+      "created_at": "2017-09-22T15:59:20Z",
+      "updated_at": "2017-09-26T19:52:07Z",
+      "body": "Team member @alexcrichton has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [ ] @BurntSushi\n* [x] @Kimundi\n* [x] @alexcrichton\n* [ ] @aturon\n* [ ] @dtolnay\n* [ ] @sfackler\n\nNo concerns currently listed.\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/dikaiosune/rust-dashboard/blob/master/RFCBOT.md) for info about what commands tagged team members can give me."
+    }
+  ]
+}

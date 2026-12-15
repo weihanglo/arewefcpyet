@@ -1,0 +1,76 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 96296,
+  "title": "Remove label/lifetime shadowing warnings",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "cjgillot",
+  "created_at": "2022-04-21T20:51:07Z",
+  "closed_at": "2022-06-03T09:56:27Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-compiler",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors"
+  ],
+  "comments": [
+    {
+      "id": 1114024287,
+      "author": "joshtriplett",
+      "created_at": "2022-04-30T17:28:52Z",
+      "updated_at": "2022-04-30T17:30:40Z",
+      "body": "T-lang, do we have consensus to make label scopes limited to their block, and eliminate spurious shadowing warnings?\n\n@rfcbot merge"
+    },
+    {
+      "id": 1114024288,
+      "author": "rfcbot",
+      "created_at": "2022-04-30T17:28:53Z",
+      "updated_at": "2022-05-19T19:45:26Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @cramertj\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n\nConcerns:\n\n* ~~doc-pr~~ resolved by https://github.com/rust-lang/rust/pull/96296#issuecomment-1132130970\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1116366940,
+      "author": "nikomatsakis",
+      "created_at": "2022-05-03T17:35:53Z",
+      "updated_at": "2022-05-03T17:35:53Z",
+      "body": "@rfcbot concern doc-pr\n\nI am probably in favor of whatever-this-PR-is-doing but it's hard for me to tell precisely what that is! I could read the PR, but that would only benefit me, better would be to document the shadowing rules that this PR implements (i.e., not as a diff), perhaps on this page:\n\nhttps://doc.rust-lang.org/nightly/reference/items/generics.html\n\n(cc @rust-lang/lang-docs for the best place for this)"
+    },
+    {
+      "id": 1116367201,
+      "author": "nikomatsakis",
+      "created_at": "2022-05-03T17:36:09Z",
+      "updated_at": "2022-05-03T17:36:09Z",
+      "body": "@rfcbot reviewed\n\nI'm checking my box in anticipation of doc-pr being resolved!"
+    },
+    {
+      "id": 1122679382,
+      "author": "scottmcm",
+      "created_at": "2022-05-10T17:31:39Z",
+      "updated_at": "2022-05-10T17:31:39Z",
+      "body": "Thanks!  That update to the OP is helpful for clarifying.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 1132130970,
+      "author": "nikomatsakis",
+      "created_at": "2022-05-19T19:45:23Z",
+      "updated_at": "2022-05-19T19:45:23Z",
+      "body": "@rfcbot resolve  doc-pr\n\napologies for the delay"
+    },
+    {
+      "id": 1132131027,
+      "author": "rfcbot",
+      "created_at": "2022-05-19T19:45:27Z",
+      "updated_at": "2022-05-19T19:45:27Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/96296#issuecomment-1114024288). :bell:"
+    },
+    {
+      "id": 1140513248,
+      "author": "rfcbot",
+      "created_at": "2022-05-29T19:46:57Z",
+      "updated_at": "2022-05-29T19:46:57Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/96296#issuecomment-1114024288), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

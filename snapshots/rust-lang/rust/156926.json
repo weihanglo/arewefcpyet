@@ -1,0 +1,54 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 156926,
+  "title": "Allow rustdoc JSON rustup component to be installed on stable.",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "obi1kenobi",
+  "created_at": "2026-05-25T16:35:22Z",
+  "closed_at": "2026-06-08T20:15:16Z",
+  "labels": [
+    "A-rustdoc-json",
+    "S-waiting-on-fcp",
+    "T-bootstrap",
+    "T-rustdoc-json-backend",
+    "needs-fcp"
+  ],
+  "comments": [
+    {
+      "id": 4537135031,
+      "author": "GuillaumeGomez",
+      "created_at": "2026-05-25T20:47:04Z",
+      "updated_at": "2026-05-25T20:47:04Z",
+      "body": "Just to confirm the rustdoc JSON team is onboard:\n\n@rfcbot fcp merge T-rustdoc-json-backend "
+    },
+    {
+      "id": 4537135253,
+      "author": "rust-rfcbot",
+      "created_at": "2026-05-25T20:47:06Z",
+      "updated_at": "2026-06-07T15:05:03Z",
+      "body": "@GuillaumeGomez has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @GuillaumeGomez\n* [ ] @Urgau\n* [ ] @aDotInTheVoid\n\nConcerns:\n\n* no-disclaimer-in-json (https://github.com/rust-lang/rust/pull/156926#issuecomment-4577751005)\n* rustdoc-json-isnt-stable-but-this-makes-it-appear-to-be (https://github.com/rust-lang/rust/pull/156926#issuecomment-4606347110)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 4577751005,
+      "author": "Urgau",
+      "created_at": "2026-05-29T16:59:18Z",
+      "updated_at": "2026-05-29T16:59:33Z",
+      "body": "I'm not sure about doing this, exposing artifacts of an unstable (nightly-only) feature doesn't seems very useful, but I can concede that it *might* be useful in some circumstances.\n\n(I do think we should try to stabilize the output soon-ish)\n\n---------------------------\n\nI do have a of concern I would like to get resolve before we expose it on stable.\n\nWe currently don't have any kind of warning in the json about the unstable-ness of the format, which is fine for a nightly-only but I think the distributed JSON (and all json produced for that matter) should include (at the top) a disclaimer.\n\nSomething like this (following [`.cargo-checksum.json`](https://rust-lang.zulipchat.com/#narrow/channel/246057-t-cargo/topic/adding.20a.20comment.20on.20.60.2Ecargo-checksum.2Ejson.60/with/594682114)):\n```json\n{\n   \"$comment\": \"The format of this file is unstable and subject to change without notice, please always follow `format_version`.\",\n   // ...\n}\n```\n\n@rfcbot concern no-disclaimer-in-json"
+    },
+    {
+      "id": 4606347110,
+      "author": "aDotInTheVoid",
+      "created_at": "2026-06-02T19:34:18Z",
+      "updated_at": "2026-06-02T19:34:18Z",
+      "body": "Having thought about it a little longer, I'm not convinced this is a good idea.\n\nRustdoc-json is (at present) a unstable feature, and no amount of using `RUSTC_BOOTSTRAP=1` in the ecosystem can change that. For using unstable features on stable channels, there are existing ways to do that (said env vars), and there's a [clear understanding](https://doc.rust-lang.org/beta/unstable-book/compiler-environment-variables/RUSTC_BOOTSTRAP.html#stability-policy) that by using them you're opting out of all the guarantee's associated with the stable channel.\n\nThere's no associated opt-out on the stable rustup channel, there's no way to add friction to make users stop and confirm they're aware that they're bypassing the stability system. (I don't think a comment in the JSON output is sufficient here). See also, `miri` isn't shipped on the stable channel.\n\nThis would also makes the backport discussion([#t-compiler/backports > #157150: beta-nominated](https://rust-lang.zulipchat.com/#narrow/channel/474880-t-compiler.2Fbackports/topic/.23157150.3A.20beta-nominated/with/599236994)) messier, as now regressions in rustdoc-json effect a component that's shipped on stable. (This is made worse by the fact that `std` is probably the hardest crate for rustdoc-json to document correctly, given how much stuff is going on. #106435)\n\nThe supported way to use unstable features is the nightly channel. I don't think it's a problem that they sometimes don't work on the stable channel.\n\n@rfcbot concern rustdoc-json-isnt-stable-but-this-makes-it-appear-to-be"
+    },
+    {
+      "id": 4607367592,
+      "author": "obi1kenobi",
+      "created_at": "2026-06-02T22:03:49Z",
+      "updated_at": "2026-06-02T22:03:49Z",
+      "body": "Do you feel there's a path forward that could address that concern? Or is\nit just basically a \"don't do this\"?\n\nI'm happy to do things if it can be addressed. It feels silly to hardcode a\nlist of \"if using Rust v1.x, get the matching rustdoc JSON of the stdlib by\ndownloading it for nightly Y.\" It'll be finicky and bug prone and all sorts\nof other negative things. But we can't handle type-checking lints without\nthe stdlib rustdoc JSON, and I don't see a good alternative either. It\nfeels like we're in a corner of the design space with nowhere to go :(\n\nOn Tue, Jun 2, 2026, 3:34 PM Alona Enraght-Moony ***@***.***>\nwrote:\n\n> *aDotInTheVoid* left a comment (rust-lang/rust#156926)\n> <https://github.com/rust-lang/rust/pull/156926#issuecomment-4606347110>\n>\n> Having thought about it a little longer, I'm not convinced this is a good\n> idea.\n>\n> Rustdoc-json is (at present) a unstable feature, and no amount of using\n> RUSTC_BOOTSTRAP=1 in the ecosystem can change that. For using unstable\n> features on stable channels, there are existing ways to do that (said env\n> vars), and there's a clear understanding\n> <https://doc.rust-lang.org/beta/unstable-book/compiler-environment-variables/RUSTC_BOOTSTRAP.html#stability-policy>\n> that by using them you're opting out of all the guarantee's associated with\n> the stable channel.\n>\n> There's no associated opt-out on the stable rustup channel, there's no way\n> to add friction to make users stop and confirm they're aware that they're\n> bypassing the stability system. (I don't think a comment in the JSON output\n> is sufficient here). See also, miri isn't shipped on the stable channel.\n>\n> This would also makes the backport discussion(#t-compiler/backports >\n> #157150: beta-nominated\n> <https://rust-lang.zulipchat.com/#narrow/channel/474880-t-compiler.2Fbackports/topic/.23157150.3A.20beta-nominated/with/599236994>)\n> messier, as now regressions in rustdoc-json effect a component that's\n> shipped on stable. (This is made worse by the fact that std is probably\n> the hardest crate for rustdoc-json to document correctly, given how much\n> stuff is going on. #106435\n> <https://github.com/rust-lang/rust/issues/106435>)\n>\n> The supported way to use unstable features is the nightly channel. I don't\n> think it's a problem that they sometimes don't work on the stable channel.\n>\n> @rfcbot <https://github.com/rfcbot> concern\n> rustdoc-json-isnt-stable-but-this-makes-it-appear-to-be\n>\n> —\n> Reply to this email directly, view it on GitHub\n> <https://github.com/rust-lang/rust/pull/156926?email_source=notifications&email_token=AAR5MSRDEL7QYRZIPB7DKXT454T5DA5CNFSNUABFM5UWIORPF5TWS5BNNB2WEL2JONZXKZKDN5WW2ZLOOQXTINRQGYZTINZRGEYKM4TFMFZW63VGMF2XI2DPOKSWK5TFNZ2KYZTPN52GK4S7MNWGSY3L#issuecomment-4606347110>,\n> or unsubscribe\n> <https://github.com/notifications/unsubscribe-auth/AAR5MSROGNPLHBUAMVTRW7D454T5DAVCNFSM6AAAAACZMO67GKVHI2DSMVQWIX3LMV43OSLTON2WKQ3PNVWWK3TUHM2DMMBWGM2DOMJRGA>\n> .\n> Triage notifications, keep track of coding agent tasks and review pull\n> requests on the go with GitHub Mobile for iOS\n> <https://github.com/notifications/mobile/ios/AAR5MSQLWEHOC2GQQIPILZD454T5DA5CNFSNUABFM5UWIORPF5TWS5BNNB2WEL2JONZXKZKDN5WW2ZLOOQXTINRQGYZTINZRGEYKM4TFMFZW63VGMF2XI2DPOKSWK5TFNZ2KUZTPN52GK4S7NFXXG>\n> and Android\n> <https://github.com/notifications/mobile/android/AAR5MSWSB4JXOCMZTVPQWQL454T5DA5CNFSNUABFM5UWIORPF5TWS5BNNB2WEL2JONZXKZKDN5WW2ZLOOQXTINRQGYZTINZRGEYKM4TFMFZW63VGMF2XI2DPOKSWK5TFNZ2K4ZTPN52GK4S7MFXGI4TPNFSA>.\n> Download it today!\n> You are receiving this because you authored the thread.Message ID:\n> ***@***.***>\n>\n"
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 2300,
+  "title": "RFC: `Self` in type definitions allowing `enum List<T> { Nil, Cons(T, Box<Self>) }`",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "Centril",
+  "created_at": "2018-01-17T22:20:50Z",
+  "closed_at": "2018-03-23T13:23:41Z",
+  "labels": [
+    "A-data-types",
+    "A-resolve",
+    "A-syntax",
+    "T-lang",
+    "final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 358472132,
+      "author": "withoutboats",
+      "created_at": "2018-01-17T22:33:53Z",
+      "updated_at": "2018-01-17T22:33:53Z",
+      "body": "@rfcbot fcp merge\n\nTo me, this is just a bug fix. I remember when it was really inconsistent where you could use `Self`, and we've mostly made it \"everywhere,\" this seems like the last real gap. This RFC is also very thoroughly written. I figure FCPing it now will expedite the process because I think this position will have widespread consensus, though anyone with objections should feel free to raise them.\n\nAs a note, we'll probably want to watch what error message you get if you try to use `Self` as a parameter to self: `struct Foo<Self>`. If you do this in impls right now you get a kind of confusing error: https://play.rust-lang.org/?gist=e3e6c35eb2dfa79ac28f5d1ecb1e45f6&version=stable"
+    },
+    {
+      "id": 358472136,
+      "author": "rfcbot",
+      "created_at": "2018-01-17T22:33:54Z",
+      "updated_at": "2018-03-12T23:57:50Z",
+      "body": "Team member @withoutboats has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [x] @nikomatsakis\n* [ ] @nrc\n* [x] @pnkfelix\n* [x] @withoutboats\n\nConcerns:\n\n* ~~self-in-impl-vs-self-in-type~~ resolved by https://github.com/rust-lang/rfcs/issues/2300#issuecomment-372501215\n* ~~teaching when to use Self vs naming the type~~ resolved by https://github.com/rust-lang/rfcs/issues/2300#issuecomment-371633572\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 358870654,
+      "author": "nrc",
+      "created_at": "2018-01-19T05:29:04Z",
+      "updated_at": "2018-01-19T05:29:04Z",
+      "body": "@rfcbot concern teaching when to use Self vs naming the type"
+    },
+    {
+      "id": 361626195,
+      "author": "nikomatsakis",
+      "created_at": "2018-01-30T15:20:02Z",
+      "updated_at": "2018-01-30T15:20:44Z",
+      "body": "@rfcbot fcp concern\n\nI have a concern here. One thing we have talked about doing is permitting more kinds of items in the body of impls. In particular, I believe @aturon and I wanted to permit:\n\n```rust\nimpl Trait for Foo {\n    struct Bar { ... }\n}\n```\n\nas an equivalent to:\n\n```rust\nstruct _Bar { ... }\nimpl Trait for Foo {\n    type Bar = _Bar;\n}\n```\n\nBut what would the meaning of `Self` be in such a case?\n\nThis seems to be a direct consequence of trying to give `Self` a meaning outside of an impl: it means that anything where `Self` has a meaning cannot then be put *into* an impl without having two competing meanings.\n\n(Note that `abstract type Bar: Trait` in an impl is a place where we were going to allow this sort of item to be declared, since that is kind of \"shorthand\" for defining an `abstract type` and then setting the type alias `Bar` to it.)"
+    },
+    {
+      "id": 361721343,
+      "author": "nikomatsakis",
+      "created_at": "2018-01-30T20:18:46Z",
+      "updated_at": "2018-01-30T20:18:46Z",
+      "body": "@rfcbot concern self-in-impl-vs-self-in-type\n\nI think I didn't get the rfcbot syntax correct before in my [earlier comment](https://github.com/rust-lang/rfcs/pull/2300#issuecomment-361626195)."
+    },
+    {
+      "id": 371633572,
+      "author": "nrc",
+      "created_at": "2018-03-08T21:40:06Z",
+      "updated_at": "2018-03-08T21:40:06Z",
+      "body": "@rfcbot resolved teaching when to use Self vs naming the type"
+    },
+    {
+      "id": 371890906,
+      "author": "nikomatsakis",
+      "created_at": "2018-03-09T17:51:43Z",
+      "updated_at": "2018-03-09T17:51:43Z",
+      "body": "@rfcbot resolve self-in-impl-vs-self-in-type"
+    },
+    {
+      "id": 372501215,
+      "author": "nikomatsakis",
+      "created_at": "2018-03-12T23:57:49Z",
+      "updated_at": "2018-03-12T23:57:49Z",
+      "body": "@rfcbot resolved self-in-impl-vs-self-in-type"
+    },
+    {
+      "id": 372501218,
+      "author": "rfcbot",
+      "created_at": "2018-03-12T23:57:50Z",
+      "updated_at": "2018-03-12T23:57:50Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2300#issuecomment-358472136). :bell:"
+    },
+    {
+      "id": 375496776,
+      "author": "rfcbot",
+      "created_at": "2018-03-23T00:03:22Z",
+      "updated_at": "2018-03-23T00:03:22Z",
+      "body": "The final comment period is now complete."
+    }
+  ]
+}

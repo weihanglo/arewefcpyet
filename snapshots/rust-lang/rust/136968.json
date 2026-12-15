@@ -1,0 +1,54 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 136968,
+  "title": "Turn order dependent trait objects future incompat warning into a hard error",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "oli-obk",
+  "created_at": "2025-02-13T10:04:42Z",
+  "closed_at": "2025-03-09T15:29:41Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-lang",
+    "T-types",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 2681252222,
+      "author": "oli-obk",
+      "created_at": "2025-02-25T09:18:41Z",
+      "updated_at": "2025-02-25T09:18:41Z",
+      "body": "cc @rust-lang/lang \n\nWe've had a future incompatibility warning for years for code like\n\n```rust\ntrait Trait {}\nimpl Trait for dyn Send + Sync {}\nimpl Trait for dyn Sync + Send {}\n```\n\nWe already hard error if the trait has methods, but due to some widespread breakage, we decided not to make it a hard error. All (yes *all*) of the breakage is due to crates depending (mostly transitively) on the `traitobject`. @reem recently gave me [crates.io ownership](https://crates.io/crates/traitobject) and I published a patch update, so everyone can just `cargo update -p traitobject` without causing any other problems. \n\nThere are only 10 crates on crates.io that break from this PR, and all of them also were due to lockfiles. All but\n\n* https://crates.io/crates/gnostr-cat/0.0.40 (cli tool, git version already doesn't contain `traitobject` anymore at all)\n* https://crates.io/crates/simple-http-server/0.6.10 (cli tool, PR for bumping traitobject dep open)\n\nhaven't seen updates in 4 years and are usually depending on an old version of hyper that still had `traitobject` in its dependency graph at all.\n\nWe should turn this FCW into a hard error and thus be able to rip out all the code that was necessary to maintain it\n\n@rfcbot merge"
+    },
+    {
+      "id": 2681252374,
+      "author": "rfcbot",
+      "created_at": "2025-02-25T09:18:44Z",
+      "updated_at": "2025-02-27T02:16:31Z",
+      "body": "Team member @oli-obk has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @BoxyUwU\n* [x] @compiler-errors\n* [x] @jackh726\n* [x] @lcnr\n* [x] @nikomatsakis\n* [x] @oli-obk\n* [x] @spastorino\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2686305405,
+      "author": "nikomatsakis",
+      "created_at": "2025-02-26T22:02:09Z",
+      "updated_at": "2025-02-26T22:02:09Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 2686305591,
+      "author": "rfcbot",
+      "created_at": "2025-02-26T22:02:15Z",
+      "updated_at": "2025-02-26T22:02:15Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/136968#issuecomment-2681252374). :bell:"
+    },
+    {
+      "id": 2708506542,
+      "author": "rfcbot",
+      "created_at": "2025-03-08T22:11:50Z",
+      "updated_at": "2025-03-08T22:11:50Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/136968#issuecomment-2681252374), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

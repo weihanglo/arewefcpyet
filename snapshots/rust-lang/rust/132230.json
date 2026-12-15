@@ -1,0 +1,48 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 132230,
+  "title": "Tracking issue for Rust 2024: Fix doctest `include` paths",
+  "kind": "issue",
+  "state": "closed",
+  "author": "traviscross",
+  "created_at": "2024-10-27T17:01:29Z",
+  "closed_at": "2024-10-31T06:15:33Z",
+  "labels": [
+    "A-edition-2024",
+    "C-tracking-issue",
+    "S-tracking-ready-for-edition",
+    "T-rustdoc",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 2440569874,
+      "author": "notriddle",
+      "created_at": "2024-10-28T05:13:00Z",
+      "updated_at": "2024-10-28T05:13:00Z",
+      "body": "@rfcbot fcp merge\n\nSince the compiler can already auto-correct `include!` paths, I don't think this needs a migration lint. But if you disagree, and can come up with a way to make it work, please let me know!"
+    },
+    {
+      "id": 2440569903,
+      "author": "rfcbot",
+      "created_at": "2024-10-28T05:13:01Z",
+      "updated_at": "2024-12-09T20:33:07Z",
+      "body": "Team member @notriddle has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @GuillaumeGomez\n* [x] @Manishearth\n* [x] @Nemo157\n* [x] @aDotInTheVoid\n* [x] @camelid\n* [x] @fmease\n* [x] @jsha\n* [x] @notriddle\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2446070302,
+      "author": "rfcbot",
+      "created_at": "2024-10-30T07:34:10Z",
+      "updated_at": "2024-10-30T07:34:10Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/132230#issuecomment--1854397393). :bell:"
+    },
+    {
+      "id": 2451215016,
+      "author": "camelid",
+      "created_at": "2024-11-01T03:15:33Z",
+      "updated_at": "2024-11-01T03:15:33Z",
+      "body": "@rfcbot cancel\n\nGiven the unusual conditions, the FCP was foreshortened but rfcbot doesn't realize that. Let's cancel it to avoid confusion later."
+    }
+  ]
+}

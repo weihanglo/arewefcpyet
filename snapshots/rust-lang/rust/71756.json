@@ -1,0 +1,39 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 71756,
+  "title": "add Windows system error codes that should map to io::ErrorKind::TimedOut",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "carstenandrich",
+  "created_at": "2020-05-01T16:01:45Z",
+  "closed_at": "2020-06-23T07:51:54Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 643556342,
+      "author": "dtolnay",
+      "created_at": "2020-06-13T02:32:06Z",
+      "updated_at": "2020-06-13T02:32:06Z",
+      "body": "> Ultimately I think this is just a decision on what the policy should be. Should `io::Error` try to support mapping every windows error it can to an applicable `ErrorKind` variant, or should it only map errors that can be encountered normally while using std functions?\n\nI think neither -- first I have no desire to review or adjudicate mappings for the literal thousands of error codes in https://docs.microsoft.com/en-us/windows/win32/debug/system-error-codes#system-error-codes, but in a case that is so obvious as ERROR_TIMEOUT mapping to ErrorKind::TimedOut, and which someone feels matters to their use case, I am happy to accept that even for an error code that std never produces itself.\n\n@rust-lang/libs: I think we can accept these. Timeout is a particularly clear case because these codes all refer to TIME(D?)(_?)OUT in the name; as opposed to say ErrorKind::InvalidData where the actual codes which could theoretically map to InvalidData would likely have a huge variety of creative names.\n\nBut I think we shouldn't feel obligated to review or accept large extensions to this list. If someone makes a compelling case that some *small* group of codes is important to their use case and there is already an ErrorKind which is a perfect and obvious fit then we can take that, but probably not otherwise.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 643556346,
+      "author": "rfcbot",
+      "created_at": "2020-06-13T02:32:06Z",
+      "updated_at": "2020-06-13T13:06:18Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @SimonSapin\n* [x] @dtolnay\n* [x] @sfackler\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 643621812,
+      "author": "rfcbot",
+      "created_at": "2020-06-13T13:10:32Z",
+      "updated_at": "2020-06-13T13:10:32Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/71756#issuecomment-643556346). :bell:"
+    }
+  ]
+}

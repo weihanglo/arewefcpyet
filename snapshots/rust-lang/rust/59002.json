@@ -1,0 +1,38 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 59002,
+  "title": "Stabilize Ident::new_raw",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "adnanademovic",
+  "created_at": "2019-03-07T21:10:21Z",
+  "closed_at": "2020-02-01T11:40:58Z",
+  "labels": [
+    "S-inactive",
+    "T-lang",
+    "T-libs-api"
+  ],
+  "comments": [
+    {
+      "id": 470953367,
+      "author": "alexcrichton",
+      "created_at": "2019-03-08T14:48:45Z",
+      "updated_at": "2019-03-08T14:48:45Z",
+      "body": "There's some [discussion about stabilization](https://github.com/rust-lang/rust/issues/54723#issuecomment-465232485) in the tracking issue and it looks like one of the main questions is about the name of the API (`Ident::new_raw`, `Ident::raw`, etc). @petrochenkov notes that raw identifiers are now stabilized which was one of the main reasons (IIRC) for not stabilizing this from before.\n\nIn light of all that I'd personally be in favor of the current `new_raw` name and would like to propose stabilization! I've tagged T-libs for the API aspect and T-lang as well because they were tagged on the tracking issue. If T-lang y'all don't feel you need to sign off, I'll cancel and re-issue FCP!\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 470953372,
+      "author": "rfcbot",
+      "created_at": "2019-03-08T14:48:46Z",
+      "updated_at": "2019-12-05T20:01:56Z",
+      "body": "Team member @alexcrichton has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @Centril\n* [x] @Kimundi\n* [x] @SimonSapin\n* [x] @alexcrichton\n* [x] @aturon\n* [x] @cramertj\n* [x] @dtolnay\n* [x] @eddyb\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n* [x] @sfackler\n* [ ] @withoutboats\n\nConcerns:\n\n* tests-and-clearer-docs (https://github.com/rust-lang/rust/pull/59002#issuecomment-471010551)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 471010551,
+      "author": "Centril",
+      "created_at": "2019-03-08T17:31:36Z",
+      "updated_at": "2019-03-08T17:31:36Z",
+      "body": "(Including T-Lang on this was proper as this exposes language features programmatically...)\n\nI agree that the name is fine; I would also be alright with `Ident::new` -- either way works and it's not a big deal either way.\n\nI do however think that the documentation on the function is a bit underwhelming; In particular, the semantics of `new_raw` is unclear wrt. panics (e.g. for `r#self`... -- cc @petrochenkov). On the subject of clear semantics, I'd also like to be pointed towards the set of tests (run-pass, run-fail, etc.) that provide checks on the semantics... To that end:\n\n@rfcbot concern tests-and-clearer-docs"
+    }
+  ]
+}

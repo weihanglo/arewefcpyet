@@ -1,0 +1,74 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 63681,
+  "title": "convert \\r\\n -> \\n in include_str! macro",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "matklad",
+  "created_at": "2019-08-18T09:29:27Z",
+  "closed_at": "2019-10-10T18:49:15Z",
+  "labels": [
+    "T-lang",
+    "finished-final-comment-period",
+    "maybe-future-edition",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 530967340,
+      "author": "joshtriplett",
+      "created_at": "2019-09-12T19:18:12Z",
+      "updated_at": "2019-09-12T19:18:12Z",
+      "body": "@rfcbot merge\n\nWe discussed this in the language team meeting. Given the existence of `include_bytes!` for raw byte-for-byte inclusion of a file, we felt this change seems reasonable.\n\nHowever, as @petrochenkov suggested, we'd also like to see documentation explaining the behavior, for line endings and for BOMs. (This could just take the form of updating the `include_str!` documentation.)\n\n@rfcbot concern document-behavior-including-eol-and-bom"
+    },
+    {
+      "id": 530967346,
+      "author": "rfcbot",
+      "created_at": "2019-09-12T19:18:12Z",
+      "updated_at": "2019-09-25T16:57:19Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Centril\n* [ ] @cramertj\n* [x] @eddyb\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n* [x] @withoutboats\n\nConcerns:\n\n* ~~document-behavior-including-eol-and-bom~~ resolved by https://github.com/rust-lang/rust/pull/63681#issuecomment-530969597\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 530969597,
+      "author": "joshtriplett",
+      "created_at": "2019-09-12T19:24:16Z",
+      "updated_at": "2019-09-12T19:24:38Z",
+      "body": "@matklad Thank you, We should have read more carefully; none of us saw the note in the comment about the BOM.\n\n@rfcbot resolve document-behavior-including-eol-and-bom"
+    },
+    {
+      "id": 533267076,
+      "author": "rfcbot",
+      "created_at": "2019-09-19T19:06:28Z",
+      "updated_at": "2019-09-19T19:06:28Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/63681#issuecomment-530967346). :bell:"
+    },
+    {
+      "id": 533270787,
+      "author": "scottmcm",
+      "created_at": "2019-09-19T19:17:43Z",
+      "updated_at": "2019-09-19T19:17:43Z",
+      "body": "This seems like usually the right behavior, and I suppose there's always `include_bytes` if for some reason you really need a particular set of newline characters.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 536332877,
+      "author": "rfcbot",
+      "created_at": "2019-09-29T19:24:05Z",
+      "updated_at": "2019-09-29T19:24:05Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/63681#issuecomment-530967346), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    },
+    {
+      "id": 538167844,
+      "author": "scottmcm",
+      "created_at": "2019-10-03T23:30:32Z",
+      "updated_at": "2019-10-03T23:30:32Z",
+      "body": "Thank you to everyone who commented during the Final Comment Period here.  The FCP exists exactly for situations like this, to bring attention to changes and give time for everyone to bring up additional data and concerns that may not have been raised before.\n\nWe discussed this in the lang team meeting today, and decided that in light of the situations raised the breakage is more than we're willing to take, so we will not go forward with the change.\n\n@rfcbot fcp cancel\n\nIf anyone is interested in this still happening, or otherwise enabling the \"does the same thing despite git checkout platform\" scenario, one could open an RFC to do this over an edition boundary, add a new macro, do something in the library, or a variety of other possibilities.\n"
+    },
+    {
+      "id": 538167847,
+      "author": "rfcbot",
+      "created_at": "2019-10-03T23:30:32Z",
+      "updated_at": "2019-10-03T23:30:32Z",
+      "body": "@scottmcm proposal cancelled."
+    }
+  ]
+}

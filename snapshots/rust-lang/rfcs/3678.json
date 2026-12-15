@@ -1,0 +1,222 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 3678,
+  "title": "Trait method impl restrictions (`final` methods)",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "joshtriplett",
+  "created_at": "2024-08-13T19:51:41Z",
+  "closed_at": "2026-01-26T01:08:06Z",
+  "labels": [
+    "I-lang-radar",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 2309605196,
+      "author": "traviscross",
+      "created_at": "2024-08-26T08:08:16Z",
+      "updated_at": "2024-08-26T08:08:16Z",
+      "body": "This seems like a reasonable and desirable extension to RFC 3323.  So I propose...\n\n@rfcbot fcp merge\n\nThanks @joshtriplett for writing this up.\n\nI note that syntax was left as an open item on RFC 3323, and so we're implicitly carrying that open item here also.\n"
+    },
+    {
+      "id": 2309607073,
+      "author": "rfcbot",
+      "created_at": "2024-08-26T08:09:14Z",
+      "updated_at": "2024-08-28T18:03:51Z",
+      "body": "Team member @traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [ ] @pnkfelix\n* [ ] @scottmcm\n* [ ] @tmandry\n* [x] @traviscross\n\nConcerns:\n\n* visiblity-style-vs-final-style (https://github.com/rust-lang/rfcs/pull/3678#issuecomment--1979004716)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2315962580,
+      "author": "scottmcm",
+      "created_at": "2024-08-28T18:03:46Z",
+      "updated_at": "2024-08-28T18:03:46Z",
+      "body": "Big +1 to having something like this.\n\n@rfcbot concern visiblity-style-vs-final-style\n\nI think these are far more than a syntax difference, so I want to talk about it more.\n\nAs a couple of examples:\n- With `#[final]` we can allow it in `#[marker]` traits, but with `impl(in self)` we can't, because it could still be overridden in the module.\n- With `#[final]` we can have the MIR inliner inline the provided method into other provided methods or into generic code, but with `impl(in self)` we can't because it might be overridden somewhere.\n- With `#[final]` unsafe code can trust the implementation of the method, but arguably if it's overridable *at all by anyone* then to trust the implementation of the method it ought to be an `unsafe trait`.\n\nSo is the visibility phrasing here actually *important*?  Do we actually need it?  The cases I know of don't need it\n- the RFC mentions `Error::type_id`, which doesn't need it.\n- I'd like to add a `Copy::copy` method, which doesn't need it (and would really benefit from being trivially inlinable and such)\n- things like <https://doc.rust-lang.org/nightly/nightly-rustc/rustc_middle/mir/visit/trait.MutVisitor.html> don't need overriding the `super_*` methods to be *impossible*, but I think would be perfectly happy to just mark them `#[final]`, and as far as I know has no need for `impl(crate)` or similar.\n\nThe provided implementation of a `#[final]` can always call another trait if needed, so I think that anyone who really needs such a thing could do it that way.  And having the stronger rule gives us a bunch of advantages.  And if we're going to give it semantic capabilities beyond just a visibility-like error, I don't think it should look like visibility -- my code should never fail to compile because I changed something from `impl(self)` to `impl(crate)` for example!  (Going to `pub` might make things unsound, but doesn't make it stop compiling -- other than name resolution glob conflicts or something.)\n\nThus my inclination is that we should do the `#[final]` version of it instead of the `impl (in …)` version.\n"
+    },
+    {
+      "id": 2334975063,
+      "author": "joshtriplett",
+      "created_at": "2024-09-07T00:49:14Z",
+      "updated_at": "2024-09-07T00:49:14Z",
+      "body": "Canceling and restarting the FCP so that anyone who previously checked their box can decide if they still wish to do so with the new version that uses `final`.\n\n@rfcbot cancel\n\n@rfcbot merge"
+    },
+    {
+      "id": 2334975079,
+      "author": "rfcbot",
+      "created_at": "2024-09-07T00:49:16Z",
+      "updated_at": "2024-09-07T00:49:16Z",
+      "body": "@joshtriplett proposal cancelled."
+    },
+    {
+      "id": 2334975089,
+      "author": "rfcbot",
+      "created_at": "2024-09-07T00:49:18Z",
+      "updated_at": "2024-10-24T16:01:00Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @pnkfelix\n* [x] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nConcerns:\n\n* proposed FCP should be restarted with a new name (https://github.com/rust-lang/rfcs/pull/3678#issuecomment--1859283973)\n* ~~reference-text~~ resolved by https://github.com/rust-lang/rfcs/pull/3678#issuecomment--1927559703\n* ~~tc-wants-to-talk-through-it~~ resolved by https://github.com/rust-lang/rfcs/pull/3678#issuecomment--1862637958\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2334981102,
+      "author": "tmandry",
+      "created_at": "2024-09-07T01:07:07Z",
+      "updated_at": "2024-09-07T01:07:07Z",
+      "body": "Makes sense to me. Sometimes provided methods are awkward because the thing you really want is a final method (thinking about the `super_*` visitor methods in the compiler, which are called from overrideable methods). Thanks for proposing this.\n\n@rfcbot reviewed "
+    },
+    {
+      "id": 2335305487,
+      "author": "nikomatsakis",
+      "created_at": "2024-09-07T14:43:50Z",
+      "updated_at": "2024-09-07T14:43:50Z",
+      "body": "I have wanted this feature many, many times over the years. It would also allow the methods defined (rather awkwardly) as inherent methods on dyn Any to be moved to the trait, allowing them to be called on subtraits of any. \n\n@rfcbot reviewed"
+    },
+    {
+      "id": 2364062738,
+      "author": "scottmcm",
+      "created_at": "2024-09-20T16:07:15Z",
+      "updated_at": "2024-09-20T16:07:15Z",
+      "body": "@rfcbot concern reference-text\n\nI'd like to see something like https://github.com/rust-lang/rfcs/pull/3678/files#r1768869462 to nail down a couple of the details as part of the text here"
+    },
+    {
+      "id": 2364063449,
+      "author": "scottmcm",
+      "created_at": "2024-09-20T16:07:42Z",
+      "updated_at": "2024-09-20T16:07:42Z",
+      "body": "That said, the current plan as described in the current version sounds great to me!  I look forward to having it.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 2367407593,
+      "author": "scottmcm",
+      "created_at": "2024-09-23T07:19:44Z",
+      "updated_at": "2024-09-23T07:19:44Z",
+      "body": "@rfcbot resolve reference-text"
+    },
+    {
+      "id": 2367407933,
+      "author": "rfcbot",
+      "created_at": "2024-09-23T07:19:56Z",
+      "updated_at": "2024-09-23T07:19:56Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3678#issuecomment--1959992207). :bell:"
+    },
+    {
+      "id": 2374520736,
+      "author": "traviscross",
+      "created_at": "2024-09-25T16:09:49Z",
+      "updated_at": "2024-09-25T16:09:49Z",
+      "body": "@rfcbot concern tc-wants-to-talk-through-it\n\nAs mentioned above, and in the meeting today, I definitely want something like this, but there are some [things](https://hackmd.io/foOkwHNPRA2YFi4CMxEcoA#Trait-method-impl-restrictions-rfcs3678) I'd like to talk through here first.  We didn't quite get to that in the meeting today, so let's file a concern to leave space for it.\n"
+    },
+    {
+      "id": 2432329338,
+      "author": "traviscross",
+      "created_at": "2024-10-23T14:06:45Z",
+      "updated_at": "2024-10-23T14:06:45Z",
+      "body": "@rfcbot resolve tc-wants-to-talk-through-it\n@rfcbot reviewed"
+    },
+    {
+      "id": 2432329914,
+      "author": "rfcbot",
+      "created_at": "2024-10-23T14:06:58Z",
+      "updated_at": "2024-10-23T14:06:58Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3678#issuecomment--1959992207). :bell:"
+    },
+    {
+      "id": 2435683323,
+      "author": "tmandry",
+      "created_at": "2024-10-24T16:00:48Z",
+      "updated_at": "2024-10-24T16:00:48Z",
+      "body": "I thought we were going to restart proposed FCP. I'm not that happy with `#[inherent]` and at this point wouldn't check my box on it, so I think we should restart.\n\n@rfcbot concern proposed FCP should be restarted with a new name\n\nLooking over the comments, I think there are two \"attractor states\" I'm comfortable with:\n\n1. Using `final` or `#[final]` – This is fine because it means something very analogous to its meaning in other languages. As @scottmcm said, the _intent_ of the user is the same in both cases.\n2. \"Anonymous extension traits\" – This needs more design work. I would like it to fit into an overall picture where we allow inherent implementations of traits. It isn't clear to me how it would extend to extension traits defined from outside the defining module of the original trait (how would you import the extension?). If we use `impl Trait { ... }` for this it also has the disadvantage of not having an obvious name to use when talking about it, as @scottmcm mentioned.\n\nGiven the open questions on the second I would just go with the first for now.\n\nExtending the meaning of \"inherent\" from \"inherent to a type\" to \"inherent to a trait\" is something one can logically do, but it isn't clear to me what we gain from that. \"Inherent\" is already a term not that many users know, since there's no syntax for it, and the existing intuition they do have will have to be modified to make this term work. In the meantime there will be user confusion and we will have to spend a lot of time explaining what it means. That doesn't seem worth it to me when we have a word that users will already intuitively understand.\n\n> That is, there already is this way of \"extending\" traits with subtraits, and there will soon be this other axis for the \"overriding\" of a method. This other axis is a better fit for final. Which isn't to say whether or not we'll ever want the knob on that axis, just that it makes it a poor fit here.\n\nI really don't agree. Shadowing a method name is not analogous to overriding a method. They are completely different methods, and shadowing does not prevent access to the original method.\n\nThe intent of the feature in #3624 is to allow _supertraits_ to add method names that are already defined by subtraits. If the goal is to prevent this mechanism from being abused I wouldn't want a world where best practice is to declare every method in a new trait as `#[final]` – I'd rather flip the default and say that newly added methods ought to be declared `#[shadowable]`, or similar."
+    },
+    {
+      "id": 2435738877,
+      "author": "traviscross",
+      "created_at": "2024-10-24T16:27:37Z",
+      "updated_at": "2024-10-24T16:27:37Z",
+      "body": "Let's do that cancel first.  Then we can write up something to restart.\n\n@rfcbot fcp cancel\n"
+    },
+    {
+      "id": 2435738954,
+      "author": "rfcbot",
+      "created_at": "2024-10-24T16:27:39Z",
+      "updated_at": "2024-10-24T16:27:39Z",
+      "body": "@traviscross proposal cancelled."
+    },
+    {
+      "id": 3518376789,
+      "author": "joshtriplett",
+      "created_at": "2025-11-11T19:05:58Z",
+      "updated_at": "2025-11-14T04:57:10Z",
+      "body": "I've switched this back over to using `final`, with `#[final]` and `impl Trait { ... }` listed as alternatives.\n\n@rfcbot merge lang"
+    },
+    {
+      "id": 3518376888,
+      "author": "rust-rfcbot",
+      "created_at": "2025-11-11T19:06:01Z",
+      "updated_at": "2025-12-23T02:16:05Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nConcerns:\n\n* ~~amanieu-dyn-compatibility~~ resolved by https://github.com/rust-lang/rfcs/pull/3678#issuecomment-3684798192\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3638597996,
+      "author": "nikomatsakis",
+      "created_at": "2025-12-10T19:16:36Z",
+      "updated_at": "2025-12-10T19:16:36Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 3638598341,
+      "author": "rust-rfcbot",
+      "created_at": "2025-12-10T19:16:43Z",
+      "updated_at": "2025-12-10T19:16:43Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3678#issuecomment-3518376888). :bell:"
+    },
+    {
+      "id": 3638681482,
+      "author": "tmandry",
+      "created_at": "2025-12-10T19:42:12Z",
+      "updated_at": "2025-12-10T19:42:12Z",
+      "body": "Looks good. Thanks for pushing this forward @joshtriplett.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 3645595866,
+      "author": "traviscross",
+      "created_at": "2025-12-12T09:10:26Z",
+      "updated_at": "2025-12-12T09:11:21Z",
+      "body": "Looks good to me.  Thanks @joshtriplett.\n\n> We could theoretically allow `final` restrictions on associated consts and types, as well. If this is simple to implement, we should implement it for all items that can appear in a trait simultaneously; if it proves difficult to\n\nI would prefer that we support this for all associated items.\n\n@rfcbot reviewed\n"
+    },
+    {
+      "id": 3647197657,
+      "author": "traviscross",
+      "created_at": "2025-12-12T16:07:41Z",
+      "updated_at": "2025-12-12T16:07:41Z",
+      "body": "Filing that as a lang-advisor concern:\n\n@rfcbot concern amanieu-dyn-compatibility\n"
+    },
+    {
+      "id": 3684460412,
+      "author": "Amanieu",
+      "created_at": "2025-12-22T22:54:45Z",
+      "updated_at": "2025-12-22T22:54:45Z",
+      "body": "@rfcbot resolve amanieu-dyn-compatibility"
+    },
+    {
+      "id": 3684798192,
+      "author": "traviscross",
+      "created_at": "2025-12-23T02:16:01Z",
+      "updated_at": "2025-12-23T02:16:01Z",
+      "body": "@rfcbot resolve amanieu-dyn-compatibility"
+    },
+    {
+      "id": 3684798403,
+      "author": "rust-rfcbot",
+      "created_at": "2025-12-23T02:16:07Z",
+      "updated_at": "2025-12-23T02:16:07Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3678#issuecomment-3518376888). :bell:"
+    },
+    {
+      "id": 3704343675,
+      "author": "rust-rfcbot",
+      "created_at": "2026-01-02T02:22:05Z",
+      "updated_at": "2026-01-02T02:22:05Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3678#issuecomment-3518376888), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

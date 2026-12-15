@@ -1,0 +1,45 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 103126,
+  "title": "Add cfg(no_128_bit) to core: removes u128/i128 formatting",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "GKFX",
+  "created_at": "2022-10-16T21:00:49Z",
+  "closed_at": "2023-06-12T06:25:12Z",
+  "labels": [
+    "T-libs",
+    "disposition-close",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1570994572,
+      "author": "Amanieu",
+      "created_at": "2023-05-31T21:35:14Z",
+      "updated_at": "2023-05-31T21:35:14Z",
+      "body": "We discussed this in the libs meeting today and we are not inclined the add more opt-out configuration flags. The current set is already questionable and doesn't have a path to specialization.\n\nWhile I can appreciate the concerns about binary size for the Linux kernel, this is fundamentally a problem caused by the way Linux does dynamic linking of modules, which prevents the linker from eliminating unused symbols. As such, this flag is not useful for the majority of embedded projects which use static linking.\n\nThe existing `no_fp_fmt_parse` flag also has no path to stabilization, but we're willing to keep it for now considering the large impact this has on Linux (~300KB of code). This `no_128_bit` only saves ~30KB, and if this is still significant for a particular kernel build then it might be worth considering disabling module support so that the linker can eliminate unused symbols.\n\n@rfcbot fcp close"
+    },
+    {
+      "id": 1570994587,
+      "author": "rfcbot",
+      "created_at": "2023-05-31T21:35:15Z",
+      "updated_at": "2023-06-07T14:57:47Z",
+      "body": "Team member @Amanieu has proposed to close this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @cuviper\n* [ ] @joshtriplett\n* [x] @m-ou-se\n* [x] @the8472\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1572710409,
+      "author": "rfcbot",
+      "created_at": "2023-06-01T20:12:06Z",
+      "updated_at": "2023-06-01T20:12:06Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/103126#issuecomment-1570994587). :bell:"
+    },
+    {
+      "id": 1586324987,
+      "author": "rfcbot",
+      "created_at": "2023-06-11T20:15:30Z",
+      "updated_at": "2023-06-11T20:15:30Z",
+      "body": "The final comment period, with a disposition to **close**, as per the [review above](https://github.com/rust-lang/rust/pull/103126#issuecomment-1570994587), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

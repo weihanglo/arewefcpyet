@@ -1,0 +1,61 @@
+{
+  "repo": "rust-lang/unsafe-code-guidelines",
+  "number": 621,
+  "title": "Can references inside an enum transiently set an invalid enum discriminant?",
+  "kind": "issue",
+  "state": "open",
+  "author": "nia-e",
+  "created_at": "2026-08-23T16:47:53Z",
+  "closed_at": null,
+  "labels": [
+    "S-waiting-on-review",
+    "T-opsem",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 5388706805,
+      "author": "RalfJung",
+      "created_at": "2026-08-23T22:02:53Z",
+      "updated_at": "2026-08-23T22:03:31Z",
+      "body": "Wrong bot...\n@rfcbot fcp merge"
+    },
+    {
+      "id": 5388708836,
+      "author": "RalfJung",
+      "created_at": "2026-08-23T22:03:21Z",
+      "updated_at": "2026-08-23T22:03:21Z",
+      "body": "Wrong bot...\n@rfcbot fcp merge opsem"
+    },
+    {
+      "id": 5388708997,
+      "author": "rust-rfcbot",
+      "created_at": "2026-08-23T22:03:23Z",
+      "updated_at": "2026-09-01T22:10:31Z",
+      "body": "@RalfJung has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @CAD97\n* [x] @RalfJung\n* [ ] @digama0\n* [ ] @joshlf\n* [x] @saethlin\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 5501111105,
+      "author": "CAD97",
+      "created_at": "2026-09-01T22:10:24Z",
+      "updated_at": "2026-09-01T22:10:24Z",
+      "body": "I don't particularly like the reference wording using \"before the lifetime of the reference ends.\" For safety reasoning, that phrase is fine, and roughly means \"before a parent reference could safely observe the value without causing a borrowck error,\" but there's not really a single point in time when the `'lifetime` ends, but instead a temporal region between its last usage and the invalidation of its provenance.\n\nI *fully* agree that we want [the example code](https://github.com/rust-lang/unsafe-code-guidelines/issues/621#issuecomment-5388705605) to be sound, that this is a necessary consequence of overlapping logical fields combined with untyped memory semantics. I just don't think the currently proposed reference wording is a great way to specify that, although it's an excellent way to teach how to use it in an API-sound manner.\n\nAlthough I do suppose the way to improve the reference wording would be to insert a \"see {reference} for specifics\" linking the specification for how discriminant protectors work, so the wording is probably fine for the \"behavior considered undefined\" section.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 5501112827,
+      "author": "rust-rfcbot",
+      "created_at": "2026-09-01T22:10:34Z",
+      "updated_at": "2026-09-01T22:10:34Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/unsafe-code-guidelines/issues/621#issuecomment-5388708997). :bell:"
+    },
+    {
+      "id": 5641232172,
+      "author": "rust-rfcbot",
+      "created_at": "2026-09-11T22:13:51Z",
+      "updated_at": "2026-09-11T22:13:51Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/unsafe-code-guidelines/issues/621#issuecomment-5388708997), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

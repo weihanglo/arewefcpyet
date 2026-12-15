@@ -1,0 +1,54 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 3467,
+  "title": "UnsafePinned: allow aliasing of pinned mutable references",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "RalfJung",
+  "created_at": "2023-08-01T10:14:20Z",
+  "closed_at": "2024-06-18T18:33:54Z",
+  "labels": [
+    "T-lang",
+    "T-opsem",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 2138065939,
+      "author": "tmandry",
+      "created_at": "2024-05-29T18:55:59Z",
+      "updated_at": "2024-05-29T18:55:59Z",
+      "body": "@rfcbot fcp merge\n\nWe discussed this RFC in today's lang team meeting ([notes](https://hackmd.io/oeum84t0SS6VlReHxyqWrg?view#Discussion)) and I think we should move forward with the RFC.\n\n### Teaching\n\nOne concern I had is around how to teach proper use of `UnsafePinned`. In particular, it would still be UB to create a mutable reference accessible by unknown code to any type transitively containing `UnsafePinned`, if that reference is aliased. Pointers to any type which has aliasing references (including self-references) should instead all be wrapped in `Pin`.\n\nThis is somewhat different from `UnsafeCell`, which neatly contains all the unsafety directly in its API by only handing out raw pointers, and requires a user to directly use `unsafe` to do anything which might violate its invariants. That said, I think this weirdness is inherent in the `Pin` API itself, and we are just giving users tools they need to express the patterns it is designed to enable.\n\n@RalfJung used a framing of \"capabilities\" that I thought was insightful. Generic code which has `&T` for some unknown, unbounded `T` is not capable of doing _anything_ with that reference (even dereferencing it would require `Copy`). On the other hand, `&mut T` _does_ come with inherent capabilities, like the ability to call `std::mem::swap`, which assumes its arguments do not alias. The need to restrict such capabilities subsequently results in the restrictions around handing out mutable references.\n\n### Naming\n\nI raised an eyebrow at the name `UnsafePinned`, having been used to seeing `UnsafeAliased` before. However, this section of the RFC convinced me:\n\n> An earlier proposal suggested to call the type `UnsafeAliased`, since the type is not inherently tied to pinning.\n> However, it is not possible to write sound wrappers around `UnsafeAliased` such that we can have aliasing `&mut MyType`. One has to use pinning for that: `Pin<&mut MyType>`.\n> Because of that, the RFC proposes that we suggestively put pinning into the name of the type, so that people don't confuse it with a general mechanism for aliasing mutable references.\n> It is more like the core primitive behind pinning, where whenever a type is pinned that is caused by an `UnsafePinned` field somewhere inside it.\n> \n> For instance, it may be tempting to use an `UnsafeAliased` type to mark a single field in some struct as \"separately aliased\", and then a `Mutex<Struct>` would acquire ownership of the entire struct except for that field.\n> However, due to `mem::swap`, that would not be sound.\n> One cannot hand out an `&mut` to such aliased memory as part of a safe-to-use abstraction -- except by using pinning.\n\nThe fact that the use of `Pin` goes hand-in-hand with the use of `UnsafePinned`, in both directions – to the point where we would implement the existing `PhantomPinned` in terms of it and potentially even deprecate that type – convinces me that this is the right name. I also think it improves the story around teaching to have them paired.\n\nThat said, @joshtriplett also raised concerns about the name and I believe he would like to have it included as an open question in the RFC."
+    },
+    {
+      "id": 2138066011,
+      "author": "rfcbot",
+      "created_at": "2024-05-29T18:56:02Z",
+      "updated_at": "2024-06-06T19:25:06Z",
+      "body": "Team member @tmandry has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @CAD97\n* [ ] @JakobDegen\n* [x] @RalfJung\n* [x] @digama0\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @pnkfelix\n* [ ] @saethlin\n* [x] @scottmcm\n* [x] @tmandry\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2144142009,
+      "author": "nikomatsakis",
+      "created_at": "2024-06-03T01:54:01Z",
+      "updated_at": "2024-06-03T01:54:01Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 2153256735,
+      "author": "rfcbot",
+      "created_at": "2024-06-06T19:26:36Z",
+      "updated_at": "2024-06-06T19:26:36Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3467#issuecomment-2138066011). :bell:"
+    },
+    {
+      "id": 2171824330,
+      "author": "rfcbot",
+      "created_at": "2024-06-16T19:29:15Z",
+      "updated_at": "2024-06-16T19:29:15Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3467#issuecomment-2138066011), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

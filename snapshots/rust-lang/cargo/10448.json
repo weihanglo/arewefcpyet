@@ -1,0 +1,40 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 10448,
+  "title": "vendor: Don't allow multiple values for --sync",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "aeikum",
+  "created_at": "2022-03-02T14:44:18Z",
+  "closed_at": "2022-03-12T01:08:46Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-cargo",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 1057178396,
+      "author": "alexcrichton",
+      "created_at": "2022-03-02T17:17:08Z",
+      "updated_at": "2022-03-02T17:17:08Z",
+      "body": "@rfcbot fcp merge\n\nI realize that this is technically a breaking change but personally I'd be hopeful that we could get away with this. Any CLI argument that takes a value can't set `.multiple_values(true)` because that's ambiguous with not only other flags but also arguments to the command itself. In that sense this, to me at least, is clearly a bug fix, and anyone relying on the previous behavior can switch to multiple occurrences of the `--sync` flag"
+    },
+    {
+      "id": 1057178409,
+      "author": "rfcbot",
+      "created_at": "2022-03-02T17:17:09Z",
+      "updated_at": "2022-03-03T00:48:41Z",
+      "body": "Team member @alexcrichton has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Eh2406\n* [x] @alexcrichton\n* [x] @ehuss\n* [x] @joshtriplett\n* [x] @weihanglo\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1057273786,
+      "author": "rfcbot",
+      "created_at": "2022-03-02T18:58:49Z",
+      "updated_at": "2022-03-02T18:58:49Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/cargo/pull/10448#issuecomment-1057178409). :bell:"
+    }
+  ]
+}

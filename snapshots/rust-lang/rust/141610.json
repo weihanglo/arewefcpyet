@@ -1,0 +1,56 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 141610,
+  "title": "Stabilize `feature(generic_arg_infer)`",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "BoxyUwU",
+  "created_at": "2025-05-26T18:22:41Z",
+  "closed_at": "2025-06-18T21:18:35Z",
+  "labels": [
+    "A-const-generics",
+    "F-generic_arg_infer",
+    "I-lang-radar",
+    "S-waiting-on-bors",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 2910726199,
+      "author": "traviscross",
+      "created_at": "2025-05-26T22:49:50Z",
+      "updated_at": "2025-05-26T22:55:26Z",
+      "body": "@rustbot labels +S-waiting-on-documentation\n\nHaving reviewed https://github.com/rust-lang/rust/pull/139635, the tests, the stabilization report, and the Reference PR (though I have not yet reviewed it an editorial sense) this all seems in order to me.  So I propose we accept this stabilization.\n\n@rfcbot fcp merge\n"
+    },
+    {
+      "id": 2910726222,
+      "author": "rfcbot",
+      "created_at": "2025-05-26T22:49:52Z",
+      "updated_at": "2025-05-28T15:32:53Z",
+      "body": "Team member @traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [x] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2916778241,
+      "author": "tmandry",
+      "created_at": "2025-05-28T15:32:49Z",
+      "updated_at": "2025-05-28T15:32:49Z",
+      "body": "This looks straightforward to me. Thanks @BoxyUwU for the thorough report.\n\nThe parenthesized consts thing seems like: We can't be fully consistent with the language because it's not consistent with itself, but my understanding from @BoxyUwU is that there's no good reason we can't make it consistent eventually. Specifically, we don't support `[expr; (N)]` where `N` is a const parameter, but we should be able to support it later. So let's go ahead and support `[expr; (_)]` for now.\n\n@rfcbot reviewed "
+    },
+    {
+      "id": 2916778513,
+      "author": "rfcbot",
+      "created_at": "2025-05-28T15:32:55Z",
+      "updated_at": "2025-05-28T15:32:55Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/141610#issuecomment-2910726222). :bell:"
+    },
+    {
+      "id": 2952674077,
+      "author": "rfcbot",
+      "created_at": "2025-06-07T15:35:41Z",
+      "updated_at": "2025-06-07T15:35:41Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/141610#issuecomment-2910726222), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 3659,
+  "title": "`repr(tag = ...)` for type aliases",
+  "kind": "pull_request",
+  "state": "open",
+  "author": "clarfonthey",
+  "created_at": "2024-06-15T02:14:21Z",
+  "closed_at": null,
+  "labels": [
+    "S-waiting-on-team",
+    "T-lang"
+  ],
+  "comments": [
+    {
+      "id": 2169140624,
+      "author": "joshtriplett",
+      "created_at": "2024-06-15T05:36:31Z",
+      "updated_at": "2024-06-15T05:37:22Z",
+      "body": "This seems like a straightforward change that we should support to improve type definitions for interfaces that depend on type aliases, particularly those that vary by target.\n\n@rfcbot merge\n\nThat said, I think we should go with the mentioned alternative of allowing type aliases to shadow reprs (with a lint) in a future edition, to avoid forcing people to write `repr(self::c_int)` or similar.\n\n@rfcbot concern allow-type-aliases-to-shadow-reprs\n\n(We may even consider allowing that in current editions on the basis of a crater run turning up no conflicts.)"
+    },
+    {
+      "id": 2169140675,
+      "author": "rfcbot",
+      "created_at": "2024-06-15T05:36:43Z",
+      "updated_at": "2024-07-10T17:45:34Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @pnkfelix\n* [ ] @scottmcm\n* [x] @tmandry\n\nConcerns:\n\n* ~~allow-type-aliases-to-shadow-reprs~~ resolved by https://github.com/rust-lang/rfcs/pull/3659#issuecomment--2116002710\n* ~~ambiguity~~ resolved by https://github.com/rust-lang/rfcs/pull/3659#issuecomment--2124076846\n* naming-and-syntax (https://github.com/rust-lang/rfcs/pull/3659#issuecomment--2073862214)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2170888911,
+      "author": "scottmcm",
+      "created_at": "2024-06-15T21:43:40Z",
+      "updated_at": "2024-06-15T21:43:40Z",
+      "body": "@rfcbot concern ambiguity\n\nThis makes things like\n```rust\ntype transparent = u64;\n#[repr(transparent)] enum Foo { … }\n```\nlegal.\n\nThat seems particularly bad for any other proc macros that want to look at the attribute as part of things like their own soundness checks, since they'd no longer know what's going on from what's in the attribute.\n\n---\n\nAlso, I'm always a bit sad when we have \"real\" stuff in an attribute, in the sense that it's something that we have a proper grammar construction for rather than just needing to deal in tokens.\n\nIt makes me think of changing it to instead be\n```rust\nenum Foo : c_int { … }\n```\nor something instead."
+    },
+    {
+      "id": 2170890450,
+      "author": "scottmcm",
+      "created_at": "2024-06-15T21:45:28Z",
+      "updated_at": "2024-06-15T21:45:43Z",
+      "body": "@rfcbot resolve ambiguity\n\nI'm an idiot and somehow missed the \"you need `self::` part\" 🤦 \n\nThat does solve the hard blocker, but it still makes me wish for a better thing instead so that `use` actually works nicely."
+    },
+    {
+      "id": 2178964586,
+      "author": "joshtriplett",
+      "created_at": "2024-06-19T15:19:55Z",
+      "updated_at": "2024-06-19T15:19:55Z",
+      "body": "@rfcbot resolve allow-type-aliases-to-shadow-reprs\n\nThank you to @ogoffart for the better `type =` syntax, and to @clarfonthey for incorporating it."
+    },
+    {
+      "id": 2181588275,
+      "author": "tmandry",
+      "created_at": "2024-06-20T21:25:13Z",
+      "updated_at": "2024-06-20T21:25:13Z",
+      "body": "@rfcbot reviewed\n\nThis seems like a great idea to me. As a future extension, I would like it if we could support types like the following:\n\n```rust\n#[repr(transparent)]\npub struct SecretInteger(u16);\n```\n\nSince that would allow \"delegating representations\" without allowing code to rely on the specific value of a type alias (this is especially useful when it changes on rarely-tested platforms).\n\nIf you agree that this is sensible, could you please add it as a future possibility?"
+    },
+    {
+      "id": 2206842613,
+      "author": "nikomatsakis",
+      "created_at": "2024-07-03T17:18:18Z",
+      "updated_at": "2024-07-03T17:18:18Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 2206843248,
+      "author": "rfcbot",
+      "created_at": "2024-07-03T17:18:32Z",
+      "updated_at": "2024-07-03T17:18:32Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3659#issuecomment--2125826621). :bell:"
+    },
+    {
+      "id": 2221105082,
+      "author": "joshtriplett",
+      "created_at": "2024-07-10T17:45:06Z",
+      "updated_at": "2024-07-10T17:45:06Z",
+      "body": "@rfcbot concern naming-and-syntax\n\nFiling a concern both for the question of `discriminant` vs `tag` and because @scottmcm has an RFC in progress for the `enum E: Type` syntax."
+    },
+    {
+      "id": 2614877852,
+      "author": "traviscross",
+      "created_at": "2025-01-27T05:29:11Z",
+      "updated_at": "2025-01-27T05:29:11Z",
+      "body": "@rfcbot fcp cancel\n\nThis FCP is stale, so let's cancel it.  This work is blocked on us deciding what we want to do about RFC https://github.com/rust-lang/rfcs/pull/3607 and about the syntax in general, as reflected in the concern filed in https://github.com/rust-lang/rfcs/pull/3659#issuecomment-2221105082, which we should of course settle if we are to later repropose FCP here.\n"
+    },
+    {
+      "id": 2614877880,
+      "author": "rfcbot",
+      "created_at": "2025-01-27T05:29:13Z",
+      "updated_at": "2025-01-27T05:29:13Z",
+      "body": "@traviscross proposal cancelled."
+    }
+  ]
+}

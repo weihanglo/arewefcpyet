@@ -1,0 +1,71 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 158835,
+  "title": "rustc_passes: lint unused `#[path]` attributes on inline modules",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "ravlynd",
+  "created_at": "2026-07-06T03:31:40Z",
+  "closed_at": "2026-08-09T00:51:15Z",
+  "labels": [
+    "A-attributes",
+    "I-lang-radar",
+    "S-waiting-on-bors",
+    "T-compiler",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 4974335692,
+      "author": "traviscross",
+      "created_at": "2026-07-14T21:52:24Z",
+      "updated_at": "2026-07-14T21:52:24Z",
+      "body": "Thanks.  Makes sense to me.  It's debatable whether this needs an FCP (i.e., is this a *significant* lint expansion?).  It's easier to do an FCP than to poll for whether it needs one, though, so let's do that and waive the period for final comments if we get all checkboxes.\n\n@rfcbot fcp merge lang\n"
+    },
+    {
+      "id": 4974335914,
+      "author": "rust-rfcbot",
+      "created_at": "2026-07-14T21:52:26Z",
+      "updated_at": "2026-07-15T15:15:02Z",
+      "body": "@traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [x] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 4982194753,
+      "author": "tmandry",
+      "created_at": "2026-07-15T15:13:43Z",
+      "updated_at": "2026-07-15T15:13:43Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 4982206158,
+      "author": "scottmcm",
+      "created_at": "2026-07-15T15:14:52Z",
+      "updated_at": "2026-07-15T15:14:52Z",
+      "body": "Sounds good.  `[path]`ing an inline module basically makes no sense.\n\n@rfcbot reviewed "
+    },
+    {
+      "id": 4982207190,
+      "author": "rust-rfcbot",
+      "created_at": "2026-07-15T15:14:59Z",
+      "updated_at": "2026-07-15T15:14:59Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/158835#issuecomment-4974335914). :bell:"
+    },
+    {
+      "id": 4982208723,
+      "author": "nikomatsakis",
+      "created_at": "2026-07-15T15:15:08Z",
+      "updated_at": "2026-07-15T15:15:08Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 5079015724,
+      "author": "rust-rfcbot",
+      "created_at": "2026-07-25T15:16:19Z",
+      "updated_at": "2026-07-25T15:16:19Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/158835#issuecomment-4974335914), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 3698,
+  "title": "Declarative `macro_rules!` derive macros",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "joshtriplett",
+  "created_at": "2024-09-21T01:51:14Z",
+  "closed_at": "2025-07-06T22:11:43Z",
+  "labels": [
+    "I-lang-radar",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 2490322148,
+      "author": "joshtriplett",
+      "created_at": "2024-11-21T08:04:07Z",
+      "updated_at": "2024-11-21T08:04:07Z",
+      "body": "We had a @rust-lang/lang design meeting today on the set of macro RFCs. I've updated the RFC to incorporate all the feedback from that design meeting.\n\nPer the feedback in that meeting, I'm starting an FCP to start letting people register consensus for this RFC.\n\n@rfcbot merge"
+    },
+    {
+      "id": 2490322233,
+      "author": "rfcbot",
+      "created_at": "2024-11-21T08:04:10Z",
+      "updated_at": "2024-11-21T08:04:12Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [ ] @pnkfelix\n* [ ] @scottmcm\n* [ ] @tmandry\n* [ ] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2940930418,
+      "author": "joshtriplett",
+      "created_at": "2025-06-04T18:07:43Z",
+      "updated_at": "2025-06-04T18:07:43Z",
+      "body": "We discussed this briefly in today's planning meeting.\n\nBased on that discussion, I updated the Motivation section to include the concrete examples motivating this.\n\nI'm also going to restart the proposed FCP, since team membership has changed since it was previously started.\n\n@rfcbot cancel"
+    },
+    {
+      "id": 2940930508,
+      "author": "rfcbot",
+      "created_at": "2025-06-04T18:07:46Z",
+      "updated_at": "2025-06-04T18:07:46Z",
+      "body": "@joshtriplett proposal cancelled."
+    },
+    {
+      "id": 2940931079,
+      "author": "joshtriplett",
+      "created_at": "2025-06-04T18:07:57Z",
+      "updated_at": "2025-06-04T18:07:57Z",
+      "body": "@rfcbot merge"
+    },
+    {
+      "id": 2940931165,
+      "author": "rfcbot",
+      "created_at": "2025-06-04T18:07:59Z",
+      "updated_at": "2025-06-11T00:14:18Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2957300641,
+      "author": "tmandry",
+      "created_at": "2025-06-09T23:44:08Z",
+      "updated_at": "2025-06-09T23:44:08Z",
+      "body": "Thanks @joshtriplett. The [uses of `macro_rules_attribute::derive`](https://github.com/search?q=macro_rules_attribute%3A%3Aderive&type=code) in the ecosystem demonstrate to me that this is a useful feature in practice. I think it would be more widespread if using it didn't require adding a new library dependency. #3714 should make this a more useful feature, but I'm persuaded that the feature stands on its own.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 2960821228,
+      "author": "nikomatsakis",
+      "created_at": "2025-06-10T23:42:33Z",
+      "updated_at": "2025-06-10T23:42:33Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 2960821537,
+      "author": "rfcbot",
+      "created_at": "2025-06-10T23:42:48Z",
+      "updated_at": "2025-06-10T23:42:48Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3698#issuecomment-2940931165). :bell:"
+    },
+    {
+      "id": 2960857588,
+      "author": "traviscross",
+      "created_at": "2025-06-11T00:14:00Z",
+      "updated_at": "2025-06-11T00:21:30Z",
+      "body": "@rfcbot reviewed\n\nThanks @joshtriplett for putting this forward.  Nicely done.  Everything I said in https://github.com/rust-lang/rfcs/pull/3697#issuecomment-2960839119 applies here as well.\n\nFor our future selves, note that this RFC includes things that anticipate RFC https://github.com/rust-lang/rfcs/pull/3715.  That's OK, I think.  I'd estimate that it's more likely than not that we do end up moving that one forward as well."
+    },
+    {
+      "id": 2993157096,
+      "author": "rfcbot",
+      "created_at": "2025-06-20T23:43:13Z",
+      "updated_at": "2025-06-20T23:43:13Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3698#issuecomment-2940931165), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

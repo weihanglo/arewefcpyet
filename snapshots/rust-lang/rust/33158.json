@@ -1,0 +1,63 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 33158,
+  "title": "`#[repr(packed(N))]` (tracking issue for RFC 1399)",
+  "kind": "issue",
+  "state": "closed",
+  "author": "nikomatsakis",
+  "created_at": "2016-04-22T23:27:18Z",
+  "closed_at": "2018-12-23T01:51:35Z",
+  "labels": [
+    "B-RFC-approved",
+    "B-unstable",
+    "C-tracking-issue",
+    "E-help-wanted",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 442160855,
+      "author": "cramertj",
+      "created_at": "2018-11-27T18:12:17Z",
+      "updated_at": "2018-11-27T18:12:17Z",
+      "body": "# Stabilization Report\n\nThis feature, implemented in https://github.com/rust-lang/rust/pull/48528, allows structs to specify a custom alignment with which to pack struct fields. Today's `#[repr(packed)]` is equivalent to `#[repr(packed = 1)]`. Emulating this feature today requires using `#[repr(packed)]` paired with manual padding fields, which is quite burdensome and makes FFI life worse. Tests demonstrating the feature can be found [here](https://github.com/rust-lang/rust/tree/master/src/test/run-pass/packed).\n\nThis issue currently lists two unresolved questions:\n\n> - Should borrows to packed fields be safe if the field's natural alignment is greater than or equal to the packing value, or should all fields of a packed struct always be unsafe to borrow?\n> - Currently #[repr(packed(_))] structs cannot transitively contain #[repr(align(_))] structs due to differing behavior between msvc and gcc. Do we want to keep this a hard error, pick one behavior over the other, or provide some way to choose which behavior is desired?\n\nBoth questions apply to `#[repr(packed)]` (no `(N)`) and are both backwards-compatible to fix, as they would both allow more code to compile, not less (w/ the exception of users of `#![deny(warnings)]`, who may see an \"unused `unsafe`\" error if the first item is fixed). Stabilizing this feature now will not affect our ability to implement either of these additional behaviors.\n\nWith that in mind,\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 442160865,
+      "author": "rfcbot",
+      "created_at": "2018-11-27T18:12:19Z",
+      "updated_at": "2018-12-11T10:55:36Z",
+      "body": "Team member @cramertj has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @Centril\n* [x] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [x] @nrc\n* [x] @pnkfelix\n* [x] @scottmcm\n* [x] @withoutboats\n\nConcerns:\n\n* ~~raw-ptr-conversion~~ resolved by https://github.com/rust-lang/rust/issues/33158#issuecomment-442274049\n* ~~tests-implementation-and-soundness~~ resolved by https://github.com/rust-lang/rust/issues/33158#issuecomment-442274049\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 442258617,
+      "author": "Centril",
+      "created_at": "2018-11-27T23:30:14Z",
+      "updated_at": "2018-11-27T23:30:14Z",
+      "body": "First, I note that the implementation has diverged syntactically from what the RFC specified in two ways:\n- `packed` instead of `pack`\n- `repr(packed(N))` instead of `repr(packed = \"N\")`\n\nThese divergences are good in my opinion because they a) seem more consistent with `align(N)`, b) are less error prone and more IDE friendly due to not using a string literal. Nevertheless they are divergences that should be noted.\n\n---------------\n\n@rfcbot concern tests-implementation-and-soundness\n\nAccording to the stabilization report, I got the impression that it would be an error in safe code to borrow a field whose specified alignment is smaller than the natural alignment. However, this is what we get on nightly:\n\n```rust\n#![feature(repr_packed)]\n\n#[repr(packed(2))]\nstruct _Foo(u8, u64);\n\nfn _bar() {\n    let x = _Foo(1, 2);\n    let _ = &x.1;\n}\n```\n\nresults in:\n\n```rust\nwarning: borrow of packed field is unsafe and requires unsafe function or block (error E0133)\n --> src/lib.rs:8:13\n  |\n8 |     let _ = &x.1;\n  |             ^^^^\n  |\n  = note: #[warn(safe_packed_borrows)] on by default\n  = warning: this was previously accepted by the compiler but is being phased out; it will become a hard error in a future release!\n  = note: for more information, see issue #46043 <https://github.com/rust-lang/rust/issues/46043>\n  = note: fields of packed structs might be misaligned: dereferencing a misaligned pointer or even just creating a misaligned reference is undefined behavior\n```\n\nThis should be resolved before stabilizing and the proper tests verifying that this is now a hard error should be added.\n\n----------------\n\n@rfcbot concern raw-ptr-conversion\n\nIn RFC https://github.com/rust-lang/rfcs/pull/2582 we are currently discussing whether `&packed.field as *const _` should be defined behavior or not. While `packed(N)` does not create a new category of problems, it does quantitatively add to the problem of people assuming that this is defined behavior while we haven't specified that it is. Pending such a decision, and given that @RalfJung noted:\n\n> This situation is our fault. We provided packed structs and no way to take a pointer to their fields that isn't insta-UB. We have to clean up the mess, and we shouldn't let our users pay for it.\n\nit seems to me that we should first decide RFC 2582 and then stabilize `packed(N)` so as to not make an even bigger mess."
+    },
+    {
+      "id": 442274049,
+      "author": "Centril",
+      "created_at": "2018-11-28T00:40:21Z",
+      "updated_at": "2018-11-28T00:40:21Z",
+      "body": "After some discussion with @cramertj on Discord...\n\n@rfcbot resolve tests-implementation-and-soundness\n@rfcbot resolve raw-ptr-conversion\n\nThe compatibility lint has been in effect for roughly 1 year; there seems to still be [some problems re. `winapi`](https://github.com/rust-lang/rust/issues/46043#issuecomment-389696974) that isn't trivial to fix but I think we can renew our efforts to try to fix the soundness hole. However, that doesn't have to tie in with the decision on stabilizing `repr(packed(N))`. However, we should try to speed up the resolution of the issues.\n\nTaylor noted that it is unlikely that `packed(N)` will lead to a notable increase in the use of `packed` structs overall and that there's more likely to be a transition of `packed` => `packed(N)` instead. As this doesn't change the fundamental nature of the soundness hole or impact the resolution of `&packed.field as *const _` notably, I revise my thinking: we don't have to wait -- this provides a ~strict improvement to the status quo."
+    },
+    {
+      "id": 446000314,
+      "author": "rfcbot",
+      "created_at": "2018-12-10T22:34:36Z",
+      "updated_at": "2018-12-10T22:34:36Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/33158#issuecomment-442160865). :bell:"
+    },
+    {
+      "id": 449158574,
+      "author": "rfcbot",
+      "created_at": "2018-12-20T22:39:00Z",
+      "updated_at": "2018-12-20T22:39:00Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/33158#issuecomment-442160865), is now **complete**."
+    }
+  ]
+}

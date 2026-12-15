@@ -1,0 +1,102 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 130954,
+  "title": "Stabilize const `ptr::write*` and `mem::replace`",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "workingjubilee",
+  "created_at": "2024-09-27T21:41:25Z",
+  "closed_at": "2024-10-12T20:58:49Z",
+  "labels": [
+    "A-const-eval",
+    "A-testsuite",
+    "F-const_mut_refs",
+    "F-const_refs_to_cell",
+    "I-lang-easy-decision",
+    "S-waiting-on-bors",
+    "S-waiting-on-fcp",
+    "T-lang",
+    "WG-const-eval",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 2382145881,
+      "author": "traviscross",
+      "created_at": "2024-09-30T05:30:28Z",
+      "updated_at": "2024-09-30T07:09:03Z",
+      "body": "Looks reasonable to me, so I propose a dual...\n\n@rfcbot fcp merge\n"
+    },
+    {
+      "id": 2382145932,
+      "author": "rfcbot",
+      "created_at": "2024-09-30T05:30:31Z",
+      "updated_at": "2024-09-30T07:08:25Z",
+      "body": "Team member @traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Amanieu\n* [ ] @BurntSushi\n* [ ] @dtolnay\n* [ ] @joshtriplett\n* [ ] @m-ou-se\n* [ ] @nikomatsakis\n* [ ] @pnkfelix\n* [ ] @scottmcm\n* [ ] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2382223593,
+      "author": "traviscross",
+      "created_at": "2024-09-30T06:31:29Z",
+      "updated_at": "2024-09-30T07:08:49Z",
+      "body": "Thanks... indeed they did.\n\n@rfcbot cancel"
+    },
+    {
+      "id": 2382224488,
+      "author": "rfcbot",
+      "created_at": "2024-09-30T06:32:08Z",
+      "updated_at": "2024-09-30T07:08:55Z",
+      "body": "@traviscross proposal cancelled."
+    },
+    {
+      "id": 2382225126,
+      "author": "traviscross",
+      "created_at": "2024-09-30T06:32:35Z",
+      "updated_at": "2024-09-30T06:32:35Z",
+      "body": "@rfcbot fcp merge"
+    },
+    {
+      "id": 2382226349,
+      "author": "rfcbot",
+      "created_at": "2024-09-30T06:33:25Z",
+      "updated_at": "2024-10-02T15:42:33Z",
+      "body": "Team member @traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @pnkfelix\n* [x] @scottmcm\n* [ ] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2386963548,
+      "author": "scottmcm",
+      "created_at": "2024-10-01T20:06:43Z",
+      "updated_at": "2024-10-01T20:06:43Z",
+      "body": "@rfcbot reviewed\n\nAgreed there's nothing lang-concerning here.  `write_via_move` can already be written without features on nightly [using copy_nonoverlapping](https://play.rust-lang.org/?version=nightly&mode=debug&edition=2021&gist=d5db882b4e4e35bd987b9526858b59de), for example, so isn't exposing anything new."
+    },
+    {
+      "id": 2389001377,
+      "author": "nikomatsakis",
+      "created_at": "2024-10-02T15:40:06Z",
+      "updated_at": "2024-10-02T15:40:06Z",
+      "body": "@rfcbot reviewed\n\nSounds reasonable to me."
+    },
+    {
+      "id": 2389009701,
+      "author": "rfcbot",
+      "created_at": "2024-10-02T15:43:48Z",
+      "updated_at": "2024-10-02T15:43:48Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/130954#issuecomment--1912740947). :bell:"
+    },
+    {
+      "id": 2389010410,
+      "author": "tmandry",
+      "created_at": "2024-10-02T15:44:08Z",
+      "updated_at": "2024-10-02T15:44:08Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 2408607907,
+      "author": "rfcbot",
+      "created_at": "2024-10-12T15:51:56Z",
+      "updated_at": "2024-10-12T15:51:56Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/130954#issuecomment--1912740947), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

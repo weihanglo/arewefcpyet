@@ -1,0 +1,50 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 92137,
+  "title": "unreachable!(\"{}\") works on Rust 2021",
+  "kind": "issue",
+  "state": "closed",
+  "author": "m-ou-se",
+  "created_at": "2021-12-20T21:02:35Z",
+  "closed_at": "2022-02-07T03:34:44Z",
+  "labels": [
+    "A-edition-2021",
+    "A-macros",
+    "C-bug",
+    "P-high",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 1019519285,
+      "author": "m-ou-se",
+      "created_at": "2022-01-23T16:26:42Z",
+      "updated_at": "2022-01-23T16:26:42Z",
+      "body": "cc @rust-lang/libs-api @rust-lang/project-edition-2021\n\nWe have a few weeks left before the next beta branches off, so we have time for an FCP without delaying this to a later Rust version.\n\nSummary: `unreachable!()` turns out to be broken in a similar way as `panic` and `assert` were in Rust 2015 and Rust 2018: `unreachable!(\"{}\")` worked 'fine'. This was missed, because this isn't the case for `todo!()` and `unimplemented!()`. This was unfortunately not included in the 2021 edition panic changes, but it seems best to add it to the 2021 edition now, only a few versions late. This won't break any Rust 2015/2018 code, but this is breaking for any Rust 2021 code using `unreachable!(var)` or `unreachable!(123)` or `unreachable!(\"{}\")`. All 'normal' cases of this macro are unaffected. There's probably not many problematic invocations of this macro in general, and much less in Rust 2021 code, considering how recently that edition has been available.\n\n#93179 contains the fix *and* upgrades the panic migration lint to also cover this case. Every instance of the problematic case of `unreachable!()` in Rust 2015/2018 will get a diagnostic with a correct (machine applicable) suggestion.\n\nI just see this as a bug that needs fixing, as the decision to make the panic macros consistent in 2021 has already been made. But since this is technically breakage, let's quickly check some boxes or raise some concerns:\n\n@rfcbot merge"
+    },
+    {
+      "id": 1019519289,
+      "author": "rfcbot",
+      "created_at": "2022-01-23T16:26:44Z",
+      "updated_at": "2022-01-24T22:13:55Z",
+      "body": "Team member @m-ou-se has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @BurntSushi\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [x] @m-ou-se\n* [x] @yaahc\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1020605942,
+      "author": "rfcbot",
+      "created_at": "2022-01-24T22:19:59Z",
+      "updated_at": "2022-01-24T22:19:59Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/92137#issuecomment-1019519289). :bell:"
+    },
+    {
+      "id": 1029455379,
+      "author": "rfcbot",
+      "created_at": "2022-02-03T22:20:23Z",
+      "updated_at": "2022-02-03T22:20:23Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/92137#issuecomment-1019519289), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

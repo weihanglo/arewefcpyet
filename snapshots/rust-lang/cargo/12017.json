@@ -1,0 +1,40 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 12017,
+  "title": "[stable-1.69] Add the Win32_System_Console feature since it is used",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "lu-zero",
+  "created_at": "2023-04-22T11:29:00Z",
+  "closed_at": "2023-04-25T21:17:54Z",
+  "labels": [
+    "A-documenting-cargo-itself",
+    "S-waiting-on-bors",
+    "T-cargo",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1519128071,
+      "author": "ehuss",
+      "created_at": "2023-04-23T18:33:54Z",
+      "updated_at": "2023-04-23T18:33:54Z",
+      "body": "@rfcbot fcp merge\n\n@rust-lang/cargo I think it would be good to backport this to both stable and beta.  The current 0.70.0 release of the library doesn't build on Windows due to a missing feature.\n\nThis PR will also need to bump the patch version in `Cargo.toml`, and also backport #12011 to get CI to pass.  We can then publish the new version to crates.io (no need for a stable release of Rust itself).  I can handle those after this FCP passes.\n\nThe reason this happened is because `cargo-util` in tree includes the feature, but the version number of cargo-util was never bumped after it was changed, so the version of cargo-util on crates.io is outdated.\n\n@weihanglo Part of the release process (documented [here](https://doc.crates.io/contrib/process/release.html#version-updates)) is to check if any of the in-tree crate versions need to be bumped. It seems like this process broke down. Is there some way we can improve the process to make sure this doesn't happen in the future?\n\nAlso, does anyone have any ideas on how to catch this in CI?  I'm thinking of perhaps some way to check if cargo-the-library can be built, but that inherently needs its dependencies to be \"published\", which is the very reason this failed, so I'm not sure offhand how best to do that.\n"
+    },
+    {
+      "id": 1519128075,
+      "author": "rfcbot",
+      "created_at": "2023-04-23T18:33:55Z",
+      "updated_at": "2023-04-24T16:30:29Z",
+      "body": "Team member @ehuss has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Eh2406\n* [x] @Muscraft\n* [ ] @arlosi\n* [x] @ehuss\n* [x] @epage\n* [ ] @joshtriplett\n* [x] @weihanglo\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1520488092,
+      "author": "rfcbot",
+      "created_at": "2023-04-24T16:31:04Z",
+      "updated_at": "2023-04-24T16:31:04Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/cargo/pull/12017#issuecomment-1519128075). :bell:"
+    }
+  ]
+}

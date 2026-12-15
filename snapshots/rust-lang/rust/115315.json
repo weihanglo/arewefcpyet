@@ -1,0 +1,55 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 115315,
+  "title": "closure field capturing: don't depend on alignment of packed fields",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "RalfJung",
+  "created_at": "2023-08-28T13:46:17Z",
+  "closed_at": "2023-09-16T07:17:22Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 1707117788,
+      "author": "joshtriplett",
+      "created_at": "2023-09-05T18:32:02Z",
+      "updated_at": "2023-09-05T22:43:02Z",
+      "body": "We discussed this in today's @rust-lang/lang meeting. Based on the results of the crater run, this doesn't seem to have an impact, so it seems reasonable to make this change as a fix for a compatibility hazard.\n\n@rfcbot merge"
+    },
+    {
+      "id": 1707117819,
+      "author": "rfcbot",
+      "created_at": "2023-09-05T18:32:03Z",
+      "updated_at": "2023-09-05T18:33:43Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @pnkfelix\n* [x] @scottmcm\n* [x] @tmandry\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1707118990,
+      "author": "nikomatsakis",
+      "created_at": "2023-09-05T18:33:00Z",
+      "updated_at": "2023-09-05T18:33:00Z",
+      "body": "@rfcbot fcp reviewed\n\nMy take is that this is a \"bug fix\" -- I agree that captures should not expect into packed structs, and alignment should not be a consideration. \n\nI am wondering, though, whether @ehuss you ever landed those descriptions of the capturing algorithm for the Rust reference?"
+    },
+    {
+      "id": 1707119125,
+      "author": "rfcbot",
+      "created_at": "2023-09-05T18:33:08Z",
+      "updated_at": "2023-09-05T18:33:08Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/115315#issuecomment-1707117819). :bell:"
+    },
+    {
+      "id": 1721694949,
+      "author": "rfcbot",
+      "created_at": "2023-09-15T18:41:12Z",
+      "updated_at": "2023-09-15T18:41:12Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/115315#issuecomment-1707117819), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 13960,
+  "title": "Include vcs_info even if workspace is dirty",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "torhovland",
+  "created_at": "2024-05-24T10:48:01Z",
+  "closed_at": "2024-06-24T14:13:52Z",
+  "labels": [
+    "A-cli-help",
+    "A-documenting-cargo-itself",
+    "Command-package",
+    "S-waiting-on-bors",
+    "T-cargo",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 2137877905,
+      "author": "weihanglo",
+      "created_at": "2024-05-29T17:00:28Z",
+      "updated_at": "2024-05-29T17:15:25Z",
+      "body": "@rfcbot fcp merge\n\nWith this change, the  `.cargo_vcs_info.json` will always be generated regardless the dirty status of the VCS. \n\nOne risk is that people may already rely on the existence of vcs info file to determine if the repository is dirty. That's actually [documented in the cargo-package manpage][1]. However, a package without `.cargo_vcs_info.json` only implies that it was packaged with `--allow-dirty` passed, but not the repository was actually dirty at that time. Hence I think the risk should be low, and this patch makes it more accurate.\n\n---\n\n@rfcbot concern doc-update\n\nSince we are going to include VCS info file unconditionally if in a Git repository, this might give people a false impression that Cargo handles package publish provenance against the linked repository. We may want to explicitly call out that Cargo hasn't yet provided the feature in [the manpage][1], as people can fake the file. We should update the doc of the JSON format as well, and add a line saying that new fields may be added in the future and not considered as breaking changes.\n\n\n[1]: https://doc.rust-lang.org/nightly/cargo/commands/cargo-package.html"
+    },
+    {
+      "id": 2137877960,
+      "author": "rfcbot",
+      "created_at": "2024-05-29T17:00:29Z",
+      "updated_at": "2024-06-11T13:54:57Z",
+      "body": "Team member @weihanglo has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Eh2406\n* [ ] @Muscraft\n* [x] @arlosi\n* [x] @ehuss\n* [x] @epage\n* [ ] @joshtriplett\n* [x] @weihanglo\n\nConcerns:\n\n* ~~doc-update~~ resolved by https://github.com/rust-lang/cargo/pull/13960#issuecomment-2140018615\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2140018615,
+      "author": "weihanglo",
+      "created_at": "2024-05-30T15:48:38Z",
+      "updated_at": "2024-05-30T15:48:38Z",
+      "body": "@rfcbot resolve doc-update"
+    },
+    {
+      "id": 2160834891,
+      "author": "rfcbot",
+      "created_at": "2024-06-11T13:56:18Z",
+      "updated_at": "2024-06-11T13:56:18Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/cargo/pull/13960#issuecomment-2137877960). :bell:"
+    },
+    {
+      "id": 2182807810,
+      "author": "rfcbot",
+      "created_at": "2024-06-21T13:57:16Z",
+      "updated_at": "2024-06-21T13:57:16Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/cargo/pull/13960#issuecomment-2137877960), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

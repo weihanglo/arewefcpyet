@@ -1,0 +1,46 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 103900,
+  "title": "Tracking Issue for `const_arguments_as_str`",
+  "kind": "issue",
+  "state": "closed",
+  "author": "ghost",
+  "created_at": "2022-11-02T20:20:12Z",
+  "closed_at": "2024-11-05T14:50:21Z",
+  "labels": [
+    "C-tracking-issue",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 2397096509,
+      "author": "dtolnay",
+      "created_at": "2024-10-07T14:29:41Z",
+      "updated_at": "2024-10-07T14:29:41Z",
+      "body": ">  these functions cannot be actually called in `const fn` since you can't construct `Arguments`/`PanicMessage` in const context.\n\nThis is usually not a compelling counterargument because `const` is still relevant for cases like:\n\n```rust\nconst fn f(thing: Option<&Arguments>) {\n    ...\n    if let Some(thing) = thing {\n        thing.as_str() ...\n    }\n    ...\n}\n```\n\nand not having `const` on `as_str` can necessitate needlessly complicated workarounds.\n\n@rust-lang/libs-api: this feature requires making the commitment that future designs of `core::fmt::Arguments` will not involve putting the string message from `format_args!(\"...\")` behind a virtual function call, as in `pub struct Arguments<'a> { repr: &'a dyn FmtRepr<'a> }`.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 2397096659,
+      "author": "rfcbot",
+      "created_at": "2024-10-07T14:29:45Z",
+      "updated_at": "2024-10-23T10:41:02Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Amanieu\n* [ ] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [x] @m-ou-se\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2431702591,
+      "author": "rfcbot",
+      "created_at": "2024-10-23T10:43:25Z",
+      "updated_at": "2024-10-23T10:43:25Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/103900#issuecomment--1897870637). :bell:"
+    },
+    {
+      "id": 2452951311,
+      "author": "rfcbot",
+      "created_at": "2024-11-02T10:47:51Z",
+      "updated_at": "2024-11-02T10:47:51Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/103900#issuecomment--1897870637), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

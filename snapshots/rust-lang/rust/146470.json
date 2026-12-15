@@ -1,0 +1,54 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 146470,
+  "title": "Revert \"Do not check privacy for RPITIT.\"",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "mladedav",
+  "created_at": "2025-09-12T12:01:53Z",
+  "closed_at": "2026-02-12T15:41:40Z",
+  "labels": [
+    "I-lang-radar",
+    "P-lang-drag-1",
+    "T-compiler",
+    "T-lang",
+    "needs-fcp"
+  ],
+  "comments": [
+    {
+      "id": 3553748282,
+      "author": "traviscross",
+      "created_at": "2025-11-19T16:56:49Z",
+      "updated_at": "2025-11-19T16:56:49Z",
+      "body": "We talked about this in the lang call today.  Let's propose to do this.\n\n@rfcbot fcp merge lang\n"
+    },
+    {
+      "id": 3553748437,
+      "author": "rust-rfcbot",
+      "created_at": "2025-11-19T16:56:52Z",
+      "updated_at": "2025-12-10T16:41:26Z",
+      "body": "Team member @traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nConcerns:\n\n* crater run results (https://github.com/rust-lang/rust/pull/146470#issuecomment-3637982255)\n* ~~is my understanding correct~~ resolved by https://github.com/rust-lang/rust/pull/146470#issuecomment-3637982255\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3583156673,
+      "author": "tmandry",
+      "created_at": "2025-11-26T20:44:25Z",
+      "updated_at": "2025-12-10T02:44:12Z",
+      "body": "Ok, I have spent too much time working out the intent of this change but I think I understand it now. Please let me know if my understanding is correct. I'm filing a concern to check this and also to check that it matches the understanding of lang members who checked their boxes.\n\n@rfcbot concern is my understanding correct\n\n# Lang report\n\nThe intent of this breaking change is to twofold: \n\n1. Bring the way we treat trait privacy errors in RPITITs into line with RPITs.\n2. Bring the way we treat associated type bounds into line with the [type privacy RFC](https://rust-lang.github.io/rfcs/2145-type-privacy.html#additional-restrictions-for-associated-items).\n\n## Privacy errors\n\nSpecifically, with RPIT it is not possible to call, or even name, a function that returns an RPIT with a private trait from a context that cannot name the trait: (Thanks to @traviscross for the example)\n\n```rust\nmod m1 {\n    trait Priv {}\n    impl Priv for () {}\n    #[expect(private_interfaces)]\n    pub fn f() -> impl Priv {}\n}\n\nfn main() {\n    let _x = crate::m1::f; //~ error: trait `Priv` is private\n}\n```\n\nWe cannot reproduce this exact behavior with trait methods due to a technical limitation in the compiler. Therefore we pick a more conservative option of erroring at the definition site instead of the use site. **This preserves the property that a function cannot be used to produce a value of type `impl Trait` in a context where `Trait` is private.**\n\nIf we later want to relax this property we can, but for now this fixes a bug where RPITIT was unintentionally more permissive than other aspects of Rust's privacy system. The breakage is minimal, and isolated to a single crate with a handful of dependencies.\n\n## Associated type bounds\n\nThe type privacy RFC [states that](https://rust-lang.github.io/rfcs/2145-type-privacy.html#additional-restrictions-for-associated-items) due to technical limitations in the compiler, we should treat all occurrences of a private trait in the _bounds_ of a public trait's associated type as an error.\n\nRPITIT is documented in its RFC to behave like an associated type is created for the return type of the method, and it is also implemented in this way in the compiler. This implies that any trait method of a public trait of the form `fn method(...) -> impl Private` where `Private` is a private trait should be an error. It currently isn't, and this change corrects that.\n\nNote that we do not currently implement this correctly for the bounds of user-written associated types. @petrochenkov wants to include https://github.com/rust-lang/rust/commit/c5221ebdf9387f8d33cf5165c72f828cb284fe43 in this PR, which would mean fixing the bug both for RPITITs and explicit associated types."
+    },
+    {
+      "id": 3637982255,
+      "author": "tmandry",
+      "created_at": "2025-12-10T16:39:39Z",
+      "updated_at": "2025-12-10T16:39:39Z",
+      "body": "@rfcbot resolve is my understanding correct\n\nI think I understand this now and am comfortable with moving forward conservatively, pending crater results.\n\n@rfcbot reviewed\n@rfcbot concern crater run results"
+    },
+    {
+      "id": 3637992579,
+      "author": "nikomatsakis",
+      "created_at": "2025-12-10T16:41:21Z",
+      "updated_at": "2025-12-10T16:41:21Z",
+      "body": "As I said in the meeting:\n\n@rfcbot reviewed\n\nThis seems like a sensible extension and intuitively matches what we do for returning a value of a private struct. Longer term, I would still like to reframe our privacy rules in terms of \"capabilities associated with a trait\" as I described earlier, and before we actually land this I do want to see the results of the crater run, but generally convinced this is the right next step."
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 80690,
+  "title": "Tracking Issue for BufWriter::into_parts",
+  "kind": "issue",
+  "state": "closed",
+  "author": "ijackson",
+  "created_at": "2021-01-04T15:34:17Z",
+  "closed_at": "2021-08-25T19:03:42Z",
+  "labels": [
+    "C-tracking-issue",
+    "I-libs-radar",
+    "T-libs-api"
+  ],
+  "comments": [
+    {
+      "id": 846481790,
+      "author": "dtolnay",
+      "created_at": "2021-05-23T00:36:09Z",
+      "updated_at": "2021-05-23T00:36:09Z",
+      "body": "@rust-lang/libs\n@rfcbot fcp merge\n\nCheck out @ijackson's recap of this API in https://github.com/rust-lang/rust/pull/84770#issue-628289300."
+    },
+    {
+      "id": 846481791,
+      "author": "rfcbot",
+      "created_at": "2021-05-23T00:36:09Z",
+      "updated_at": "2021-08-11T15:40:31Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [x] @m-ou-se\n* [x] @sfackler\n* [x] @yaahc\n\nConcerns:\n\n* name (https://github.com/rust-lang/rust/issues/80690#issuecomment-873166797)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 873152214,
+      "author": "rfcbot",
+      "created_at": "2021-07-02T17:28:53Z",
+      "updated_at": "2021-07-02T17:28:53Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/80690#issuecomment-846481791). :bell:"
+    },
+    {
+      "id": 873166797,
+      "author": "joshtriplett",
+      "created_at": "2021-07-02T17:58:19Z",
+      "updated_at": "2021-07-02T17:58:19Z",
+      "body": "@rfcbot concern name\n\nRegistering a concern so that this FCP doesn't complete until we finalize the name.\n\nI agree that `into_parts` makes sense here; this is a safe method returning safe objects, unlike `Vec::into_raw_parts` which is unsafe and returns a raw pointer."
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 17858,
+  "title": "min-publish-age: 1 yanked crate stales all unrelated crates",
+  "kind": "issue",
+  "state": "open",
+  "author": "kpcyrd",
+  "created_at": "2026-12-04T21:11:49Z",
+  "closed_at": null,
+  "labels": [
+    "A-min-publish-age",
+    "A-yanked",
+    "C-bug",
+    "Command-update",
+    "S-needs-team-input",
+    "T-cargo",
+    "disposition-merge",
+    "final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 7458761596,
+      "author": "weihanglo",
+      "created_at": "2026-12-06T14:09:59Z",
+      "updated_at": "2026-12-06T14:09:59Z",
+      "body": "I'd like to propose a rule for how `cargo update` treats a version in `Cargo.lock`\nwhen it is yanked.\nThe proposed rule is \"upgrade if some newer version can be picked, otherwise keep it.\"\n\nHere is the detail change table:\n\n**With a yanked version in `Cargo.lock`, `cargo update` will**\n\n| Situation | Today | Proposed |\n|-----------|-------|----------|\n| a newer version can be picked (not yanked) | upgrade | upgrade |\n| nothing newer can be picked, an older one can | downgrade | keep it |\n| nothing satisfies the requirements, e.g., every other version is yanked (this issue) | fail to resolve | keep it |\n\nThe kept versions are reported as below, so that people would notice it kept locked\n\n```\nnote: pass `--verbose` to see 1 unchanged dependency yanked\n```\n\nThis proposal doesn't change:\n\n* Commands that keep the lockfile,\n  e.g.,`cargo check`, `cargo update other-dep`.\n  They keep such a version as today.\n* A resolution without a lockfile never picks yanked versions.\n* `cargo update foo --precise <version>` works as today.\n  It is the way to move to an older/non-candidate version on purpose.\n\n### Why changing now?\n\nToday, a blanket `cargo update` makes locked package versions free to change (unlock),\nand an unlocked yanked version is no longer a candidate.\nThis may ends in a downgrade or a resolution error.\nAnd the behavior is quite counter-intuitive,\nas people tend to expect `cargo update` only upgrade and never downgrade,\nespecially for those already deliberatly opt-in yanked versions.\n\nWhile the behavior is actually unspecified, our [resolution doc] says:\n\n\n> When the resolver is building the graph,\n> it will ignore all yanked releases unless they already exist in the `Cargo.lock` file\n> or are explicitly requested by the `--precise` flag of `cargo update`.\n\nSo it does sounds like a yanked version will stay until some explicit action is taken.\n\nAlso,\nour [yank doc] explicitly says to not use it for security vulnerabilities,\nand recommend also have a newer available versions before the yank.\n\nMoreover,\nthe yanked downgrade was never clearer whether it was an intentional design.\n<https://github.com/rust-lang/cargo/commit/2bbce850e11dd3976c65d7dd47eff61e160158e9>\nnarrowed the yanked allowlist to what it is today\nand left \"We may want to perhaps change this in the future!\" there.\n\nAnd last,\n`min-publish-age` mirrors the yank rule and inherits this confusing behavior.\nThis makes `cargo update` basically unusable\nafter pinning a version too-new per `min-publish-age`.\nWe consider this an oversight and are about to change.\nIf we only changed `min-publish-age` but not `yanked`,\nthis issue stays, as it is two state combined,\nFrom user experience point of view,\nit also leaves `cargo update` has more diverged behaviors, even more confusing.\n\n[resolution doc]: https://doc.rust-lang.org/cargo/reference/resolver.html#yanked-versions\n[yank doc]: https://doc.rust-lang.org/stable/cargo/commands/cargo-yank.html#when-to-yank\n\n### What we give up if accepting this proposal\n\n* `cargo update foo` no longer moves back to an older version.\n  If we want to get off a yanked version that has no newer release,\n  you'll need to run `cargo update foo --precise <older-version>`.\n  This then puts weight on the `--precise` flag which we don't like at all.\n  * We might want to introduce `cargo lock` new command to improve the user experience.\n* While our docs say yanking is not for security issues,\n  people may still do it without publishing a compatible versions.\n  so yank-without-compatible-version still possbily happen.\n  * It is indeed happen,\n    but in some not-so-uncommon cases,\n    people also yank all the compatible old versions.\n    That leads to resolution error as `cargo update` then cannot find any non-yanked version.\n    The proposal keeps the yanked version, so resolution is still successful.\n* People may expect `cargo update` be the way to move off all yanked versions.\n  * This may be true but they may also don't expect downgrades\n* One Dependabot user expected the yanked downgrade\n  \"because if I run `cargo update` locally, I get a downgrade\"\n  <https://github.com/dependabot/dependabot-core/issues/2155>.\n  * This could be both argument and counterargument though.\n\n### Alternatives\n\n* Don't change how `cargo update` against yanked versions works.\n  Just change the other halve regarding `min-publish-age` in rust-lang/cargo#17850\n  * However, fixing `min-publish-age` along doesn't resolve this issue (rust-lang/cargo#17858)\n* Keep the locked version only when resolution would fail otherwise,\n  i.e. no non-yanked version candidate at all.\n  And keeps the downgrade behavior.\n  (I haven't explored how the implementation looks like though)\n\n@rfcbot fcp merge\n"
+    },
+    {
+      "id": 7458762547,
+      "author": "rust-rfcbot",
+      "created_at": "2026-12-06T14:10:04Z",
+      "updated_at": "2026-12-08T18:29:47Z",
+      "body": "@weihanglo has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @0xPoe\n* [x] @Eh2406\n* [ ] @Muscraft\n* [x] @arlosi\n* [x] @epage\n* [x] @joshtriplett\n* [ ] @ranger-ross\n* [x] @weihanglo\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 7526939675,
+      "author": "rust-rfcbot",
+      "created_at": "2026-12-08T18:31:21Z",
+      "updated_at": "2026-12-08T18:31:21Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/cargo/issues/17858#issuecomment-7458762547). :bell:"
+    }
+  ]
+}

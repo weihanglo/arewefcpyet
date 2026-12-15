@@ -1,0 +1,62 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 2591,
+  "title": "Stabilise exhaustive integer pattern matching",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "varkor",
+  "created_at": "2018-11-10T14:27:08Z",
+  "closed_at": "2018-11-30T23:09:31Z",
+  "labels": [
+    "A-exhaustiveness",
+    "A-patterns",
+    "A-primitive",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 437590152,
+      "author": "Centril",
+      "created_at": "2018-11-10T15:06:34Z",
+      "updated_at": "2018-11-14T15:14:42Z",
+      "body": "@rfcbot fcp merge\n\nFeature name: `#![feature(exhaustive_integer_patterns)]`\nVersion target: 1.32 (2019-01-18)\nTracking issue: https://github.com/rust-lang/rust/issues/50907\n\nThe feature `exhaustive_integer_patterns` feature has baked in the nightly compiler for approximately 12 weeks which is sufficient amount of time. Originally, the feature did not pass through an RFC but it was accepted by an FCP-merge over at https://github.com/rust-lang/rust/pull/50912#issuecomment-393991509.\n\nThis RFC serves as:\n- An introduction for people who were unaware of this new capability,\n- A stabilization report,\n- As assurance that the proper RFC process is followed.\n\nGiven the clear motivation in improving code correctness and to fix bugs in the language, I propose that we accept this RFC and stabilize `exhaustive_integer_patterns` as per the stabilization report given in this RFC. Once this RFC is accepted, and if no further issues are found, the feature will move to immediate stabilization without further delay."
+    },
+    {
+      "id": 437590153,
+      "author": "rfcbot",
+      "created_at": "2018-11-10T15:06:35Z",
+      "updated_at": "2018-11-20T22:52:33Z",
+      "body": "Team member @Centril has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @Centril\n* [x] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @nrc\n* [ ] @pnkfelix\n* [x] @scottmcm\n* [ ] @withoutboats\n\nConcerns:\n\n* ~~isize-usize-exhaustiveness~~ resolved by https://github.com/rust-lang/rfcs/issues/2591#issuecomment-440140729\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 438697831,
+      "author": "Centril",
+      "created_at": "2018-11-14T15:16:47Z",
+      "updated_at": "2018-11-14T15:16:47Z",
+      "body": "@rfcbot concern isize-usize-exhaustiveness\n\nSeems like a valid concern re. `usize` and `isize` for reasons aforementioned (e.g. in https://github.com/rust-lang/rfcs/pull/2591#issuecomment-438656338); I'd like to see RFC amended to extract assumptions about the max value of `usize` and min+max values of `isize` out to a separate feature gate `exhaustive_usize_patterns` as a conservative choice that can be changed in the future if so desired. The extraction can be done as part of the stabilization PR."
+    },
+    {
+      "id": 440140729,
+      "author": "Centril",
+      "created_at": "2018-11-20T05:10:09Z",
+      "updated_at": "2018-11-20T05:10:09Z",
+      "body": "Given the latest changes...\n\n@rfcbot resolve isize-usize-exhaustiveness"
+    },
+    {
+      "id": 440460402,
+      "author": "rfcbot",
+      "created_at": "2018-11-20T23:02:32Z",
+      "updated_at": "2018-11-20T23:02:32Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2591#issuecomment-437590153). :bell:"
+    },
+    {
+      "id": 443366685,
+      "author": "rfcbot",
+      "created_at": "2018-11-30T23:05:49Z",
+      "updated_at": "2018-11-30T23:05:49Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2591#issuecomment-437590153), is now **complete**."
+    }
+  ]
+}

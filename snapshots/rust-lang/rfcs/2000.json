@@ -1,0 +1,64 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 2000,
+  "title": "Const generics",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "withoutboats",
+  "created_at": "2017-05-11T22:24:42Z",
+  "closed_at": "2017-09-14T23:20:06Z",
+  "labels": [
+    "A-const-eval",
+    "A-const-generics",
+    "A-dependent-types",
+    "A-expressions",
+    "A-syntax",
+    "A-typesystem",
+    "T-lang",
+    "final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 326387640,
+      "author": "withoutboats",
+      "created_at": "2017-08-31T18:48:40Z",
+      "updated_at": "2017-08-31T18:48:40Z",
+      "body": "@rfcbot fcp merge\n\nProposing to merge this :tada: Likely there will be UX issues with the very initial versions because of the things that we've touched on in this thread, and we may need a second RFC later to clarify how we resolve those. We'll see. Either way, we have enough to get a nightly implementation, and the big picture questions about syntax and general semantics and so forth are, IMO, resolved.\n\nI'll make edits today hopefully to clarify the unresolved questions."
+    },
+    {
+      "id": 326387644,
+      "author": "rfcbot",
+      "created_at": "2017-08-31T18:48:40Z",
+      "updated_at": "2017-09-04T09:04:27Z",
+      "body": "Team member @withoutboats has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @aturon\n* [x] @eddyb\n* [x] @nikomatsakis\n* [x] @nrc\n* [x] @pnkfelix\n* [x] @withoutboats\n\nConcerns:\n\n* ~~expression-unifies-with-itself~~ resolved by https://github.com/rust-lang/rfcs/issues/2000#issuecomment-326906790\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/dikaiosune/rust-dashboard/blob/master/RFCBOT.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 326556430,
+      "author": "pnkfelix",
+      "created_at": "2017-09-01T11:22:21Z",
+      "updated_at": "2017-09-04T09:00:13Z",
+      "body": "@rfcbot concern expression-unifies-with-itself\n\n(aside: sorry for potential redundancy; I cannot tell if rfcbot is monitoring the comment-threads that are attached to specific lines of the diff, so I am repeating my concern in the main thread now.)\n\n----\n\nWas [this thread of discussion](https://github.com/rust-lang/rfcs/pull/2000#discussion_r116362090) ever resolved? On my reading today (Sept 1), I came away with the impression that two occurrences of the AST {N + 1} (i.e. two different nodes in the AST that both are the subtree {N + 1}) would be considered equal to each other and thus [usize; N + 1] would unify with the type of [0_usize; N + 1].\n\nBut @eddyb said that contradicts what he wants to see.\n\nSo I cannot tell what we are actually agreeing to.\n\nReading the remainder of the comments on the RFC, I see no sign that @eddyb has changed his mind on this point, even though AFAICT the RFC still has the original text that allows for distinct, syntactically-congruent AST nodes of const expressions to be considered equal when solving type equations.\n"
+    },
+    {
+      "id": 326906790,
+      "author": "pnkfelix",
+      "created_at": "2017-09-04T08:59:30Z",
+      "updated_at": "2017-09-04T08:59:30Z",
+      "body": "@rfcbot resolved expression-unifies-with-itself"
+    },
+    {
+      "id": 326908475,
+      "author": "rfcbot",
+      "created_at": "2017-09-04T09:06:04Z",
+      "updated_at": "2017-09-04T09:06:04Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2000#issuecomment-326387644). :bell:"
+    },
+    {
+      "id": 329423555,
+      "author": "rfcbot",
+      "created_at": "2017-09-14T09:15:53Z",
+      "updated_at": "2017-09-14T09:15:53Z",
+      "body": "The final comment period is now complete."
+    }
+  ]
+}

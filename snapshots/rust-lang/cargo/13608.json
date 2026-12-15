@@ -1,0 +1,51 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 13608,
+  "title": "feat(add): Stabilize MSRV-aware version req selection",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "epage",
+  "created_at": "2024-03-20T16:15:52Z",
+  "closed_at": "2024-04-08T15:53:04Z",
+  "labels": [
+    "A-cli",
+    "A-cli-help",
+    "A-completions",
+    "A-documenting-cargo-itself",
+    "Command-add",
+    "S-waiting-on-bors",
+    "T-cargo",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 2015672499,
+      "author": "epage",
+      "created_at": "2024-03-22T18:24:55Z",
+      "updated_at": "2024-03-25T17:49:59Z",
+      "body": "While the stabilization changes still need a review, I figure we could do the high level \"should we stabilize\" conversation in parallel.\n\nBefore, when a user ran `cargo add foo` (no version req specified), we'd always make a version req out of the latest version.\n\nWith this change, we still give priority to the version req the user selected.  However, if they did not specify one, instead of always picking the latest version to make a version req from, instead we'll filter out versions incompatible with `package.rust-version` (falling back to `rustc -V` if unspecified).  If we select a non-latest version, we'll warn the user.  If we can't select a version, we will error.  The user can force the `add` to work by specifying the version req or passing `--ignore-rust-version`.\n\nThis does not include `--update-rust-version`.  I was planning on implementing that for both the resolver and cargo-add at the same time.\n\nDifferences with the resolver\n- This gives a hard error, rather than falling back to an incompatible version.  For an interactive command, I think this workflow is likely better. \n- This treats dependencies without a `package.rust-version` as compatible.  Being interactive, I think this is likely the best choice.  This is also a light two way door and we might want to consider changing the resolver to this behavior.  This discrepancy is being tracked in #9930.\n\nThis is part of [RFC #3537](https://rust-lang.github.io/rfcs/3537-msrv-resolver.html). being tracked in #9930.  The intention with the RFC is that we could stabilize each individual piece, rather than waiting for everything to be ready.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 2015672525,
+      "author": "rfcbot",
+      "created_at": "2024-03-22T18:24:57Z",
+      "updated_at": "2024-03-27T20:52:40Z",
+      "body": "Team member @epage has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Eh2406\n* [x] @Muscraft\n* [ ] @arlosi\n* [x] @ehuss\n* [x] @epage\n* [x] @joshtriplett\n* [x] @weihanglo\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2023897731,
+      "author": "rfcbot",
+      "created_at": "2024-03-27T20:20:35Z",
+      "updated_at": "2024-03-27T20:20:35Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/cargo/pull/13608#issuecomment-2015672525). :bell:"
+    },
+    {
+      "id": 2041187003,
+      "author": "rfcbot",
+      "created_at": "2024-04-06T20:24:59Z",
+      "updated_at": "2024-04-06T20:24:59Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/cargo/pull/13608#issuecomment-2015672525), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

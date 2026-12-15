@@ -1,0 +1,104 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 2500,
+  "title": "RFC: Needle API (née Pattern API)",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "kennytm",
+  "created_at": "2018-07-14T20:23:50Z",
+  "closed_at": "2018-11-29T16:48:36Z",
+  "labels": [
+    "A-needle",
+    "A-traits-libstd",
+    "A-types-libstd",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 435672288,
+      "author": "Kimundi",
+      "created_at": "2018-11-04T14:02:28Z",
+      "updated_at": "2018-11-04T14:04:10Z",
+      "body": "We discussed this RFC in the last libs meeting, and decided to propose to merge it. The discussions and existing implementation so far show that this seems to be an improvement over the current unstable API, and a sensible step forward in any case.\n\nRe-reading everything just now, there are a few things that we probably want to revisit at some point, like the naming and documentation concerns, and whether there might be some way to reduce the API complexity a bit, but that's what the stabilization period is for. :smiley: \n\n@rfcbot fcp merge\n"
+    },
+    {
+      "id": 435891852,
+      "author": "kennytm",
+      "created_at": "2018-11-05T14:20:33Z",
+      "updated_at": "2018-11-05T14:20:33Z",
+      "body": "Could anyone in @rust-lang/libs execute `@rfcbot fcp merge` again? 😂 "
+    },
+    {
+      "id": 435923462,
+      "author": "alexcrichton",
+      "created_at": "2018-11-05T15:46:58Z",
+      "updated_at": "2018-11-05T15:46:58Z",
+      "body": "@rfcbot fcp merge"
+    },
+    {
+      "id": 435923466,
+      "author": "rfcbot",
+      "created_at": "2018-11-05T15:46:59Z",
+      "updated_at": "2018-11-19T16:21:51Z",
+      "body": "Team member @alexcrichton has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @Kimundi\n* [x] @SimonSapin\n* [x] @alexcrichton\n* [x] @dtolnay\n* [ ] @sfackler\n* [ ] @withoutboats\n\nConcerns:\n\n* ~~blocked on disjointness~~ resolved by https://github.com/rust-lang/rfcs/issues/2500#issuecomment-439950508\n* ~~double-ended vs reverse~~ resolved by https://github.com/rust-lang/rfcs/issues/2500#issuecomment-439948964\n* ~~yagni~~ resolved by https://github.com/rust-lang/rfcs/issues/2500#issuecomment-439952031\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 438730285,
+      "author": "SimonSapin",
+      "created_at": "2018-11-14T16:41:01Z",
+      "updated_at": "2018-11-14T16:41:01Z",
+      "body": "@rfcbot concern blocked on disjointness\n\n> Stabilization of this RFC is blocked by [RFC 1672](https://github.com/rust-lang/rfcs/pull/1672) (disjointness based on associated types) which is postponed.\n\nThis seems somewhat serious. Are we very confident that some form of RFC 1672 will definitely be accepted in the future?\n\nWhat exactly is blocked? Is the plan to implement this RFC and get generalized and additional methods on slices, but only keep the traits unstable?"
+    },
+    {
+      "id": 438731165,
+      "author": "SimonSapin",
+      "created_at": "2018-11-14T16:43:23Z",
+      "updated_at": "2018-11-14T16:43:23Z",
+      "body": "@rfcbot concern double-ended vs reverse\n\n(Probably only need clarification in the RFC.)\n\nThe `DoubleEndedSearcher` and `DoubleEndedConsumer` are not documented or explained at all. How are they used? What does it mean to implement them or not? How do they differ from `ReverseSearcher` and `ReverseConsumer` respectively?"
+    },
+    {
+      "id": 438734069,
+      "author": "SimonSapin",
+      "created_at": "2018-11-14T16:51:05Z",
+      "updated_at": "2018-11-14T16:51:05Z",
+      "body": "@rfcbot concern yagni\n\n> We allow a hay to customize the Index type. While `str`, `[T]` and `OsStr` all use `usize` as the index, we do want the Needle API to support other linear structures like `LinkedList<T>`, where a cursor/pointer would be more suitable for allowing sub-linear splitting.\n\nIs this really an important goal? Is there a concrete case where someone actually plans to do this?\n\nI feel that this RFC already \"spends\" a very high amount of complexity budget and API surface in order to be very general and support many scenarios. Maybe this is an area where we can simplify it, and not sacrifice much in practice? (Then again maybe this simplification wouldn’t help a lot eiher.)"
+    },
+    {
+      "id": 439948964,
+      "author": "SimonSapin",
+      "created_at": "2018-11-19T16:13:37Z",
+      "updated_at": "2018-11-19T16:13:37Z",
+      "body": "@rfcbot resolve double-ended vs reverse"
+    },
+    {
+      "id": 439950508,
+      "author": "SimonSapin",
+      "created_at": "2018-11-19T16:17:48Z",
+      "updated_at": "2018-11-19T16:17:48Z",
+      "body": "@rfcbot resolve blocked on disjointness\n\n@kennytm, can I ask you to make sure when the tracking issue for this RFC is created that it notes in the description that stabilizing the `Needle` trait is blocked on #1672? Is there a subset of the proposed API that can be stabilized in the meantime?"
+    },
+    {
+      "id": 439952031,
+      "author": "SimonSapin",
+      "created_at": "2018-11-19T16:21:49Z",
+      "updated_at": "2018-11-19T16:21:49Z",
+      "body": "@rfcbot resolve yagni\n\nI still feel that this is an unprecedented amount of complexity for a standard library feature. However, stabilizing some set of traits to \"explain\" the existing behavior of `str::matches` and other stable methods, as well extending to other types like `OsStr` are both definitely desirable, and I don’t know if it’s possible at all do much simpler given all the constraints."
+    },
+    {
+      "id": 439952051,
+      "author": "rfcbot",
+      "created_at": "2018-11-19T16:21:52Z",
+      "updated_at": "2018-11-19T16:21:52Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2500#issuecomment-435923466). :bell:"
+    },
+    {
+      "id": 442899746,
+      "author": "rfcbot",
+      "created_at": "2018-11-29T16:30:02Z",
+      "updated_at": "2018-11-29T16:30:02Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2500#issuecomment-435923466), is now **complete**."
+    }
+  ]
+}

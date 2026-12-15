@@ -1,0 +1,45 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 2303,
+  "title": "RFC: Implement parent items with child traits",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "porky11",
+  "created_at": "2018-01-18T15:26:28Z",
+  "closed_at": "2018-03-29T12:04:27Z",
+  "labels": [
+    "T-lang",
+    "final-comment-period",
+    "postponed"
+  ],
+  "comments": [
+    {
+      "id": 373508431,
+      "author": "nikomatsakis",
+      "created_at": "2018-03-15T20:15:04Z",
+      "updated_at": "2018-03-15T20:15:04Z",
+      "body": "@rfcbot fcp postpone\n\nMy feeling on this RFC is that it is tackling the right problem but the design is not *quite* there yet. Therefore, I'd prefer to postpone in favor of more discussion on internals or elsewhere. I do want to thank @porky11 for the interesting idea, though.\n\nSome concerns about the specific form of this RFC:\n\n- Adding another knob to supertraits (`trait Foo: use Bar`) feels like it is a pretty heavy-weight change; we had better be sure it's worth it.\n- I'd like to give end users the choice to implement the component traits independently ([per @petrochenkov's point](https://github.com/rust-lang/rfcs/pull/2303#issuecomment-358790498)). \n\nPersonally, I'm enthusiastic about [this direction](https://github.com/rust-lang/rfcs/pull/2303#issuecomment-373501615) of being able to leverage trait aliases, but I'm open to other ideas. It certainly has its complications too: for example, I just realized that the trait alias approach runs into the [semver concerns that @cramertj mentioned](https://github.com/rust-lang/rfcs/pull/2303#discussion_r162471770), which seem more problematic in that context.\n\n\n"
+    },
+    {
+      "id": 373508441,
+      "author": "rfcbot",
+      "created_at": "2018-03-15T20:15:05Z",
+      "updated_at": "2018-03-19T17:15:36Z",
+      "body": "Team member @nikomatsakis has proposed to postpone this. The next step is review by the rest of the tagged teams:\n\n* [x] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [x] @nikomatsakis\n* [x] @nrc\n* [x] @pnkfelix\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 374083783,
+      "author": "rfcbot",
+      "created_at": "2018-03-19T02:30:25Z",
+      "updated_at": "2018-03-19T02:30:25Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2303#issuecomment-373508441). :bell:"
+    },
+    {
+      "id": 377102674,
+      "author": "rfcbot",
+      "created_at": "2018-03-29T02:42:40Z",
+      "updated_at": "2018-03-29T02:42:40Z",
+      "body": "The final comment period is now complete."
+    }
+  ]
+}

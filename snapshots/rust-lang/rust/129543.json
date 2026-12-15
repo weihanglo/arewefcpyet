@@ -1,0 +1,138 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 129543,
+  "title": "Make trait refs & assoc ty paths properly induce trait object lifetime defaults",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "fmease",
+  "created_at": "2024-08-25T03:08:55Z",
+  "closed_at": "2026-06-10T01:12:42Z",
+  "labels": [
+    "A-attributes",
+    "T-types",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors"
+  ],
+  "comments": [
+    {
+      "id": 2862410474,
+      "author": "oli-obk",
+      "created_at": "2025-05-08T09:37:02Z",
+      "updated_at": "2025-05-08T09:37:02Z",
+      "body": "@rfcbot merge\n\nSee summary the main PR comment. For an explanation and rationale of what is going on here. "
+    },
+    {
+      "id": 2862410551,
+      "author": "rfcbot",
+      "created_at": "2025-05-08T09:37:04Z",
+      "updated_at": "2026-04-02T15:54:50Z",
+      "body": "Team member @oli-obk has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @BoxyUwU\n* [x] @compiler-errors\n* [ ] @jackh726\n* [x] @lcnr\n* [ ] @nikomatsakis\n* [x] @oli-obk\n* [x] @spastorino\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 4213174667,
+      "author": "apiraino",
+      "created_at": "2026-04-09T09:42:54Z",
+      "updated_at": "2026-04-09T11:20:35Z",
+      "body": "Visited last week during T-compiler triage (on [Zulip](https://rust-lang.zulipchat.com/#narrow/channel/238009-t-compiler.2Fmeetings/topic/.5Bweekly.5D.202026-04-02/near/583304303)).\n\nI'll try (:crossed_fingers: ) another FCP merge to refresh the list of people that can approve (previous [attempt](https://github.com/rust-lang/rust/pull/129543#issuecomment-2862410474)):\n\n@rfcbot merge"
+    },
+    {
+      "id": 4213175092,
+      "author": "rust-rfcbot",
+      "created_at": "2026-04-09T09:42:59Z",
+      "updated_at": "2026-04-09T11:20:40Z",
+      "body": "Error encountered:\nProvided team `` is invalid"
+    },
+    {
+      "id": 4213343422,
+      "author": "kennytm",
+      "created_at": "2026-04-09T10:12:18Z",
+      "updated_at": "2026-04-09T11:20:44Z",
+      "body": "👀  try `@rfcbot merge compiler` ?"
+    },
+    {
+      "id": 4237719784,
+      "author": "lcnr",
+      "created_at": "2026-04-13T15:44:17Z",
+      "updated_at": "2026-04-13T15:44:17Z",
+      "body": "gonna start a new FCP with this. see the PR description.\n\n@rfcbot fcp merge types"
+    },
+    {
+      "id": 4238209057,
+      "author": "BoxyUwU",
+      "created_at": "2026-04-13T17:02:46Z",
+      "updated_at": "2026-04-13T17:04:46Z",
+      "body": "@rfcbot cancel"
+    },
+    {
+      "id": 4238209348,
+      "author": "rust-rfcbot",
+      "created_at": "2026-04-13T17:02:50Z",
+      "updated_at": "2026-04-13T17:04:43Z",
+      "body": "@BoxyUwU proposal cancelled."
+    },
+    {
+      "id": 4238210136,
+      "author": "BoxyUwU",
+      "created_at": "2026-04-13T17:02:58Z",
+      "updated_at": "2026-04-13T17:04:40Z",
+      "body": "@rfcbot fcp merge types"
+    },
+    {
+      "id": 4238211161,
+      "author": "rust-rfcbot",
+      "created_at": "2026-04-13T17:03:10Z",
+      "updated_at": "2026-04-13T17:04:36Z",
+      "body": "Team member @BoxyUwU has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @BoxyUwU\n* [ ] @jackh726\n* [x] @lcnr\n* [ ] @oli-obk\n* [ ] @spastorino\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 4238218398,
+      "author": "BoxyUwU",
+      "created_at": "2026-04-13T17:04:30Z",
+      "updated_at": "2026-04-14T12:16:57Z",
+      "body": "@rfcbot cancel\n\nlcnr will have to do it it wont let me uncheck my box for some reason..."
+    },
+    {
+      "id": 4238218710,
+      "author": "rust-rfcbot",
+      "created_at": "2026-04-13T17:04:34Z",
+      "updated_at": "2026-04-14T12:17:02Z",
+      "body": "@BoxyUwU proposal cancelled."
+    },
+    {
+      "id": 4242980616,
+      "author": "lcnr",
+      "created_at": "2026-04-14T09:54:29Z",
+      "updated_at": "2026-04-14T09:54:29Z",
+      "body": "@rfcbot fcp cancel"
+    },
+    {
+      "id": 4242981378,
+      "author": "lcnr",
+      "created_at": "2026-04-14T09:54:37Z",
+      "updated_at": "2026-04-14T09:54:37Z",
+      "body": "@rfcbot fcp merge types"
+    },
+    {
+      "id": 4242981920,
+      "author": "rust-rfcbot",
+      "created_at": "2026-04-14T09:54:42Z",
+      "updated_at": "2026-05-01T11:57:59Z",
+      "body": "Team member @lcnr has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @BoxyUwU\n* [ ] @jackh726\n* [x] @lcnr\n* [x] @oli-obk\n* [ ] @spastorino\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 4359165312,
+      "author": "rust-rfcbot",
+      "created_at": "2026-05-01T11:58:38Z",
+      "updated_at": "2026-05-01T11:58:38Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/129543#issuecomment-4242981920). :bell:"
+    },
+    {
+      "id": 4420475575,
+      "author": "rust-rfcbot",
+      "created_at": "2026-05-11T12:00:16Z",
+      "updated_at": "2026-05-11T12:00:16Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/129543#issuecomment-4242981920), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

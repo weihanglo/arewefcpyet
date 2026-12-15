@@ -1,0 +1,53 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 130823,
+  "title": "Tracking Issue for `non_null_from_ref`",
+  "kind": "issue",
+  "state": "closed",
+  "author": "bjoernager",
+  "created_at": "2024-09-25T09:47:26Z",
+  "closed_at": "2025-06-09T10:01:15Z",
+  "labels": [
+    "C-tracking-issue",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 2669655043,
+      "author": "m-ou-se",
+      "created_at": "2025-02-19T20:10:10Z",
+      "updated_at": "2025-02-19T20:10:10Z",
+      "body": "@rfcbot merge"
+    },
+    {
+      "id": 2669655155,
+      "author": "rfcbot",
+      "created_at": "2025-02-19T20:10:14Z",
+      "updated_at": "2025-05-06T14:57:07Z",
+      "body": "Team member @m-ou-se has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @BurntSushi\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [x] @m-ou-se\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2841860580,
+      "author": "mathisbot",
+      "created_at": "2025-04-30T12:45:20Z",
+      "updated_at": "2025-04-30T18:18:33Z",
+      "body": "# Stabilization Report for `non_null_from_ref`\n\n## Implementation History\n\nThe functions `NonNull::from_ref` and `NonNull::from_mut` were introduced in [PR #130822](https://github.com/rust-lang/rust/pull/130822) as a way to construct `NonNull<T>` pointers from shared or mutable references, without requiring `unsafe` code. Internally, they are equivalent to:\n\n```rust\nunsafe { NonNull::new_unchecked(&value) }\n```\nor\n```rust\nunsafe { NonNull::new_unchecked(&mut value) }\n```\n\nTheir safety is guaranteed because references in Rust are always non-null, valid and well-aligned pointers, making this construction sound and effectively redundant in terms of safety checks. By exposing these as safe APIs, we eliminate unnecessary uses of `unsafe` blocks in otherwise safe code.\n\n## API Summary\n\n```rust\nimpl<T: ?Sized> NonNull<T> {\n    pub const fn from_ref(reference: &T) -> NonNull<T>;\n    pub const fn from_mut(reference: &mut T) -> NonNull<T>;\n}\n```\n\nThese methods provide safe and const-friendly alternatives to constructing `NonNull` from references.\n\n## Motivation\n\nThere are two primary motivations for stabilizing these functions:\n\n1. **Safety Ergonomics**: Creating a `NonNull<T>` from a reference is a common pattern, and requiring `unsafe` for this operation imposes unnecessary friction. Since this conversion is statically guaranteed to be sound, it is more idiomatic and clearer to expose a safe abstraction.\n\n2. **Const Context Support**: Having `const` constructors for common types like `NonNull` is valuable. These methods provide a way to initialize non-null pointers at compile-time, which is not possible using the current `From` trait implementation.\n\n## Prior Art\n\nThe `From<&T>` and `From<&mut T>` implementations already exist for `NonNull`, but are not usable in `const` contexts due to the trait system's current limitations. This addition is consistent with the approach taken in similar situations (e.g., `core::ptr::from_ref`, `core::ptr::from_mut`).\n\n## Unresolved Questions\n\nNone at this time.\n\n## Experience Report\n\nThese functions have been available on nightly since Rust nightly 1.85 and have seen usage in a variety of contexts.\n\n### Examples of usage:\n\n#### Minimal:\n```rust\nlet buffer = vec![0, 1, 2, 3];\nlet _ptr: NonNull<[u8]> = NonNull::from_ref(&buffer);\n```\n\nThis was not previously possible without workarounds or unsafe code..\n\n## Conclusion\n\nThis API addition provides both ergonomic and functional improvements over the current state, with no known risk of breakage. The safety contract is upheld by the compiler's guarantees on references, and the implementation has matured without issue in nightly.\n\nI believe we are ready to stabilize these functions.\n\n@rfcbot merge\n"
+    },
+    {
+      "id": 2854892158,
+      "author": "rfcbot",
+      "created_at": "2025-05-06T14:59:32Z",
+      "updated_at": "2025-05-06T14:59:32Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/130823#issuecomment-2669655155). :bell:"
+    },
+    {
+      "id": 2886971923,
+      "author": "rfcbot",
+      "created_at": "2025-05-16T14:59:33Z",
+      "updated_at": "2025-05-16T14:59:33Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/130823#issuecomment-2669655155), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

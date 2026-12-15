@@ -1,0 +1,55 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 77841,
+  "title": "repr(transparent) on generic type skips \"exactly one non-zero-sized field\" check",
+  "kind": "issue",
+  "state": "closed",
+  "author": "mahkoh",
+  "created_at": "2020-10-12T04:19:19Z",
+  "closed_at": "2021-06-24T10:10:50Z",
+  "labels": [
+    "A-ZST",
+    "A-layout",
+    "C-bug",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 716575747,
+      "author": "nikomatsakis",
+      "created_at": "2020-10-26T14:17:05Z",
+      "updated_at": "2020-10-26T14:17:05Z",
+      "body": "That's a good point. So here is a proposed set of rules:\n\n* A `repr(transparent)` type `T` must meet the following rules:\n    * It may have any number of 1-ZST fields\n    * In addition, it may have at most one other field of type U\n\nIf that other field is present, then T behaves like type U for ABI purposes. Otherwise, T consists only of 1-ZST types, and it behaves like `()`, which is the \"canonical\" 1-ZST.\n\nI'm going to go ahead and kick off an FCP request...\n\n@rfcbot fcp merge\n"
+    },
+    {
+      "id": 716575763,
+      "author": "rfcbot",
+      "created_at": "2020-10-26T14:17:06Z",
+      "updated_at": "2020-10-26T19:35:50Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @cramertj\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 716698421,
+      "author": "scottmcm",
+      "created_at": "2020-10-26T17:16:21Z",
+      "updated_at": "2023-08-26T06:09:07Z",
+      "body": "+1 to not having anything order-dependent in a braced-struct.\n\nHmm, the lint considers `()` an `improper_ctype`.  But then an empty struct is UB(!?) in C, so I guess there isn't a canonical ABI for this.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 716777363,
+      "author": "rfcbot",
+      "created_at": "2020-10-26T19:36:50Z",
+      "updated_at": "2020-10-26T19:36:50Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/77841#issuecomment-716575763). :bell:"
+    },
+    {
+      "id": 722598101,
+      "author": "rfcbot",
+      "created_at": "2020-11-05T19:38:00Z",
+      "updated_at": "2020-11-05T19:38:00Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/77841#issuecomment-716575763), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

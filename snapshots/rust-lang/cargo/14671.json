@@ -1,0 +1,49 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 14671,
+  "title": "Add future-incompat warning against keywords in cfgs and add raw-idents",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "Urgau",
+  "created_at": "2024-10-11T11:41:53Z",
+  "closed_at": "2024-11-26T20:24:16Z",
+  "labels": [
+    "A-build-scripts",
+    "A-cfg-expr",
+    "A-manifest",
+    "S-waiting-on-review",
+    "T-cargo",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 2452421646,
+      "author": "epage",
+      "created_at": "2024-11-01T18:55:44Z",
+      "updated_at": "2024-11-01T18:55:44Z",
+      "body": "@rfcbot fcp merge\n\nThis PR adds a future-incompat warning for the use of `true` and `false` values in a `cfg` within Cargo.  This is to make room supporting RFC3695 (see #14649) which we verbally confirmed approval for (see https://github.com/rust-lang/rfcs/pull/3695#issuecomment-2371444527)\n\nThe main focus of this FCP is insta-stabilizing support for raw identifiers (e.g. `r#true`) in `cfg`s in Cargo.  The future-incompat warning (this PR) and support for `true` / `false` (#14649) is implemented in a way that mirrors rustc where `true` and `false` are considered keywords and to reference the identifers with those names you need to use raw identifiers."
+    },
+    {
+      "id": 2452421937,
+      "author": "rfcbot",
+      "created_at": "2024-11-01T18:55:56Z",
+      "updated_at": "2024-11-15T05:43:44Z",
+      "body": "Team member @epage has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Eh2406\n* [x] @Muscraft\n* [ ] @arlosi\n* [x] @ehuss\n* [x] @epage\n* [ ] @joshtriplett\n* [x] @weihanglo\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2478011749,
+      "author": "rfcbot",
+      "created_at": "2024-11-15T05:48:35Z",
+      "updated_at": "2024-11-15T05:48:35Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/cargo/pull/14671#issuecomment--1842545359). :bell:"
+    },
+    {
+      "id": 2496935763,
+      "author": "rfcbot",
+      "created_at": "2024-11-25T06:02:08Z",
+      "updated_at": "2024-11-25T06:02:08Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/cargo/pull/14671#issuecomment--1842545359), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

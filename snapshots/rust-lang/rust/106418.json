@@ -1,0 +1,142 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 106418,
+  "title": "Implement `PartialOrd` and `Ord` for `Discriminant`",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "EFanZh",
+  "created_at": "2023-01-03T18:44:44Z",
+  "closed_at": "2026-11-03T16:36:14Z",
+  "labels": [
+    "T-lang",
+    "T-libs"
+  ],
+  "comments": [
+    {
+      "id": 1679317234,
+      "author": "joshtriplett",
+      "created_at": "2023-08-15T17:17:14Z",
+      "updated_at": "2023-08-15T17:17:14Z",
+      "body": "Seems reasonable.\n\n@rfcbot merge"
+    },
+    {
+      "id": 1679322224,
+      "author": "rfcbot",
+      "created_at": "2023-08-15T17:21:38Z",
+      "updated_at": "2024-02-20T17:41:22Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [x] @m-ou-se\n\nConcerns:\n\n* ~~exposes-ordering~~ resolved by https://github.com/rust-lang/rust/pull/106418#issuecomment-1954716269\n* ~~renominate for T-lang when libs concerns are resolved~~ resolved by https://github.com/rust-lang/rust/pull/106418#issuecomment-1954720843\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1679477830,
+      "author": "rfcbot",
+      "created_at": "2023-08-15T19:25:57Z",
+      "updated_at": "2023-08-15T19:25:57Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/106418#issuecomment-1679322224). :bell:"
+    },
+    {
+      "id": 1692543069,
+      "author": "BurntSushi",
+      "created_at": "2023-08-24T23:30:29Z",
+      "updated_at": "2023-08-24T23:30:40Z",
+      "body": "@rfcbot concern exposes-ordering\n\n(I haven't dug into this yet myself but it seems prudent to register a concern given the above feedback.)"
+    },
+    {
+      "id": 1755779883,
+      "author": "Amanieu",
+      "created_at": "2023-10-10T16:17:15Z",
+      "updated_at": "2023-10-10T16:17:15Z",
+      "body": "While discussing this in the libs-api meeting today, we noticed that the documentation for `mem::discriminant` [doesn't guarantee stability for the discriminant](https://doc.rust-lang.org/nightly/std/mem/fn.discriminant.html#stability). This means that the actual ordering of `Discriminant` is *not* tied to the source code order of the variants.\n\nThis makes it unsuitable for many use cases, including the one in the PR description, which is to manually implement `Ord` for an enum. To enable this use case, we need to guarantee that the ordering of `Discriminant` matches that of the variants in the source code.\n\n@rfcbot unstable ordering"
+    },
+    {
+      "id": 1811874772,
+      "author": "Amanieu",
+      "created_at": "2023-11-15T06:23:06Z",
+      "updated_at": "2023-11-15T06:25:47Z",
+      "body": "I'm happy to let this move forward, as long as the documentation on `Discriminant` is clarified to indicate that it is always going to match the source code ordering of variants (unless explicit discriminants are used).\n\n@rfcbot resolve unstable ordering"
+    },
+    {
+      "id": 1911601899,
+      "author": "dtolnay",
+      "created_at": "2024-01-26T07:26:36Z",
+      "updated_at": "2024-01-26T07:26:36Z",
+      "body": "@rfcbot concern renominate for T-lang when libs concerns are resolved"
+    },
+    {
+      "id": 1954716269,
+      "author": "BurntSushi",
+      "created_at": "2024-02-20T17:38:16Z",
+      "updated_at": "2024-02-20T17:38:16Z",
+      "body": "@dtolnay I like the `transmute` comparison. Good enough for me and happy to hear from T-lang on this.\n\n@rfcbot resolve exposes-ordering"
+    },
+    {
+      "id": 1954720843,
+      "author": "dtolnay",
+      "created_at": "2024-02-20T17:41:16Z",
+      "updated_at": "2024-02-20T17:41:16Z",
+      "body": "@rfcbot resolve renominate for T-lang when libs concerns are resolved"
+    },
+    {
+      "id": 1954721054,
+      "author": "rfcbot",
+      "created_at": "2024-02-20T17:41:24Z",
+      "updated_at": "2024-02-20T17:41:24Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/106418#issuecomment-1679322224). :bell:"
+    },
+    {
+      "id": 1954721337,
+      "author": "dtolnay",
+      "created_at": "2024-02-20T17:41:35Z",
+      "updated_at": "2024-02-20T17:41:35Z",
+      "body": "@rfcbot cancel"
+    },
+    {
+      "id": 1954721455,
+      "author": "rfcbot",
+      "created_at": "2024-02-20T17:41:39Z",
+      "updated_at": "2024-02-20T17:41:39Z",
+      "body": "@dtolnay proposal cancelled."
+    },
+    {
+      "id": 1954725237,
+      "author": "dtolnay",
+      "created_at": "2024-02-20T17:44:02Z",
+      "updated_at": "2024-02-20T17:44:02Z",
+      "body": "Relaunching https://github.com/rust-lang/rust/pull/106418#issuecomment-1679322224 with libs-api + lang.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 1954725313,
+      "author": "rfcbot",
+      "created_at": "2024-02-20T17:44:05Z",
+      "updated_at": "2026-09-20T23:28:43Z",
+      "body": "@dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [x] @m-ou-se\n* [ ] @nikomatsakis\n* [x] @pnkfelix\n* [ ] @scottmcm\n* [x] @tmandry\n\nConcerns:\n\n* overly-broad (https://github.com/rust-lang/rust/pull/106418#issuecomment-1994833151)\n* rfc-3607-instead (https://github.com/rust-lang/rust/pull/106418#issuecomment-2271666365)\n* ~~stability wrt compiler version~~ resolved by https://github.com/rust-lang/rust/pull/106418#issuecomment-1995389532\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\ncc @rust-lang/libs-ping: FCP proposed for libs, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1955178470,
+      "author": "tmandry",
+      "created_at": "2024-02-20T21:50:53Z",
+      "updated_at": "2024-02-20T21:50:53Z",
+      "body": "Is it important that the discriminant order remain the same between different versions of the compiler? If not I'd like to document that it could change, and left a suggestion to that effect. \n\n@rfcbot concern stability wrt compiler version \n\nOtherwise this proposal looks good to me. Thanks for pushing it through.\n\n@rfcbot reviewed "
+    },
+    {
+      "id": 1994833151,
+      "author": "scottmcm",
+      "created_at": "2024-03-13T16:13:34Z",
+      "updated_at": "2024-03-13T16:13:34Z",
+      "body": "I remain concerned about exposing this with no opt-out on an unrestricted generic type\n@rfcbot concern overly-broad\n\nI'm committing to making an alternative proposal because I shouldn't block without one.  Please hold my feet to the fire if that's no up in a week.\n\nBasically, I have an idea for how we might be able to do this, from https://github.com/rust-lang/rust/pull/106418#issuecomment-1698887324\n\n> 2. Expose the variant ordering privately, only accessible by the type owner/module.\n>\n> Solution 2. is obviously more desirable, but AFAIK Rust can't do that and there is no proposal to add a feature like that.\n\n---\n\nJust to confirm, the primary use here is the  \n\n> I found it difficult to implement PartialOrd or Ord for enums without the ability to compare two Discriminant values. \n\nfrom the OP, right?  (And similarly the derive-more cases from https://github.com/rust-lang/rust/pull/106418#issuecomment-1703848452 )\n\nIf there's anything else that people are wanting to use this for, please mention it.\n\nFrom a quick scan of other posts here, the only other thing brought up was  https://github.com/rust-lang/rust/pull/106418#issuecomment-1698281597 which to me sounds like it wants a separate `TreeOrd` derive, since it mentions \"should there be something else?\""
+    },
+    {
+      "id": 1995389532,
+      "author": "tmandry",
+      "created_at": "2024-03-13T18:55:36Z",
+      "updated_at": "2024-03-13T18:55:36Z",
+      "body": "It sounds like my original concern has been resolved in favor of \"we have to keep the ordering stable\", so marking it as such. I'm interested to see @scottmcm's proposal, though.\n\n@rfcbot resolve stability wrt compiler version"
+    },
+    {
+      "id": 2271666365,
+      "author": "joshtriplett",
+      "created_at": "2024-08-06T16:17:20Z",
+      "updated_at": "2024-08-06T16:17:20Z",
+      "body": "@rfcbot concern rfc-3607-instead"
+    }
+  ]
+}

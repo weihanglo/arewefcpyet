@@ -1,0 +1,47 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 12103,
+  "title": "Add an unstable `--output-format` option to `cargo rustdoc`",
+  "kind": "issue",
+  "state": "closed",
+  "author": "LukeMathWalker",
+  "created_at": "2023-05-07T18:43:26Z",
+  "closed_at": "2024-01-11T19:13:37Z",
+  "labels": [
+    "C-feature-request",
+    "S-accepted",
+    "T-cargo",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1552835704,
+      "author": "weihanglo",
+      "created_at": "2023-05-18T10:10:52Z",
+      "updated_at": "2023-05-18T10:10:52Z",
+      "body": "Let's do a quick poll before starting.\n\n\n@rfcbot fcp merge\n\n### Proposed solution\n\n> Since `cargo` must remain unaware of the semantics of `rustdoc`'s extra arguments, I suggest we add `--output-format` as an unstable `cargo rustdoc` argument, mimicking the semantics of the underlying `--output-format` option for `rustdoc`.\n> \n> This would allow `cargo` to reason about it and take it into account in the fingerprinting logic.\n\n"
+    },
+    {
+      "id": 1552835723,
+      "author": "rfcbot",
+      "created_at": "2023-05-18T10:10:54Z",
+      "updated_at": "2023-05-21T03:35:12Z",
+      "body": "Team member @weihanglo has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Eh2406\n* [x] @Muscraft\n* [ ] @arlosi\n* [x] @ehuss\n* [x] @epage\n* [ ] @joshtriplett\n* [x] @weihanglo\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1556074811,
+      "author": "rfcbot",
+      "created_at": "2023-05-21T03:44:30Z",
+      "updated_at": "2023-05-21T03:44:30Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/cargo/issues/12103#issuecomment-1552835723). :bell:"
+    },
+    {
+      "id": 1569453986,
+      "author": "rfcbot",
+      "created_at": "2023-05-31T03:49:55Z",
+      "updated_at": "2023-05-31T03:49:55Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/cargo/issues/12103#issuecomment-1552835723), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

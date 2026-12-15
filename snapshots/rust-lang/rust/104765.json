@@ -1,0 +1,47 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 104765,
+  "title": "Find the right lower bound region in the scenario of partial order relations",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "chenyukang",
+  "created_at": "2022-11-23T06:39:21Z",
+  "closed_at": "2022-12-15T04:21:30Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-types",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors"
+  ],
+  "comments": [
+    {
+      "id": 1331936107,
+      "author": "oli-obk",
+      "created_at": "2022-11-30T10:25:54Z",
+      "updated_at": "2022-11-30T10:25:54Z",
+      "body": "@rfcbot merge\n\nThis PR removes an order dependence in lifetime outlives checks. Most notably, the following two functions now both pass\n\n```rust\nasync fn fail<'a, 'b, 'c>(_: &'static str) where 'a: 'c, 'b: 'c, {}\nasync fn pass<'a, 'c, 'b>(_: &'static str) where 'a: 'c, 'b: 'c, {}\n```\n\nwhile before this PR `fail` would not compile because the previous algorithm linearly walked the bounds instead of trying all combinations. So it would do\n\n1. pick `'a` as current min\n2. check `'b` and `'a`. No relation, so we bail out, causing an error\n\nwhile the `pass` version does\n\n1. pick `'a` as current min\n2. check `'c` and `'a`. `'a: 'c`, so we pick `'c`\n3. check `'b` and `'c`. `'b: 'c`, so we pick `'c` again\n\nBut with this PR, the algorithm simply check, for each lifetime, whether it outlives all other lifetimes and picks that one. This is a quadratic algorithm, but considering that there's very little use case for having many lifetimes, and even going through 10 lifetimes would just need a hundred trivial table lookups, this seems like\n* it won't bite us\n* it simplifies the implementation\n* it avoids weird edge case in the language"
+    },
+    {
+      "id": 1331936141,
+      "author": "rfcbot",
+      "created_at": "2022-11-30T10:25:55Z",
+      "updated_at": "2022-11-30T21:53:00Z",
+      "body": "Team member @oli-obk has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @compiler-errors\n* [x] @jackh726\n* [x] @lcnr\n* [x] @nikomatsakis\n* [x] @oli-obk\n* [x] @spastorino\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1332747618,
+      "author": "rfcbot",
+      "created_at": "2022-11-30T21:19:44Z",
+      "updated_at": "2022-11-30T21:19:44Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/104765#issuecomment-1331936141). :bell:"
+    },
+    {
+      "id": 1345386923,
+      "author": "rfcbot",
+      "created_at": "2022-12-10T21:21:47Z",
+      "updated_at": "2022-12-10T21:21:47Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/104765#issuecomment-1331936141), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

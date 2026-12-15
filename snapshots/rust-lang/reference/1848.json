@@ -1,0 +1,60 @@
+{
+  "repo": "rust-lang/reference",
+  "number": 1848,
+  "title": "&str and &[u8] have the same layout",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "sanbox-irl",
+  "created_at": "2025-06-07T20:57:05Z",
+  "closed_at": "2025-07-15T22:58:07Z",
+  "labels": [
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 3028829753,
+      "author": "joshtriplett",
+      "created_at": "2025-07-02T18:00:30Z",
+      "updated_at": "2025-07-02T18:00:30Z",
+      "body": "We discussed this in today's @rust-lang/lang meeting. We're happy to start an FCP to approve this:\n\n@rfcbot merge\n\nPlease note that this change doesn't necessarily make it ABI-compatible (e.g. casting between function pointers where a parameter type changes between `&str` and `&[u8]`). That would require a separate proposal, and some careful evaluation of present and future targets (including wasm targets)."
+    },
+    {
+      "id": 3028830467,
+      "author": "rfcbot",
+      "created_at": "2025-07-02T18:00:47Z",
+      "updated_at": "2025-07-02T20:31:37Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [x] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3029065643,
+      "author": "traviscross",
+      "created_at": "2025-07-02T19:21:21Z",
+      "updated_at": "2025-07-02T19:21:21Z",
+      "body": "@rfcbot reviewed\n\ncc @rust-lang/opsem @RalfJung\n"
+    },
+    {
+      "id": 3029065864,
+      "author": "rfcbot",
+      "created_at": "2025-07-02T19:21:27Z",
+      "updated_at": "2025-07-02T19:21:27Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/reference/pull/1848#issuecomment-3028830467). :bell:"
+    },
+    {
+      "id": 3029237666,
+      "author": "tmandry",
+      "created_at": "2025-07-02T20:31:20Z",
+      "updated_at": "2025-07-02T20:31:20Z",
+      "body": "> But I think I now understand \\\"what the PR author obviously wants\\\". It is not to provide guarantees that would make a transmute from &[u8] to &str safe. It is simply to guarantee a statement written in a safety comment of the standard library. \n\nI would like to do both. I see what you are saying, that the terminology is not very rigorously defined in the reference (and I would like to improve that), and that an arbitrary transmute is not fully justified by only the layout guarantee. But I also agree that there's no reason not to add said guarantee to the reference. \n\nMaybe the aforementioned RFC can help us provide more of that justification.\n\n@rfcbot reviewed "
+    },
+    {
+      "id": 3065993721,
+      "author": "rfcbot",
+      "created_at": "2025-07-12T19:27:21Z",
+      "updated_at": "2025-07-12T19:27:21Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/reference/pull/1848#issuecomment-3028830467), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

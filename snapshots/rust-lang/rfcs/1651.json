@@ -1,0 +1,89 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 1651,
+  "title": "Extend Cell to non-Copy types",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "Amanieu",
+  "created_at": "2016-06-15T13:25:11Z",
+  "closed_at": "2017-01-23T23:22:34Z",
+  "labels": [
+    "A-cell",
+    "A-machine",
+    "T-lang",
+    "T-libs-api",
+    "final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 252770270,
+      "author": "alexcrichton",
+      "created_at": "2016-10-10T23:11:28Z",
+      "updated_at": "2016-10-10T23:11:28Z",
+      "body": "@rfcbot fcp close\n\nMy personal preference would be to not enhance `Cell` with these methods, and if we did anything to go in the direction of https://github.com/rust-lang/rfcs/pull/1659. \n\nThe second drawback mentioned is a showstopper for me. In general if you're working with a `Cell<T>` type you might expect common traits like `Debug`, `PartialEq`, etc to work by default. When you run into _that_ one `Cell<T>` that works differently, however, I feel like it's too big of a surprise factor to be worth it for a niche method like this.\n\nI'm going to propose that the libs team closes this RFC as a result of that drawback, but I'm curious to hear others' thoughts!\n"
+    },
+    {
+      "id": 252774788,
+      "author": "rfcbot",
+      "created_at": "2016-10-10T23:43:28Z",
+      "updated_at": "2016-10-31T21:31:24Z",
+      "body": "Team member @alexcrichton has proposed to close this. The next step is review by the rest of the tagged teams:\n- [x] @BurntSushi\n- [x] @Kimundi\n- [x] @alexcrichton\n- [ ] @aturon\n- [x] @brson\n- [x] @eddyb\n- [x] @nikomatsakis\n- [x] @nrc\n- [x] @pnkfelix\n- [x] @sfackler\n\nConcerns:\n- PartialEq (https://github.com/rust-lang/rfcs/issues/1651#issuecomment-257419198)\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/dikaiosune/rust-dashboard/blob/master/RFCBOT.md) for info about what commands tagged team members can give me.\n"
+    },
+    {
+      "id": 257419198,
+      "author": "aturon",
+      "created_at": "2016-10-31T21:00:30Z",
+      "updated_at": "2016-10-31T21:00:30Z",
+      "body": "@rfcbot concern PartialEq\n\nI'm not convinced by the argument about `PartialEq` -- it's not _so_ different from cases like `Vec<T>` being `Clone` only when `T` is. It's also a bit confusing to mention in the context of an RFC that's all about API surface that varies depending on the specifics of a type parameter. I'm skeptical that this will actually be a problem in practice, especially for people knowledgeable enough to be using `Cell` in the first place.\n\n@alexcrichton \n\n> For me at least it's all about the surprise factor of using Cell. It's documented and intended to be primarily used as Copy types, so then it can be very surprising to see it with a non-copy type or where functionality no longer works. \n\nI think _this_ is really the core of the negative reaction many have had: we have, for a long time, though of and messaged `Cell` as \"interior mutability for `Copy` types\", and this RFC moves away from that.\n\nI think it's important to step back a bit, and try to ignore what the current mental model of `Cell` is, and consider whether we can give a coherent _new_ mental model that covers both `Cell` and `RefCell`. A promising such model is \"`RefCell` is for when you need to get references into the object; otherwise, use `Cell`\". Conveniently, this matches the names :-)\n\n(I don't have time to go into more detail than that, but wanted to at least voice these concerns.)\n"
+    },
+    {
+      "id": 260671775,
+      "author": "alexcrichton",
+      "created_at": "2016-11-15T15:27:33Z",
+      "updated_at": "2016-11-15T15:27:33Z",
+      "body": "@rfcbot fcp cancel\n\nOk, enough discussion has happened that I don't think the arguments are as strong for closing now as they were when I initially proposed to close. I believe @aturon will follow-up soon with a request to in fact merge\n"
+    },
+    {
+      "id": 260675193,
+      "author": "rfcbot",
+      "created_at": "2016-11-15T15:38:49Z",
+      "updated_at": "2016-11-15T15:38:49Z",
+      "body": "@alexcrichton proposal cancelled.\n"
+    },
+    {
+      "id": 268673243,
+      "author": "aturon",
+      "created_at": "2016-12-21T23:31:52Z",
+      "updated_at": "2016-12-21T23:31:52Z",
+      "body": "Apologies for the long delay moving forward on this!\n\nGiven the thrust of the overall discussion here, it seems both that there's a [pretty decent motivation](https://github.com/rust-lang/rfcs/pull/1651#issuecomment-259620591), and a [reasonable mental model](https://github.com/rust-lang/rfcs/pull/1651#issuecomment-257736645).\n\n@Amanieu, can you update the RFC to try to incorporate some of the discussion, in particular around the motivation and mental model issues? (No changes needed to the actual design.)\n\nMeanwhile, I'll kick off the process for heading toward FCP.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 268673277,
+      "author": "rfcbot",
+      "created_at": "2016-12-21T23:32:04Z",
+      "updated_at": "2017-01-15T01:39:25Z",
+      "body": "Team member @aturon has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @BurntSushi\n* [x] @Kimundi\n* [x] @alexcrichton\n* [x] @aturon\n* [x] @brson\n* [x] @eddyb\n* [x] @nikomatsakis\n* [x] @nrc\n* [x] @pnkfelix\n* [x] @sfackler\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/dikaiosune/rust-dashboard/blob/master/RFCBOT.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 269040625,
+      "author": "pnkfelix",
+      "created_at": "2016-12-23T20:13:42Z",
+      "updated_at": "2016-12-23T20:13:42Z",
+      "body": "@rfcbot reviewed\n"
+    },
+    {
+      "id": 272667101,
+      "author": "rfcbot",
+      "created_at": "2017-01-15T01:39:35Z",
+      "updated_at": "2017-01-15T01:39:35Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/1651#issuecomment-268673277). :bell:"
+    },
+    {
+      "id": 274996561,
+      "author": "rfcbot",
+      "created_at": "2017-01-25T01:49:20Z",
+      "updated_at": "2017-01-25T01:49:20Z",
+      "body": "The final comment period is now complete."
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 3936,
+  "title": "Add *be present* contribution policy",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "traviscross",
+  "created_at": "2026-03-25T22:15:47Z",
+  "closed_at": "2026-05-24T03:54:59Z",
+  "labels": [
+    "T-leadership-council"
+  ],
+  "comments": [
+    {
+      "id": 4130283033,
+      "author": "traviscross",
+      "created_at": "2026-03-25T22:37:10Z",
+      "updated_at": "2026-03-25T22:38:22Z",
+      "body": "Given that this policy had already gone into FCP over in https://github.com/rust-lang/leadership-council/issues/273#issuecomment-4060269159, and given that there is some sense of time sensitivity on this, I'm going to go ahead and repropose FCP merge so that people on the council who wish to do so can proxy their checkboxes.  But please don't mistake that for foreclosing discussion.  This is being brought here as a *request for comment* so as to ensure wide visibility and participation, particularly among members of the Project.\n\n@rfcbot fcp merge\n"
+    },
+    {
+      "id": 4130283219,
+      "author": "rust-rfcbot",
+      "created_at": "2026-03-25T22:37:13Z",
+      "updated_at": "2026-03-25T22:38:29Z",
+      "body": "Error encountered:\nProvided team `` is invalid"
+    },
+    {
+      "id": 4130287102,
+      "author": "traviscross",
+      "created_at": "2026-03-25T22:38:03Z",
+      "updated_at": "2026-03-25T22:38:03Z",
+      "body": "Given that this policy had already gone into FCP over in https://github.com/rust-lang/leadership-council/issues/273#issuecomment-4060269159, and given that there is some sense of time sensitivity on this, I'm going to go ahead and repropose FCP merge so that people on the council who wish to do so can proxy their checkboxes.  But please don't mistake that for foreclosing discussion.  This is being brought here as a *request for comment* so as to ensure wide visibility and participation, particularly among members of the Project.\n\n@rfcbot fcp merge leadership-council"
+    },
+    {
+      "id": 4130287783,
+      "author": "rust-rfcbot",
+      "created_at": "2026-03-25T22:38:12Z",
+      "updated_at": "2026-03-26T06:04:59Z",
+      "body": "Team member @traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Kobzol\n* [x] @ehuss\n* [ ] @lqd\n* [ ] @m-ou-se\n* [ ] @oli-obk\n* [x] @traviscross\n\nConcerns:\n\n* needs-discussion (https://github.com/rust-lang/rfcs/pull/3936#issuecomment-4131937155)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 4131937155,
+      "author": "Kobzol",
+      "created_at": "2026-03-26T06:04:44Z",
+      "updated_at": "2026-03-26T06:04:44Z",
+      "body": "@rfcbot concern needs-discussion\n\nSince we turned this into a Project-wide policy RFC, this really needs more discussion to happen. The original idea was to do a tightly scoped rust-lang/rust stopgap to block slop, but then it was expanded to something else, a much broader policy. I agree that it's time to have that policy, but the way to do that is not post a 30 line text and insta-FCP it.\n\nWe should do this properly."
+    },
+    {
+      "id": 4132522014,
+      "author": "m-ou-se",
+      "created_at": "2026-03-26T08:07:58Z",
+      "updated_at": "2026-03-26T08:36:56Z",
+      "body": "We don't call for an FCP when it's clear we still need a lot of discussion before consensus. This is clearly controversial and nowhere near the stage for the \"final comments\". FCP is the tool to confirm once we have a reasonable expectation there is consensus.\n\n@rust-rfcbot fcp cancel"
+    },
+    {
+      "id": 4132522255,
+      "author": "rust-rfcbot",
+      "created_at": "2026-03-26T08:08:00Z",
+      "updated_at": "2026-03-26T08:08:00Z",
+      "body": "@m-ou-se proposal cancelled."
+    },
+    {
+      "id": 4135916214,
+      "author": "nikomatsakis",
+      "created_at": "2026-03-26T15:21:10Z",
+      "updated_at": "2026-03-26T15:56:56Z",
+      "body": "> @rfcbot concern needs-discussion\n> \n> Since we turned this into a Project-wide policy RFC, this really needs more discussion to happen. The original idea was to do a tightly scoped rust-lang/rust stopgap to block slop, but then it was expanded to something else, a much broader policy. I agree that it's time to have that policy, but the way to do that is not post a 30 line text and insta-FCP it.\n> \n> We should do this properly.\n\nMy two cents: I'm not commenting on the text of this RFC *per se* (in fact, I've not read it, though I saw the policy issue it's derived from) but rather on what \"do this properly\" might mean.\n\nI think the reality is that we are nowhere close to anything resembling a project consensus around LLM usage. One thing I think we can all agree on is that LLMs are having a huge impact on our industry and I don't think we're going to be able to \"set a policy and be done\" any time soon. The relationship of Rust and the Rust project to LLMs is going to be evolving for quite some time.\n\n**I've come around to the idea that the best way forward is to find areas of consensus and act on them in a narrow fashion, accumulating knowledge as we go, and not being afraid to revisit those areas when the facts change (which is happening quite rapidly, in my view).** I commend @jieyouxu and @traviscross for finding some language that they're both satisfied with, even if it's not what each of them would want. And I commend @ehuss for bringing it to broader project visibility. \n\nI think when we try to reserve RFCs to be some major thing that always requires a lot of discussion, time, and effort, what winds up happening is that we make impactful, important decisions in issues. And then people are surprised when they hear about them. So I don't think we should always do that.\n\nEDITED: cut to be shorter, remove text I felt wasn't conveying what I intended"
+    },
+    {
+      "id": 4136803562,
+      "author": "Kobzol",
+      "created_at": "2026-03-26T17:24:11Z",
+      "updated_at": "2026-03-27T08:14:08Z",
+      "body": "> > @rfcbot concern needs-discussion\n> My two cents: I'm not commenting on the text of this RFC _per se_ (in fact, I've not read it, though I saw the policy issue it's derived from) but rather on what \"do this properly\" might mean.\n\n> **I've come around to the idea that the best way forward is to find areas of consensus and act on them in a narrow fashion, accumulating knowledge as we go, and not being afraid to revisit those areas when the facts change (which is happening quite rapidly, in my view).** I commend @jieyouxu and @traviscross for finding some language that they're both satisfied with, even if it's not what each of them would want. And I commend @ehuss for bringing it to broader project visibility.\n> \n\nAs you know, I am all for creating smaller targeted policies ^^ Rather than trying to create some uber AI policy - I definitely do not want to do that here!\n\nTo clarify, by \"doing this properly\", I meant that we should properly discuss this scoped policy about AI contributions, which did not really happen. On the original issue, there was some proposed text of the policy that I was ok with. Then the text was changed in a significant way, and an FCP was started immediately after that, so there was not opportunity to discuss those edits. I only checked my box in case we did go forward with just the FCP, to have at least something to stop the bleeding, and also because it was explicitly stated by TC to be just a vibe-check. But since we now moved to an RFC, I want it to be an actual RFC that we can discuss, before jumping to FCP proposal."
+    }
+  ]
+}

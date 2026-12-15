@@ -1,0 +1,48 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 145617,
+  "title": "docs(style): Specify the frontmatter style",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "epage",
+  "created_at": "2025-08-19T17:53:57Z",
+  "closed_at": "2025-10-22T22:49:11Z",
+  "labels": [
+    "F-frontmatter",
+    "I-style-nominated",
+    "S-waiting-on-bors",
+    "T-style",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 3330303963,
+      "author": "traviscross",
+      "created_at": "2025-09-24T19:14:13Z",
+      "updated_at": "2025-09-24T19:14:13Z",
+      "body": "Let's do it.  In particular, we're deciding to accept the following set of decisions, from https://github.com/rust-lang/style-team/issues/212#issuecomment-3185911143:\n\n1) The Style Guide should require zero blank lines before frontmatter. (That's true whether there's a shebang or not.)\n\n2) The Style Guide should require normalizing blank lines after frontmatter to reduce more-than-one blank line down to one blank line, but should allow either zero or one blank lines after frontmatter, without prescribing whether it should be zero or one. (For precedent here, we're using the current handling of blank lines around inner/outer doc comments.)\n\n3) The Style Guide should require exactly one space between the opening dashes and the infostring. Looking at many examples, this felt substantially different from markdown's triple-backquotes, which didn't feel \"attached\" to the infostring. Dashes feel more \"attached\" to the infostring, perhaps because of mental lexing of command-line options. This also seemed better for infostrings that look like filenames (e.g. starting with a `/` or `.`). We initially were inclined to allow zero-or-one, or even normalize to zero, but then we looked at actual code in context in a code editor rather than on github or markdown, and rapidly changed our minds because zero spaces felt wrong.\n\n4) The Style Guide should require normalizing the number of matching dashes before and after the frontmatter to the minimum number needed to unambiguously delimit the frontmatter. (For instance, use 4 dashes if the frontmatter contains 3 dashes.)\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 3330304046,
+      "author": "rust-rfcbot",
+      "created_at": "2025-09-24T19:14:15Z",
+      "updated_at": "2025-09-26T15:27:46Z",
+      "body": "Team member @traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @calebcartwright\n* [x] @joshtriplett\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3330315311,
+      "author": "rust-rfcbot",
+      "created_at": "2025-09-24T19:16:22Z",
+      "updated_at": "2025-09-24T19:16:22Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/145617#issuecomment-3330304046). :bell:"
+    },
+    {
+      "id": 3368487854,
+      "author": "rust-rfcbot",
+      "created_at": "2025-10-04T19:17:42Z",
+      "updated_at": "2025-10-04T19:17:42Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/145617#issuecomment-3330304046), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

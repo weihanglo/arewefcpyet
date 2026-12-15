@@ -1,0 +1,54 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 51036,
+  "title": "NLL lets borrowck observe drop order for `let (a, b);`",
+  "kind": "issue",
+  "state": "closed",
+  "author": "pnkfelix",
+  "created_at": "2018-05-24T15:12:26Z",
+  "closed_at": "2018-07-23T13:30:42Z",
+  "labels": [
+    "A-NLL",
+    "NLL-sound",
+    "T-lang",
+    "disposition-close",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 401476931,
+      "author": "sfackler",
+      "created_at": "2018-06-29T21:19:51Z",
+      "updated_at": "2018-06-29T21:19:51Z",
+      "body": "@rfcbot fcp close"
+    },
+    {
+      "id": 401528617,
+      "author": "nikomatsakis",
+      "created_at": "2018-06-30T09:10:47Z",
+      "updated_at": "2018-06-30T09:10:47Z",
+      "body": "@rfcbot fcp close\n\nThe old AST based borrow check was not \"aware\" of the drop order for variables within a single `let` (they were given the same \"scope\"). So it considered that in a case like:\n\n```rust\nlet (a, b) = ...\n```\n\n`a` and `b` were dropped \"simultaneously\". Thus is prevented cycles between them. Of course, users could observe the order at runtime.\n\nThe new borrow checker seems things after lowering and hence it naturally knows the order in which `a` and `b` will be dropped. Therefore, it permits `b` to have references into `a`, even if `b` has a destructor (because it knows `a` will not yet have been dropped by then). (It would not permit `a` to have references into `b`.)\n\nI think this is OK. We are not going to change that ordering anyway -- see also [RFC 1857](https://github.com/rust-lang/rfcs/blob/master/text/1857-stabilize-drop-order.md)."
+    },
+    {
+      "id": 401528619,
+      "author": "rfcbot",
+      "created_at": "2018-06-30T09:10:48Z",
+      "updated_at": "2018-07-13T15:55:24Z",
+      "body": "Team member @nikomatsakis has proposed to close this. The next step is review by the rest of the tagged teams:\n\n* [x] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @nrc\n* [x] @pnkfelix\n* [x] @scottmcm\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 404629861,
+      "author": "rfcbot",
+      "created_at": "2018-07-12T19:49:32Z",
+      "updated_at": "2018-07-12T19:49:32Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/51036#issuecomment-401528619). :bell:"
+    },
+    {
+      "id": 406891918,
+      "author": "rfcbot",
+      "created_at": "2018-07-22T19:50:45Z",
+      "updated_at": "2018-07-22T19:50:45Z",
+      "body": "The final comment period, with a disposition to **close**, as per the [review above](https://github.com/rust-lang/rust/issues/51036#issuecomment-401528619), is now **complete**."
+    }
+  ]
+}

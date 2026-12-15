@@ -1,0 +1,81 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 2479,
+  "title": "RFC: Accept semicolons as item-like",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "Centril",
+  "created_at": "2018-06-16T23:45:04Z",
+  "closed_at": "2019-02-15T14:06:39Z",
+  "labels": [
+    "A-syntax",
+    "T-lang",
+    "finished-final-comment-period",
+    "postponed"
+  ],
+  "comments": [
+    {
+      "id": 423312713,
+      "author": "joshtriplett",
+      "created_at": "2018-09-20T19:57:38Z",
+      "updated_at": "2018-09-20T19:57:38Z",
+      "body": "There's some more general thoughts that we should write down about future changes that relax the grammar, and what principles we should consider in doing so. For instance, we should avoid accepting anything that seems likely to lead to potential *harm*, while downgrading to a warning when there's a clear meaning that just isn't the preferred Rust style. @centril had several more thoughts on possible guidelines for future changes.\n\nMeanwhile, however, I think *this* change is ready:\n@rfcbot fcp merge"
+    },
+    {
+      "id": 423312717,
+      "author": "rfcbot",
+      "created_at": "2018-09-20T19:57:39Z",
+      "updated_at": "2019-01-05T21:14:02Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @Centril\n* [x] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @nrc\n* [x] @pnkfelix\n* [ ] @scottmcm\n* [x] @withoutboats\n\nConcerns:\n\n* parser-recovery (https://github.com/rust-lang/rfcs/issues/2479#issuecomment-423864907)\n* this-typo-isn't-special (https://github.com/rust-lang/rfcs/issues/2479#issuecomment-451690775)\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 423864907,
+      "author": "nrc",
+      "created_at": "2018-09-24T02:00:53Z",
+      "updated_at": "2018-09-24T02:00:53Z",
+      "body": "@rfcbot concern parser-recovery\n\nI would still prefer to keep this an error but allow the parser to recover from it. I don't see that making the grammar itself more flexible buys us anything here."
+    },
+    {
+      "id": 451690775,
+      "author": "scottmcm",
+      "created_at": "2019-01-05T21:14:00Z",
+      "updated_at": "2019-01-05T21:14:00Z",
+      "body": "@rfcbot concern this-typo-isn't-special\n\nThere's no situation mentioned in the RFC where someone wants this in their final code (instead there's explicitly a lint to suggest removing it) nor a situation where it makes it easier on macros or code generation (like trailing `+` in Bounds, etc).  So I don't see why this particular situation merits allowing it, rather than the usual way of \"Inform[ing] the user of multiple mistakes at once\": parser recovery.\n\nIf we were to accept the justifications in this RFC, there'd be a huge list of other changes.  For example, under \"frequent editing mistakes\" and \"habits from other languages\" it would be logical to also allow `;` after a struct fields (instead of `,`) from similar C habits.  Not to mention that it's a potentially unlimited set: every language with different habits would have a different set of expectations."
+    },
+    {
+      "id": 453711410,
+      "author": "Centril",
+      "created_at": "2019-01-12T02:19:09Z",
+      "updated_at": "2019-01-12T02:19:09Z",
+      "body": "@rfcbot cancel\n@rfcbot postpone\n\nLet's postpone this for now, try better parser recovery, and see how things turn out."
+    },
+    {
+      "id": 453711412,
+      "author": "rfcbot",
+      "created_at": "2019-01-12T02:19:09Z",
+      "updated_at": "2019-01-12T02:19:09Z",
+      "body": "@Centril proposal cancelled."
+    },
+    {
+      "id": 453711415,
+      "author": "rfcbot",
+      "created_at": "2019-01-12T02:19:10Z",
+      "updated_at": "2019-02-05T14:00:38Z",
+      "body": "Team member @Centril has proposed to postpone this. The next step is review by the rest of the tagged team members:\n\n* [x] @Centril\n* [ ] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 460648547,
+      "author": "rfcbot",
+      "created_at": "2019-02-05T14:03:48Z",
+      "updated_at": "2019-02-05T14:03:48Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2479#issuecomment-453711415). :bell:"
+    },
+    {
+      "id": 464061861,
+      "author": "rfcbot",
+      "created_at": "2019-02-15T14:06:37Z",
+      "updated_at": "2019-02-15T14:06:37Z",
+      "body": "The final comment period, with a disposition to **postpone**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2479#issuecomment-453711415), is now **complete**.\n\nBy the power vested in me by Rust, I hereby postpone this RFC."
+    }
+  ]
+}

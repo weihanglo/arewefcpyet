@@ -1,0 +1,48 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 156976,
+  "title": "enable eager `param_env` norm in new solver",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "lcnr",
+  "created_at": "2026-05-26T15:26:47Z",
+  "closed_at": "2026-07-06T18:53:45Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-compiler",
+    "WG-trait-system-refactor",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "perf-regression"
+  ],
+  "comments": [
+    {
+      "id": 4691344874,
+      "author": "lcnr",
+      "created_at": "2026-06-12T12:41:26Z",
+      "updated_at": "2026-06-12T12:49:59Z",
+      "body": "The only user facing change covered by this FCP is dd884e4e3348f6e014b5ea15b9dd144df91a16ae: we now entirely ignore region errors when normalizing the `ParamEnv`, even in the old solver.\n\nThis change causes #136661 to compile with the old solver, see the added tests in the last commit:\n```rust\n//@ check-pass\n//@ revisions: current next\n//@ ignore-compare-mode-next-solver (explicit revisions)\n//@[next] compile-flags: -Znext-solver\n\n// In `fn hrtb` normalizing the elaborated where-clause\n// `T: for<'a> Supertrait<<&'a () as WithAssoc>::As>` results in\n// a region error as `&'a ()` is not `&'static ()`.\n//\n// This happens even though the where-clauses themselves are well-formed\n// as we never have to prove `&'a (): WithAssoc` as `'a` is a bound variable.\n//\n// Unlike `normalize-param-env-missing-implied-bound-1.rs` this snippet caused\n// an ICE with the old trait solver, as we did register region constraints from\n// relating types. This ICE was tracked in #136661.\n\n#![allow(unused)]\n\ntrait Supertrait<T> {}\n\ntrait Other {\n    fn method(&self) {}\n}\n\nimpl WithAssoc for &'static () {\n    type As = ();\n}\n\ntrait WithAssoc {\n    type As;\n}\n\ntrait Trait<P: WithAssoc>: Supertrait<P::As> {\n    fn method(&self) {}\n}\n\nfn hrtb<T: for<'a> Trait<&'a ()>>() {}\n```\nWith this PR, we entirely ignore region constraints from `ParamEnv` normalization. This is necessary to avoid breakage with the new solver, see https://github.com/rust-lang/trait-system-refactor-initiative/issues/166.\n\nThe core issue here is that the old solver already accepted code like this if the constraint was an explicit outlives clause instead, see `tests/ui/traits/normalize/normalize-param-env-missing-implied-bound-1.rs` for a test that already compiled with the old solver.\n\nI am slightly unhappy about this as it feels like fully ignoring region constraints here could be unsound in theory. I haven't been able to come up with an exploit for this issue and even if one exists, it should only be easier to trigger as we already ignore explicit outlives where-clauses on stable. This PR only causes us to also ignore region constraints emitted by type relations. In the medium term this should be fixed by proper assumptions on binders.\n\n@steffahn @theemathas would be interesting to see whether u can exploit this issue. To summarize:\n- when proving that where-clauses are well-formed we ignore requirements referencing escaping bound variables, so we don't check `&'a (): WithAssoc`\n- we can then normalize `<&'a () as WithAssoc>::As` in an elaborated super trait (or associated item) bound, ignoring the constraints required by normalization. The closest I can get to making this problematic is https://play.rust-lang.org/?version=stable&mode=debug&edition=2024&gist=b8080c65c19259d2a3ab5d9e2ad1cc84\n- can we now use this \"incorrectly normalized\" elaborated bound in a way that's unsound, e.g. we use them when proving that the `ParamEnv` is well-formed in the first place\n- can we actually call `fn hrtb` here\n\nGiven my reasoning in the above paragraph, I would merge this as is:\n\n> I am slightly unhappy about this as it feels like fully ignoring region constraints here could be unsound in theory. I haven't been able to come up with an exploit for this issue and even if one exists, it should only be easier to trigger as we already ignore explicit outlives where-clauses. This PR only causes us to also ignore region constraints emitted by type relations. In the medium term this should be fixed by proper assumptions on binders.\n\n@rfcbot fcp merge types\n\n"
+    },
+    {
+      "id": 4691345132,
+      "author": "rust-rfcbot",
+      "created_at": "2026-06-12T12:41:29Z",
+      "updated_at": "2026-06-18T16:28:35Z",
+      "body": "@lcnr has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @BoxyUwU\n* [x] @jackh726\n* [x] @lcnr\n* [x] @oli-obk\n* [ ] @spastorino\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 4744060178,
+      "author": "rust-rfcbot",
+      "created_at": "2026-06-18T16:29:16Z",
+      "updated_at": "2026-06-18T16:29:16Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/156976#issuecomment-4691345132). :bell:"
+    },
+    {
+      "id": 4826710105,
+      "author": "rust-rfcbot",
+      "created_at": "2026-06-28T16:31:11Z",
+      "updated_at": "2026-06-28T16:31:11Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/156976#issuecomment-4691345132), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

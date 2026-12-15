@@ -1,0 +1,79 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 160394,
+  "title": "Lang/libs coordination question: okay for libs to stabilize traits with `final fn` in them?",
+  "kind": "issue",
+  "state": "open",
+  "author": "joshtriplett",
+  "created_at": "2026-08-02T18:27:47Z",
+  "closed_at": null,
+  "labels": [
+    "I-lang-nominated",
+    "I-lang-radar",
+    "P-lang-drag-2",
+    "S-waiting-on-t-lang",
+    "T-lang",
+    "T-libs",
+    "T-types",
+    "disposition-merge",
+    "proposed-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 5188873903,
+      "author": "traviscross",
+      "created_at": "2026-08-05T07:29:14Z",
+      "updated_at": "2026-08-10T15:08:35Z",
+      "body": "Let's ask via FCP (and see what questions come up).\n\n*Proposal:* We're OK with libs-api stabilizing traits with `final fn` ([RFC 3678](https://github.com/rust-lang/rfcs/pull/3678)) in them subject to[^1] not stabilizing any trait or trait method that would prevent us from consistently putting these `final fn` methods in the vtable by making the trait dyn-incompatible if we did or by making it observable how `Self` is instantiated.\n\n@rfcbot fcp merge lang,types\n\n[^1]: *Edit 2026-08-10*: See the resolution of the [concern](https://github.com/rust-lang/rust/issues/160394#issuecomment-5194545592)."
+    },
+    {
+      "id": 5188875192,
+      "author": "rust-rfcbot",
+      "created_at": "2026-08-05T07:29:23Z",
+      "updated_at": "2026-11-23T15:01:59Z",
+      "body": "@traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @BoxyUwU\n* [x] @jackh726\n* [x] @joshtriplett\n* [x] @lcnr\n* [ ] @nikomatsakis\n* [x] @oli-obk\n* [x] @scottmcm\n* [ ] @spastorino\n* [x] @tmandry\n* [x] @traviscross\n\nConcerns:\n\n* ~~discuss-what-this-promises-for-dyn~~ resolved by https://github.com/rust-lang/rust/issues/160394#issuecomment-5194569034\n* types-semantics-and-documentation (https://github.com/rust-lang/rust/issues/160394#issuecomment-5780228455)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\ncc @rust-lang/libs-ping: FCP proposed for libs, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 5189371959,
+      "author": "scottmcm",
+      "created_at": "2026-08-05T08:21:36Z",
+      "updated_at": "2026-08-05T08:30:26Z",
+      "body": "@rfcbot concern discuss-what-this-promises-for-dyn\n\nTotally fine with it for static dispatch, where the rules are clear.\n\nI wonder if we could maybe make using the `final fn` methods *via `dyn`* still be unstable even if the method is stabilized to gain time to solidify exactly what the rules are going to be about that?\n\nI was originally pondering allowing it only for `#[rustc_dyn_incompatible_trait]` traits, but `Rng::fill_bytes` looks like something that would be entirely reasonable to use behind `dyn Rng`.)\n\nReminder that I still think that `final fn` methods *should* be in the vtable, since that allows them to be optimized based on what the other methods they call do.  (If `<dyn RangeBounds>::contains` were to be made `final`, I wouldn't want it making two `dyn` calls to get the bounds, for example, when it could make one dyn call to `contains` which then might not have to do any comparisons at all if the source of the bounds is `RangeFull`, for example.)\n\n---\n\nAside: if `Rng::fill_bytes` is the motivating example, what's the soundness concern that makes it be `final fn` instead of an ordinary provided method?  Or is it just *trying* to not put it into the vtable?"
+    },
+    {
+      "id": 5194545592,
+      "author": "scottmcm",
+      "created_at": "2026-08-05T16:35:38Z",
+      "updated_at": "2026-08-05T16:38:05Z",
+      "body": "Resolving my concern with the allowed stabilization limited as josh said above\n\n> if 1) they would otherwise be dyn-compatible, and \n> 2) they don't do anything like calling type_id that would allow distinguishing whether it's in the vtable.\n\n@rfcbot resolve discuss-what-this-promises-for-dyn"
+    },
+    {
+      "id": 5194569034,
+      "author": "scottmcm",
+      "created_at": "2026-08-05T16:38:00Z",
+      "updated_at": "2026-08-05T16:38:21Z",
+      "body": "@rfcbot resolve discuss-what-this-promises-for-dyn"
+    },
+    {
+      "id": 5198350771,
+      "author": "tmandry",
+      "created_at": "2026-08-05T22:58:21Z",
+      "updated_at": "2026-08-05T22:58:21Z",
+      "body": "@rfcbot reviewed\n\nAgreed with the limitations listed in https://github.com/rust-lang/rust/issues/160394#issuecomment-5194137721.\n\nTo document the reasoning: There's a question of whether `final fn` methods should appear in the vtable. If they do appear in the vtable, `final fn` would 1) not allow a trait to be dyn compatible when used on a dyn-incompatible method and 2) allow `type_id` and friends to observe the actual type from the `final fn` implementation. So by restricting its use in this way, we can change the answer later without changing any observable behavior."
+    },
+    {
+      "id": 5780224339,
+      "author": "rustbot",
+      "created_at": "2026-09-22T16:34:23Z",
+      "updated_at": "2026-09-22T16:34:23Z",
+      "body": "**Error**: Cannot set `@rustbot concern` on an active [rfcbot](https://rfcbot.rs/) FCP, use `@rfcbot concern` instead.\n\n*Please file an issue on GitHub at [triagebot](https://github.com/rust-lang/triagebot) if there's a problem with this bot, or reach out on [#triagebot](https://rust-lang.zulipchat.com/#narrow/channel/224082-triagebot) on Zulip.*\n"
+    },
+    {
+      "id": 5780228455,
+      "author": "jackh726",
+      "created_at": "2026-09-22T16:34:41Z",
+      "updated_at": "2026-09-22T16:34:41Z",
+      "body": "@rfcbot concern types-semantics-and-documentation"
+    }
+  ]
+}

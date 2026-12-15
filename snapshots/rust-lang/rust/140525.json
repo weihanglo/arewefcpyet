@@ -1,0 +1,74 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 140525,
+  "title": "Use lld by default on `x86_64-unknown-linux-gnu` stable",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "lqd",
+  "created_at": "2025-04-30T18:27:15Z",
+  "closed_at": "2025-07-09T01:32:07Z",
+  "labels": [
+    "A-run-make",
+    "A-testsuite",
+    "S-waiting-on-bors",
+    "T-bootstrap",
+    "T-compiler",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "needs-fcp",
+    "perf-regression",
+    "perf-regression-triaged"
+  ],
+  "comments": [
+    {
+      "id": 2853884496,
+      "author": "petrochenkov",
+      "created_at": "2025-05-06T09:32:15Z",
+      "updated_at": "2025-05-06T09:32:15Z",
+      "body": "Implementation LGTM.\n@rfcbot fcp merge"
+    },
+    {
+      "id": 2853884572,
+      "author": "rfcbot",
+      "created_at": "2025-05-06T09:32:17Z",
+      "updated_at": "2025-06-17T19:38:13Z",
+      "body": "Team member @petrochenkov has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Mark-Simulacrum\n* [x] @Noratrieb\n* [x] @SparrowLii\n* [x] @cjgillot\n* [x] @compiler-errors\n* [x] @davidtwco\n* [x] @estebank\n* [x] @jieyouxu\n* [ ] @matthewjasper\n* [x] @nagisa\n* [x] @oli-obk\n* [x] @petrochenkov\n* [x] @spastorino\n* [ ] @wesleywiser\n\nConcerns:\n\n* ~~document-fallback~~ resolved by https://github.com/rust-lang/rust/pull/140525#issuecomment-2906910270\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2879719027,
+      "author": "jieyouxu",
+      "created_at": "2025-05-14T10:46:47Z",
+      "updated_at": "2025-05-14T10:47:56Z",
+      "body": "### Evaluation on Test Coverage\n\n- Test coverage looks fine.\n- For the compiler flags themselves, I did observe that the test coverage appears to be more on the \"happy path\" side. I have some proposed negative test coverage for the flags in #140997 (feel free to cherry-pick into this PR, or land separately), since I don't see any other ui tests exercising them.\n\n### Evaluation on Ecosystem impact\n\n- `.ctors`/`.dtors` sections: agreed with not needing workarounds.\n- Different garbage collection behavior: conservative-on-stabilization approach looks reasonable.\n\t- Do we have any tracking issues about potentially dropping the conservative behavior after some FCW in the future?\n- Various uncommon issues: looks fine.\n\t- We can in the future track linker-specific issues with more precise labels like `A-linkers-lld` instead of just `A-linkers`.\n\n### My opinions on the Unresolved Questions\n\n> Is changing the linker considered a breaking change? In (hopefully very rare) cases, it might break some existing code. It should mostly only affect the final linked artifact, so it should be easy to opt out.\n\nGiven that:\n\n- It's expected that in vast majority of use cases we expect swapping out the linker for a specific `rust-lld` + conservative approach to have no practical difference\n- There are flags to permit overriding which linker is used (i.e. opt-out)\n- A subset of such breakage is due to outdated/deprecated/unsupported usages\n\nI'd consider this to not be a breaking change modulo the `.ctor/.dtor` breakage. If users report use cases that were broken by swapping to `rust-lld`, we'd triage those separately:\n\n- Unsupported / outdated / deprecated usage: not-a-bug.\n- Regular / expected usage: consider mitigations / fixes.\n\nIf we observe that regular / expected usage breaks too heavily (I'm not expecting this, given how long this has been enabled for nightly), we also have a potential fallback to issue a point release reverting this default switch, should that be deemed necessary.\n\n> Similarly, is the single-threaded behavior of such tools encompassed in our stability guarantee: it can be observed via the -j job limit (though I believe we have/had some open issues on sometimes using more CPU resources than the job count limit implied). As mentioned above, LLD does not support the jobserver protocol.\n\nI don't think we made this part of our stability guarantees explicitly. If this is something users genuinely needs (for some strong motivation), the decision to make that part of stability promises should be made separately (if that is even feasible at all, given different linkers and if they support jobserver protocol or not). I do not think this concern warrants blocking this stabilization.\n\n> A concern was raised about increased memory usage of LLD. We should probably let users know about the possibly increased memory usage, and jobserver incompatibility: we did so when announcing this landing on nightly.\n\nThis seems reasonable. We can and should add those remarks as part of the release blog post for this stabilization.\n\n> LLD seems to produce slightly larger binary artifacts. This can be partially clawed back using Identical Code Folding (`-Clink-args=-Wl,--icf=all`).\n\nDo we have any (stable-facing) compiler docs for this? If not, it might be worth adding a remark (possibly backlinking to the linker docs for this option).\n\nAdditionally, we can also add that remark to the release blog post.\n\n> Should we detect the outdated `.ctors/.dtors` sections to provide a better error message, even if that should be rare in practice?\n\nGiven that (1) such usage appears rare in practice and (2) outdated as per underlying linker support itself, I think we should:\n\n- Document this being unsupported/outdated in the release blog post\n- But don't bother implementing specific error messages or detection for `.ctors/.dtors` sections for the extra complexity\n\n---\n\nAs a meta remark, I very much appreciate the thorough stabilization report, especially on the history of the design/implementation decisions made.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 2880368144,
+      "author": "Mark-Simulacrum",
+      "created_at": "2025-05-14T14:01:02Z",
+      "updated_at": "2025-05-14T14:01:02Z",
+      "body": "@rfcbot concern document-fallback\n\nFiling a concern to document (or remove) the fallback mentioned/discussed in https://github.com/rust-lang/rust/issues/140964 so we don't give an incorrect impression of \"always lld\" when the truth is a bit more subtle."
+    },
+    {
+      "id": 2906910270,
+      "author": "Mark-Simulacrum",
+      "created_at": "2025-05-24T16:14:54Z",
+      "updated_at": "2025-05-24T16:14:54Z",
+      "body": "@rfcbot resolve document-fallback\n\nThanks! I'm happy (with/without nit comments above) with the documentation for the fallback.\n\nI think it would be great mid-term (perhaps in the new --json=timings https://github.com/rust-lang/compiler-team/issues/873?) to expose to users in Cargo timing reports or similar whether LLD was used or not (at least on Linux). Not sure how easy it is for the compiler to know what linker actually ended up invoked after the various intermediaries though."
+    },
+    {
+      "id": 2981645030,
+      "author": "rfcbot",
+      "created_at": "2025-06-17T19:54:36Z",
+      "updated_at": "2025-06-17T19:54:36Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/140525#issuecomment-2853884572). :bell:"
+    },
+    {
+      "id": 3014219774,
+      "author": "rfcbot",
+      "created_at": "2025-06-27T19:55:17Z",
+      "updated_at": "2025-06-27T19:55:17Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/140525#issuecomment-2853884572), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

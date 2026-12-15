@@ -1,0 +1,69 @@
+{
+  "repo": "rust-lang/reference",
+  "number": 2264,
+  "title": "Guarantee alignment of `repr(C)` structs with no fields",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "DanielEScherzer",
+  "created_at": "2026-05-05T19:52:37Z",
+  "closed_at": "2026-05-26T18:51:17Z",
+  "labels": [
+    "I-lang-radar",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "relnotes",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 4442656559,
+      "author": "traviscross",
+      "created_at": "2026-05-13T15:34:17Z",
+      "updated_at": "2026-05-13T15:34:17Z",
+      "body": "@rfcbot fcp merge lang\n"
+    },
+    {
+      "id": 4442656825,
+      "author": "rust-rfcbot",
+      "created_at": "2026-05-13T15:34:19Z",
+      "updated_at": "2026-05-13T15:36:35Z",
+      "body": "Team member @traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [ ] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 4442680450,
+      "author": "tmandry",
+      "created_at": "2026-05-13T15:36:28Z",
+      "updated_at": "2026-05-13T15:36:28Z",
+      "body": "I'm fine with adding this as a guarantee. The suggestion to edit the existing rules makes sense, but I think we should leave that as an editorial question for the reference.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 4442682705,
+      "author": "rust-rfcbot",
+      "created_at": "2026-05-13T15:36:38Z",
+      "updated_at": "2026-05-13T15:36:38Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/reference/pull/2264#issuecomment-4442656825). :bell:"
+    },
+    {
+      "id": 4442694870,
+      "author": "nikomatsakis",
+      "created_at": "2026-05-13T15:37:46Z",
+      "updated_at": "2026-05-13T15:37:58Z",
+      "body": "@rfcbot reviewed\n\nI agree with making this guarantee. I don't have an opinion about whether we add it as a separate clause or as part of another clause -- @RalfJung's [suggestion here](https://github.com/rust-lang/reference/pull/2264#discussion_r3197184005) made sense to me."
+    },
+    {
+      "id": 4525830712,
+      "author": "rust-rfcbot",
+      "created_at": "2026-05-23T15:40:44Z",
+      "updated_at": "2026-05-23T15:40:44Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/reference/pull/2264#issuecomment-4442656825), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    },
+    {
+      "id": 4527317991,
+      "author": "DanielEScherzer",
+      "created_at": "2026-05-24T03:51:38Z",
+      "updated_at": "2026-05-24T03:51:38Z",
+      "body": "> @rfcbot reviewed\n> \n> I agree with making this guarantee. I don't have an opinion about whether we add it as a separate clause or as part of another clause -- @RalfJung's [suggestion here](https://github.com/rust-lang/reference/pull/2264#discussion_r3197184005) made sense to me.\n\nGiven that T-lang is okay with this new rule, can we merge this as-is and then I'll send a follow-up commit to combine the rules?"
+    }
+  ]
+}

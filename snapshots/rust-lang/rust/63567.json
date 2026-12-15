@@ -1,0 +1,141 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 63567,
+  "title": "Tracking issue for `#![feature(maybe_uninit_extra,const_maybe_uninit_write)]`",
+  "kind": "issue",
+  "state": "closed",
+  "author": "Centril",
+  "created_at": "2019-08-14T17:53:40Z",
+  "closed_at": "2024-12-03T03:55:09Z",
+  "labels": [
+    "A-raw-pointers",
+    "B-unstable",
+    "C-tracking-issue",
+    "I-libs-radar",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "requires-nightly"
+  ],
+  "comments": [
+    {
+      "id": 867342442,
+      "author": "dtolnay",
+      "created_at": "2021-06-24T05:16:34Z",
+      "updated_at": "2021-06-24T05:16:34Z",
+      "body": "Proposing FCP for just the `write` method, as suggested in https://github.com/rust-lang/rust/pull/86344.\n\n```rust\nimpl<T> MaybeUninit<T> {\n    pub fn write(&mut self, value: T) -> &mut T\n}\n```\n\nThis method is a **safe** equivalent to the **unsafe** `.as_mut_ptr().write(value)` + `assume_init_mut()`.\n\nThere is some discussion [above](https://github.com/rust-lang/rust/issues/63567#issuecomment-751401407) about whether the return type makes it unnecessarily prone to leak things (as opposed to returning `()` I guess), but I don't have a problem with this signature.\n\n@rust-lang/libs-api\n@rfcbot fcp merge"
+    },
+    {
+      "id": 867342451,
+      "author": "rfcbot",
+      "created_at": "2021-06-24T05:16:35Z",
+      "updated_at": "2021-07-05T12:33:12Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [x] @m-ou-se\n* [x] @yaahc\n\nConcerns:\n\n* ~~doc-example~~ resolved by https://github.com/rust-lang/rust/issues/63567#issuecomment-868003337\n* ~~name-conflict-with-write-traits~~ resolved by https://github.com/rust-lang/rust/issues/63567#issuecomment-867824012\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 867355860,
+      "author": "joshtriplett",
+      "created_at": "2021-06-24T05:53:27Z",
+      "updated_at": "2021-06-24T05:53:27Z",
+      "body": "This feels really late to be suggesting, and I apologize for the bikeshedding, but `write` feels like the wrong name for this method. `write` makes me think of the method of the same name in `io::Write` and `fmt::Write`, which feels confusing.\n\nThis method seems more like `set`, or perhaps `init`.\n\n@rfcbot concern name-conflict-with-write-traits"
+    },
+    {
+      "id": 867613595,
+      "author": "BurntSushi",
+      "created_at": "2021-06-24T12:55:12Z",
+      "updated_at": "2021-06-24T12:55:12Z",
+      "body": "All righty, thanks! This LGTM once we have a good doc example. @est31 Would it be possible to include one (perhaps based on one of @dtolnay's examples) in your stabilization PR?\n\n@rfcbot concern doc-example"
+    },
+    {
+      "id": 867824012,
+      "author": "joshtriplett",
+      "created_at": "2021-06-24T17:33:43Z",
+      "updated_at": "2021-06-24T17:33:43Z",
+      "body": "Alright (all `write` ;) ), sounds like the consensus is to stick with `write` then. I withdraw the concern.\n\n@rfcbot resolved name-conflict-with-write-traits"
+    },
+    {
+      "id": 868003337,
+      "author": "BurntSushi",
+      "created_at": "2021-06-24T22:47:13Z",
+      "updated_at": "2021-06-24T22:47:13Z",
+      "body": "@est31 Yes, love it, thank you. :-)\n\n@rfcbot resolve doc-example"
+    },
+    {
+      "id": 872594244,
+      "author": "rfcbot",
+      "created_at": "2021-07-01T22:45:51Z",
+      "updated_at": "2021-07-01T22:45:51Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/63567#issuecomment-867342451). :bell:"
+    },
+    {
+      "id": 877875895,
+      "author": "rfcbot",
+      "created_at": "2021-07-11T23:14:44Z",
+      "updated_at": "2021-07-11T23:14:44Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/63567#issuecomment-867342451), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    },
+    {
+      "id": 958590287,
+      "author": "Amanieu",
+      "created_at": "2021-11-03T01:39:34Z",
+      "updated_at": "2021-11-03T01:39:34Z",
+      "body": "I'd like to move forward and stabilize this API. This covers both \n\n```rust\nimpl<T> MaybeUninit<T> {\n    pub unsafe fn assume_init_read(&self) -> T { ... }\n    pub unsafe fn assume_init_drop(&mut self) { ... }\n}\n```\nand the const-ness of\n```rust\nimpl<T> MaybeUninit<T> {\n    pub const fn write(&mut self, val: T) -> &mut T { ... }\n}\n```\n\n@rfcbot merge"
+    },
+    {
+      "id": 964427547,
+      "author": "Amanieu",
+      "created_at": "2021-11-09T18:38:45Z",
+      "updated_at": "2021-11-10T17:59:25Z",
+      "body": "@rfcbot fcp merge"
+    },
+    {
+      "id": 964428182,
+      "author": "Amanieu",
+      "created_at": "2021-11-09T18:39:37Z",
+      "updated_at": "2021-11-10T17:59:21Z",
+      "body": "@rfcbot merge"
+    },
+    {
+      "id": 964428688,
+      "author": "Amanieu",
+      "created_at": "2021-11-09T18:40:17Z",
+      "updated_at": "2021-11-10T17:59:16Z",
+      "body": "@rfcbot fcp cancel"
+    },
+    {
+      "id": 964428703,
+      "author": "rfcbot",
+      "created_at": "2021-11-09T18:40:18Z",
+      "updated_at": "2021-11-10T17:59:30Z",
+      "body": "@Amanieu proposal cancelled."
+    },
+    {
+      "id": 964428776,
+      "author": "Amanieu",
+      "created_at": "2021-11-09T18:40:24Z",
+      "updated_at": "2021-11-10T17:59:36Z",
+      "body": "@rfcbot merge"
+    },
+    {
+      "id": 964428807,
+      "author": "rfcbot",
+      "created_at": "2021-11-09T18:40:27Z",
+      "updated_at": "2021-11-10T18:00:12Z",
+      "body": "Team member @Amanieu has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [x] @m-ou-se\n* [ ] @yaahc\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 965599928,
+      "author": "rfcbot",
+      "created_at": "2021-11-10T18:01:41Z",
+      "updated_at": "2021-11-10T18:01:41Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/63567#issuecomment-964428807). :bell:"
+    },
+    {
+      "id": 974688265,
+      "author": "rfcbot",
+      "created_at": "2021-11-20T18:03:26Z",
+      "updated_at": "2021-11-20T18:03:26Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/63567#issuecomment-964428807), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

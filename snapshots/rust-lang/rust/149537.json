@@ -1,0 +1,33 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 149537,
+  "title": "f*::min/max do not behave as documented for signaling NaN on aarch64, or with optimizations",
+  "kind": "issue",
+  "state": "closed",
+  "author": "RalfJung",
+  "created_at": "2025-12-02T08:16:47Z",
+  "closed_at": "2026-03-15T17:26:45Z",
+  "labels": [
+    "A-LLVM",
+    "A-floating-point",
+    "C-bug",
+    "T-compiler",
+    "T-libs-api"
+  ],
+  "comments": [
+    {
+      "id": 3930341371,
+      "author": "Amanieu",
+      "created_at": "2026-02-19T21:53:34Z",
+      "updated_at": "2026-02-19T21:53:34Z",
+      "body": "> [@Amanieu](https://github.com/Amanieu) that is _not_ what I suggested earlier. My suggestion would change the behavior compared to today _only for signaling NaN inputs_. The first sentence says that for quiet NaNs, everything behaves as today:\n\nSorry I misunderstood. But in any case, the current libs-api decision is to follow the currently documented behavior, for which I will start an FCP to confirm.\n\n@rfcbot merge libs-api\n\n> FWIW I also agree with [@jyknight](https://github.com/jyknight) that it'd be even nicer to also guarantee a deterministic order for signed zero, avoiding some nasty non-deterministic surprises. But I haven't put in the work of benchmarking the actual cost of that, and I don't plan to, so someone else will have to drive that change if it should happen. It's a backwards-compatible change so it can happen at any time in principle. I think it's out-of-scope for this issue (this issue is about the docs currently not always matching the behavior), though of course any proposal to change the docs inevitably invites discussion to also change other aspects of the docs.\n\n[This link](https://llvm.godbolt.org/z/7PcooGGEq) shows the generated code for various options. The main benefit is on x86 where we go from 8 instructions to 1.\n\n> You only listed two options below, is one missing?\n\nThat was a typo, I meant 2.\n\n"
+    },
+    {
+      "id": 3930341562,
+      "author": "rust-rfcbot",
+      "created_at": "2026-02-19T21:53:36Z",
+      "updated_at": "2026-02-19T21:53:38Z",
+      "body": "Team member @Amanieu has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @BurntSushi\n* [ ] @dtolnay\n* [ ] @joshtriplett\n* [ ] @the8472\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 9473,
+  "title": "Add a doc.browser config option",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "lf-",
+  "created_at": "2021-05-10T10:41:50Z",
+  "closed_at": "2021-05-24T16:17:26Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-cargo",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 841519303,
+      "author": "ehuss",
+      "created_at": "2021-05-14T21:46:42Z",
+      "updated_at": "2021-05-14T21:46:42Z",
+      "body": "I think this seems reasonable. I had a concern about the config name. There is already a `doc` table, and I think it may be confusing to have both `doc` and `cargo-doc`. I think I would lean towards having a single table, and probably with the name `doc`, though I'd like to hear what the team says.\n\n@rust-lang/cargo This proposes to add a new config variable to set the browser used with `cargo doc`. This can currently be set by the `BROWSER` environment variable, but this config will override that. I think it should be fine for this to be insta-stable, since it is such a small change.\n\n@rfcbot merge\n"
+    },
+    {
+      "id": 841519308,
+      "author": "rfcbot",
+      "created_at": "2021-05-14T21:46:42Z",
+      "updated_at": "2021-05-18T19:04:47Z",
+      "body": "Team member @ehuss has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Eh2406\n* [x] @alexcrichton\n* [x] @ehuss\n* [x] @joshtriplett\n\nConcerns:\n\n* ~~doc-vs-cargo-doc~~ resolved by https://github.com/rust-lang/cargo/pull/9473#issuecomment-842661849\n* ~~PathAndArgs~~ resolved by https://github.com/rust-lang/cargo/pull/9473#issuecomment-842661691\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 841519441,
+      "author": "ehuss",
+      "created_at": "2021-05-14T21:47:05Z",
+      "updated_at": "2021-05-14T21:47:05Z",
+      "body": "@rfcbot concern PathAndArgs"
+    },
+    {
+      "id": 841519535,
+      "author": "ehuss",
+      "created_at": "2021-05-14T21:47:21Z",
+      "updated_at": "2021-05-14T21:47:21Z",
+      "body": "@rfcbot concern doc-vs-cargo-doc"
+    },
+    {
+      "id": 842661691,
+      "author": "ehuss",
+      "created_at": "2021-05-17T21:43:00Z",
+      "updated_at": "2021-05-17T21:43:00Z",
+      "body": "Seems fine, we can always tweak the `BROWSER` env var behavior in the future if needed.\n\n@rfcbot resolve PathAndArgs"
+    },
+    {
+      "id": 842661849,
+      "author": "ehuss",
+      "created_at": "2021-05-17T21:43:16Z",
+      "updated_at": "2021-05-17T21:43:16Z",
+      "body": "@rfcbot resolve doc-vs-cargo-doc"
+    },
+    {
+      "id": 843460775,
+      "author": "rfcbot",
+      "created_at": "2021-05-18T19:10:38Z",
+      "updated_at": "2021-05-18T19:10:38Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/cargo/pull/9473#issuecomment-841519308). :bell:"
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 95892,
+  "title": "Tracking Issue for `offset_from_unsigned` (feature `ptr_sub_ptr`)",
+  "kind": "issue",
+  "state": "closed",
+  "author": "scottmcm",
+  "created_at": "2022-04-10T19:41:57Z",
+  "closed_at": "2025-02-23T05:02:22Z",
+  "labels": [
+    "C-tracking-issue",
+    "T-lang",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 2501374947,
+      "author": "Amanieu",
+      "created_at": "2024-11-26T16:44:54Z",
+      "updated_at": "2024-11-26T16:44:54Z",
+      "body": "We discussed this in the libs-api meeting. Team members were of differing opinions, but in the end we reached a consensus on `offset_from_unsigned`. It is slightly better than the status quo of casting to `usize` because of IDE auto-completion, and the name clearly indicates that the result is unsigned and must be positive.\n\n@rfcbot merge"
+    },
+    {
+      "id": 2501375085,
+      "author": "rfcbot",
+      "created_at": "2024-11-26T16:44:57Z",
+      "updated_at": "2024-11-30T12:33:42Z",
+      "body": "Team member @Amanieu has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @BurntSushi\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [x] @m-ou-se\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2501562915,
+      "author": "rfcbot",
+      "created_at": "2024-11-26T17:39:57Z",
+      "updated_at": "2024-11-26T17:39:57Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/95892#issuecomment--1793592211). :bell:"
+    },
+    {
+      "id": 2508926566,
+      "author": "scottmcm",
+      "created_at": "2024-11-30T11:15:55Z",
+      "updated_at": "2024-11-30T11:15:55Z",
+      "body": "@rfcbot fcp cancel"
+    },
+    {
+      "id": 2508926575,
+      "author": "rfcbot",
+      "created_at": "2024-11-30T11:15:57Z",
+      "updated_at": "2024-11-30T11:15:57Z",
+      "body": "@scottmcm proposal cancelled."
+    },
+    {
+      "id": 2508926997,
+      "author": "scottmcm",
+      "created_at": "2024-11-30T11:17:27Z",
+      "updated_at": "2024-11-30T11:17:27Z",
+      "body": "Restarting the FCP from https://github.com/rust-lang/rust/issues/95892#issuecomment-2501375085 with another group, as requested by https://github.com/rust-lang/rust/issues/95892#issuecomment-2508926151\n\n@rfcbot fcp merge\n\n(Personally, I still don't like `offset_from_unsigned`, but I want it stable more than I want a different name.)"
+    },
+    {
+      "id": 2508927009,
+      "author": "rfcbot",
+      "created_at": "2024-11-30T11:17:29Z",
+      "updated_at": "2024-12-14T13:04:35Z",
+      "body": "Team member @scottmcm has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [x] @m-ou-se\n* [x] @nikomatsakis\n* [ ] @pnkfelix\n* [x] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2517969353,
+      "author": "nikomatsakis",
+      "created_at": "2024-12-04T16:34:39Z",
+      "updated_at": "2024-12-04T16:34:39Z",
+      "body": "@rfcbot reviewed\n\n"
+    },
+    {
+      "id": 2517969689,
+      "author": "traviscross",
+      "created_at": "2024-12-04T16:34:49Z",
+      "updated_at": "2024-12-04T16:34:49Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 2517973934,
+      "author": "tmandry",
+      "created_at": "2024-12-04T16:36:41Z",
+      "updated_at": "2024-12-04T16:36:41Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 2543102429,
+      "author": "rfcbot",
+      "created_at": "2024-12-14T13:05:26Z",
+      "updated_at": "2024-12-14T13:05:26Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/95892#issuecomment--1786040287). :bell:"
+    },
+    {
+      "id": 2561139730,
+      "author": "rfcbot",
+      "created_at": "2024-12-24T13:37:39Z",
+      "updated_at": "2024-12-24T13:37:39Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/95892#issuecomment--1786040287), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

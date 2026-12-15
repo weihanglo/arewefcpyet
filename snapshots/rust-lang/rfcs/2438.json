@@ -1,0 +1,61 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 2438,
+  "title": "Deny the `overflowing_literals` lint for the 2018 edition",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "bstrie",
+  "created_at": "2018-05-11T04:48:17Z",
+  "closed_at": "2018-09-23T13:07:04Z",
+  "labels": [
+    "A-lint",
+    "A-primitive",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 402833879,
+      "author": "scottmcm",
+      "created_at": "2018-07-05T19:51:36Z",
+      "updated_at": "2018-07-05T19:51:36Z",
+      "body": "The specific proposal here seems to have found the right middle-ground between the comments, so\n\n@rfcbot fcp merge\n\nFor those that want to use overflowing literals intentionally, I assume they're already allowing the lint, limiting any impact on existing code even as it migrates across the edition boundary."
+    },
+    {
+      "id": 402833883,
+      "author": "rfcbot",
+      "created_at": "2018-07-05T19:51:37Z",
+      "updated_at": "2018-09-12T02:14:57Z",
+      "body": "Team member @scottmcm has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [x] @nrc\n* [x] @pnkfelix\n* [x] @scottmcm\n* [x] @withoutboats\n\nConcerns:\n\n* ~~extern-C-code~~ resolved by https://github.com/rust-lang/rfcs/issues/2438#issuecomment-420429682\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 403209855,
+      "author": "nikomatsakis",
+      "created_at": "2018-07-07T11:42:10Z",
+      "updated_at": "2018-07-07T11:42:10Z",
+      "body": "@rfcbot concern extern-C-code\n\nI have mixed feelings on various axes.\n\nFirst, I think that using this for \"extern bindings\" is a very legitimate use case -- as evidence by e.g. @retep998's comments etc. I am concerned that people who are attempting to do this may not realize they can -- and in fact are encouraged to! -- `allow` the lint. My experience is that people seem to dislike allowing lints in general and feel bad about it (which I do not entirely understand, I admit), and I think that will only be more intense for a deny-by-default lint.\n\nThis is part of why I've been reluctant to have deny-by-default lints **at all**. Ultimately it's probably silly to deny ourselves of the option, but it does feel like it just makes the range of diagnostic settings we offer that much more complex.\n\nPerhaps what is missing for me is a good guideline of what makes something a deny-by-default lint: I guess it is \"this is almost certainly a bug -- but there are a few legitimate reasons that are quite uncommon\"? (This overlaps of course with https://github.com/rust-lang/rfcs/pull/2476... traditionally rustc has been warn-by-default for lints whereas clippy has been deny-by-default for some categories...)\n\nI wonder if some kind of tailored hint might resolve my first concern. e.g., adding to the lint something like, \"If you are intentionally trying to achieve overflow behavior, then feel free to 'allow' the lint and leave a comment\" or something like that? Either in the main lint error or perhaps the diagnostics \"explain\" text for the lint? (Probably we should have made `allow` take a comment syntactically, but oh well.)\n\nAs for the second concern, about wanting stricter guidelines, I don't think we'll decide them here, so that's ok, but I'd like to at some point write them down. "
+    },
+    {
+      "id": 420429682,
+      "author": "nikomatsakis",
+      "created_at": "2018-09-11T21:21:00Z",
+      "updated_at": "2018-09-11T21:21:00Z",
+      "body": "@scottmcm \n\n>  Would having wrapping_from .. and suggesting the use of that in the lint (like i8::wrapping_from(200)) resolve your concern here?\n\nProbably, yes. I think that all lints should have some kind of \"positive change\" you can make to make the lint go away -- and ideally it should not be \"allow the lint\". So having a more explicit way to achieve the same thing seems pretty good to me. If that is rustfix-able (which it sounds like it would be), so much the better.\n\nIn that case, I am in favor. I don't know if we *have* to tie this to the edition, but I think we certainly *could*, at least to start. If we expect a lot of people to be affected (I'm not sure I do), perhaps that makes sense.\n\n@rfcbot resolve extern-C-code"
+    },
+    {
+      "id": 420442452,
+      "author": "rfcbot",
+      "created_at": "2018-09-11T22:07:46Z",
+      "updated_at": "2018-09-11T22:07:46Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2438#issuecomment-402833883). :bell:"
+    },
+    {
+      "id": 423684394,
+      "author": "rfcbot",
+      "created_at": "2018-09-21T22:10:37Z",
+      "updated_at": "2018-09-21T22:10:37Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2438#issuecomment-402833883), is now **complete**."
+    }
+  ]
+}

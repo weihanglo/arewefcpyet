@@ -1,0 +1,50 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 164055,
+  "title": "don't ignore ambiguity during MIR type check",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "lcnr",
+  "created_at": "2026-10-09T20:46:26Z",
+  "closed_at": "2026-12-02T05:16:54Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "S-waiting-on-review",
+    "T-compiler",
+    "T-types",
+    "WG-trait-system-refactor",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 6773019704,
+      "author": "jackh726",
+      "created_at": "2026-11-10T16:32:45Z",
+      "updated_at": "2026-11-10T16:32:45Z",
+      "body": "@rfcbot merge types"
+    },
+    {
+      "id": 6773021745,
+      "author": "rust-rfcbot",
+      "created_at": "2026-11-10T16:32:50Z",
+      "updated_at": "2026-12-01T20:42:25Z",
+      "body": "@jackh726 has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @BoxyUwU\n* [x] @jackh726\n* [x] @lcnr\n* [x] @oli-obk\n* [x] @spastorino\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 6836117165,
+      "author": "lcnr",
+      "created_at": "2026-11-12T21:14:08Z",
+      "updated_at": "2026-11-12T21:14:08Z",
+      "body": "> so in general, we tend to have `dyn Trait<'a, 'b>: Sup<'a>` or `dyn Trait<'a, 'a>: Sup<'b>` during HIR typeck, where the two `trait Trait<'a, 'b>: Sup<'a> + Sup<'b>` candidates have the same constraints, and then in MIR borrowck we then have to prove `dyn Trait<'x, 'y>: Sup<'z>`, where the two candidates have different constraints.\n> \n> > Seems like the (undesired, probably) fallback is basically all around dyn Trait? We don't get similar fallout from non-dyn multiple super traits?\n> \n> This is effectively only a problem for the builtin `dyn Trait` candidates if there are two equal-modulo regions super trait bounds, or similarly, you could have the same issue with item bounds for `<T as Trait>::Assoc<'a, 'a>` with `type Assoc<'a, 'b>: Tr<'a> + Tr<'b>`\n> \n> > Have we done crater with these changes yet? The breakage to the MIRI test has me worried about whether we may see this pop up often.\n> \n> This PR reverts the behavior back to the \"correct\" behavior pre #160982. We tested that behavior as part of full next-solver crater runs in #133502. Most notably the crater run in [#133502 (comment)](https://github.com/rust-lang/rust/pull/133502#issuecomment-2867177940). We didn't encounter any meaningful breakage in that crater run because of this.\n> \n> This affects cases which previously ICEd and were tracked in [rust-lang/trait-system-refactor-initiative#27](https://github.com/rust-lang/trait-system-refactor-initiative/issues/27). Even back when the cases which now error resulted in ICE, this was something we didn't really encounter.\n> \n> I would personally just merge this.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 7100146504,
+      "author": "rust-rfcbot",
+      "created_at": "2026-11-23T11:50:00Z",
+      "updated_at": "2026-11-23T11:50:00Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/164055#issuecomment-6773021745). :bell:"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 86161,
+  "title": "Tracking Issue for `BuildHasher::hash_one`",
+  "kind": "issue",
+  "state": "closed",
+  "author": "scottmcm",
+  "created_at": "2021-06-09T05:03:58Z",
+  "closed_at": "2023-07-10T19:34:25Z",
+  "labels": [
+    "C-tracking-issue",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1503033896,
+      "author": "Amanieu",
+      "created_at": "2023-04-11T10:03:27Z",
+      "updated_at": "2023-04-11T10:03:27Z",
+      "body": "I think this is a generally useful helper function that makes it easier for code to work with hashers. In particular, it replaces this rather cumbersome code for hashing a value:\n\n```rust\nfn compute_hash<K: Hash + ?Sized, S: BuildHasher>(hash_builder: &S, key: &K) -> u64 {\n    let mut state = hash_builder.build_hasher();\n    key.hash(&mut state);\n    state.finish()\n}\n```\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 1503033922,
+      "author": "rfcbot",
+      "created_at": "2023-04-11T10:03:28Z",
+      "updated_at": "2023-05-14T13:06:15Z",
+      "body": "Team member @Amanieu has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [ ] @m-ou-se\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1546897682,
+      "author": "rfcbot",
+      "created_at": "2023-05-14T13:11:54Z",
+      "updated_at": "2023-05-14T13:11:54Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/86161#issuecomment-1503033922). :bell:"
+    },
+    {
+      "id": 1561125732,
+      "author": "rfcbot",
+      "created_at": "2023-05-24T13:13:46Z",
+      "updated_at": "2023-05-24T13:13:46Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/86161#issuecomment-1503033922), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "repo": "rust-lang/reference",
+  "number": 1497,
+  "title": "document guarantee about evaluation of associated consts and const blocks",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "RalfJung",
+  "created_at": "2024-05-10T06:54:21Z",
+  "closed_at": "2024-05-25T18:38:04Z",
+  "labels": [
+    "T-lang",
+    "final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 2112841741,
+      "author": "scottmcm",
+      "created_at": "2024-05-15T15:20:16Z",
+      "updated_at": "2024-05-15T15:20:16Z",
+      "body": "I think that we'll plausibly end up with a stronger guarantee than what's discussed here, but the basic one of \"if it's 'executed' it'll definitely be evaluated\" as proposed here seems like an entirely reasonable and hopefully uncontroversial minimal first step.\n\n@rfcbot fcp merge \n"
+    },
+    {
+      "id": 2112877388,
+      "author": "joshtriplett",
+      "created_at": "2024-05-15T15:36:14Z",
+      "updated_at": "2024-05-15T15:36:14Z",
+      "body": "@rfcbot merge"
+    },
+    {
+      "id": 2112877442,
+      "author": "rfcbot",
+      "created_at": "2024-05-15T15:36:16Z",
+      "updated_at": "2024-05-15T15:38:17Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n* [x] @tmandry\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2112880493,
+      "author": "tmandry",
+      "created_at": "2024-05-15T15:37:26Z",
+      "updated_at": "2024-05-15T15:37:26Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 2112880613,
+      "author": "rfcbot",
+      "created_at": "2024-05-15T15:37:29Z",
+      "updated_at": "2024-05-15T15:37:29Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/reference/pull/1497#issuecomment-2112877442). :bell:\n\n*psst @joshtriplett, I wasn't able to add the `final-comment-period` label, please do so.*"
+    },
+    {
+      "id": 2112895885,
+      "author": "nikomatsakis",
+      "created_at": "2024-05-15T15:44:34Z",
+      "updated_at": "2024-05-15T15:44:34Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 2131312697,
+      "author": "rfcbot",
+      "created_at": "2024-05-25T15:43:46Z",
+      "updated_at": "2024-05-25T15:43:46Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/reference/pull/1497#issuecomment-2112877442), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon.\n\n*psst @joshtriplett, I wasn't able to add the `finished-final-comment-period` label, please do so.*"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 66584,
+  "title": "stabilize the \"ip\" feature",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "little-dude",
+  "created_at": "2019-11-20T20:01:18Z",
+  "closed_at": "2020-05-15T11:15:33Z",
+  "labels": [
+    "S-inactive",
+    "T-libs-api",
+    "needs-fcp"
+  ],
+  "comments": [
+    {
+      "id": 573364225,
+      "author": "KodrAus",
+      "created_at": "2020-01-11T23:34:30Z",
+      "updated_at": "2020-01-11T23:37:04Z",
+      "body": "Let’s see if it will respond at all!\n\n@rfcbot fcp merge\n\nThis proposes stabilizing the remaining items under the `ip` feature listed in #27709."
+    },
+    {
+      "id": 573364227,
+      "author": "rfcbot",
+      "created_at": "2020-01-11T23:34:31Z",
+      "updated_at": "2020-03-11T10:00:54Z",
+      "body": "Team member @KodrAus has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @KodrAus\n* [x] @SimonSapin\n* [x] @alexcrichton\n* [x] @dtolnay\n* [ ] @sfackler\n* [x] @withoutboats\n\nConcerns:\n\n* ~~exhaustive enum~~ resolved by https://github.com/rust-lang/rust/pull/66584#issuecomment-574326579\n* ipv4 in ipv6 (https://github.com/rust-lang/rust/pull/66584#issuecomment-597543156)\n* unicast link local strict (https://github.com/rust-lang/rust/pull/66584#issuecomment-573364329)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 573364329,
+      "author": "KodrAus",
+      "created_at": "2020-01-11T23:36:29Z",
+      "updated_at": "2020-01-11T23:37:45Z",
+      "body": "@rfcbot concern unicast link local strict\n\nI‘m a little skeptical of `Ipv6Addr::is_unicast_link_local` vs `Ipv6Addr::is_unicast_link_local_strict`. There’s some discussion linked in [the commit that introduces it](https://github.com/rust-lang/rust/commit/1f0aa4043b6051602f016b61a393ef5981b5b831) about some inconsistent treatment in the RFC, but I think it’s worth considering punting in this round of stabilization."
+    },
+    {
+      "id": 574036752,
+      "author": "dtolnay",
+      "created_at": "2020-01-14T07:13:04Z",
+      "updated_at": "2020-01-14T07:13:04Z",
+      "body": "@rfcbot concern exhaustive enum\n\nI don't know anything about this space but does someone feel confident confirming that the current set of variants in https://doc.rust-lang.org/nightly/std/net/enum.Ipv6MulticastScope.html is pretty much set in stone, or do we need to make this a non_exhaustive enum?"
+    },
+    {
+      "id": 574326579,
+      "author": "dtolnay",
+      "created_at": "2020-01-14T19:10:53Z",
+      "updated_at": "2020-01-14T19:10:53Z",
+      "body": "Thanks! I didn't catch that from the PR description or FCP proposal. Are there any other API changes in the stabilization PR?\n\n@rfcbot resolve exhaustive enum"
+    },
+    {
+      "id": 597543156,
+      "author": "KodrAus",
+      "created_at": "2020-03-11T10:00:52Z",
+      "updated_at": "2020-03-11T10:00:52Z",
+      "body": "@rfcbot concern ipv4 in ipv6\n\nNot identifying `::ffff:127.0.0.1` (the ipv4 loopback address mapped to ipv6) as loopback is an example of where we're not currently considering ipv4 mapped to ipv6 addresses in the helpers. We should try build a list of other helpers that should consider ipv4 in ipv6."
+    }
+  ]
+}

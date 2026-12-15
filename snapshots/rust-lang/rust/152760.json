@@ -1,0 +1,46 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 152760,
+  "title": "Style Guide prescriptions on ABI explicitness",
+  "kind": "issue",
+  "state": "closed",
+  "author": "calebcartwright",
+  "created_at": "2024-10-30T18:44:17Z",
+  "closed_at": "2026-11-07T06:12:20Z",
+  "labels": [
+    "E-help-wanted",
+    "I-style-radar",
+    "T-style",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 3916135501,
+      "author": "traviscross",
+      "created_at": "2025-04-16T19:46:53Z",
+      "updated_at": "2025-04-16T19:46:53Z",
+      "body": "I propose we adopt @calebcartwright's proposal that:\n\n> rustfmt should fallback to just maintaining ABI as it exists within the AST, and leave the consideration of whether an ABI has a default and/or is required as a lang item\n\nIncluded in this is that if there's not an ABI at all in the AST, the formatter should not add one.\n\nOn the matter of what prescriptions we should make in older editions about whether to add an ABI, I'd propose that the style guide can simply be silent about this since we now have a lang side lint in all editions against `extern` without an ABI, and we don't need to speak on the style side to things that are already handled via warning-level lang lints.\n\n@rfcbot fcp merge\n\n\n"
+    },
+    {
+      "id": 3916135548,
+      "author": "rfcbot",
+      "created_at": "2025-04-16T19:46:55Z",
+      "updated_at": "2025-04-17T00:33:13Z",
+      "body": "Team member @traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @calebcartwright\n* [x] @joshtriplett\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3916135582,
+      "author": "rfcbot",
+      "created_at": "2025-04-16T20:33:17Z",
+      "updated_at": "2025-04-16T20:33:17Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/152760#issuecomment-3916135548). :bell:\n\n*psst @traviscross, I wasn't able to add the `final-comment-period` label, please do so.*"
+    },
+    {
+      "id": 3916135649,
+      "author": "rfcbot",
+      "created_at": "2025-04-26T20:33:32Z",
+      "updated_at": "2025-04-26T20:33:32Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/152760#issuecomment-3916135548), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon.\n\n*psst @traviscross, I wasn't able to add the `finished-final-comment-period` label, please do so.*"
+    }
+  ]
+}

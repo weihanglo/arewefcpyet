@@ -1,0 +1,62 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 1615,
+  "title": "Let Cargo put data into platform-specific directories",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "tbu-",
+  "created_at": "2016-05-14T16:58:59Z",
+  "closed_at": "2022-02-25T20:21:38Z",
+  "labels": [
+    "A-platform",
+    "T-cargo",
+    "T-dev-tools",
+    "finished-final-comment-period",
+    "postponed",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 290217975,
+      "author": "aturon",
+      "created_at": "2017-03-29T20:36:58Z",
+      "updated_at": "2017-03-29T20:36:58Z",
+      "body": "Based on the last bit of discussion, it seems like on the one hand the tools team clearly doesn't see the tradeoffs here as worthwhile, and that on the other, the proposed compromise is unsatisfying (at least for @tbu-).\n\nIt doesn't seem likely that new arguments are going to emerge at this point; the technical tradeoffs are well explored, so it's down to a matter of pure evaluation, and I think both sides of the debate have laid out their respective values. So, despite the fact that I'm not on the tools team, I'm going to propose to move to FCP, with disposition to close.\n\n@rfcbot fcp close"
+    },
+    {
+      "id": 939063061,
+      "author": "ehuss",
+      "created_at": "2021-10-08T19:17:25Z",
+      "updated_at": "2021-10-08T19:17:25Z",
+      "body": "I'm going to move to postpone this. We're acknowledging the reality that this isn't moving forward at this time. The Cargo team is interested in seeing better native platform layouts. However, it is evident that there are a lot of details to consider, and discussing them on a PR with over 300 comments probably isn't the best way forward. Unfortunately I don't have an easy answer at this time on how this can make progress, as the team currently doesn't have the capacity to help in depth.\n\nThank you everyone for the comments and time spent looking into this.\n\n@rfcbot fcp postpone\n"
+    },
+    {
+      "id": 939063069,
+      "author": "rfcbot",
+      "created_at": "2021-10-08T19:17:26Z",
+      "updated_at": "2022-02-15T20:35:28Z",
+      "body": "Team member @ehuss has proposed to postpone this. The next step is review by the rest of the tagged team members:\n\n* [x] @Eh2406\n* [x] @GuillaumeGomez\n* [x] @Manishearth\n* [x] @Xanewok\n* [x] @alexcrichton\n* [x] @ehuss\n* [ ] @fitzgen\n* [x] @joshtriplett\n* [x] @killercup\n* [x] @kinnison\n* [x] @oli-obk\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 958096160,
+      "author": "joshtriplett",
+      "created_at": "2021-11-02T19:20:12Z",
+      "updated_at": "2021-11-02T19:20:12Z",
+      "body": "I do very much want to see this, but I agree that this doesn't seem to be making forward progress at this time.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 1040753448,
+      "author": "rfcbot",
+      "created_at": "2022-02-15T20:21:08Z",
+      "updated_at": "2022-02-15T20:21:08Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/1615#issuecomment-939063069). :bell:"
+    },
+    {
+      "id": 1051220907,
+      "author": "rfcbot",
+      "created_at": "2022-02-25T20:21:37Z",
+      "updated_at": "2022-02-25T20:21:37Z",
+      "body": "The final comment period, with a disposition to **postpone**, as per the [review above](https://github.com/rust-lang/rfcs/pull/1615#issuecomment-939063069), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis is now postponed."
+    }
+  ]
+}

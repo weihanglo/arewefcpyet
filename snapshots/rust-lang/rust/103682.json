@@ -1,0 +1,46 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 103682,
+  "title": "Stabilize rustdoc `--test-run-directory`",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "Swatinem",
+  "created_at": "2022-10-28T09:47:03Z",
+  "closed_at": "2023-04-14T17:23:19Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-rustdoc",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1308724860,
+      "author": "GuillaumeGomez",
+      "created_at": "2022-11-09T13:07:40Z",
+      "updated_at": "2022-11-09T13:07:40Z",
+      "body": "The cargo team seems to be on board for this change based on [this comment](https://github.com/rust-lang/cargo/issues/9427#issuecomment-1296326215). I copy the stabilization report here from [this comment](https://github.com/rust-lang/rust/issues/84674#issuecomment-1295165955):\n\n# Request for Stabilization\n\nI opened https://github.com/rust-lang/rust/pull/103682 with the aim to stabilize this rustdoc flag, primarily to facilitate the cargo `doctest-in-workspace` flag, and to eventually making it the default.\n\n## Summary\n\nThe `--test-run-directory` flag in combination with `--test` allows specifying an explicit directory in which rustdoc will *run* the compiled doctests. The default, without this explicit flag, is to run the resulting doctest binaries in the same current working directory as rustdoc itself.\n\nThis flag is primarily the building block for the `doctest-in-workspace` cargo flag (See https://github.com/rust-lang/cargo/issues/9427).\n\nWith that flag, doctests are handled consistently to unit- and integration tests: They will be *compiled* relative to the cargo workspace root, but they are *run* in the crate directory.\n\n## Documentation\n\nThe flag is currently *not* documented as part of the [unstable rustdoc features](https://doc.rust-lang.org/rustdoc/unstable-features.html).\n\n## Tests\n\n- [src/test/rustdoc-ui/run-directory.rs](https://github.com/rust-lang/rust/blob/a9ef10019fd3be6e03afb4b213368f4af1917f9b/src/test/rustdoc-ui/run-directory.rs) -- highlights usage with cwd-sensitive `std::fs` functions inside doctests.\n- [cargo tests/testsuite/doc.rs](https://github.com/Swatinem/cargo/blob/6c1bc24b8b49d4bc965f67d7037906dc199c72b7/tests/testsuite/doc.rs#L1845-L1919) -- shows indirect usage via the cargo `doctest-in-workspace` flag.\n\n## Unresolved questions\n\n- Similar flags that allow hooking into or observing the side effects of rustdoc test compilation, such as [`--run-tool`](https://github.com/rust-lang/rust/issues/64245) or [`--persist-doctests`](https://github.com/rust-lang/rust/issues/56925) are not stable yet, and there does not seem to be a push to stabilization either.\n- The usefulness of this flag when invoking `rustdoc` manually might be limited. But it is a requirement for the cargo `doctest-in-workspace` flag.\n- ☝🏻 Is there maybe a better alternative to solve the compile/run directory inconsistency that exists in cargo workspaces today?\n\n@rfcbot merge"
+    },
+    {
+      "id": 1308724921,
+      "author": "rfcbot",
+      "created_at": "2022-11-09T13:07:42Z",
+      "updated_at": "2023-02-16T08:53:00Z",
+      "body": "Team member @GuillaumeGomez has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @CraftSpider\n* [x] @GuillaumeGomez\n* [x] @Manishearth\n* [x] @Nemo157\n* [ ] @camelid\n* [ ] @jsha\n* [x] @notriddle\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1432734010,
+      "author": "rfcbot",
+      "created_at": "2023-02-16T08:56:23Z",
+      "updated_at": "2023-02-16T08:56:23Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/103682#issuecomment-1308724921). :bell:"
+    },
+    {
+      "id": 1445302686,
+      "author": "rfcbot",
+      "created_at": "2023-02-26T09:00:16Z",
+      "updated_at": "2023-02-26T09:00:16Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/103682#issuecomment-1308724921), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

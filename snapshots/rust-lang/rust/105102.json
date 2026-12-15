@@ -1,0 +1,62 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 105102,
+  "title": "Check ADT fields for copy implementations considering regions",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "compiler-errors",
+  "created_at": "2022-11-30T20:41:43Z",
+  "closed_at": "2023-01-21T00:43:25Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-types",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "perf-regression-triaged"
+  ],
+  "comments": [
+    {
+      "id": 1345402637,
+      "author": "compiler-errors",
+      "created_at": "2022-12-10T22:55:48Z",
+      "updated_at": "2022-12-11T17:54:32Z",
+      "body": "Additionally, I would like to fcp this. While the original issue #88901 does not provide a weaponization that makes this unsound, it's probably not something we should allow.\n\nThis PR checks, for all ADT implementations of `Copy`, that all of the fields of the ADT also implement `Copy` *considering* regions. We additionally treat the ADT self type of the impl as implied WF, so that this code passes:\n\n```rust\nstruct A<'a, T>(&'a T);\n\nimpl<'a, T: 'a> Clone for A<'a, T> {\n    fn clone(&self) -> Self {\n        A(self.0.clone())\n    }\n}\n\nimpl<'a, T: 'a> Copy for A<'a, T> {}\n\n#[derive(Clone)]\nstruct B<'a, T>(A<'a, T>);\n\n// `T: '_` should be implied by `WF(B<'_, T>)`.\nimpl<T: Copy> Copy for B<'_, T> {}\n```\n\n... which was the only class of failures I found in the first crater run I did on this PR.\n\n@rfcbot merge"
+    },
+    {
+      "id": 1345402736,
+      "author": "compiler-errors",
+      "created_at": "2022-12-10T22:56:24Z",
+      "updated_at": "2022-12-10T22:56:24Z",
+      "body": "@rfcbot merge"
+    },
+    {
+      "id": 1345402739,
+      "author": "rfcbot",
+      "created_at": "2022-12-10T22:56:25Z",
+      "updated_at": "2023-01-10T08:19:47Z",
+      "body": "Team member @compiler-errors has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @compiler-errors\n* [x] @jackh726\n* [x] @lcnr\n* [ ] @nikomatsakis\n* [x] @oli-obk\n* [ ] @spastorino\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1376889055,
+      "author": "oli-obk",
+      "created_at": "2023-01-10T08:21:30Z",
+      "updated_at": "2023-01-10T08:21:30Z",
+      "body": "@rfcbot ping"
+    },
+    {
+      "id": 1376889118,
+      "author": "rfcbot",
+      "created_at": "2023-01-10T08:21:33Z",
+      "updated_at": "2023-01-10T08:21:33Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/105102#issuecomment-1345402739). :bell:"
+    },
+    {
+      "id": 1398056407,
+      "author": "rfcbot",
+      "created_at": "2023-01-20T08:22:51Z",
+      "updated_at": "2023-01-20T08:22:51Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/105102#issuecomment-1345402739), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

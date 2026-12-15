@@ -1,0 +1,46 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 58327,
+  "title": "Experimentally add `ffi_const` and `ffi_pure` extern fn attributes",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "gnzlbg",
+  "created_at": "2019-02-09T19:11:26Z",
+  "closed_at": "2019-08-04T07:53:08Z",
+  "labels": [
+    "S-inactive",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 462346643,
+      "author": "Centril",
+      "created_at": "2019-02-11T14:28:53Z",
+      "updated_at": "2019-02-11T14:45:26Z",
+      "body": "> I agree with @nagisa -- the implementation looks good but this should be OK'ed by the lang team first.\n\n>  Since we already have `const fn`, justifying another similar but not quite feature won't be trivial.\n> \n> For FFI, Rust can't derive these properties, so the purpose of these attributes is more clear.\n\nI'm wary of the potential for unbounded increases in complexity for the purposes of FFI, especially when it comes to optimization rather than things which are impossible otherwise. I also wonder what role `const fn` could have here. Potentially, *a subset* of functions benefiting from `ffi_const` could also benefit from `const fn`. However, these musings and concerns should not stop the gathering of data. To this end I propose that `#[ffi_pure/const]` be added to the compiler *experimentally* without any commitments to stabilizing one day. I expect an RFC to be filed eventually that includes gathered data (including performance numbers) and other considerations.\n\n@rfcbot merge"
+    },
+    {
+      "id": 462346649,
+      "author": "rfcbot",
+      "created_at": "2019-02-11T14:28:54Z",
+      "updated_at": "2019-04-24T18:01:25Z",
+      "body": "Team member @Centril has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Centril\n* [ ] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 486362498,
+      "author": "rfcbot",
+      "created_at": "2019-04-24T18:03:29Z",
+      "updated_at": "2019-04-24T18:03:29Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/58327#issuecomment-462346649). :bell:"
+    },
+    {
+      "id": 489350754,
+      "author": "rfcbot",
+      "created_at": "2019-05-04T18:08:09Z",
+      "updated_at": "2019-05-04T18:08:09Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/58327#issuecomment-462346649), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 2025,
+  "title": "RFC: Enable nested method calls",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "nikomatsakis",
+  "created_at": "2017-06-09T17:30:12Z",
+  "closed_at": "2017-08-26T18:22:00Z",
+  "labels": [
+    "A-borrowck",
+    "A-expressions",
+    "A-method-call",
+    "A-typesystem",
+    "Ergonomics Initiative",
+    "T-lang",
+    "final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 311989329,
+      "author": "nikomatsakis",
+      "created_at": "2017-06-29T14:45:49Z",
+      "updated_at": "2017-06-29T14:45:49Z",
+      "body": "@rfcbot fcp merge\n\nIt seems that conversation has died down. I don't believe there has been much controversy about the specific proposal here. I propose that we **merge** it. \n\nThe main questions raised were:\n\n- **Whether we would want to go farther at some point.** Specifically, @briansmith argued for [accepting more sorts of programs](https://github.com/rust-lang/rfcs/pull/2025#issuecomment-308679440). However, [there is also general agreement that doing something more limited to start is fine](https://github.com/rust-lang/rfcs/pull/2025#issuecomment-308910974). \n- **How to model this proposal using lifetimes.** Specifically, @RalfJung [described an alternative formulation](https://github.com/rust-lang/rfcs/pull/2025#issuecomment-308253818) in which the \"two-phase borrows\" consist of a \"reservation lifetime\" which is a subset of the \"full lifetime\". During the \"reservation lifetime\", there are additional restrictions (corresponding to the value being reserved, and not fully accessible), which are lifted when we transition out (and into the full lifetime, which is a superset). This is something of a variation of the `Ref2` proposal and fits more comfortably with his formal model. However, the effect for users is the same -- that is, the set of programs that the compiler would accept does not change.\n- **What to call the \"two-phase mutable borrow\" mode.** The RFC proposed `mut2`, but alternatives like `reserve` or `will_mut` were thrown out there. This is an internal detail that users will never see anyhow, so I feel comfortable deferring that to the prerogative of the code author. \n"
+    },
+    {
+      "id": 311989331,
+      "author": "rfcbot",
+      "created_at": "2017-06-29T14:45:49Z",
+      "updated_at": "2017-07-18T01:13:42Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @aturon\n* [x] @eddyb\n* [x] @nikomatsakis\n* [x] @nrc\n* [x] @pnkfelix\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/dikaiosune/rust-dashboard/blob/master/RFCBOT.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 315933597,
+      "author": "rfcbot",
+      "created_at": "2017-07-18T01:42:46Z",
+      "updated_at": "2017-07-18T01:42:46Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2025#issuecomment-311989331). :bell:"
+    },
+    {
+      "id": 318533097,
+      "author": "rfcbot",
+      "created_at": "2017-07-28T01:43:42Z",
+      "updated_at": "2017-07-28T01:43:42Z",
+      "body": "The final comment period is now complete."
+    }
+  ]
+}

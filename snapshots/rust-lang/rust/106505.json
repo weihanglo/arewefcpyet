@@ -1,0 +1,68 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 106505,
+  "title": "Properly allow macro expanded `format_args` invocations to uses captures",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "Noratrieb",
+  "created_at": "2023-01-05T19:29:58Z",
+  "closed_at": "2023-03-14T17:41:01Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors"
+  ],
+  "comments": [
+    {
+      "id": 1402511930,
+      "author": "scottmcm",
+      "created_at": "2023-01-24T19:52:17Z",
+      "updated_at": "2023-01-24T20:03:49Z",
+      "body": "We discussed this in the lang team meeting today. Broadly we thought that proc macros being able to emit tokens that use captures makes logical sense.  Basically, a proc macro *emitting* something as a whole that one could write directly, as in https://github.com/rust-lang/rust/pull/106505/files#diff-868206cf54a88d81468a76d45e639cea40c537f2031d19f06c114e3cb329a426R44, seems entirely fine, though mixing things like `format!(concat!(…))` might still be best to reject.\n\nSo I'll start a\n\n@rfcbot fcp merge\n\nbut we had some requests to confirm, so..."
+    },
+    {
+      "id": 1402511990,
+      "author": "rfcbot",
+      "created_at": "2023-01-24T19:52:18Z",
+      "updated_at": "2023-03-02T06:34:43Z",
+      "body": "Team member @scottmcm has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @pnkfelix\n* [x] @scottmcm\n* [x] @tmandry\n\nConcerns:\n\n* ~~please-link-tests~~ resolved by https://github.com/rust-lang/rust/pull/106505#issuecomment-1416417520\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1402543049,
+      "author": "scottmcm",
+      "created_at": "2023-01-24T20:02:19Z",
+      "updated_at": "2023-01-24T20:02:19Z",
+      "body": "@rfcbot concern please-link-tests\n\nWe did discuss a bunch of situations in the meeting where we'd like to get them listed out to affirmatively confirm those cases.  It sounds like a bunch of them already work as expected, but we'd like to have tests (or pointers to existing tests) for things like how hygiene works in macro-generated format strings with captures, which things don't work, how it relates to when things are expanded, etc.  (Like is `format!(macro_be!())` different from `format!(p_macro!())`?)"
+    },
+    {
+      "id": 1416417520,
+      "author": "scottmcm",
+      "created_at": "2023-02-03T21:23:36Z",
+      "updated_at": "2023-02-03T21:23:36Z",
+      "body": "Thanks, @Nilstrieb !  That's very helpful\n@rfcbot resolve please-link-tests\n\nThe only other thing that comes to mind is something like this\n```\nmacro_rules! format_mbe {\n    ($tt:tt) => {\n        {\n            let a = 123;\n            format!($tt)\n        }\n    };\n}\n\nfn main() {\n    let a = 0;\n    assert_eq!(format_mbe!(\"{a}\"), \"0\");\n}\n```\nbut if that's not actually different because of how resolution works, then feel free to omit it."
+    },
+    {
+      "id": 1448756934,
+      "author": "nikomatsakis",
+      "created_at": "2023-02-28T19:41:25Z",
+      "updated_at": "2023-02-28T19:41:25Z",
+      "body": "@rfcbot fcp reviewed"
+    },
+    {
+      "id": 1448757051,
+      "author": "rfcbot",
+      "created_at": "2023-02-28T19:41:31Z",
+      "updated_at": "2023-02-28T19:41:31Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/106505#issuecomment-1402511990). :bell:"
+    },
+    {
+      "id": 1464334656,
+      "author": "rfcbot",
+      "created_at": "2023-03-10T19:52:12Z",
+      "updated_at": "2023-03-10T19:52:12Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/106505#issuecomment-1402511990), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

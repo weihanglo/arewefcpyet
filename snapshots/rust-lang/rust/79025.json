@@ -1,0 +1,48 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 79025,
+  "title": "Tracking Issue for {BTreeMap,BTreeSet}::retain",
+  "kind": "issue",
+  "state": "closed",
+  "author": "mbrubeck",
+  "created_at": "2020-11-13T18:16:43Z",
+  "closed_at": "2021-04-13T14:03:30Z",
+  "labels": [
+    "A-btree",
+    "C-tracking-issue",
+    "I-libs-radar",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 811405658,
+      "author": "joshtriplett",
+      "created_at": "2021-03-31T19:57:40Z",
+      "updated_at": "2021-03-31T19:57:40Z",
+      "body": "We discussed this in today's @rust-lang/libs meeting. We'd like to see a comment added documenting the performance characteristics of this (as well as a corresponding update to `drain_filter`), and suggesting that this might not be what you want if you're removing a substantial number of elements.\n\nBeyond that documentation, though, we'd be happy to see this stable.\n\n@rfcbot merge"
+    },
+    {
+      "id": 811405669,
+      "author": "rfcbot",
+      "created_at": "2021-03-31T19:57:41Z",
+      "updated_at": "2021-04-01T12:12:57Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [x] @m-ou-se\n* [ ] @sfackler\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 811460035,
+      "author": "rfcbot",
+      "created_at": "2021-03-31T20:57:01Z",
+      "updated_at": "2021-03-31T20:57:01Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/79025#issuecomment-811405669). :bell:"
+    },
+    {
+      "id": 817201302,
+      "author": "rfcbot",
+      "created_at": "2021-04-10T20:58:27Z",
+      "updated_at": "2021-04-10T20:58:27Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/79025#issuecomment-811405669), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

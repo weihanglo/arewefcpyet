@@ -1,0 +1,38 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 11761,
+  "title": "chore(ci): Enforce cargo-deny in CI",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "epage",
+  "created_at": "2023-02-24T01:35:41Z",
+  "closed_at": "2023-03-02T22:40:44Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-cargo",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1452158856,
+      "author": "weihanglo",
+      "created_at": "2023-03-02T16:27:53Z",
+      "updated_at": "2023-03-02T16:44:25Z",
+      "body": "@rfcbot fcp merge\n\nJust want to check there is no objection to the integration of `cargo-deny`. The tool does quite a few things:\n\n* Checks licenses of every direct/transitive dependencies.\n* Additional rules for [banning dependencies](https://embarkstudios.github.io/cargo-deny/checks/bans/cfg.html)\n* Checks dependencies against [Rust Security Advisory Database](https://rustsec.org/advisories/).\n* Checks if the source of a dependency is permitted.\n\nAs this is a separate GitHub Actions workflow, **it shouldn't block bors from merging pull requests**. It's just the very first step of experimenting tools from the ecosystem. "
+    },
+    {
+      "id": 1452158877,
+      "author": "rfcbot",
+      "created_at": "2023-03-02T16:27:54Z",
+      "updated_at": "2023-03-02T18:38:06Z",
+      "body": "Team member @weihanglo has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Eh2406\n* [x] @Muscraft\n* [x] @arlosi\n* [x] @ehuss\n* [x] @epage\n* [ ] @joshtriplett\n* [x] @weihanglo\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1452254834,
+      "author": "rfcbot",
+      "created_at": "2023-03-02T17:34:49Z",
+      "updated_at": "2023-03-02T17:34:49Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/cargo/pull/11761#issuecomment-1452158877). :bell:\n\n*psst @weihanglo, I wasn't able to add the `final-comment-period` label, please do so.*"
+    }
+  ]
+}

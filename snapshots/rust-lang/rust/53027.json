@@ -1,0 +1,53 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 53027,
+  "title": "Allow to check if sync::Once is already initialized",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "matklad",
+  "created_at": "2018-08-03T12:57:09Z",
+  "closed_at": "2018-09-05T03:04:27Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 411328231,
+      "author": "Kimundi",
+      "created_at": "2018-08-08T08:25:49Z",
+      "updated_at": "2018-08-08T08:25:49Z",
+      "body": "I've also got feature requests for such functionality in the past in `lazy_static`, so it seems like a useful addition.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 411328236,
+      "author": "rfcbot",
+      "created_at": "2018-08-08T08:25:50Z",
+      "updated_at": "2018-08-09T19:54:18Z",
+      "body": "Team member @Kimundi has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @Kimundi\n* [x] @SimonSapin\n* [x] @alexcrichton\n* [x] @dtolnay\n* [x] @sfackler\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 411526353,
+      "author": "SimonSapin",
+      "created_at": "2018-08-08T19:36:48Z",
+      "updated_at": "2018-08-08T19:36:48Z",
+      "body": "@rfcbot document the race condition\n\nI think there is a potential race condition:\n\n* `is_completed` does its atomic load, and returns `false`\n* Then another thread completes initialization\n* Then the first thread acts on the boolean return value, which is now outdated.\n\nThis race is probably fine in some cases. I think it is in the use case described by https://github.com/rust-lang/rust/pull/53027#issuecomment-410719132. But still, this should be mentioned in the doc-comment to try and make callers aware of it."
+    },
+    {
+      "id": 411834019,
+      "author": "rfcbot",
+      "created_at": "2018-08-09T17:23:26Z",
+      "updated_at": "2018-08-09T17:23:26Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/53027#issuecomment-411328236). :bell:"
+    },
+    {
+      "id": 414142899,
+      "author": "rfcbot",
+      "created_at": "2018-08-19T17:33:22Z",
+      "updated_at": "2018-08-19T17:33:22Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/53027#issuecomment-411328236), is now **complete**."
+    }
+  ]
+}

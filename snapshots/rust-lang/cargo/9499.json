@@ -1,0 +1,39 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 9499,
+  "title": "Add `--depth` option for `cargo-tree` ",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "weihanglo",
+  "created_at": "2021-05-19T02:04:51Z",
+  "closed_at": "2021-05-28T16:54:12Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-cargo",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 848369353,
+      "author": "ehuss",
+      "created_at": "2021-05-26T00:27:15Z",
+      "updated_at": "2021-05-26T00:27:15Z",
+      "body": "Looks good, thanks!\n\nI'm fine with `--depth`, it is the same as npm and yarn, and seems reasonably clear to me.\n\n@rfcbot fcp merge\n\n@rust-lang/cargo This adds a new stable flag, `--depth` to `cargo tree` to limit the depth of the tree displayed. This can be helpful for pruning the output when the tree is very large.  `--depth 1` is particularly useful to show the immediate dependencies of a package.  \n"
+    },
+    {
+      "id": 848369365,
+      "author": "rfcbot",
+      "created_at": "2021-05-26T00:27:16Z",
+      "updated_at": "2021-05-26T12:38:42Z",
+      "body": "Team member @ehuss has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Eh2406\n* [x] @alexcrichton\n* [x] @ehuss\n* [x] @joshtriplett\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 848444689,
+      "author": "rfcbot",
+      "created_at": "2021-05-26T04:30:00Z",
+      "updated_at": "2021-05-26T04:30:00Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/cargo/pull/9499#issuecomment-848369365). :bell:"
+    }
+  ]
+}

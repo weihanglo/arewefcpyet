@@ -1,0 +1,64 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 112953,
+  "title": "Support interpolated block for `try` and `async`",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "compiler-errors",
+  "created_at": "2023-06-23T05:52:26Z",
+  "closed_at": "2023-07-22T22:20:55Z",
+  "labels": [
+    "A-grammar",
+    "A-parser",
+    "S-waiting-on-bors",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "needs-fcp"
+  ],
+  "comments": [
+    {
+      "id": 1610040625,
+      "author": "joshtriplett",
+      "created_at": "2023-06-27T18:44:37Z",
+      "updated_at": "2023-06-27T18:44:37Z",
+      "body": "We discussed this in today's @rust-lang/lang meeting. We were a little surprised this doesn't already work, and didn't see any reason it *shouldn't* work.\n\n@rust-lang/lang-advisors, are you aware of any reason that `unsafe $block` didn't work, historically?\n\n@rfcbot merge\n@rfcbot concern wait-for-advisors"
+    },
+    {
+      "id": 1610040657,
+      "author": "rfcbot",
+      "created_at": "2023-06-27T18:44:38Z",
+      "updated_at": "2023-07-11T18:55:04Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [ ] @pnkfelix\n* [x] @scottmcm\n* [x] @tmandry\n\nConcerns:\n\n* ~~wait-for-advisors~~ resolved by https://github.com/rust-lang/rust/pull/112953#issuecomment-1631351873\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1610055390,
+      "author": "scottmcm",
+      "created_at": "2023-06-27T18:56:53Z",
+      "updated_at": "2023-06-27T18:56:53Z",
+      "body": "Given the `if` example works, as does the same thing with `else`\n```rust\nmacro_rules! always {\n  ($block:block) => {\n    if false {} else $block\n  }\n}\n```\n\nit seems entirely reasonable to allow this to work.\n\nIt makes sense to me that `unsafe foo!()`, where the macro *expands* to a block, wouldn't work, but when the whole construct is created by the macro, it seems enough like what's allowed elsewhere.\n\n@rfcbot reviewed\n\n---\n\nFor fun, this doesn't work, but that's probably for the best, since it's not an AST block, even though it's lexically \"correct\":\n```rust\nstruct Foo {}\n\nmacro_rules! foo {\n  ($block:block) => {\n    Foo $block\n  }\n}\n\nfn main() {\n    let _x = foo!({});\n}\n```"
+    },
+    {
+      "id": 1631351873,
+      "author": "joshtriplett",
+      "created_at": "2023-07-11T18:55:01Z",
+      "updated_at": "2023-07-11T18:55:01Z",
+      "body": "@rfcbot resolve wait-for-advisors\n\nWe talked about this in today's lang meeting. We're going to treat this FCP as approving the proposed PR. We'd be happy to see a PR for `unsafe` as well, and we'll do an FCP on that PR to avoid ambiguity of what's being approved."
+    },
+    {
+      "id": 1631351992,
+      "author": "rfcbot",
+      "created_at": "2023-07-11T18:55:07Z",
+      "updated_at": "2023-07-11T18:55:07Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/112953#issuecomment-1610040657). :bell:"
+    },
+    {
+      "id": 1646119228,
+      "author": "rfcbot",
+      "created_at": "2023-07-21T18:56:41Z",
+      "updated_at": "2023-07-21T18:56:41Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/112953#issuecomment-1610040657), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

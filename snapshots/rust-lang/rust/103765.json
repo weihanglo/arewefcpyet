@@ -1,0 +1,47 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 103765,
+  "title": "Tracking Issue for `Error` in `core`",
+  "kind": "issue",
+  "state": "closed",
+  "author": "lukas-code",
+  "created_at": "2022-10-30T16:22:25Z",
+  "closed_at": "2024-06-08T04:38:30Z",
+  "labels": [
+    "B-unstable",
+    "C-tracking-issue",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 2135744596,
+      "author": "Amanieu",
+      "created_at": "2024-05-28T17:11:29Z",
+      "updated_at": "2024-05-28T17:11:29Z",
+      "body": "We discussed this in the libs-api meeting today. We're happy with the current definition of the `Error` trait now that `backtrace` is removed. Note that once this is stabilized, we will not be able to add any methods in the future that mention types outside `core`.\n\nThis FCP only stabilize the existing `Error` trait in core. It does not stabilize the generic member access API which is tracked separately in #99301.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 2135744876,
+      "author": "rfcbot",
+      "created_at": "2024-05-28T17:11:39Z",
+      "updated_at": "2024-05-29T19:13:50Z",
+      "body": "Team member @Amanieu has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [ ] @m-ou-se\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2135766456,
+      "author": "rfcbot",
+      "created_at": "2024-05-28T17:25:30Z",
+      "updated_at": "2024-05-28T17:25:30Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/103765#issuecomment-2135744876). :bell:"
+    },
+    {
+      "id": 2155244052,
+      "author": "rfcbot",
+      "created_at": "2024-06-07T17:27:34Z",
+      "updated_at": "2024-06-07T17:27:34Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/103765#issuecomment-2135744876), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

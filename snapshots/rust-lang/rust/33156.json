@@ -1,0 +1,82 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 33156,
+  "title": "permit `Drop` types in constants (tracking issue for RFC #1440)",
+  "kind": "issue",
+  "state": "closed",
+  "author": "nikomatsakis",
+  "created_at": "2016-04-22T21:01:21Z",
+  "closed_at": "2017-09-13T05:32:09Z",
+  "labels": [
+    "B-RFC-implemented",
+    "B-unstable",
+    "C-tracking-issue",
+    "T-lang",
+    "final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 283738786,
+      "author": "nikomatsakis",
+      "created_at": "2017-03-02T18:33:26Z",
+      "updated_at": "2017-03-02T18:33:26Z",
+      "body": "@rfcbot fcp merge\n\nI propose that we stabilize this feature, which allows types that implement `Drop` to appear in `static` and `const fn`. It does not (yet) permit them in `const` initializers, though there is a pending RFC https://github.com/rust-lang/rfcs/pull/1817 on that topic (which has a few complications)."
+    },
+    {
+      "id": 283738789,
+      "author": "rfcbot",
+      "created_at": "2017-03-02T18:33:26Z",
+      "updated_at": "2017-08-31T11:35:21Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [ ] @aturon\n* [ ] @eddyb\n* [x] @nikomatsakis\n* [x] @nrc\n* [x] @pnkfelix\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/dikaiosune/rust-dashboard/blob/master/RFCBOT.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 283740342,
+      "author": "eddyb",
+      "created_at": "2017-03-02T18:39:09Z",
+      "updated_at": "2017-03-02T18:39:09Z",
+      "body": "@rfcbot fcp concern We can't stabilize this until we ban temporaries that \"would drop\" (see #40036)."
+    },
+    {
+      "id": 286561311,
+      "author": "aturon",
+      "created_at": "2017-03-14T21:09:01Z",
+      "updated_at": "2017-03-14T21:09:01Z",
+      "body": "@rfcbot fcp cancel\n\nI'm cancelling FCP due to @eddy's comment, just to get it cleared out of the queue. Let's revisit when https://github.com/rust-lang/rust/issues/40036 is closed."
+    },
+    {
+      "id": 286561317,
+      "author": "rfcbot",
+      "created_at": "2017-03-14T21:09:02Z",
+      "updated_at": "2017-03-14T21:09:02Z",
+      "body": "@aturon proposal cancelled."
+    },
+    {
+      "id": 326191527,
+      "author": "eddyb",
+      "created_at": "2017-08-31T05:12:28Z",
+      "updated_at": "2017-08-31T05:12:28Z",
+      "body": "@rfcbot fcp merge\n\nI propose that we implement the amendment and stabilize this feature now that the main blocker has been resolved - see https://github.com/rust-lang/rust/issues/33156#issuecomment-325289795 also."
+    },
+    {
+      "id": 326197748,
+      "author": "rfcbot",
+      "created_at": "2017-08-31T05:58:26Z",
+      "updated_at": "2017-09-01T22:17:45Z",
+      "body": "Team member @eddyb has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @aturon\n* [x] @eddyb\n* [x] @nikomatsakis\n* [x] @nrc\n* [x] @pnkfelix\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/dikaiosune/rust-dashboard/blob/master/RFCBOT.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 326696924,
+      "author": "rfcbot",
+      "created_at": "2017-09-01T22:29:23Z",
+      "updated_at": "2017-09-01T22:29:23Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/33156#issuecomment-326197748). :bell:"
+    },
+    {
+      "id": 328677540,
+      "author": "rfcbot",
+      "created_at": "2017-09-11T22:31:20Z",
+      "updated_at": "2017-09-11T22:31:20Z",
+      "body": "The final comment period is now complete."
+    }
+  ]
+}

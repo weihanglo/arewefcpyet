@@ -1,0 +1,94 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 63063,
+  "title": "Tracking issue for RFC 2515, \"Permit impl Trait in type aliases\"",
+  "kind": "issue",
+  "state": "open",
+  "author": "Centril",
+  "created_at": "2019-07-28T06:12:00Z",
+  "closed_at": null,
+  "labels": [
+    "A-impl-trait",
+    "B-RFC-approved",
+    "B-unstable",
+    "C-tracking-issue",
+    "F-impl_trait_in_assoc_type",
+    "F-type_alias_impl_trait",
+    "S-tracking-blocked",
+    "T-lang",
+    "T-types",
+    "needs-fcp"
+  ],
+  "comments": [
+    {
+      "id": 1360043060,
+      "author": "nikomatsakis",
+      "created_at": "2022-12-20T19:15:46Z",
+      "updated_at": "2022-12-20T19:15:46Z",
+      "body": "@rfcbot fcp merge\n\nThis has been a long-time coming. Let's Do This!\n\n[Stabilization report in this comment.](https://github.com/rust-lang/rust/issues/63063#issuecomment-1354392317)"
+    },
+    {
+      "id": 1360043090,
+      "author": "rfcbot",
+      "created_at": "2022-12-20T19:15:47Z",
+      "updated_at": "2023-01-17T19:34:50Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @cramertj\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @pnkfelix\n* [ ] @scottmcm\n\nConcerns:\n\n* ~~~~ resolved by https://github.com/rust-lang/rust/issues/63063#issuecomment-1361432898\n* docs (https://github.com/rust-lang/rust/issues/63063#issuecomment-1364525286)\n* function-defining-uses (https://github.com/rust-lang/rust/issues/63063#issuecomment-1385946789)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1360053614,
+      "author": "nikomatsakis",
+      "created_at": "2022-12-20T19:26:27Z",
+      "updated_at": "2022-12-20T19:26:27Z",
+      "body": "@rfcbot fcp concern\n\nIn the lang meeting, @dtolnay identified this example. The idea is that we don't want to permit argument types in an impl to be considered a defining use:\n\nhttps://play.rust-lang.org/?version=nightly&mode=debug&edition=2021&gist=df2d095355a61791ec5a98794a5a4807\n\nCan we add a negative test ensuring this continues not to compile?\n\nThe idea here is not that this could *never* compile, but that we want to know if it does, because it would affect a pattern people use in practice.\n\nAlso, my initial inclination is that it should not compile, because: if you are outside the module of the TAIT, then the impl no longer appears to have the same signature as the trait. We eventually want the impl signatures to be visible to callers, so this would make callers give errors if using the impl signature (but not the trait). Not good."
+    },
+    {
+      "id": 1361432898,
+      "author": "nikomatsakis",
+      "created_at": "2022-12-21T14:53:28Z",
+      "updated_at": "2022-12-21T14:53:28Z",
+      "body": "@rfcbot fcp resolve"
+    },
+    {
+      "id": 1361432978,
+      "author": "rfcbot",
+      "created_at": "2022-12-21T14:53:33Z",
+      "updated_at": "2022-12-21T14:53:33Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/63063#issuecomment-1360043090). :bell:"
+    },
+    {
+      "id": 1364525286,
+      "author": "nikomatsakis",
+      "created_at": "2022-12-24T12:48:26Z",
+      "updated_at": "2022-12-24T12:48:26Z",
+      "body": "@rfcbot fcp concern docs\n\nI am not aware of any PR on this feature that updates the Rust reference, so I'm filing a concern until we have such a PR open and approved. \n\nAlso, sigh, we really need a clearer procedural checklist on points like this! I totally forgot about this requirement."
+    },
+    {
+      "id": 1385946789,
+      "author": "jackh726",
+      "created_at": "2023-01-17T19:34:47Z",
+      "updated_at": "2023-01-17T19:34:47Z",
+      "body": "@rfcbot concern function-defining-uses\n\nOne concern brought up on [zulip](https://rust-lang.zulipchat.com/#narrow/stream/213817-t-lang/topic/TAITs.20and.20lazy.20parsing/near/321333336) is that any function in the defining scope can have a defining use for an opaque type. This means that to find the hidden type of a TAIT, we must type check every function body.\n\nAs proposed on zulip, an alternative approach would be that one functions with the TAIT in the function signature can have defining uses. I think we should consider this. Probably the easiest way would be to split the feature gate and do a crater run to check for breakages. Importantly, it's a relatively simple change to make *now*, but once stabilized will be impossible."
+    },
+    {
+      "id": 1386064436,
+      "author": "nikomatsakis",
+      "created_at": "2023-01-17T21:19:32Z",
+      "updated_at": "2023-01-17T21:19:32Z",
+      "body": "@rfcbot concern function-defining-uses\n\nI don't think that rfcbot knows that @jackh726 is entitled to raise concerns. Regardless, we also agreed in the triage meeting today that we ought to file this concern.\n\nIn general, many of us were sympathetic to narrowing the feature to \"unambiguous\" defining usages and making it a hard error otherwise, to leave room for declarations or whatever other future direction we wanted (in particular, it maybe a win from the POV of teaching the feature as well).\n\n "
+    },
+    {
+      "id": 1588994092,
+      "author": "nikomatsakis",
+      "created_at": "2023-06-13T10:15:25Z",
+      "updated_at": "2023-06-13T10:15:25Z",
+      "body": "@rfcbot fcp cancel\n\nI am canceling the FCP request. This has been going on a long time and there is ongoing @rust-lang/types discussion about the underlying model -- though we are near to resolution ([zulip thread](https://rust-lang.zulipchat.com/#narrow/stream/326132-t-types.2Fmeetings/topic/2023-06-12.20TAIT.20in.20new.20solver/near/365570768))"
+    },
+    {
+      "id": 1588994133,
+      "author": "rfcbot",
+      "created_at": "2023-06-13T10:15:27Z",
+      "updated_at": "2023-06-13T10:15:27Z",
+      "body": "@nikomatsakis proposal cancelled."
+    }
+  ]
+}

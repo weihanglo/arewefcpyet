@@ -1,0 +1,50 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 149219,
+  "title": "Allow shortening lifetime in CoerceUnsized for &mut",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "theemathas",
+  "created_at": "2025-11-22T16:27:48Z",
+  "closed_at": "2026-06-17T07:01:38Z",
+  "labels": [
+    "A-coercions",
+    "F-coerce_unsized",
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "T-types",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 4226676343,
+      "author": "jackh726",
+      "created_at": "2026-04-10T20:56:15Z",
+      "updated_at": "2026-04-10T20:56:31Z",
+      "body": "Okay, discussion on Zulip hasn't raised any issues here. Going to fcp merge for types here. I'm going to ping @rust-lang/libs-api, but I think this is probably \"just okay\" to have as a types team PR. This isn't really a new \"API surface\" as much as a change to what coercions we accept.\n\n---\n\nThis impl change allows (as an example) the following to compile:\n\n```rust\n// currently compiles\nfn with_trait<'a: 'b, 'b>(x: Cell<&'a dyn Trait>) -> Cell<&'b dyn Trait> {\n    x\n}\n\n// currently errors, will compile with this PR\nfn with_trait_mut<'a: 'b, 'b>(x: Cell<&'a mut dyn Trait>) -> Cell<&'b mut dyn Trait> {\n    x\n}\n```\n\n@rfcbot merge types"
+    },
+    {
+      "id": 4226676626,
+      "author": "rust-rfcbot",
+      "created_at": "2026-04-10T20:56:19Z",
+      "updated_at": "2026-05-05T11:33:08Z",
+      "body": "Team member @jackh726 has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @BoxyUwU\n* [x] @jackh726\n* [x] @lcnr\n* [x] @oli-obk\n* [ ] @spastorino\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 4359523580,
+      "author": "rust-rfcbot",
+      "created_at": "2026-05-01T13:34:04Z",
+      "updated_at": "2026-05-01T13:34:04Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/149219#issuecomment-4226676626). :bell:"
+    },
+    {
+      "id": 4421199406,
+      "author": "rust-rfcbot",
+      "created_at": "2026-05-11T13:35:14Z",
+      "updated_at": "2026-05-11T13:35:14Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/149219#issuecomment-4226676626), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

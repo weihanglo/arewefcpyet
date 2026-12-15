@@ -1,0 +1,58 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 41619,
+  "title": "Tracking issue for RFC 1868: A portability lint",
+  "kind": "issue",
+  "state": "open",
+  "author": "aturon",
+  "created_at": "2017-04-29T03:20:09Z",
+  "closed_at": null,
+  "labels": [
+    "A-lints",
+    "B-RFC-approved",
+    "C-tracking-issue",
+    "E-help-wanted",
+    "I-libs-radar",
+    "S-tracking-unimplemented",
+    "T-lang",
+    "disposition-close",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1548112912,
+      "author": "joshtriplett",
+      "created_at": "2023-05-15T15:47:44Z",
+      "updated_at": "2023-05-15T15:47:44Z",
+      "body": "It seems like the current consensus among @rust-lang/lang is that this isn't the approach we want to go after all, and we'd like something *type-based* rather than *lint-based*. For instance, something based on the various \"capabilities\" proposals for global impls of a `Trait`, together with `where` clauses.\n\n@rfcbot close"
+    },
+    {
+      "id": 1548112936,
+      "author": "rfcbot",
+      "created_at": "2023-05-15T15:47:46Z",
+      "updated_at": "2023-06-13T18:38:00Z",
+      "body": "Team member @joshtriplett has proposed to close this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @pnkfelix\n* [x] @scottmcm\n* [ ] @tmandry\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1550157611,
+      "author": "nikomatsakis",
+      "created_at": "2023-05-16T18:24:57Z",
+      "updated_at": "2023-05-16T18:24:57Z",
+      "body": "@rfcbot reviewed -- I agree with the where-clause based approach"
+    },
+    {
+      "id": 1589838667,
+      "author": "rfcbot",
+      "created_at": "2023-06-13T18:38:27Z",
+      "updated_at": "2023-06-13T18:38:27Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/41619#issuecomment-1548112936). :bell:"
+    },
+    {
+      "id": 1604703438,
+      "author": "rfcbot",
+      "created_at": "2023-06-23T18:43:18Z",
+      "updated_at": "2023-06-23T18:43:18Z",
+      "body": "The final comment period, with a disposition to **close**, as per the [review above](https://github.com/rust-lang/rust/issues/41619#issuecomment-1548112936), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

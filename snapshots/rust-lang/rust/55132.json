@@ -1,0 +1,49 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 55132,
+  "title": "Tracking issue for thread::Builder::spawn_unchecked",
+  "kind": "issue",
+  "state": "closed",
+  "author": "oliver-giersch",
+  "created_at": "2018-10-16T20:39:34Z",
+  "closed_at": "2024-08-16T22:44:31Z",
+  "labels": [
+    "A-concurrency",
+    "B-unstable",
+    "C-tracking-issue",
+    "I-libs-radar",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 2040698206,
+      "author": "dtolnay",
+      "created_at": "2024-04-05T22:14:53Z",
+      "updated_at": "2024-04-05T22:14:53Z",
+      "body": "@rust-lang/libs-api:\n@rfcbot fcp merge\n\nhttps://doc.rust-lang.org/nightly/std/thread/struct.Builder.html#method.spawn_unchecked\n\nExample of correct usage, adapted from https://github.com/asajeffrey/thread-init:\n\n```rust\nuse std::cell::RefCell;\nuse std::io;\nuse std::sync::mpsc::{self, Sender};\nuse std::thread::{self, JoinHandle};\n\n// Allows initialization of a thread using borrowed data.\nfn spawn_init<F, G, T>(f: F) -> io::Result<JoinHandle<T>>\nwhere\n    F: FnOnce() -> G + Send,\n    G: FnOnce() -> T + 'static,\n    T: Send + 'static,\n{\n    let (sender, receiver) = mpsc::channel();\n\n    let fg = move || {\n        struct Guard(Sender<()>);\n\n        impl Drop for Guard {\n            fn drop(&mut self) {\n                self.0.send(()).unwrap();\n            }\n        }\n\n        let guard = Guard(sender);\n        let g = f();\n        drop(guard);\n        g()\n    };\n\n    let thread_builder = thread::Builder::new();\n    let join_handle = unsafe { thread_builder.spawn_unchecked(fg) }?;\n    receiver.recv().unwrap();\n    Ok(join_handle)\n}\n\nfn main() {\n    thread_local! {\n        static LOCAL_STATE: RefCell<Vec<u8>> = panic!();\n    }\n\n    let mut shared_state = b\"...\".to_vec();\n    let thread = spawn_init(|| {\n        // access shared state\n        LOCAL_STATE.set(shared_state.clone());\n        || {\n            // access only local state\n            LOCAL_STATE.with(|state| println!(\"{:?}\", state));\n        }\n    })\n    .unwrap();\n\n    // shared state is no longer being accessed by the other thread\n    shared_state.clear();\n\n    thread.join().unwrap();\n}\n```\n\nAlternatives:\n\n```rust\nlet join_handle = thread_builder.spawn(unsafe {\n    mem::transmute::<\n        Box<dyn FnOnce() -> T + Send>,\n        Box<dyn FnOnce() -> T + Send + 'static>,\n    >(Box::new(fg))\n})?;\n```"
+    },
+    {
+      "id": 2040698234,
+      "author": "rfcbot",
+      "created_at": "2024-04-05T22:14:56Z",
+      "updated_at": "2024-08-06T16:29:31Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [ ] @m-ou-se\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2271693128,
+      "author": "rfcbot",
+      "created_at": "2024-08-06T16:31:33Z",
+      "updated_at": "2024-08-06T16:31:33Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/55132#issuecomment-2040698234). :bell:"
+    },
+    {
+      "id": 2293818516,
+      "author": "rfcbot",
+      "created_at": "2024-08-16T16:37:02Z",
+      "updated_at": "2024-08-16T16:37:02Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/55132#issuecomment-2040698234), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

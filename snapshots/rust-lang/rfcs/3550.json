@@ -1,0 +1,70 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 3550,
+  "title": "RFC: New range types for Edition 2024",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "pitaj",
+  "created_at": "2023-12-28T05:10:59Z",
+  "closed_at": "2024-05-20T07:51:19Z",
+  "labels": [
+    "A-edition-2024",
+    "I-types-nominated",
+    "T-lang",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 1908544583,
+      "author": "joshtriplett",
+      "created_at": "2024-01-24T16:55:52Z",
+      "updated_at": "2024-01-24T16:55:52Z",
+      "body": "We discussed this in today's @rust-lang/lang meeting. We're in favor of the lang side of this, as long as @rust-lang/libs-api is in favor of the libs-api side. The lang portion of this is whether we're willing to desugar range syntax differently; we consider it a libs-api matter to decide what iterator types to use for `IntoIter` and similar.\n\n@rfcbot merge"
+    },
+    {
+      "id": 1908544755,
+      "author": "rfcbot",
+      "created_at": "2024-01-24T16:55:58Z",
+      "updated_at": "2024-04-30T13:31:45Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [ ] @m-ou-se\n* [ ] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n* [x] @tmandry\n\nConcerns:\n\n* ~~No clean migration path.~~ resolved by https://github.com/rust-lang/rfcs/pull/3550#issuecomment-2085345290\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1912624878,
+      "author": "scottmcm",
+      "created_at": "2024-01-26T20:06:11Z",
+      "updated_at": "2024-01-26T20:10:28Z",
+      "body": "I'm a [big fan](https://rust-lang.zulipchat.com/#narrow/stream/219381-t-libs/topic/ridiculousfish.20Range.20feedback/near/211055146) of having a `..=` that people can actually use in data structures without it costing 50% more space than it needs to.\n\nI'm not necessarily convinced that the legacy split is better than using the existing ones as the iterator types, nor that replicating a bunch of things from `Iterator` to these new types is a good idea.  (Especially the combination feels odd to me -- we're making new types for the iterators because the old ones have extra methods, but then we're adding extra methods to the new non-iterators anyway?  And I don't want to end in a conversation about adding makes-an-iterator `map` to `Vec`, say, even though that might sometimes be handy.)\n\nBut as was discussed in the lang meeting I'm happy to say I have no *lang* concerns here -- moving the desugaring to a different type in the new edition sounds totally fine -- and for libs-api to make the decisions about exactly what the types are, where they live, what methods they have, and how the transition will go.  (Of course, compiler folks should comment about transition practicality too.)\n\n@rfcbot reviewed\n\n--\n\nI don't think integer-literal style would be good here, because ranges are commonly passed to generics.  And like passing `0` to `impl Into<u16>` doesn't compile, I wouldn't want passing `0..2` to something taking `impl RangeBounds<usize>` to need turbofishing (or other disambiguation)."
+    },
+    {
+      "id": 1919054372,
+      "author": "m-ou-se",
+      "created_at": "2024-01-31T12:56:50Z",
+      "updated_at": "2024-01-31T12:56:50Z",
+      "body": "I'm afraid that automatic edition migration will not result in an acceptable outcome.\n\nThe RFC gives this example for what the automatic edition migration will do:\n\n```rust\n// Before\npub fn takes_range(range: std::ops::Range<usize>) { ... }\ntakes_range(0..5);\n// After\npub fn takes_range(range: std::range::legacy::Range<usize>) { ... }\ntakes_range((0..5).to_legacy());\n```\n\nI'm not fully convinced this acceptible.\n\nThe same code newly written in the new edition would look different:\n\n```rust\npub fn takes_range(range: std::range::Range<usize>) { ... }\ntakes_range(0..5);\n```\n\nBut automatic edition migration cannot give that result, simply because it isn't backwards compatible, and because the function definition and function call might be in different crates.\n\nSo we end up in a world where library authors have to manually make their public API compatible with both the old and new edition, which very much goes against the idea of editions being a package/crate local decision.\n\nBasically, the edition change only works effortlessly if all libraries that take ranges in their API will update their API before the new edition. This is very unlike other edition changes.\n\nIf this is the only way forward with the range types, this might be an acceptable outcome of the trade-off, but I think we can only go forward if we know how big the impact will be on the ecosystem. Do we know how many libraries have ranges in their public API? And how many would not need any changes?\n\nEven if libraries do upgrade to accept both the old and new range types, running `cargo fix --edition` would still result in `.to_legacy()` calls being inserted if the dependency is updated later. Afterwards, nothing would automatically remove `to_legacy()` because it'd work with both the new and old types, resulting in unnecessary clutter.\n\nMost importantly, I would like to avoid a world where library maintainers will have to deal with bug reports or feature requests like \"please support 2024 ranges\" or \"please support legacy ranges\". In the past, edition changes that resulted in extra work for some library maintainers were not received well, and I don't think we should repeat that mistake on even larger scale.\n\n@rfcbot concern No clean migration path."
+    },
+    {
+      "id": 2085345290,
+      "author": "m-ou-se",
+      "created_at": "2024-04-30T13:31:42Z",
+      "updated_at": "2024-04-30T13:31:42Z",
+      "body": "@rfcbot resolve No clean migration path."
+    },
+    {
+      "id": 2085345469,
+      "author": "rfcbot",
+      "created_at": "2024-04-30T13:31:48Z",
+      "updated_at": "2024-04-30T13:31:48Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3550#issuecomment-1908544755). :bell:"
+    },
+    {
+      "id": 2104627022,
+      "author": "rfcbot",
+      "created_at": "2024-05-10T13:37:41Z",
+      "updated_at": "2024-05-10T13:37:41Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3550#issuecomment-1908544755), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

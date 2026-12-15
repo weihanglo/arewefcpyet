@@ -1,0 +1,48 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 42640,
+  "title": "tracking issue for default binding modes in match (RFC 2005, match_default_bindings)",
+  "kind": "issue",
+  "state": "closed",
+  "author": "nikomatsakis",
+  "created_at": "2017-06-13T20:25:37Z",
+  "closed_at": "2019-01-17T20:27:17Z",
+  "labels": [
+    "B-RFC-approved",
+    "C-tracking-issue",
+    "E-mentor",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 367869844,
+      "author": "nikomatsakis",
+      "created_at": "2018-02-23T00:30:02Z",
+      "updated_at": "2018-02-23T00:48:54Z",
+      "body": "@rfcbot fcp merge\n\nI propose that we **stabilize** this feature as currently implemented, though with one pending change. Here is a summary.\n\n### Tests that document current semantics\n\nThe tests for this feature can be found in the following directories:\n\n- [run-pass/rfc-2005-default-binding-mode](https://github.com/rust-lang/rust/tree/b1f8e6fb06d7362eeb2065347a7db94e76b1cb2f/src/test/run-pass/rfc-2005-default-binding-mode)\n- [ui/rfc-2005-default-binding-mode](https://github.com/rust-lang/rust/tree/b1f8e6fb06d7362eeb2065347a7db94e76b1cb2f/src/test/ui/rfc-2005-default-binding-mode)\n\n### Changed from the RFC\n\nThe one change from the RFC was to \"reset\" the binding mode to \"by value\" whenever you encounter an explicit `&` or `&mut` pattern. This is to resolve the confusion described in https://github.com/rust-lang/rust/issues/46688. [The PR has not yet landed, but it is open.](https://github.com/rust-lang/rust/pull/48448)\n\n### Questions encountered\n\nWe encountered two curious cases:\n\n**Constants.** The first was how to treat constants (https://github.com/rust-lang/rust/issues/44849): what should the semantics be when matching a constant of reference type? The current solution (also what is described in the RFC, I believe) is to be conservative: such a pattern does not attempt to insert \"auto-derefs\" (or \"auto-ref-patterns\", as you prefer). This does imply that [the following does not compile](https://play.rust-lang.org/?gist=debdeb8b942d1b1f960588abf8885340&version=nightly):\n\n```\n#![feature(match_default_bindings)]\n\nfn main() {\n    let x = \"123\";\n    match &x {\n        \"123\" => println!(\"Yes!\"),\n        _ => println!(\"No!\"),\n    }\n}\n```\n\nNote that `&\"123\"` will work. This doesn't seem that important, though, and **moreover it would be backwards compatible to fix it in some way (since it is now an error)**.\n\n**Coercions.** The other problem was the interaction with coercions (#44848). Re-reading [this comment I wrote](https://github.com/rust-lang/rust/pull/44614#issuecomment-331542696), and @arielb1's replies, it seems like the current rule -- using the presence of a syntactic `ref` as a marker for when to disable coercion -- suffices. And anyway the worst that could happen is that we get less than ideal errors, basically. "
+    },
+    {
+      "id": 367869849,
+      "author": "rfcbot",
+      "created_at": "2018-02-23T00:30:03Z",
+      "updated_at": "2018-05-03T11:21:45Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [x] @nikomatsakis\n* [x] @nrc\n* [x] @pnkfelix\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 368132976,
+      "author": "rfcbot",
+      "created_at": "2018-02-23T20:43:11Z",
+      "updated_at": "2018-02-23T20:43:11Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/42640#issuecomment-367869849). :bell:"
+    },
+    {
+      "id": 370558416,
+      "author": "rfcbot",
+      "created_at": "2018-03-05T20:44:34Z",
+      "updated_at": "2018-03-05T20:44:34Z",
+      "body": "The final comment period is now complete."
+    }
+  ]
+}

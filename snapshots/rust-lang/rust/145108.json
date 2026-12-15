@@ -1,0 +1,86 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 145108,
+  "title": "Resolver: Batched Import Resolution",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "LorrensP-2158466",
+  "created_at": "2025-08-08T15:54:37Z",
+  "closed_at": "2026-06-08T01:09:27Z",
+  "labels": [
+    "I-lang-radar",
+    "S-waiting-on-bors",
+    "T-compiler",
+    "T-lang",
+    "T-rust-analyzer",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "relnotes",
+    "waived-reference-pr"
+  ],
+  "comments": [
+    {
+      "id": 4207942711,
+      "author": "traviscross",
+      "created_at": "2026-04-08T16:50:27Z",
+      "updated_at": "2026-04-08T16:51:12Z",
+      "body": "This makes sense to me.  It'd be good to press forward on cleaning up this sort of thing, and I appreciate @LorrensP-2158466 and @petrochenkov for their efforts on this and other ongoing work in this direction (e.g., https://github.com/rust-lang/rust/pull/149195).\n\n@rfcbot fcp merge lang\n"
+    },
+    {
+      "id": 4207942980,
+      "author": "rust-rfcbot",
+      "created_at": "2026-04-08T16:50:30Z",
+      "updated_at": "2026-05-06T20:50:20Z",
+      "body": "Team member @traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [ ] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nConcerns:\n\n* ~~hack-needs-warning~~ resolved by https://github.com/rust-lang/rust/pull/145108#issuecomment-4392044389\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 4390590866,
+      "author": "tmandry",
+      "created_at": "2026-05-06T17:47:54Z",
+      "updated_at": "2026-05-06T17:47:54Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 4390592336,
+      "author": "rust-rfcbot",
+      "created_at": "2026-05-06T17:48:07Z",
+      "updated_at": "2026-05-06T17:48:07Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/145108#issuecomment-4207942980). :bell:"
+    },
+    {
+      "id": 4390685536,
+      "author": "joshtriplett",
+      "created_at": "2026-05-06T18:02:32Z",
+      "updated_at": "2026-05-06T18:02:32Z",
+      "body": "We should emit an FCW if we hit the rust_embed hack, so that users know what's going on, and in the hopes that we can remove this hack later.\n\n@rfcbot concern hack-needs-warning\n\n(We should probably document a general policy somewhere that any such crate-specific hack always needs an FCW. But that general policy isn't a blocker on this specific issue.)"
+    },
+    {
+      "id": 4390832207,
+      "author": "petrochenkov",
+      "created_at": "2026-05-06T18:25:41Z",
+      "updated_at": "2026-05-06T18:25:41Z",
+      "body": "> We should emit an FCW if we hit the rust_embed hack, so that users know what's going on, and in the hopes that we can remove this hack later.\n> \n> @rfcbot concern hack-needs-warning\n> \n> (We should probably document a general policy somewhere that any such crate-specific hack always needs an FCW. But that general policy isn't a blocker on this specific issue.)\n\n@joshtriplett \nrustc_embed hack is post-processing that is applied in a specific case after reporting the `ambiguous_import_visibilities` deprecation lint (https://github.com/rust-lang/rust/issues/153961).\nUsers of the affected outdated versions of rust_embed will know about it when the lint is switched to `report_in_deps: true`.\nRight now the lint is `report_in_deps: false`, because it was only recently implemented."
+    },
+    {
+      "id": 4392044389,
+      "author": "joshtriplett",
+      "created_at": "2026-05-06T20:50:13Z",
+      "updated_at": "2026-05-06T20:50:13Z",
+      "body": "Got it; if there's already a warning that happens before the hack, that's fine.\n\n@rfcbot resolved hack-needs-warning"
+    },
+    {
+      "id": 4392045373,
+      "author": "rust-rfcbot",
+      "created_at": "2026-05-06T20:50:22Z",
+      "updated_at": "2026-05-06T20:50:22Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/145108#issuecomment-4207942980). :bell:"
+    },
+    {
+      "id": 4468080866,
+      "author": "rust-rfcbot",
+      "created_at": "2026-05-16T20:51:08Z",
+      "updated_at": "2026-05-16T20:51:08Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/145108#issuecomment-4207942980), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

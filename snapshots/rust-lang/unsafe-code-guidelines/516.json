@@ -1,0 +1,32 @@
+{
+  "repo": "rust-lang/unsafe-code-guidelines",
+  "number": 516,
+  "title": "What are the validity requirements of wide pointers/references with `dyn Trait` tail?",
+  "kind": "issue",
+  "state": "open",
+  "author": "RalfJung",
+  "created_at": "2024-07-16T17:31:43Z",
+  "closed_at": null,
+  "labels": [
+    "I-opsem-nominated",
+    "T-opsem",
+    "disposition-merge",
+    "proposed-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 6987529803,
+      "author": "RalfJung",
+      "created_at": "2026-11-18T18:19:50Z",
+      "updated_at": "2026-11-18T18:20:29Z",
+      "body": "@rust-lang/opsem what are the vibes of the team regarding validity of metadata for references and raw pointers to `dyn Trait` (and more generally, types with `dyn Trait` tail)? The two extreme choices are \"must point to the right trait\" (this is what Miri currently checks) and \"can be any raw pointer\". We could also make different choices for references vs raw pointers (which we in fact do for slices).\n\nHonestly my first inclination is to just go with what Miri already does. And given the lack of replies here I'll assume people generally don't have strong opinions, so let me just propose that officially: References and raw pointers to types with `dyn Trait` tail shall have a validity invariant that requires their vtable pointer to point to an actual vtable of `Trait`.\nThe main advantage of this is that it makes the validity invariant equal to the safety invariant (for just the metadata part); people easily get confused when they differ. (OTOH they differ for important types like `&` and `fn`, so one could also say we should take every opportunity to teach people about this.) The main downside of this is that it does not allow zero-initializing `*const dyn Trait` values. The good news is that if someone shows up with a convincing usecase for this we can consider weakening the invariant. So far nobody complained about Miri making such code UB.\n@rfcbot fcp merge opsem"
+    },
+    {
+      "id": 6987532384,
+      "author": "rust-rfcbot",
+      "created_at": "2026-11-18T18:19:56Z",
+      "updated_at": "2026-11-18T18:19:58Z",
+      "body": "@RalfJung has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @CAD97\n* [x] @RalfJung\n* [ ] @digama0\n* [ ] @joshlf\n* [ ] @saethlin\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 2492,
+  "title": "RFC: Existential types with external definition",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "Ericson2314",
+  "created_at": "2018-07-02T12:31:29Z",
+  "closed_at": "2019-09-30T23:16:22Z",
+  "labels": [
+    "A-impl-trait",
+    "A-syntax",
+    "A-traits",
+    "A-typesystem",
+    "T-lang",
+    "finished-final-comment-period",
+    "postponed"
+  ],
+  "comments": [
+    {
+      "id": 486996239,
+      "author": "nikomatsakis",
+      "created_at": "2019-04-26T09:38:59Z",
+      "updated_at": "2019-04-26T09:38:59Z",
+      "body": "We discussed this in [the @rust-lang/lang meeting yesterday](https://paper.dropbox.com/doc/T-Lang-Meeting-2019.04.25--Ab9bmcJ0gGhY6d1ezWQqLz2sAg-sy3LYoQJVG7Y6PofdX0Jt). While we agree that there is a need to \"do better\" when it comes to the problem being addressed here, and we are interested in this direction as a possible solution, we felt that the time is not yet ripe. Therefore, I am going to move to **postpone** this RFC to be addressed at a later point.\n\nLet me elaborate:\n\n- First, this doesn't really fit the general roadmap theme of \"finishing up important, in-progress items\" -- this is rather a piece of \"new design\".\n- Second, it's a big job with a lot of implementation complexity. It's essentially a kind of generic module. It seems to be significantly \"out ahead\" of where the compiler is -- at the moment, we're trying to improve the compiler implementation to the point where it **catches up** to the RFCs we have (think GATs, `impl Trait`, specialization) and not to keep pushing the frontier **out**.\n- Finally, it's a big piece of design, and we'd like to take those on in a \"committed way\", only when we have all the pieces lined up -- the people to do the design work, yes, but also the implementation, documentation, and support work. I guess this is sort of the two last points rephrased =)\n\nI do want to thank you @Ericson2314 for the work you put into this RFC. I feel pretty confident we'll be revisiting this topic at some point later and that this RFC will provide a useful starting point for that conversation.\n\n@rfcbot fcp postpone"
+    },
+    {
+      "id": 486996245,
+      "author": "rfcbot",
+      "created_at": "2019-04-26T09:39:00Z",
+      "updated_at": "2019-09-20T23:14:14Z",
+      "body": "Team member @nikomatsakis has proposed to postpone this. The next step is review by the rest of the tagged team members:\n\n* [x] @Centril\n* [ ] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 533740907,
+      "author": "rfcbot",
+      "created_at": "2019-09-20T23:15:05Z",
+      "updated_at": "2019-09-20T23:15:05Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/2492#issuecomment-486996245). :bell:"
+    },
+    {
+      "id": 536790612,
+      "author": "rfcbot",
+      "created_at": "2019-09-30T23:16:21Z",
+      "updated_at": "2019-09-30T23:16:21Z",
+      "body": "The final comment period, with a disposition to **postpone**, as per the [review above](https://github.com/rust-lang/rfcs/pull/2492#issuecomment-486996245), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC is now postponed."
+    }
+  ]
+}

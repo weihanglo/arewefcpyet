@@ -1,0 +1,86 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 72016,
+  "title": "Tracking Issue for inline assembly (`asm!`)",
+  "kind": "issue",
+  "state": "closed",
+  "author": "Amanieu",
+  "created_at": "2020-05-08T14:17:38Z",
+  "closed_at": "2022-01-26T15:51:20Z",
+  "labels": [
+    "A-inline-assembly",
+    "B-unstable",
+    "C-tracking-issue",
+    "F-asm",
+    "T-compiler",
+    "T-lang",
+    "WG-embedded",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 964420005,
+      "author": "joshtriplett",
+      "created_at": "2021-11-09T18:28:38Z",
+      "updated_at": "2021-11-09T18:28:38Z",
+      "body": "Thanks for the stabilization report, @Amanieu!\n\nhttps://github.com/rust-lang/rust/issues/72016#issuecomment-964186287\n\nShall we stabilize this subset of inline assembly?\n\n@rfcbot merge"
+    },
+    {
+      "id": 964420017,
+      "author": "rfcbot",
+      "created_at": "2021-11-09T18:28:39Z",
+      "updated_at": "2021-11-09T19:10:29Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Aaron1011\n* [ ] @Amanieu\n* [ ] @BurntSushi\n* [ ] @cramertj\n* [ ] @davidtwco\n* [ ] @dtolnay\n* [ ] @eddyb\n* [ ] @estebank\n* [x] @joshtriplett\n* [ ] @lcnr\n* [ ] @m-ou-se\n* [ ] @matthewjasper\n* [ ] @michaelwoerister\n* [ ] @nagisa\n* [ ] @nikomatsakis\n* [ ] @oli-obk\n* [ ] @petrochenkov\n* [ ] @pnkfelix\n* [ ] @scottmcm\n* [ ] @wesleywiser\n* [ ] @yaahc\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 964420626,
+      "author": "joshtriplett",
+      "created_at": "2021-11-09T18:29:24Z",
+      "updated_at": "2021-11-09T18:32:02Z",
+      "body": "I don't think this needs a three-team PFCP.\n\nDropping T-libs-api because we've already talked about where in the standard library to expose this (and we're still debating whether it should be in the prelude but that's not a blocker).\n\n@rfcbot cancel"
+    },
+    {
+      "id": 964420638,
+      "author": "rfcbot",
+      "created_at": "2021-11-09T18:29:26Z",
+      "updated_at": "2021-11-09T18:29:26Z",
+      "body": "@joshtriplett proposal cancelled."
+    },
+    {
+      "id": 964421466,
+      "author": "joshtriplett",
+      "created_at": "2021-11-09T18:30:36Z",
+      "updated_at": "2021-11-09T18:30:36Z",
+      "body": "Shall we stabilize this subset of inline assembly?\n\n@rfcbot merge"
+    },
+    {
+      "id": 964421481,
+      "author": "rfcbot",
+      "created_at": "2021-11-09T18:30:37Z",
+      "updated_at": "2021-11-19T16:43:16Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Aaron1011\n* [x] @cramertj\n* [x] @davidtwco\n* [x] @eddyb\n* [x] @estebank\n* [x] @joshtriplett\n* [x] @lcnr\n* [x] @matthewjasper\n* [ ] @michaelwoerister\n* [x] @nagisa\n* [ ] @nikomatsakis\n* [x] @oli-obk\n* [x] @petrochenkov\n* [x] @pnkfelix\n* [x] @scottmcm\n* [x] @wesleywiser\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 966984354,
+      "author": "nagisa",
+      "created_at": "2021-11-12T10:16:32Z",
+      "updated_at": "2021-11-12T10:17:44Z",
+      "body": "> Found a crash with the asm macro #90815\n\nThank you for the report. From what I can tell this likely won't be a blocking concern for the stabilization of `asm!`.\n\n---\n\n> I think we want a lint that warns if it detects MASM-style integer literals (0fh, 0b, etc) are used in inline assembly, since this conflicts with local labels (0b, 1b, etc) and is only supported by LLVM (not GCC). These are currently parsed as literal only because LLVM currently enables MASM literal parsing unconditionally if Intel flavour is used.\n\nMy understanding is that these MASM-style literals are pretty much a part of the intel assembly syntax (at least as seen in many of the snippets across various Intel documentation) and that we probably would want to look into implementing support for these literals in GCC to obtain a full-featured support for inline assembly with a gcc-based backend.\n\n---\n\n@rfcbot reviewed\n\nThe stabilization request/report is now hidden by github and takes multiple clicks to get to. @Amanieu could you move the stabilization report to the initial post on this issue, or at least add a prominent link to the comment containing the report?"
+    },
+    {
+      "id": 974231512,
+      "author": "rfcbot",
+      "created_at": "2021-11-19T16:43:59Z",
+      "updated_at": "2021-11-19T16:43:59Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/72016#issuecomment-964421481). :bell:"
+    },
+    {
+      "id": 981814343,
+      "author": "rfcbot",
+      "created_at": "2021-11-29T16:45:07Z",
+      "updated_at": "2021-11-29T16:45:07Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/72016#issuecomment-964421481), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

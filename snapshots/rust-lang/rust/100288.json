@@ -1,0 +1,48 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 100288,
+  "title": "Make typeck aware of uninhabited types",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "camsteffen",
+  "created_at": "2022-08-08T20:48:56Z",
+  "closed_at": "2023-03-09T22:24:19Z",
+  "labels": [
+    "A-testsuite",
+    "S-waiting-on-author",
+    "T-types",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "perf-regression"
+  ],
+  "comments": [
+    {
+      "id": 1226876705,
+      "author": "oli-obk",
+      "created_at": "2022-08-25T07:22:50Z",
+      "updated_at": "2022-08-25T07:22:50Z",
+      "body": "This PR adds new UB detection to const eval, though it seems to be nothing anyone relied on (crater did not show any new const eval failures).\n\n```rust\n#[derive(Copy, Clone)]\npub struct ChildStdin {\n    inner: AnonPipe,\n}\n#[derive(Copy, Clone)]\nenum AnonPipe {}\n\nconst FOO: () = {\nconst FOO: () = {\n    union Foo {\n        a: ChildStdin,\n        b: (),\n    }\n    let x = unsafe { Foo { b: () }.a };\n    let x = &x.inner;\n};\n```\n\n`FOO` now fails to be evaluated, because the first `let x` must be unreachable as `ChildStdin` cannot possibly be constructed.\n\n\nThere's also some code that will now pass typeck when it didn't before:\n\n```rust\nfn loop_break_void() -> i32 {\n    let loop_value = loop { break get_void() };\n    // used to error because typeck thought the function\n    // could return and thus need to coerce `()` into `i32`\n    // right here.\n}\n```\n\nI propose to merge this change as the changes are what would be expected from the language side, so this is just a bugfix.\n\n@rfcbot merge"
+    },
+    {
+      "id": 1226876727,
+      "author": "rfcbot",
+      "created_at": "2022-08-25T07:22:51Z",
+      "updated_at": "2022-10-24T14:24:13Z",
+      "body": "Team member @oli-obk has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @compiler-errors\n* [x] @jackh726\n* [x] @lcnr\n* [ ] @nikomatsakis\n* [x] @oli-obk\n* [x] @spastorino\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1240626689,
+      "author": "rfcbot",
+      "created_at": "2022-09-08T12:05:55Z",
+      "updated_at": "2022-09-08T12:05:55Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/100288#issuecomment-1226876727). :bell:"
+    },
+    {
+      "id": 1250257132,
+      "author": "rfcbot",
+      "created_at": "2022-09-18T12:12:33Z",
+      "updated_at": "2022-09-18T12:12:33Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/100288#issuecomment-1226876727), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

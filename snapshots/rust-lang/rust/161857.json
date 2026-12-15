@@ -1,0 +1,92 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 161857,
+  "title": "emit fake reads for indexing after every bounds-check",
+  "kind": "pull_request",
+  "state": "open",
+  "author": "dianne",
+  "created_at": "2026-08-27T09:10:05Z",
+  "closed_at": null,
+  "labels": [
+    "I-lang-radar",
+    "S-waiting-on-review",
+    "T-compiler",
+    "T-lang",
+    "T-types",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 6048542385,
+      "author": "traviscross",
+      "created_at": "2026-10-07T22:57:08Z",
+      "updated_at": "2026-10-07T22:57:08Z",
+      "body": "Following the same reasoning as in <https://github.com/rust-lang/rust/pull/163948#issuecomment-6048311260>, modulo that here we need to ensure that bounds checks we've done previously remain valid for later checks, I propose that we do this too, adopting the precise approach as in <https://github.com/rust-lang/rust/pull/163948>.  This is a (breaking) soundness fix; unlike the other PR, this one does not accept any new code.\n\n@rfcbot fcp merge lang\n\n(Cc @rust-lang/types, @rust-lang/opsem.  As in the other proposed FCP, if you want in, let me know, and I'll happily restart.)\n"
+    },
+    {
+      "id": 6048543163,
+      "author": "rust-rfcbot",
+      "created_at": "2026-10-07T22:57:11Z",
+      "updated_at": "2026-10-08T18:54:42Z",
+      "body": "@traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @joshtriplett\n* [ ] @nikomatsakis\n* [ ] @scottmcm\n* [ ] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 6063290621,
+      "author": "traviscross",
+      "created_at": "2026-10-08T15:28:03Z",
+      "updated_at": "2026-10-08T18:54:51Z",
+      "body": "@rfcbot cancel"
+    },
+    {
+      "id": 6063292492,
+      "author": "rust-rfcbot",
+      "created_at": "2026-10-08T15:28:07Z",
+      "updated_at": "2026-10-08T18:54:59Z",
+      "body": "@traviscross proposal cancelled."
+    },
+    {
+      "id": 6063298893,
+      "author": "traviscross",
+      "created_at": "2026-10-08T15:28:23Z",
+      "updated_at": "2026-10-08T15:28:23Z",
+      "body": "@rfcbot fcp merge lang,types"
+    },
+    {
+      "id": 6063306787,
+      "author": "rust-rfcbot",
+      "created_at": "2026-10-08T15:28:44Z",
+      "updated_at": "2026-11-24T14:08:51Z",
+      "body": "@traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @BoxyUwU\n* [x] @jackh726\n* [x] @joshtriplett\n* [x] @lcnr\n* [x] @nikomatsakis\n* [x] @oli-obk\n* [x] @scottmcm\n* [ ] @spastorino\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 6172051747,
+      "author": "tmandry",
+      "created_at": "2026-10-14T15:34:18Z",
+      "updated_at": "2026-10-14T15:34:18Z",
+      "body": "Of course we shouldn't accept this code. The model here looks unchanged, essentially it's a bug fix of the existing one. You shouldn't be able to mutate a container you're in the middle of indexing.\n\nParaphrasing what I heard from @dianne to preserve my own understanding of the bug: The fake borrow was not being kept alive through paths that diverged in the middle of indexing.\n\nThank you for finding and fixing this, @dianne!\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 6172142058,
+      "author": "scottmcm",
+      "created_at": "2026-10-14T15:38:54Z",
+      "updated_at": "2026-10-14T15:38:54Z",
+      "body": "Thanks for catching this!  Definitely agree we need to guard this.\n\nOne thing from the conversation I thought important: for paths that go through `Index` this doesn't come up since the `&self` means there's a \"real\" borrow involved.  So this being for the special built-in indexing to catch a missed requirement makes sense to me.\n\n@rfcbot reviewed\n\n---\n\nOne PR-level (non-lang) request, though: could you add a MIR test that shows the fake borrows in a success case, in addition to the failing UI test?  I think that would be a good place to have the \"we intentionally need these fake borrows\" note to help avoid the possibility of accidentally removing them at some other point."
+    },
+    {
+      "id": 7133914356,
+      "author": "rust-rfcbot",
+      "created_at": "2026-11-24T14:08:54Z",
+      "updated_at": "2026-11-24T14:08:54Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/161857#issuecomment-6063306787). :bell:"
+    },
+    {
+      "id": 7413895526,
+      "author": "rust-rfcbot",
+      "created_at": "2026-12-04T14:09:00Z",
+      "updated_at": "2026-12-04T14:09:00Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/161857#issuecomment-6063306787), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

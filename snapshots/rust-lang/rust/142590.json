@@ -1,0 +1,72 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 142590,
+  "title": "Allow `#[must_use]` on associated types to warn on unused values in generic contexts",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "compiler-errors",
+  "created_at": "2025-06-16T18:22:19Z",
+  "closed_at": "2025-12-27T21:32:05Z",
+  "labels": [
+    "A-attributes",
+    "I-lang-radar",
+    "S-waiting-on-documentation",
+    "S-waiting-on-fcp",
+    "T-lang",
+    "WG-trait-system-refactor",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "needs-fcp"
+  ],
+  "comments": [
+    {
+      "id": 2978240999,
+      "author": "traviscross",
+      "created_at": "2025-06-16T21:40:37Z",
+      "updated_at": "2025-06-16T21:40:37Z",
+      "body": "Makes sense to me.  Thanks @compiler-errors for putting this together and putting it forward.\n\n@rfcbot fcp merge\n"
+    },
+    {
+      "id": 2978241064,
+      "author": "rfcbot",
+      "created_at": "2025-06-16T21:40:38Z",
+      "updated_at": "2025-06-28T00:22:44Z",
+      "body": "Team member @traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2984928534,
+      "author": "scottmcm",
+      "created_at": "2025-06-18T16:29:13Z",
+      "updated_at": "2025-06-18T16:29:13Z",
+      "body": "> In the case that this type _can_ be projected, then if the projected type is not `#[must_use]` (e.g. the unit type `()` if I wrote `type Result = ()`), then I don't really see why I would want it to be warned on\n\nI could imagine that you want an `Option` warned on in these positions, for example.  (Unit always being excluded certainly does make sense, though, like it does for `#[must_use]` on `fn` IIRC.)\n\nI guess the statement is that this is like `#[must_use]` on a type, and if you want it on *all* such types that you'd need to put `#[must_use]` on the methods of the trait as well?\n\n---\n\nRegardless, this is a lint so can be tuned later, so from the perspective of \"is it reasonable to allow the attribute here, even if we tweak the exact behaviour later\" I'm happy to\n@rfcbot reviewed \n"
+    },
+    {
+      "id": 2985093230,
+      "author": "nikomatsakis",
+      "created_at": "2025-06-18T17:12:41Z",
+      "updated_at": "2025-06-18T17:12:41Z",
+      "body": "My take: This is the correct semantics and makes sense, but I think some folks will get confused, especially given the way we allow you to apply `must_use` to methods to \"override\" warnings. I think if you think it through deeply you kind of arrive at the semantics of this PR as the only logical thing we can do, but it'll cause some confusion.\n\n@rfcbot reviewed\n\nI think in particular the use case of \"I want you to treat this as must-use in generic code where you MIGHT have to 'use' it (but in specific contexts, I don't want to worry about it)\" will be common."
+    },
+    {
+      "id": 2985093766,
+      "author": "rfcbot",
+      "created_at": "2025-06-18T17:12:49Z",
+      "updated_at": "2025-06-18T17:12:49Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/142590#issuecomment-2978241064). :bell:"
+    },
+    {
+      "id": 3014709677,
+      "author": "tmandry",
+      "created_at": "2025-06-28T00:21:54Z",
+      "updated_at": "2025-06-28T00:21:54Z",
+      "body": "@rfcbot reviewed\n\nIn our triage meeting last week I liked the way @joshtriplett said it (paraphrasing):\n\nThis works like putting `#[must_use]` on a regular type, except we suppress the lint when we know it doesn't make sense for your underlying type. If there's a place you still want it to fire but it's not, that's a sign you should put `#[must_use]` either on the underlying type or on the method that returns it.\n\nNote that you can change what is `#[must_use]` on public interfaces without a semver break.\n\n> It doesn't really strike me as necessary to clarify this an additional disambiguator like `with_unknown`.\n\nTaking this feature by itself, I'm mostly persuaded that it would be going too far to prevent any possible form of confusion. \nThat said, I think @scottmcm raises a very good point about `Option` being different from `()` in this context. It may be tempting to think that `#[must_use]` can \"strengthen\" an Option into must_use when used here, but I can rationalize that because the attribute is \"far away\" from the `Option` a diligent user would check this and not assume it.\n\nIf strengthening a type like `Option` _is_ what a trait implementer wants, I would ideally like to give them a better lever to accomplish it themselves by respecting `#[must_use]` on the methods of trait impls. This can lead to the opposite kind of confusion – the lint would not fire in generic contexts – which makes me want to reach for `#[must_use(when_known)]`.\n\nSo when I look at it holistically, I think we might end up wanting a disambiguator like this. But I would rather ship this now; it's a useful feature, and revisit it later when we have more info."
+    },
+    {
+      "id": 3015814396,
+      "author": "rfcbot",
+      "created_at": "2025-06-28T17:15:09Z",
+      "updated_at": "2025-06-28T17:15:09Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/142590#issuecomment-2978241064), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

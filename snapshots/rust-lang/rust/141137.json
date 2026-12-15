@@ -1,0 +1,120 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 141137,
+  "title": "Stabilize `#[cfg(version(...))]`",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "est31",
+  "created_at": "2025-05-17T14:56:36Z",
+  "closed_at": "2025-05-22T16:19:27Z",
+  "labels": [
+    "A-attributes",
+    "F-cfg_version",
+    "I-lang-nominated",
+    "P-lang-drag-1",
+    "S-waiting-on-documentation",
+    "S-waiting-on-review",
+    "T-lang",
+    "needs-fcp"
+  ],
+  "comments": [
+    {
+      "id": 2888463844,
+      "author": "traviscross",
+      "created_at": "2025-05-17T15:41:32Z",
+      "updated_at": "2025-05-17T15:41:32Z",
+      "body": "This looks right to me.  Thanks to @est31 for putting this together and for the careful stabilization report.  I propose that we do this.\n\n@rfcbot fcp merge\n"
+    },
+    {
+      "id": 2888463866,
+      "author": "rfcbot",
+      "created_at": "2025-05-17T15:41:38Z",
+      "updated_at": "2025-05-22T15:52:35Z",
+      "body": "Team member @traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [x] @scottmcm\n* [ ] @tmandry\n* [x] @traviscross\n\nConcerns:\n\n* ~~has_cfg_version~~ resolved by https://github.com/rust-lang/rust/pull/141137#issuecomment-2901748433\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2898677516,
+      "author": "scottmcm",
+      "created_at": "2025-05-21T17:12:01Z",
+      "updated_at": "2025-05-21T17:12:01Z",
+      "body": "I don't love checks like this, but I like this better than build.rs uglyness, so meh.\n\n@rfcbot reviewed "
+    },
+    {
+      "id": 2898678276,
+      "author": "rfcbot",
+      "created_at": "2025-05-21T17:12:10Z",
+      "updated_at": "2025-05-21T17:12:10Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/141137#issuecomment-2888463866). :bell:"
+    },
+    {
+      "id": 2898950139,
+      "author": "tmandry",
+      "created_at": "2025-05-21T19:05:20Z",
+      "updated_at": "2025-05-21T19:05:20Z",
+      "body": "@rfcbot concern has_cfg_version\n\nI do want to stabilize this, but in its current form I think it's too limited in its usefulness. It requires bumping an MSRV past the version where this lands before you can _use_ the feature, whose entire purpose is improving portability across compiler versions. The problem is that any use of `#[cfg(version(..)]` in an old compiler results in a compiler error, and you would need a cfg-version-like build script to gate your use of `#[cfg(version)]`.\n\n@scottmcm came up with the idea to include a `#[cfg(has_cfg_version)]` that is enabled along with this feature. I really like this and think we should include it along with the stabilization of `#[cfg(version(..))]`, so you can start using the feature right away without breaking your support for older compiler versions. This allows us to \"bootstrap\" the use of `#[cfg(version)]` without bumping MSRV, and will get phased out as compilers bump their MSRV past the version where `#[cfg(version)]` gets introduced.\n\nI would like to see us stabilize these together; otherwise you would have a window of time where `#[cfg(version(..))]` exists but `#[cfg(has_cfg_version)]` does not. I think this would add further confusion and historical noise.\n\nI don't want to block this feature for much longer, so I'm holding out hope for a quick consensus and resolution. Otherwise, if the rest of the team agrees we should move forward to stabilize without the extra cfg (whether or not we add it later), I'll withdraw my concern. (If I'm not around, you can resolve it for me by restarting fcp.)"
+    },
+    {
+      "id": 2901748433,
+      "author": "tmandry",
+      "created_at": "2025-05-22T15:52:29Z",
+      "updated_at": "2025-05-22T15:52:29Z",
+      "body": "Thanks for the quick response @est31! I agree that it's not a silver bullet, but I do think it will be useful in a lot of cases.\n\nWith that I will resolve my concern.\n\n@rfcbot resolve has_cfg_version\n\nLeaving nominated to make sure lang members who already checked their boxes are aware of the change. I discussed it in the last meeting and no one expressed opposition to the idea of has_cfg_version, so I don't think we need to restart fcp."
+    },
+    {
+      "id": 2901749106,
+      "author": "rfcbot",
+      "created_at": "2025-05-22T15:52:37Z",
+      "updated_at": "2025-05-22T15:52:37Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/141137#issuecomment-2888463866). :bell:"
+    },
+    {
+      "id": 2901776753,
+      "author": "traviscross",
+      "created_at": "2025-05-22T16:00:39Z",
+      "updated_at": "2025-05-22T16:01:22Z",
+      "body": "> Leaving nominated to make sure lang members who already checked their boxes are aware of the change. I discussed it in the last meeting and no one expressed opposition to the idea of has_cfg_version, so I don't think we need to restart fcp.\n\nIn the spec call, @joshtriplett and I briefly discussed the existence of the `has_cfg_version` change.  Probably, though, it's still best process to just restart to give him the opportunity to review and recheck the box, and that also signals to others watching that the proposal has changed.\n\n@rfcbot cancel\n\n(Edit: @joshtriplett and I raced on these messages.)"
+    },
+    {
+      "id": 2901776953,
+      "author": "rfcbot",
+      "created_at": "2025-05-22T16:00:41Z",
+      "updated_at": "2025-05-22T16:00:41Z",
+      "body": "@traviscross proposal cancelled."
+    },
+    {
+      "id": 2901780420,
+      "author": "traviscross",
+      "created_at": "2025-05-22T16:01:39Z",
+      "updated_at": "2025-05-22T16:02:17Z",
+      "body": "Proposing for merge with the inclusion of `cfg(has_cfg_version)`.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 2901780539,
+      "author": "rfcbot",
+      "created_at": "2025-05-22T16:01:41Z",
+      "updated_at": "2025-05-22T16:01:50Z",
+      "body": "Team member @traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @joshtriplett\n* [ ] @nikomatsakis\n* [ ] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2901836896,
+      "author": "traviscross",
+      "created_at": "2025-05-22T16:19:27Z",
+      "updated_at": "2025-05-22T16:19:27Z",
+      "body": "Yes, agreed.  The `has_cfg_version` change should definitely go in its own PR.  It's convenient on the lang side too if these stabilization PRs are mechanical in the way that you say.\n\nHaving talked with others, though, about similar observations and concerns about it being clear to everyone what the proposal is and what's being stabilized, let's actually go further and just close this PR and ask for a new v2 stabilization PR to be opened after `has_cfg_version` has landed in nightly and a new stabilization report is ready that includes it.\n\n@rfcbot cancel"
+    },
+    {
+      "id": 2901885310,
+      "author": "traviscross",
+      "created_at": "2025-05-22T16:37:25Z",
+      "updated_at": "2025-05-22T16:37:25Z",
+      "body": "> I think the net result is added complexity that users have to deal with for simple version detection, and several easy ways to get it wrong.\n\nYou make a compelling case about this being rather hard to use.  Both @scottmcm  and I were OK with stabilizing `cfg(version(\"..\"))` without `has_cfg_version`.  Let's take a poll to see where we all fall here.  I'll check your box and scottmcm's box based on what he said in the meeting.\n\nThe question is, \"would you stabilize `cfg(version(\"..\"))` without `has_cfg_version`?\"  We could of course address `has_cfg_version` separately and later.\n\n@rfcbot poll\n"
+    },
+    {
+      "id": 2901911308,
+      "author": "traviscross",
+      "created_at": "2025-05-22T16:47:05Z",
+      "updated_at": "2025-05-22T16:47:05Z",
+      "body": "> @rfcbot poll\n\nThe bot doesn't like closed issues, so I've opened this question for us here:\n\n- https://github.com/rust-lang/rust/issues/141401\n"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 16111,
+  "title": "Support array of any types in Cargo config",
+  "kind": "issue",
+  "state": "closed",
+  "author": "weihanglo",
+  "created_at": "2025-10-14T22:13:11Z",
+  "closed_at": "2025-10-28T16:42:22Z",
+  "labels": [
+    "A-configuration",
+    "T-cargo",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 3403822159,
+      "author": "weihanglo",
+      "created_at": "2025-10-14T22:30:19Z",
+      "updated_at": "2025-10-14T22:30:19Z",
+      "body": "@rfcbot fcp merge\n\nPropose to the Cargo team that we are okay to insta-stabilize array of any types support in Cargo configuration with these design decisions\n\n* **No `CARGO_*` env support added** — Only the `--config` CLI and file-based configuration start supporting array of any types. `CARGO_*` config environment still doesn't. The only type you can set through environment variable are still primitive types. For advanced env usage, we leave it as follow-up to deal with in `-Zadvanced-env` \n* **Nothing changed in config merging rule** — Nested complex types in array won't merge with any other items, as it still respects the current array merging rule, which appends items without merging.\n\nIt is also a bit awkward to add a nightly flag in the middle of config deserialization, so I propose the insta-stabilization."
+    },
+    {
+      "id": 3403822262,
+      "author": "rust-rfcbot",
+      "created_at": "2025-10-14T22:30:22Z",
+      "updated_at": "2025-10-28T14:05:42Z",
+      "body": "Team member @weihanglo has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @0xPoe\n* [x] @Eh2406\n* [x] @Muscraft\n* [ ] @arlosi\n* [x] @ehuss\n* [x] @epage\n* [x] @joshtriplett\n* [x] @weihanglo\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3456672475,
+      "author": "rust-rfcbot",
+      "created_at": "2025-10-28T14:06:57Z",
+      "updated_at": "2025-10-28T14:06:57Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/cargo/issues/16111#issuecomment-3403822262). :bell:"
+    }
+  ]
+}

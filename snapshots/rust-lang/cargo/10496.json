@@ -1,0 +1,48 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 10496,
+  "title": "Tracking issue for `--keep-going`",
+  "kind": "issue",
+  "state": "closed",
+  "author": "dtolnay",
+  "created_at": "2022-03-22T01:36:16Z",
+  "closed_at": "2023-08-26T21:36:49Z",
+  "labels": [
+    "C-tracking-issue",
+    "S-needs-mentor",
+    "S-waiting-on-feedback",
+    "T-cargo",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1677102935,
+      "author": "weihanglo",
+      "created_at": "2023-08-14T10:52:07Z",
+      "updated_at": "2023-08-14T10:52:07Z",
+      "body": "At the cargo meeting last week, we talked about `--keep-going` and agreed on the major blocker is the confusion of `--keep-going` and `--no-fail-fast` in `cargo test`, as described in <https://github.com/rust-lang/cargo/issues/10496#issuecomment-1670088547>.\n\nDavid proposed a nice solution in <https://github.com/rust-lang/cargo/issues/10496#issuecomment-1670106635>: delete `--keep-going` support from `cargo test`/`cargo bench`. This has been implemented with #12478.\n\nI propose to stabilize `--keep-going` in 1.74. I believe we have sufficient time for people to play with the last minute change, though we expect it is pretty rare.\n\nFor `-k` short alias, I'll create an issue for it after the FCP.\n\n@rfcbot fcp merge\n\n"
+    },
+    {
+      "id": 1677102963,
+      "author": "rfcbot",
+      "created_at": "2023-08-14T10:52:08Z",
+      "updated_at": "2023-08-17T18:42:39Z",
+      "body": "Team member @weihanglo has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Eh2406\n* [ ] @Muscraft\n* [x] @arlosi\n* [x] @ehuss\n* [x] @epage\n* [x] @joshtriplett\n* [x] @weihanglo\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1680929501,
+      "author": "rfcbot",
+      "created_at": "2023-08-16T16:35:19Z",
+      "updated_at": "2023-08-16T16:35:19Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/cargo/issues/10496#issuecomment-1677102963). :bell:"
+    },
+    {
+      "id": 1694406643,
+      "author": "rfcbot",
+      "created_at": "2023-08-26T16:40:49Z",
+      "updated_at": "2023-08-26T16:40:49Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/cargo/issues/10496#issuecomment-1677102963), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

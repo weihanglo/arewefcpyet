@@ -1,0 +1,52 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 136906,
+  "title": "Add checking for unnecessary delims in closure body",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "chenyukang",
+  "created_at": "2025-02-12T05:18:48Z",
+  "closed_at": "2025-07-10T16:50:54Z",
+  "labels": [
+    "A-compiletest",
+    "A-testsuite",
+    "I-lang-radar",
+    "P-lang-drag-2",
+    "S-waiting-on-bors",
+    "S-waiting-on-concerns",
+    "T-bootstrap",
+    "T-lang",
+    "T-rustdoc-frontend",
+    "perf-regression"
+  ],
+  "comments": [
+    {
+      "id": 2705846665,
+      "author": "traviscross",
+      "created_at": "2025-03-07T08:37:12Z",
+      "updated_at": "2025-03-07T08:39:41Z",
+      "body": "While this seemed OK to me, by way of double checking, I was still trying to convince myself this wasn't actually too opinionated somehow.  Maybe it's OK if people want to disambiguate here?  But then I recalled that these two lines\n\n```rust\n_ = || -> _ { 0 }.clone();\n_ = || { 0 }.clone();\n```\n\nare quite different.  That is, starting a closure body with an opening brace doesn't really serve to disambiguate the scope of that body in the way that one might expect.\n\nSo since the braces aren't really good for that purpose, it makes sense to treat them as we do other unnecessary braces. \n That's enough to convince me this is OK.\n\nThis is going to be a meaningful lint expansion (so heads-up to @tmandry), but the fix is automated, so that seems fine too (and I'm glad to not have to come up with another lint name).  Therefore, I propose:\n\n@rfcbot fcp merge\n"
+    },
+    {
+      "id": 2705847010,
+      "author": "rfcbot",
+      "created_at": "2025-03-07T08:37:22Z",
+      "updated_at": "2025-05-23T14:24:37Z",
+      "body": "Team member @traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [ ] @scottmcm\n* [ ] @tmandry\n* [x] @traviscross\n\nConcerns:\n\n* ~~ambiguous-block-parsing~~ resolved by https://github.com/rust-lang/rust/pull/136906#issuecomment-2904601558\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2729011237,
+      "author": "traviscross",
+      "created_at": "2025-03-17T10:35:54Z",
+      "updated_at": "2025-03-17T10:35:54Z",
+      "body": "@rfcbot concern ambiguous-block-parsing\n\nThinking more about this, if someone writes an apparently redundant set of braces for the body of a closure without an ascribed return type but where a second block starts immediately inside the first but ends before the first block does, e.g.,\n\n```rust\n_ = || { { 0 }.clone() };\n```\n\nthen I don't want to suggest removing those outer braces.  In fact, I'd like to lint against their absence and suggest adding them, e.g.:\n\n```rust\n_ = || { 0 }.clone(); //~ WARN\n```\n\nThe reason this case is such a problem is that it'd be pretty reasonable for people to expect that the opening brace at the start of the closure body would force block parsing of that body.  If it did, then the closing brace would end the closure body (as it does for `-> _` closures).  In my view, it's worth warning anywhere this reasonable expectation would be violated -- we at least shouldn't push people away from this disambiguation -- and I'm interested in whether we might be able to improve this behavior over an edition.\n"
+    },
+    {
+      "id": 2904601558,
+      "author": "traviscross",
+      "created_at": "2025-05-23T14:24:33Z",
+      "updated_at": "2025-05-23T14:24:33Z",
+      "body": "Thanks.  It seems OK to me to remove unnecessary outer parentheses.\n\n@rfcbot resolve ambiguous-block-parsing"
+    }
+  ]
+}

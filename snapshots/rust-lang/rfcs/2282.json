@@ -1,0 +1,116 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 2282,
+  "title": "Cargo profile dependencies",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "Manishearth",
+  "created_at": "2018-01-08T11:38:28Z",
+  "closed_at": "2018-03-02T22:23:54Z",
+  "labels": [
+    "A-dependencies",
+    "A-profile",
+    "T-cargo",
+    "final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 361382511,
+      "author": "matklad",
+      "created_at": "2018-01-29T20:52:47Z",
+      "updated_at": "2018-01-29T20:52:47Z",
+      "body": "@rfcbot fcp merge"
+    },
+    {
+      "id": 361382512,
+      "author": "rfcbot",
+      "created_at": "2018-01-29T20:52:47Z",
+      "updated_at": "2018-02-16T21:27:22Z",
+      "body": "Team member @matklad has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @alexcrichton\n* [x] @aturon\n* [x] @carols10cents\n* [x] @joshtriplett\n* [x] @matklad\n* [x] @withoutboats\n* [x] @wycats\n\nConcerns:\n\n* ~~build_override~~ resolved by https://github.com/rust-lang/rfcs/issues/2282#issuecomment-362575300\n* ~~Document how to set panic~~ resolved by https://github.com/rust-lang/rfcs/issues/2282#issuecomment-362791057\n* ~~workspaces~~ resolved by https://github.com/rust-lang/rfcs/issues/2282#issuecomment-362791573\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 361384190,
+      "author": "matklad",
+      "created_at": "2018-01-29T20:58:51Z",
+      "updated_at": "2018-01-29T20:58:51Z",
+      "body": "@rfcbot concern workspaces \n\nCargo supports building several packages together as a part of the workspace. In workspaces, only the profile section from the root of the workspace (virtual or not) is taking an effect. Currently this works as expected, because profiles apply to all crates in the DAG of dependencies equally.\n\nHowever with this RFC there's an observable difference between the \"current\" crate and all other crates. How this interacts with multi-package workspaces.\n\nFor example, if workspace consists of `foo` and `bar`, and `foo` depends on `bar`, and profiles section contains\n\n```\n[profile.dev]\nopt-level = 0\n\n[profile.dev.overrides.\"*\"]\nopt-level = 2\n```\n\nwhat rule applies to `bar`?"
+    },
+    {
+      "id": 361387984,
+      "author": "matklad",
+      "created_at": "2018-01-29T21:12:34Z",
+      "updated_at": "2018-01-29T21:12:34Z",
+      "body": "@rfcbot concern build_override\n\n`build_override` definitely feels like a special case. Would it be feasible/worthwhile to make a general feature which allows to tweak each `target`? The staraman syntax would be `[profile.dev.overrides.foo.build]`, `[profile.dev.overrides.foo.bin.\"*\"]`, `[profile.dev.overrides.foo.test.test_bar]`?\n\n\nI personally also think that maybe we should just always compile `build.rs` files with optimizations? You compile build.rs only once, so it seems like a win, and is somewhat similar to `cargo install` in spirit. There's also a question of what to do with crates like LALRPOP: if you use it, you definitely want to compile build.rs in release mode, and, with current proposal, every reverse dependecy of LALRPOP would need to specify this explicitly. \n\nIt would be great if someone could measure the impact of always-release `build.rs`. How frequent are the cases when it significantly worsens compile times? How frequent are the cases where compile times are improved? "
+    },
+    {
+      "id": 361400166,
+      "author": "joshtriplett",
+      "created_at": "2018-01-29T21:55:52Z",
+      "updated_at": "2018-01-29T21:59:13Z",
+      "body": "@rfcbot concern Document how to set panic\n\nThis isn't a showstopper, just something I'd like to see documented in the RFC.\n\nYou *can't* currently pass custom options to rustc, so I don't think this applies to anything else. But right now, you might write a crate that *only* makes sense with `panic=unwind`, or *only* makes sense with `panic=abort`. You might set those in your build profiles. If someone overrides those profiles, they'll have problems.\n\nI've seen multiple proposals for other ways to specify panic behavior, such as module attributes within Rust code. I don't know the current status of those proposals.\n\nI'd like to ask that the RFC suggest how to handle this situation. Or, if the current state is that there's no other stable way to specify this, I'd like to suggest that an RFC get kicked off to provide a mechanism for this. (That RFC would not need to complete before this one gets accepted, but I'd like to see something proposed.)\n\nThe analogous situation for C: running `make CFLAGS='-O0 -g'` should override the Makefile specifying `-O3`, but should not override the Makefile specifying `-Wall` or `-fno-strict-aliasing` or `-std=c11`. People have rough conventions and understandings for which flags a command-line-specified `CFLAGS` should override and which it shouldn't (though this still remains the realm of undocumented tribal knowledge). Similarly, overriding a build profile should not cause a crate to fail to build."
+    },
+    {
+      "id": 362575300,
+      "author": "matklad",
+      "created_at": "2018-02-02T12:37:02Z",
+      "updated_at": "2018-02-02T12:37:02Z",
+      "body": "@rfcbot resolved build_override\n\nAn interesting peculiarity about `build_override` is that it affects not only the build script itself, but also its dependencies. So even if we invent some target-specific scheme, it won't help us with the build scripts. So it makes sense to add a special case for them!\n\n"
+    },
+    {
+      "id": 362652695,
+      "author": "joshtriplett",
+      "created_at": "2018-02-02T17:37:42Z",
+      "updated_at": "2018-02-02T17:39:07Z",
+      "body": "@rfcbot resolved Document how to set panic\n\n@Manishearth \n> But profiles for dependencies are ignored anyway; so those profiles are already overridden.\n\nI was unaware of that. Seems like we should do something about that somehow. But given that, I think it'll suffice to just forbid overriding it, as you did, and then we should handle other issues with panic strategies separately."
+    },
+    {
+      "id": 362791057,
+      "author": "joshtriplett",
+      "created_at": "2018-02-03T08:41:01Z",
+      "updated_at": "2018-02-03T08:41:01Z",
+      "body": "@rfcbot resolved Document how to set panic\n\nhttps://github.com/rust-lang/rfcs/pull/2282#issuecomment-362652695"
+    },
+    {
+      "id": 362791573,
+      "author": "matklad",
+      "created_at": "2018-02-03T08:53:06Z",
+      "updated_at": "2018-02-03T08:53:06Z",
+      "body": "@rfcbot resolved workspaces\n\nTreating `\"*\"` as `non-members` seems fine. I think the current syntax works fine both for workspaces with a virtual root and with a package root. \n\nHowever, is `\"*\"` the best symbol for dependencies? I think one may naturally assume that `*` means everything. Should we change it to `[profile.dev.overrides.\":deps\"]` or something similarly more explicit?"
+    },
+    {
+      "id": 366362542,
+      "author": "rfcbot",
+      "created_at": "2018-02-16T21:24:18Z",
+      "updated_at": "2018-02-16T21:24:18Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2282#issuecomment-361382512). :bell:"
+    },
+    {
+      "id": 366362543,
+      "author": "rfcbot",
+      "created_at": "2018-02-16T21:24:18Z",
+      "updated_at": "2018-02-16T21:24:18Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2282#issuecomment-361382512). :bell:"
+    },
+    {
+      "id": 366362544,
+      "author": "rfcbot",
+      "created_at": "2018-02-16T21:24:18Z",
+      "updated_at": "2018-02-16T21:24:18Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2282#issuecomment-361382512). :bell:"
+    },
+    {
+      "id": 366362545,
+      "author": "rfcbot",
+      "created_at": "2018-02-16T21:24:18Z",
+      "updated_at": "2018-02-16T21:24:18Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2282#issuecomment-361382512). :bell:"
+    },
+    {
+      "id": 368656998,
+      "author": "rfcbot",
+      "created_at": "2018-02-26T21:29:04Z",
+      "updated_at": "2018-02-26T21:29:04Z",
+      "body": "The final comment period is now complete."
+    }
+  ]
+}

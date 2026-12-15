@@ -1,0 +1,71 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 32838,
+  "title": "Allocator traits and std::heap",
+  "kind": "issue",
+  "state": "closed",
+  "author": "nikomatsakis",
+  "created_at": "2016-04-08T20:56:09Z",
+  "closed_at": "2026-09-23T10:00:59Z",
+  "labels": [
+    "A-allocators",
+    "B-RFC-approved",
+    "B-unstable",
+    "C-tracking-issue",
+    "I-libs-radar",
+    "S-tracking-needs-summary",
+    "T-lang",
+    "T-libs"
+  ],
+  "comments": [
+    {
+      "id": 336957415,
+      "author": "alexcrichton",
+      "created_at": "2017-10-16T17:16:25Z",
+      "updated_at": "2017-10-31T22:24:59Z",
+      "body": "@rfcbot fcp merge\n\nOk this trait and its types have bake for awhile now and also been the underlying implementation of the standard collections since its inception. I would propose starting out with a particularly conservative initial offering, namely only stabilizing the following interface:\n\n```rust\npub struct Layout { /* ... */ }\n\nextern {\n    pub type void;\n}\n\nimpl Layout {\n    pub fn from_size_align(size: usize, align: usize) -> Option<Layout>;\n    pub unsafe fn from_size_align_unchecked(size: usize, align: usize) -> Layout;\n\n    pub fn size(&self) -> usize;\n    pub fn align(&self) -> usize;\n}\n\npub unsafe trait Alloc {\n    unsafe fn alloc(&mut self, layout: Layout) -> *mut void;\n    unsafe fn alloc_zeroed(&mut self, layout: Layout) -> *mut void;\n    unsafe fn dealloc(&mut self, ptr: *mut void, layout: Layout);\n\n    // all other methods are default and unstable\n}\n\n/// The global default allocator\npub struct Heap;\n\nimpl Alloc for Heap {\n    // ...\n}\n\nimpl<'a> Alloc for &'a Heap {\n    // ...\n}\n\n/// The \"system\" allocator\npub struct System;\n\nimpl Alloc for System {\n    // ...\n}\n\nimpl<'a> Alloc for &'a System {\n    // ...\n}\n```\n\n<details><summary>Original proposal</summary><p>\n\n```rust\npub struct Layout { /* ... */ }\n\nimpl Layout {\n    pub fn from_size_align(size: usize, align: usize) -> Option<Layout>;\n    pub unsafe fn from_size_align_unchecked(size: usize, align: usize) -> Layout;\n\n    pub fn size(&self) -> usize;\n    pub fn align(&self) -> usize;\n}\n\n// renamed from AllocErr today\npub struct Error {\n    // ...\n}\n\nimpl Error {\n    pub fn oom() -> Self;\n}\n\npub unsafe trait Alloc {\n    unsafe fn alloc(&mut self, layout: Layout) -> Result<*mut u8, Error>;\n    unsafe fn dealloc(&mut self, ptr: *mut u8, layout: Layout);\n\n    // all other methods are default and unstable\n}\n\n/// The global default allocator\npub struct Heap;\n\nimpl Alloc for Heap {\n    // ...\n}\n\nimpl<'a> Alloc for &'a Heap {\n    // ...\n}\n\n/// The \"system\" allocator\npub struct System;\n\nimpl Alloc for System {\n    // ...\n}\n\nimpl<'a> Alloc for &'a System {\n    // ...\n}\n```\n</p></details>\n\nNotably:\n\n* Only stabilizing `alloc`, `alloc_zeroed`, and `dealloc` methods on the `Alloc` trait for now. I think this solves the most pressing issue we have today, defining a custom global allocator.\n* Remove the `Error` type in favor of just using raw pointers.\n* Change the `u8` type in the interface to `void`\n* A stripped down version of the `Layout` type.\n\nThere are still open questions such as what to do with `dealloc` and alignment (precise alignment? fits? unsure?), but I'm hoping we can resolve them during FCP as it likely won't be an API-breaking change."
+    },
+    {
+      "id": 336980230,
+      "author": "rfcbot",
+      "created_at": "2017-10-16T18:16:41Z",
+      "updated_at": "2017-11-21T22:46:26Z",
+      "body": "Team member @alexcrichton has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @BurntSushi\n* [x] @Kimundi\n* [x] @alexcrichton\n* [x] @aturon\n* [x] @cramertj\n* [x] @dtolnay\n* [x] @eddyb\n* [x] @nikomatsakis\n* [x] @nrc\n* [x] @pnkfelix\n* [x] @sfackler\n* [x] @withoutboats\n\nConcerns:\n\n* ~~*mut u8~~ resolved by https://github.com/rust-lang/rust/issues/32838#issuecomment-342622672\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/dikaiosune/rfcbot-rs/blob/master/RFCBOT.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 337804886,
+      "author": "dtolnay",
+      "created_at": "2017-10-19T05:39:20Z",
+      "updated_at": "2017-10-19T05:39:20Z",
+      "body": "What is the meaning of implementing Alloc for both Heap and &Heap? In what cases would the user use one of those impls vs the other?\n\nIs this the first standard library API in which `*mut u8` would mean \"pointer to whatever\"? There is String::from_raw_parts but that one really does mean pointer to bytes. I am not a fan of `*mut u8` meaning \"pointer to whatever\" -- even C does better. What are some other options? Maybe a pointer to [opaque type](https://github.com/rust-lang/rust/pull/44295) would be more meaningful.\n\n@rfcbot concern *mut u8"
+    },
+    {
+      "id": 342622672,
+      "author": "dtolnay",
+      "created_at": "2017-11-07T21:08:33Z",
+      "updated_at": "2017-11-07T21:08:33Z",
+      "body": "The proposal has been amended to use *mut void.\n\n@rfcbot resolved *mut u8"
+    },
+    {
+      "id": 342625938,
+      "author": "cramertj",
+      "created_at": "2017-11-07T21:21:00Z",
+      "updated_at": "2017-11-07T21:21:00Z",
+      "body": "@rfcbot reviewed\n\nAfter some discussion on IRC, I'm approving this with the understanding that we _do not_ intend to stabilize a `Box` generic on `Alloc`, but instead on some `Dealloc` trait with an appropriate blanket impl, as suggested by @sfackler [here](https://github.com/rust-lang/rust/issues/32838#issuecomment-340959804). Please let me know if I've misunderstood the intention."
+    },
+    {
+      "id": 346186773,
+      "author": "rfcbot",
+      "created_at": "2017-11-21T22:48:21Z",
+      "updated_at": "2017-11-21T22:48:21Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/32838#issuecomment-336980230). :bell:"
+    },
+    {
+      "id": 348636537,
+      "author": "rfcbot",
+      "created_at": "2017-12-01T22:58:28Z",
+      "updated_at": "2017-12-01T22:58:28Z",
+      "body": "The final comment period is now complete."
+    }
+  ]
+}

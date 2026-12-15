@@ -1,0 +1,50 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 89542,
+  "title": "Partially stabilize `duration_consts_2`",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "jhpratt",
+  "created_at": "2021-10-05T03:10:21Z",
+  "closed_at": "2021-11-25T02:16:02Z",
+  "labels": [
+    "A-const-eval",
+    "A-time",
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "needs-fcp",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 935438312,
+      "author": "dtolnay",
+      "created_at": "2021-10-06T04:43:30Z",
+      "updated_at": "2021-10-06T04:43:30Z",
+      "body": "Stabilize the following methods as `const`:\n\n```rust\nimpl Duration {\n    pub const fn new(secs: u64, nanos: u32) -> Duration;\n    pub const fn checked_add(self, rhs: Duration) -> Option<Duration>;\n    pub const fn saturating_add(self, rhs: Duration) -> Duration;\n    pub const fn checked_sub(self, rhs: Duration) -> Option<Duration>;\n    pub const fn saturating_sub(self, rhs: Duration) -> Duration;\n    pub const fn checked_mul(self, rhs: u32) -> Option<Duration>;\n    pub const fn saturating_mul(self, rhs: u32) -> Duration;\n    pub const fn checked_div(self, rhs: u32) -> Option<Duration>;\n}\n```\n\nAll of these are stable signatures already, but this PR is making them stably callable in `const`.\n\n@rust-lang/libs-api \n@rfcbot fcp merge"
+    },
+    {
+      "id": 935438328,
+      "author": "rfcbot",
+      "created_at": "2021-10-06T04:43:31Z",
+      "updated_at": "2021-10-30T23:22:27Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [x] @m-ou-se\n* [x] @yaahc\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 937741978,
+      "author": "rfcbot",
+      "created_at": "2021-10-07T12:24:49Z",
+      "updated_at": "2021-10-07T12:24:49Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/89542#issuecomment-935438328). :bell:"
+    },
+    {
+      "id": 945107751,
+      "author": "rfcbot",
+      "created_at": "2021-10-17T12:25:25Z",
+      "updated_at": "2021-10-17T12:25:25Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/89542#issuecomment-935438328), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

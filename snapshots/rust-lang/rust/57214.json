@@ -1,0 +1,53 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 57214,
+  "title": "Store CtxtInterners for local values in AllArenas",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "Zoxc",
+  "created_at": "2018-12-30T12:44:20Z",
+  "closed_at": "2019-06-03T14:02:12Z",
+  "labels": [
+    "I-compilemem",
+    "S-waiting-on-bors",
+    "T-compiler",
+    "merged-by-bors"
+  ],
+  "comments": [
+    {
+      "id": 465036049,
+      "author": "oli-obk",
+      "created_at": "2019-02-19T08:31:08Z",
+      "updated_at": "2019-02-19T08:31:08Z",
+      "body": "I think we can just ask the compiler team to check off on this and raise concerns if any:\n\n@rfcbot poll T-compiler Are you willing to take up to a 5% max-rss regression for a reduce in code complexity by getting rid of the `'lcx` (often called `'tcx` if a `'gcx` is present) lifetime?"
+    },
+    {
+      "id": 465036053,
+      "author": "rfcbot",
+      "created_at": "2019-02-19T08:31:08Z",
+      "updated_at": "2019-04-11T14:20:10Z",
+      "body": "Team member @oli-obk has asked teams: T-compiler, for consensus on: \n > Are you willing to take up to a 5% max-rss regression for a reduce in code complexity by getting rid of the `'lcx` (often called `'tcx` if a `'gcx` is present) lifetime?\n\n* [x] @Zoxc\n* [x] @cramertj\n* [x] @eddyb\n* [x] @estebank\n* [x] @michaelwoerister\n* [ ] @nagisa\n* [x] @nikomatsakis\n* [x] @oli-obk\n* [x] @petrochenkov\n* [x] @pnkfelix\n* [x] @varkor\n"
+    },
+    {
+      "id": 472892297,
+      "author": "pnkfelix",
+      "created_at": "2019-03-14T14:40:17Z",
+      "updated_at": "2019-03-14T14:40:17Z",
+      "body": "@rfcbot concern nagisa-points-out-use-already-use-too-much-memory\n\n(does concern work for polls? Lets find out.)"
+    },
+    {
+      "id": 482135184,
+      "author": "nagisa",
+      "created_at": "2019-04-11T14:22:13Z",
+      "updated_at": "2019-04-11T14:22:13Z",
+      "body": "@rfcbot reviewed\n\nFWIW I managed to build rustc just fine on a 4GB FreeBSD machine without any issues in the past, so my concern is not too serious at the moment."
+    },
+    {
+      "id": 484703991,
+      "author": "pnkfelix",
+      "created_at": "2019-04-18T21:59:57Z",
+      "updated_at": "2019-04-18T21:59:57Z",
+      "body": "> @rfcbot reviewed\n> \n> FWIW I managed to build rustc just fine on a 4GB FreeBSD machine without any issues in the past, so my concern is not too serious at the moment.\n\n(FYI I don't think those rfcbot commands work with polls.)"
+    }
+  ]
+}

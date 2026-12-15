@@ -1,0 +1,50 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 37054,
+  "title": "Add `then` and `then_with` for ordering.",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "rednum",
+  "created_at": "2016-10-09T10:07:49Z",
+  "closed_at": "2016-11-02T15:44:40Z",
+  "labels": [
+    "T-libs-api"
+  ],
+  "comments": [
+    {
+      "id": 255857505,
+      "author": "alexcrichton",
+      "created_at": "2016-10-24T20:32:51Z",
+      "updated_at": "2016-10-24T20:32:51Z",
+      "body": "@rfcbot fcp merge\n\nSeems like a nifty API to me!\n"
+    },
+    {
+      "id": 255858771,
+      "author": "rfcbot",
+      "created_at": "2016-10-24T20:37:34Z",
+      "updated_at": "2016-11-01T20:43:29Z",
+      "body": "Team member @alexcrichton has proposed to merge this. The next step is review by the rest of the tagged teams:\n- [x] @BurntSushi\n- [x] @Kimundi\n- [x] @alexcrichton\n- [x] @aturon\n- [x] @brson\n- [x] @sfackler\n\nConcerns:\n- ~~Naming~~ resolved by https://github.com/rust-lang/rust/issues/37054#issuecomment-257205126\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/dikaiosune/rust-dashboard/blob/master/RFCBOT.md) for info about what commands tagged team members can give me.\n"
+    },
+    {
+      "id": 256087372,
+      "author": "aturon",
+      "created_at": "2016-10-25T16:30:24Z",
+      "updated_at": "2016-10-25T16:30:24Z",
+      "body": "@rfcbot concern Naming\n\nThis looks like handy functionality, but I think we should consider the naming a bit. I imagine the proposed name is based on analogy with methods on e.g. `Option`? What this is implementing is something like \"lexicographic ordering\" (aka \"dictionary ordering\"), but I'm not sure whether those terms would be helpful/ergonomic to use.\n\nMy basic fear is that, when reading code, `or` does not _immediately_ suggest the actual semantics here.\n\nUnfortunately, nothing better is leaping to mind. Anybody else share this concern, or have alternative ideas?\n"
+    },
+    {
+      "id": 257205126,
+      "author": "aturon",
+      "created_at": "2016-10-31T03:06:54Z",
+      "updated_at": "2016-10-31T03:06:54Z",
+      "body": "@rfcbot resolved Naming\n"
+    },
+    {
+      "id": 257689818,
+      "author": "rfcbot",
+      "created_at": "2016-11-01T20:43:30Z",
+      "updated_at": "2016-11-01T20:43:30Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/37054#issuecomment-255858771). :bell:\n\n_psst @alexcrichton, I wasn't able to add the `final-comment-period` label, please do so._\n"
+    }
+  ]
+}

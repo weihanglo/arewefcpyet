@@ -1,0 +1,96 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 91759,
+  "title": "rustdoc: \"Namespace\" user-written Markdown headings",
+  "kind": "issue",
+  "state": "open",
+  "author": "camelid",
+  "created_at": "2021-12-10T21:28:12Z",
+  "closed_at": null,
+  "labels": [
+    "A-rustdoc-ui",
+    "C-enhancement",
+    "T-rustdoc",
+    "disposition-merge",
+    "proposed-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 996996449,
+      "author": "camelid",
+      "created_at": "2021-12-17T19:56:23Z",
+      "updated_at": "2021-12-17T19:56:23Z",
+      "body": "@rfcbot fcp merge\n\nOverall, I'm in favor of this idea; however, I'd still like to have a discussion about breakage before we merge in.\n\nSee https://github.com/rust-lang/rust/pull/92043#issuecomment-996995222 for my concerns."
+    },
+    {
+      "id": 996996461,
+      "author": "rfcbot",
+      "created_at": "2021-12-17T19:56:24Z",
+      "updated_at": "2026-06-07T15:04:32Z",
+      "body": "@camelid has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @CraftSpider\n* [x] @GuillaumeGomez\n* [x] @Manishearth\n* [x] @Nemo157\n* [x] @camelid\n* [x] @jsha\n* [ ] @jyn514\n* [ ] @ollie27\n\nConcerns:\n\n* ~~anchor formatting~~ resolved by https://github.com/rust-lang/rust/issues/91759#issuecomment-1012496534\n* ~~breakage~~ resolved by https://github.com/rust-lang/rust/issues/91759#issuecomment-1012548149\n* ~~impls~~ resolved by https://github.com/rust-lang/rust/issues/91759#issuecomment-997085268\n* simplify (https://github.com/rust-lang/rust/issues/91759#issuecomment-1019004268)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 996996829,
+      "author": "camelid",
+      "created_at": "2021-12-17T19:57:07Z",
+      "updated_at": "2021-12-17T19:57:07Z",
+      "body": "@rfcbot concern breakage\n\nI'd like to discuss [this](https://github.com/rust-lang/rust/pull/92043#issuecomment-996995222) and for us to all be on the same page before this is merged."
+    },
+    {
+      "id": 996999490,
+      "author": "camelid",
+      "created_at": "2021-12-17T20:02:12Z",
+      "updated_at": "2021-12-17T20:02:26Z",
+      "body": "@rfcbot concern impls\n\nI think we need to namespace by impl too.\n\nFor example, the `primitive.pointer.html` page has impls for both `*const T` and `*mut T`. The methods on each are currently disambiguated using the number suffixes (cc @scottmcm who ran into issues with this), but after this change, I think they would conflict. IIUC, the current implementation in #92043 only namespaces by the parent item (e.g., method name), but what about when there are two impls on a page with the same method names?\n\nNote that this occurs for some user types too, not just the pointer page."
+    },
+    {
+      "id": 997085268,
+      "author": "camelid",
+      "created_at": "2021-12-17T23:16:52Z",
+      "updated_at": "2021-12-17T23:16:52Z",
+      "body": "Ok, I've opened #92052. I haven't started FCP there yet because I think we should finish with this change first to avoid too discussing too many changes at once.\n\n@rfcbot resolve impls\n\nI think the current approach should probably be good enough. I think it should be overall an improvement."
+    },
+    {
+      "id": 997211239,
+      "author": "GuillaumeGomez",
+      "created_at": "2021-12-18T14:36:52Z",
+      "updated_at": "2021-12-18T14:36:52Z",
+      "body": "@rfcbot approve"
+    },
+    {
+      "id": 1009463861,
+      "author": "camelid",
+      "created_at": "2022-01-10T23:48:57Z",
+      "updated_at": "2022-01-10T23:49:18Z",
+      "body": "Thanks Nemo! The only thing blocking this now is my placeholder \"breakage\" concern. Is everyone okay with the breakage this change will cause?\n\n@rfcbot concern anchor formatting\n\nThe one other concern I might propose is the choice of formatting for the anchor prefixes. Should they (roughly) match their parent, e.g., `#method.foo.my-anchor-here`? Or should they be just based on namespaces, e.g., `#v.foo.my-anchor-here`? Or something else? We could always change this later, perhaps with a JS-powered anchor redirect for old anchors, but it'd be best to avoid doing that if possible."
+    },
+    {
+      "id": 1012496534,
+      "author": "camelid",
+      "created_at": "2022-01-13T20:36:51Z",
+      "updated_at": "2022-01-13T20:36:51Z",
+      "body": "@rfcbot resolve anchor formatting\n\nSeems good for now, we can probably figure out a way to change it later if necessary."
+    },
+    {
+      "id": 1012548149,
+      "author": "camelid",
+      "created_at": "2022-01-13T21:57:53Z",
+      "updated_at": "2022-01-13T21:57:53Z",
+      "body": "@rfcbot resolve breakage\n\nNo one's raised concerns about the breakage (this concern was just a placeholder), so I'll resolve this concern. The links broke very easily before anyway."
+    },
+    {
+      "id": 1012548193,
+      "author": "rfcbot",
+      "created_at": "2022-01-13T21:57:57Z",
+      "updated_at": "2022-01-13T21:57:57Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/91759#issuecomment-996996461). :bell:"
+    },
+    {
+      "id": 1019004268,
+      "author": "jsha",
+      "created_at": "2022-01-22T01:19:07Z",
+      "updated_at": "2022-01-22T01:19:07Z",
+      "body": "@rfcbot concern simplify\n\nI'd like to propose a slightly simpler alternative: We could not to generate anchors for most user-generated markdown.\n\nThe headings in the top-doc are usually substantive, and worth linking to on their own, so we could namespace those. For instance https://doc.rust-lang.org/nightly/std/string/struct.String.html#utf-8 would become https://doc.rust-lang.org/nightly/std/string/struct.String.html#top-doc.utf-8.\n\nBut for other places, like https://doc.rust-lang.org/nightly/std/string/struct.String.html#examples-23, users could just as well link to the parent item, https://doc.rust-lang.org/nightly/std/string/struct.String.html#method.as_bytes. For most methods and other items outside the top-doc, having links to specific user sub-headings may not be worth the complexity we add by trying to namespace all of them.\n\nRustdoc currently never generates internal links to user sub-headings, so these anchors are purely an external-facing interface. Right now that interface is mostly broken - the numbered anchors are very subject to breakage. Rather than fixing that interface, maybe we should narrow it."
+    }
+  ]
+}

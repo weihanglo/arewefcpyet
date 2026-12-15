@@ -1,0 +1,83 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 124636,
+  "title": "Make `std::env::{set_var, remove_var}` unsafe in edition 2024",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "tbu-",
+  "created_at": "2024-05-02T22:54:48Z",
+  "closed_at": "2024-05-30T14:26:45Z",
+  "labels": [
+    "O-SGX",
+    "O-hermit",
+    "O-solid",
+    "O-unix",
+    "O-wasi",
+    "O-windows",
+    "S-waiting-on-bors",
+    "T-compiler",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 2111015546,
+      "author": "Amanieu",
+      "created_at": "2024-05-14T19:43:16Z",
+      "updated_at": "2024-05-14T19:43:16Z",
+      "body": "FCP for making these functions `unsafe` in edition 2024. For the actual implementation, this could be reviewed by the compiler team.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 2111015603,
+      "author": "rfcbot",
+      "created_at": "2024-05-14T19:43:19Z",
+      "updated_at": "2024-05-19T01:20:50Z",
+      "body": "Team member @Amanieu has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @cuviper\n* [ ] @joshtriplett\n* [ ] @m-ou-se\n* [ ] @the8472\n* [ ] @thomcc\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2111197170,
+      "author": "Amanieu",
+      "created_at": "2024-05-14T21:51:21Z",
+      "updated_at": "2024-05-19T01:21:04Z",
+      "body": "Yes, it should.\n\n@rfcbot cancel"
+    },
+    {
+      "id": 2111197200,
+      "author": "rfcbot",
+      "created_at": "2024-05-14T21:51:22Z",
+      "updated_at": "2024-05-19T01:21:09Z",
+      "body": "@Amanieu proposal cancelled."
+    },
+    {
+      "id": 2111197363,
+      "author": "Amanieu",
+      "created_at": "2024-05-14T21:51:30Z",
+      "updated_at": "2024-05-19T01:21:15Z",
+      "body": "@rfcbot merge"
+    },
+    {
+      "id": 2111197420,
+      "author": "rfcbot",
+      "created_at": "2024-05-14T21:51:33Z",
+      "updated_at": "2024-05-14T22:16:59Z",
+      "body": "Team member @Amanieu has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [ ] @m-ou-se\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2111228832,
+      "author": "rfcbot",
+      "created_at": "2024-05-14T22:17:15Z",
+      "updated_at": "2024-05-14T22:17:15Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/124636#issuecomment-2111197420). :bell:"
+    },
+    {
+      "id": 2130441462,
+      "author": "rfcbot",
+      "created_at": "2024-05-24T22:24:45Z",
+      "updated_at": "2024-05-24T22:24:45Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/124636#issuecomment-2111197420), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

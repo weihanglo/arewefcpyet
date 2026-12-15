@@ -1,0 +1,70 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 112875,
+  "title": "Rework negative coherence to properly consider impls that only partly overlap",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "compiler-errors",
+  "created_at": "2023-06-21T04:36:25Z",
+  "closed_at": "2023-10-26T12:53:25Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "S-waiting-on-fcp",
+    "T-types",
+    "WG-trait-system-refactor",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors"
+  ],
+  "comments": [
+    {
+      "id": 1686881747,
+      "author": "compiler-errors",
+      "created_at": "2023-08-21T19:11:36Z",
+      "updated_at": "2023-08-21T19:13:18Z",
+      "body": "I think this should go through a T-types FCP since it (partially) commits us to using the new solver. This PR can always be reverted in its totality, and negative coherence is a nightly feature anyways, so any risk is exceedingly thin, and we're not locked into anything per se. \n\nThe main points of this FCP:\n* The new negative coherence algorithm (see PR description for the change of algorithm)\n* Using the new trait solver in negative coherence\n* Removing the FnPtr trait hack, by adding a builtin `Rigid: !FnPtr` impl for all rigid types that are not fn ptrs (in this case, `ty::Ref`).\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 1686881776,
+      "author": "rfcbot",
+      "created_at": "2023-08-21T19:11:37Z",
+      "updated_at": "2023-09-25T14:54:18Z",
+      "body": "Team member @compiler-errors has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @BoxyUwU\n* [x] @aliemjay\n* [x] @compiler-errors\n* [ ] @jackh726\n* [x] @lcnr\n* [ ] @nikomatsakis\n* [x] @oli-obk\n* [x] @spastorino\n\nConcerns:\n\n* ~~why are we not implementing infer vars in the env, if this is blocking us on new solver anyway we may aswell do it \"right\"?~~ resolved by https://github.com/rust-lang/rust/pull/112875#issuecomment-1723609569\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1705512348,
+      "author": "BoxyUwU",
+      "created_at": "2023-09-04T16:26:04Z",
+      "updated_at": "2023-09-04T16:26:04Z",
+      "body": "@rfcbot concern why are we not implementing infer vars in the env, if this is blocking us on new solver anyway we may aswell do it \"right\"?"
+    },
+    {
+      "id": 1723609569,
+      "author": "BoxyUwU",
+      "created_at": "2023-09-18T14:53:02Z",
+      "updated_at": "2023-09-18T14:53:02Z",
+      "body": "@rfcbot resolve why are we not implementing infer vars in the env, if this is blocking us on new solver anyway we may aswell do it \"right\"?"
+    },
+    {
+      "id": 1733885764,
+      "author": "aliemjay",
+      "created_at": "2023-09-25T14:54:14Z",
+      "updated_at": "2023-09-25T14:54:14Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 1733886023,
+      "author": "rfcbot",
+      "created_at": "2023-09-25T14:54:21Z",
+      "updated_at": "2023-09-25T14:54:21Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/112875#issuecomment-1686881776). :bell:"
+    },
+    {
+      "id": 1749077426,
+      "author": "rfcbot",
+      "created_at": "2023-10-05T14:56:17Z",
+      "updated_at": "2023-10-05T14:56:17Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/112875#issuecomment-1686881776), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

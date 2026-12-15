@@ -1,0 +1,40 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 130463,
+  "title": "Generating a documentation for tests",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "ifxfrancois",
+  "created_at": "2024-09-17T11:00:54Z",
+  "closed_at": "2025-10-06T12:32:45Z",
+  "labels": [
+    "A-run-make",
+    "A-rustdoc-json",
+    "T-rustdoc",
+    "T-rustdoc-frontend",
+    "has-merge-commits"
+  ],
+  "comments": [
+    {
+      "id": 2802191797,
+      "author": "notriddle",
+      "created_at": "2025-04-14T16:03:00Z",
+      "updated_at": "2025-04-14T16:03:00Z",
+      "body": "@rfcbot fcp merge"
+    },
+    {
+      "id": 2802191892,
+      "author": "rfcbot",
+      "created_at": "2025-04-14T16:03:02Z",
+      "updated_at": "2025-04-17T16:24:15Z",
+      "body": "Team member @notriddle has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @GuillaumeGomez\n* [ ] @Manishearth\n* [ ] @Nemo157\n* [ ] @aDotInTheVoid\n* [ ] @camelid\n* [ ] @fmease\n* [ ] @jsha\n* [x] @notriddle\n\nConcerns:\n\n* doctests (https://github.com/rust-lang/rust/pull/130463#issuecomment-2802448002)\n* integration-tests (https://github.com/rust-lang/rust/pull/130463#issuecomment-2802448002)\n* motivation (https://github.com/rust-lang/rust/pull/130463#issuecomment-2802448002)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2802448002,
+      "author": "Manishearth",
+      "created_at": "2025-04-14T17:50:11Z",
+      "updated_at": "2025-04-14T17:50:11Z",
+      "body": "@rfcbot concern motivation\n\n> During the development of embedded software, Quality or certifications teams need a quick overview of the tests of a project. \n\nI'm not really convinced of this motivation. This seems perfect for a domain specific tool, perhaps one consuming rustdoc JSON output.\n\n\nIf we are going down this path I would expect a lot more work on what test documentation might look like, how it should be presented, etc, and probably an RFC.\n\nMy subsequent two concerns somewhat reflect my issue with this motivation; as something written with a rather domain specific motivation, it overindexes on a particular way of testing Rust code.\n\n@rfcbot concern doctests\n\nWhat about doctests? Different projects have different conventions here: some projects have doctests as their primary method of testing, some have unit/integration tests that cover everything important and just run doctests as a way of keeping the examples working.\n\n\n@rfcbot concern integration-tests\n\nWhat about integration tests? These are not handled here at all."
+    }
+  ]
+}

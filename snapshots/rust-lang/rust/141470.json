@@ -1,0 +1,73 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 141470,
+  "title": "Add new `function_casts_as_integer` lint",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "GuillaumeGomez",
+  "created_at": "2025-05-23T20:38:37Z",
+  "closed_at": "2025-11-11T13:29:46Z",
+  "labels": [
+    "A-run-make",
+    "I-lang-radar",
+    "O-unix",
+    "O-windows",
+    "S-waiting-on-bors",
+    "T-clippy",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "needs-fcp"
+  ],
+  "comments": [
+    {
+      "id": 3462710544,
+      "author": "joshtriplett",
+      "created_at": "2025-10-29T17:03:42Z",
+      "updated_at": "2025-10-29T17:03:42Z",
+      "body": "We discussed this one again in @rust-lang/lang. Given the desire to ship this lint and catch bugs (including potentially security-sensitive bugs), and given discussion with @Amanieu that suggests a trait-based solution may be further off than previously expected[1], we'd like to go ahead and ship this lint with the suggestion `as *const () as usize` for the \"I really meant it\" case, for now. (And, of course, the more common \"that's not what I meant\" cases should be more prominent.)\n\n[1] Among other things, we'd need a `FnStatic` trait in addition to `FnPtr`, we may want to change the methods to return `usize`, we may want to have methods for both `addr` and `expose_provenance`, and other potential design considerations.\n\nSo, I'm proposing to ship this lint with the suggestion `as *const () as usize` to suppress the lint in the \"I really meant it\" case.\n\n@rfcbot merge"
+    },
+    {
+      "id": 3462710656,
+      "author": "rust-rfcbot",
+      "created_at": "2025-10-29T17:03:44Z",
+      "updated_at": "2025-10-29T17:08:04Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3462712634,
+      "author": "traviscross",
+      "created_at": "2025-10-29T17:04:19Z",
+      "updated_at": "2025-10-29T17:04:19Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 3462722734,
+      "author": "nikomatsakis",
+      "created_at": "2025-10-29T17:07:16Z",
+      "updated_at": "2025-10-29T17:07:16Z",
+      "body": "@rfcbot reviewed\n\nI believe it would be better to give people a more ergonomic expansion (I hate the \"cast to raw then cast to usize\" pattern) as well as guiding people *away* from mixing code/data pointers, but we can't have perfect be enemy of good here. "
+    },
+    {
+      "id": 3462723212,
+      "author": "rust-rfcbot",
+      "created_at": "2025-10-29T17:07:24Z",
+      "updated_at": "2025-10-29T17:07:24Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/141470#issuecomment-3462710656). :bell:"
+    },
+    {
+      "id": 3462724811,
+      "author": "tmandry",
+      "created_at": "2025-10-29T17:07:53Z",
+      "updated_at": "2025-10-29T17:07:53Z",
+      "body": "@rfcbot reviewed\n\n> I believe it would be better to give people a more ergonomic expansion (I hate the \"cast to raw then cast to usize\" pattern) as well as guiding people _away_ from mixing code/data pointers, but we can't have perfect be enemy of good here.\n\nAgreed."
+    },
+    {
+      "id": 3506722631,
+      "author": "rust-rfcbot",
+      "created_at": "2025-11-08T17:07:28Z",
+      "updated_at": "2025-11-08T17:07:28Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/141470#issuecomment-3462710656), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

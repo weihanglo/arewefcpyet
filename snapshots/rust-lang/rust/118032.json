@@ -1,0 +1,48 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 118032,
+  "title": "guarantee that char and u32 are ABI-compatible",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "RalfJung",
+  "created_at": "2023-11-18T07:25:51Z",
+  "closed_at": "2023-12-11T06:09:43Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-compiler",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors"
+  ],
+  "comments": [
+    {
+      "id": 1823161874,
+      "author": "scottmcm",
+      "created_at": "2023-11-22T17:07:02Z",
+      "updated_at": "2023-11-22T17:08:24Z",
+      "body": "We discussed this in the T-Lang triage meeting today.\n\nThere was some discussion about whether it'd ever be reasonable to want to do something more optimal here -- maybe passing three `char`s in a 64-bit register, or using a 24-bit register on a chip that had such a thing.\n\nBut as I understood it, the takeaway was that those were considered too unusual to be worth doing, vs the simple rule that people are probably already expecting to be the case (given the size+align match), so let's get confirmation of that:\n\n@rfcbot fcp merge "
+    },
+    {
+      "id": 1823161919,
+      "author": "rfcbot",
+      "created_at": "2023-11-22T17:07:04Z",
+      "updated_at": "2023-11-30T15:41:15Z",
+      "body": "Team member @scottmcm has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n* [ ] @tmandry\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1834025187,
+      "author": "rfcbot",
+      "created_at": "2023-11-30T15:41:57Z",
+      "updated_at": "2023-11-30T15:41:57Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/118032#issuecomment-1823161919). :bell:"
+    },
+    {
+      "id": 1849001289,
+      "author": "rfcbot",
+      "created_at": "2023-12-10T15:49:28Z",
+      "updated_at": "2023-12-10T15:49:28Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/118032#issuecomment-1823161919), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

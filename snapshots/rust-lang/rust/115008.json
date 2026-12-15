@@ -1,0 +1,48 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 115008,
+  "title": "stricter hidden type wf-check",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "aliemjay",
+  "created_at": "2023-08-19T20:50:51Z",
+  "closed_at": "2024-03-06T12:18:41Z",
+  "labels": [
+    "A-impl-trait",
+    "S-waiting-on-review",
+    "T-types",
+    "WG-trait-system-refactor",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1757775356,
+      "author": "oli-obk",
+      "created_at": "2023-10-11T14:07:53Z",
+      "updated_at": "2023-10-11T14:07:53Z",
+      "body": "This PR fixes a soundness hole, where we were failing to check that hidden types are actually well formed wrt to lifetimes. From a not-well formed hidden type you can easily satisfy trait bounds that make no sense and thus allow treating any lifetime as another lifetime that lives longer.\n\nThe implementation adds well-formedness predicates, which should always be sound and at worst a performance issue (#114933 does the same thing). In addition, during wf check of RPIT and async fn return types we do region checking of these opaques within their owning function, catching the remaining soundness bugs (which is what #114740 does).\n\nI do not believe there is any possible risk with this PR, beyond causing breakage for benign code that just forgot some bounds somewhere. Crater showed 3 such cases, which all have PRs opened, with only one not having been noticed by the crate owners yet.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 1757775398,
+      "author": "rfcbot",
+      "created_at": "2023-10-11T14:07:55Z",
+      "updated_at": "2023-11-09T13:56:02Z",
+      "body": "Team member @oli-obk has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @BoxyUwU\n* [x] @aliemjay\n* [x] @compiler-errors\n* [x] @jackh726\n* [x] @lcnr\n* [ ] @nikomatsakis\n* [x] @oli-obk\n* [x] @spastorino\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1784388820,
+      "author": "rfcbot",
+      "created_at": "2023-10-30T02:42:39Z",
+      "updated_at": "2023-10-30T02:42:39Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/115008#issuecomment-1757775398). :bell:"
+    },
+    {
+      "id": 1803075581,
+      "author": "rfcbot",
+      "created_at": "2023-11-09T02:42:44Z",
+      "updated_at": "2023-11-09T02:42:44Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/115008#issuecomment-1757775398), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

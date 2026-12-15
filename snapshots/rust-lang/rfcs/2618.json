@@ -1,0 +1,51 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 2618,
+  "title": "RFC: Using enums like traits",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "porky11",
+  "created_at": "2018-12-25T23:23:13Z",
+  "closed_at": "2019-01-21T22:36:17Z",
+  "labels": [
+    "A-data-types",
+    "A-machine",
+    "A-sum-types",
+    "A-syntax",
+    "A-traits",
+    "A-typesystem",
+    "T-lang",
+    "closed",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 451278318,
+      "author": "nikomatsakis",
+      "created_at": "2019-01-03T21:10:44Z",
+      "updated_at": "2019-01-03T21:10:44Z",
+      "body": "@rfcbot fcp close\n\nIn general, I do think that enums and traits have interesting overlap -- there is a clear desire to have types for enum variants (as in #2593) and it seems like enums and sealed traits are conceptually very similar. Despite that, I am moving to close this RFC, for a few reasons:\n\n- the text itself is quite vague -- it is a bit hard for me to tell precisely problem is being attacked here (and I see @Centril made some similar comments in the past). \n- I don't think that major rework of enums currently aligns well with our current priorities or those priorities we are likely to set in the upcoming roadmap. \n- there are other pending RFCs (e.g., https://github.com/rust-lang/rfcs/pull/2593) which seem to be more clearly specified and likely have substantial overlap. I would encourage the author to take a look at #2593 and see what overlap exists."
+    },
+    {
+      "id": 451278320,
+      "author": "rfcbot",
+      "created_at": "2019-01-03T21:10:44Z",
+      "updated_at": "2019-01-31T13:51:36Z",
+      "body": "Team member @nikomatsakis has proposed to close this. The next step is review by the rest of the tagged teams:\n\n* [x] @Centril\n* [x] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @nrc\n* [x] @pnkfelix\n* [x] @scottmcm\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 453676755,
+      "author": "rfcbot",
+      "created_at": "2019-01-11T22:25:53Z",
+      "updated_at": "2019-01-11T22:25:53Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2618#issuecomment-451278320). :bell:"
+    },
+    {
+      "id": 456216027,
+      "author": "rfcbot",
+      "created_at": "2019-01-21T22:36:16Z",
+      "updated_at": "2019-01-21T22:36:16Z",
+      "body": "The final comment period, with a disposition to **close**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2618#issuecomment-451278320), is now **complete**.\n\nBy the power vested in me by Rust, I hereby close this RFC."
+    }
+  ]
+}

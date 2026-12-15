@@ -1,0 +1,63 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 90291,
+  "title": "Loosen the bound on the Debug implementation of Weak.",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "geeklint",
+  "created_at": "2021-10-26T01:51:05Z",
+  "closed_at": "2023-01-09T01:09:56Z",
+  "labels": [
+    "A-rc",
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "needs-fcp"
+  ],
+  "comments": [
+    {
+      "id": 955599587,
+      "author": "joshtriplett",
+      "created_at": "2021-10-30T22:04:40Z",
+      "updated_at": "2021-10-30T22:04:40Z",
+      "body": "This seems reasonable to me for exactly the stated reason: the Debug impl for Weak should never try to upgrade to get access to the thing it contains in order to print it.\n\n@rfcbot merge"
+    },
+    {
+      "id": 955599591,
+      "author": "rfcbot",
+      "created_at": "2021-10-30T22:04:41Z",
+      "updated_at": "2022-12-28T13:21:23Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [x] @m-ou-se\n* [x] @yaahc\n\nConcerns:\n\n* ~~better-use-case~~ resolved by https://github.com/rust-lang/rust/pull/90291#issuecomment-1366649045\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 956196380,
+      "author": "BurntSushi",
+      "created_at": "2021-11-01T12:34:37Z",
+      "updated_at": "2021-11-01T12:34:37Z",
+      "body": "Thanks for sharing! It makes me a little uneasy to do this without something more compelling to be honest. If you're already doing a custom debug impl for `Arc<Shared>`, it doesn't seem that bad to do one more for `Weak<Shared>`. I grant that everyone here is right in that `Weak` probably doesn't need the `fmt::Debug` restriction, but I'd rather take the conservative side of things here: if the restriction isn't costing us much and putting it back would be difficult should we turn out to be wrong, then I'd rather just keep it.\n\n@rfcbot concern better-use-case"
+    },
+    {
+      "id": 1366649045,
+      "author": "BurntSushi",
+      "created_at": "2022-12-28T13:21:12Z",
+      "updated_at": "2022-12-28T13:21:12Z",
+      "body": "@thomcc It's because I have a concern registered, which blocks FCP. I hadn't seen the latest replies here (or forgot about them), but I think it's good enough for me.\n\n@rfcbot resolve better-use-case"
+    },
+    {
+      "id": 1366649084,
+      "author": "rfcbot",
+      "created_at": "2022-12-28T13:21:17Z",
+      "updated_at": "2022-12-28T13:21:17Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/90291#issuecomment-955599591). :bell:"
+    },
+    {
+      "id": 1374480522,
+      "author": "rfcbot",
+      "created_at": "2023-01-07T13:23:44Z",
+      "updated_at": "2023-01-07T13:23:44Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/90291#issuecomment-955599591), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 91000,
+  "title": "Make ptr range iterable",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "dtolnay",
+  "created_at": "2021-11-18T05:52:51Z",
+  "closed_at": "2021-12-02T22:30:54Z",
+  "labels": [
+    "A-raw-pointers",
+    "T-libs-api",
+    "needs-fcp"
+  ],
+  "comments": [
+    {
+      "id": 973359949,
+      "author": "dtolnay",
+      "created_at": "2021-11-18T22:52:23Z",
+      "updated_at": "2021-11-18T22:52:23Z",
+      "body": "The code review isn't done yet but gonna check whether anyone else would be on board with having this impl. @rust-lang/libs-api &mdash; please see the PR description.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 973359991,
+      "author": "rfcbot",
+      "created_at": "2021-11-18T22:52:24Z",
+      "updated_at": "2021-11-19T13:19:11Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [ ] @m-ou-se\n* [ ] @yaahc\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 985054301,
+      "author": "dtolnay",
+      "created_at": "2021-12-02T22:30:43Z",
+      "updated_at": "2021-12-02T22:30:43Z",
+      "body": "I didn't want to immediately kill discussion here because this PR is still relevant if there turns out to be an intransitive preference: if we prefer #91390 over this PR, but we prefer doing nothing over #91390 (i.e. it isn't worth adding), but I prefer this PR over doing nothing.\n\nWe can reopen if this turns out preferred after looking at #91390.\n\n@rfcbot fcp cancel"
+    },
+    {
+      "id": 985054311,
+      "author": "rfcbot",
+      "created_at": "2021-12-02T22:30:44Z",
+      "updated_at": "2021-12-02T22:30:44Z",
+      "body": "@dtolnay proposal cancelled."
+    }
+  ]
+}

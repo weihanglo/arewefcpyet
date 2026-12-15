@@ -1,0 +1,46 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 57656,
+  "title": "Deprecate the unstable Vec::resize_default",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "scottmcm",
+  "created_at": "2019-01-16T04:54:21Z",
+  "closed_at": "2019-02-23T00:15:48Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 454758703,
+      "author": "SimonSapin",
+      "created_at": "2019-01-16T12:17:12Z",
+      "updated_at": "2019-01-16T12:17:12Z",
+      "body": "@leonardo-m The point is to emit a deprecation warning where this method is used, to leave some time for users to move to `.resize_with(Default::default)` instead, before we remove `resize_default`.\n\nI’m ok with going in this direction, let’s see about the rest of the team:\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 454758705,
+      "author": "rfcbot",
+      "created_at": "2019-01-16T12:17:13Z",
+      "updated_at": "2019-01-27T20:55:02Z",
+      "body": "Team member @SimonSapin has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Kimundi\n* [x] @SimonSapin\n* [x] @alexcrichton\n* [ ] @dtolnay\n* [x] @sfackler\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 457953442,
+      "author": "rfcbot",
+      "created_at": "2019-01-27T20:56:01Z",
+      "updated_at": "2019-01-27T20:56:01Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/57656#issuecomment-454758705). :bell:"
+    },
+    {
+      "id": 461185098,
+      "author": "rfcbot",
+      "created_at": "2019-02-06T20:59:16Z",
+      "updated_at": "2019-02-06T20:59:16Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/57656#issuecomment-454758705), is now **complete**."
+    }
+  ]
+}

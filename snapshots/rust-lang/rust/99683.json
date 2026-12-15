@@ -1,0 +1,30 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 99683,
+  "title": "regression: Join impl for OsStr insufficiently generic",
+  "kind": "issue",
+  "state": "closed",
+  "author": "Mark-Simulacrum",
+  "created_at": "2022-07-24T16:25:56Z",
+  "closed_at": "2022-08-17T13:10:40Z",
+  "labels": [
+    "T-libs-api",
+    "regression-from-stable-to-stable"
+  ],
+  "comments": [
+    {
+      "id": 1197270542,
+      "author": "yaahc",
+      "created_at": "2022-07-27T19:24:54Z",
+      "updated_at": "2022-07-27T19:30:23Z",
+      "body": "We discussed this in the libs-api team meeting today[^1] and our preliminary consensus was that this is acceptable breakage, though I'm going to run a poll to confirm this because we did this weeks meeting async so I'm not sure everyone who wanted to participate in that discussion has done so already.\n\n@rfcbot poll libs-api Is this breakage acceptable?\n\nAlso, we're interested in trying out the suggestion to expand the impl and see if we run into any overlap or inference breakage issues.\n\nLast but not least, I'm curious if anyone knows why the existing bound was chosen to be `S: Borrow` instead of `S: AsRef`.\n\nedit: race condition\n\n[^1]: https://rust-lang.zulipchat.com/#narrow/stream/259402-t-libs.2Fmeetings/topic/Meetings.202022-07-27/near/291096605"
+    },
+    {
+      "id": 1197270564,
+      "author": "rfcbot",
+      "created_at": "2022-07-27T19:24:55Z",
+      "updated_at": "2022-08-09T15:30:40Z",
+      "body": "Team member @yaahc has asked teams: T-libs-api, for consensus on: \n > Is this breakage acceptable?\n\n* [x] @Amanieu\n* [ ] @BurntSushi\n* [ ] @dtolnay\n* [x] @joshtriplett\n* [x] @m-ou-se\n* [x] @yaahc\n"
+    }
+  ]
+}

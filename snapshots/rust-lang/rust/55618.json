@@ -1,0 +1,99 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 55618,
+  "title": "Stabilize uniform paths on Rust 2018",
+  "kind": "issue",
+  "state": "closed",
+  "author": "withoutboats",
+  "created_at": "2018-11-02T16:29:22Z",
+  "closed_at": "2019-01-12T23:00:19Z",
+  "labels": [
+    "T-lang"
+  ],
+  "comments": [
+    {
+      "id": 435437716,
+      "author": "withoutboats",
+      "created_at": "2018-11-02T16:33:14Z",
+      "updated_at": "2018-11-02T16:33:14Z",
+      "body": "@rfcbot fcp merge"
+    },
+    {
+      "id": 435437727,
+      "author": "rfcbot",
+      "created_at": "2018-11-02T16:33:16Z",
+      "updated_at": "2019-01-09T17:24:57Z",
+      "body": "Team member @withoutboats has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @Centril\n* [x] @aturon\n* [ ] @cramertj\n* [x] @eddyb\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @nrc\n* [x] @pnkfelix\n* [x] @scottmcm\n* [x] @withoutboats\n\nConcerns:\n\n* ~~file-centric-behavior~~ resolved by https://github.com/rust-lang/rust/issues/55618#issuecomment-435508791\n* ~~idiomatic_use~~ resolved by https://github.com/rust-lang/rust/issues/55618#issuecomment-437520587\n* ~~implementation~~ resolved by https://github.com/rust-lang/rust/issues/55618#issuecomment-452779532\n* ~~stabilization-report-and-tests~~ resolved by https://github.com/rust-lang/rust/issues/55618#issuecomment-450490041\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 435454393,
+      "author": "Centril",
+      "created_at": "2018-11-02T17:35:11Z",
+      "updated_at": "2018-11-02T17:47:19Z",
+      "body": "Excellent writeup @withoutboats. ❤️ \n\n## Report & Tests\n\n@rfcbot concern stabilization-report-and-tests\n\nBefore we stabilize `uniform_paths`, I think we need a stabilization report that documents what behavior is being stabilized (and what is not), and tests for that behavior. Since @petrochenkov and @eddyb have been at the forefront of implementing the behavior, maybe they could write up the report?\n\n## File-centric behavior\n\n@rfcbot concern file-centric-behavior\n\nAs for what we're going to stabilize here, @nikomatsakis noted in [the paper document](https://paper.dropbox.com/doc/Lang-team-stance-on-modules--AQ0MRFpF0mLXd7CEqvwhSN2oAg-cvcNJv9qnNUeWXMcvLGzs) that a more file-centric adaptation of `uniform_paths` is favourable such that you may write:\n\n```rust\nuse std::sync::Arc;\n\nmod foo {\n    mod bar {\n        // uses the `use` from parent module, because it is in the same file\n        fn baz() -> Arc<u32> { ... }\n    }\n}\n```\n\n### Benefits\n\nThe file-centric approach is beneficial mainly because it is quite common for languages to take such an approach and Rust is the odd fish in the bunch; By adopting an approach where the above snippet is legal, the speed-bump when learning Rust can be reduced. For example, in Java, inner classes can see the imports at the top of the file.\n\nAnother benefit of the file-centric approach is that you no longer have to write the `use super::*;` boilerplate, which is arguably a misfeature, anymore. This makes writing unit tests more ergonomic:\n\n```rust\nuse some_crate::Thing;\n\nfn foo(x: Bar) -> Baz { ... }\n\n#[cfg(test)]\nmod test {\n    // use super::*;\n    // ^-- you don't have to do this anymore.\n\n    ...\n}\n```\n\n### Drawbacks\n\nI see two principal drawbacks with the file-centric behavior:\n\n1. It encourages writing large files and thus may diminish the maintainability of large projects.\n\n2. Inline modules are no longer units that can be so easily refactored. For example, if you want to move an inline `mod foo { ... }` into a dedicated file, then you may need to scroll up to the beginning of the file and copy the `use` statements. This can be mitigated with IDEs -- but not everyone have those.\n\nOne mitigating factor here is that it is unlikely to have inline modules which nest; the most common use of inline modules are for unit tests or for small modules that contain platform specific behavior -- in the language team meeting, everyone agreed that this was the case and that nested inline modules were not commonly used.\n\n### Conclusion\n\nAll in all, while I was initially somewhat skeptical about the file-centric behavior, I think it is in line with one of the core goals of `uniform_paths` -- to make the module system intuitive and easy to learn. Therefore, I'd like to propose that we incorporate the file-centric behavior into the stabilization (EDIT: or at least make it possible after stabilization...).\n\nWhy does it have to happen now? Consider the following ([playground](https://play.rust-lang.org/?version=nightly&mode=debug&edition=2018&gist=38b63dcd1ad3a0cc830a581b9f768e02)):\n\n```rust\n// Nightly, Edition 2018 on.\n\n#![feature(uniform_paths)]\n\n// Let's assume that there's a crate `foo` in the extern prelude with `foobar` in it.\n\nmod foo {\n    pub fn foobar() -> u8 { 1 }\n}\n\nmod bar {\n    fn barfoo() -> u8 {\n        // With the current `uniform_paths`,\n        // there's no conflict as far as the resolution system sees it.\n        //\n        // Thus, if `foo` is in the extern prelude, it will resolve to the\n        // `foo` crate and not `foo` the sibling module. If we allow that\n        // to pass, then a *breaking change* will be the result if we change\n        // to the file centric behavior.\n        foo::foobar()\n    }\n}\n```"
+    },
+    {
+      "id": 435508791,
+      "author": "Centril",
+      "created_at": "2018-11-02T21:04:40Z",
+      "updated_at": "2018-11-04T14:40:25Z",
+      "body": "> * Second, I don't think decisions like this (or implementation work like this) need to be done in the last moment.\n\nSo I take it you don't think it can be feasibly implemented in the short period remaining until Edition 2018 ships?\n\n> * Third, it's always possible to do backward-compatibly with some opt-in syntax `#[transparent] mod m { ... }` or something. (Pro: can work on out-of-line modules as well.)\n\nI don't think that would be worth it and it would just be even more technical debt; the idea is that it should be intuitive by default... using that attribute wouldn't be.\n\n> * Fourth, some opt-out syntax is probably needed anyway. What if you actually need the isolation provided by modules? Moving code into a separate file is not always possible or convenient (e.g. what if the module is generated by a macro).\n\nThis makes a lot of sense, so it seems like the file-centric idea might need some design work + process given that.\n\n> So, my suggestion would be to pursue this in some opt-in form after the edition is released. Then if it's implemented, 2-3 years of usage experience should be enough to decide whether it should be enabled by default in some cases in Rust 2021 or not.\n\nI suppose that the file-centric approach isn't very actionable right now and neither are the forward-compatibility hacks to make it possible later...\n\nI think we might just have to either use forward-compat warnings later (and implement them mid-edition-2018), or do it in Rust 2021 (tho the technical debt isn't great...). Therefore...\n@rfcbot resolve file-centric-behavior"
+    },
+    {
+      "id": 436014197,
+      "author": "cramertj",
+      "created_at": "2018-11-05T19:58:12Z",
+      "updated_at": "2018-11-05T19:58:12Z",
+      "body": "@rfcbot concern idiomatic_use\n\nI won't leave this concern around for long as I'm not interested in blocking progress here, but I want to make sure we nail down some general idea of what an idiomatic \"use\" import block looks like-- specifically, how crate-internal imports are distinguished from non-crate-internal imports. Under uniform_paths, what is the idiomatic way to write a set of `use` imports? Under the current 2018 edition, I usually write something like this:\n\n```rust\nuse {\n    crate::xxx,\n    super::yyy,\n    self::my_local_mod::zzz,\n    external_crate_one::aaa,\n    external_crate_two::bbb,\n};\n```\n`rustfmt` knows to keep `self::`, `crate::`, and `super::` imports separate from the rest of the list of crates. However, if `uniform_paths` stabilizes, we no longer require a `self::` prefix. This will cause `rustfmt` to sort the `self::` imports in with all of the external crate imports:\n\n```rust\nuse {\n    crate::xxx,\n    super::yyy,\n    external_crate_one::aaa,\n    my_local_mod::zzz,\n    external_crate_two::bbb.\n};\n```\nI think we're all on the same page that we *don't* want that (though I've been wrong before :wink:-- perhaps some are fine with this since it mirrors the ambiguity in non-`use` paths?). So, what's an idiom-minded Rustacean to do? One option would be to pull all crate-local imports into a separate block, like so:\n```rust\nuse {\n    crate::xxx,\n    super::yyy,\n    my_local_mod::zzz,\n};\nuse {\n    external_crate_one::aaa,\n    external_crate_two::zzz,\n};\n```\nAnother variation on this option would be to leave a blank space line after all crate-local imports. Another option would be to pair the `use` statement with the definition of the local item being imported from:\n\n```rust\nuse {\n    ...\n};\n...\nmod foo;\nuse foo::bar;\n...\nenum X { A, B, C };\nuse X::*;\n```\nThis makes it abundantly clear where the import is coming from, but leaves imports scattered around the  module rather than visible in one chunk at the top.\n\nOnce we decide on an idiomatic pattern, we should discuss how we can enforce it by tailoring rustfmt, rustc error messages, clippy, etc. appropriately, and how we make the distinction clear to users unfamiliar with the idiom."
+    },
+    {
+      "id": 437200471,
+      "author": "cramertj",
+      "created_at": "2018-11-08T23:57:57Z",
+      "updated_at": "2018-11-09T01:03:54Z",
+      "body": "@rfcbot resolve idiomatic_use\n\nGeneral consensus is that idiomatic use of this feature requires users to separate items being imported from the current module from items imported from external crates, either through a separate `use` import or by introducing a blank line between the imports. I'm concerned that these properties can't be upheld by rustfmt without implementing expansion and name resolution, which isn't possible when formatting a single file. However, I recognize that the concern I have is difficult to weigh against the undeniable learnability benefits uniform_paths brings.\n\nunform_paths gets us closer to the one-path vision, and I'm looking forward to seeing a new generation of Rustaceans who *aren't* confused by the module system ;)"
+    },
+    {
+      "id": 437205772,
+      "author": "aturon",
+      "created_at": "2018-11-09T00:25:02Z",
+      "updated_at": "2018-11-09T00:25:02Z",
+      "body": "@rfcbot concern implementation\n\nI wanted to log the concern raised by @petrochenkov on Discord:\n\n> I'm wary of stabilizing uniform paths until\n> - the reimplementation lands\n> - some large project (e.g. Servo) migrates to it and doesn't encounter a bunch of \"import resolution is stuck\" errors\n> It's a quite fragile feature and the current approximate implementation doesn't fully represent the possible issues.\n\nGiven that the edition release is 4 weeks away, and we should have artifacts ready in probably 2 weeks time, I feel like the above is probably a show-stopper for moving to uniform paths at the Edition release, and we should hold off until the next cycle.\n\nThoughts?"
+    },
+    {
+      "id": 450391423,
+      "author": "petrochenkov",
+      "created_at": "2018-12-28T16:57:38Z",
+      "updated_at": "2018-12-28T16:58:56Z",
+      "body": "@rfcbot resolve implementation\n\nEDIT: Apparently @aturon should do this to mark the concern in https://github.com/rust-lang/rust/issues/55618#issuecomment-435437727 as resolved."
+    },
+    {
+      "id": 450490041,
+      "author": "Centril",
+      "created_at": "2018-12-29T12:36:39Z",
+      "updated_at": "2018-12-29T12:36:39Z",
+      "body": "@rfcbot resolve stabilization-report-and-tests\n\nDone in https://github.com/rust-lang/rust/pull/56759."
+    },
+    {
+      "id": 452779532,
+      "author": "aturon",
+      "created_at": "2019-01-09T17:24:54Z",
+      "updated_at": "2019-01-09T17:24:54Z",
+      "body": "@rfcbot resolve implementation"
+    },
+    {
+      "id": 452779554,
+      "author": "rfcbot",
+      "created_at": "2019-01-09T17:24:58Z",
+      "updated_at": "2019-01-09T17:24:58Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/55618#issuecomment-435437727). :bell:"
+    },
+    {
+      "id": 453790379,
+      "author": "Centril",
+      "created_at": "2019-01-12T23:57:46Z",
+      "updated_at": "2019-01-12T23:57:46Z",
+      "body": "@ErichDonGubler well, due to time constraints it will already be in 1.32 and FCP in https://github.com/rust-lang/rust/pull/56759#issuecomment-451265677 will complete in 1 day.\n\n@rfcbot cancel"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 141401,
+  "title": "Decide whether to separate `cfg(version(\"..\"))` and `cfg_has_version`",
+  "kind": "issue",
+  "state": "closed",
+  "author": "traviscross",
+  "created_at": "2025-05-22T16:43:20Z",
+  "closed_at": "2025-05-28T21:34:56Z",
+  "labels": [
+    "C-discussion",
+    "F-cfg_version",
+    "T-lang"
+  ],
+  "comments": [
+    {
+      "id": 2901908718,
+      "author": "traviscross",
+      "created_at": "2025-05-22T16:45:55Z",
+      "updated_at": "2025-05-22T16:45:55Z",
+      "body": "Proposal: For the reasons outlined by @joshtriplett, I propose that we separate these questions and reopen the stabilization PR for `cfg(version(\"..\"))` in its original form.  We can separately and later consider the question of `cfg(has_cfg_version)`.\n\n@rfcbot poll\n"
+    },
+    {
+      "id": 2901908791,
+      "author": "rfcbot",
+      "created_at": "2025-05-22T16:45:57Z",
+      "updated_at": "2025-05-28T16:34:50Z",
+      "body": "Team member @traviscross has asked teams: T-lang, for consensus on: \n > \n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [x] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n"
+    },
+    {
+      "id": 2916954798,
+      "author": "tmandry",
+      "created_at": "2025-05-28T16:33:44Z",
+      "updated_at": "2025-05-28T16:33:44Z",
+      "body": "We discussed this in the lang call today. I was hoping that `cfg_has_version` would be a simple and uncontroversial addition. It turned out to be simple to implement, but not entirely uncontroversial. I'm therefore willing to check my box and not block `cfg(version(\"..\"))` as promised.\n\nIn tandem with the stabilization of `cfg(version(\"..\"))`, I plan to write up a simple RFC for `cfg_has_version`. My hope is to get them in as close together as possible to simplify the user story.\n\n@rfcbot reviewed"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 64325,
+  "title": "Stabilize nested self receivers in 1.41.0",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "cramertj",
+  "created_at": "2019-09-09T22:32:21Z",
+  "closed_at": "2019-11-28T00:37:13Z",
+  "labels": [
+    "A-spurious",
+    "S-waiting-on-author",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 539720551,
+      "author": "cramertj",
+      "created_at": "2019-10-08T21:55:18Z",
+      "updated_at": "2019-10-08T21:55:18Z",
+      "body": "@rfcbot fcp merge\n\nI'd like to propose stabilizing the nesting portion of the arbitrary_self_types feature. A number of arbitrary_self_types were stabilized in https://github.com/rust-lang/rust/issues/55786. However, it was decided to [omit composed receivers](https://github.com/rust-lang/rust/issues/55786#issuecomment-440275793) like `&Rc<Self>`, `&&Self`, etc. because they weren't needed for the futures and `Pin` MVP. However, these composed `Self` types are quite useful and don't represent significant additional feature surface area (see https://github.com/rust-lang/rust/pull/62282 for one place in the standard library that wants them). Note that these composed `Self` types are not object-safe. Tests for the feature can be found [here](https://github.com/cramertj/rust/tree/nested-self-types/src/test/ui/self), with [elision-specific tests in this subdirectory](https://github.com/cramertj/rust/tree/nested-self-types/src/test/ui/self/elision)."
+    },
+    {
+      "id": 539720755,
+      "author": "rfcbot",
+      "created_at": "2019-10-08T21:56:02Z",
+      "updated_at": "2019-10-17T19:01:06Z",
+      "body": "Team member @cramertj has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Centril\n* [x] @cramertj\n* [x] @eddyb\n* [ ] @joshtriplett\n* [x] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 543319538,
+      "author": "rfcbot",
+      "created_at": "2019-10-17T19:10:27Z",
+      "updated_at": "2019-10-17T19:10:27Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/64325#issuecomment-539720755). :bell:"
+    },
+    {
+      "id": 546724476,
+      "author": "rfcbot",
+      "created_at": "2019-10-27T19:14:48Z",
+      "updated_at": "2019-10-27T19:14:48Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/64325#issuecomment-539720755), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

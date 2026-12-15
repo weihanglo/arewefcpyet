@@ -1,0 +1,77 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 153513,
+  "title": "Syntactically reject equality predicates",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "fmease",
+  "created_at": "2026-03-06T19:05:50Z",
+  "closed_at": "2026-06-08T01:09:26Z",
+  "labels": [
+    "A-rustdoc-json",
+    "I-lang-radar",
+    "S-waiting-on-bors",
+    "T-clippy",
+    "T-compiler",
+    "T-lang",
+    "T-rustdoc-frontend",
+    "T-rustfmt",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "needs-fcp",
+    "rla-silenced",
+    "to-announce",
+    "waived-reference-pr"
+  ],
+  "comments": [
+    {
+      "id": 4083337567,
+      "author": "nikomatsakis",
+      "created_at": "2026-03-18T15:14:01Z",
+      "updated_at": "2026-03-18T15:14:01Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 4127459349,
+      "author": "tmandry",
+      "created_at": "2026-03-25T15:20:08Z",
+      "updated_at": "2026-03-25T15:21:40Z",
+      "body": "Like Jack, I was skeptical because I thought this would make it harder to introduce these in the future. But since we don't have any macro matchers today that can match over a where clause / bound, it won't do that.\n\n@rfcbot fcp merge lang"
+    },
+    {
+      "id": 4127461194,
+      "author": "rust-rfcbot",
+      "created_at": "2026-03-25T15:20:23Z",
+      "updated_at": "2026-03-25T15:20:55Z",
+      "body": "Team member @tmandry has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [x] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 4127462998,
+      "author": "traviscross",
+      "created_at": "2026-03-25T15:20:37Z",
+      "updated_at": "2026-03-25T15:20:37Z",
+      "body": "Thanks @fmease for pushing this forward; thanks @jackh726 for looking into this.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 4127464803,
+      "author": "rust-rfcbot",
+      "created_at": "2026-03-25T15:20:52Z",
+      "updated_at": "2026-03-25T15:20:52Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/153513#issuecomment-4127461194). :bell:"
+    },
+    {
+      "id": 4127469021,
+      "author": "nikomatsakis",
+      "created_at": "2026-03-25T15:21:23Z",
+      "updated_at": "2026-03-25T15:21:23Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 4187270506,
+      "author": "rust-rfcbot",
+      "created_at": "2026-04-04T15:23:54Z",
+      "updated_at": "2026-04-04T15:23:54Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/153513#issuecomment-4127461194), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

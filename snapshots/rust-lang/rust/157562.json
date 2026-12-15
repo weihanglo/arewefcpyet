@@ -1,0 +1,71 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 157562,
+  "title": "Avoid computing layout of enums with non-int discriminants",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "sjwang05",
+  "created_at": "2026-06-07T06:36:33Z",
+  "closed_at": "2026-09-25T08:51:02Z",
+  "labels": [
+    "I-lang-radar",
+    "S-waiting-on-bors",
+    "T-compiler",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce",
+    "waived-reference-pr"
+  ],
+  "comments": [
+    {
+      "id": 4974500535,
+      "author": "traviscross",
+      "created_at": "2026-07-14T22:16:28Z",
+      "updated_at": "2026-07-14T22:16:28Z",
+      "body": "This makes sense to me.  We're signing off on the breaking change (with no observed breakage).  Anyone else want in on this FCP?  (E.g., @rust-lang/types, @rust-lang/opsem.)  Let me know if so and I'll propose again.\n\n@rfcbot fcp merge lang\n"
+    },
+    {
+      "id": 4974500814,
+      "author": "rust-rfcbot",
+      "created_at": "2026-07-14T22:16:31Z",
+      "updated_at": "2026-07-15T15:24:03Z",
+      "body": "@traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 4982190070,
+      "author": "scottmcm",
+      "created_at": "2026-07-15T15:13:14Z",
+      "updated_at": "2026-07-15T15:21:14Z",
+      "body": "Happy to say that trickiness like this with size_of we can break in this case, so \n\n@rfcbot reviewed\n\n---\n\nThat said, I'm definitely sympathetic to whether there's actually a *spec*-level question here.  I can't imagine that which queries are triggered when and exactly which things trigger cycle errors is something that we're writing into the spec?  If so, then maybe there isn't a FCP thing?  But also if there's a known breakage caused there should be anyway?\n\nTorn.  I guess if nothing else just having the FCP so people are warning in TWiR is good."
+    },
+    {
+      "id": 4982239995,
+      "author": "nikomatsakis",
+      "created_at": "2026-07-15T15:18:18Z",
+      "updated_at": "2026-07-15T15:18:18Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 4982241329,
+      "author": "rust-rfcbot",
+      "created_at": "2026-07-15T15:18:26Z",
+      "updated_at": "2026-07-15T15:18:26Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/157562#issuecomment-4974500814). :bell:"
+    },
+    {
+      "id": 4982255383,
+      "author": "joshtriplett",
+      "created_at": "2026-07-15T15:19:52Z",
+      "updated_at": "2026-07-15T15:19:52Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 5079036524,
+      "author": "rust-rfcbot",
+      "created_at": "2026-07-25T15:22:23Z",
+      "updated_at": "2026-07-25T15:22:23Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/157562#issuecomment-4974500814), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

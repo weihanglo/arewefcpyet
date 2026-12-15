@@ -1,0 +1,84 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 73014,
+  "title": "Tracking issue for std::default::default()",
+  "kind": "issue",
+  "state": "closed",
+  "author": "illia-bobyr",
+  "created_at": "2020-06-05T05:55:29Z",
+  "closed_at": "2023-07-09T18:41:38Z",
+  "labels": [
+    "B-unstable",
+    "C-tracking-issue",
+    "I-libs-radar",
+    "Libs-Small",
+    "T-libs-api",
+    "disposition-close",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 911070927,
+      "author": "joshtriplett",
+      "created_at": "2021-09-02T02:46:43Z",
+      "updated_at": "2021-09-02T02:46:43Z",
+      "body": "@jhpratt If one day it becomes possible to `use` a trait method, then I think we'd still want to export the free function `default()`, we'd just turn it into a `pub use`. So I don't see any reason we should wait for that.\n\n@oli-obk That looks great. It'd be helpful to know if we *could* stabilize a function using `const_fn_trait_bound` and `const_trait_impl` without first stabilizing those two features themselves, but even if that's *not* the case, the confirmation that this *can* work is good enough for me to think we should stabilize this.\n\n@rust-lang/libs-api I'm starting an FCP to get consensus on providing the free function `default()`, and exporting it from the prelude. (This consensus does not mean we have to stabilize it *immediately*; we can work with const-eval to figure out if it's possible to export something based on `const_fn_trait_bound` and `const_trait_impl`, or if we need to wait for those features. For now, I'd just like to confirm consensus for the general plan of providing the function and the prelude re-export.)\n\n@rfcbot merge"
+    },
+    {
+      "id": 911070936,
+      "author": "rfcbot",
+      "created_at": "2021-09-02T02:46:43Z",
+      "updated_at": "2021-09-19T11:52:59Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @BurntSushi\n* [ ] @dtolnay\n* [x] @joshtriplett\n* [ ] @m-ou-se\n* [ ] @yaahc\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 943736471,
+      "author": "yaahc",
+      "created_at": "2021-10-14T21:11:21Z",
+      "updated_at": "2021-10-14T21:53:50Z",
+      "body": "since its been a month and a half and we're still only at 2/6 in favor of merging, I'm going to go ahead and close the FCP, though I will not be starting a new FCP to close the tracking issue because I still think we should work to resolve this issue through trait method imports or at least rule that out as a possibility.\n\n@rfcbot cancel"
+    },
+    {
+      "id": 943736483,
+      "author": "rfcbot",
+      "created_at": "2021-10-14T21:11:22Z",
+      "updated_at": "2021-10-14T21:11:22Z",
+      "body": "@yaahc proposal cancelled."
+    },
+    {
+      "id": 1610304350,
+      "author": "Amanieu",
+      "created_at": "2023-06-27T22:26:40Z",
+      "updated_at": "2023-06-27T22:26:40Z",
+      "body": "We discussed this in the libs-api meeting today. We would prefer to see a language feature to import the `Default::default` method directly. The language team seems to be open to this, but someone needs to write up a language proposal and drive the design of this feature.\n\nSince we are unlikely to stabilize the `default` function as-is, we would like to remove it from the standard library.\n\n@rfcbot fcp close"
+    },
+    {
+      "id": 1610304372,
+      "author": "rfcbot",
+      "created_at": "2023-06-27T22:26:41Z",
+      "updated_at": "2023-06-28T09:12:38Z",
+      "body": "Team member @Amanieu has proposed to close this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [x] @m-ou-se\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1610371670,
+      "author": "rfcbot",
+      "created_at": "2023-06-27T23:49:27Z",
+      "updated_at": "2023-06-27T23:49:27Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/73014#issuecomment-1610304372). :bell:"
+    },
+    {
+      "id": 1626369340,
+      "author": "rfcbot",
+      "created_at": "2023-07-07T23:51:03Z",
+      "updated_at": "2023-07-07T23:51:03Z",
+      "body": "The final comment period, with a disposition to **close**, as per the [review above](https://github.com/rust-lang/rust/issues/73014#issuecomment-1610304372), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    },
+    {
+      "id": 1684146412,
+      "author": "minghu6",
+      "created_at": "2023-08-18T16:19:14Z",
+      "updated_at": "2023-08-18T16:19:14Z",
+      "body": "> We discussed this in the libs-api meeting today. We would prefer to see a language feature to import the `Default::default` method directly. The language team seems to be open to this, but someone needs to write up a language proposal and drive the design of this feature.\n> \n> Since we are unlikely to stabilize the `default` function as-is, we would like to remove it from the standard library.\n> \n> @rfcbot fcp close\n\nTL;DR "
+    }
+  ]
+}

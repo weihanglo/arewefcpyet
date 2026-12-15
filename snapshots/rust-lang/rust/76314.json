@@ -1,0 +1,77 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 76314,
+  "title": "Tracking Issue for atomic_from_mut",
+  "kind": "issue",
+  "state": "closed",
+  "author": "KodrAus",
+  "created_at": "2020-09-04T05:33:25Z",
+  "closed_at": "2026-07-01T03:04:03Z",
+  "labels": [
+    "A-atomic",
+    "A-concurrency",
+    "C-tracking-issue",
+    "I-libs-radar",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 3486862759,
+      "author": "joshtriplett",
+      "created_at": "2025-11-04T16:22:33Z",
+      "updated_at": "2025-11-04T16:22:33Z",
+      "body": "Starting an FCP to stabilize:\n\n@rfcbot merge"
+    },
+    {
+      "id": 3486862895,
+      "author": "rust-rfcbot",
+      "created_at": "2025-11-04T16:22:35Z",
+      "updated_at": "2026-06-17T00:49:36Z",
+      "body": "@joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [ ] @the8472\n\nConcerns:\n\n* ~~target_has_atomic_equal_alignment~~ resolved by https://github.com/rust-lang/rust/issues/76314#issuecomment-4724905850\n* ~~use case~~ resolved by https://github.com/rust-lang/rust/issues/76314#issuecomment-3493984618\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3487045270,
+      "author": "Amanieu",
+      "created_at": "2025-11-04T16:57:46Z",
+      "updated_at": "2025-11-04T16:57:46Z",
+      "body": "One issue that came up in the meeting is whether anyone actually had a use case for these methods. Could someone please explain how they intend to use these? I am uncomfortable stabilizing these if nobody is going to use them.\n\n@rfcbot concern use case"
+    },
+    {
+      "id": 3493984618,
+      "author": "Amanieu",
+      "created_at": "2025-11-05T23:05:00Z",
+      "updated_at": "2025-11-05T23:05:00Z",
+      "body": "OK, I'm now convinced there is a sold use case for these.\n\n@rfcbot resolve use case"
+    },
+    {
+      "id": 3497583888,
+      "author": "BurntSushi",
+      "created_at": "2025-11-06T14:43:29Z",
+      "updated_at": "2025-11-06T14:43:29Z",
+      "body": "@rfcbot concern target_has_atomic_equal_alignment"
+    },
+    {
+      "id": 4724905850,
+      "author": "BurntSushi",
+      "created_at": "2026-06-17T00:49:15Z",
+      "updated_at": "2026-06-17T00:49:15Z",
+      "body": "Thanks!\n\n@rfcbot resolve target_has_atomic_equal_alignment"
+    },
+    {
+      "id": 4724907539,
+      "author": "rust-rfcbot",
+      "created_at": "2026-06-17T00:49:38Z",
+      "updated_at": "2026-06-17T00:49:38Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/76314#issuecomment-3486862895). :bell:"
+    },
+    {
+      "id": 4814474044,
+      "author": "rust-rfcbot",
+      "created_at": "2026-06-27T01:06:52Z",
+      "updated_at": "2026-06-27T01:06:52Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/76314#issuecomment-3486862895), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

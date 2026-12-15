@@ -1,0 +1,81 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 3216,
+  "title": "Allow using `for<'a>` syntax when declaring closures",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "Aaron1011",
+  "created_at": "2022-01-06T21:27:47Z",
+  "closed_at": "2022-05-24T16:56:04Z",
+  "labels": [
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 1064213230,
+      "author": "nikomatsakis",
+      "created_at": "2022-03-10T15:56:14Z",
+      "updated_at": "2022-03-10T15:56:14Z",
+      "body": "@rfcbot fcp merge\n\nI'm in favor of making it possible to annotate closure argument types more explicitly. This seems like an obvious step forward and the one I would most expect. I'm going to move to FCP, though I do have a few concerns that I will log and would like to see discussed."
+    },
+    {
+      "id": 1064213248,
+      "author": "rfcbot",
+      "created_at": "2022-03-10T15:56:15Z",
+      "updated_at": "2022-04-12T17:23:05Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @cramertj\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n\nConcerns:\n\n* ~~add-third-alternative~~ resolved by https://github.com/rust-lang/rfcs/pull/3216#issuecomment-1084677718\n* ~~grammatical-ambiguities~~ resolved by https://github.com/rust-lang/rfcs/pull/3216#issuecomment-1084677718\n* ~~ultimate-syntax~~ resolved by https://github.com/rust-lang/rfcs/pull/3216#issuecomment-1068270337\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1064214419,
+      "author": "nikomatsakis",
+      "created_at": "2022-03-10T15:57:21Z",
+      "updated_at": "2022-03-10T15:57:21Z",
+      "body": "@rfcbot concern add-third-alternative\n\nI'd like to see the RFC amended to include a third alternative for the semantics of `for<> |x: &u8| -> &u8`. I believe that this could also mean the same as `fn(x: &u8) -> &u8`, which would be `for<'a> |x: &'a u8| -> &'a u8`. I think this is probably what I would *expect*, but I see the advantages of the other alternatives as well. I want it added to the RFC to be sure we don't forget about it in the future."
+    },
+    {
+      "id": 1064215076,
+      "author": "nikomatsakis",
+      "created_at": "2022-03-10T15:57:57Z",
+      "updated_at": "2022-03-10T15:57:57Z",
+      "body": "@rfcbot concern grammatical-ambiguities\n\nI don't know if there are grammatical ambiguities -- I'm terrible at predicting that -- but it certainly seems *possible*, since we now have `for` loops that can begin expressions. I'd like to see the RFC discuss it."
+    },
+    {
+      "id": 1064219041,
+      "author": "nikomatsakis",
+      "created_at": "2022-03-10T16:01:38Z",
+      "updated_at": "2022-03-10T16:01:38Z",
+      "body": "@rfcbot concern ultimate-syntax\n\nI really want to have the ability for people to explicitly annotate closure signatures however they need. However, my one concern is that I want to be sure that we can express...\n\n* named lifetimes that are higher-ranked\n* references to named \"free\" lifetimes\n* lifetime elision that acts like it does in other fn signatures\n* some way to indicate a \"free lifetime inferred from context\"\n\nIt's clear that `for<'a>` gives us the first two, because one can write (e.g.)\n\n```rust\nfn foo<'a>(x: &'a u32) {\n    let c = for<'b> |arg1: &'a u32, arg2: &'b u32| { .. };\n}\n```\n\nIt's not clear that it gives us the others -- the only \"obvious\" notation available to indicate anything other than a reference to a named lifetime is `arg2: &u32`, and it has one meaning in fn signatures and another in expressions. I think that likely the route forward here is to have some more ways to explicitly write lifetime annotations but I wanted to lodge a minor concern that maybe the right answer is not `for` but something more flexible?\n\nMostly lodging this concern to see if it resonates, I think I'm convinced that `for` is the obvious thing and whatever we do, it should work."
+    },
+    {
+      "id": 1068270337,
+      "author": "nikomatsakis",
+      "created_at": "2022-03-15T17:42:54Z",
+      "updated_at": "2022-03-15T17:42:54Z",
+      "body": "@rfcbot resolve ultimate-syntax\n\nI'm going to resolve my concern here; I think `for` is the way to go for now, even if it doesn't capture everything we might want."
+    },
+    {
+      "id": 1084677718,
+      "author": "nikomatsakis",
+      "created_at": "2022-03-31T14:40:44Z",
+      "updated_at": "2022-03-31T14:40:44Z",
+      "body": "@rfcbot resolve add-third-alternative\n@rfcbot resolve grammatical-ambiguities"
+    },
+    {
+      "id": 1084677820,
+      "author": "rfcbot",
+      "created_at": "2022-03-31T14:40:48Z",
+      "updated_at": "2022-03-31T14:40:48Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3216#issuecomment-1064213248). :bell:"
+    },
+    {
+      "id": 1094289917,
+      "author": "rfcbot",
+      "created_at": "2022-04-10T14:47:21Z",
+      "updated_at": "2022-04-10T14:47:21Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3216#issuecomment-1064213248), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

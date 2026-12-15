@@ -1,0 +1,47 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 118649,
+  "title": "Make inductive cycles in coherence ambiguous always",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "compiler-errors",
+  "created_at": "2023-12-05T17:37:12Z",
+  "closed_at": "2024-01-09T06:57:01Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-types",
+    "WG-trait-system-refactor",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1846307095,
+      "author": "lcnr",
+      "created_at": "2023-12-08T00:20:51Z",
+      "updated_at": "2023-12-08T19:06:20Z",
+      "body": "r=me after FCP\n\nThe `coinductive_overlap_in_coherence` lint has been deny by default and report now since #116493, which is part of 1.75 (which will be stabilized on the 2023.12.28)\n\nI propose we change this lint to a hard error **in version 1.77**, which will be nightly starting from the 2023.12.22 and be stabilized on the 2024.03.21. This is a step towards coinductive traits and matches the existing behavior of `-Ztrait-solver=next-coherence`, which will probably also stabilize in 1.77 or 1.78. The original crater run resulted in a single regression: https://github.com/rust-lang/rust/pull/114023#issuecomment-1656701920. We opened an issue on the affected repo: https://github.com/kazatsuyu/interval-map/issues/1. I do not believe this needs a separate crater run.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 1846307139,
+      "author": "rfcbot",
+      "created_at": "2023-12-08T00:20:53Z",
+      "updated_at": "2023-12-08T18:41:06Z",
+      "body": "Team member @lcnr has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @BoxyUwU\n* [x] @aliemjay\n* [x] @compiler-errors\n* [x] @jackh726\n* [x] @lcnr\n* [ ] @nikomatsakis\n* [ ] @oli-obk\n* [x] @spastorino\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1847659132,
+      "author": "rfcbot",
+      "created_at": "2023-12-08T18:44:03Z",
+      "updated_at": "2023-12-08T18:44:03Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/118649#issuecomment-1846307139). :bell:"
+    },
+    {
+      "id": 1861310687,
+      "author": "rfcbot",
+      "created_at": "2023-12-18T18:44:31Z",
+      "updated_at": "2023-12-18T18:44:31Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/118649#issuecomment-1846307139), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

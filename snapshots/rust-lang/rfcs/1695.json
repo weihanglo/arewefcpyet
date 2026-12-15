@@ -1,0 +1,53 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 1695,
+  "title": "Add a `compile_error!` macro to libstd",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "sgrif",
+  "created_at": "2016-08-01T14:16:42Z",
+  "closed_at": "2017-03-28T04:37:41Z",
+  "labels": [
+    "A-diagnostics",
+    "A-macros-libstd",
+    "T-libs-api",
+    "final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 276534264,
+      "author": "sfackler",
+      "created_at": "2017-02-01T00:07:07Z",
+      "updated_at": "2017-02-01T00:07:07Z",
+      "body": "Ah yes hello! I'd like to FCP to merge - while this will be implementable in the future via third party syntax extensions, it's a common enough workflow that I feel it's good to natively support it.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 276534267,
+      "author": "rfcbot",
+      "created_at": "2017-02-01T00:07:07Z",
+      "updated_at": "2017-03-14T20:08:11Z",
+      "body": "Team member @sfackler has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @BurntSushi\n* [x] @Kimundi\n* [x] @alexcrichton\n* [x] @aturon\n* [x] @brson\n* [x] @sfackler\n\nNo concerns currently listed.\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/dikaiosune/rust-dashboard/blob/master/RFCBOT.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 277008840,
+      "author": "kennytm",
+      "created_at": "2017-02-02T16:35:12Z",
+      "updated_at": "2017-02-02T16:35:42Z",
+      "body": "To someone having permission:\n@rfcbot concern compile_warning\n\nDo we include `compile_warning!` as well? https://github.com/rust-lang/rfcs/pull/1695#issuecomment-237656364 https://github.com/rust-lang/rfcs/pull/1695#issuecomment-238057165"
+    },
+    {
+      "id": 286550887,
+      "author": "rfcbot",
+      "created_at": "2017-03-14T20:34:05Z",
+      "updated_at": "2017-03-14T20:34:05Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/1695#issuecomment-276534267). :bell:"
+    },
+    {
+      "id": 289136444,
+      "author": "rfcbot",
+      "created_at": "2017-03-24T20:36:25Z",
+      "updated_at": "2017-03-24T20:36:25Z",
+      "body": "The final comment period is now complete."
+    }
+  ]
+}

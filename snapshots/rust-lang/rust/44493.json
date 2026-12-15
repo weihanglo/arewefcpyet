@@ -1,0 +1,65 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 44493,
+  "title": "Tracking issue for RFC 2093: Infer `T: 'x` outlives requirements on structs ",
+  "kind": "issue",
+  "state": "closed",
+  "author": "aturon",
+  "created_at": "2017-09-11T16:05:34Z",
+  "closed_at": "2018-09-13T14:11:25Z",
+  "labels": [
+    "B-RFC-approved",
+    "C-tracking-issue",
+    "E-easy",
+    "E-mentor",
+    "P-high",
+    "T-compiler",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 405764278,
+      "author": "aturon",
+      "created_at": "2018-07-17T23:54:22Z",
+      "updated_at": "2018-07-17T23:54:22Z",
+      "body": "To the best of my knowledge, this feature is completely implemented and working at this point, and has been used in some preliminary code. In the interests of getting it on track for the Edition -- **and of garnering additional feedback in the near future** -- I'm gong to go ahead and propose for FCP. If you haven't gotten a chance to play with this, please do so now! (See [the Edition Guide](https://rust-lang-nursery.github.io/edition-guide/2018/transitioning/ownership-and-lifetimes/struct-inference.html) for details.)\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 405764280,
+      "author": "rfcbot",
+      "created_at": "2018-07-17T23:54:23Z",
+      "updated_at": "2018-08-30T14:34:12Z",
+      "body": "Team member @aturon has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @Zoxc\n* [x] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [x] @estebank\n* [ ] @joshtriplett\n* [x] @michaelwoerister\n* [x] @nagisa\n* [x] @nikomatsakis\n* [x] @nrc\n* [x] @oli-obk\n* [x] @petrochenkov\n* [x] @pnkfelix\n* [x] @scottmcm\n* [x] @varkor\n* [x] @withoutboats\n\nConcerns:\n\n* ~~inferred-static~~ resolved by https://github.com/rust-lang/rust/issues/44493#issuecomment-408624126\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 406379123,
+      "author": "joshtriplett",
+      "created_at": "2018-07-19T18:54:28Z",
+      "updated_at": "2018-07-19T18:54:28Z",
+      "body": "@rfcbot concern inferred-static\n\nWe need to decide if the current behavior of inferring `'static` is correct, and either document it or change it."
+    },
+    {
+      "id": 408624126,
+      "author": "joshtriplett",
+      "created_at": "2018-07-28T17:46:35Z",
+      "updated_at": "2018-07-28T17:46:35Z",
+      "body": "@rfcbot resolved inferred-static\n\nAddressed by https://github.com/rust-lang/rust/pull/52761"
+    },
+    {
+      "id": 408852946,
+      "author": "rfcbot",
+      "created_at": "2018-07-30T12:54:11Z",
+      "updated_at": "2018-07-30T12:54:11Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/44493#issuecomment-405764280). :bell:"
+    },
+    {
+      "id": 411749447,
+      "author": "rfcbot",
+      "created_at": "2018-08-09T13:01:58Z",
+      "updated_at": "2018-08-09T13:01:58Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/44493#issuecomment-405764280), is now **complete**."
+    }
+  ]
+}

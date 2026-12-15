@@ -1,0 +1,53 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 13178,
+  "title": "refactor(schemas): Pull out as `cargo-util-schemas`",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "epage",
+  "created_at": "2023-12-15T19:28:15Z",
+  "closed_at": "2023-12-18T18:33:59Z",
+  "labels": [
+    "A-build-execution",
+    "A-cli",
+    "A-configuration",
+    "A-dependency-resolution",
+    "A-git",
+    "A-infrastructure",
+    "A-manifest",
+    "A-profiles",
+    "A-registries",
+    "A-semver",
+    "A-workspaces",
+    "Command-add",
+    "Command-install",
+    "Command-new",
+    "S-waiting-on-bors",
+    "T-cargo",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1860639485,
+      "author": "weihanglo",
+      "created_at": "2023-12-18T14:25:37Z",
+      "updated_at": "2023-12-18T14:25:37Z",
+      "body": "@rfcbot fcp merge\n\nThis PR pull basic common types into a new member crate `cargo-util-schemas`. The main purpose of this is to share the `Cargo.toml` manifest parsing library for others. Business logic of Cargo is remain in the main crate.\n\nThe incremental changes are done in several PRs listed in <https://github.com/rust-lang/cargo/issues/12801>. This PR is mostly moving and renaming stuff.\n\nOne thing to bikeshed here is the name of the new crate, and if the team members agree on the general idea of this."
+    },
+    {
+      "id": 1860639575,
+      "author": "rfcbot",
+      "created_at": "2023-12-18T14:25:39Z",
+      "updated_at": "2024-11-21T16:29:28Z",
+      "body": "Team member @weihanglo has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Eh2406\n* [x] @Muscraft\n* [ ] @arlosi\n* [x] @ehuss\n* [x] @epage\n* [x] @joshtriplett\n* [x] @weihanglo\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1860865764,
+      "author": "rfcbot",
+      "created_at": "2023-12-18T15:48:27Z",
+      "updated_at": "2023-12-18T15:48:27Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/cargo/pull/13178#issuecomment-1860639575). :bell:"
+    }
+  ]
+}

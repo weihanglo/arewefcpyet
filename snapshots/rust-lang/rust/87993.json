@@ -1,0 +1,64 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 87993,
+  "title": "Stabilize try_reserve",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "kornelski",
+  "created_at": "2021-08-12T23:31:22Z",
+  "closed_at": "2021-10-05T06:54:20Z",
+  "labels": [
+    "A-collections",
+    "A-slice-vec",
+    "A-vecdeque",
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 902344657,
+      "author": "joshtriplett",
+      "created_at": "2021-08-20T00:38:19Z",
+      "updated_at": "2021-08-20T00:38:19Z",
+      "body": "FCP for stabilization:\n@rfcbot merge"
+    },
+    {
+      "id": 902344664,
+      "author": "rfcbot",
+      "created_at": "2021-08-20T00:38:20Z",
+      "updated_at": "2021-08-26T18:38:12Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [x] @m-ou-se\n* [x] @yaahc\n\nConcerns:\n\n* ~~need `From<LayoutError> for TryReserveError`? https://github.com/rust-lang/rust/issues/48043#issuecomment-903179033~~ resolved by https://github.com/rust-lang/rust/pull/87993#issuecomment-906649145\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 903179093,
+      "author": "dtolnay",
+      "created_at": "2021-08-21T21:34:34Z",
+      "updated_at": "2021-08-21T21:34:34Z",
+      "body": "@rfcbot concern need `From<LayoutError> for TryReserveError`? https://github.com/rust-lang/rust/issues/48043#issuecomment-903179033"
+    },
+    {
+      "id": 906649145,
+      "author": "dtolnay",
+      "created_at": "2021-08-26T18:38:10Z",
+      "updated_at": "2021-08-26T18:38:10Z",
+      "body": "@rfcbot resolve need `From<LayoutError> for TryReserveError`? https://github.com/rust-lang/rust/issues/48043#issuecomment-903179033\n@rfcbot reviewed"
+    },
+    {
+      "id": 906649184,
+      "author": "rfcbot",
+      "created_at": "2021-08-26T18:38:13Z",
+      "updated_at": "2021-08-26T18:38:13Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/87993#issuecomment-902344664). :bell:"
+    },
+    {
+      "id": 913204335,
+      "author": "rfcbot",
+      "created_at": "2021-09-05T18:38:48Z",
+      "updated_at": "2021-09-05T18:38:48Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/87993#issuecomment-902344664), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

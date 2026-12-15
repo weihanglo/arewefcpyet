@@ -1,0 +1,52 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 14639,
+  "title": "feat: Stabilize MSRV-aware resolver config",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "epage",
+  "created_at": "2024-10-03T19:17:53Z",
+  "closed_at": "2024-10-18T14:24:24Z",
+  "labels": [
+    "A-cli",
+    "A-documenting-cargo-itself",
+    "A-workspaces",
+    "Command-generate-lockfile",
+    "Command-update",
+    "S-waiting-on-bors",
+    "T-cargo",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 2392172716,
+      "author": "epage",
+      "created_at": "2024-10-03T19:28:48Z",
+      "updated_at": "2024-10-03T19:32:14Z",
+      "body": "Note: the final touches are not in place for this PR but I assume people can check their boxes based on the whole and assuming comments on this PR will get resolved.\n\nI propose that we stabilize the MSRV-aware resolver.\n- Offer an opt-in config for preferring MSRV-compatible packages over those that are incompatible, regardless of version\n- Packages without an MSRV are always considered compatible\n- If no MSRV is defined, fallback to the current toolchain's version\n- Small tweaks in the algorithm are allowed as changes in the algorithm won't cause changes in lockfiles\n- This only applies to local lockfile generation and not to `cargo install`\n\nThis includes stabilizing\n- `cargo generate-lockfile --ignore-rust-version`\n- `cargo update --ignore-rust-version`\n\nThis does not include stabilizing\n- `edition = \"2024\"`\n- `resolver = \"3\"`\n- Features around the resolver that are meant to support MSRV workflows (e.g. `--update-rust-version` flag)\n\nDeviations from the RFC\n- Instead of the MSRV being the lowest among the workspace's MSRVs, we prioritze packages based on how many MSRVs from the workspace they are compatible with\n  - We only fallback to the current toolchain's version if no MSRV is set, rather than treating that as the MSRV for those packages\n\nI had considered proposing we have this cover `cargo install`\n- When viewed only as a config and keeping in mind that `cargo install` only reads from the user config (and so wouldn't be affected by the current repo's config), it sounds reasonable on the surface\n- However, people setting something in their config for `cargo install` would affect any repo that doesn't have its own config.  Really, `cargo install` does need its own `[install.resolver]` table.\n- This also gets weirder when it comes to `resolver = \"3\"` as we'd need to describe that as conditional\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 2392172773,
+      "author": "rfcbot",
+      "created_at": "2024-10-03T19:28:50Z",
+      "updated_at": "2024-10-07T22:29:24Z",
+      "body": "Team member @epage has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Eh2406\n* [ ] @Muscraft\n* [ ] @arlosi\n* [x] @ehuss\n* [x] @epage\n* [x] @joshtriplett\n* [x] @weihanglo\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2398037494,
+      "author": "rfcbot",
+      "created_at": "2024-10-07T22:31:13Z",
+      "updated_at": "2024-10-07T22:31:13Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/cargo/pull/14639#issuecomment--1902794523). :bell:"
+    },
+    {
+      "id": 2420732620,
+      "author": "rfcbot",
+      "created_at": "2024-10-17T22:32:23Z",
+      "updated_at": "2024-10-17T22:32:23Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/cargo/pull/14639#issuecomment--1902794523), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

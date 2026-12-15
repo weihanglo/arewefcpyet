@@ -1,0 +1,49 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 116891,
+  "title": "rework opaque type region inference",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "aliemjay",
+  "created_at": "2023-10-18T14:37:41Z",
+  "closed_at": "2024-03-28T11:56:39Z",
+  "labels": [
+    "F-type_alias_impl_trait",
+    "S-waiting-on-bors",
+    "T-types",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 1973774412,
+      "author": "aliemjay",
+      "created_at": "2024-03-01T19:15:04Z",
+      "updated_at": "2024-03-01T19:15:04Z",
+      "body": "This FCP aims to get the types team approval of the revised rules regarding opaque types region inference. The details are documented in [this comment]() and they were discussed in a team meeting at https://rust-lang.zulipchat.com/#narrow/stream/326132-t-types.2Fmeetings/topic/2024-01-22.20deep.20meeting.\n\nIn addition to documenting the status quo, the new rules have few changes:\n1. \"Uniqueness restriction\" now applies to RPIT as well - previously enforced only for TAIT. *Breaking change*. Fixes #111935. \n1. \"A proposed exception to uniqueness rule\". Strictly accepts more code. Helps to mitigate the impact of the the former change. Fixes #113916.\n1. \"Strict lifetime equality\". *Breaking change*. Fixes #113971.\n1. \"Closure restrictions\". *Breaking change*. Fixes #105498.\n\nThe [crater run](https://github.com/rust-lang/rust/pull/116891#issuecomment-1787634975) showed no regressions for this change. It is possible to hit a regression using only the stable RPIT, but I think it is very unlikely to appear in real-world code as shown by the crater result. Unstable code using TAIT is the most affected.\n\n@rfcbot merge"
+    },
+    {
+      "id": 1973774457,
+      "author": "rfcbot",
+      "created_at": "2024-03-01T19:15:06Z",
+      "updated_at": "2024-03-08T20:37:35Z",
+      "body": "Team member @aliemjay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @BoxyUwU\n* [x] @aliemjay\n* [x] @compiler-errors\n* [x] @jackh726\n* [x] @lcnr\n* [ ] @nikomatsakis\n* [x] @oli-obk\n* [x] @spastorino\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1976827175,
+      "author": "rfcbot",
+      "created_at": "2024-03-04T15:20:31Z",
+      "updated_at": "2024-03-04T15:20:31Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/116891#issuecomment-1973774457). :bell:"
+    },
+    {
+      "id": 1997707181,
+      "author": "rfcbot",
+      "created_at": "2024-03-14T15:20:50Z",
+      "updated_at": "2024-03-14T15:20:50Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/116891#issuecomment-1973774457), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

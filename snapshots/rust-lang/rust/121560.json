@@ -1,0 +1,57 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 121560,
+  "title": "Allow `#[deny]` inside `#[forbid]` as a no-op",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "Noratrieb",
+  "created_at": "2024-02-24T17:22:23Z",
+  "closed_at": "2024-10-20T19:00:51Z",
+  "labels": [
+    "A-lints",
+    "A-testsuite",
+    "S-waiting-on-bors",
+    "T-bootstrap",
+    "T-compiler",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1981545418,
+      "author": "joshtriplett",
+      "created_at": "2024-03-06T18:38:20Z",
+      "updated_at": "2024-03-06T18:38:20Z",
+      "body": "We discussed this again in today's @rust-lang/lang meeting. Concrete proposal to get consensus on:\n\n- Allow `deny` within `forbid`, silently *without* any warning, but keep the state `forbid`. Rationale: `forbid` is just \"`deny` and don't allow that to be changed\".\n\n- Continue to hard-error on `warn` or `allow` within `forbid`. Re-evaluate after fixing `deny`.\n\n@rfcbot merge"
+    },
+    {
+      "id": 1981545481,
+      "author": "rfcbot",
+      "created_at": "2024-03-06T18:38:22Z",
+      "updated_at": "2024-06-28T21:38:02Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [ ] @pnkfelix\n* [x] @scottmcm\n* [x] @tmandry\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2197693036,
+      "author": "tmandry",
+      "created_at": "2024-06-28T21:37:55Z",
+      "updated_at": "2024-06-28T21:37:55Z",
+      "body": "@rfcbot reviewed\n\nNote that the PR still needs to be updated to reflect the lang team consensus (no warning on deny-in-forbid, but it's a no-op).\n\nPersonally I'm in favor of going farther and allowing `#[warn]` and even `#[allow]` as no-ops with a warning (and that warning would be suppressed inside macro expansions). But let's get this merged first."
+    },
+    {
+      "id": 2197693215,
+      "author": "rfcbot",
+      "created_at": "2024-06-28T21:38:04Z",
+      "updated_at": "2024-06-28T21:38:04Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/121560#issuecomment-1981545481). :bell:"
+    },
+    {
+      "id": 2215392835,
+      "author": "rfcbot",
+      "created_at": "2024-07-08T21:38:39Z",
+      "updated_at": "2024-07-08T21:38:39Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/121560#issuecomment-1981545481), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

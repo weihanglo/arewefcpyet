@@ -1,0 +1,55 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 113175,
+  "title": "Enable coinduction support for Safe Transmute",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "bryangarza",
+  "created_at": "2023-06-29T22:27:00Z",
+  "closed_at": "2023-07-11T15:29:47Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "S-waiting-on-fcp",
+    "T-types",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors"
+  ],
+  "comments": [
+    {
+      "id": 1613881933,
+      "author": "compiler-errors",
+      "created_at": "2023-06-29T22:32:04Z",
+      "updated_at": "2023-06-29T22:32:04Z",
+      "body": "This PR marks the `BikeshedIntrinsicFrom` (\"the safe transmute\") trait as coinductive.\n\nWe shouldn't be committing to too much by making this trait coinductive, given that 1. it's not intended to be user implementable and has no user-written implementations, 2. it has no supertraits, and 3. is unstable.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 1613881949,
+      "author": "rfcbot",
+      "created_at": "2023-06-29T22:32:05Z",
+      "updated_at": "2023-06-30T19:15:20Z",
+      "body": "Team member @compiler-errors has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @BoxyUwU\n* [x] @aliemjay\n* [x] @compiler-errors\n* [x] @jackh726\n* [x] @lcnr\n* [ ] @nikomatsakis\n* [x] @oli-obk\n* [ ] @spastorino\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1614235047,
+      "author": "lcnr",
+      "created_at": "2023-06-30T07:17:22Z",
+      "updated_at": "2023-06-30T07:17:22Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 1615098411,
+      "author": "rfcbot",
+      "created_at": "2023-06-30T19:17:17Z",
+      "updated_at": "2023-06-30T19:17:17Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/113175#issuecomment-1613881949). :bell:"
+    },
+    {
+      "id": 1629580011,
+      "author": "rfcbot",
+      "created_at": "2023-07-10T19:19:05Z",
+      "updated_at": "2023-07-10T19:19:05Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/113175#issuecomment-1613881949), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

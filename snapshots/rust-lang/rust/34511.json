@@ -1,0 +1,62 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 34511,
+  "title": "Tracking issue for `impl Trait` (RFC 1522, RFC 1951, RFC 2071)",
+  "kind": "issue",
+  "state": "closed",
+  "author": "aturon",
+  "created_at": "2016-06-27T20:51:36Z",
+  "closed_at": "2019-07-28T06:40:07Z",
+  "labels": [
+    "B-RFC-implemented",
+    "B-unstable",
+    "C-tracking-issue",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 369337824,
+      "author": "cramertj",
+      "created_at": "2018-02-28T18:35:52Z",
+      "updated_at": "2018-02-28T18:35:52Z",
+      "body": "@rfcbot fcp merge\n\nI propose that we *stabilize* the `conservative_impl_trait` and `universal_impl_trait` features, with one pending change (a fix to https://github.com/rust-lang/rust/issues/46541).\n\n### Tests that document current semantics\n\nThe tests for these features can be found in the following directories:\n\n[run-pass/impl-trait](https://github.com/rust-lang/rust/tree/master/src/test/run-pass/impl-trait)\n[ui/impl-trait](https://github.com/rust-lang/rust/tree/master/src/test/ui/impl-trait)\n[compile-fail/impl-trait](https://github.com/rust-lang/rust/tree/master/src/test/compile-fail/impl-trait)\n\n### Questions Resolved During Implementation\n\nThe details of parsing of `impl Trait` were resolved in [RFC 2250](https://github.com/rust-lang/rfcs/blob/master/text/2250-finalize-impl-dyn-syntax.md) and implemented in https://github.com/rust-lang/rust/pull/45294.\n\n`impl Trait` has been banned from nested-non-associated-type position and certain qualified path positions in order to prevent ambiguity. This was implemented in https://github.com/rust-lang/rust/pull/48084.\n\n### Remaining Unstable Features\n\nAfter this stabilization, it will be possible to use `impl Trait` in argument position and return position of non-trait functions. However, the use of `impl Trait` anywhere in `Fn` syntax is still disallowed in order to allow for future design iteration. Additionally, manually specifying the type parameters of functions which use `impl Trait` in argument position is not allowed."
+    },
+    {
+      "id": 369337852,
+      "author": "rfcbot",
+      "created_at": "2018-02-28T18:35:55Z",
+      "updated_at": "2018-05-03T11:20:45Z",
+      "body": "Team member @cramertj has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [x] @nikomatsakis\n* [x] @nrc\n* [x] @pnkfelix\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 373207183,
+      "author": "rfcbot",
+      "created_at": "2018-03-14T23:20:15Z",
+      "updated_at": "2018-03-14T23:20:15Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/34511#issuecomment-369337852). :bell:"
+    },
+    {
+      "id": 373460341,
+      "author": "nikomatsakis",
+      "created_at": "2018-03-15T17:33:01Z",
+      "updated_at": "2018-03-15T17:33:01Z",
+      "body": "@rfcbot concern multiple-return-sites\n\nI would like to register one final concern with existential impl trait. A substantial fraction of the times that I want to use impl trait, I actually want to return more than one type. For example:\n\n```rust\nfn foo(empty: bool) -> impl Iterator<Item = u32> {\n    if empty { None.into_iter() } else { &[1, 2, 3].cloned() }\n}\n```\n\nOf course, this doesn't work today, and it's definitely out of scope to make it work. *However,* the way that impl trait works now, we are effectively closing the door for it to *ever* work (with that syntax). This is because -- currently -- you can accumulate constraints from multiple return sites:\n\n```rust\nfn foo(empty: bool) -> (impl Debug, impl Debug) {\n    if empty { return (22, Default::default()); }\n    return (Default::default(), false);\n}\n```\n\nHere, the inferred type is `(i32, bool)`, where first `return` constrains the `i32` part, and the second `return` constrains `bool` part.\n\nThis implies that we could never support cases where the two `return` statements do not unify (as in my first example) -- or else it would be very annoying to do so.\n\nI wonder if we should put in a constraint that requires that each `return` (in general, each source of a constraint) must be independently fully specified? (And we unify them after the fact?)\n\nThis would make my second example illegal, and leave room for us to potentially support the first case at some point in the future. "
+    },
+    {
+      "id": 373470402,
+      "author": "nikomatsakis",
+      "created_at": "2018-03-15T18:04:08Z",
+      "updated_at": "2018-03-15T18:04:08Z",
+      "body": "@rfcbot resolve multiple-return-sites\n\nSo I [talked to @cramertj on #rust-lang](https://botbot.me/mozilla/rust-lang/2018-03-15/?msg=97851916&page=1) a fair bit. We were discussing the idea of making \"early return\" unstable for `impl Trait`, so that we might eventually change it.\n\nThey made the case that it would be better to have an explicit opt-in to this sort of syntax, specifically because there are other cases (e.g., `let x: impl Trait = if { ... } else { ... }`) where one would want it, and we can't expect to handle them all implicitly (definitely not).\n\nI find this pretty persuasive. Prior to this, I was assuming we would have some opt-in syntax here anyway, but I just wanted to be sure we didn't close any doors prematurely. After all, explaining when you need to insert the \"dynamic shim\" is kind of tricky."
+    },
+    {
+      "id": 375932173,
+      "author": "rfcbot",
+      "created_at": "2018-03-24T23:20:47Z",
+      "updated_at": "2018-03-24T23:20:47Z",
+      "body": "The final comment period is now complete."
+    }
+  ]
+}

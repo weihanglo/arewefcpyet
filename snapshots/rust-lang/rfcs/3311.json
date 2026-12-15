@@ -1,0 +1,102 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 3311,
+  "title": "RFC: Add descriptive names to doctests",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "casey",
+  "created_at": "2022-09-04T19:45:12Z",
+  "closed_at": "2025-03-24T16:57:56Z",
+  "labels": [
+    "T-rustdoc",
+    "closed",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 2113623407,
+      "author": "notriddle",
+      "created_at": "2024-05-15T23:05:11Z",
+      "updated_at": "2024-05-15T23:05:11Z",
+      "body": "So, if we're essentially on board with calling it `name`, I'll start the FCP on that one.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 2113623430,
+      "author": "rfcbot",
+      "created_at": "2024-05-15T23:05:13Z",
+      "updated_at": "2025-01-07T03:50:17Z",
+      "body": "Team member @notriddle has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @GuillaumeGomez\n* [x] @Manishearth\n* [x] @Nemo157\n* [x] @aDotInTheVoid\n* [ ] @camelid\n* [x] @fmease\n* [ ] @jsha\n* [x] @notriddle\n\nConcerns:\n\n* braced-unbraced (https://github.com/rust-lang/rfcs/pull/3311#issuecomment-2119175785)\n* hard-errors (https://github.com/rust-lang/rfcs/pull/3311#issuecomment-2119175785)\n* interoperability (https://github.com/rust-lang/rfcs/pull/3311#issuecomment-2121408221)\n* ~~raw-idents~~ resolved by https://github.com/rust-lang/rfcs/pull/3311#issuecomment-2119238580\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2119175785,
+      "author": "fmease",
+      "created_at": "2024-05-19T09:58:08Z",
+      "updated_at": "2024-05-19T10:47:06Z",
+      "body": "This is a very nice feature!\n\n@rfcbot concern braced-unbraced\n\nAs mentioned above, we need to decide if we'd like extend the code block attr grammar to support bare `name=IDENT` or if we would like to use/extend the existing[^1] pandoc syntax `{...,name=IDENT,...}`.\n\n@rfcbot concern raw-idents\n\nI guess it's implied by the use of the word *Rust identifier* but I'd like to raise awareness that this includes raw identifiers (prefix: `r#`) which is good. I think we should explicitly mention this in the RFC text.\n\n@rfcbot concern hard-errors\n\n> Multiple `name=IDENT` words may not appear in a single code block's info\nstring.\n\nI'd like to see this clarified. I'm pretty sure we don't want to emit a hard error for duplicate names but merely a warn-by-default `rustdoc` lint for backward compatibility.\n\nEdit: The same applies to other syntax errors (e.g., RHS not being a valid ident).\n\n@rfcbot reviewed\n\n[^1]: Currently feature-gated under `custom_code_classes_in_docs`"
+    },
+    {
+      "id": 2119180385,
+      "author": "casey",
+      "created_at": "2024-05-19T10:13:35Z",
+      "updated_at": "2024-05-19T10:13:35Z",
+      "body": "Thank you for the review!\n\n> @rfcbot concern braced-unbraced\n> \n> As mentioned above, we need to decide if we'd like extend the code block attr grammar to support bare `name=IDENT` or if we would like to use/extend the existing[^1] pandoc syntax `{...,name=IDENT,...}`.\n\nI personally would prefer the unbraced `name=IDENT` syntax. Correct me if I'm wrong, but the pandoc braced syntax is only used for adding classes to the generated HTML, and it's also rather verbose.\n\n> @rfcbot concern raw-idents\n> \n> I guess it's implied by the use of the word _Rust identifier_ but I'd like to raise awareness that this includes raw identifiers (prefix: `r#`) which is good. I think we should call this out explicitly mention this in the RFC text.\n\nI noted that raw identifiers are allowed.\n\n> @rfcbot concern hard-errors\n> \n> > Multiple `name=IDENT` words may not appear in a single code block's info\n> > string.\n> \n> I'd like to see this clarified. I'm pretty sure we don't want to emit a hard error for duplicate names but merely a warn-by-default `rustdoc` lint for backward compatibility.\n\nIn the same vein, should `name=NOT_AN_IDENT` warn-by-default as well, and not be used as a test name?"
+    },
+    {
+      "id": 2119238580,
+      "author": "fmease",
+      "created_at": "2024-05-19T13:26:38Z",
+      "updated_at": "2024-05-19T13:28:14Z",
+      "body": "> In the same vein, should `name=NOT_AN_IDENT` warn-by-default as well, […]?\n\nYes indeed, I forgot to mention that.\n\n> https://github.com/rust-lang/rfcs/pull/3311/commits/7f90cc4781a421d5bc5a26b486c1909a593b8602\n\n@rfcbot resolve raw-idents"
+    },
+    {
+      "id": 2121408221,
+      "author": "notriddle",
+      "created_at": "2024-05-20T23:39:38Z",
+      "updated_at": "2024-05-20T23:44:57Z",
+      "body": "Wait a minute. It reverted back to commas?\n\n@rfcbot concern interoperability\n\nWe seem to be going in circles.\n\nThe original commit, https://github.com/rust-lang/rfcs/pull/3311/commits/7641de1ba91ab75369c4b0c616032e84959165df, from 2022, used the syntax `rust,name=foo`.\n\nI objected to this syntax, [citing a Babelmark run](https://babelmark.github.io/?text=%60%60%60rust%2Cname%3Dtest%0Afn+main()+%7B%0A++println!(%22hello%22)%3B%0A%7D%0A%60%60%60) that showed most CommonMark engines interpreting this as adding `<pre><code class=\"rust,name=foo\">`, when it's supposed to be `class=\"rust\"`. This matters because people use Rustdoc to execute doctests from external markdown files, even when they're using [mdBook](https://github.com/rust-lang/mdBook/blob/master/src/book/mod.rs#L267) or [GitHub](https://github.com/rust-lang/cargo/issues/383#issuecomment-1832900297) to view them.\n\nIn https://github.com/rust-lang/rfcs/pull/3311/commits/cc3c07a46e8f330f4d843ee6c6ece24f544649eb, this was resolved by separating the `name=` attribute from the class with a space (which achieves roughly the same interoperability as Pandoc's syntax).\n\nThis syntax needs to be designed so that most markdown renderers treat it as separate from the language tag. Allowing commas is fine, but using a space to separate the name from the language *needs to work*."
+    },
+    {
+      "id": 2593924927,
+      "author": "notriddle",
+      "created_at": "2025-01-15T21:00:21Z",
+      "updated_at": "2025-01-15T21:00:21Z",
+      "body": "@rfcbot fcp cancel\n\n@rfcbot fcp reject\n\nhttps://rust-lang.zulipchat.com/#narrow/channel/393423-t-rustdoc.2Fmeetings/topic/2025-01-13/near/493447654"
+    },
+    {
+      "id": 2593925039,
+      "author": "rfcbot",
+      "created_at": "2025-01-15T21:00:23Z",
+      "updated_at": "2025-01-15T21:00:23Z",
+      "body": "@notriddle proposal cancelled."
+    },
+    {
+      "id": 2593926242,
+      "author": "notriddle",
+      "created_at": "2025-01-15T21:00:50Z",
+      "updated_at": "2025-01-15T21:00:50Z",
+      "body": "@rfcbot fcp close"
+    },
+    {
+      "id": 2593927275,
+      "author": "rfcbot",
+      "created_at": "2025-01-15T21:01:11Z",
+      "updated_at": "2025-03-14T16:54:07Z",
+      "body": "Team member @notriddle has proposed to close this. The next step is review by the rest of the tagged team members:\n\n* [ ] @GuillaumeGomez\n* [x] @Manishearth\n* [x] @Nemo157\n* [x] @aDotInTheVoid\n* [x] @camelid\n* [x] @fmease\n* [ ] @jsha\n* [x] @notriddle\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2725249741,
+      "author": "rfcbot",
+      "created_at": "2025-03-14T16:57:25Z",
+      "updated_at": "2025-03-14T16:57:25Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3311#issuecomment-2593927275). :bell:"
+    },
+    {
+      "id": 2748806954,
+      "author": "rfcbot",
+      "created_at": "2025-03-24T16:57:54Z",
+      "updated_at": "2025-03-24T16:57:54Z",
+      "body": "The final comment period, with a disposition to **close**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3311#issuecomment-2593927275), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis is now closed."
+    }
+  ]
+}

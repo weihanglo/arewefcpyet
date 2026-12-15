@@ -1,0 +1,36 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 116570,
+  "title": "Handle out of memory errors in `io::Read::read_to_end`",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "kornelski",
+  "created_at": "2023-10-09T14:44:17Z",
+  "closed_at": "2023-11-15T01:59:07Z",
+  "labels": [
+    "T-libs-api"
+  ],
+  "comments": [
+    {
+      "id": 1762592532,
+      "author": "joshtriplett",
+      "created_at": "2023-10-14T04:29:58Z",
+      "updated_at": "2023-10-14T04:29:58Z",
+      "body": "This does affect the API surface, so:\n\n@rfcbot merge"
+    },
+    {
+      "id": 1762592538,
+      "author": "rfcbot",
+      "created_at": "2023-10-14T04:30:00Z",
+      "updated_at": "2023-11-07T15:30:24Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [x] @m-ou-se\n\nConcerns:\n\n* documented guarantee (https://github.com/rust-lang/rust/pull/116570#issuecomment-1762887481)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1762887481,
+      "author": "BurntSushi",
+      "created_at": "2023-10-14T12:57:39Z",
+      "updated_at": "2023-10-14T12:57:39Z",
+      "body": "Is this error condition something we're going to guarantee? If so, it should probably be in the docs.\n\nThe litmus test here is this: if we merge this, and then some time later for some reason to decide to change it back, could we do that without it being considered a breaking change in behavior? I suspect not. And if not, I think that means we might as well document the behavior.\n\n@rfcbot concern documented guarantee"
+    }
+  ]
+}

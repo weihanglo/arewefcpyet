@@ -1,0 +1,89 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 62149,
+  "title": "[Stabilization] async/await MVP",
+  "kind": "issue",
+  "state": "closed",
+  "author": "withoutboats",
+  "created_at": "2019-06-26T11:35:11Z",
+  "closed_at": "2019-08-20T22:15:49Z",
+  "labels": [
+    "A-async-await",
+    "AsyncAwait-Polish",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 505837144,
+      "author": "withoutboats",
+      "created_at": "2019-06-26T11:35:28Z",
+      "updated_at": "2019-06-26T11:35:28Z",
+      "body": "@rfcbot fcp merge"
+    },
+    {
+      "id": 505837147,
+      "author": "rfcbot",
+      "created_at": "2019-06-26T11:35:28Z",
+      "updated_at": "2019-08-01T19:26:23Z",
+      "body": "Team member @withoutboats has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Centril\n* [x] @cramertj\n* [x] @eddyb\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @pnkfelix\n* [x] @scottmcm\n* [x] @withoutboats\n\nConcerns:\n\n* ~~implementation-work-blocking-stabilization~~ resolved by https://github.com/rust-lang/rust/issues/62149#issuecomment-517418610\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 505839319,
+      "author": "Centril",
+      "created_at": "2019-06-26T11:43:25Z",
+      "updated_at": "2019-06-26T11:43:25Z",
+      "body": "(Just registering the existing blockers in the report above to make sure they don't slip)\n\n@rfcbot concern implementation-work-blocking-stabilization"
+    },
+    {
+      "id": 505884740,
+      "author": "scottmcm",
+      "created_at": "2019-06-26T13:52:13Z",
+      "updated_at": "2019-06-26T13:52:13Z",
+      "body": "Wow, thank you for the comprehensive summary!  I've only been following tangentially, but am completely confident you're on top of everything.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 510531162,
+      "author": "withoutboats",
+      "created_at": "2019-07-11T15:20:32Z",
+      "updated_at": "2019-07-11T15:20:32Z",
+      "body": "@rfcbot ask lang \"Do we accept stabilizing async unsafe fn as an async fn which is unsafe to call?\""
+    },
+    {
+      "id": 510534436,
+      "author": "rfcbot",
+      "created_at": "2019-07-11T15:28:17Z",
+      "updated_at": "2019-07-11T18:47:20Z",
+      "body": "Team member @withoutboats has asked teams: T-lang, for consensus on: \n > \"Do we accept stabilizing async unsafe fn as an async fn which is unsafe to call?\"\n\n* [x] @Centril\n* [x] @cramertj\n* [x] @eddyb\n* [ ] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @pnkfelix\n* [ ] @scottmcm\n* [x] @withoutboats\n"
+    },
+    {
+      "id": 517418555,
+      "author": "Centril",
+      "created_at": "2019-08-01T19:08:09Z",
+      "updated_at": "2019-08-01T19:08:09Z",
+      "body": "@rfcbot  implementation-work-blocking-stabilization\n\nThere are still 2 known implementation blockers to my knowledge (https://github.com/rust-lang/rust/issues/61949, https://github.com/rust-lang/rust/issues/62517) and it would still be good to add some tests. I'm resolving my concern to make rfcbot not be our blocker time-wise and then we'll actually block on the fixes instead."
+    },
+    {
+      "id": 517418610,
+      "author": "Centril",
+      "created_at": "2019-08-01T19:08:19Z",
+      "updated_at": "2019-08-01T19:08:19Z",
+      "body": "@rfcbot resolve implementation-work-blocking-stabilization"
+    },
+    {
+      "id": 517424541,
+      "author": "rfcbot",
+      "created_at": "2019-08-01T19:26:24Z",
+      "updated_at": "2019-08-01T19:26:24Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/62149#issuecomment-505837147). :bell:"
+    },
+    {
+      "id": 520253926,
+      "author": "rfcbot",
+      "created_at": "2019-08-11T19:30:33Z",
+      "updated_at": "2019-08-11T19:30:33Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/62149#issuecomment-505837147), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

@@ -1,0 +1,160 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 2582,
+  "title": "RFC for an operator to take a raw reference",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "RalfJung",
+  "created_at": "2018-11-01T11:25:45Z",
+  "closed_at": "2019-09-15T16:14:53Z",
+  "labels": [
+    "A-machine",
+    "A-typesystem",
+    "A-unsafe",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 456564411,
+      "author": "nikomatsakis",
+      "created_at": "2019-01-22T21:10:09Z",
+      "updated_at": "2019-01-22T21:10:09Z",
+      "body": "@rfcbot fcp merge\n\nThe discussion seems to have reached a \"fixed point\", so I would like to propose that we **merge** this RFC. In particular, this means that we are deciding to pursue an approach where users continue to use the `&x` syntax to create both Rust references and raw pointers, even though the two have quite different validity requirements. The decision of which to produce is made, effectively, through the coercion rules. \n\nThis design has obvious drawbacks, and there have been some discussions about whether to add an explicit syntax instead. I don't think that we necessarily rule that out as a future possibility by accepting this RFC, but we are acknowledging that, as a practical matter, a lot of code exists of the form `let p: *const T = &x.field` and that code should probably be valid. It also feels like something that people will continue to write, though if we started creating warnings that might change. (Furthermore, nobody has proposed a really compelling syntax for the \"raw borrow\" operation.)\n\n(One of my concerns here is that coercions themselves are not very strictly defined, and adopting this RFC makes that definition even more crucial. On the other hand, if we were to change the situations in which we coerce `&x` to `*const` (and, in particular, to remove cases where we used to do so), that would also (generally speaking) cause code that compiles today to not compile, so it is already something that we would do only with great caution.)\n\n(Note that the *precise* set of validity requirements on Rust references are still something we have to settle later. But it is basically guaranteed that they will have to be aligned and so forth to support the LLVM dereferenceable attribute and other things we'd like to use.)"
+    },
+    {
+      "id": 456564424,
+      "author": "rfcbot",
+      "created_at": "2019-01-22T21:10:10Z",
+      "updated_at": "2019-02-22T14:33:17Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Centril\n* [ ] @Zoxc\n* [ ] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [x] @estebank\n* [x] @joshtriplett\n* [x] @michaelwoerister\n* [x] @nagisa\n* [x] @nikomatsakis\n* [x] @oli-obk\n* [x] @petrochenkov\n* [x] @pnkfelix\n* [x] @scottmcm\n* [x] @varkor\n* [x] @withoutboats\n\nConcerns:\n\n* ~~as-trait-future-hazard~~ resolved by https://github.com/rust-lang/rfcs/issues/2582#issuecomment-465987930\n* ~~breaks-common-intuition~~ resolved by https://github.com/rust-lang/rfcs/issues/2582#issuecomment-465515012\n* ~~centril-needs-time-to-reread-reflect~~ resolved by https://github.com/rust-lang/rfcs/issues/2582#issuecomment-465370521\n* ~~rfc-text-does-not-reflect-what-is-being-merged~~ resolved by https://github.com/rust-lang/rfcs/issues/2582#issuecomment-456909099\n* ~~unclear-about-linting~~ resolved by https://github.com/rust-lang/rfcs/issues/2582#issuecomment-465987930\n* ~~unclear-specification~~ resolved by https://github.com/rust-lang/rfcs/issues/2582#issuecomment-465987930\n* usage-data (https://github.com/rust-lang/rfcs/issues/2582#issuecomment-465370521)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 456585167,
+      "author": "joshtriplett",
+      "created_at": "2019-01-22T22:18:48Z",
+      "updated_at": "2019-01-22T22:19:07Z",
+      "body": "@rfcbot concern rfc-text-does-not-reflect-what-is-being-merged\n\nI don't want to check a box for \"merge\" based on a github comment that goes in a completely different direction than the RFC and that hasn't been reflected in the RFC."
+    },
+    {
+      "id": 456788004,
+      "author": "oli-obk",
+      "created_at": "2019-01-23T12:43:49Z",
+      "updated_at": "2019-01-23T12:43:49Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 456909099,
+      "author": "joshtriplett",
+      "created_at": "2019-01-23T18:15:06Z",
+      "updated_at": "2019-01-23T18:15:06Z",
+      "body": "Misunderstanding on my part, between MIR primitives and surface syntax. Sorry for the confusion.\n\n@rfcbot resolved rfc-text-does-not-reflect-what-is-being-merged\n@rfcbot reviewed"
+    },
+    {
+      "id": 457713808,
+      "author": "nagisa",
+      "created_at": "2019-01-25T20:21:09Z",
+      "updated_at": "2019-01-25T20:21:09Z",
+      "body": "@rfcbot reviewed\n\nStrongly in favour."
+    },
+    {
+      "id": 457841505,
+      "author": "Centril",
+      "created_at": "2019-01-26T15:48:02Z",
+      "updated_at": "2019-01-26T15:48:02Z",
+      "body": "@rfcbot concern centril-needs-time-to-reread-reflect"
+    },
+    {
+      "id": 460423050,
+      "author": "varkor",
+      "created_at": "2019-02-04T21:38:20Z",
+      "updated_at": "2019-02-04T21:38:20Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 460559337,
+      "author": "estebank",
+      "created_at": "2019-02-05T08:56:18Z",
+      "updated_at": "2019-02-05T08:56:18Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 465370521,
+      "author": "Centril",
+      "created_at": "2019-02-20T00:38:45Z",
+      "updated_at": "2019-02-20T00:38:45Z",
+      "body": "@rfcbot resolve centril-needs-time-to-reread-reflect\n\nHaving had time to reflect some more on the RFC, I have some concerns noted below. They are many in number, so I want to emphasize that these are things to work through rather than as rigid blockers.\n\n# Usage data\n\n@rfcbot concern usage-data\n\nThe RFC notes:\n\n> However, that would make lots of carefully written existing code dealing with packed structs have undefined behavior.\n\n@nikomatsakis notes:\n\n> I would argue that simply from a backwards compatibility point of view we really want to make `&x as *const u32` \"work\", because there is tons of code in the wild that does this. (The same argument applies I suspect to coercions like `let p: *const T = &x`.)\n\nFinally, Niko notes that:\n\n> I don't think that we necessarily rule that out as a future possibility by accepting this RFC, but we are acknowledging that, as a practical matter, a lot of code exists of the form `let p: *const T = &x.field` and that code should probably be valid.\n\nIn my view, the RFC, and the associated discussion, is lacking in evidence to substantiate this. If I'm to sign off on supporting the proposed weird syntax-to-semantics, which I would never agree to otherwise, I think such evidence is necessary. By evidence, I would prefer numbers rather than anecdotes. I'm also interested to see usage numbers for coercions vs. casts.\n\n# Breaks intuition\n\n@rfcbot concern breaks-common-intuition\n\nAs aforementioned, Niko notes that this RFC doesn't rule out a new operator syntax as a future possibility. That's nice, but there should be a realistic chance that such an operator would be accepted. @eddyb notes in https://github.com/rust-lang/rfcs/pull/2582#issuecomment-441802347 that they disagree with a new operator, so the chances do not seem realistic?\n\nNiko further notes that:\n\n> (Furthermore, nobody has proposed a really compelling syntax for the \"raw borrow\" operation.)\n\nI disagree with that sentiment. In https://github.com/rust-lang/rfcs/pull/2582#issuecomment-456551393, @RalfJung alluded to a syntax that I feel is substantially better than the confusing one in this RFC: `&raw p.f` and presumably `&raw mut p.f` (I hope I got this right).\n\nI do think that compositionality of language features is a crucial aspect of good language design because that is how humans work: we understand complexity by decomposition. As noted in https://github.com/rust-lang/rfcs/pull/2582#issuecomment-442544739 by @arielb1, this can be mitigated by a lint. They further note that:\n> I expect cases where this can actually cause UB to be very rare.\n\nThat's probably true, but it should be substantiated (e.g. by writing the lint and doing a crater run).\n\nI also note that the breaking of let-expansion is surprising in the same way as in https://github.com/rust-lang/rust/issues/56254#issuecomment-442980457. In that issue, the language team described the example (`let mut x = vec![]; let p = &x; x.push(p.len());`) as being reasonable.\n\nMy general feeling here is that while it may be OK to keep existing code UB-free, the proposed syntax shouldn't be idiomatic in the future.\n\n# Unclear about linting\n\n@rfcbot concern unclear-about-linting\n\nThat this RFC proposes a lint is good. However, the RFC does not say whether this lint would be `warn` or `deny` by default. I think it should. If the lint was deny-by-default, then at least people wouldn not need to explicitly `#![deny(..)]` it. The desired and likely outcome would be that it would cause CI failures and so it would creep into code reviews less often. This would help to assuage my concerns re. surprising behaviour.\n\n# Unclear specification\n\n@rfcbot concern unclear-specification\n\nI think it is good that this RFC uses a syntactic condition for the simplicity and predictability reasons noted by @RalfJung in https://github.com/rust-lang/rfcs/pull/2582#issuecomment-435675681 as opposed to a more semantic condition as proposed in https://github.com/rust-lang/rfcs/pull/2582#issuecomment-435683502.\n\nA few things are unclear from the RFC however:\n\n+ What happens if we write `unsafe { &p.f } as *const _;` where the cast is not literally `&[mut] p.f as *[const|mut] _`? Also, what happens with `&unsafe { p.f } as *const _`?\n\n+ Similarly with coercions, what happens with `let pc: *const _ = &unsafe { p.f };` and with `let pc: *const _ = &{ p.f }`?\n\nIn other words, how literal are we about syntax-to-semantics here?\n\n# Regarding coercions\n\nPending more usage data, as for in which direction things should head, I note that:\n\n+ With type ascription in expressions, which per RFC but not implementation include coercions, it would likely apply to `&packed.field: *const _`.\n+ In a future with type ascription in patterns, from a consistency POV, it should also apply to `match &packed.field { x: *const _ => x }`.\n\nWhile we don't have to decide this right now, I still want to hear about where people's inclinations lie; do people, in particular @nikomatsakis and @RalfJung, agree that it would apply in the two examples aforementioned?\n\nWhile `as` casts are sometimes seen as being broken, I rarely see this sentiment wrt. ascription. If we drop the coercion aspect of this RFC, that would make the syntactic condition simpler. It would also leave type ascription less weird especially into the future. The significant drawback of not including coercions is that if `x: T` is valid, it is no longer always the same as `x as T`.\n\n# Forward compatibility hazard and overloading `as`\n\n@rfcbot concern as-trait-future-hazard\n\nThe [`as`](https://doc.rust-lang.org/nightly/reference/expressions/operator-expr.html#type-cast-expressions) operator is one of few binary operators that cannot be overloaded as a trait. In https://github.com/rust-lang/rust/issues/7080 and https://github.com/rust-lang/rust/issues/6016 this was suggested as things we may want to do. Such a possible trait for `expr as type` would be:\n\n```rust\n#[lang_item = \"cast\"]\ntrait Cast<Rhs> {\n    fn cast(self) -> Rhs;\n}\n```\n\nBecause this RFC makes two operations into one, this presumably makes defining `as` through a desugaring to `.cast()` less workable (I spent some time digging and I'm not aware of anything that makes it unworkable planned language features, though please correct that if I'm wrong... tho possibly `(x: *const T) as usize` is a problem because the current plan is to make that `unsafe` in `const fn`).\n\nDoes the proposed changes in this RFC make that unworkable and are we fine with that?"
+    },
+    {
+      "id": 465515012,
+      "author": "Centril",
+      "created_at": "2019-02-20T10:23:04Z",
+      "updated_at": "2019-02-20T10:23:04Z",
+      "body": "> Obviously we cannot have rigid numbers about how many of these would be fixed by this RFC, as you know we have no infrastructure for such ecosystem-wide surveys. So numbers by looking at a few select projects is the best we can hope for, and those are really just anecdotes.\n\nI'm not looking for exact numbers; a ballpark estimate of the magnitude seems satisfactory. If you can use a static syntactic condition to change the translation of some code then should it not be possible to also check with crater by emitting errors in those cases (especially wrt. packed structs)? Similarly, if we can encode a lint, then we should be able to use the same logic as a hard error to check how often it would apply?\n\n> Well, there is one person opposed to it, but most everyone seemed in favor. So I'd say it is realistic.\n\nOK; I'll wait for them (@eddyb) to chime in some more.\n\n> but it is a justification to be pragmatic and not axiomatic about let-expansion.\n\nSure; but our level of pragmatism should ideally be based on data... ;)\n\n> AFAIK we cannot use that syntax because `raw` is an identifier today. But I am not a grammar expert.\n\nI did a small experiment, and I think this is what would happen (~confirming your thinking):\n1. parse `&`.\n2. parse `IDENT`, store as `$i`.\n3. `$i == \"raw\"`, goto 4. else `do_what_we_do_today`.\n4. look-ahead 1 token, store in `$l`.\n5. match `$l`:\n    a. `(` => Function call, `& raw(x, y, ...)` or `&raw $paren_expr`.\n    b. `{` => Struct literal expression, `& raw { x, y, }` or `&raw $block_expr`.\n    c. `[` => Array index expression, `& raw[i]` and will remain so.\n    d. `.` => Field access, `& raw.field` and will remain so.\n    e. `::` => Path, `& raw::thing` or `&raw ::my_crate::PLACE`.\n    f. `;` => Reference in a expr-stmt, `&raw;`.\n    g. `!` => Macro invocation `& raw!(...)` or the start of a negation `&raw !expr`.\n    h. `?` => Reference `& raw?` and will remain so.\n    i. `-` => Subtraction `&raw - other` or negation `&raw -x`.\n    j. `&` => BitAnd `& raw & other` or reference `&raw &other`.\n    k. `&&` => Logical and `& raw && other` or double reference `&raw &&other`.\n    l. `*` => Multiplication `&raw * other` or deref `&raw *other`.\n    m. `|` => BitOr `&raw | other` or closure `&raw |x| ...`.\n    n. `<` => Comparison `&raw < other` or type qualified path `&raw <Type>::...`.\n    o. `||` => Logical or `&raw || other` or closure `&raw || expr`.\n    p. other-operator => `&raw op rhs` and will remain so.\n    q. `as` => Cast `& raw as type` and will remain so.\n    r. `=` => Assignment `& raw = other` and will remain so.\n    s. compund-assignment => as above.\n    t. IDENT => This is always `&raw (IDENT...)`.\n6. ....\n\nHaving written this down, I think this interacts with too many parts of the expression grammar for interpreting `&raw` unconditionally as the start of a raw borrow to not cause breakage somewhere. Therefore it's probably not a viable path on Rust 2015/8 but may be on 2021. That said, it shouldn't be too hard to test with crater; I might write up such an experiment. Meanwhile... I don't think we should block on this and so therefore:\n\n@rfcbot resolve breaks-common-intuition\n\nCan you please note down this suggestion (+ the above analysis of the ambiguity) in the text of the RFC (with other possible suggestions that have been raised in the RFC, e.g. `*const expr`) so that we don't forget?\n\n> This seems like something to discuss during stabilization.\n\nCan you add an unresolved question about it + reference my rationale for making it `deny(...)` by default?\n\n> [about type ascription]\n> Yes.\n\nOK; Can you add a section re. future possibilities with those examples so that in the event we do want to stabilize type ascription in assorted places, we don't forget about it (e.g. for the purpose of tests and such...)?\n\n> Just like some instances of `+` are primitive and do not dispatch to the `Add` trait, [...]\n\nAre there any cases of `x + y` as a primitive behaving differently than if you use `Add::add(x, y)` aside from the temporary situation with const arithmetic?\n\n> [...] I expect we could easily do the same with `as`.\n\nFair tho it would be another surprising aspect and thus a drawback, so can you add that to the section on drawbacks as well?"
+    },
+    {
+      "id": 465987930,
+      "author": "Centril",
+      "created_at": "2019-02-21T12:49:53Z",
+      "updated_at": "2019-02-21T12:49:53Z",
+      "body": "> @Centril I think I have added all the drawbacks, future possibilities and unresolved questions you asked me to add.\n\nYep, thanks :)\n\n@rfcbot resolve unclear-about-linting\n@rfcbot resolve as-trait-future-hazard\n\n\n> I amended the RFC to say explicitly that blocks are relevant, meaning if the coercion or cast happens _after_ the result is wrapped in a block, then a proper reference that must be valid is constructed.\n\n👍 \n\n@rfcbot resolve unclear-specification"
+    },
+    {
+      "id": 474060841,
+      "author": "Centril",
+      "created_at": "2019-03-18T19:12:08Z",
+      "updated_at": "2019-03-18T19:12:08Z",
+      "body": "(I'll address other bits later... but for now:)\n\n> Is it possible to abort the FCP process, so that we can restart a new one once I updated the RFC?\n\n@rfcbot cancel"
+    },
+    {
+      "id": 474060842,
+      "author": "rfcbot",
+      "created_at": "2019-03-18T19:12:08Z",
+      "updated_at": "2019-03-18T19:12:08Z",
+      "body": "@Centril proposal cancelled."
+    },
+    {
+      "id": 515640943,
+      "author": "Centril",
+      "created_at": "2019-07-27T01:30:39Z",
+      "updated_at": "2019-07-27T01:30:39Z",
+      "body": "### Motivation for the semantic concept\n\nThe RFC argues well that the operation needs to supported *somehow* and I / everyone hitherto in this discussion agree. Notable reasons include:\n\n1. It is more or less [impossible](https://doc.rust-lang.org/nightly/std/ptr/fn.read_unaligned.html#on-packed-structs) to create a raw pointer to a packed struct's field resigning people to copy the fields to stack variables first before passing to e.g. FFI.\n\n2. People want the ability to [initialize a struct field-by-field](https://doc.rust-lang.org/std/mem/union.MaybeUninit.html#initializing-a-struct-field-by-field) and this is not possible except in the case of `repr(C)` using some brittle pointer arithmetic.\n\n3. Some people want the ability to encode an `offsetof` facility for use in e.g. FFI. Indeed, [unsound attempts](https://github.com/rust-lang/rust/issues/46043) at encoding such a facility through a macro -- including which [`rustc` itself has depended on](https://github.com/crossbeam-rs/crossbeam/issues/395) -- have been attempted. While this RFC does not fully solve this problem, it does pave the way.\n\n4. Since people want this ability, some will rely on the only UB mechanism that exist whatever we may think. It's also a reasonable operation to provide and so it is best that we do provide the operation through some sound means. Providing the operation will also be an important step towards finally closing the soundness hole in https://github.com/rust-lang/rust/issues/46043.\n\n5. [For the purposes](https://github.com/rust-lang/rfcs/pull/2582#issuecomment-498011487) of Miri, [this will also need to be supported in MIR](https://github.com/rust-lang/rfcs/pull/2582#issuecomment-498950024).\n\n### There's a sense of urgency\n\nIn particular, read:\n\n- https://github.com/rust-lang/rfcs/pull/2582#issuecomment-494777303\n- https://github.com/rust-lang/rfcs/pull/2582#issuecomment-494794434\n- https://github.com/rust-lang/rfcs/pull/2582#issuecomment-496284189\n\n### Why `&raw [const|mut] $expr`?\n\nMy personal view here is that:\n\n1. One of the main strategies for handling complexity is to decompose. This is necessary because humans are fundamentally limited in how much they can hold in their head at once. This speaks in favor of a compositional language design in which concepts are orthogonal and where the interaction of A & B is just the composition of their behaviors rather than special cases. [Ideally, the situation we want is:](https://github.com/rust-lang/rust/issues/55607#issuecomment-445894327)\n\n> As an anecdote, I was just reading an update about an unrelated issue in which someone asked about how two unrelated language features interact - my answer in brief would be \"they don't.\" It's really nice to maintain this property for simplifying decision making down the road.\n\nThis primarily speaks in favor of not special casing `&*place as *[const|mut] _` as a syntax and keeping the fact that the semantics of this operation arises purely from the independent definitions of `&*$expr` and `$expr as $type`. In particular, this does not further add to the cases in which let-expansion is not semantics-preserving (in particular wrt. dynamic semantics!).\n\n2. It is especially important to make `unsafe` code easy to reason about, because... well, it is unsafe. ;)  This idea is in particular inspired by [Chandler Carruth's talk on Undefined Behavior](https://www.youtube.com/watch?v=yG1OZ69H_-o).\n\nThis is facilitated by `&raw [const|mut] $expr` because it a) tells you up front that this is a raw borrow, b) you don't need to reason about how coercion operates, c) it maps more directly to the semantic concept. Moreover, it is fairly ergonomic as well. On the ergonomics front, we may also, if so desired, make the operation more ergonomic still with `&raw $expr` in the next edition of Rust.\n\n3. Because `&raw [const|mut] $expr` is fresh syntax, and unlike `&*place as *[const|mut] _`, it also lacks notable forward compatibility hazards.\n\n4. In terms of language specification, a simple syntactic condition is easier to specify than a complicated condition which notably would also rely on subtle interactions with coercion.\n\n### Regarding existing code\n\nThere is some extant code which relied on `&*ptr.field as *[const|mut] _` being a defined way to do a raw borrow of a field (but we never defined this). While unfortunate, I believe there is insufficient evidence to show that a notable amount of code would be helped by defining the behavior of these special cases. It is true that absence of evidence is not evidence of absence. The latter is however seldom a good rationale for action. In my view complicating the specification of the language needs better justification.\n\nMore extant code could probably be covered by more semantic analyses e.g. using dataflow. However, I think this would only contribute further to making the condition subtle and more difficult to understand.\n\nOne issue here is gradual initialization and the validity invariants of references. It is probable that there is more extant code which relies on references being shallow wrt. their [validity invariant](https://github.com/rust-lang/unsafe-code-guidelines/issues/77). However, I believe most of this extant code is likely in relation to [`io::Read::read`](https://doc.rust-lang.org/nightly/std/io/trait.Read.html#tymethod.read). Defining `&*ptr.field as *[const|mut] _` as not creating a reference would not help here as `read` takes a `&mut [u8]` and not a pointer. What would help is one of a) making references shallow wrt. validity, b) providing [`ptr::freeze`](https://github.com/rust-lang/rust/pull/58363), or c) providing finding some other API (e.g. `ReadUninit::read_to_uninit`).\n\n### Regarding [\"Generic Pointer to Field\"](https://github.com/rust-lang/rfcs/pull/2708)\n\nA proposal (#2708) exists to formulate the semantics desired here in a more general framework. This involves a `Field` trait which, together with `$type.$field_name` as a a type expression, allow projections through pointers. This is intended as a way to:\n\n> [...] build a foundation for libraries to allow projections through smart pointers.\n\nWhile the proposal seems interesting, I believe that the design space and discussion here is large and may also depend on unfinished language features like const generics, GATs, and potentially some hitherto not accepted ideas. All in all, it could take a long time to discuss, agree to, and finally stabilize that proposal. This would delay providing some defined mechanism to users to achieve the desired subset of features provided in this RFC. As aforementioned, there is a sense of urgency here and so we should not delay that much I believe.\n\nMoreover, suppose that we stabilize `&raw [const|mut $expr` and then later decide that we do indeed want to provide something along the lines of #2708. I think that would be an acceptable outcome. In particular, the syntax as proposed in this RFC would still offer an ergonomic *and more native* syntax for projections. In this sense, this RFC and #2708 are complementary rather than competing.\n\n### Regarding `&raw $expr`\n\nAn alternative to `&raw const $expr` could have been `&raw $expr`. There are two chief benefits to this syntax:\n\n1. It is more symmetrical with `&$expr` + `&mut $expr` to have `&raw $expr` and `&raw mut $expr` respectively. (On the other hand, `&raw const $expr` has better symmetry with `*const T`.)\n\n2. It's shorter and so presumably more ergonomic to write.\n\nUnfortunately however, it is not possible to use this syntax as it conflicts with syntax for existing semantics (analysis in https://github.com/rust-lang/rfcs/pull/2582#issuecomment-465515012). That is, it would break existing code to implement `&raw $expr`. It is not necessary to crater run this as we already know that code exists which e.g relies on `&raw[..]` in e.g. Miri.\n\nHowever, one thing we could do is to stabilize `&raw const $expr` and then consider `&raw $expr` for Rust 2021. This could be done in one of two ways:\n\n1. Reserve `raw` as a keyword. (This conflicts with the `::raw` modules in the standard library but perhaps that's acceptable.)\n\n2. Make `raw` a contextual keyword in this specific case.\n\nAnother alternative for `&raw` is to infer the mutability. That is, `&raw $expr` could result in both `*mut T` and `*const T`. Beyond that, `&raw $expr` could also infer to `NonNull<T>` which some have argued needs to become more ergonomic.\n\n---------------\n\nAll in all, I believe that the time is right for a decision, the syntax is good and justified, and the semantics are necessary. Therefore:\n\n@rfcbot merge"
+    },
+    {
+      "id": 515640945,
+      "author": "rfcbot",
+      "created_at": "2019-07-27T01:30:40Z",
+      "updated_at": "2019-09-05T14:46:49Z",
+      "body": "Team member @Centril has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Centril\n* [x] @cramertj\n* [x] @eddyb\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @pnkfelix\n* [x] @scottmcm\n* [ ] @withoutboats\n\nConcerns:\n\n* ~~moving-mountains-with-a-spoon~~ resolved by https://github.com/rust-lang/rfcs/pull/2582#issuecomment-528403635\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 521186840,
+      "author": "eddyb",
+      "created_at": "2019-08-14T10:11:35Z",
+      "updated_at": "2019-08-14T10:11:35Z",
+      "body": "@rfcbot concern moving-mountains-with-a-spoon\n\n@Centril wrote:\n> While unfortunate, I believe there is insufficient evidence to show that a notable amount of code would be helped by defining the behavior of these special cases.\n\nIMO and IME this is *massively* underestimating the \"unfortunate\" amount of code that would be made incorrect by requiring a new syntax.\n\nI have already articulated in https://github.com/rust-lang/rfcs/pull/2582#issuecomment-512705033 why I think this is *very different* from the `mem::uninitialized` situation and why I don't see a lot of code needing to change, *if* we rely on casts/coercions (whereas *all* code mixing `&T` and `*T` would have to switch to the new syntax).\n\nIt is my sincere belief that @Centril is *by themselves* rushing into a decision we'll all regret later, and that the only thing we should hurry up is *data gathering*.\n\nI hope to personally take on the task of coming up with an analysis for the fallout of either alternative, within a month or two from now (it's hard to tell, my hands are full atm but things are picking up speed)."
+    },
+    {
+      "id": 528403635,
+      "author": "eddyb",
+      "created_at": "2019-09-05T14:44:41Z",
+      "updated_at": "2019-09-05T14:44:41Z",
+      "body": "@rfcbot resolve moving-mountains-with-a-spoon\n\nI've talked to @nikomatsakis and it appears I was overly ambitious, it's unlikely I would be able to perform any sort of thorough analysis soon enough. This is even worse now that we can't do as much with crater (4-5 days AFAICT instead of one day, for a `check`-only run).\n\nI'm sorry for trying to block this, looks like all I did was delay the inevitable."
+    },
+    {
+      "id": 528419752,
+      "author": "rfcbot",
+      "created_at": "2019-09-05T15:17:15Z",
+      "updated_at": "2019-09-05T15:17:15Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/2582#issuecomment-515640945). :bell:"
+    },
+    {
+      "id": 531577005,
+      "author": "rfcbot",
+      "created_at": "2019-09-15T15:54:27Z",
+      "updated_at": "2019-09-15T15:54:27Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/pull/2582#issuecomment-515640945), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 98017,
+  "title": "do not mark interior mutable shared refs as dereferenceable",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "RalfJung",
+  "created_at": "2022-06-12T06:27:29Z",
+  "closed_at": "2022-07-23T00:01:25Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors"
+  ],
+  "comments": [
+    {
+      "id": 1163625302,
+      "author": "joshtriplett",
+      "created_at": "2022-06-22T21:30:25Z",
+      "updated_at": "2022-06-22T21:30:25Z",
+      "body": "@rfcbot merge"
+    },
+    {
+      "id": 1163625324,
+      "author": "rfcbot",
+      "created_at": "2022-06-22T21:30:26Z",
+      "updated_at": "2022-07-12T17:16:00Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @cramertj\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @pnkfelix\n* [x] @scottmcm\n\nConcerns:\n\n* ~~clarify-what-happens-with-nested-unsafe-cell~~ resolved by https://github.com/rust-lang/rust/pull/98017#issuecomment-1182032967\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1177652921,
+      "author": "nikomatsakis",
+      "created_at": "2022-07-07T13:53:57Z",
+      "updated_at": "2022-07-07T13:53:57Z",
+      "body": "@rfcbot concern clarify-what-happens-with-nested-unsafe-cell\n\nAs I [noted here](https://github.com/rust-lang/rust/pull/98017#discussion_r915901892), I found the proposed edits a bit unclear in terms of their effects on `&(T, UnsafeCell<U>)`. I'd like to see that clarified before we approve."
+    },
+    {
+      "id": 1182032967,
+      "author": "nikomatsakis",
+      "created_at": "2022-07-12T17:15:57Z",
+      "updated_at": "2022-07-12T17:15:57Z",
+      "body": "@rfcbot resolve clarify-what-happens-with-nested-unsafe-cell\n@rfcbot reviewed"
+    },
+    {
+      "id": 1182033183,
+      "author": "rfcbot",
+      "created_at": "2022-07-12T17:16:02Z",
+      "updated_at": "2022-07-12T17:16:02Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/98017#issuecomment-1163625324). :bell:"
+    },
+    {
+      "id": 1192785936,
+      "author": "rfcbot",
+      "created_at": "2022-07-22T17:22:15Z",
+      "updated_at": "2022-07-22T17:22:15Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/98017#issuecomment-1163625324), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

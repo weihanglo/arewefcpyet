@@ -1,0 +1,45 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 16421,
+  "title": "feat(test): Make CARGO_BIN_EXE_ available at runtime ",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "epage",
+  "created_at": "2025-12-19T21:16:21Z",
+  "closed_at": "2026-01-07T20:40:05Z",
+  "labels": [
+    "A-build-execution",
+    "A-build-scripts",
+    "A-cli-help",
+    "A-documenting-cargo-itself",
+    "Command-run",
+    "Command-test",
+    "T-cargo",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 3697188361,
+      "author": "epage",
+      "created_at": "2025-12-29T18:19:16Z",
+      "updated_at": "2025-12-29T18:19:16Z",
+      "body": "@rfcbot fcp merge  T-cargo\n\nOn stable, this makes the `CARGO_BIN_EXE_*` env variables available at runtime for `cargo test` and `cargo bench`.\n\nFor artifact-deps, this does the same.\n\nAs a future possibility, we could extend this to `cargo run`."
+    },
+    {
+      "id": 3697188410,
+      "author": "rust-rfcbot",
+      "created_at": "2025-12-29T18:19:18Z",
+      "updated_at": "2026-01-07T20:16:22Z",
+      "body": "Team member @epage has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @0xPoe\n* [x] @Eh2406\n* [x] @Muscraft\n* [x] @arlosi\n* [x] @ehuss\n* [x] @epage\n* [ ] @joshtriplett\n* [x] @weihanglo\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3715100791,
+      "author": "rust-rfcbot",
+      "created_at": "2026-01-06T15:19:28Z",
+      "updated_at": "2026-01-06T15:19:28Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/cargo/pull/16421#issuecomment-3697188410). :bell:"
+    }
+  ]
+}

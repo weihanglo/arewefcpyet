@@ -1,0 +1,63 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 56951,
+  "title": "Automatically open an issue when a tool breaks",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "oli-obk",
+  "created_at": "2018-12-18T12:36:42Z",
+  "closed_at": "2019-02-13T16:02:15Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-compiler",
+    "T-dev-tools",
+    "T-infra",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors"
+  ],
+  "comments": [
+    {
+      "id": 450471719,
+      "author": "kennytm",
+      "created_at": "2018-12-29T07:11:16Z",
+      "updated_at": "2018-12-29T07:11:16Z",
+      "body": "@rfcbot fcp merge \n\nThis PR will change rust-highfive's behavior on toolstate change. If a tool's state is changed to **build-fail** after a PR is merged, rust-highfive will automatically create an issue according to the template like https://github.com/rust-lang/rust/pull/56951#issuecomment-448653013.  A regression to **test-fail** is ignored since it won't prevent release of a tool and is potentially spurious.\n\nPulling in T-compiler since the team is explicitly mentioned in the issue template.\nPulling in T-dev-tools since it involves the tools.\nPulling in T-infra since it involves a bot.\n\n\n"
+    },
+    {
+      "id": 450471721,
+      "author": "rfcbot",
+      "created_at": "2018-12-29T07:11:17Z",
+      "updated_at": "2019-01-25T02:11:58Z",
+      "body": "Team member @kennytm has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Manishearth\n* [x] @Mark-Simulacrum\n* [x] @TimNN\n* [x] @Zoxc\n* [ ] @aidanhs\n* [x] @alexcrichton\n* [x] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [x] @erickt\n* [x] @estebank\n* [x] @fitzgen\n* [x] @japaric\n* [x] @kennytm\n* [x] @killercup\n* [x] @michaelwoerister\n* [x] @nagisa\n* [x] @nikomatsakis\n* [x] @nrc\n* [x] @oli-obk\n* [x] @petrochenkov\n* [x] @pnkfelix\n* [x] @shepmaster\n* [x] @steveklabnik\n* [x] @varkor\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 457225965,
+      "author": "Mark-Simulacrum",
+      "created_at": "2019-01-24T14:56:19Z",
+      "updated_at": "2019-01-24T14:56:19Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 457333607,
+      "author": "fitzgen",
+      "created_at": "2019-01-24T19:53:42Z",
+      "updated_at": "2019-01-24T19:53:42Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 457394289,
+      "author": "rfcbot",
+      "created_at": "2019-01-24T23:14:21Z",
+      "updated_at": "2019-01-24T23:14:21Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/56951#issuecomment-450471721). :bell:"
+    },
+    {
+      "id": 460099596,
+      "author": "rfcbot",
+      "created_at": "2019-02-03T23:35:33Z",
+      "updated_at": "2019-02-03T23:35:33Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/56951#issuecomment-450471721), is now **complete**."
+    }
+  ]
+}

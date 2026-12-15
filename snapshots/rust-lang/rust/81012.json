@@ -1,0 +1,46 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 81012,
+  "title": "Stabilize the partition_point feature",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "VillSnow",
+  "created_at": "2021-01-14T14:41:20Z",
+  "closed_at": "2021-02-13T05:38:05Z",
+  "labels": [
+    "A-slice-vec",
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 765887883,
+      "author": "dtolnay",
+      "created_at": "2021-01-23T08:21:12Z",
+      "updated_at": "2021-01-23T08:21:12Z",
+      "body": "@rust-lang/libs\n@rfcbot fcp merge\n\nThis method finds the start of the range of elements where pred=false, assuming all elements for which pred=true come before all elements for which pred=false, via binary search.\n\n```rust\nimpl<T> [T] {\n    pub fn partition_point<P>(&self, pred: P) -> usize\n    where\n        P: FnMut(&T) -> bool;\n}\n```\n\nThis is a special case of binary_search_by, but reasonably common and not all that clear expressed using binary_search_by.\n\n```rust\nslice.partition_point(pred)\n\n// equivalent to\nslice.binary_search_by(|x| if pred(x) { Less } else { Greater }).unwrap_err()\n```\n\nThe polarity choice for whether false or true elements go first is consistent with the stable Iterator::partition (https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.partition), with STL's std::partition_point in C++ (https://en.cppreference.com/w/cpp/algorithm/partition_point), and with the unstable Iterator::is_partitioned (#62544, https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.is_partitioned)."
+    },
+    {
+      "id": 765887885,
+      "author": "rfcbot",
+      "created_at": "2021-01-23T08:21:13Z",
+      "updated_at": "2021-02-10T11:16:04Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Amanieu\n* [ ] @BurntSushi\n* [ ] @KodrAus\n* [x] @dtolnay\n* [ ] @m-ou-se\n* [ ] @sfackler\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 765974013,
+      "author": "m-ou-se",
+      "created_at": "2021-01-23T12:45:10Z",
+      "updated_at": "2021-01-23T12:45:10Z",
+      "body": "We recently decided to do FCPs on the tracking issue instead of a stabilization PR if possible, to avoid splitting the discussion to two places. (Our new library tracking issue template reflects this.) There's valuable information in the discussion on the tracking issue, and it'd be good to keep that together with any discussion that follows now we're going for stabilization. So I'm moving the FCP to that issue, and close this for now. Please feel free to re-open this PR once stabilization is decided upon in the tracking issue. Thanks!\n\n@rfcbot cancel"
+    },
+    {
+      "id": 765974030,
+      "author": "rfcbot",
+      "created_at": "2021-01-23T12:45:11Z",
+      "updated_at": "2021-01-23T12:45:11Z",
+      "body": "@m-ou-se proposal cancelled."
+    }
+  ]
+}

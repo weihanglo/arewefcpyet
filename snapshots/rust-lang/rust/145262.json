@@ -1,0 +1,85 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 145262,
+  "title": "Make sure to treat only param where clauses as inherent",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "compiler-errors",
+  "created_at": "2025-08-11T17:00:04Z",
+  "closed_at": "2025-08-25T03:07:03Z",
+  "labels": [
+    "I-lang-radar",
+    "S-waiting-on-bors",
+    "T-lang",
+    "T-types",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "needs-fcp"
+  ],
+  "comments": [
+    {
+      "id": 3177615361,
+      "author": "traviscross",
+      "created_at": "2025-08-12T04:01:11Z",
+      "updated_at": "2025-08-12T04:30:50Z",
+      "body": "Given that there was an accidental stabilization here and that we'll be accepting a breaking change to take it back, let's go ahead and nominate for review.\n\n@rustbot labels +I-lang-nominated\n\nIt hasn't been out there long, but it is particularly the kind of thing that would be easy for people to unknowingly rely on.\n\nIn fact, I'm going to go ahead kick off the proposed FCP because I don't suspect the crater run is going to tell us very much.  The release has been out for less than a week.  Most of the people who are going to accidentally rely on this probably haven't done so yet[^1] -- they'll do it after we land this but before we release it and they adopt that release.\n\n@rfcbot fcp merge\n\n[^1]: And if they have, they probably haven't released it yet."
+    },
+    {
+      "id": 3177615412,
+      "author": "rfcbot",
+      "created_at": "2025-08-12T04:01:13Z",
+      "updated_at": "2025-08-12T04:01:15Z",
+      "body": "Team member @traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @joshtriplett\n* [ ] @nikomatsakis\n* [ ] @scottmcm\n* [ ] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3180421227,
+      "author": "traviscross",
+      "created_at": "2025-08-12T17:59:56Z",
+      "updated_at": "2025-08-12T18:01:46Z",
+      "body": "No worries about adding types here.  Let's dual FCP it.  We'll include as part of the FCP proposal waiving the final comment period.\n\n@rfcbot cancel"
+    },
+    {
+      "id": 3180421402,
+      "author": "rfcbot",
+      "created_at": "2025-08-12T17:59:59Z",
+      "updated_at": "2025-08-12T17:59:59Z",
+      "body": "@traviscross proposal cancelled."
+    },
+    {
+      "id": 3180422971,
+      "author": "traviscross",
+      "created_at": "2025-08-12T18:00:29Z",
+      "updated_at": "2025-08-12T18:00:29Z",
+      "body": "Proposing to accept this and waive the final comment period.\n\n@rfcbot fcp merge\n"
+    },
+    {
+      "id": 3180423103,
+      "author": "rfcbot",
+      "created_at": "2025-08-12T18:00:31Z",
+      "updated_at": "2025-08-14T15:13:10Z",
+      "body": "Team member @traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @BoxyUwU\n* [x] @compiler-errors\n* [x] @jackh726\n* [x] @joshtriplett\n* [x] @lcnr\n* [ ] @nikomatsakis\n* [x] @oli-obk\n* [x] @scottmcm\n* [ ] @spastorino\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3184402259,
+      "author": "tmandry",
+      "created_at": "2025-08-13T15:30:34Z",
+      "updated_at": "2025-08-13T15:30:34Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 3188824993,
+      "author": "rfcbot",
+      "created_at": "2025-08-14T15:14:36Z",
+      "updated_at": "2025-08-14T15:14:36Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/145262#issuecomment-3180423103). :bell:"
+    },
+    {
+      "id": 3218181869,
+      "author": "rfcbot",
+      "created_at": "2025-08-24T15:17:20Z",
+      "updated_at": "2025-08-24T15:17:20Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/145262#issuecomment-3180423103), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

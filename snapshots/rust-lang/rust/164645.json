@@ -1,0 +1,109 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 164645,
+  "title": "Change `column!()` macro guarantees",
+  "kind": "pull_request",
+  "state": "open",
+  "author": "clarfonthey",
+  "created_at": "2026-10-20T15:21:43Z",
+  "closed_at": null,
+  "labels": [
+    "A-panic",
+    "A-proc-macros",
+    "I-lang-nominated",
+    "I-lang-radar",
+    "P-lang-drag-2",
+    "S-waiting-on-review",
+    "T-compiler",
+    "T-lang",
+    "T-libs",
+    "disposition-merge",
+    "proposed-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 6295669792,
+      "author": "clarfonthey",
+      "created_at": "2026-10-20T16:21:32Z",
+      "updated_at": "2026-10-20T16:21:32Z",
+      "body": "> I believe that instead of \"just\" changing the documentation to encode rustc's current column rendering nuances, to instead change `Location::caller` to always use byte offsets from the beginning of the line. That is the only behavior that is really maintainable on stable: unicode codepoints can have different \"columnar\" position than byte offset position between versions!\n\nNote that this is particularly contradicted by the fact that `proc_macro::Span` explicitly offers an (unstable) `byte_offset` field for this purpose, and we should not overload the meaning of column here for it. The proposal would be to make `column` *explicitly not* reliable for any string-indexing and instead only represent a helpful diagnostic for the user, with the compiler able to offer more guarantees if the compiler team wants to stabilize the algorithm it uses for this purpose.\n\nNote that we could add a `byte_offset!()` macro for this purpose in the future to match what `Span` does. That said, gonna just FCP this and we can bring up various concerns also:\n\n@rfcbot merge libs"
+    },
+    {
+      "id": 6295671199,
+      "author": "rust-rfcbot",
+      "created_at": "2026-10-20T16:21:36Z",
+      "updated_at": "2026-10-21T18:08:16Z",
+      "body": "@clarfonthey has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @ChrisDenton\n* [ ] @Mark-Simulacrum\n* [ ] @cuviper\n* [ ] @dtolnay\n* [ ] @joshtriplett\n* [ ] @nia-e\n* [ ] @the8472\n* [x] @thomcc\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\ncc @rust-lang/libs-ping: FCP proposed for libs, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 6319644010,
+      "author": "nia-e",
+      "created_at": "2026-10-21T15:23:59Z",
+      "updated_at": "2026-10-21T15:23:59Z",
+      "body": "@rfcbot cancel"
+    },
+    {
+      "id": 6319655318,
+      "author": "nia-e",
+      "created_at": "2026-10-21T15:24:32Z",
+      "updated_at": "2026-10-21T15:24:32Z",
+      "body": "@rfcbot merge lang,libs"
+    },
+    {
+      "id": 6319747159,
+      "author": "rust-rfcbot",
+      "created_at": "2026-10-21T15:28:44Z",
+      "updated_at": "2026-10-21T15:28:44Z",
+      "body": "@nia-e proposal cancelled."
+    },
+    {
+      "id": 6319752075,
+      "author": "rust-rfcbot",
+      "created_at": "2026-10-21T15:28:58Z",
+      "updated_at": "2026-10-21T18:08:24Z",
+      "body": "@nia-e has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @ChrisDenton\n* [ ] @Mark-Simulacrum\n* [ ] @cuviper\n* [ ] @dtolnay\n* [ ] @joshtriplett\n* [x] @nia-e\n* [ ] @nikomatsakis\n* [ ] @scottmcm\n* [ ] @the8472\n* [ ] @thomcc\n* [ ] @tmandry\n* [ ] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\ncc @rust-lang/libs-ping: FCP proposed for libs, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 6319903277,
+      "author": "tmandry",
+      "created_at": "2026-10-21T15:36:38Z",
+      "updated_at": "2026-10-21T15:36:38Z",
+      "body": "I think weakening the guarantees and making the exact behavior of `column!()` implementation-defined is a good idea. I think #164574 continues to be a bug; constants should have the same value regardless of which crate observes them.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 6319960166,
+      "author": "rust-rfcbot",
+      "created_at": "2026-10-21T15:39:00Z",
+      "updated_at": "2026-10-21T15:39:00Z",
+      "body": "@nia-e proposal cancelled."
+    },
+    {
+      "id": 6320001066,
+      "author": "clarfonthey",
+      "created_at": "2026-10-21T15:40:39Z",
+      "updated_at": "2026-10-21T15:42:21Z",
+      "body": "@rfcbot merge lang,libs\n\nEDIT: We can follow up on Zulip: [#t-infra > rfcbot broken on restarted FCP @ 💬](https://rust-lang.zulipchat.com/#narrow/channel/242791-t-infra/topic/rfcbot.20broken.20on.20restarted.20FCP/near/633689825)"
+    },
+    {
+      "id": 6320298694,
+      "author": "rust-rfcbot",
+      "created_at": "2026-10-21T15:54:33Z",
+      "updated_at": "2026-10-27T18:39:27Z",
+      "body": "@clarfonthey has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @ChrisDenton\n* [x] @Mark-Simulacrum\n* [x] @cuviper\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [x] @nia-e\n* [ ] @nikomatsakis\n* [ ] @scottmcm\n* [ ] @the8472\n* [x] @thomcc\n* [x] @tmandry\n* [ ] @traviscross\n\nConcerns:\n\n* ralfj-can-this-be-soundly-implemented (https://github.com/rust-lang/rust/pull/164645#issuecomment-6334437769)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\ncc @rust-lang/libs-ping: FCP proposed for libs, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 6333702912,
+      "author": "RalfJung",
+      "created_at": "2026-10-22T05:44:33Z",
+      "updated_at": "2026-10-22T05:46:44Z",
+      "body": "> I will insist that the appropriate thing to do here is to \"just\" change\n> \n> https://github.com/rust-lang/rust/blob/df74b1fe5100cbf1c7f94f3eeba160b7731f2f5b/compiler/rustc_middle/src/mir/consts.rs#L547\n> \n> to be `caller.col.0 as u32 + 1,`.\n> \n> Did a bit of digging and we've been using `col_display` since [at least 2019](https://github.com/rust-lang/rust/commit/5407b51aa71f13b2d0deabd873c0a828cb8cd28f).\n\n@clarfonthey you :-1: 'd this and the new docs seem to contradict it.\nHowever, as far as I know it is the only fix anyone has proposed so far for https://github.com/rust-lang/rust/issues/164574. Do you have any suggestion for how the newly documented guarantee about `Location::caller().column()` can be implemented in a sound way?\n\nAs a lang advisor, I'd like to register an FCP concern (but the bot won't listen to me)\n@rfcbot concern can-this-be-soundly-implemented"
+    },
+    {
+      "id": 6334437769,
+      "author": "traviscross",
+      "created_at": "2026-10-22T06:36:09Z",
+      "updated_at": "2026-10-22T06:36:09Z",
+      "body": "Proxying @RalfJung's lang-advisor [concern](https://github.com/rust-lang/rust/pull/164645#issuecomment-6333702912):\n\n@rfcbot concern ralfj-can-this-be-soundly-implemented\n"
+    }
+  ]
+}

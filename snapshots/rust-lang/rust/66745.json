@@ -1,0 +1,85 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 66745,
+  "title": "Tracking issue for PanicInfo::message",
+  "kind": "issue",
+  "state": "closed",
+  "author": "SimonSapin",
+  "created_at": "2019-11-25T15:13:01Z",
+  "closed_at": "2024-07-01T21:54:37Z",
+  "labels": [
+    "A-error-handling",
+    "B-unstable",
+    "C-tracking-issue",
+    "I-libs-radar",
+    "PG-error-handling",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 558201182,
+      "author": "SimonSapin",
+      "created_at": "2019-11-25T15:17:59Z",
+      "updated_at": "2019-11-25T15:17:59Z",
+      "body": "Instead of making a PR go through the queue to fix the tracking issue, should we stabilize this method?\n\n@rfcbot fcp merge\n\nThe doc-comment is slightly wrong or out of date. Its second line shoudl be removed. `core::panic!` always creates a `PanicInfo` where `message` is `Some`, regardless of the number of arguments given. In the single-argument case, that argument is required to have type `&str`.\n\nAt first returning `fmt::Arguments` seemed unusual to me and I considered that we could make the method return `Option<impl Display + 'a>` instead, on the basis that calling its `Display` impl is almost the only useful thing to do with a `Arguments`. But `Arguments` has been stable and documented as the return type of `format_args!(…)` since 1.0.0, so maybe it’s fine."
+    },
+    {
+      "id": 558201186,
+      "author": "rfcbot",
+      "created_at": "2019-11-25T15:18:00Z",
+      "updated_at": "2024-06-18T07:18:11Z",
+      "body": "Team member @SimonSapin has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @Kimundi\n* [ ] @KodrAus\n* [x] @SimonSapin\n* [x] @alexcrichton\n* [ ] @dtolnay\n* [ ] @sfackler\n* [ ] @withoutboats\n\nConcerns:\n\n* single-arg core::panic (https://github.com/rust-lang/rust/issues/66745#issuecomment-558253720)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 558253720,
+      "author": "SimonSapin",
+      "created_at": "2019-11-25T17:16:56Z",
+      "updated_at": "2019-11-25T17:16:56Z",
+      "body": "@rfcbot concern single-arg core::panic\n\nShould we change libcore’s `panic` macro so that its single-argument form creates a `PanicInfo` with a `payload` instead of one with a `message`? CC https://github.com/rust-lang/rust/issues/66740#issuecomment-558223913\n\nPushing this idea further, it’s tempting to maybe remove `PanicInfo::message` entirely and instead have a `payload` whose dynamic type can be `fmt::Arguments`. But that doesn’t work because `downcast_ref` is a method of `dyn Any + 'static` and `fmt::Arguments<'_>` is not `'static`."
+    },
+    {
+      "id": 558383818,
+      "author": "SimonSapin",
+      "created_at": "2019-11-25T23:14:35Z",
+      "updated_at": "2019-11-25T23:14:35Z",
+      "body": "That’s totally fair.\n\nI’m confident that this was more likely forgotten than deliberately left unstable. If deliberate we would have kept the tracking issue open or made a new one for the remaining bits. This is what lead me to propose stabilization.\n\nHaving dug a little more, and thanks to Ralf’s blog post, I think we may want at some point to revisit what data we expect `PanicInfo` to contain or not in various situation. In particular it could be interesting to extend `core::panic!(foo)` to support payloads other than `&str` and make it closer to `std::panic!(foo)`.\n\nGiven those possibly-desirable changes, it may not be the time to add more constraints:\n\n@rfcbot fcp cancel"
+    },
+    {
+      "id": 558383826,
+      "author": "rfcbot",
+      "created_at": "2019-11-25T23:14:36Z",
+      "updated_at": "2019-11-25T23:14:36Z",
+      "body": "@SimonSapin proposal cancelled."
+    },
+    {
+      "id": 2178026006,
+      "author": "m-ou-se",
+      "created_at": "2024-06-19T08:02:55Z",
+      "updated_at": "2024-06-19T08:02:55Z",
+      "body": "@rfcbot merge"
+    },
+    {
+      "id": 2178026116,
+      "author": "rfcbot",
+      "created_at": "2024-06-19T08:02:57Z",
+      "updated_at": "2024-06-20T23:04:17Z",
+      "body": "Team member @m-ou-se has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [x] @m-ou-se\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2178550940,
+      "author": "rfcbot",
+      "created_at": "2024-06-19T12:15:23Z",
+      "updated_at": "2024-06-19T12:15:23Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/66745#issuecomment--2116941180). :bell:"
+    },
+    {
+      "id": 2198143725,
+      "author": "rfcbot",
+      "created_at": "2024-06-29T12:30:41Z",
+      "updated_at": "2024-06-29T12:30:41Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/66745#issuecomment--2116941180), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

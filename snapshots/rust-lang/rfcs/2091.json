@@ -1,0 +1,76 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 2091,
+  "title": "RFC: Implicit caller location (third try to the unwrap/expect line info problem)",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "kennytm",
+  "created_at": "2017-07-31T16:49:11Z",
+  "closed_at": "2018-01-27T17:46:59Z",
+  "labels": [
+    "A-attributes",
+    "A-debugging",
+    "A-panic",
+    "Ergonomics Initiative",
+    "T-lang",
+    "final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 327350613,
+      "author": "aturon",
+      "created_at": "2017-09-06T01:46:00Z",
+      "updated_at": "2017-09-06T01:46:00Z",
+      "body": "Since we're rapidly approaching the impl period, and this RFC appears to be headed toward rough consensus, I'm going to go ahead and kick off the *review* process for FCP, to make sure this gets in front of the lang team.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 327350617,
+      "author": "rfcbot",
+      "created_at": "2017-09-06T01:46:01Z",
+      "updated_at": "2017-09-19T22:31:00Z",
+      "body": "Team member @aturon has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [x] @nikomatsakis\n* [x] @nrc\n* [x] @pnkfelix\n* [x] @withoutboats\n\nConcerns:\n\n* ~~explicit-doc-nested-calls-with-blame-caller~~ resolved by https://github.com/rust-lang/rfcs/issues/2091#issuecomment-330688884\n* ~~which-abis-does-this-work-with~~ resolved by https://github.com/rust-lang/rfcs/issues/2091#issuecomment-330689108\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/dikaiosune/rust-dashboard/blob/master/RFCBOT.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 329148747,
+      "author": "pnkfelix",
+      "created_at": "2017-09-13T12:14:10Z",
+      "updated_at": "2017-09-13T12:39:54Z",
+      "body": "@rfcbot concern explicit-doc-nested-calls-with-blame-caller\n\nWhen I first started reading the Guide level docs, I had incorrectly started off thinking that the only effect of `#[blame_caller]` was going to be to change the source locations emitted by instances of `assert!` and `panic!` etc that occur *in this function body* to blame my immediate caller.\n\nIndeed, from reading the comment thread, it appears that @RalfJung [previously raised](https://github.com/rust-lang/rfcs/pull/2091#issuecomment-323595105) the question of what happens when you nest calls to such functions, and @kennytm [responded](https://github.com/rust-lang/rfcs/pull/2091#issuecomment-323596003) by pointing out the answer (implied by the [redirection implementation](https://github.com/kennytm/rfcs/blob/inline-semantic/text/0000-inline-semantic.md#redirection-mir-inlining)).\n\nSo I failed to infer two important details when I read the Guide:\n 1. `assert!`/`panic!`/etc in my body do not necessarily blame my immediate caller. If my caller is tagged with `#[blame_caller]`, then the blame will propagate to its caller, and so on, until we have an untagged function somewhere along the chain.\n 2. likewise, my being tagged with `#[blame_caller]` *might* change the source locations for `assert!` and `panic!` invocations for functions that I call, so that they now blame my caller as well.\n     * I say \"might\" because it depends on whether all intermediate functions that are called are all tagged with `#[blame_caller]`, of course.\n\nNote: I am *not* saying that the latter is a bad semantics!\n\nPoint 2 is a logical consequence of point 1. But I point them out separately, because I think the two points-of-view have different trade offs:\n\n * Point 1 makes sense from the view point of \"As the callee, I want to know whom to blame for this ill-formed input; if my immediate callers are all delegating responsbility, then yes, I want to skip over them until someone says 'the buck stops here'.\"\n * Point 2 seems problematic. If we have a call-chain `f -> g -> h`, I can easily picture a scenario where we want assertions in the body of `fn g` to be blamed on the call-site within `fn f`, but we want assertions in the body of `fn h` to be blamed on the call-site within `fn g`.\n   * The RFC does not explicitly document how to handle this `f -> g -> h` scenario, though it does discuss the [My Fault/Your Fault](https://github.com/kennytm/rfcs/blob/inline-semantic/text/0000-inline-semantic.md#my-fault-vs-your-fault) distinction, which is related, and actually the work-around shown there should also apply here.\n   * Namely, a workaround could be to split out code into closures, and then have the call chains end up looking like `f -> g -> closure1 -> h`, `f -> g -> closure2 -> h`\n\nAnother way to address Point 2 could be by adding a `#[blame_here]` attribute, where statements/expressions with that attribute will feed in their own location rather than the location passed by the caller.\n * The intention is that `#[blame_here]` would affect all places where the blame is passed; so not just `assert!`/`panic!`/etc, but also *nested calls*. (Thus solving the `f -> g -> h` problem by letting `fn g` annotate its calls to `h` with `#[blame_here]`.)\n * (If we do add both `#[blame_caller]` and `#[blame_here]` attributes, then probably `Location::caller` should instead be named `Location::blame` (or `Location::fault`?), since the location it returns is not necessarily that of the caller. `Location::caller` name is already discussed under [Alternatives](https://github.com/kennytm/rfcs/blob/inline-semantic/text/0000-inline-semantic.md#-name-of-everything-))\n * (The attribute name is of course also bike-sheddable; e.g. `#[blame_locally]` or `#[blame_myself]` seem fine to me.)\n * A `#[blame_here]` attribute also seems like a reasonable way to also address the [My Fault/Your Fault](https://github.com/kennytm/rfcs/blob/inline-semantic/text/0000-inline-semantic.md#my-fault-vs-your-fault) distinction, that would probably be more readable than factoring code into closures:\n\n```rust\nuse std::collections::HashMap;\nuse std::hash::Hash;\n\n#[blame_caller]\nfn count_slices<T: Hash + Eq>(array: &[T], window: usize) -> HashMap<&[T], usize> {\n    if !(0 < window && window <= array.len()) {\n        panic!(\"invalid window size\");  // <-- your fault\n    }\n    let mut result = HashMap::new();\n    for w in array.windows(window) {\n        #[blame_here]\n        if let Some(r) = result.get_mut(w) {\n            *r += 1;\n        } else {\n            panic!(\"why??\"); // <-- my fault\n        }\n    }\n\n    result\n}\n```\n\n----\n\nAnyway, this concern is mostly me trying to ensure that this detail about the semantics of nested calls ends up being spelled out in the guide-level documentation.\n\n*Update:* I just noticed that @gnzlbg  also [requested](https://github.com/rust-lang/rfcs/pull/2091#issuecomment-327730596) more explicit documentation of the semantics here (Note that `#[implicit_caller_location]` has been renamed to `#[blame_caller]` over the course of the RFC drafts.)"
+    },
+    {
+      "id": 329150420,
+      "author": "pnkfelix",
+      "created_at": "2017-09-13T12:21:41Z",
+      "updated_at": "2017-09-13T12:21:41Z",
+      "body": "@rfcbot concern which-abis-does-this-work-with\n\nDoes the `#[blame_caller]` attribute work with any `fn` regardless of its ABI? Or is it only meant to be used with `extern \"rust\" fn`?"
+    },
+    {
+      "id": 330688884,
+      "author": "pnkfelix",
+      "created_at": "2017-09-19T22:12:41Z",
+      "updated_at": "2017-09-19T22:12:41Z",
+      "body": "@rfcbot resolved explicit-doc-nested-calls-with-blame-caller "
+    },
+    {
+      "id": 330689108,
+      "author": "pnkfelix",
+      "created_at": "2017-09-19T22:13:51Z",
+      "updated_at": "2017-09-19T22:13:51Z",
+      "body": "@rfcbot resolved which-abis-does-this-work-with"
+    },
+    {
+      "id": 330692452,
+      "author": "rfcbot",
+      "created_at": "2017-09-19T22:31:01Z",
+      "updated_at": "2017-09-19T22:31:01Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2091#issuecomment-327350617). :bell:"
+    },
+    {
+      "id": 333258424,
+      "author": "rfcbot",
+      "created_at": "2017-09-29T23:02:31Z",
+      "updated_at": "2017-09-29T23:02:31Z",
+      "body": "The final comment period is now complete."
+    }
+  ]
+}

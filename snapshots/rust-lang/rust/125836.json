@@ -1,0 +1,53 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 125836,
+  "title": "Syntax for precise capturing: `impl Trait + use<..>`",
+  "kind": "issue",
+  "state": "closed",
+  "author": "traviscross",
+  "created_at": "2024-06-01T04:06:25Z",
+  "closed_at": "2024-06-30T04:47:21Z",
+  "labels": [
+    "F-precise_capturing",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 2177285765,
+      "author": "tmandry",
+      "created_at": "2024-06-19T00:13:28Z",
+      "updated_at": "2024-06-19T15:21:05Z",
+      "body": "Reopening to formally propose FCP on the above change. I think it is a significant enough delta from the RFC that we would be better off doing an FCP and documenting the rationale now, instead of at stabilization time.\n\nThis FCP resolves the unresolved question in the RFC about syntax.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 2177285796,
+      "author": "rfcbot",
+      "created_at": "2024-06-19T00:13:30Z",
+      "updated_at": "2024-07-12T14:06:44Z",
+      "body": "Team member @tmandry has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @pnkfelix\n* [ ] @scottmcm\n* [x] @tmandry\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2178964670,
+      "author": "rfcbot",
+      "created_at": "2024-06-19T15:19:57Z",
+      "updated_at": "2024-06-19T15:19:57Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/125836#issuecomment--2117681500). :bell:"
+    },
+    {
+      "id": 2178992711,
+      "author": "nikomatsakis",
+      "created_at": "2024-06-19T15:33:55Z",
+      "updated_at": "2024-06-19T15:38:34Z",
+      "body": "@rfcbot reviewed\n\nI concur with @pnkfelix and I specifically want us to leave room for different interpretations of `use` in the future. There are two that I think make sense, described below. However, thanks to the restrictions of \"at most one `use`\" and \"must include all generics that appear elsewhere in the bounds\", both of these interpretations are equivalent, and I think that's fine for the moment.\n\nTo explain the two options, let's start by defining a conceptual bound `use_only<G..>` that is implemented for all types that reference the generics in `G...` (but not generics outside that set). That is the right formal mechanism and what e.g. I expect a-mir-formality to think about. Lacking a `use_only` bound therefore implies any type could be used.\n\nOne option then is to desugar `use` to `use_only`. This has the counterintuitive implication that `use<A> + use<B>` is equivalent to `use<>` which seems surprising.\n\nAn alternative option is to have a more complex desugaring where `use` appears in the surface syntax but not in the internal representation. We would translate a \"user-facing\" set of bounds as follows. If there is a `use<G..>` at all, then we take the union `G..` of all generics that appear in the bounds anywhere and add `use_only<G..>`. Otherwise we don't add anything at all. In this way `use<A, B>` is equivalent to `use<A> + use<B>`: both would desugar to a single `use_only<A, B>`. \n\nI think the second rule is more intuitive but also brings up mild concerns. Specifically we try to avoid \"discontinuities\" like this, where having *no uses* is \"different\" than having *one or more uses*. These kind of rules can have composability problems, but in this instance it might be that it's *more* composable. Unclear.\n\nAnyway, we don't have to decide this now, but I do want to leave room for it as a possible future direction (which we may never need)."
+    },
+    {
+      "id": 2198233692,
+      "author": "rfcbot",
+      "created_at": "2024-06-29T15:25:19Z",
+      "updated_at": "2024-06-29T15:25:19Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/125836#issuecomment--2117681500), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 157820,
+  "title": "consider subtyping when checking if an infer var is sized",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "WaffleLapkin",
+  "created_at": "2026-06-12T14:35:28Z",
+  "closed_at": "2026-07-06T18:53:43Z",
+  "labels": [
+    "A-never-type",
+    "S-waiting-on-bors",
+    "T-types",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 4739637691,
+      "author": "lcnr",
+      "created_at": "2026-06-18T08:23:20Z",
+      "updated_at": "2026-06-18T08:23:20Z",
+      "body": "For a bit more context, we never used the `sub_relations` for `obligations_for_self_ty` and doing so in general is slightly dubious. However, subtyping must not change layout, so it can also not change whether something is `Sized`, making this entirely correct.\n\nWe removed `sub_relations` in #119989 as using it in generalization made caching for the old trait solver unsound. I then added it back in #140375 for the new solver where we do track it properly.\n\nWe do need the `sub_relations` for opaque type handling with the new solver and for diagnostics. I don't see us ever removing this and once the old solver has been removed, I also want to change the occurs check back to use `sub_relations` as that is sound once old-solver caching has been removed\n\n@rfcbot fcp merge types "
+    },
+    {
+      "id": 4739637961,
+      "author": "rust-rfcbot",
+      "created_at": "2026-06-18T08:23:23Z",
+      "updated_at": "2026-07-03T18:40:28Z",
+      "body": "@lcnr has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @BoxyUwU\n* [x] @jackh726\n* [x] @lcnr\n* [x] @oli-obk\n* [ ] @spastorino\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 4772826822,
+      "author": "rust-rfcbot",
+      "created_at": "2026-06-22T20:36:47Z",
+      "updated_at": "2026-06-22T20:36:47Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/157820#issuecomment-4739637961). :bell:"
+    },
+    {
+      "id": 4870271931,
+      "author": "rust-rfcbot",
+      "created_at": "2026-07-02T20:38:33Z",
+      "updated_at": "2026-07-02T20:38:33Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/157820#issuecomment-4739637961), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

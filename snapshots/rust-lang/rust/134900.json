@@ -1,0 +1,83 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 134900,
+  "title": "Fix parsing of ranges after unary operators",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "dtolnay",
+  "created_at": "2024-12-29T19:09:42Z",
+  "closed_at": "2025-03-04T02:26:53Z",
+  "labels": [
+    "A-parser",
+    "I-lang-easy-decision",
+    "S-waiting-on-bors",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 2669207555,
+      "author": "traviscross",
+      "created_at": "2025-02-19T16:50:02Z",
+      "updated_at": "2025-02-19T16:50:02Z",
+      "body": "@rfcbot fcp merge"
+    },
+    {
+      "id": 2669207680,
+      "author": "rfcbot",
+      "created_at": "2025-02-19T16:50:06Z",
+      "updated_at": "2025-02-19T16:57:43Z",
+      "body": "Team member @traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nConcerns:\n\n* ~~+-operator~~ resolved by https://github.com/rust-lang/rust/pull/134900#issuecomment-2669227057\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2669208414,
+      "author": "tmandry",
+      "created_at": "2025-02-19T16:50:22Z",
+      "updated_at": "2025-02-19T16:50:22Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 2669212129,
+      "author": "rfcbot",
+      "created_at": "2025-02-19T16:51:48Z",
+      "updated_at": "2025-02-19T16:51:48Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/134900#issuecomment-2669207680). :bell:"
+    },
+    {
+      "id": 2669222049,
+      "author": "nikomatsakis",
+      "created_at": "2025-02-19T16:55:41Z",
+      "updated_at": "2025-02-19T16:55:41Z",
+      "body": "@rfcbot reviewed\n\nOK. For future reference I would appreciate a more thorough comment than the one on this PR, which required a lot of context. I read through the source and finally came to understand what is going. Let me write out what I believe is true..\n\n* In the past, unary operators like `!` and `-` did not accept `..X` range expressions. In the *code*, this comes out from the fact that they invoke `parse_expr_prefix` which, for reasons I do not know but I presume has to do with precedence, does not accept ranges.  This PR changes them to basically accept both prefixes.  It should affect the following operators from my read of the code: `!`, `~`, `-`, `*`.\n\nI don't think it affects `+`. \n\nWhen you look at the reference grammar, it just says that `!` and friends are followed by an `Expression`, which could be a range expression, so this feels like a bug fix from that perspective."
+    },
+    {
+      "id": 2669224856,
+      "author": "nikomatsakis",
+      "created_at": "2025-02-19T16:56:44Z",
+      "updated_at": "2025-02-19T16:56:44Z",
+      "body": "@rfcbot concern +-operator\n\nDoes this PR intentionally not permit `+..5` to parse as an expression? From my read of the code, it does not cover this case, but why?"
+    },
+    {
+      "id": 2669227057,
+      "author": "nikomatsakis",
+      "created_at": "2025-02-19T16:57:34Z",
+      "updated_at": "2025-02-19T18:14:01Z",
+      "body": "@rfcbot resolve +-operator\n\nAh, I think I see why now, because we don't treat `+` as an operator, we just special case the `+`-literal. I'm gonna resolve my concern for now."
+    },
+    {
+      "id": 2669227516,
+      "author": "rfcbot",
+      "created_at": "2025-02-19T16:57:45Z",
+      "updated_at": "2025-02-19T16:57:45Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/134900#issuecomment-2669207680). :bell:"
+    },
+    {
+      "id": 2692319590,
+      "author": "rfcbot",
+      "created_at": "2025-03-01T17:01:18Z",
+      "updated_at": "2025-03-01T17:01:18Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/134900#issuecomment-2669207680), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

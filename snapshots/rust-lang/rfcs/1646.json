@@ -1,0 +1,44 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 1646,
+  "title": "&move, DerefMove, DerefPure and box patterns",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "arielb1",
+  "created_at": "2016-06-09T10:41:06Z",
+  "closed_at": "2017-03-06T17:47:13Z",
+  "labels": [
+    "T-lang",
+    "final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 279123028,
+      "author": "nikomatsakis",
+      "created_at": "2017-02-11T05:33:45Z",
+      "updated_at": "2017-02-11T05:33:45Z",
+      "body": "@rfcbot fcp close\n\nI would like to propose that we **postpone** this RFC. I think that the underlying ideas that it has are very good, as I would expect from @arielb1, but I don't feel that the \"time is right\" for this addition yet. Let me spell out my thoughts here.\n\nTo start, though, I think it's helpful to enumerate the motivations\nfor the RFC. The RFC primarily describes two motivations:\n\n1. making box less special;\n2. supporting \"deref patterns\" in matches.\n\nTo those I would add the following:\n\n1. providing a uniform abstraction for thinking about local variable stack allocations in the unsafe code guidelines;\n2. passing values of unsized type (such as a trait object or slice) as function parameters;\n3. offering the capability to resolve some lingering dissatisfaction with the signature of the `Drop` trait.\n\nNow I'll go through and spell out why I think we ought to close:\n\n**Learning curve.** A primary goal of the 2017 roadmap is to decrease the learning curve. My feeling is that this RFC moves somewhat counter to that goal, by introducing new \"base reference\" types into the language. The main counterargument to this that I have heard is roughly that by making things like `Box` less special, we ultimately make things less confusing, and I am sympathetic to that, but I think that right now we are focused very early on the learning curve, and this is not yet a factor. \"We have bigger problems\", in short.\n\n**In some cases, simpler solutions exist.** Specifically for the problem of passing ownership values of unsized type, I would prefer to see a solution based on allocas. I think @arielb1 agrees, and indeed we elaborated the [outlines of such a solution][alloca] a few days back. =)\n\n[alloca]: https://public.etherpad-mozilla.org/p/rust-compiler-design-sprint-paris-2017-unsized\n\nSomewhat more controversially, I am not convinced that `DerefMove` should be specified using \"safe types\". It might well be acceptable to use raw pointers in the trait, much as we did with the placer traits (though those are not yet stable). That would permit library authors to extend the language with their own abstractions without growing the complexity of day-to-day life in safe code.\n\n**In some cases, more elaborate problems exist.** If we were going to address extending the base reference types, I think we would want to \"get more\" than `&move` gets us. `&move` does not (for example) solve the problem of out-pointers, nor problems like having a struct with references into its own fields or references into an arena that it owns; it doesn't permit methods that only use disjoint fields to compose.\n\nIt might well be the case that we should address these problems as separate extensions to the language, but if we wind up with new types and syntax for all of them, that (in my mind) is a failure state. Rather, if we are going to extend lifetimes and references, I would want to strive for some more unifying concept that allows us to address **more things with less mechanism** (\"eliminate the tradeoff\"). I think that @RalfJung's work as well as @Ericson2314's [\"stateful mir\"][sm] suggest some pointers as to what these mechanisms might be, not to mention the huge body of research that is out there around affine references, permissions, and the like.\n\n[sm]: https://internals.rust-lang.org/t/a-stateful-mir-for-rust/3596\n\n**We expect to be learning more in the near future.** In the case of the unsafe code guidelines **in particular**, I feel like work is very much still ongoing there. It seems premature to \"bless\" `&move` as the way to think about locals until we've got a more elaborated model. And of course even *if* we feel like `&move` is the right way to think about locals, that does not immediately argue that it should be exposed in the type system. Rust has a tradition of maintaining a richer internal state (e.g., the borrow checker) than what can be captured in a function signature, and I think by and large this trade-off has been acceptable.\n\n"
+    },
+    {
+      "id": 279123029,
+      "author": "rfcbot",
+      "created_at": "2017-02-11T05:33:46Z",
+      "updated_at": "2017-02-23T19:23:14Z",
+      "body": "Team member @nikomatsakis has proposed to close this. The next step is review by the rest of the tagged teams:\n\n* [x] @aturon\n* [x] @eddyb\n* [x] @nikomatsakis\n* [x] @nrc\n* [x] @pnkfelix\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/dikaiosune/rust-dashboard/blob/master/RFCBOT.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 282093349,
+      "author": "rfcbot",
+      "created_at": "2017-02-23T19:23:23Z",
+      "updated_at": "2017-02-23T19:23:23Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/1646#issuecomment-279123029). :bell:"
+    },
+    {
+      "id": 284253355,
+      "author": "rfcbot",
+      "created_at": "2017-03-05T19:25:43Z",
+      "updated_at": "2017-03-05T19:25:43Z",
+      "body": "The final comment period is now complete."
+    }
+  ]
+}

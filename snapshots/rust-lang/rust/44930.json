@@ -1,0 +1,54 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 44930,
+  "title": "Tracking issue for RFC 2137: Support defining C-compatible variadic functions in Rust (c_variadic)",
+  "kind": "issue",
+  "state": "closed",
+  "author": "aturon",
+  "created_at": "2017-09-29T17:49:45Z",
+  "closed_at": "2026-07-22T19:32:51Z",
+  "labels": [
+    "A-FFI",
+    "B-RFC-approved",
+    "B-unstable",
+    "C-tracking-issue",
+    "F-c_variadic",
+    "I-lang-radar",
+    "P-lang-drag-1",
+    "S-tracking-ready-to-stabilize",
+    "T-lang",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 4348137638,
+      "author": "joshtriplett",
+      "created_at": "2026-04-29T23:02:24Z",
+      "updated_at": "2026-04-29T23:02:24Z",
+      "body": "There's a stabilization PR and stabilization report in https://github.com/rust-lang/rust/pull/155697 . I've started a lang FCP on that PR. https://github.com/rust-lang/rust/pull/155697#issuecomment-4348080495 discusses the current aspects in flight.\n\nThe libs-api portion of this also needs stabilizing at the same time. As libs-api does FCPs on tracking issues instead, I'm starting a libs-api FCP on this tracking issue. libs-api, shall we stabilize the `VaArgSafe` sealed trait and `VaList` type?\n\n@rfcbot merge libs-api"
+    },
+    {
+      "id": 4348137769,
+      "author": "rust-rfcbot",
+      "created_at": "2026-04-29T23:02:27Z",
+      "updated_at": "2026-05-10T16:34:24Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [ ] @the8472\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 4415788273,
+      "author": "rust-rfcbot",
+      "created_at": "2026-05-10T16:35:45Z",
+      "updated_at": "2026-05-10T16:35:45Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/44930#issuecomment-4348137769). :bell:"
+    },
+    {
+      "id": 4500541145,
+      "author": "rust-rfcbot",
+      "created_at": "2026-05-20T16:38:02Z",
+      "updated_at": "2026-05-20T16:38:02Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/44930#issuecomment-4348137769), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

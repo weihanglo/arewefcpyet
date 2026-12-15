@@ -1,0 +1,82 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 56138,
+  "title": "Rename `MaybeUninit` to `MaybeUninitialized`",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "shepmaster",
+  "created_at": "2018-11-21T14:28:34Z",
+  "closed_at": "2019-02-14T21:54:27Z",
+  "labels": [
+    "S-waiting-on-author",
+    "T-lang",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 454010212,
+      "author": "Centril",
+      "created_at": "2019-01-14T13:48:34Z",
+      "updated_at": "2019-01-14T13:48:34Z",
+      "body": "Since there doesn't seem to exist any strong feelings against `MaybeInit`, I'll take some initiative here and propose that we finalize the name of the type as `MaybeInit`. This proposal is *not* to stabilize the type itself, but I think it would be good to at least solve the naming so that we can make progress.\n\n@rfcbot merge"
+    },
+    {
+      "id": 454010215,
+      "author": "rfcbot",
+      "created_at": "2019-01-14T13:48:35Z",
+      "updated_at": "2019-01-21T20:36:52Z",
+      "body": "Team member @Centril has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Centril\n* [ ] @Kimundi\n* [x] @SimonSapin\n* [x] @alexcrichton\n* [ ] @aturon\n* [x] @cramertj\n* [ ] @dtolnay\n* [ ] @eddyb\n* [ ] @joshtriplett\n* [ ] @nikomatsakis\n* [ ] @pnkfelix\n* [ ] @scottmcm\n* [ ] @sfackler\n* [ ] @withoutboats\n\nConcerns:\n\n* i-am-un-maybe-init (https://github.com/rust-lang/rust/issues/56138#issuecomment-454756664)\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 454756664,
+      "author": "pnkfelix",
+      "created_at": "2019-01-16T12:09:14Z",
+      "updated_at": "2019-01-16T12:10:48Z",
+      "body": "@rfcbot concern i-am-un-maybe-init\n\n@Centril [claimed](https://github.com/rust-lang/rust/pull/56138#issuecomment-447614827) that `MaybeUninit` is equivalent to `MaybeInit`. I disagree. Yes, I can see that the two phrases indicate the same underlying semantics: The data here may or may not be initialized. I argue that it is important to stress the \"un\" in \"uninitialized\", which justifies the inclusion of those two additional characters. The benefit is to stimulate all those neural pathways associated with \"uninitialized\" (=> here be dragons).\n\nI'm speaking about the benefit for human authors and code reviewers, especially those who are perhaps looking over something quickly and might not catch an occurrence of \"Maybe\" (even when next to \"Init\") but would catch \"Uninit\".\n\nI don't think there is a net win from renaming replacing `MaybeUninit` with `MaybeInit`.\n\n----\n\n(I don't have an opinion about the original proposal to lengthen the name to `MaybeUninitialized`. I would have a similar objection to a rename to `MaybeInitialized`.)"
+    },
+    {
+      "id": 456192352,
+      "author": "Centril",
+      "created_at": "2019-01-21T20:34:56Z",
+      "updated_at": "2019-01-21T20:34:56Z",
+      "body": "@pnkfelix \n\n> I'm speaking about the benefit for human authors and code reviewers, especially those who are perhaps looking over something quickly and might not catch an occurrence of \"Maybe\" (even when next to \"Init\") but would catch \"Uninit\".\n\nThis is persuasive. Therefore:\n\n@rfcbot cancel"
+    },
+    {
+      "id": 456192354,
+      "author": "rfcbot",
+      "created_at": "2019-01-21T20:34:57Z",
+      "updated_at": "2019-01-21T20:34:57Z",
+      "body": "@Centril proposal cancelled."
+    },
+    {
+      "id": 456192667,
+      "author": "Centril",
+      "created_at": "2019-01-21T20:36:30Z",
+      "updated_at": "2019-01-21T20:38:06Z",
+      "body": "I propose that we finalize the name of the type as `MaybeUninit` (note the `Un`); The proposal is merely for the type's name and not for stabilization of the type itself.\n\n@rfcbot merge\n\n(EDIT: this is a bit weird.. we're \"merging\" but this means that the PR itself will be closed...)"
+    },
+    {
+      "id": 456192671,
+      "author": "rfcbot",
+      "created_at": "2019-01-21T20:36:30Z",
+      "updated_at": "2019-02-04T13:07:33Z",
+      "body": "Team member @Centril has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Centril\n* [x] @Kimundi\n* [x] @SimonSapin\n* [x] @alexcrichton\n* [ ] @aturon\n* [x] @cramertj\n* [x] @dtolnay\n* [x] @eddyb\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n* [x] @sfackler\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 460187565,
+      "author": "rfcbot",
+      "created_at": "2019-02-04T09:52:18Z",
+      "updated_at": "2019-02-04T09:52:18Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/56138#issuecomment-456192671). :bell:"
+    },
+    {
+      "id": 463565065,
+      "author": "rfcbot",
+      "created_at": "2019-02-14T09:55:36Z",
+      "updated_at": "2019-02-14T09:55:36Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/56138#issuecomment-456192671), is now **complete**."
+    }
+  ]
+}

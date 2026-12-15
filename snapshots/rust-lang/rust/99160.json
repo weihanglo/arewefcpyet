@@ -1,0 +1,54 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 99160,
+  "title": "Should we allow StorageLive on a live local?",
+  "kind": "issue",
+  "state": "closed",
+  "author": "RalfJung",
+  "created_at": "2022-07-11T16:39:04Z",
+  "closed_at": "2024-06-19T13:33:44Z",
+  "labels": [
+    "A-MIR",
+    "C-discussion",
+    "T-opsem",
+    "disposition-close",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 2155924538,
+      "author": "RalfJung",
+      "created_at": "2024-06-08T09:55:11Z",
+      "updated_at": "2024-06-08T10:03:34Z",
+      "body": "@rust-lang/opsem I propose that we allow StorageLive when the local is already live, with the semantics that the local is implicitly freed and then re-allocated (with fresh, uninitialized contents).\nCc @rust-lang/wg-mir-opt \n\nBasically, StorageLive will implicitly first execute a StorageDead if needed. This is similar to how we treat StorageDead, which is a NOP when the local is already dead, which is equivalent to implicitly first executing a StorageLive if needed. We have to treat StorageDead that way due to https://github.com/rust-lang/rust/issues/98896. mir-opts are also sometimes [struggling](https://github.com/rust-lang/rust/issues/107511) with maintaining the subtle invariant that StorageLive on an already live local is UB. And in particular given the fact that we do allow `return`  to serve as implicit StorageDead for all locals that are still live, the current rules are causing issues for inlining; that's what https://github.com/rust-lang/rust/issues/119366 is about.\n\nSome out-of-tree MIR consumers [would like to](https://github.com/rust-lang/rust/issues/99160#issuecomment-1182957600) use StorageLive/StorageDead as exact markers for the lifetime of local variables, but at this point that seems better served by a dedicated analysis than by trying to make all mir-opts ensure this non-trivial invariant.\n\n@rfcbot close\n"
+    },
+    {
+      "id": 2155924614,
+      "author": "rfcbot",
+      "created_at": "2024-06-08T09:55:13Z",
+      "updated_at": "2024-06-09T20:11:46Z",
+      "body": "Team member @RalfJung has proposed to close this. The next step is review by the rest of the tagged team members:\n\n* [x] @CAD97\n* [x] @JakobDegen\n* [x] @RalfJung\n* [x] @digama0\n* [ ] @saethlin\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2156155059,
+      "author": "CAD97",
+      "created_at": "2024-06-08T19:53:21Z",
+      "updated_at": "2024-06-08T19:53:21Z",
+      "body": "I don't fully grasp the extent of the implications on MIR, but this makes sense to me given the context Ralf provided.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 2156155081,
+      "author": "rfcbot",
+      "created_at": "2024-06-08T19:53:25Z",
+      "updated_at": "2024-06-08T19:53:25Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/99160#issuecomment--2139042682). :bell:"
+    },
+    {
+      "id": 2176854455,
+      "author": "rfcbot",
+      "created_at": "2024-06-18T19:56:40Z",
+      "updated_at": "2024-06-18T19:56:40Z",
+      "body": "The final comment period, with a disposition to **close**, as per the [review above](https://github.com/rust-lang/rust/issues/99160#issuecomment--2139042682), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

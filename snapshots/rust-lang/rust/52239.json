@@ -1,0 +1,40 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 52239,
+  "title": "Remove sync::Once::call_once 'static bound",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "CAD97",
+  "created_at": "2018-07-11T02:52:49Z",
+  "closed_at": "2018-07-11T21:55:04Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 404211604,
+      "author": "alexcrichton",
+      "created_at": "2018-07-11T15:28:26Z",
+      "updated_at": "2018-07-11T15:28:26Z",
+      "body": "Thanks for the PR @CAD97! I think this should be a safe change to apply backwards-compatibly and thanks for doing the digging here to see where the `'static` came from! It was indeed needed long ago for safety but nowadays it no longer needs it, so I believe this should all be safe to merge. To be extra sure though let's...\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 404211610,
+      "author": "rfcbot",
+      "created_at": "2018-07-11T15:28:27Z",
+      "updated_at": "2018-07-11T17:58:11Z",
+      "body": "Team member @alexcrichton has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @Kimundi\n* [ ] @SimonSapin\n* [x] @alexcrichton\n* [x] @dtolnay\n* [x] @sfackler\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 404259794,
+      "author": "rfcbot",
+      "created_at": "2018-07-11T18:03:44Z",
+      "updated_at": "2018-07-11T18:03:44Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/52239#issuecomment-404211610). :bell:"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 80080,
+  "title": "Allow qualified paths in struct construction (both expressions and patterns)",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "rylev",
+  "created_at": "2020-12-16T16:31:23Z",
+  "closed_at": "2021-06-10T23:13:59Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors"
+  ],
+  "comments": [
+    {
+      "id": 780051572,
+      "author": "scottmcm",
+      "created_at": "2021-02-16T19:01:40Z",
+      "updated_at": "2021-02-16T19:01:40Z",
+      "body": "Thanks for the [summary](https://github.com/rust-lang/rust/pull/80080#issuecomment-760271825), @rylev!\n\nWe discussed this in the meeting today and decided to go ahead with\n@rfcbot fcp merge"
+    },
+    {
+      "id": 780051578,
+      "author": "rfcbot",
+      "created_at": "2021-02-16T19:01:41Z",
+      "updated_at": "2021-03-24T22:33:29Z",
+      "body": "Team member @scottmcm has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @cramertj\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @pnkfelix\n* [x] @scottmcm\n\nConcerns:\n\n* ~~should-this-be-grammar-only-change-or-full-change~~ resolved by https://github.com/rust-lang/rust/pull/80080#issuecomment-806227845\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 780063540,
+      "author": "scottmcm",
+      "created_at": "2021-02-16T19:24:12Z",
+      "updated_at": "2021-02-16T19:24:12Z",
+      "body": "Hmm, looks like I was a bit over-enthusiastic here\n\n@rfcbot concern should-this-be-grammar-only-change-or-full-change\n\nLeaving this nominated for lang to propose a direction to this question:\n> Therefore, this PR needs to be updated to either:\n>\n> -    disallow struct-struct usage in both expression and pattern position just like the PR already does not allow for tuple-structs. This does not change language semantics and will just ensure better diagnostics.\n> -    allow tuple-struct usage in both pattern and expression position just like the PR already does allow for struct-structs. This changes language semantics.\n"
+    },
+    {
+      "id": 806227845,
+      "author": "scottmcm",
+      "created_at": "2021-03-24T22:33:26Z",
+      "updated_at": "2021-03-24T22:33:26Z",
+      "body": "Sorry for the delay.  I'm fine with it being separate PRs now that the plan is solidified.\n\n@rfcbot resolve should-this-be-grammar-only-change-or-full-change"
+    },
+    {
+      "id": 806227868,
+      "author": "rfcbot",
+      "created_at": "2021-03-24T22:33:30Z",
+      "updated_at": "2021-03-24T22:33:30Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/80080#issuecomment-780051578). :bell:"
+    },
+    {
+      "id": 812935266,
+      "author": "rfcbot",
+      "created_at": "2021-04-03T22:37:26Z",
+      "updated_at": "2021-04-03T22:37:26Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/80080#issuecomment-780051578), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

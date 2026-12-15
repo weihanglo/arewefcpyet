@@ -1,0 +1,47 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 58215,
+  "title": "Tracking issue for str::as_mut_ptr",
+  "kind": "issue",
+  "state": "closed",
+  "author": "RalfJung",
+  "created_at": "2019-02-06T11:55:18Z",
+  "closed_at": "2019-04-29T23:35:22Z",
+  "labels": [
+    "C-tracking-issue",
+    "E-easy",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 461158279,
+      "author": "SimonSapin",
+      "created_at": "2019-02-06T19:38:19Z",
+      "updated_at": "2019-02-06T19:38:19Z",
+      "body": "Given that the implementation is trivial I don’t think letting it \"bake\" in Nightly is any use. And since `[T]` already has this method and `str` already has the `*const` version of this, I don’t expect this to be controversial at all. Still, let’s go through the usual dance:\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 461158280,
+      "author": "rfcbot",
+      "created_at": "2019-02-06T19:38:20Z",
+      "updated_at": "2019-02-06T21:17:26Z",
+      "body": "Team member @SimonSapin has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Kimundi\n* [x] @SimonSapin\n* [x] @alexcrichton\n* [x] @dtolnay\n* [x] @sfackler\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 461191754,
+      "author": "rfcbot",
+      "created_at": "2019-02-06T21:19:53Z",
+      "updated_at": "2019-02-06T21:19:53Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/58215#issuecomment-461158280). :bell:"
+    },
+    {
+      "id": 464387395,
+      "author": "rfcbot",
+      "created_at": "2019-02-16T21:27:11Z",
+      "updated_at": "2019-02-16T21:27:11Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/58215#issuecomment-461158280), is now **complete**."
+    }
+  ]
+}

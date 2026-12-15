@@ -1,0 +1,38 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 13955,
+  "title": "pragmatically compare timestamps (as suggested by kornelski)",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "gilescope",
+  "created_at": "2024-05-23T06:51:18Z",
+  "closed_at": "2025-03-24T17:06:35Z",
+  "labels": [
+    "A-rebuild-detection",
+    "S-waiting-on-review",
+    "T-cargo"
+  ],
+  "comments": [
+    {
+      "id": 2127350526,
+      "author": "weihanglo",
+      "created_at": "2024-05-23T14:55:52Z",
+      "updated_at": "2024-05-23T15:04:18Z",
+      "body": "@rfcbot fcp merge\n\nThis helps mitigate the needless rebuild when a filesystem supports only low-precision mtime, with a caveat:\n\n>  there's only one in a billion chance that the nanosecond part will be exactly 0.\n\nI propose to merge without any nightly flag, as the probability is relatively low."
+    },
+    {
+      "id": 2127350633,
+      "author": "rfcbot",
+      "created_at": "2024-05-23T14:55:54Z",
+      "updated_at": "2024-05-23T19:42:46Z",
+      "body": "Team member @weihanglo has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Eh2406\n* [ ] @Muscraft\n* [ ] @arlosi\n* [ ] @ehuss\n* [x] @epage\n* [ ] @joshtriplett\n* [x] @weihanglo\n\nConcerns:\n\n* one-in-a-billion-chances-happen-at-scale (https://github.com/rust-lang/cargo/pull/13955#issuecomment-2127899109)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2127899109,
+      "author": "joshtriplett",
+      "created_at": "2024-05-23T19:42:41Z",
+      "updated_at": "2024-05-23T19:42:41Z",
+      "body": "@rfcbot concern one-in-a-billion-chances-happen-at-scale\n\nI'm all for handling timestamp truncation in a reasonable way. But I don't want us making the assumption that one-in-a-billion chances don't happen. If you're running a large fleet of systems doing many many operations per day, one-in-a-billion chances can be a regular occurrence.\n\nCan we guard against this to ensure we only hit this case due to timestamp granularity, and not by random chance?"
+    }
+  ]
+}

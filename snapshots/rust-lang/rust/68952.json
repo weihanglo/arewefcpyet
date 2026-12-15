@@ -1,0 +1,49 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 68952,
+  "title": "Stabilize assoc_int_consts associated int/float constants",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "faern",
+  "created_at": "2020-02-08T12:05:47Z",
+  "closed_at": "2020-03-04T10:45:34Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "needs-fcp",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 584306119,
+      "author": "dtolnay",
+      "created_at": "2020-02-10T19:23:40Z",
+      "updated_at": "2020-02-10T19:23:40Z",
+      "body": "@rfcbot fcp merge\n\n@rust-lang/libs: This stabilizes associated constants on the primitive integer and float types to make e.g. i64::MAX work the way we've always liked for them to work, without importing std::i64.\n\nThe constants involved are:\n\n- On all the integers: MIN and MAX\n- On the floats: RADIX, MANTISSA_DIGITS, DIGITS, EPSILON, MIN, MIN_POSITIVE, MAX, MIN_EXP, MAX_EXP, MIN_10_EXP, MAX_10_EXP, NAN, INFINITY, NEG_INFINITY\n\nThe existing module-level constants' documentation will now link to the associated constants, but we don't trigger any new deprecation warnings. We can navigate deprecation at some (far) later time."
+    },
+    {
+      "id": 584306129,
+      "author": "rfcbot",
+      "created_at": "2020-02-10T19:23:42Z",
+      "updated_at": "2020-02-15T07:46:32Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Amanieu\n* [x] @KodrAus\n* [x] @SimonSapin\n* [x] @dtolnay\n* [x] @sfackler\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 586565506,
+      "author": "rfcbot",
+      "created_at": "2020-02-15T07:55:23Z",
+      "updated_at": "2020-02-15T07:55:23Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/68952#issuecomment-584306129). :bell:"
+    },
+    {
+      "id": 590735226,
+      "author": "rfcbot",
+      "created_at": "2020-02-25T08:02:48Z",
+      "updated_at": "2020-02-25T08:02:48Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/68952#issuecomment-584306129), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 159583,
+  "title": "Add new `invalid_markdown_table` rustdoc lint",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "GuillaumeGomez",
+  "created_at": "2026-07-19T22:49:30Z",
+  "closed_at": "2026-08-25T01:40:55Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-rustdoc",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "perf-regression",
+    "perf-regression-triaged",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 5038767788,
+      "author": "Urgau",
+      "created_at": "2026-07-21T20:33:01Z",
+      "updated_at": "2026-07-21T20:34:56Z",
+      "body": "Let's do an FCP.\n\n<details>\n<summary><code>unescaped_pipe_in_table_cell</code> details</summary>\n\n## `unescaped_pipe_in_table_cell`\n\nThis lint is **warn-by-default**. It detects unescaped pipes (`|`) in table rows which\nlead to some row cells being ignored. For example:\n\n```rust\n//! | col1 |\n//! | ---- |\n//! | `code_with(|arg| arg)` |\n```\n\nWhich will give:\n\n```text\nerror: table row has too many columns\n  --> $DIR/unescaped_pipe_in_table_cell.rs:5:18\n   |\n5  | //! | `code_with(|arg| arg)` |\n   |                  ^ help: any content after this column divider is discarded\n   |\n   = help: to escape `|` characters in tables, add a `\\` before them like `\\|`\nnote: the lint level is defined here\n  --> $DIR/unescaped_pipe_in_table_cell.rs:1:9\n   |\n1  | #![deny(rustdoc::unescaped_pipe_in_table_cell)]\n   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n```\n\n</details>\n\n@rfcbot merge t-rustdoc-internals"
+    },
+    {
+      "id": 5038768176,
+      "author": "rust-rfcbot",
+      "created_at": "2026-07-21T20:33:04Z",
+      "updated_at": "2026-07-21T20:35:06Z",
+      "body": "Error encountered:\nProvided team `t-rustdoc-internals` is invalid"
+    },
+    {
+      "id": 5038789677,
+      "author": "Urgau",
+      "created_at": "2026-07-21T20:35:29Z",
+      "updated_at": "2026-07-21T20:35:29Z",
+      "body": "*2nd try.* Let's do an FCP.\n\n<details>\n<summary><code>unescaped_pipe_in_table_cell</code> details</summary>\n\n## `unescaped_pipe_in_table_cell`\n\nThis lint is **warn-by-default**. It detects unescaped pipes (`|`) in table rows which\nlead to some row cells being ignored. For example:\n\n```rust\n//! | col1 |\n//! | ---- |\n//! | `code_with(|arg| arg)` |\n```\n\nWhich will give:\n\n```text\nerror: table row has too many columns\n  --> $DIR/unescaped_pipe_in_table_cell.rs:5:18\n   |\n5  | //! | `code_with(|arg| arg)` |\n   |                  ^ help: any content after this column divider is discarded\n   |\n   = help: to escape `|` characters in tables, add a `\\` before them like `\\|`\nnote: the lint level is defined here\n  --> $DIR/unescaped_pipe_in_table_cell.rs:1:9\n   |\n1  | #![deny(rustdoc::unescaped_pipe_in_table_cell)]\n   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n```\n\n</details>\n\n@rfcbot merge rustdoc-internals"
+    },
+    {
+      "id": 5038790009,
+      "author": "rust-rfcbot",
+      "created_at": "2026-07-21T20:35:31Z",
+      "updated_at": "2026-07-27T19:37:21Z",
+      "body": "@Urgau has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @GuillaumeGomez\n* [x] @Manishearth\n* [x] @Urgau\n* [x] @camelid\n* [x] @fmease\n* [ ] @lolbinarycat\n* [x] @notriddle\n* [ ] @yotamofek\n\nConcerns:\n\n* ~~overly specific lint name~~ resolved by https://github.com/rust-lang/rust/pull/159583#issuecomment-5080863443\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 5063127522,
+      "author": "camelid",
+      "created_at": "2026-07-23T20:33:00Z",
+      "updated_at": "2026-07-23T20:33:00Z",
+      "body": "@rfcbot reviewed\n@rfcbot concern overly specific lint name"
+    },
+    {
+      "id": 5080863443,
+      "author": "camelid",
+      "created_at": "2026-07-25T22:35:07Z",
+      "updated_at": "2026-07-25T22:35:14Z",
+      "body": "Right, but `bare_urls` doesn't actually indicate _invalid_ Markdown. The other two are closer to that though. Anyway, I'll resolve my concern. I'm fine with doing a lint group for these like you proposed, even though I'd rather not separate them at all.\n\n@rfcbot resolve overly specific lint name"
+    },
+    {
+      "id": 5095950438,
+      "author": "rust-rfcbot",
+      "created_at": "2026-07-27T19:40:12Z",
+      "updated_at": "2026-07-27T19:40:12Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/159583#issuecomment-5038790009). :bell:"
+    },
+    {
+      "id": 5208674527,
+      "author": "rust-rfcbot",
+      "created_at": "2026-08-06T19:46:56Z",
+      "updated_at": "2026-08-06T19:46:56Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/159583#issuecomment-5038790009), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

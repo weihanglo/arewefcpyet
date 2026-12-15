@@ -1,0 +1,71 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 162761,
+  "title": "Lower attributes for functions without bodies",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "JonathanBrouwer",
+  "created_at": "2026-09-14T11:37:56Z",
+  "closed_at": "2026-10-04T08:39:51Z",
+  "labels": [
+    "I-lang-radar",
+    "S-waiting-on-bors",
+    "T-compiler",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce",
+    "waived-reference-pr"
+  ],
+  "comments": [
+    {
+      "id": 5686242728,
+      "author": "traviscross",
+      "created_at": "2026-09-15T18:52:12Z",
+      "updated_at": "2026-09-15T18:52:12Z",
+      "body": "I looked, and I could not find a delegation that would cover this.[^1]  The default rule is that breaking changes to the language require a lang FCP.\n\nIn this PR, we're breaking:\n\n```rust\nfn help(x: fn(#[rustc_splat] usize)) {}\n```\n\nThat makes sense to me.  I propose we do it.\n\n@rfcbot fcp merge lang\n\n[^1]: As negative results, see, e.g., https://github.com/rust-lang/rust/issues/142838 and https://github.com/rust-lang/rust/pull/155193#issuecomment-4389641640."
+    },
+    {
+      "id": 5686243596,
+      "author": "rust-rfcbot",
+      "created_at": "2026-09-15T18:52:15Z",
+      "updated_at": "2026-09-23T18:16:52Z",
+      "body": "@traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [x] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 5700141468,
+      "author": "tmandry",
+      "created_at": "2026-09-16T15:34:19Z",
+      "updated_at": "2026-09-16T15:34:19Z",
+      "body": "This is a bugfix.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 5799324348,
+      "author": "rust-rfcbot",
+      "created_at": "2026-09-23T17:11:54Z",
+      "updated_at": "2026-09-23T17:11:54Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/162761#issuecomment-5686243596). :bell:"
+    },
+    {
+      "id": 5799337460,
+      "author": "scottmcm",
+      "created_at": "2026-09-23T17:12:35Z",
+      "updated_at": "2026-09-23T17:12:35Z",
+      "body": "Agreed that this was clearly never supposed to be stable.\n\n@rfcbot reviewed "
+    },
+    {
+      "id": 5800415090,
+      "author": "teor2345",
+      "created_at": "2026-09-23T18:18:08Z",
+      "updated_at": "2026-09-23T18:18:08Z",
+      "body": "> Agreed that this was clearly never supposed to be stable.\n> \n> @rfcbot reviewed\n\nTriage note: after an hour, @scottmcm's box hasn't been ticked by the bot yet, so I ticket it manually.\n(This doesn't change whether the FCP is over the threshold.)"
+    },
+    {
+      "id": 5971539080,
+      "author": "rust-rfcbot",
+      "created_at": "2026-10-03T17:14:14Z",
+      "updated_at": "2026-10-03T17:14:14Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/162761#issuecomment-5686243596), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

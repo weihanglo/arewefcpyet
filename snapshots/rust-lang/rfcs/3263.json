@@ -1,0 +1,46 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 3263,
+  "title": "RFC: Precise Pre-release Deps",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "Stargateur",
+  "created_at": "2022-05-10T06:29:27Z",
+  "closed_at": "2023-12-22T16:15:24Z",
+  "labels": [
+    "T-cargo",
+    "finished-final-comment-period",
+    "postponed",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 1852276256,
+      "author": "joshtriplett",
+      "created_at": "2023-12-12T15:33:04Z",
+      "updated_at": "2023-12-12T15:33:04Z",
+      "body": "We discussed this at length in today's @rust-lang/cargo meeting. We felt that while the current pre-release behavior is really not ideal, changing the interpretation of `^` to have the same meaning as `=` would potentially break existing packages.\n\nRight now, our current inclination is to add a lint on pre-release dependencies without an operator, hinting that people might want to use `=` or a range with pre-release dependencies. We can also work on defining `^` in a more reasonable manner in parallel, but that's a more complex step and not as high on the priority list.\n\nMeanwhile, we're going to postpone this.\n\n@rfcbot postpone"
+    },
+    {
+      "id": 1852276360,
+      "author": "rfcbot",
+      "created_at": "2023-12-12T15:33:07Z",
+      "updated_at": "2023-12-12T16:14:51Z",
+      "body": "Team member @joshtriplett has proposed to postpone this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Eh2406\n* [x] @Muscraft\n* [ ] @arlosi\n* [x] @ehuss\n* [x] @epage\n* [x] @joshtriplett\n* [x] @weihanglo\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1852356718,
+      "author": "rfcbot",
+      "created_at": "2023-12-12T16:15:04Z",
+      "updated_at": "2023-12-12T16:15:04Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3263#issuecomment-1852276360). :bell:"
+    },
+    {
+      "id": 1867859539,
+      "author": "rfcbot",
+      "created_at": "2023-12-22T16:15:23Z",
+      "updated_at": "2023-12-22T16:15:23Z",
+      "body": "The final comment period, with a disposition to **postpone**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3263#issuecomment-1852276360), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis is now postponed."
+    }
+  ]
+}

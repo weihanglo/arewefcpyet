@@ -1,0 +1,75 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 101991,
+  "title": "Stabilize proc_macro Span::source_text",
+  "kind": "issue",
+  "state": "closed",
+  "author": "jam1garner",
+  "created_at": "2022-09-18T17:58:24Z",
+  "closed_at": "2022-10-20T16:20:47Z",
+  "labels": [
+    "A-macros",
+    "A-proc-macros",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1252365618,
+      "author": "joshtriplett",
+      "created_at": "2022-09-20T13:35:58Z",
+      "updated_at": "2022-09-20T13:35:58Z",
+      "body": "@rfcbot merge"
+    },
+    {
+      "id": 1252365694,
+      "author": "rfcbot",
+      "created_at": "2022-09-20T13:36:01Z",
+      "updated_at": "2022-10-04T19:43:01Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [x] @m-ou-se\n* [x] @yaahc\n\nConcerns:\n\n* ~~a question of line-endings~~ resolved by https://github.com/rust-lang/rust/issues/101991#issuecomment-1267496355\n* ~~span which escapes the macro~~ resolved by https://github.com/rust-lang/rust/issues/101991#issuecomment-1267496355\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1257051369,
+      "author": "rfcbot",
+      "created_at": "2022-09-24T19:33:13Z",
+      "updated_at": "2022-09-24T19:33:13Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/101991#issuecomment-1252365694). :bell:"
+    },
+    {
+      "id": 1257070012,
+      "author": "dtolnay",
+      "created_at": "2022-09-24T21:42:32Z",
+      "updated_at": "2022-09-24T21:42:32Z",
+      "body": "> There's also a question of line-endings. Does the returned text preserve original line-endings, or is it allowed to normalize to `\\n`? I'd prefer to not expose original line endings.\n\n@rfcbot concern a question of line-endings"
+    },
+    {
+      "id": 1257070438,
+      "author": "dtolnay",
+      "created_at": "2022-09-24T21:45:24Z",
+      "updated_at": "2022-09-24T21:46:07Z",
+      "body": "> What _could_ problematic is the macro somehow getting a span which \"escapes\" the macro (so, eg, the span for the whole file containing the macro) and querying the source of _that_, but I assume that's not possible.\n\nNot the whole file, but it can certainly escape a single macro call, and can include totally unrelated items. It sounds similarly problematic as getting a span for the whole file.\n\n```toml\n# Cargo.toml\n\n[package]\nname = \"repro\"\nversion = \"0.0.0\"\nedition = \"2021\"\n\n[lib]\nproc-macro = true\n```\n\n```rust\n// src/lib.rs\n\n#![feature(proc_macro_span)]\n\nuse proc_macro::TokenStream;\n\n#[proc_macro]\npub fn source_text(input: TokenStream) -> TokenStream {\n    let mut iter = input.into_iter();\n    let begin = iter.next().unwrap().span();\n    let end = iter.next().unwrap().span().resolved_at(begin);\n    let joined = begin.join(end).unwrap();\n    let source_text = joined.source_text().unwrap();\n    format!(\"{source_text:?}\").parse().unwrap()\n}\n```\n\n```rust\n// src/main.rs\n\nmacro_rules! source_text {\n    ($end:ident) => {\n        repro::source_text!(start $end)\n    };\n}\n\n// huh\nfn sick_fn_bro() {}\n\nfn main() {\n    println!(\"{}\", source_text!(end));\n}\n```\n\n```console\n$ cargo run\nstart $end)\n    };\n}\n\n// huh\nfn sick_fn_bro() {}\n\nfn main() {\n    println!(\"{}\", source_text!(end\n```\n\n@rfcbot concern span which escapes the macro\n\nIs `join` supposed to return `None` here? Is `source_text` supposed to return `None`?"
+    },
+    {
+      "id": 1267496355,
+      "author": "dtolnay",
+      "created_at": "2022-10-04T19:42:58Z",
+      "updated_at": "2022-10-04T19:42:58Z",
+      "body": "I don't feel that either of these warrants blocking the stabilization of `source_text`:\n\n@rfcbot resolve a question of line-endings\n@rfcbot resolve span which escapes the macro\n\nFor line endings, either normalizing or not is okay with me. For spans that cross boundaries of a macro invocation, I'd probably prefer if `join` would return `None` in this situation but it's pretty far down the list of things wrong/broken with macros already, so I don't find it concerning for this stabilization."
+    },
+    {
+      "id": 1267496397,
+      "author": "rfcbot",
+      "created_at": "2022-10-04T19:43:02Z",
+      "updated_at": "2022-10-04T19:43:02Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/101991#issuecomment-1252365694). :bell:"
+    },
+    {
+      "id": 1279393265,
+      "author": "rfcbot",
+      "created_at": "2022-10-14T19:45:16Z",
+      "updated_at": "2022-10-14T19:45:16Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/101991#issuecomment-1252365694), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

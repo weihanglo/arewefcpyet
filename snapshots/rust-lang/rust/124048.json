@@ -1,0 +1,68 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 124048,
+  "title": "Support C23's Variadics Without a Named Parameter",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "veera-sivarajan",
+  "created_at": "2024-04-16T23:13:55Z",
+  "closed_at": "2024-05-27T02:22:09Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-compiler",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 2112893732,
+      "author": "joshtriplett",
+      "created_at": "2024-05-15T15:43:27Z",
+      "updated_at": "2024-05-15T15:43:27Z",
+      "body": "Concept seems reasonable to me.\n\n@rfcbot merge"
+    },
+    {
+      "id": 2112893788,
+      "author": "rfcbot",
+      "created_at": "2024-05-15T15:43:29Z",
+      "updated_at": "2024-05-15T15:46:46Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n* [x] @tmandry\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2112896940,
+      "author": "tmandry",
+      "created_at": "2024-05-15T15:45:07Z",
+      "updated_at": "2024-05-15T15:45:07Z",
+      "body": "Seems like a reasonable extension.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 2112897054,
+      "author": "nikomatsakis",
+      "created_at": "2024-05-15T15:45:10Z",
+      "updated_at": "2024-05-15T15:45:10Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 2112897216,
+      "author": "rfcbot",
+      "created_at": "2024-05-15T15:45:15Z",
+      "updated_at": "2024-05-15T15:45:15Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/124048#issuecomment-2112893788). :bell:"
+    },
+    {
+      "id": 2112900023,
+      "author": "scottmcm",
+      "created_at": "2024-05-15T15:46:34Z",
+      "updated_at": "2024-05-15T15:46:34Z",
+      "body": "Yeah, since this is `extern \"C\" { … }` if C says it exists, then might as well allow it.\n@rfcbot reviewed  "
+    },
+    {
+      "id": 2131313247,
+      "author": "rfcbot",
+      "created_at": "2024-05-25T15:46:27Z",
+      "updated_at": "2024-05-25T15:46:27Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/124048#issuecomment-2112893788), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

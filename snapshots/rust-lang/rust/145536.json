@@ -1,0 +1,65 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 145536,
+  "title": "Opportunistically split `!=` to successfully parse never type",
+  "kind": "pull_request",
+  "state": "open",
+  "author": "fmease",
+  "created_at": "2025-08-17T18:45:33Z",
+  "closed_at": null,
+  "labels": [
+    "A-never-type",
+    "I-lang-radar",
+    "P-lang-drag-1",
+    "S-waiting-on-author",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "needs-fcp",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 3273393675,
+      "author": "traviscross",
+      "created_at": "2025-09-10T05:40:49Z",
+      "updated_at": "2025-09-10T05:40:49Z",
+      "body": "Makes sense.  Good enough for me.\n\n@rfcbot fcp merge\n"
+    },
+    {
+      "id": 3273393745,
+      "author": "rust-rfcbot",
+      "created_at": "2025-09-10T05:40:51Z",
+      "updated_at": "2025-09-10T15:33:30Z",
+      "body": "Team member @traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [ ] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3275494690,
+      "author": "tmandry",
+      "created_at": "2025-09-10T15:33:26Z",
+      "updated_at": "2025-09-10T15:33:50Z",
+      "body": "My understanding from the lang team discussion is that this should be transparent to users at the lexing level and shouldn't limit us in the future (beyond the decision to support parsing this).\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 3275495091,
+      "author": "rust-rfcbot",
+      "created_at": "2025-09-10T15:33:33Z",
+      "updated_at": "2025-09-10T15:33:33Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/145536#issuecomment-3273393745). :bell:"
+    },
+    {
+      "id": 3275796236,
+      "author": "scottmcm",
+      "created_at": "2025-09-10T17:10:28Z",
+      "updated_at": "2025-09-10T17:10:28Z",
+      "body": "On the same assumption as Tyler,\n@rust-rfcbot reviewed "
+    },
+    {
+      "id": 3315060061,
+      "author": "rust-rfcbot",
+      "created_at": "2025-09-20T15:39:21Z",
+      "updated_at": "2025-09-20T15:39:21Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/145536#issuecomment-3273393745), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 55043,
+  "title": "Unchecked thread spawning",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "oliver-giersch",
+  "created_at": "2018-10-13T15:48:53Z",
+  "closed_at": "2018-10-29T00:34:16Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 429890521,
+      "author": "withoutboats",
+      "created_at": "2018-10-15T15:04:18Z",
+      "updated_at": "2018-10-15T15:04:18Z",
+      "body": "@rfcbot fcp merge\n\n@rust-lang/libs: we may want an RFC on this because the API being added is pretty fundamental, but I don't really think there's much design space to explore here. This PR adds an `unsafe` equivalent to the `thread::spawn` function that does not require the function passed to it implement `'static`. The function added is currently named `spawn_unchecked`.\n\nThis is intended to be used as a building block for other concurrency library that want access to the platform thread spawning mechanism but intend to allow non-`'static` thread operations through some sort of safe API abstraction, like the scoped threads in crossbeam. This allows them to avoid lying to the type system by pretending the function they pass to `thread::spawn` is `'static` somehow (which may also have a runtime overhead).\n\nTo me this API seems like a clear solution to a real problem and consistent with our exposure of other unsafe functions used as building blocks in the std APIs. I don't know what alternative designs would be. I'm not certain if `std::thread::spawn_unchecked` is the right path to this function, but I don't have an alternative proposal."
+    },
+    {
+      "id": 429890529,
+      "author": "rfcbot",
+      "created_at": "2018-10-15T15:04:19Z",
+      "updated_at": "2018-10-17T17:30:13Z",
+      "body": "Team member @withoutboats has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @Kimundi\n* [ ] @SimonSapin\n* [x] @alexcrichton\n* [x] @dtolnay\n* [ ] @sfackler\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 430719686,
+      "author": "rfcbot",
+      "created_at": "2018-10-17T17:34:56Z",
+      "updated_at": "2018-10-17T17:34:56Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/55043#issuecomment-429890529). :bell:"
+    },
+    {
+      "id": 433640414,
+      "author": "rfcbot",
+      "created_at": "2018-10-27T17:38:09Z",
+      "updated_at": "2018-10-27T17:38:09Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/55043#issuecomment-429890529), is now **complete**."
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 2930,
+  "title": "RFC: Reading into uninitialized buffers",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "sfackler",
+  "created_at": "2020-05-18T21:23:12Z",
+  "closed_at": "2020-10-28T13:13:50Z",
+  "labels": [
+    "A-io",
+    "A-raw-pointers",
+    "Libs-Tracked",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 674986520,
+      "author": "Amanieu",
+      "created_at": "2020-08-17T16:39:30Z",
+      "updated_at": "2020-08-17T16:39:30Z",
+      "body": "I think this RFC has great potential to improve the handling of uninitialized buffers when reading data. Since discussion seems to have died down, let's move into FCP!\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 674986527,
+      "author": "rfcbot",
+      "created_at": "2020-08-17T16:39:31Z",
+      "updated_at": "2020-08-28T22:19:01Z",
+      "body": "Team member @Amanieu has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @KodrAus\n* [ ] @SimonSapin\n* [x] @dtolnay\n* [x] @sfackler\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 675023032,
+      "author": "programmerjake",
+      "created_at": "2020-08-17T17:51:22Z",
+      "updated_at": "2020-08-17T17:51:22Z",
+      "body": "@rfcbot concern vectored_read_api_not_elaborated\n\nShould this RFC provide an interface for `read_buf_vectored` implementations to be able to use `ReadBufs`? The only API explicitly mentioned is for creating `ReadBufs` instances, not using them. Also, the `read_buf_vectored` function is never actually mentioned."
+    },
+    {
+      "id": 683171939,
+      "author": "rfcbot",
+      "created_at": "2020-08-28T22:23:55Z",
+      "updated_at": "2020-08-28T22:23:55Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/2930#issuecomment-674986527). :bell:"
+    },
+    {
+      "id": 688527640,
+      "author": "rfcbot",
+      "created_at": "2020-09-07T22:24:35Z",
+      "updated_at": "2020-09-07T22:24:35Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/pull/2930#issuecomment-674986527), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

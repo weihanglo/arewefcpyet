@@ -1,0 +1,79 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 155299,
+  "title": "make repr_transparent_non_zst_fields a hard error",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "RalfJung",
+  "created_at": "2026-04-14T16:55:15Z",
+  "closed_at": "2026-06-12T06:42:23Z",
+  "labels": [
+    "I-lang-radar",
+    "S-waiting-on-bors",
+    "T-compiler",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "missed-reference-pr",
+    "needs-reference-pr",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 4390179195,
+      "author": "traviscross",
+      "created_at": "2026-05-06T16:44:06Z",
+      "updated_at": "2026-05-06T16:44:06Z",
+      "body": "This makes sense.  @RalfJung, you also raise some good points, which we discussed in the lang call today, about what we should keep in mind for future work, in terms of 1) allowing people to stably commit to a type being a 1-ZST while having private fields and 2) clawing back the space needed to make field privacy work in the expected way here.\n\n@rfcbot fcp merge lang\n"
+    },
+    {
+      "id": 4390179545,
+      "author": "rust-rfcbot",
+      "created_at": "2026-05-06T16:44:09Z",
+      "updated_at": "2026-05-31T20:24:39Z",
+      "body": "Team member @traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [ ] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nConcerns:\n\n* ~~ensure-we-dont-break-generativity~~ resolved by https://github.com/rust-lang/rust/pull/155299#issuecomment-4587978016\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 4390216986,
+      "author": "tmandry",
+      "created_at": "2026-05-06T16:49:53Z",
+      "updated_at": "2026-05-06T17:09:20Z",
+      "body": "@rfcbot reviewed\n\nI'm not too worried about there being too much breakage around the `repr(C)` structs because we've had a deny-by-default warning for a long time, and it's hard to see how someone would be relying on this.\n\nFor the crate-level publicity thing, summarizing my understanding: We need need a way to publicly say that a struct will always be a 1-ZST before we could realistically introduce a module-level check here, because 1-ZSTness is a useful property to depend on within a crate even if a struct has private fields."
+    },
+    {
+      "id": 4390232164,
+      "author": "rust-rfcbot",
+      "created_at": "2026-05-06T16:52:13Z",
+      "updated_at": "2026-05-06T16:52:13Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/155299#issuecomment-4390179545). :bell:"
+    },
+    {
+      "id": 4390357338,
+      "author": "traviscross",
+      "created_at": "2026-05-06T17:11:18Z",
+      "updated_at": "2026-05-06T17:11:18Z",
+      "body": "Thanks @CAD97 for [raising](https://github.com/rust-lang/rust/pull/155299#issuecomment-4322951917) the matter about generativity and @aapoalas for raising this in the lang meeting.  Let's confirm we're not breaking that or use of it.\n\n@rfcbot concern ensure-we-dont-break-generativity"
+    },
+    {
+      "id": 4587978016,
+      "author": "traviscross",
+      "created_at": "2026-05-31T20:24:35Z",
+      "updated_at": "2026-05-31T20:24:35Z",
+      "body": "Thanks.  On that basis, I'm happy to claw it back.\n\n@rfcbot fcp resolve ensure-we-dont-break-generativity\n"
+    },
+    {
+      "id": 4587978273,
+      "author": "rust-rfcbot",
+      "created_at": "2026-05-31T20:24:41Z",
+      "updated_at": "2026-05-31T20:24:41Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/155299#issuecomment-4390179545). :bell:"
+    },
+    {
+      "id": 4674150563,
+      "author": "rust-rfcbot",
+      "created_at": "2026-06-10T20:26:26Z",
+      "updated_at": "2026-06-10T20:26:26Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/155299#issuecomment-4390179545), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

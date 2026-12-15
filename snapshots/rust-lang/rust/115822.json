@@ -1,0 +1,107 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 115822,
+  "title": "Stabilize `async fn` and return-position `impl Trait` in trait",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "compiler-errors",
+  "created_at": "2023-09-13T18:03:23Z",
+  "closed_at": "2023-10-14T09:17:28Z",
+  "labels": [
+    "F-async_fn_in_trait",
+    "F-return_position_impl_trait_in_trait",
+    "S-waiting-on-bors",
+    "T-lang",
+    "T-types",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 1731161565,
+      "author": "nikomatsakis",
+      "created_at": "2023-09-22T10:08:30Z",
+      "updated_at": "2023-09-22T10:11:48Z",
+      "body": "@rfcbot fcp merge\n\nI think at this point we have identified all of the blocking concerns. I'm going to start a proposed merge on the plan of stabilizing all functionality but adding *some form* of lint. I'm not sure what the rest of the lang team thinks about this lint, and anyway there remains a bit of debate about the precise form of this lint (all trait definitions? just publicly accessible ones?) and it doesn't exist yet, so I'll add a concern to reflect that.\n\n* **Lang team:** Are we ready to stabilize this functionality, given the [questions raised about potential traps or confusion](https://github.com/rust-lang/rust/pull/115822#issuecomment-1731149475)? Are we aligned on the solution of [using a lint](https://github.com/rust-lang/rust/pull/115822#issuecomment-1728354622) and do we think this [messaging is clear enough](https://github.com/rust-lang/rust/pull/115822#issuecomment-1731136169)?\n* **Types team:** Are we comfortable with the implementation and exposed semantics? Are we in agreement that we should prioritize resolving [the interaction between outlives bound and capture semantics](https://github.com/rust-lang/rust/pull/115822#issuecomment-1731153952) in some form?"
+    },
+    {
+      "id": 1731161598,
+      "author": "rfcbot",
+      "created_at": "2023-09-22T10:08:32Z",
+      "updated_at": "2023-10-04T20:02:36Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @BoxyUwU\n* [ ] @aliemjay\n* [x] @compiler-errors\n* [x] @jackh726\n* [x] @joshtriplett\n* [x] @lcnr\n* [x] @nikomatsakis\n* [x] @oli-obk\n* [x] @pnkfelix\n* [x] @scottmcm\n* [x] @spastorino\n* [x] @tmandry\n\nConcerns:\n\n* ~~author-docs~~ resolved by https://github.com/rust-lang/rust/pull/115822#issuecomment-1743490538\n* ~~lcnr review~~ resolved by https://github.com/rust-lang/rust/pull/115822#issuecomment-1739069838\n* ~~resolve-lint-details~~ resolved by https://github.com/rust-lang/rust/pull/115822#issuecomment-1744685156\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1731168465,
+      "author": "nikomatsakis",
+      "created_at": "2023-09-22T10:13:53Z",
+      "updated_at": "2023-09-22T10:14:12Z",
+      "body": "@rfcbot concern resolve-lint-details\n\nThis concern reflects the fact that we've not 100% settled the nature of the lint that we will launch with and the public messaging. \n\n@rust-lang/lang -- If you do not agree with the [basic plan of using a lint](https://github.com/rust-lang/rust/pull/115822#issuecomment-1728354622), I suggest you raise your own concern."
+    },
+    {
+      "id": 1731370973,
+      "author": "lcnr",
+      "created_at": "2023-09-22T12:57:12Z",
+      "updated_at": "2023-09-22T12:57:12Z",
+      "body": "I have opinions™ here and want to take the time to deeply look at the stabilization report. I expect to do so before the FCP would have finished regardless, but as an additional guarantee:\n\n@rfcbot concern lcnr review"
+    },
+    {
+      "id": 1733640217,
+      "author": "nikomatsakis",
+      "created_at": "2023-09-25T12:45:00Z",
+      "updated_at": "2023-09-25T12:45:25Z",
+      "body": "@rfcbot concern author-docs\n\nWe need to update the Rust reference, as @ehuss [points out here](https://github.com/rust-lang/rust/pull/115822#issuecomment-1731889250)."
+    },
+    {
+      "id": 1734633474,
+      "author": "tmandry",
+      "created_at": "2023-09-26T00:11:50Z",
+      "updated_at": "2023-09-26T00:11:50Z",
+      "body": "> I'll let @tmandry speak for themselves as to whether they approve of this direction!\n\n> @rfcbot concern resolve-lint-details\n\nI've been revising the [blog post draft](https://hackmd.io/xy3aQ8XHTJePmjcky0WC_w?view), and I think we can get the messaging clear enough. You can consider my part of the concern resolved.\n\nThanks @nikomatsakis for putting in the effort to summarize and respond to the different points of concern, and thank you to everyone who participated in this thread.\n\n@rfcbot reviewed\n"
+    },
+    {
+      "id": 1739069838,
+      "author": "lcnr",
+      "created_at": "2023-09-28T12:32:43Z",
+      "updated_at": "2023-09-28T12:32:43Z",
+      "body": "Pretty happy with this stabilization report together with https://rustc-dev-guide.rust-lang.org/return-position-impl-trait-in-trait.html, thanks for your hard work :heart: \n\n> if the impl also uses `-> impl Trait` as the return type, then the value of the associated type is an opaque type scoped **to the impl** (similar to what you would get when calling an inherent function returning -> impl Trait). \n\nThe opaque type is scoped to the impl **method**, not the whole impl, is it? Is there a test for the following? This already behaves as expected, but I would like a test for it.\n```rust\n#![feature(return_position_impl_trait_in_trait)]\ntrait Trait {\n    fn foo();\n    \n    fn bar() -> impl Sized;\n}\n\nimpl Trait for () {\n    fn foo() {\n        let _: String = Self::bar();\n    }\n    \n    fn bar() -> impl Sized {\n        loop {}\n    }\n}\n```\n\n@rfcbot resolve lcnr review\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 1743490538,
+      "author": "nikomatsakis",
+      "created_at": "2023-10-02T17:59:08Z",
+      "updated_at": "2023-10-02T17:59:08Z",
+      "body": "@rfcbot resolve author-docs\n\nI believe https://github.com/rust-lang/reference/pull/1409 resolves this concern. "
+    },
+    {
+      "id": 1744685156,
+      "author": "nikomatsakis",
+      "created_at": "2023-10-03T10:29:35Z",
+      "updated_at": "2023-10-03T10:29:35Z",
+      "body": "@rfcbot resolve resolve-lint-details\n\nI'm going to mark this concern resolved, given that https://github.com/rust-lang/rust/pull/116184 exists, and that by the time FCP completes, we'll have plenty of time for that PR to land before this ships on stable.\n"
+    },
+    {
+      "id": 1745478240,
+      "author": "pnkfelix",
+      "created_at": "2023-10-03T18:09:21Z",
+      "updated_at": "2023-10-03T18:09:21Z",
+      "body": "I've gone back over the comment thread. I think there are still some comments that will want a proper response, but there's nothing that should block stabilization.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 1745478473,
+      "author": "rfcbot",
+      "created_at": "2023-10-03T18:09:29Z",
+      "updated_at": "2023-10-03T18:09:29Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/115822#issuecomment-1731161598). :bell:"
+    },
+    {
+      "id": 1761975158,
+      "author": "rfcbot",
+      "created_at": "2023-10-13T18:17:58Z",
+      "updated_at": "2023-10-13T18:17:58Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/115822#issuecomment-1731161598), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

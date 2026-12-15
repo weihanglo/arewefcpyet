@@ -1,0 +1,41 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 166120,
+  "title": "Stabilize `Vec::repeat{_in}`",
+  "kind": "pull_request",
+  "state": "open",
+  "author": "Gelbpunkt",
+  "created_at": "2026-11-17T18:35:18Z",
+  "closed_at": null,
+  "labels": [
+    "A-slice-vec",
+    "S-blocked",
+    "S-waiting-on-review",
+    "T-libs",
+    "disposition-merge",
+    "proposed-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 7140561605,
+      "author": "clarfonthey",
+      "created_at": "2026-11-24T18:22:46Z",
+      "updated_at": "2026-11-24T18:22:46Z",
+      "body": "So, meeting update: we talked a bit about this but unfortunately did not have a lot of time as there was a lot on the agenda. Trying to build broader consensus on the team on exactly why our \"wait before stabilization\" policy exists, alongside what exactly, concretely, we want to do about this.\n\nIn terms of the naming, unfortunately, `std::array::repeat` exists and we might as well be consistent with that, but also I know `from_elem` was decided as an alternative. We can paint this shed during FCP.\n\nI'm going to start FCP with the caveat that we may end up delaying the final decision anyway, although hopefully soon ish we'll have a better policy written down on why/when/how we plan to delay stabilisations to ensure that we get necessary feedback.\n\n@rfcbot merge libs"
+    },
+    {
+      "id": 7140563379,
+      "author": "rust-rfcbot",
+      "created_at": "2026-11-24T18:22:50Z",
+      "updated_at": "2026-12-14T13:19:57Z",
+      "body": "@clarfonthey has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @ChrisDenton\n* [ ] @Mark-Simulacrum\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [x] @nia-e\n* [ ] @the8472\n* [ ] @thomcc\n\nConcerns:\n\n* repeat_n (https://github.com/rust-lang/rust/pull/166120#issuecomment-7700253112)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/libs-ping: FCP proposed for libs, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 7700253112,
+      "author": "Mark-Simulacrum",
+      "created_at": "2026-12-14T13:19:50Z",
+      "updated_at": "2026-12-14T13:19:50Z",
+      "body": "@rfcbot concern repeat_n\n\nI think we should discuss naming a bit more here (and some other points). In particular, the point raised here (https://github.com/rust-lang/rust/pull/166120#issuecomment-6983514344) around potential conflict with a \"repeat the existing Vec `n` times\" feels like it could motivate moving to `repeat_n` (or `from_elem`, or some other name).\n\nI'd also like to better understand our motivation for adding this. It sounds like the ACP calls out:\n\n> We would like an API that uses allocate_zeroed internally whenever possible in practice. This would not have to be a formal guarantee.\n\nBut it's not obvious to me how this API is any better than `vec![0; n]`, or `std::iter::repeat_n(0, n).collect::<Vec<_>>()`. It seems like for this motivation the right approach would be a safe `zeroed` method. It sounds like @scottmcm was in favor of this due to not liking the `;` being typo-able, but I'm not really convinced by that argument -- especially since there are already alternatives today (e.g., iterator collection, allocating via Box, etc.).\n\nI see there's some references to this here (https://github.com/rust-lang/rust/pull/166120#issuecomment-6960666988):\n\n> The name was agreed on in the ACP, the implementation is over a decade old and heavily exercised by vec!, in terms of signature there isn't anything you can do. For the numeric types (and anything that reduces to them) these methods expose memset on an allocation (in safe code), with a special optimization for fast zeroed allocations using calloc (which is not guaranteed but practically very valuable).\n\nThe memset-on-an-allocation is exposed safely via [`[T]::fill`](https://doc.rust-lang.org/nightly/std/primitive.slice.html#method.fill) and friends and on an uninitialized allocation via [`[T]::write_filled`](https://doc.rust-lang.org/nightly/std/primitive.slice.html#method.write_filled) - unstable but we could stabilize it.\n\nFor calloc we also already have `vec![0; n]` or unsafe equivalents if you want stronger guarantees.\n\n\"terms of signature there isn't anything you can do\" -- this doesn't seem entirely true to me. For slice::fill we've evolved several forms (fill, fill_with, MaybeUninit fills). It seems like iterator collection into a Vec is the stable form of this API we have already exposed; I don't know if we optimize calloc there but we could?\n\n> Especially Vec::repeat_in is a fundamental building block for any serious use of custom allocators. There is no safe, performant alternative today. Had this been part of the custom allocator stabilization (and in hindsight it really should have been), I don't think this function would have attracted any attention.\n\nCan you (@folkertdev) say more about this being a fundamental building block? Is there a code example you can share where custom allocators make this more likely to be desirable?\n"
+    }
+  ]
+}

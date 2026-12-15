@@ -1,0 +1,134 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 74430,
+  "title": "Stabilize intra-doc links",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "Manishearth",
+  "created_at": "2020-07-17T07:19:53Z",
+  "closed_at": "2020-09-24T05:58:43Z",
+  "labels": [
+    "A-intra-doc-links",
+    "S-waiting-on-bors",
+    "S-waiting-on-fcp",
+    "T-rustdoc",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 660308968,
+      "author": "Manishearth",
+      "created_at": "2020-07-17T19:54:01Z",
+      "updated_at": "2020-07-17T19:54:01Z",
+      "body": "@rfcbot fcp merge"
+    },
+    {
+      "id": 660308978,
+      "author": "rfcbot",
+      "created_at": "2020-07-17T19:54:02Z",
+      "updated_at": "2020-08-22T16:16:39Z",
+      "body": "FCP was accidentally cancelled\n\n<s>Team member @Manishearth has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @GuillaumeGomez\n* [x] @Manishearth\n* [x] @jyn514\n* [ ] @kinnison\n* [ ] @ollie27\n\nConcerns:\n\n* wait for String links to be fixed (https://github.com/rust-lang/rust/pull/74430#issuecomment-660325309)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me.</s>"
+    },
+    {
+      "id": 660325309,
+      "author": "jyn514",
+      "created_at": "2020-07-17T20:33:51Z",
+      "updated_at": "2020-07-17T20:33:51Z",
+      "body": "@rfcbot concern wait for String links to be fixed\n\n@ollie27 mentioned in https://github.com/rust-lang/rust/issues/43466#issuecomment-656246662 that intra-doc links were originally designed for https://github.com/rust-lang/rust/issues/32129 and https://github.com/rust-lang/rust/issues/32130. I think we should wait until those are fixed to decide, which will helps us find lingering issues (e.g. https://github.com/rust-lang/rust/issues/74458). @Manishearth already has a PR open (https://github.com/rust-lang/rust/pull/74453) so I don't expect this to take too long, but it will help us understand the tradeoffs better instead of stabilizing all of intra-doc links within 24 hours of cross-crate re-exports being fixed.\n\nNote that I don't think we need to _fix_ all the bugs that pop up, we should just make sure we know what tradeoffs we're making."
+    },
+    {
+      "id": 660410098,
+      "author": "Manishearth",
+      "created_at": "2020-07-18T02:29:33Z",
+      "updated_at": "2020-07-18T02:29:33Z",
+      "body": "@rfcbot fcp merge\n\n Accidentally closed this by deleting the branch, redoing the FCP :/"
+    },
+    {
+      "id": 660410103,
+      "author": "rfcbot",
+      "created_at": "2020-07-18T02:29:34Z",
+      "updated_at": "2020-09-14T01:00:32Z",
+      "body": "Team member @Manishearth has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @GuillaumeGomez\n* [x] @Manishearth\n* [x] @jyn514\n* [x] @kinnison\n* [x] @ollie27\n\nConcerns:\n\n* ~~lint-docs~~ resolved by https://github.com/rust-lang/rust/pull/74430#issuecomment-691755555\n* ~~lint-name~~ resolved by https://github.com/rust-lang/rust/pull/74430#issuecomment-691755555\n* ~~missing_doc_code_examples~~ resolved by https://github.com/rust-lang/rust/pull/74430#issuecomment-691755555\n* ~~wait for String links to be fixed~~ resolved by https://github.com/rust-lang/rust/pull/74430#issuecomment-664667987\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 660410139,
+      "author": "Manishearth",
+      "created_at": "2020-07-18T02:30:01Z",
+      "updated_at": "2020-07-18T02:30:01Z",
+      "body": "@rfcbot concern wait for String links to be fixed\n\non behalf of @jyn514 https://github.com/rust-lang/rust/pull/74430#issuecomment-660325309"
+    },
+    {
+      "id": 660502213,
+      "author": "jyn514",
+      "created_at": "2020-07-18T15:56:33Z",
+      "updated_at": "2020-07-18T15:57:08Z",
+      "body": "@rfcbot resolve wait for String links to be fixed\n\n~~https://github.com/rust-lang/rust/pull/74453~~ https://github.com/rust-lang/rust/pull/74470 looks fine to me, but if I approved it would put us over the 3/5 threshold so I'd rather wait for @ollie27 to comment. Other than that I'm all in favor though :)"
+    },
+    {
+      "id": 664667508,
+      "author": "Manishearth",
+      "created_at": "2020-07-27T22:20:46Z",
+      "updated_at": "2020-07-27T22:20:46Z",
+      "body": "@rfcbot review"
+    },
+    {
+      "id": 664667987,
+      "author": "Manishearth",
+      "created_at": "2020-07-27T22:22:07Z",
+      "updated_at": "2020-07-27T22:22:07Z",
+      "body": "@rfcbot resolve wait for String links to be fixed\n\ni guess only i can do that"
+    },
+    {
+      "id": 664668016,
+      "author": "rfcbot",
+      "created_at": "2020-07-27T22:22:10Z",
+      "updated_at": "2020-07-27T22:22:10Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/74430#issuecomment-660410103). :bell:"
+    },
+    {
+      "id": 664693080,
+      "author": "ollie27",
+      "created_at": "2020-07-27T23:40:22Z",
+      "updated_at": "2020-07-27T23:40:22Z",
+      "body": "I still feel as though this has only just been fully implemented so stabilization is premature. In fact #74489 proves the implementation isn't finished.\n\nI would like to see more use in `std` to hopefully identify more issues. Ideally all of `std` would be converted but that will take a while. How about opening a tracking issue for converting all of the `std` docs to use intra-doc links?\n\nI think the issue of linking to primitive types like `slice` could be fixed before stabilization. How about adding a new \"namespace\" `primitive@` to allow linking to all primitives? For example `primitive@slice` would link to the [slice page](https://doc.rust-lang.org/nightly/std/primitive.slice.html). This would allow removing the workaround in #74078.\n\nDo we actually need so many disambiguators? We have both `mod@` and `module@`, `fn@` and `function@` but for some reason `const@` but no `constant@`. Could we get away with only having the ones that are actually keywords?\n\nI do find it a bit odd that `struct@` will resolve anything in the type namespace including things like `mod`s and `trait`s. Are people sure that's the behavior we want? I'm not aware of any reason we shouldn't be strict here.\n\nThe `intra_doc_link_resolution_failure` lint needs to be renamed to follow the [lint name guidelines](https://github.com/rust-lang/rfcs/blob/master/text/0344-conventions-galore.md#lints) by making it plural.\n\n@rfcbot concern lint-name\n\nThe [docs for `intra_doc_link_resolution_failure`](https://doc.rust-lang.org/nightly/rustdoc/lints.html#intra_doc_link_resolution_failure) need to be updated. The \"nightly-only\" comment needs to be removed. It could do with a link to the docs for intra-doc links and vica versa. The docs could also be expanded to list the various ways in which the lint can fire.\n\n@rfcbot concern lint-docs\n\nFor some reason the code for the `missing_doc_code_examples` lint is triggered in the intra-doc link code: https://github.com/rust-lang/rust/blob/e8b55a4ad230ebec762fdfc4f241ba98a98560af/src/librustdoc/passes/collect_intra_doc_links.rs#L511\n\nAre people aware of this? The effect of this is that stabilizing intra-doc links is also stabilizing that lint. Assuming that that is not intentional, that lint needs to be stabilized separately.\n\n@rfcbot concern missing_doc_code_examples\n\n"
+    },
+    {
+      "id": 665418242,
+      "author": "Manishearth",
+      "created_at": "2020-07-29T04:06:01Z",
+      "updated_at": "2020-07-29T04:06:01Z",
+      "body": "@rfcbot resolve missing_doc_code_examples\n\n(I suspect the bot won't let me, but @ollie27 can do this whenever they're free)\n\nfixed in #74855, though that lint has some other problems that were discovered while fixing this"
+    },
+    {
+      "id": 691755555,
+      "author": "ollie27",
+      "created_at": "2020-09-14T01:00:20Z",
+      "updated_at": "2020-09-14T01:00:20Z",
+      "body": "I'm sorry for not getting back to this sooner.\n\n@rfcbot resolve lint-docs\n\nThis should be resolved by this PR (although this PR in the current state needs to be updated for the new lint name and diagnostics).\n\n@rfcbot resolve lint-name\n\nResolved by #74926.\n\n@rfcbot resolve missing_doc_code_examples\n\nResolved by #74855.\n\n> > How about opening a tracking issue for converting all of the std docs to use intra-doc links?\n> \n> I opened #75080.\n\nThat seems to have gone very well. I'm a lot happier about how much testing this feature has got as a result of its use in `std`.\n\n> > I think the issue of linking to primitive types like slice could be fixed before stabilization.\n> \n> This is going to be hard to fix ([#63351 (comment)](https://github.com/rust-lang/rust/issues/63351#issuecomment-653977196)). It doesn't seem like a commonly-used feature, do you think it's worth blocking stabilization?\n\nThat doesn't need to block stabilization as far as I'm concerned.\n\nOverall I think this feature is in a lot better shape than when stabilization was first proposed and I'm not aware of any more major issues that should block stabilization so good job everyone."
+    },
+    {
+      "id": 691755575,
+      "author": "rfcbot",
+      "created_at": "2020-09-14T01:00:24Z",
+      "updated_at": "2020-09-14T01:00:24Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/74430#issuecomment-660410103). :bell:"
+    },
+    {
+      "id": 698011342,
+      "author": "Manishearth",
+      "created_at": "2020-09-23T22:49:21Z",
+      "updated_at": "2020-09-23T22:49:21Z",
+      "body": "@rfcbot fcp merge\n\nwonder why it doesn't think the FCP resolved"
+    },
+    {
+      "id": 698050538,
+      "author": "rfcbot",
+      "created_at": "2020-09-24T01:03:10Z",
+      "updated_at": "2020-09-24T01:03:10Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/74430#issuecomment-660410103), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

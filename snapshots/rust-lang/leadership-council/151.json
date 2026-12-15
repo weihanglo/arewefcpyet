@@ -1,0 +1,104 @@
+{
+  "repo": "rust-lang/leadership-council",
+  "number": 151,
+  "title": "Allocate budget to Edition/Project Goals teams in support of program management",
+  "kind": "issue",
+  "state": "closed",
+  "author": "traviscross",
+  "created_at": "2025-01-17T00:14:40Z",
+  "closed_at": "2025-03-03T05:44:40Z",
+  "labels": [
+    "A-budget",
+    "A-program-management",
+    "T-leadership-council",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 2628027116,
+      "author": "Mark-Simulacrum",
+      "created_at": "2025-01-31T18:20:10Z",
+      "updated_at": "2025-01-31T18:20:10Z",
+      "body": "@rfcbot merge\n\nI'm kicking off merge, but will raise some concerns as well."
+    },
+    {
+      "id": 2628027170,
+      "author": "rfcbot",
+      "created_at": "2025-01-31T18:20:12Z",
+      "updated_at": "2025-02-22T00:50:11Z",
+      "body": "Team member @Mark-Simulacrum has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Mark-Simulacrum\n* [x] @eholk\n* [x] @ehuss\n* [x] @jamesmunns\n* [ ] @m-ou-se\n* [x] @oli-obk\n* [x] @traviscross\n\nConcerns:\n\n* ~~checkins~~ resolved by https://github.com/rust-lang/leadership-council/issues/151#issuecomment-2660637003\n* ~~delegate-to-teams~~ resolved by https://github.com/rust-lang/leadership-council/issues/151#issuecomment-2628056108\n* ~~oversight-and-accountability~~ resolved by https://github.com/rust-lang/leadership-council/issues/151#issuecomment-2673247906\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2628037238,
+      "author": "Mark-Simulacrum",
+      "created_at": "2025-01-31T18:26:43Z",
+      "updated_at": "2025-01-31T18:26:43Z",
+      "body": "@rfcbot concern delegate-to-teams\n\n> We would delegate all the details and the responsibility for follow-up action, including coordination with the Foundation, jointly to the leads of T-edition and T-project-goals.\n\nIn the past, we delegated to T-compiler leads for the compiler-ops role. I think that was probably a mistake (not that I want to go back and revise it) -- I think we should delegate to the *teams* and let those teams figure out the best way to execute. That may well be that they internally trust their leads or some other subset to make decisions here, but I think at a Council level we'd expect that the team as a whole is happy with the eventual hire(s) here. My guess is this changes very little in practice, but I'd like to see that confirmed."
+    },
+    {
+      "id": 2628040641,
+      "author": "Mark-Simulacrum",
+      "created_at": "2025-01-31T18:28:58Z",
+      "updated_at": "2025-01-31T18:28:58Z",
+      "body": "@rfcbot concern checkins\n\nI think we should explicitly write down an expectation from the owners/teams on check-in points. I think we discussed a few thoughts in our meeting today (e.g., \"solicited interest from the project\", \"found candidates\", \"have agreement from the Foundation\")... I could also see framing this as requiring a (say) monthly or bimonthly update to the Council, similar to how project goals ask for regular updates from goal owners on the current progress. It sounded like @traviscross expects that to happen, but I'd like to see that reflected formally here."
+    },
+    {
+      "id": 2628053301,
+      "author": "traviscross",
+      "created_at": "2025-01-31T18:37:03Z",
+      "updated_at": "2025-01-31T18:37:03Z",
+      "body": "> [@rfcbot](https://github.com/rfcbot) concern delegate-to-teams\n> \n> > We would delegate all the details and the responsibility for follow-up action, including coordination with the Foundation, jointly to the leads of T-edition and T-project-goals.\n> \n> In the past, we delegated to T-compiler leads for the compiler-ops role. I think that was probably a mistake (not that I want to go back and revise it) -- I think we should delegate to the _teams_ and let those teams figure out the best way to execute. That may well be that they internally trust their leads or some other subset to make decisions here, but I think at a Council level we'd expect that the team as a whole is happy with the eventual hire(s) here. My guess is this changes very little in practice, but I'd like to see that confirmed.\n\nAgreed.  I've updated the PR description to read:\n\n> We would delegate all the details and the responsibility for follow-up action, including coordination with the Foundation, jointly to T-edition and T-project-goals.\n\n(I thought about adding a bit about the delegation being to the teams with the leads being accountable to ensure this follow-up action occurs, but actually I think that's just inherent to the role of team lead, so I left it out.)\n"
+    },
+    {
+      "id": 2628056108,
+      "author": "Mark-Simulacrum",
+      "created_at": "2025-01-31T18:38:49Z",
+      "updated_at": "2025-01-31T18:38:49Z",
+      "body": "@rfcbot resolve delegate-to-teams"
+    },
+    {
+      "id": 2628077795,
+      "author": "jamesmunns",
+      "created_at": "2025-01-31T18:52:45Z",
+      "updated_at": "2025-01-31T18:52:45Z",
+      "body": "(note: restating post-fcp-merge)\n\n@rfcbot concern oversight-and-accountability\n\nIn general I am VERY in favor of using funds to handle the work that makes things go smoother. I think that \"project management\" definitely falls in the \"requires serious effort to maintain context\" and \"not very fun as a volunteer\", which makes it a good fit for paid work.\n\nI would like to see some more discussion of how we ensure that this new project management role has oversight and accountability to all of the top level teams (either to team leads of top level teams, or via the council representatives of each top level team). This may also be something to address in the proposed edition/goals teams charters themselves."
+    },
+    {
+      "id": 2628562351,
+      "author": "traviscross",
+      "created_at": "2025-01-31T23:27:37Z",
+      "updated_at": "2025-01-31T23:27:37Z",
+      "body": "@rfcbot reviewed\n\nThe conversation with the Foundation has started, and we'll follow up on these other items that have been raised.\n"
+    },
+    {
+      "id": 2660637003,
+      "author": "Mark-Simulacrum",
+      "created_at": "2025-02-15T02:17:07Z",
+      "updated_at": "2025-02-15T02:17:07Z",
+      "body": "@rfcbot resolve checkins\n\n"
+    },
+    {
+      "id": 2673247906,
+      "author": "jamesmunns",
+      "created_at": "2025-02-21T03:02:10Z",
+      "updated_at": "2025-02-21T03:02:10Z",
+      "body": "@rfcbot resolve oversight-and-accountability"
+    },
+    {
+      "id": 2673259742,
+      "author": "rfcbot",
+      "created_at": "2025-02-21T03:10:38Z",
+      "updated_at": "2025-02-21T03:10:38Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/leadership-council/issues/151#issuecomment-2628027170). :bell:"
+    },
+    {
+      "id": 2693182436,
+      "author": "rfcbot",
+      "created_at": "2025-03-03T03:16:44Z",
+      "updated_at": "2025-03-03T03:16:44Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/leadership-council/issues/151#issuecomment-2628027170), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 83366,
+  "title": "Stabilize extended_key_value_attributes",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "jyn514",
+  "created_at": "2021-03-22T05:38:18Z",
+  "closed_at": "2021-05-19T07:25:22Z",
+  "labels": [
+    "A-attributes",
+    "A-macros",
+    "F-extended_key_value_attributes",
+    "S-waiting-on-bors",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 821904468,
+      "author": "joshtriplett",
+      "created_at": "2021-04-17T23:56:47Z",
+      "updated_at": "2021-04-17T23:56:47Z",
+      "body": "Proposing stabilization:\n\n@rfcbot merge"
+    },
+    {
+      "id": 821904469,
+      "author": "rfcbot",
+      "created_at": "2021-04-17T23:56:48Z",
+      "updated_at": "2021-05-03T19:42:18Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @cramertj\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @pnkfelix\n* [ ] @scottmcm\n\nConcerns:\n\n* ~~ordering~~ resolved by https://github.com/rust-lang/rust/pull/83366#issuecomment-831487860\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 823446454,
+      "author": "nikomatsakis",
+      "created_at": "2021-04-20T16:59:27Z",
+      "updated_at": "2021-04-20T16:59:27Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 823446803,
+      "author": "nikomatsakis",
+      "created_at": "2021-04-20T17:00:03Z",
+      "updated_at": "2021-04-20T17:00:03Z",
+      "body": "@rfcbot concern ordering\n\nI'd like to see it documented that macro invocations in \"inert\" attributes are not expanded until after procedural macros have executed, analogously to macro invocations appearing in the function body."
+    },
+    {
+      "id": 831487787,
+      "author": "nikomatsakis",
+      "created_at": "2021-05-03T19:42:06Z",
+      "updated_at": "2021-05-03T19:42:06Z",
+      "body": "@rfcbot resolve \n\nok, I edited the OP to add two clarifications and notes. I'm going to resolve my concern. I do recall that @cramertj was concerned about the difference that this change creates between builtin attributes and what decorators can do.\n\nIn particular, if you have a derive (or whatever) with a custom attribute like `#[foo = \"bar\"]`, you can't do:\n\n```rust\n#[derive(MyDerive)]\nstruct Foo {\n    #[foo = include_str!(...)]\n    x: u32\n}\n```\n\nunless you are able to pipe the `include_str!` through to your output. \n\nI *think* the conclusion at the meeting was \"oh, well, just one more use case for early expansion\", though."
+    },
+    {
+      "id": 831487860,
+      "author": "nikomatsakis",
+      "created_at": "2021-05-03T19:42:16Z",
+      "updated_at": "2021-05-03T19:42:16Z",
+      "body": "@rfcbot resolve ordering"
+    },
+    {
+      "id": 831487885,
+      "author": "rfcbot",
+      "created_at": "2021-05-03T19:42:19Z",
+      "updated_at": "2021-05-03T19:42:19Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/83366#issuecomment-821904469). :bell:"
+    },
+    {
+      "id": 840789107,
+      "author": "rfcbot",
+      "created_at": "2021-05-13T19:42:23Z",
+      "updated_at": "2021-05-13T19:42:23Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/83366#issuecomment-821904469), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

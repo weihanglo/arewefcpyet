@@ -1,0 +1,66 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 161081,
+  "title": "Add intrinsics for integer minimum and maximum",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "scottmcm",
+  "created_at": "2026-08-14T05:52:53Z",
+  "closed_at": "2026-08-31T07:54:37Z",
+  "labels": [
+    "A-LLVM",
+    "I-lang-radar",
+    "T-compiler",
+    "T-lang",
+    "T-libs",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "perf-regression",
+    "perf-regression-triaged"
+  ],
+  "comments": [
+    {
+      "id": 5344298013,
+      "author": "traviscross",
+      "created_at": "2026-08-19T15:28:04Z",
+      "updated_at": "2026-08-19T15:29:47Z",
+      "body": "We talked about this in the lang call today.  We're going to approve this one, and along with this FCP, we're granting approval for any intrinsic marked with the `#[miri::intrinsic_fallback_is_spec]` attribute and where the fallback implementation could realistically be written in stable Rust; i.e., where the (stable) fallback exactly matches the observed semantics of the intrinsic; i.e., it's unobservable to the user whether or not it's an intrinsic (versus stable Rust) other than its performance.\n\nThis approval extends to https://github.com/rust-lang/rust/pull/161015 and includes making an intrinsic const stable (as long as the fallback could be written in terms of stable const code).\n\n(Please do CC @rust-lang/lang on these still.)\n\n@rfcbot fcp merge lang\n"
+    },
+    {
+      "id": 5344298507,
+      "author": "rust-rfcbot",
+      "created_at": "2026-08-19T15:28:06Z",
+      "updated_at": "2026-08-20T05:25:24Z",
+      "body": "@traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [x] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 5344304362,
+      "author": "tmandry",
+      "created_at": "2026-08-19T15:28:33Z",
+      "updated_at": "2026-08-19T15:28:33Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 5344306142,
+      "author": "rust-rfcbot",
+      "created_at": "2026-08-19T15:28:41Z",
+      "updated_at": "2026-08-19T15:28:41Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/161081#issuecomment-5344298507). :bell:"
+    },
+    {
+      "id": 5344323717,
+      "author": "scottmcm",
+      "created_at": "2026-08-19T15:30:08Z",
+      "updated_at": "2026-08-19T15:30:08Z",
+      "body": "Sounds good!  Notably I think this works well as a specific case of the \"it typically doesn't need an FCP if we could revert it without breaking people\" rule, since if the intrinsic could be written without an intrinsic, we could just revert the intrinsic if it came down to it.\n\n@rfcbot reviewed "
+    },
+    {
+      "id": 5463256330,
+      "author": "rust-rfcbot",
+      "created_at": "2026-08-29T15:28:59Z",
+      "updated_at": "2026-08-29T15:28:59Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/161081#issuecomment-5344298507), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

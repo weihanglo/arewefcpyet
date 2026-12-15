@@ -1,0 +1,115 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 2441,
+  "title": "RFC: Reserve `throw` and `fail` as keywords in edition 2018",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "Centril",
+  "created_at": "2018-05-14T14:51:59Z",
+  "closed_at": "2018-06-18T07:45:09Z",
+  "labels": [
+    "T-lang",
+    "closed",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 389602154,
+      "author": "Centril",
+      "created_at": "2018-05-16T17:32:10Z",
+      "updated_at": "2018-05-16T17:32:10Z",
+      "body": "I don't particularly like to debate 👍 and 👎s. I find there are more important things to do.\nBut since it was brought up, I'd like to point out that the numbers cited by @est31 re. the first `throw` are not necessarily accurate.\n\nThere were a number of people who were in favor of the proposal who didn't use GitHub's \"voting\" system.\nThere were others who did 👎 who have said they'd be OK with using `fail` since it is less evocative of exceptional terminology.\n\nHonestly, at this point, I'd like to revisit @nikomatsakis's [point about letting @rfcbot remove 👎s from RFCs](https://internals.rust-lang.org/t/up-votes-instead-of-down-votes-on-rfcs/6309/49) with the core team's blessing since these *\"vote tallies\"* are being used as arguments from time to time.\nBut to not fill this RFC with too much off-topic material, I'll raise it in another avenue."
+    },
+    {
+      "id": 389989201,
+      "author": "scottmcm",
+      "created_at": "2018-05-17T19:54:51Z",
+      "updated_at": "2018-05-17T19:54:51Z",
+      "body": "@rfcbot fcp merge\n\nThis was discussed in the meeting today; let's move forward pending a concern I'll add..."
+    },
+    {
+      "id": 389989207,
+      "author": "rfcbot",
+      "created_at": "2018-05-17T19:54:52Z",
+      "updated_at": "2018-05-24T19:59:43Z",
+      "body": "Team member @scottmcm has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @nrc\n* [x] @pnkfelix\n* [x] @scottmcm\n* [x] @withoutboats\n\nConcerns:\n\n* ~~use in macros and attributes~~ resolved by https://github.com/rust-lang/rfcs/issues/2441#issuecomment-390006382\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 389990321,
+      "author": "scottmcm",
+      "created_at": "2018-05-17T19:58:41Z",
+      "updated_at": "2018-05-17T19:58:41Z",
+      "body": "@rfcbot concern use in macros and attributes\n\nTo ensure that this doesn't effect `failure`, please update the RFC to, like `try!`, allow these keywords to be used in macro _calls_ (like `throw!`) and in attributes (like `[fail]`)."
+    },
+    {
+      "id": 390006382,
+      "author": "scottmcm",
+      "created_at": "2018-05-17T20:48:22Z",
+      "updated_at": "2018-05-17T20:48:22Z",
+      "body": "@rfcbot resolved use in macros and attributes\n\nThanks for always being quick!"
+    },
+    {
+      "id": 391264255,
+      "author": "rfcbot",
+      "created_at": "2018-05-23T08:27:12Z",
+      "updated_at": "2018-05-23T08:27:12Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2441#issuecomment-389989207). :bell:"
+    },
+    {
+      "id": 394069724,
+      "author": "rfcbot",
+      "created_at": "2018-06-02T08:28:19Z",
+      "updated_at": "2018-06-02T08:28:19Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2441#issuecomment-389989207), is now **complete**."
+    },
+    {
+      "id": 395256368,
+      "author": "aturon",
+      "created_at": "2018-06-07T00:37:38Z",
+      "updated_at": "2018-06-07T00:37:38Z",
+      "body": "> Someone is supposed to leave a summary comment but I'm not sure who\n\nThat would be me, and apologies for not getting to it sooner!\n\nThe overwhelming sentiment during the meeting was that we are all tired of having heated arguments about keywords for not-yet-existent features, and are eager to put this issue to bed. That said, feelings about *how* to do that varied...\n\n- Drop all reservations except for accepted features (so: `try`, `async`, `await`)\n- Reserve liberally (so: merge this RFC, the `delegate` RFC, possibly toss in a few more)\n- Various options in between\n\nA key point is how confident we feel that we can add *some* reasonable mechanism for within-edition reservations (like I [proposed earlier](https://github.com/rust-lang/rfcs/pull/2441#issuecomment-392153029)). I'm not aware of strong opposition to an idea along these lines, but as always it's hard to predict how things will play out.\n\n@nikomatsakis and I felt particularly strongly that up-front reservations are **wrong** and a mistake in the initial Edition proposal, basically for the reasons I've already outlined in the thread: they force up-front decisions about surface issues of features that are not yet fully proposed, let alone accepted or implemented. That just seems totally backwards and is going to keep leading to unworkable discussions. We both feel that the role of Editions here is that they can absorb any keyword-flags that have accumulated in the meantime.\n\nIn all, there is certainly no consensus to merge this RFC as-is, and I *think* there are no objections to instead closing it, under the assumption that we'll add a keyword-flag mechanism (or something like it) as needed later.\n\nGiven all that:\n\n@rfcbot fcp cancel"
+    },
+    {
+      "id": 395256370,
+      "author": "rfcbot",
+      "created_at": "2018-06-07T00:37:39Z",
+      "updated_at": "2018-06-07T00:37:39Z",
+      "body": "@aturon proposal cancelled."
+    },
+    {
+      "id": 395256429,
+      "author": "aturon",
+      "created_at": "2018-06-07T00:37:59Z",
+      "updated_at": "2018-06-07T00:37:59Z",
+      "body": "@rfcbot fcp close"
+    },
+    {
+      "id": 395256430,
+      "author": "rfcbot",
+      "created_at": "2018-06-07T00:37:59Z",
+      "updated_at": "2018-06-08T07:37:10Z",
+      "body": "Team member @aturon has proposed to close this. The next step is review by the rest of the tagged teams:\n\n* [x] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [x] @nrc\n* [ ] @pnkfelix\n* [x] @scottmcm\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 395676175,
+      "author": "scottmcm",
+      "created_at": "2018-06-08T07:37:08Z",
+      "updated_at": "2018-06-08T07:37:08Z",
+      "body": "I don't feel strongly enough to block, but\n- I'd like to see a concrete new plan, not just \"not this one\".\n- Does this imply we should also immediately un-reserve existing keywords for unapproved features?\n- I rather like [Steve's suggestion](https://github.com/rust-lang/rfcs/pull/2441#issuecomment-392244136) to just reserve a whole bunch of common keywords\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 395676184,
+      "author": "rfcbot",
+      "created_at": "2018-06-08T07:37:11Z",
+      "updated_at": "2018-06-08T07:37:11Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2441#issuecomment-395256430). :bell:"
+    },
+    {
+      "id": 397968910,
+      "author": "rfcbot",
+      "created_at": "2018-06-18T07:45:09Z",
+      "updated_at": "2018-06-18T07:45:09Z",
+      "body": "The final comment period, with a disposition to **close**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2441#issuecomment-395256430), is now **complete**.\n\nBy the power vested in me by Rust, I hereby close this RFC."
+    }
+  ]
+}

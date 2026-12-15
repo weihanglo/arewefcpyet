@@ -1,0 +1,53 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 139419,
+  "title": "Error on recursive opaque ty in HIR typeck",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "compiler-errors",
+  "created_at": "2025-04-05T18:07:32Z",
+  "closed_at": "2025-05-20T19:28:30Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-types",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 2836553755,
+      "author": "compiler-errors",
+      "created_at": "2025-04-28T20:47:58Z",
+      "updated_at": "2025-04-28T20:47:58Z",
+      "body": "I mentioned in the description but I'll say it again -- no crater regressions AFAICT.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 2836553896,
+      "author": "rfcbot",
+      "created_at": "2025-04-28T20:48:00Z",
+      "updated_at": "2025-05-06T18:46:07Z",
+      "body": "Team member @compiler-errors has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @BoxyUwU\n* [x] @compiler-errors\n* [x] @jackh726\n* [x] @lcnr\n* [ ] @nikomatsakis\n* [x] @oli-obk\n* [x] @spastorino\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2837263695,
+      "author": "lcnr",
+      "created_at": "2025-04-29T02:22:59Z",
+      "updated_at": "2025-04-29T02:22:59Z",
+      "body": "https://github.com/rust-lang/rust/pull/139587 currently does not support the code disallowed by this FCP, so I am very much in favor. The only sensible way to support this relies on properly normalizing opaque types in HIR typeck which is sadly still some way off and relies on https://github.com/rust-lang/rust/pull/139587. With this\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 2855592683,
+      "author": "rfcbot",
+      "created_at": "2025-05-06T18:52:25Z",
+      "updated_at": "2025-05-06T18:52:25Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/139419#issuecomment-2836553896). :bell:"
+    },
+    {
+      "id": 2887479283,
+      "author": "rfcbot",
+      "created_at": "2025-05-16T19:05:06Z",
+      "updated_at": "2025-05-16T19:05:06Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/139419#issuecomment-2836553896), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 78044,
+  "title": "Implement io::Seek for io::Empty",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "oberien",
+  "created_at": "2020-10-17T10:22:23Z",
+  "closed_at": "2021-01-31T05:58:25Z",
+  "labels": [
+    "A-io",
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "needs-fcp",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 759887176,
+      "author": "KodrAus",
+      "created_at": "2021-01-14T02:39:36Z",
+      "updated_at": "2021-01-14T02:39:36Z",
+      "body": "@rfcbot fcp merge\n\nThis implements `Seek` for `io::Empty` such that:\n\n- The stream length is reported as `0`.\n- Seeking with a negative value returns an error.\n- Seeking with any positive value will return `Ok`, but won't update the position."
+    },
+    {
+      "id": 759887190,
+      "author": "rfcbot",
+      "created_at": "2021-01-14T02:39:39Z",
+      "updated_at": "2021-01-20T16:21:27Z",
+      "body": "Team member @KodrAus has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @KodrAus\n* [x] @dtolnay\n* [x] @m-ou-se\n* [ ] @sfackler\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 763754827,
+      "author": "rfcbot",
+      "created_at": "2021-01-20T16:22:32Z",
+      "updated_at": "2021-01-20T16:22:32Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/78044#issuecomment-759887190). :bell:"
+    },
+    {
+      "id": 770240902,
+      "author": "rfcbot",
+      "created_at": "2021-01-30T16:37:25Z",
+      "updated_at": "2021-01-30T16:37:25Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/78044#issuecomment-759887190), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

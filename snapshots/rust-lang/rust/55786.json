@@ -1,0 +1,73 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 55786,
+  "title": "[Stabilization] Stablize using some arbitrary self types defined in std",
+  "kind": "issue",
+  "state": "closed",
+  "author": "withoutboats",
+  "created_at": "2018-11-08T15:22:13Z",
+  "closed_at": "2018-12-22T04:21:38Z",
+  "labels": [
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 437033933,
+      "author": "withoutboats",
+      "created_at": "2018-11-08T15:22:24Z",
+      "updated_at": "2018-11-08T15:22:24Z",
+      "body": "@rfcbot fcp merge"
+    },
+    {
+      "id": 437033938,
+      "author": "rfcbot",
+      "created_at": "2018-11-08T15:22:25Z",
+      "updated_at": "2018-11-20T22:52:46Z",
+      "body": "Team member @withoutboats has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @Centril\n* [x] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @nrc\n* [x] @pnkfelix\n* [x] @scottmcm\n* [x] @withoutboats\n\nConcerns:\n\n* ~~do-not-stabilize-raw-pointers~~ resolved by https://github.com/rust-lang/rust/issues/55786#issuecomment-440453613\n* ~~raw-pointers-metadata~~ resolved by https://github.com/rust-lang/rust/issues/55786#issuecomment-440275793\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 437034314,
+      "author": "withoutboats",
+      "created_at": "2018-11-08T15:23:27Z",
+      "updated_at": "2018-11-08T15:23:27Z",
+      "body": "@rfcbot concern raw-pointers-metadata\n\nI don't have a position, but the lang team should decide: shall we require that raw wide pointers (like `*const dyn Trait`) always have valid metadata, or shall we require that methods using raw pointers as the receiver type always be marked `unsafe`?"
+    },
+    {
+      "id": 437111803,
+      "author": "joshtriplett",
+      "created_at": "2018-11-08T18:46:22Z",
+      "updated_at": "2018-11-08T18:46:22Z",
+      "body": "@rfcbot concern do-not-stabilize-raw-pointers"
+    },
+    {
+      "id": 440275793,
+      "author": "withoutboats",
+      "created_at": "2018-11-20T13:36:50Z",
+      "updated_at": "2018-11-20T13:36:50Z",
+      "body": "@rfcbot resolve raw-pointers-metadata\n\nRemoved raw pointers and compositions from stabilization."
+    },
+    {
+      "id": 440453613,
+      "author": "joshtriplett",
+      "created_at": "2018-11-20T22:34:43Z",
+      "updated_at": "2018-11-20T22:34:43Z",
+      "body": "@rfcbot resolve do-not-stabilize-raw-pointers\n@rfcbot reviewed"
+    },
+    {
+      "id": 440453632,
+      "author": "rfcbot",
+      "created_at": "2018-11-20T22:34:48Z",
+      "updated_at": "2018-11-20T22:34:48Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/55786#issuecomment-437033938). :bell:"
+    },
+    {
+      "id": 443360585,
+      "author": "rfcbot",
+      "created_at": "2018-11-30T22:36:07Z",
+      "updated_at": "2018-11-30T22:36:07Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/55786#issuecomment-437033938), is now **complete**."
+    }
+  ]
+}

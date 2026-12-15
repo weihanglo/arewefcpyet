@@ -1,0 +1,99 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 147185,
+  "title": "repr(transparent): do not consider repr(C) types to be 1-ZST",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "RalfJung",
+  "created_at": "2025-09-30T11:45:09Z",
+  "closed_at": "2025-10-28T13:21:16Z",
+  "labels": [
+    "I-lang-radar",
+    "S-waiting-on-bors",
+    "T-compiler",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "needs-fcp",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 3407497628,
+      "author": "tmandry",
+      "created_at": "2025-10-15T17:18:47Z",
+      "updated_at": "2025-10-15T17:18:47Z",
+      "body": "@rfcbot fcp merge\n\nWe talked about this in the lang meeting today. We agreed on these answers to https://github.com/rust-lang/rust/pull/147185#issuecomment-3393329466:\n\n> Should we phase out repr(transparent) ignoring repr(C) 1-ZST fields?\n\nYes, we should phase this out.\n\n> * If yes, should we do this as part of the existing `repr_transparent_external_private_fields` lint (under some new name)? If it should be a new separate lint, please specify how exactly the two lints should behave. Specifically, which lints should fire for a `repr(transparent)` type that has a 1-ZST non-exhaustive field, a 1-ZST `repr(C)` field, and a non-ZST field? That type would only get rejected once we make _both_ the non-exhaustive and the `repr(C)` restriction into hard errors, but we have no good way to fire a lint only if both lints are enabled, and the logic to disentangle these cases would become quite messy. It just doesn't seem worth it for something that so few people will even see.\n\nWe are fine with combining them. This is a pretty rare case so it doesn't seem worth splitting them.\n\n> * What should the new lint (combined or not) be called?\n\nThe name we eventually settled on in the meeting was `repr_transparent_non_zst_fields`.\n\n> * Should the lint fire in dependencies immediately? Even for the combined lint, crater found only [two rarely-used old crates](https://github.com/rust-lang/rust/pull/147185#issuecomment-3369005144) that would trigger it.\n\nGiven that this is so rare, we agreed to move immediately to deny-by-default, warn in deps."
+    },
+    {
+      "id": 3407497756,
+      "author": "rust-rfcbot",
+      "created_at": "2025-10-15T17:18:49Z",
+      "updated_at": "2025-10-15T17:19:20Z",
+      "body": "Team member @tmandry has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Mark-Simulacrum\n* [ ] @Noratrieb\n* [ ] @SparrowLii\n* [ ] @cjgillot\n* [ ] @davidtwco\n* [ ] @estebank\n* [ ] @jieyouxu\n* [ ] @joshtriplett\n* [ ] @matthewjasper\n* [ ] @nagisa\n* [ ] @nikomatsakis\n* [ ] @oli-obk\n* [ ] @petrochenkov\n* [ ] @scottmcm\n* [ ] @spastorino\n* [x] @tmandry\n* [ ] @traviscross\n* [ ] @wesleywiser\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3407499495,
+      "author": "tmandry",
+      "created_at": "2025-10-15T17:19:11Z",
+      "updated_at": "2025-10-15T17:19:41Z",
+      "body": "@rfcbot fcp cancel\n\nForgot to check the team tags."
+    },
+    {
+      "id": 3407499612,
+      "author": "rust-rfcbot",
+      "created_at": "2025-10-15T17:19:14Z",
+      "updated_at": "2025-10-15T17:19:48Z",
+      "body": "@tmandry proposal cancelled."
+    },
+    {
+      "id": 3407500595,
+      "author": "tmandry",
+      "created_at": "2025-10-15T17:19:34Z",
+      "updated_at": "2025-10-15T17:19:34Z",
+      "body": "@rfcbot fcp merge"
+    },
+    {
+      "id": 3407500726,
+      "author": "rust-rfcbot",
+      "created_at": "2025-10-15T17:19:36Z",
+      "updated_at": "2025-10-22T16:34:15Z",
+      "body": "Team member @tmandry has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3407505466,
+      "author": "traviscross",
+      "created_at": "2025-10-15T17:21:06Z",
+      "updated_at": "2025-10-15T17:21:06Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 3408593494,
+      "author": "rust-rfcbot",
+      "created_at": "2025-10-15T23:08:12Z",
+      "updated_at": "2025-10-15T23:08:12Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/147185#issuecomment-3407500726). :bell:"
+    },
+    {
+      "id": 3433134299,
+      "author": "nikomatsakis",
+      "created_at": "2025-10-22T15:58:30Z",
+      "updated_at": "2025-10-22T15:58:30Z",
+      "body": "@rfcbot reviewed\n\n"
+    },
+    {
+      "id": 3433150071,
+      "author": "scottmcm",
+      "created_at": "2025-10-22T16:02:48Z",
+      "updated_at": "2025-10-22T16:02:48Z",
+      "body": "Especially since empty structs are, IIRC, not allowed in ISO C, I don't see a good reason that a type you're intending to be used durably (in a way `transparent` can rely on) as 1-ZST should be marked `repr(C)`, so this sounds good to me.\n\n@rfcbot reviewed\n"
+    },
+    {
+      "id": 3447856629,
+      "author": "rust-rfcbot",
+      "created_at": "2025-10-25T23:14:53Z",
+      "updated_at": "2025-10-25T23:14:53Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/147185#issuecomment-3407500726), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

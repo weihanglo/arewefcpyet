@@ -1,0 +1,50 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 44109,
+  "title": "Tracking issue for RFC 2008: Future-proofing enums/structs with #[non_exhaustive] attribute",
+  "kind": "issue",
+  "state": "closed",
+  "author": "scottmcm",
+  "created_at": "2017-08-26T22:38:29Z",
+  "closed_at": "2019-10-25T14:34:03Z",
+  "labels": [
+    "B-RFC-implemented",
+    "B-unstable",
+    "C-tracking-issue",
+    "E-mentor",
+    "F-non_exhaustive",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 533356866,
+      "author": "scottmcm",
+      "created_at": "2019-09-20T00:28:38Z",
+      "updated_at": "2019-09-20T00:28:38Z",
+      "body": "We discussed this again at the @rust-lang/lang team meeting today.\n\nThe discussion centred around the trade-offs between the existing attribute syntax an the potential alternative syntax of `..`, to parallel what this requires in patterns, as was also discussed in the RFC.  The outcome, as I understood it, is that while some members would prefer one or the other, people were _satisfied_ with having the current attribute syntax even for the long term, and were more interested in having this stable than in debating and baking a change.  As such,\n\n@rfcbot fcp merge\n\n# Stabilization report \n\nThank you @davidtwco for putting this together! ❤️ \n\n## What is stabilized\nThe `non_exhaustive` attribute is used to indicate that a type will have\nmore fields/variants added in the future. It can be applied to\nstructs, enums and enum variants.\n\nWithin the defining crate, types annotated with `non_exhaustive` behave exactly\nthe same as if the type were not annotated with `non_exhaustive`:\n\n```rust,ignore\n#[non_exhaustive]\npub struct Config {\n    pub window_width: u16,\n    pub window_height: u16,\n}\n#[non_exhaustive]\npub enum Error {\n    Message(String),\n    Other,\n}\npub enum Message {\n    #[non_exhaustive] Send { from: u32, to: u32, contents: String },\n    #[non_exhaustive] Reaction(u32),\n    #[non_exhaustive] Quit,\n}\n// Non-exhaustive structs can be constructed as normal within the defining crate.\nlet config = Config { window_width: 640, window_height: 480 };\n// Non-exhaustive structs can be matched on exhaustively within the defining crate.\nif let Ok(Config { window_width, window_height }) = config {\n    // ...\n}\n// Non-exhaustive enums can be matched on exhaustively within the defining crate.\nmatch error {\n    Error::Message(ref s) => { },\n    Error::Other => { },\n}\nmatch message {\n    // Non-exhaustive variants can be matched on exhaustively within the defining crate.\n    Message::Send { from, to, contents } => { },\n    Message::Reaction(type) => { },\n    Message::Quit => { },\n}\n```\n\nIn downstream crates, types annotated with `non_exhaustive` have limitations that\npreserve backwards compatibility when new fields/variants are added.\n\nNon-exhaustive types cannot be constructed in downstream crates:\n\n```rust,ignore\n// `Config`, `Error` and `Message` are types defined in an upstream crate that have been\n// annotated as `#[non_exhaustive]`.\nuse upstream::{Config, Error, Message};\n// Cannot construct an instance of `Config`, if new fields were added in\n// a new version of `upstream` then this would fail to compile, so it is\n// disallowed.\nlet config = Config { window_width: 640, window_height: 480 };\n// Can construct an instance of `Error`, new variants being introduced would\n// not result in this failing to compile.\nlet error = Error::Message(\"foo\".to_string());\n// Cannot construct an instance of `Message::Send` or `Message::Reaction`,\n// if new fields were added in a new version of `upstream` then this would\n// fail to compile, so it is disallowed.\nlet message = Message::Send { from: 0, to: 1, contents: \"foo\".to_string(), };\nlet message = Message::Reaction(0);\n// Cannot construct an instance of `Message::Quit`, if this were converted to\n// a tuple-variant `upstream` then this would fail to compile.\nlet message = Message::Quit;\n```\n\nNon-exhaustive types cannot be used in a `match`/`if let` expression without a\nwildcard arm:\n\n```rust, ignore\n// `Config`, `Error` and `Message` are types defined in an upstream crate that have been\n// annotated as `#[non_exhaustive]`.\nuse upstream::{Config, Error, Message};\n// Cannot match on a non-exhaustive enum without including a wildcard arm.\nmatch error {\n  Error::Message(ref s) => { },\n  Error::Other => { },\n  // would compile with: `_ => {},`\n}\n// Cannot match on a non-exhaustive struct without a wildcard.\nif let Ok(Config { window_width, window_height }) = config {\n    // would compile with: `..`\n}\nmatch message {\n  // Cannot match on a non-exhaustive struct enum variant without including a wildcard.\n  Message::Send { from, to, contents } => { },\n  // Cannot match on a non-exhaustive tuple or unit enum variant.\n  Message::Reaction(type) => { },\n  Message::Quit => { },\n}\n```\n\nNon-exhaustive types are always considered inhabited in downstream crates.\n\n## What is not stabilized\nN/A\n\n## Divergences from RFC\nIt is not specified in the RFC what the inhabitedness of non-exhaustive types used extern \ncrates should be. Since #60529, non-exhaustive types are always considered inhabited in \nextern crates.\n\n## Tests\nThe tests are all in [`src/test/ui/rfc-2008-non-exhaustive`](https://github.com/rust-lang/rust/tree/master/src/test/ui/rfc-2008-non-exhaustive). Here are some of them:\n\n* [Enums (Extern Crate)](https://github.com/rust-lang/rust/blob/master/src/test/ui/rfc-2008-non-exhaustive/enum.rs)\n* [Enum (Same Crate)](https://github.com/rust-lang/rust/blob/master/src/test/ui/rfc-2008-non-exhaustive/enum_same_crate.rs)\n* [Structs (Extern Crate)](https://github.com/rust-lang/rust/blob/master/src/test/ui/rfc-2008-non-exhaustive/struct.rs)\n* [Structs (Same Crate)](https://github.com/rust-lang/rust/blob/master/src/test/ui/rfc-2008-non-exhaustive/structs_same_crate.rs)\n* [Variants (Extern Crate)](https://github.com/rust-lang/rust/blob/master/src/test/ui/rfc-2008-non-exhaustive/variant.rs)\n* [Variants (Same Crate)](https://github.com/rust-lang/rust/blob/master/src/test/ui/rfc-2008-non-exhaustive/variants_same_crate.rs)\n* [Invalid Attribute Locations](https://github.com/rust-lang/rust/blob/master/src/test/ui/rfc-2008-non-exhaustive/invalid-attribute.rs)\n* [Uninhabited Errors (Extern Crate, Patterns)](https://github.com/rust-lang/rust/blob/master/src/test/ui/rfc-2008-non-exhaustive/uninhabited/patterns.rs)\n* [Uninhabited Errors (Same Crate, Patterns)](https://github.com/rust-lang/rust/blob/master/src/test/ui/rfc-2008-non-exhaustive/uninhabited/patterns_same_crate.rs)\n\n## Motivation\nSee [RFC 2008](https://github.com/rust-lang/rfcs/blob/master/text/2008-non-exhaustive.md#motivation).\n\n## History\n* Was originally proposed in RFC [rust-lang/rfcs#2008](https://github.com/rust-lang/rfcs/pull/2008).\n* Implemented for enums/structs in #45394 by @davidtwco (reviewed by @nikomatsakis, @petrochenkov, @oli-obk, @arielb1).\n  Merged on Nov 4th 2017.\n* Attribute prohibited on unions, other incorrect locations in #49345 by @davidtwco (reviewed by @nikomatsakis)\n  Merged on Apr 5th 2018.\n* Support in rustdoc in #51854 by @davidtwco (reviewed by @QuietMisdreavus, @clarfon, @frewsxcv)\n  Merged on Jul 19th 2018.\n* Improved in #53721 by @arielb1 (reviewed by @nikomatsakis, @eddyb)\n  Merged on Sep 6th 2018.\n  Fixed #53549.\n* Implemented for enum variants in #59376 by @davidtwco (reviewed by @petrochenkov, @QuietMisdreavus, @GuillaumeGomez)\n  Merged on March 30th 2019.\n* Fixed and added tests for uninhabitedness in #60529 by @davidtwco (reviewed by @petrochenkov, @Centril)\n  Merged on May 10th 2019.\n* Update reference for `#[non_exhaustive]` in rust-lang-nursery/reference#609 by @davidtwco\n  Submitted on May 12th 2019. Not yet merged!\n* Update book for `#[non_exhaustive]` in rust-lang/book#1955 by @davidtwco\n  Submitted on May 12th 2019. Not yet merged!\n"
+    },
+    {
+      "id": 533356871,
+      "author": "rfcbot",
+      "created_at": "2019-09-20T00:28:39Z",
+      "updated_at": "2019-09-24T14:46:28Z",
+      "body": "Team member @scottmcm has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Centril\n* [ ] @cramertj\n* [ ] @eddyb\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 534593332,
+      "author": "rfcbot",
+      "created_at": "2019-09-24T14:46:36Z",
+      "updated_at": "2019-09-24T14:46:36Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/44109#issuecomment-533356871). :bell:"
+    },
+    {
+      "id": 538430891,
+      "author": "rfcbot",
+      "created_at": "2019-10-04T14:53:09Z",
+      "updated_at": "2019-10-04T14:53:09Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/44109#issuecomment-533356871), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

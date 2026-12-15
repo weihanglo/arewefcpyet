@@ -1,0 +1,58 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 139751,
+  "title": "Implement pin-project in pattern matching for `&pin mut|const T`",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "frank-king",
+  "created_at": "2025-04-13T15:00:47Z",
+  "closed_at": "2025-11-01T20:09:15Z",
+  "labels": [
+    "A-attributes",
+    "I-lang-radar",
+    "P-lang-drag-1",
+    "S-waiting-on-bors",
+    "T-clippy",
+    "T-lang",
+    "T-rustfmt",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 3445050779,
+      "author": "traviscross",
+      "created_at": "2025-10-24T21:59:19Z",
+      "updated_at": "2025-10-25T03:59:03Z",
+      "body": "Lang: We own the attribute namespace.  Even when using an attribute for a nightly-only feature, as this is, it has stable effect as it creates ambiguity with any user-defined attributes of the same name.\n\nHere, to minimize breakage and to align with the placeholder we've been using, we're using the attribute `#[pin_v2]`.  This is applied to types to opt those types into the new pinning contract.\n\nWhat I'm proposing for FCP is that we accept the breakage from using this attribute in nightly.  This FCP does not represent any binding choice about the final name that we'll use for this feature if and when we decide to stabilize it.\n\n(I'm not expecting actual ecosystem breakage with this name, but I'll run it through crater in a moment to be sure.)\n\nI propose to waive our 10 day final comment period in this case after getting at least 4 lang checkboxes due to this mostly being a two-way door and the desire to move this along a bit.\n\n@rfcbot fcp merge\n"
+    },
+    {
+      "id": 3445050862,
+      "author": "rust-rfcbot",
+      "created_at": "2025-10-24T21:59:21Z",
+      "updated_at": "2025-10-29T15:08:41Z",
+      "body": "Team member @traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3462109688,
+      "author": "nikomatsakis",
+      "created_at": "2025-10-29T15:07:55Z",
+      "updated_at": "2025-10-29T15:07:55Z",
+      "body": "@rfcbot reviewed\n\nThis looks good -- but I noted in the lang-team meeting that I want to understand the overall design plan here. I was hoping we could avoid needing an attribute of this kind, though I'm open to persuasion that it is in fact the best approach."
+    },
+    {
+      "id": 3462110678,
+      "author": "rust-rfcbot",
+      "created_at": "2025-10-29T15:08:04Z",
+      "updated_at": "2025-10-29T15:08:04Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/139751#issuecomment-3445050862). :bell:"
+    },
+    {
+      "id": 3462119890,
+      "author": "joshtriplett",
+      "created_at": "2025-10-29T15:09:33Z",
+      "updated_at": "2025-10-29T15:10:01Z",
+      "body": "@rfcbot reviewed\n\nHappy to see this tried as an experiment, and have the results as input for subsequent review of the design."
+    }
+  ]
+}

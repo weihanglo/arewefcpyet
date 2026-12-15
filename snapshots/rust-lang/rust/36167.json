@@ -1,0 +1,68 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 36167,
+  "title": "Tracking issue for \"sysv64\" calling convention",
+  "kind": "issue",
+  "state": "closed",
+  "author": "CensoredUsername",
+  "created_at": "2016-08-31T13:50:37Z",
+  "closed_at": "2017-12-07T04:46:15Z",
+  "labels": [
+    "B-unstable",
+    "C-tracking-issue",
+    "T-compiler",
+    "T-lang",
+    "final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 338038131,
+      "author": "nikomatsakis",
+      "created_at": "2017-10-19T21:06:34Z",
+      "updated_at": "2017-10-19T21:06:34Z",
+      "body": "@rfcbot fcp merge\n\nI propose to stabilize the `sysv64` calling convention. @CensoredUsername did an [excellent job writing up the situation here](https://github.com/rust-lang/rust/issues/36167#issuecomment-335928814). I think my summary is that this is basically analogous to various other ABIs that we offer on stable Rust and which can be used in a cross-platform fashion. \n\nI'm adding T-compiler on the FCP because I want to get the feedback of any T-compiler folk as to potential problems I am overlooking or other surprises.\n\nAddendum:\n\nCurrently stable ABIs include:\n\n```\n            Abi::Cdecl |\n            Abi::Stdcall |\n            Abi::Fastcall |\n            Abi::Aapcs |\n            Abi::Win64 |\n            Abi::Rust |\n            Abi::C |\n            Abi::System => {}\n```"
+    },
+    {
+      "id": 338047432,
+      "author": "rfcbot",
+      "created_at": "2017-10-19T21:47:22Z",
+      "updated_at": "2017-11-23T12:11:36Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @Aatch\n* [x] @arielb1\n* [x] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [x] @estebank\n* [x] @jseyfried\n* [x] @michaelwoerister\n* [x] @nikomatsakis\n* [x] @nrc\n* [x] @petrochenkov\n* [x] @pnkfelix\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/dikaiosune/rfcbot-rs/blob/master/RFCBOT.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 342312274,
+      "author": "cramertj",
+      "created_at": "2017-11-06T22:40:16Z",
+      "updated_at": "2017-11-06T22:40:16Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 346547188,
+      "author": "pnkfelix",
+      "created_at": "2017-11-23T07:35:08Z",
+      "updated_at": "2017-11-23T07:35:08Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 346604149,
+      "author": "rfcbot",
+      "created_at": "2017-11-23T12:20:13Z",
+      "updated_at": "2017-11-23T12:20:13Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/36167#issuecomment-338047432). :bell:"
+    },
+    {
+      "id": 346604159,
+      "author": "rfcbot",
+      "created_at": "2017-11-23T12:20:14Z",
+      "updated_at": "2017-11-23T12:20:14Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/36167#issuecomment-338047432). :bell:"
+    },
+    {
+      "id": 348763461,
+      "author": "rfcbot",
+      "created_at": "2017-12-03T12:44:12Z",
+      "updated_at": "2017-12-03T12:44:12Z",
+      "body": "The final comment period is now complete."
+    }
+  ]
+}

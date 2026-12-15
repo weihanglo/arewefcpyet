@@ -1,0 +1,51 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 72712,
+  "title": "add TryFrom for NonZeroInteger types",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "valarauca",
+  "created_at": "2020-05-28T22:50:03Z",
+  "closed_at": "2020-06-03T20:28:33Z",
+  "labels": [
+    "S-waiting-on-review",
+    "T-libs-api"
+  ],
+  "comments": [
+    {
+      "id": 635669321,
+      "author": "sfackler",
+      "created_at": "2020-05-28T23:27:12Z",
+      "updated_at": "2020-05-28T23:27:12Z",
+      "body": "@rfcbot fcp merge\n\nThis adds TryFrom impls to convert any integer type to any nonzero integer type."
+    },
+    {
+      "id": 635669331,
+      "author": "rfcbot",
+      "created_at": "2020-05-28T23:27:12Z",
+      "updated_at": "2020-05-29T00:01:57Z",
+      "body": "Team member @sfackler has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Amanieu\n* [x] @SimonSapin\n* [ ] @dtolnay\n* [x] @sfackler\n* [x] @withoutboats\n\nConcerns:\n\n* too much or too little (https://github.com/rust-lang/rust/pull/72712#issuecomment-635679651)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 635675561,
+      "author": "rfcbot",
+      "created_at": "2020-05-28T23:47:38Z",
+      "updated_at": "2020-05-28T23:47:38Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/72712#issuecomment-635669331). :bell:"
+    },
+    {
+      "id": 635679120,
+      "author": "SimonSapin",
+      "created_at": "2020-05-29T00:00:02Z",
+      "updated_at": "2020-05-29T00:00:45Z",
+      "body": "@rfcbot concern too much or too little\n\nThis PR is conflating two kinds of conversion:\n\n* Between integers of different bit width or signedness\n* From primitive to non-zero\n\nIt’s two different conversions chained, conceptually and even in the implementation. As far as I know there is no precedent so far for this. For example we have `u32: From<NonZeroU32> ` and `u64: From<u32>`, but not `u64: From<NonZeroU32>`.\n\nI think I’d prefer for this PR to stick to `TryFrom` impls that can simply call a `new` constructor, and let users chain conversions explicitly if they wish.\n\nOr, if uses cases (please explain them!) for chained conversion in a single `impl` are deemed useful enough, for consistency this PR should also add all combinations of conversions from non-zero to primitive integers. Note that some combinations should be `From` rather than (only) `TryFrom`."
+    },
+    {
+      "id": 635679651,
+      "author": "SimonSapin",
+      "created_at": "2020-05-29T00:01:53Z",
+      "updated_at": "2020-05-29T00:01:53Z",
+      "body": "@rfcbot concern too much or too little"
+    }
+  ]
+}

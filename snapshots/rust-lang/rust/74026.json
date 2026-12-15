@@ -1,0 +1,30 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 74026,
+  "title": "remove LengthAtMost32 on AsRef/Borrow impl for array",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "burrbull",
+  "created_at": "2020-07-04T10:56:42Z",
+  "closed_at": "2020-07-05T13:20:09Z",
+  "labels": [
+    "S-waiting-on-review",
+    "T-lang"
+  ],
+  "comments": [
+    {
+      "id": 653811175,
+      "author": "withoutboats",
+      "created_at": "2020-07-04T20:54:32Z",
+      "updated_at": "2020-07-04T20:54:32Z",
+      "body": "> When these bounds are removed, the resulting impl surface will not be expressible in current stable Rust. So we have to keep these bounds until const generics is stablized...\n\nWe don't. By removing these bounds, we would be committing that std will always be able to implement traits for all array types. Since that's always been a completely consensus goal for everyone involved in Rust, and we have no reason to believe we won't eventually stabilize const generics at least powerful enough to implement traits for array types, I think we should remove this bound and provide this functionality to people sooner, rather than later.\n\nThe decision to introduce this bound was always unnecessary conservatism.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 653811177,
+      "author": "rfcbot",
+      "created_at": "2020-07-04T20:54:33Z",
+      "updated_at": "2020-07-04T22:06:12Z",
+      "body": "Team member @withoutboats has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @cramertj\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [ ] @pnkfelix\n* [ ] @scottmcm\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    }
+  ]
+}

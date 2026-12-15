@@ -1,0 +1,91 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 3955,
+  "title": "Named `Fn` trait parameters",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "JonathanBrouwer",
+  "created_at": "2026-04-24T14:05:13Z",
+  "closed_at": "2026-07-08T20:49:56Z",
+  "labels": [
+    "A-syntax",
+    "I-lang-radar",
+    "S-waiting-on-review",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 4442799368,
+      "author": "joshtriplett",
+      "created_at": "2026-05-13T15:50:28Z",
+      "updated_at": "2026-05-13T15:50:28Z",
+      "body": "Seems reasonable! I've encountered more than a few complex signatures that would have been greatly clarified by having this documentation in the form of parameter names.\n\n@rfcbot merge lang"
+    },
+    {
+      "id": 4442799653,
+      "author": "rust-rfcbot",
+      "created_at": "2026-05-13T15:50:31Z",
+      "updated_at": "2026-06-07T15:05:16Z",
+      "body": "@joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [ ] @scottmcm\n* [ ] @tmandry\n* [ ] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 4733690533,
+      "author": "joshtriplett",
+      "created_at": "2026-06-17T17:58:10Z",
+      "updated_at": "2026-06-17T17:58:10Z",
+      "body": "Cancelling in order to more clearly start an FCP that has a clear ask for what we'd like changed:\n\n@rfcbot cancel"
+    },
+    {
+      "id": 4733690801,
+      "author": "rust-rfcbot",
+      "created_at": "2026-06-17T17:58:12Z",
+      "updated_at": "2026-06-17T17:58:12Z",
+      "body": "@joshtriplett proposal cancelled."
+    },
+    {
+      "id": 4733698656,
+      "author": "joshtriplett",
+      "created_at": "2026-06-17T17:59:06Z",
+      "updated_at": "2026-06-17T17:59:06Z",
+      "body": "We talked about this in today's @rust-lang/lang meeting. We'd like to add this, but we'd like to make sure it's consistent between function items, fn pointers, and `Fn` traits. We'd like all three to accept the same things *syntactically* (e.g. attributes), but *semanticaly*, `Fn` traits should reject the same things that `fn` pointers reject (e.g. patterns).\n\n@rfcbot merge"
+    },
+    {
+      "id": 4733699400,
+      "author": "rust-rfcbot",
+      "created_at": "2026-06-17T17:59:12Z",
+      "updated_at": "2026-06-17T18:26:17Z",
+      "body": "@joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [ ] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 4733708051,
+      "author": "traviscross",
+      "created_at": "2026-06-17T18:00:00Z",
+      "updated_at": "2026-06-17T18:00:00Z",
+      "body": "Let's do it.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 4733929476,
+      "author": "tmandry",
+      "created_at": "2026-06-17T18:26:05Z",
+      "updated_at": "2026-06-17T18:26:05Z",
+      "body": "Thank you @JonathanBrouwer for the RFC!\n\nBesides the consistency argument for the changes described in https://github.com/rust-lang/rfcs/pull/3955#issuecomment-4733698656, there's an argument for why we should parse it now: Otherwise we would have to do an edition migration to make the parsing of Fn bounds consistent with the parsing of function pointers. I think accepting some implementation complexity upfront is worth it to avoid an edition migration (and the resulting implementation complexity) later.\n\nIn the case of attributes, we can stabilize without support for them, but I'd like us to RFC the complete picture. The parsing argument applies here too: Any attributes _that would be passed to macros_ should parse in this position, even if at the initial stabilization we reject them post-expansion.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 4733931397,
+      "author": "rust-rfcbot",
+      "created_at": "2026-06-17T18:26:19Z",
+      "updated_at": "2026-06-17T18:26:19Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3955#issuecomment-4733699400). :bell:"
+    },
+    {
+      "id": 4820119683,
+      "author": "rust-rfcbot",
+      "created_at": "2026-06-27T18:30:14Z",
+      "updated_at": "2026-06-27T18:30:14Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3955#issuecomment-4733699400), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

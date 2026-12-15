@@ -1,0 +1,48 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 12115,
+  "title": "Tracking Issue for `[lints]` table RFC 3389",
+  "kind": "issue",
+  "state": "closed",
+  "author": "ehuss",
+  "created_at": "2023-05-09T15:14:02Z",
+  "closed_at": "2023-09-09T02:41:35Z",
+  "labels": [
+    "A-lints-table",
+    "C-tracking-issue",
+    "S-waiting-on-feedback",
+    "T-cargo",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1666164071,
+      "author": "epage",
+      "created_at": "2023-08-04T20:46:16Z",
+      "updated_at": "2023-08-04T20:50:51Z",
+      "body": "@rfcbot fcp merge\n\nWe've done a round of community testing and processed the feedback (tracking issue is updated).   We even have our own prototype for using this (#12178). The only things really left on this are [schema and precedence schemes](https://github.com/rust-lang/rfcs/blob/master/text/3389-manifest-lint.md#lint-precedence) which I felt like we were mostly settled on before so I figure a `merge` wouldn't be too controversial.  Looking at other schemas that I'm open to, they look like we could transition to them in the future if we find this isn't working. So this is a somewhat reversible decision, minus the options that aren't compatible and the restrictions of momentum.\n\nYou can find an example of this schema in #12178:\n```toml\n[workspace.lints.clippy]\nall = { level = \"allow\", priority = -1 }\ndisallowed_methods = \"warn\"\n```\nAs a reminder, we can take steps in the future [to improve precedence](https://github.com/rust-lang/rfcs/blob/master/text/3389-manifest-lint.md#help-the-user-with-priority)\n\n---\nSide note: of the other schemas, the one I'm most open to is:\n```toml\n[package]\nlints = [\n    { allow = \"clippy::all\" },\n    { warn = \"clippy::disallowed_methods\" },\n]\n```\n- Nice symmetry with RUSTFLAGS\n- General simplicity\n- Denser listing of lints without overhead of table-per-tool\n- Leaves the door nicely open for this to be in target tables\n- Downside being that if we add too much more to those inline tables, they'd become unwieldy because TOML doesn't yet support multi-line inline tables (currently slated for the 1.1 version of the spec)\n- Other downside being that it bloats the `package` table which I'd prefer to be more dependent-friendly, leaving implementation details to the end of the file (but we need some parent table)\n\n(technically, its slightly tweaked from one of the documented proposals but close enough)"
+    },
+    {
+      "id": 1666164088,
+      "author": "rfcbot",
+      "created_at": "2023-08-04T20:46:18Z",
+      "updated_at": "2023-08-29T14:36:05Z",
+      "body": "Team member @epage has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Eh2406\n* [x] @Muscraft\n* [x] @arlosi\n* [ ] @ehuss\n* [x] @epage\n* [ ] @joshtriplett\n* [x] @weihanglo\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1697573201,
+      "author": "rfcbot",
+      "created_at": "2023-08-29T14:36:34Z",
+      "updated_at": "2023-08-29T14:36:34Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/cargo/issues/12115#issuecomment-1666164088). :bell:"
+    },
+    {
+      "id": 1711783489,
+      "author": "rfcbot",
+      "created_at": "2023-09-08T14:41:32Z",
+      "updated_at": "2023-09-08T14:41:32Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/cargo/issues/12115#issuecomment-1666164088), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

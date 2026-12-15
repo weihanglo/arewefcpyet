@@ -1,0 +1,37 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 9768,
+  "title": "Allow cargo aliases to shadow existing commands with flags",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "nipunn1313",
+  "created_at": "2021-08-06T19:15:44Z",
+  "closed_at": "2021-08-17T19:47:41Z",
+  "labels": [
+    "S-waiting-on-review",
+    "T-cargo"
+  ],
+  "comments": [
+    {
+      "id": 895451516,
+      "author": "alexcrichton",
+      "created_at": "2021-08-09T18:41:06Z",
+      "updated_at": "2021-08-09T18:41:06Z",
+      "body": "Thanks! This affects the public API of cargo so I'm gonna ask for sign-off from others as well:\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 895451526,
+      "author": "rfcbot",
+      "created_at": "2021-08-09T18:41:07Z",
+      "updated_at": "2021-08-10T22:14:14Z",
+      "body": "Team member @alexcrichton has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Eh2406\n* [x] @alexcrichton\n* [ ] @ehuss\n* [ ] @joshtriplett\n\nConcerns:\n\n* breaking-automated-usage (https://github.com/rust-lang/cargo/pull/9768#issuecomment-896347650)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 896347650,
+      "author": "joshtriplett",
+      "created_at": "2021-08-10T22:14:12Z",
+      "updated_at": "2021-08-10T22:14:12Z",
+      "body": "@rfcbot concern breaking-automated-usage"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 154210,
+  "title": "fix: fix the capture behavior of `if let` in closures",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "Embers-of-the-Fire",
+  "created_at": "2026-03-22T12:12:15Z",
+  "closed_at": "2026-08-19T05:53:44Z",
+  "labels": [
+    "I-lang-radar",
+    "S-waiting-on-bors",
+    "T-compiler",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "relnotes",
+    "to-announce",
+    "waived-reference-pr"
+  ],
+  "comments": [
+    {
+      "id": 4390472122,
+      "author": "traviscross",
+      "created_at": "2026-05-06T17:29:18Z",
+      "updated_at": "2026-05-06T17:29:47Z",
+      "body": "This seems to be a correct consistency fix to me.  Based on @Nadrieril's report that all the crater regressions he's looked at seem unrelated (thanks for having a look), I propose we do this.\n\n@rfcbot fcp merge lang"
+    },
+    {
+      "id": 4390473714,
+      "author": "rust-rfcbot",
+      "created_at": "2026-05-06T17:29:33Z",
+      "updated_at": "2026-05-06T17:32:28Z",
+      "body": "Team member @traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [ ] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 4390486485,
+      "author": "tmandry",
+      "created_at": "2026-05-06T17:31:32Z",
+      "updated_at": "2026-05-06T17:31:32Z",
+      "body": "The potential drop order change is a concern, but since we managed to do it in #138961 with match I think `if let` should be fine.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 4390489980,
+      "author": "joshtriplett",
+      "created_at": "2026-05-06T17:32:06Z",
+      "updated_at": "2026-05-06T17:32:06Z",
+      "body": "Going to go ahead and check a box on the assumption that https://github.com/rust-lang/rust/pull/154210#issuecomment-4390481450 is already covered; if there's any issue on that front, please do raise a concern.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 4390496272,
+      "author": "rust-rfcbot",
+      "created_at": "2026-05-06T17:33:05Z",
+      "updated_at": "2026-05-06T17:33:05Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/154210#issuecomment-4390473714). :bell:"
+    },
+    {
+      "id": 4467625980,
+      "author": "rust-rfcbot",
+      "created_at": "2026-05-16T17:33:53Z",
+      "updated_at": "2026-05-16T17:33:53Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/154210#issuecomment-4390473714), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

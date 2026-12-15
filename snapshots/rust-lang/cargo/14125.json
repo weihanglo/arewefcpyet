@@ -1,0 +1,58 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 14125,
+  "title": "Redefine `CARGO_TARGET_DIR` to be only an artifacts directory",
+  "kind": "issue",
+  "state": "closed",
+  "author": "kornelski",
+  "created_at": "2024-06-21T23:14:33Z",
+  "closed_at": "2025-08-15T02:59:28Z",
+  "labels": [
+    "A-caching",
+    "C-feature-request",
+    "C-tracking-issue",
+    "S-needs-mentor",
+    "T-cargo",
+    "Z-out-dir",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 3029073591,
+      "author": "epage",
+      "created_at": "2025-07-02T19:25:00Z",
+      "updated_at": "2025-07-02T19:25:00Z",
+      "body": "I propose that we stabilize [`build-dir` config and its template variables](https://doc.rust-lang.org/nightly/cargo/reference/unstable.html#build-dir).  artifact-dir is being tracked in #6790.  Phasing out `target-dir` is blocked on both of these efforts.  Changing the default for `build-dir` from `target-dir` to something else is left for a future exercise.\n\n`build-dir` controls where intermediate build artifacts live.  By stabilizing this we are more explicitly than [our docs](https://doc.rust-lang.org/cargo/reference/build-cache.html) locking down what is an intermediate or final build artifact.  The tricky part to this that this can also be about intent, e.g. building docs to verify them and not to look at them.\n\nFor more details, see\n- [docs](https://doc.rust-lang.org/nightly/cargo/reference/unstable.html#build-dir)\n- [testsuite/build_dir.rs](https://github.com/rust-lang/cargo/blob/master/tests/testsuite/build_dir.rs)\n\n\nThis allows users to move intermediate build artifacts into a location separate from final artifacts.  Use cases include\n- Moving build artifacts to a location with faster IO\n- Making it easier to periodically find and delete all of the large build caches (see also #13136)\n- Avoid being picked up by filesystem snapshotting\n- Be clearer about our compatibility guarantees, especially in a lead up to #15010\n\nOf particular note:\n- A concern was raised that we exposed a variable for `{cargo-cache-home}` (https://github.com/rust-lang/cargo/issues/14125#issuecomment-2826700293) because we could put new content there and stomp on users content.  I lean towards accepting that risk\n  - We could have an opinionated fully specified path that includes the workspace-path-hash, etc but I think users will want some more flexibility than that and its more opaque which can be de-empowering for users / not acting as documentation / a starting off point for users to provide their own\n  - We could have a `{cargo-build-home}` which maps to `CARGO_CACHE_HOME/build` that is reserved for users.  However, if/when we change the default, we won't be able to express it in terms of `cargo-build-home` and would either need to add `cargo-cache-home` or have an opinionated, fully specified path, see above.\n- Test libraries have done hacks to lookup `bin`s at runtime, rather than using `CARGO_BIN_EXE_<name>` (e.g. `cargo-test-support` before #15692).  Like with #15692, I suspect in a lot of cases we can transition away from these.  For anything remaining, it would be good to get that feedback from users before making the variables available at runtime (see also [#t-cargo > cargo_bin_exe and tests @ 💬](https://rust-lang.zulipchat.com/#narrow/channel/246057-t-cargo/topic/cargo_bin_exe.20and.20tests/near/513638220)) \n- We did a call for testing but I'm most worried about users posting in #9661 for which we didn't get much of a response.  As this is still opt-in for now, we can work with the ecosystem through issues over time\n- For users seeing the name, `build` can refer to builds, `cargo build`, or `package.build` and depending on what contexts get created, this could end up being confusing (see next item).\n  - However, this still seems like the best name of the bunch we had considered.\n- `CARGO_TARGET_TMPDIR` will point to within `build-dir`.\n  - We could transition users to an alternative name but I figure this could be deferred for now.  We'd have to figure out naming, e.g. `CARGO_BUILD_TMPDIR` seems a natural parallel but (1) that could be confused for a scratchpad directory for build scripts that was requested at one point and (2) this lives in `build-dir` but is for use in tests.\n- The `build-dir` template errors out on unknown variables or unmatched pairs\n- When determining the workspace-path-hash, we resolve symlinks though the details of the hash are not guaranteed and can be changed\n\nWe've tried to be proactive in our communication of this feature, including\n- holmgr/cargo-sweep#140\n- matthiaskrgr/cargo-cache#143\n- taiki-e/cargo-llvm-cov#432\n- xd009642/tarpaulin#1721\n- rust-lang/rust-analyzer#20150\n\nOn stabilization, we'll need to\n- Create an issue for changing the default `build-dir`\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 3029073904,
+      "author": "rfcbot",
+      "created_at": "2025-07-02T19:25:09Z",
+      "updated_at": "2025-07-17T19:48:45Z",
+      "body": "Team member @epage has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @0xPoe\n* [x] @Eh2406\n* [x] @Muscraft\n* [x] @arlosi\n* [ ] @ehuss\n* [x] @epage\n* [x] @joshtriplett\n* [x] @weihanglo\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3085279369,
+      "author": "weihanglo",
+      "created_at": "2025-07-17T19:48:42Z",
+      "updated_at": "2025-07-17T19:48:42Z",
+      "body": "That is fair. I'll check my box.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 3085279556,
+      "author": "rfcbot",
+      "created_at": "2025-07-17T19:48:47Z",
+      "updated_at": "2025-07-17T19:48:47Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/cargo/issues/14125#issuecomment-3029073904). :bell:"
+    },
+    {
+      "id": 3124689841,
+      "author": "rfcbot",
+      "created_at": "2025-07-27T19:49:37Z",
+      "updated_at": "2025-07-27T19:49:37Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/cargo/issues/14125#issuecomment-3029073904), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

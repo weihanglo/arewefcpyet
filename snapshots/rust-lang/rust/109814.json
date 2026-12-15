@@ -1,0 +1,62 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 109814,
+  "title": "Stabilize String::leak",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "est31",
+  "created_at": "2023-03-31T11:47:27Z",
+  "closed_at": "2023-06-14T20:20:44Z",
+  "labels": [
+    "A-str",
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "needs-fcp"
+  ],
+  "comments": [
+    {
+      "id": 1528815883,
+      "author": "dtolnay",
+      "created_at": "2023-04-29T15:44:38Z",
+      "updated_at": "2023-04-29T15:44:38Z",
+      "body": "@rust-lang/libs-api:\n@rfcbot fcp merge\n\nStabilization report: https://github.com/rust-lang/rust/pull/109814#issuecomment-1491814168"
+    },
+    {
+      "id": 1528815887,
+      "author": "rfcbot",
+      "created_at": "2023-04-29T15:44:40Z",
+      "updated_at": "2023-06-04T12:20:55Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [ ] @m-ou-se\n\nConcerns:\n\n* ~~unbounded lifetime~~ resolved by https://github.com/rust-lang/rust/pull/109814#issuecomment-1565382715\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1550250163,
+      "author": "Amanieu",
+      "created_at": "2023-05-16T19:34:49Z",
+      "updated_at": "2023-05-16T19:34:49Z",
+      "body": "Yes, this should return an unbounded lifetime instead of `&'static mut`. Later when allocator support is added the lifetime can be bound to the lifetime of the allocator.\n\n@rfcbot concern unbounded lifetime"
+    },
+    {
+      "id": 1565382715,
+      "author": "Amanieu",
+      "created_at": "2023-05-27T12:13:26Z",
+      "updated_at": "2023-05-27T12:13:26Z",
+      "body": "@rfcbot resolve unbounded lifetime"
+    },
+    {
+      "id": 1575551756,
+      "author": "rfcbot",
+      "created_at": "2023-06-04T12:31:27Z",
+      "updated_at": "2023-06-04T12:31:27Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/109814#issuecomment-1528815887). :bell:"
+    },
+    {
+      "id": 1591107715,
+      "author": "rfcbot",
+      "created_at": "2023-06-14T12:34:33Z",
+      "updated_at": "2023-06-14T12:34:33Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/109814#issuecomment-1528815887), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

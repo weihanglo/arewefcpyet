@@ -1,0 +1,42 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 78864,
+  "title": "Use true previous lint level when detecting overriden forbids",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "Mark-Simulacrum",
+  "created_at": "2020-11-08T01:14:51Z",
+  "closed_at": "2020-12-02T04:12:47Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "needs-fcp",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 729272010,
+      "author": "nikomatsakis",
+      "created_at": "2020-11-17T23:17:34Z",
+      "updated_at": "2020-11-19T14:01:03Z",
+      "body": "@rfcbot fcp merge\n\nI am proposed to **merge** this PR. It adopts the following semantics:\n\n* It is an error to lower the lint level from **forbid** to any other level.\n* However, if cap-lints is set to something less than forbid, then the lint will never become forbid level, so no error is reported.\n\nIn terms of delta from **nightly**, the second point is newly introduced, so the net effect of the PR is to remove errors in the case where you are compiling code from crates.io.\n\nIn terms of delta from older versions, there were some cases, specifically where forbid and allow attributes were combined in the same scope, where the code was accepted. Those cases became errors in #77534 and they remain so under this PR (unless cap-lints is being used). This triggered however some regressions for extant code under crates.io, which motivates this PR.\n\n"
+    },
+    {
+      "id": 729272015,
+      "author": "rfcbot",
+      "created_at": "2020-11-17T23:17:35Z",
+      "updated_at": "2020-12-01T18:23:28Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @cramertj\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 736734557,
+      "author": "rfcbot",
+      "created_at": "2020-12-01T18:24:35Z",
+      "updated_at": "2020-12-01T18:24:35Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/78864#issuecomment-729272015). :bell:"
+    }
+  ]
+}

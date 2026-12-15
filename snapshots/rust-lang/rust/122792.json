@@ -1,0 +1,58 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 122792,
+  "title": "Stabilize `min_exhaustive_patterns`",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "Nadrieril",
+  "created_at": "2024-03-20T20:09:34Z",
+  "closed_at": "2024-08-10T15:12:34Z",
+  "labels": [
+    "F-exhaustive_patterns",
+    "F-min_exhaustive_patterns",
+    "S-waiting-on-bors",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "perf-regression",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 2023132132,
+      "author": "scottmcm",
+      "created_at": "2024-03-27T15:58:35Z",
+      "updated_at": "2024-03-27T18:01:59Z",
+      "body": "I think we should indeed stabilize this in the straight-forward `min` way:\n\n- When used by value,\n  - Empty enums without `non_exhaustive`\n    - Including `!`, though that's *de jure* unstable so arguably isn't stabilized by this\n  - Structs without `non_exhaustive` but with a visible empty field\n\nA future `min2_exhaustive_patterns` feature could add more handling for more cases, like the `non_exhaustive`-struct-with-`!` mentioned in https://github.com/rust-lang/rust/pull/122792#issuecomment-2011974962 , but I don't think we should wait on that to stabilize the core part of this.\n\n@rfcbot fcp merge "
+    },
+    {
+      "id": 2023132202,
+      "author": "rfcbot",
+      "created_at": "2024-03-27T15:58:37Z",
+      "updated_at": "2024-05-02T18:27:44Z",
+      "body": "Team member @scottmcm has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @pnkfelix\n* [x] @scottmcm\n* [ ] @tmandry\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2091230286,
+      "author": "nikomatsakis",
+      "created_at": "2024-05-02T18:27:40Z",
+      "updated_at": "2024-05-02T18:27:40Z",
+      "body": "@rfcbot reviewed\n\nI'm very excited for this.\n\n@Nadrieril I'd like to confirm two things...\n\n1. I presume there is a test for matching on `pub struct Foo { x: ! }` (where the field `x` is private at the point of match) and showing that it is not considered uninhabited?\n2. You wrote that \"structs with a visible uninhabited field\" are considered uninhabited *unless* they are marked with `#[non_exhaustive]` -- what does non-exhaustive have to do with this? In particular, I think of \"non-exhaustive\" as meaning \"may add more fields\" in the future, but even if that happens, there would still be an uninhabited field, so the struct is still not instantiable -- what am I missing?"
+    },
+    {
+      "id": 2091230471,
+      "author": "rfcbot",
+      "created_at": "2024-05-02T18:27:46Z",
+      "updated_at": "2024-05-02T18:27:46Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/122792#issuecomment-2023132202). :bell:"
+    },
+    {
+      "id": 2106338444,
+      "author": "rfcbot",
+      "created_at": "2024-05-12T18:32:48Z",
+      "updated_at": "2024-05-12T18:32:48Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/122792#issuecomment-2023132202), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

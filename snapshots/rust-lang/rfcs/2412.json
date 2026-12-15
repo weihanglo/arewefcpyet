@@ -1,0 +1,61 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 2412,
+  "title": "The optimize attribute",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "nagisa",
+  "created_at": "2018-04-21T13:26:31Z",
+  "closed_at": "2018-10-07T02:55:26Z",
+  "labels": [
+    "A-attributes",
+    "A-optimization",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 391867342,
+      "author": "nikomatsakis",
+      "created_at": "2018-05-24T21:21:52Z",
+      "updated_at": "2018-05-24T21:21:52Z",
+      "body": "@rfcbot fcp merge\n\nIt seems like conversation here has reached a fixed point. I personally think exposing these sorts of knobs is a good idea — naturally they should come with no firm promises. I'd like to hear from some members of the Embedded Domain WG (cc @japaric) but I'm going to assume they are in favor. =)"
+    },
+    {
+      "id": 391867346,
+      "author": "rfcbot",
+      "created_at": "2018-05-24T21:21:53Z",
+      "updated_at": "2018-09-24T16:10:07Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @nrc\n* [ ] @pnkfelix\n* [x] @scottmcm\n* [ ] @withoutboats\n\nConcerns:\n\n* ~~optimize-speed~~ resolved by https://github.com/rust-lang/rfcs/issues/2412#issuecomment-404933042\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 397427564,
+      "author": "joshtriplett",
+      "created_at": "2018-06-14T20:27:24Z",
+      "updated_at": "2018-06-14T20:33:31Z",
+      "body": "I've been thinking about this RFC for a while, ever since it was proposed for FCP, and debating whether to check the box for it. After careful discussion:\n\n@rfcbot concern optimize-speed\n\nMost programs needing functionality like this will want global size optimization and selective `optimize(speed)`. It seems exceedingly unlikely that a program will want to globally optimize for performance and selectively optimize a few specific functions for size. (I can imagine very unusual scenarios that might want to use that, but it seems like the far less common case.)\n\nI acknowledge the point that `optimize(speed)` might make global optimizations harder. However, it would still allow function-local optimizations, and some limited degree of global optimizations. Making `optimize(speed)` more useful would be the domain of the compiler, and I can imagine people making future improvements or feature requests along the lines of \"I used `optimize(speed)` on this function and I expected the compiler to make this optimization but it didn't\". Those are implementation details, not blockers for the *concept* of `optimize(speed)`.\n\nBased on that, I'd like to propose revising the RFC to define both `optimize(speed)` and `optimize(size)`."
+    },
+    {
+      "id": 404933042,
+      "author": "joshtriplett",
+      "created_at": "2018-07-13T19:37:53Z",
+      "updated_at": "2018-07-13T19:37:53Z",
+      "body": "@rfcbot resolved optimize-speed\n\nThank you!"
+    },
+    {
+      "id": 424031941,
+      "author": "rfcbot",
+      "created_at": "2018-09-24T16:10:37Z",
+      "updated_at": "2018-09-24T16:10:37Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2412#issuecomment-391867346). :bell:"
+    },
+    {
+      "id": 427079195,
+      "author": "rfcbot",
+      "created_at": "2018-10-04T16:14:32Z",
+      "updated_at": "2018-10-04T16:14:32Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2412#issuecomment-391867346), is now **complete**."
+    }
+  ]
+}

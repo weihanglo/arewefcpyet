@@ -1,0 +1,48 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 35729,
+  "title": "Tracking issue for the `SliceIndex` trait",
+  "kind": "issue",
+  "state": "closed",
+  "author": "alexcrichton",
+  "created_at": "2016-08-16T21:17:33Z",
+  "closed_at": "2018-06-03T00:31:23Z",
+  "labels": [
+    "B-RFC-implemented",
+    "B-unstable",
+    "C-tracking-issue",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 377784884,
+      "author": "SimonSapin",
+      "created_at": "2018-04-01T12:53:28Z",
+      "updated_at": "2018-04-01T12:53:28Z",
+      "body": "The libs team discussed this and consensus was to **stabilize** as little as possible to enable the use case of generic code forwarding call to e.g. `[T]::get` while itself accepting the same parameter types. Namely:\n\n* Stabilize the `SliceIndex` trait and its `Output` associated type, so that they can be named in other APIs.\n* Keep all the method unstable, so that they can still be modified or removed. Mark them permanently unstable: not tracked by any tracking issue and (?) hidden from docs.\n* Make use of the sealed trait pattern to prevent impls outside of the standard library: change `pub trait SliceIndex {…}` to `pub trait SliceIndex: Sealed {…}`, where `Sealed` is some private trait.\n\n  A language change (unrelated to this trait) is being discussed to impls of traits for uninhabited types to omit the definitions of method that take `Self` in some form in its parameters, since any call to such a method would be unreachable anyway. If `SliceIndex` were not sealed, this might allow it to be implemented outside of the standard library despite methods being unstable. We recognize that this pattern is an abuse of a limitation in the current implementation of the “no private items in public APIs” language rule, if the language grows a mechanism to disallow impls of a trait outside of the crate defining that trait we should be able to switch `SliceIndex` to that.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 377784886,
+      "author": "rfcbot",
+      "created_at": "2018-04-01T12:53:29Z",
+      "updated_at": "2018-04-10T08:46:35Z",
+      "body": "Team member @SimonSapin has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @Kimundi\n* [x] @SimonSapin\n* [x] @alexcrichton\n* [x] @aturon\n* [x] @dtolnay\n* [ ] @sfackler\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 380027049,
+      "author": "rfcbot",
+      "created_at": "2018-04-10T09:00:26Z",
+      "updated_at": "2018-04-10T09:00:26Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/35729#issuecomment-377784886). :bell:"
+    },
+    {
+      "id": 383033452,
+      "author": "rfcbot",
+      "created_at": "2018-04-20T09:01:03Z",
+      "updated_at": "2018-04-20T09:01:03Z",
+      "body": "The final comment period is now complete."
+    }
+  ]
+}

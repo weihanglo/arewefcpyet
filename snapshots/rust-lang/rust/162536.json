@@ -1,0 +1,48 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 162536,
+  "title": "Implement Default for NumBuffer",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "tyilo",
+  "created_at": "2026-09-09T13:25:38Z",
+  "closed_at": "2026-09-28T07:16:53Z",
+  "labels": [
+    "A-fmt",
+    "S-waiting-on-bors",
+    "T-libs",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 5607563388,
+      "author": "Mark-Simulacrum",
+      "created_at": "2026-09-09T19:31:38Z",
+      "updated_at": "2026-09-09T19:31:38Z",
+      "body": "@rfcbot fcp merge libs\n\nGiven that there's an existing `const fn new`, I don't see anything wrong with adding a Default with the same bounds. I don't think we need an ACP (we'd just immediately need to FCP something anyway, given this is insta-stable)."
+    },
+    {
+      "id": 5607564034,
+      "author": "rust-rfcbot",
+      "created_at": "2026-09-09T19:31:41Z",
+      "updated_at": "2026-09-15T19:12:16Z",
+      "body": "@Mark-Simulacrum has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @cuviper\n* [x] @dtolnay\n* [x] @joshtriplett\n* [ ] @the8472\n* [x] @thomcc\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 5684895200,
+      "author": "rust-rfcbot",
+      "created_at": "2026-09-15T17:27:26Z",
+      "updated_at": "2026-09-15T17:27:26Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/162536#issuecomment-5607564034). :bell:"
+    },
+    {
+      "id": 5836658611,
+      "author": "rust-rfcbot",
+      "created_at": "2026-09-25T17:30:02Z",
+      "updated_at": "2026-09-25T17:30:02Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/162536#issuecomment-5607564034), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

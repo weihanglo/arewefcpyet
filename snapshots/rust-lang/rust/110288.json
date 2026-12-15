@@ -1,0 +1,80 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 110288,
+  "title": "stop adding dropck outlives requirements for `[T; 0]`",
+  "kind": "issue",
+  "state": "closed",
+  "author": "lcnr",
+  "created_at": "2023-04-13T15:02:26Z",
+  "closed_at": "2024-08-01T19:21:37Z",
+  "labels": [
+    "T-types",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1507136695,
+      "author": "lcnr",
+      "created_at": "2023-04-13T15:05:49Z",
+      "updated_at": "2023-04-13T15:05:49Z",
+      "body": "cc #103413 for more details about dropck\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 1507136763,
+      "author": "rfcbot",
+      "created_at": "2023-04-13T15:05:52Z",
+      "updated_at": "2023-08-19T23:13:42Z",
+      "body": "Team member @lcnr has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @aliemjay\n* [x] @compiler-errors\n* [x] @jackh726\n* [x] @lcnr\n* [ ] @nikomatsakis\n* [x] @oli-obk\n* [ ] @spastorino\n\nConcerns:\n\n* ~~rushed-fcp~~ resolved by https://github.com/rust-lang/rust/issues/110288#issuecomment-1684447869\n* ~~we could instead stop specialcasing `[T; 0]` in `needs_drop`~~ resolved by https://github.com/rust-lang/rust/issues/110288#issuecomment-1512895109\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1508445703,
+      "author": "lcnr",
+      "created_at": "2023-04-14T12:39:50Z",
+      "updated_at": "2023-04-14T12:39:50Z",
+      "body": "This happens after type inference, so we should only fail to evaluate for generic constants. In this case they are always considered to be potentially non-zero.\n\n> Seems surprising that behavior depends so heavily on whether the compiler can \"figure out\" the length.\n\nyes, I considered to propose changing the behavior for arrays to always require drop glue, even for `N == 0` because relying on the value of constants in this way is always a bit sketchy. The problem is that this is actually quite useful.\n\nI am a bit confused by why exactly this errors, but the following snippet would fail if we remove the special case for zero length arrays in `needs_drop`\n```rust\nconst fn zero_sized<T>() -> &'static [T; 0] {\n    &[]\n}\n```\n```rust\nerror[E0493]: destructor of `[T; 0]` cannot be evaluated at compile-time\n --> src/main.rs:2:6\n  |\n2 |     &[]\n  |      ^^ the destructor for this type cannot be evaluated in constant functions\n3 | }\n  | - value is dropped here\n```\nopened #110322 if you want to take a deeper look at this. Afaict we never actually drop `[T; 0]` here so this is the const check being too pessimistic (iirc using dataflow for that was too involved so we didn't end up stabilizing precise const drop).\n\n@rfcbot concern we could instead stop specialcasing `[T; 0]` in `needs_drop`"
+    },
+    {
+      "id": 1512895109,
+      "author": "lcnr",
+      "created_at": "2023-04-18T11:13:29Z",
+      "updated_at": "2023-04-18T11:13:29Z",
+      "body": "@rfcbot resolve we could instead stop specialcasing `[T; 0]` in `needs_drop`\n\ndoing so results in too many regressions, see https://github.com/rust-lang/rust/pull/110322"
+    },
+    {
+      "id": 1515346412,
+      "author": "RalfJung",
+      "created_at": "2023-04-19T20:36:18Z",
+      "updated_at": "2023-04-19T20:36:18Z",
+      "body": "> @rfcbot resolve we could instead stop specialcasing `[T; 0]` in `needs_drop`\n> \n> doing so results in too many regressions, see #110322\n\nI'm not convinced yet that we want to ditch that option. Clearly there's something going on that we don't understand -- if this still works\n```rust\nfn zero_sized<T>() -> &'static [T; 0] {\n    &[]\n}\n```\nthen this should also still work\n```rust\nconst fn zero_sized<T>() -> &'static [T; 0] {\n    &[]\n}\n```\nThis looks like an issue specific to promotion, not something related to dropck in general."
+    },
+    {
+      "id": 1517073039,
+      "author": "jackh726",
+      "created_at": "2023-04-20T23:56:19Z",
+      "updated_at": "2023-04-20T23:56:19Z",
+      "body": "@rfcbot concern rushed-fcp\n\nI personally don't feel comfortable making non-gated changes here right now. As I noted on zulip, I'm not really satisfied with the answer regarding const generics. And, it seems like there is still deeper discussion to be had (glancing at the above comments).\n\n@lcnr I would feel more comfortable canceling FCP here in favor of more discussion and gated experimentation. Ultimately, I might be swayed with a *very detailed* and well thought out writeup of the problems here and intended solution, though."
+    },
+    {
+      "id": 1684447869,
+      "author": "jackh726",
+      "created_at": "2023-08-18T21:22:05Z",
+      "updated_at": "2023-08-18T21:22:05Z",
+      "body": "@rfcbot resolve rushed-fcp\n\nWhile I'm not ready to check my box yet, this was obviously discussed, so resolving concern"
+    },
+    {
+      "id": 1685129888,
+      "author": "rfcbot",
+      "created_at": "2023-08-19T23:21:24Z",
+      "updated_at": "2023-08-19T23:21:24Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/110288#issuecomment-1507136763). :bell:"
+    },
+    {
+      "id": 1698272936,
+      "author": "rfcbot",
+      "created_at": "2023-08-29T23:29:25Z",
+      "updated_at": "2023-08-29T23:29:25Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/110288#issuecomment-1507136763), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

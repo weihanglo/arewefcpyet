@@ -1,0 +1,54 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 12297,
+  "title": "home does not compile on wasm",
+  "kind": "issue",
+  "state": "closed",
+  "author": "lorepozo",
+  "created_at": "2023-06-21T18:59:41Z",
+  "closed_at": "2025-10-25T20:25:39Z",
+  "labels": [
+    "A-home",
+    "C-bug",
+    "O-wasm",
+    "S-needs-design",
+    "T-cargo"
+  ],
+  "comments": [
+    {
+      "id": 1602432028,
+      "author": "weihanglo",
+      "created_at": "2023-06-22T10:54:18Z",
+      "updated_at": "2023-06-22T10:54:18Z",
+      "body": "I am pretty into [this suggestion](https://github.com/WebAssembly/wasi-filesystem/issues/59#issuecomment-1255645195), similar to what you've proposed.\n\n> My suggestion would be to have `home_dir` return `None`, for now. That way, we don't need to block you here, and an implementation can be added later if we figure out what it should do.\n\n`std::env::home_dir` also [returns a `None` on unsupported platforms](\nhttps://github.com/rust-lang/rust/blob/006a26c0b546abc0fbef59a773639582b641e500/library/std/src/sys/unsupported/os.rs#L95-L97) despite its deprecation.\n\nI want to expand the proposal to align with things mentioned above — returns `None` on currently unsupported platforms. Simply starting from this:\n\n```rust\n/// Returns `None` on unsupported platforms.\n///\n/// We can figure out the implementation of each platform when needed.\n#[cfg(not(any(unix, target_os = \"redox\", windows)))]\nfn home_dir_inner() -> Option<PathBuf> {\n    None\n}\n```\n\nLet's do a quick poll.\n\n@rfcbot fcp merge\n\n"
+    },
+    {
+      "id": 1602432053,
+      "author": "rfcbot",
+      "created_at": "2023-06-22T10:54:19Z",
+      "updated_at": "2023-06-27T17:13:51Z",
+      "body": "Team member @weihanglo has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Eh2406\n* [ ] @Muscraft\n* [x] @arlosi\n* [x] @ehuss\n* [ ] @epage\n* [ ] @joshtriplett\n* [x] @weihanglo\n\nConcerns:\n\n* support (https://github.com/rust-lang/cargo/issues/12297#issuecomment-1609923897)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1609923897,
+      "author": "epage",
+      "created_at": "2023-06-27T17:13:48Z",
+      "updated_at": "2023-06-27T17:13:48Z",
+      "body": "@rfcbot concern support\n\nWhat is our overall plan/strategy for `home`?\n\nPolars is a dataframe library and switch to `home` in pola-rs/polars#8449 because\n- smaller\n- cargo-team maintained\n\nAs a general `home` crate, `cargo_home` doesn't fit.  Supporting wasm builds would also make sense.\n\nAs a crate meant for `cargo` and `rustup`, it has a very generalized name and seems people would be reading more into it being \"cargo-team maintained\" than we might want.  In this case, supporting wasm builds miscommunicates the intended support.\n\nSo which is this intended to be and can we document it?"
+    },
+    {
+      "id": 1935035365,
+      "author": "ehuss",
+      "created_at": "2024-02-08T22:29:35Z",
+      "updated_at": "2024-02-08T22:29:35Z",
+      "body": "I'm going to cancel the FCP here since I don't think it is likely to move forward.\n\n@rfcbot cancel\n\nThe team would like to see someone open an ACP as mentioned above in https://github.com/rust-lang/cargo/issues/12297#issuecomment-1707097192. @joshtriplett (who is also on the libs team) has also indicated they would like to see that route move forward.\n"
+    },
+    {
+      "id": 1935035401,
+      "author": "rfcbot",
+      "created_at": "2024-02-08T22:29:37Z",
+      "updated_at": "2024-02-08T22:29:37Z",
+      "body": "@ehuss proposal cancelled."
+    }
+  ]
+}

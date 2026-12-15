@@ -1,0 +1,59 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 1765,
+  "title": "Abort by default v2",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "ticki",
+  "created_at": "2016-10-05T15:25:14Z",
+  "closed_at": "2017-01-13T17:59:51Z",
+  "labels": [
+    "T-dev-tools",
+    "T-lang",
+    "final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 270703010,
+      "author": "nikomatsakis",
+      "created_at": "2017-01-05T17:24:26Z",
+      "updated_at": "2017-01-05T17:24:26Z",
+      "body": "@rfcbot fcp close\n\nThere hasn't been a lot of activity on this thread lately. I think the basic tradeoffs are well understood, so let me summarize:\n\n- The RFC proposes to make abort-by-default the default strategy for projects created by `cargo new`, as opposed to unwinding.\n- This does not affect the semantics of any existing projects.\n- The motivation is:\n    - potential space/performance/compile-time benefits\n    - helping to ensure people don't abuse catch-unwind\n- However:\n    - it's unclear how representative the performance etc benefits really are\n    - both controlled unwind and abort are good choices for many applications\n        - no obvious best choice, might as well stay with the existing one\n    - there are also risks to abort by default\n        - e.g. that people will overlook the need for exn safety if they don't realize unwinding is possible\n\nI think ultimately there isn't enough reason to make a change here. Hence I nominate that we **close** this RFC. Thoughts?"
+    },
+    {
+      "id": 270711824,
+      "author": "rfcbot",
+      "created_at": "2017-01-05T18:00:19Z",
+      "updated_at": "2017-01-06T19:57:34Z",
+      "body": "Team member @nikomatsakis has proposed to close this. The next step is review by the rest of the tagged teams:\n\n* [x] @alexcrichton\n* [x] @aturon\n* [x] @brson\n* [x] @eddyb\n* [x] @japaric\n* [x] @michaelwoerister\n* [x] @nikomatsakis\n* [x] @nrc\n* [x] @pnkfelix\n* [x] @vadimcn\n* [x] @withoutboats\n* [x] @wycats\n\nNo concerns currently listed.\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/dikaiosune/rust-dashboard/blob/master/RFCBOT.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 270716041,
+      "author": "michaelwoerister",
+      "created_at": "2017-01-05T18:17:21Z",
+      "updated_at": "2017-01-05T18:17:21Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 270721143,
+      "author": "vadimcn",
+      "created_at": "2017-01-05T18:38:23Z",
+      "updated_at": "2017-01-05T18:38:23Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 270721935,
+      "author": "japaric",
+      "created_at": "2017-01-05T18:41:29Z",
+      "updated_at": "2017-01-05T18:41:29Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 270920622,
+      "author": "pnkfelix",
+      "created_at": "2017-01-06T15:00:16Z",
+      "updated_at": "2017-01-06T15:00:16Z",
+      "body": "@rfcbot reviewed"
+    }
+  ]
+}

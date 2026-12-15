@@ -1,0 +1,48 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 2011,
+  "title": "Add generic_assert",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "ishitatsuyuki",
+  "created_at": "2017-05-30T04:20:05Z",
+  "closed_at": "2017-09-25T14:16:34Z",
+  "labels": [
+    "A-assertions",
+    "A-macros-libstd",
+    "A-panic",
+    "A-test",
+    "T-libs-api",
+    "final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 327723792,
+      "author": "dtolnay",
+      "created_at": "2017-09-07T08:09:19Z",
+      "updated_at": "2017-09-07T08:09:19Z",
+      "body": "I am totally on board with better output from the assert macro. This RFC is not introducing any new API or really any irreversible commitment at all, so I don't think it is productive to pin things down any more than is already written.\n\nThe things we would be agreeing to here are:\n\n- Macros are nice, let's make the most of them.\n- The `assert!` and `debug_assert!` macros should recognize some basic common patterns to produce more informative output. For example `assert!($expr == $expr)` should show the value of the lhs and rhs when it fails.\n- The specifics of what patterns to recognize and how to expand them can be settled in PRs.\n- **Must not break any existing code.** This includes code that uses non-Debug types. To me this sounds like it involves specialization which is unstable, but again we are not adding new API here so if worse comes to worse and specialization is scrapped, we are not stuck with an unimplementable API.\n- **Release builds must not run slower.** This may necessitate a different expansion and worse diagnostic for some expressions in release mode.\n- Once we have this, assert_eq and assert_ne become totally redundant. Imagine we already had `assert!(a == b)` produce good output and someone opened an RFC to add `assert_eq!(a, b)`. It would be closed.\n- The timeline if and when to deprecate assert_eq and assert_ne can be negotiated later.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 327723793,
+      "author": "rfcbot",
+      "created_at": "2017-09-07T08:09:20Z",
+      "updated_at": "2017-09-13T19:18:48Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @BurntSushi\n* [x] @Kimundi\n* [x] @alexcrichton\n* [x] @aturon\n* [x] @dtolnay\n* [x] @sfackler\n\nNo concerns currently listed.\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/dikaiosune/rust-dashboard/blob/master/RFCBOT.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 329270647,
+      "author": "rfcbot",
+      "created_at": "2017-09-13T19:23:41Z",
+      "updated_at": "2017-09-13T19:23:41Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2011#issuecomment-327723793). :bell:"
+    },
+    {
+      "id": 331666536,
+      "author": "rfcbot",
+      "created_at": "2017-09-23T20:01:57Z",
+      "updated_at": "2017-09-23T20:01:57Z",
+      "body": "The final comment period is now complete."
+    }
+  ]
+}

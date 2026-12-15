@@ -1,0 +1,65 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 159374,
+  "title": "Lower #[no_mangle] to #[symbol_name]/#[link_name]",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "bjorn3",
+  "created_at": "2026-07-16T10:22:36Z",
+  "closed_at": "2026-11-07T06:12:19Z",
+  "labels": [
+    "A-attributes",
+    "I-lang-radar",
+    "S-waiting-on-bors",
+    "T-compiler",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "relnotes",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 6174929788,
+      "author": "tmandry",
+      "created_at": "2026-10-14T18:02:06Z",
+      "updated_at": "2026-10-14T18:02:06Z",
+      "body": "Discussed in today's lang meeting. We agree that this makes sense and are fine with the change documented in https://github.com/rust-lang/rust/pull/159374#issuecomment-5356319141. Our inclination is also that anyone relying on non-mangled symbol names should be specifying `#[no_mangle]` explicitly.\n\n@rfcbot fcp merge lang"
+    },
+    {
+      "id": 6174933444,
+      "author": "rust-rfcbot",
+      "created_at": "2026-10-14T18:02:17Z",
+      "updated_at": "2026-10-20T14:57:40Z",
+      "body": "@tmandry has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 6176049293,
+      "author": "traviscross",
+      "created_at": "2026-10-14T19:01:28Z",
+      "updated_at": "2026-10-14T19:01:28Z",
+      "body": "Thanks @bjorn3 and @mejrs.  Makes sense to me.\n\n@rfcbot reviewed\n"
+    },
+    {
+      "id": 6293888629,
+      "author": "nikomatsakis",
+      "created_at": "2026-10-20T14:58:30Z",
+      "updated_at": "2026-10-20T14:58:30Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 6293891436,
+      "author": "rust-rfcbot",
+      "created_at": "2026-10-20T14:58:37Z",
+      "updated_at": "2026-10-20T14:58:37Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/159374#issuecomment-6174933444). :bell:"
+    },
+    {
+      "id": 6525879916,
+      "author": "rust-rfcbot",
+      "created_at": "2026-10-30T15:00:19Z",
+      "updated_at": "2026-10-30T15:00:19Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/159374#issuecomment-6174933444), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

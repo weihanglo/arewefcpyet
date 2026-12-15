@@ -1,0 +1,61 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 85746,
+  "title": "Redefine `ErrorKind::Other` and stop using it in std.",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "m-ou-se",
+  "created_at": "2021-05-27T12:16:38Z",
+  "closed_at": "2021-07-02T11:42:43Z",
+  "labels": [
+    "A-filesystem",
+    "A-io",
+    "A-networking",
+    "A-process",
+    "A-thread",
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "needs-fcp",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 851666898,
+      "author": "joshtriplett",
+      "created_at": "2021-05-31T20:10:48Z",
+      "updated_at": "2021-05-31T20:10:48Z",
+      "body": "In the interests of seeking consensus, I'm proposing this for FCP, while also raising a concern to reflect that we haven't settled on a final name or user-visible messages yet. (That said, the name is permanently unstable, so I think the user-visible messages are more important.)\n\n@rfcbot merge\n\n@rfcbot concern naming-and-messages"
+    },
+    {
+      "id": 851666903,
+      "author": "rfcbot",
+      "created_at": "2021-05-31T20:10:49Z",
+      "updated_at": "2021-06-15T18:43:48Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [x] @m-ou-se\n* [ ] @sfackler\n* [x] @yaahc\n\nConcerns:\n\n* ~~naming-and-messages~~ resolved by https://github.com/rust-lang/rust/pull/85746#issuecomment-861745258\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 861745258,
+      "author": "joshtriplett",
+      "created_at": "2021-06-15T18:43:46Z",
+      "updated_at": "2021-06-15T18:43:46Z",
+      "body": "@rfcbot resolve naming-and-messages"
+    },
+    {
+      "id": 861745296,
+      "author": "rfcbot",
+      "created_at": "2021-06-15T18:43:50Z",
+      "updated_at": "2021-06-15T18:43:50Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/85746#issuecomment-851666903). :bell:"
+    },
+    {
+      "id": 868770715,
+      "author": "rfcbot",
+      "created_at": "2021-06-25T18:59:02Z",
+      "updated_at": "2021-06-25T18:59:02Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/85746#issuecomment-851666903), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

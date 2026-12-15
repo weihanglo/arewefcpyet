@@ -1,0 +1,74 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 105548,
+  "title": "use implied bounds from impl header when comparing trait and impl methods",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "aliemjay",
+  "created_at": "2022-12-11T02:08:31Z",
+  "closed_at": "2023-01-23T18:07:41Z",
+  "labels": [
+    "S-waiting-on-review",
+    "T-types",
+    "disposition-close",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1381751620,
+      "author": "lcnr",
+      "created_at": "2023-01-13T11:53:55Z",
+      "updated_at": "2023-01-13T11:56:39Z",
+      "body": "Unless there's another reason apart from consistency for adding this, I think this should wait until we're able to add explicit implied bounds in the trait solver. I think we should block this on coinductive trait predicates.\n\n## What does this PR do\n\nWhen we check that the `where`-bounds of the impl are weaker than the `where`-bounds of the trait, we now add the implied bounds of the impl header to our assumptions, allowing `where`-bounds which rely on these implied bounds.\n\n## Does this agree with our long term plan for implied bounds\n\nDefinitely yes. We pretty much want to get to a point where we add `WellFormed` predicates for types in the impl signature to the `predicates_of` and then use these bounds as assumptions while inside of the item.\n\nThis means that any place which uses the `param_env` of the impl should also be able to use the implied bounds of the impl.\n\n## Is this currently sound\n\nSadly not completely. It would allow for a slightly different variant of https://github.com/rust-lang/rust/issues/100051. Instead of now only relying on this unchecked implied bounds when checking that the *signature* has weaker requirements, we also rely on them when checking the *`where`-bounds*.\n\nThis causes the following unsound test to compile:\n\n(pretty much https://github.com/rust-lang/rust/issues/100051)\n```rust\ntrait Trait {\n    type Type;\n}\n\nimpl<T> Trait for T {\n    type Type = ();\n}\n\ntrait Extend<'a, 'b> {\n    fn extend(s: &'a str) -> &'b str;\n}\n\nimpl<'a, 'b> Extend<'a, 'b> for <&'b &'a () as Trait>::Type\nwhere\n    for<'what, 'ever> &'what &'ever (): Trait,\n{\n    // instead of getting the implied bound from the self type\n    // we get it through an explicit bound on the impl method instead.\n    //\n    // This explicit bound is accepted because it's implied by the\n    // impl header.\n    fn extend(s: &'a str) -> &'b str\n    where\n        'a: 'b\n    {\n        s\n    }\n}\n\nfn main() {\n    let y = <() as Extend<'_, '_>>::extend(&String::from(\"Hello World\"));\n    println!(\"{}\", y);\n}\n```\n\nI don't think this unsoundness will ever get triggered by accident and if someone wants to use it, they can already use the https://github.com/rust-lang/rust/issues/100051. So I don't think that this is a hard blocker to landing this PR if there were practical applications.\n\n## Is it useful\n\nI don't think it's too useful. If bounds on the impl method rely on the implied bounds from the impl header to be correct, then why add these as bounds at all if they're already implied by the impl header.\n\nborrowck also doesn't use implied bounds from the impl header right now, only from its signature, so this PR would allow circumventing that issue. That would be pretty inconsistent though. Allowing borrowck to use implied bounds from impl headers would allow the above unsoundness in a more implicit way so I fear that it might actually be possible to rely on that by accident.\n\n---\n\nI guess let's go with:\n\n@rust-lang/types I believe we should delay adding implied bounds to `compare_predicate_entailment` until we're correctly dealing with implied bounds from unnormalized projections in the impl header.\n\n@rfcbot fcp close"
+    },
+    {
+      "id": 1381751643,
+      "author": "rfcbot",
+      "created_at": "2023-01-13T11:53:57Z",
+      "updated_at": "2023-01-15T10:51:29Z",
+      "body": "Team member @lcnr has proposed to close this. The next step is review by the rest of the tagged team members:\n\n* [x] @Aaron1011\n* [x] @cjgillot\n* [ ] @compiler-errors\n* [ ] @davidtwco\n* [ ] @eddyb\n* [ ] @estebank\n* [ ] @jackh726\n* [x] @lcnr\n* [ ] @matthewjasper\n* [ ] @michaelwoerister\n* [ ] @nagisa\n* [ ] @nikomatsakis\n* [ ] @oli-obk\n* [ ] @petrochenkov\n* [ ] @pnkfelix\n* [ ] @spastorino\n* [ ] @wesleywiser\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1381751917,
+      "author": "lcnr",
+      "created_at": "2023-01-13T11:54:15Z",
+      "updated_at": "2023-01-13T11:55:10Z",
+      "body": "@rfcbot fcp cancel\n\nsorry for the ping :sweat_smile: "
+    },
+    {
+      "id": 1381751938,
+      "author": "rfcbot",
+      "created_at": "2023-01-13T11:54:16Z",
+      "updated_at": "2023-01-13T11:54:16Z",
+      "body": "@lcnr proposal cancelled."
+    },
+    {
+      "id": 1381752259,
+      "author": "lcnr",
+      "created_at": "2023-01-13T11:54:37Z",
+      "updated_at": "2023-01-13T11:54:37Z",
+      "body": "@rfcbot fcp close"
+    },
+    {
+      "id": 1381752281,
+      "author": "rfcbot",
+      "created_at": "2023-01-13T11:54:39Z",
+      "updated_at": "2023-01-13T16:40:18Z",
+      "body": "Team member @lcnr has proposed to close this. The next step is review by the rest of the tagged team members:\n\n* [x] @compiler-errors\n* [x] @jackh726\n* [x] @lcnr\n* [ ] @nikomatsakis\n* [x] @oli-obk\n* [ ] @spastorino\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1382114042,
+      "author": "rfcbot",
+      "created_at": "2023-01-13T16:41:14Z",
+      "updated_at": "2023-01-13T16:41:14Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/105548#issuecomment-1381752281). :bell:"
+    },
+    {
+      "id": 1400656231,
+      "author": "rfcbot",
+      "created_at": "2023-01-23T16:45:45Z",
+      "updated_at": "2023-01-23T16:45:45Z",
+      "body": "The final comment period, with a disposition to **close**, as per the [review above](https://github.com/rust-lang/rust/pull/105548#issuecomment-1381752281), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

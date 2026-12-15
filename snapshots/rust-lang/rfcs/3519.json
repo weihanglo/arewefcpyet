@@ -1,0 +1,60 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 3519,
+  "title": "Arbitrary self types v2",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "adetaylor",
+  "created_at": "2023-11-01T18:11:19Z",
+  "closed_at": "2024-05-06T00:59:39Z",
+  "labels": [
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 2046021459,
+      "author": "nikomatsakis",
+      "created_at": "2024-04-09T20:46:39Z",
+      "updated_at": "2024-04-09T20:46:39Z",
+      "body": "@rfcbot fcp merge\n\nPer [my previous comment](https://github.com/rust-lang/rfcs/pull/3519#issuecomment-2046017669), I am moving to **merge** this RFC, and in particular the \"simpler\" variant of it, in which (effectively) a new trait `Receiver` is added along with a blanket impl of `impl<T: Deref> Receiver for T`, and method dispatch is modified to use `Receiver` instead of `Deref`. Under this proposal, `*const T` does not implement `Receiver` (yet?) and hence is not supported for self-types (without a feature flag, anyway). It can be added later so long as we are willing to go the \"YAGNI\" route -- adding it later will otherwise require more thought."
+    },
+    {
+      "id": 2046021493,
+      "author": "rfcbot",
+      "created_at": "2024-04-09T20:46:40Z",
+      "updated_at": "2024-04-19T01:41:05Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @pnkfelix\n* [x] @scottmcm\n* [x] @tmandry\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2046208644,
+      "author": "scottmcm",
+      "created_at": "2024-04-09T23:46:11Z",
+      "updated_at": "2024-04-09T23:47:10Z",
+      "body": "+1 to\n\n> In general, the complexity of method dispatch with distinct roles for Receiver and Deref seemed too much.\n\nSo I'm in favour of merging the simple step of allowing *user* types to *choose* to allow this, but not allowing it for ordinary raw pointers right now.  I really want to see how the custom-newtype version of this addresses any cases that are talked about with raw pointer receivers today, especially given Niko's post above that the rayon case could do it \"easily\", before we consider expanding this any further.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 2046208731,
+      "author": "rfcbot",
+      "created_at": "2024-04-09T23:46:18Z",
+      "updated_at": "2024-04-09T23:46:18Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3519#issuecomment-2046021493). :bell:"
+    },
+    {
+      "id": 2065596018,
+      "author": "tmandry",
+      "created_at": "2024-04-19T01:40:17Z",
+      "updated_at": "2024-04-19T01:40:17Z",
+      "body": "Major props to @adetaylor for not only driving this over the (very long) road to completion, but considering every use case and point of feedback carefully, and being willing to change your approach when needed. I'm impressed by your tenacity and your patience. And a big thank you to everyone else who contributed to the discussion.\n\nI'm happy with the approach we landed on. I think it might make sense to expand support in the future to types which may add methods, like raw pointers. But I also think it makes sense to take it slow, because this is a major addition to Rust.\n\nLet's go!\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 2067400783,
+      "author": "rfcbot",
+      "created_at": "2024-04-19T23:48:34Z",
+      "updated_at": "2024-04-19T23:48:34Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3519#issuecomment-2046021493), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

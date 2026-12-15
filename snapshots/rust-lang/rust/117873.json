@@ -1,0 +1,57 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 117873,
+  "title": "Add emulated TLS support",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "quininer",
+  "created_at": "2023-11-13T13:05:43Z",
+  "closed_at": "2023-12-09T07:47:16Z",
+  "labels": [
+    "A-testsuite",
+    "A-thread",
+    "O-unix",
+    "S-waiting-on-bors",
+    "T-bootstrap",
+    "T-compiler",
+    "T-libs",
+    "merged-by-bors"
+  ],
+  "comments": [
+    {
+      "id": 1832883348,
+      "author": "thomcc",
+      "created_at": "2023-11-29T23:57:27Z",
+      "updated_at": "2023-11-29T23:57:27Z",
+      "body": "Well, it's also possible that the bugs I mentioned are fixed, and compared to pthread_key usage there's no performance cost (it might be worth investigating this?).\n\nEither way, I think it's reasonable for something like this to go through FCP, since it's liable to cause someone issues down the line, so I'll kick one off (strictly speaking it should plausibly just be a t-compiler fcp, although in that case I wouldn't be able to start it).\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 1832883806,
+      "author": "rfcbot",
+      "created_at": "2023-11-29T23:57:46Z",
+      "updated_at": "2023-12-04T09:05:33Z",
+      "body": "Team member @thomcc has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Aaron1011\n* [x] @Amanieu\n* [x] @cjgillot\n* [ ] @compiler-errors\n* [ ] @cuviper\n* [ ] @davidtwco\n* [x] @eddyb\n* [ ] @estebank\n* [ ] @jackh726\n* [ ] @joshtriplett\n* [x] @lcnr\n* [ ] @m-ou-se\n* [ ] @matthewjasper\n* [ ] @michaelwoerister\n* [ ] @nagisa\n* [ ] @oli-obk\n* [ ] @petrochenkov\n* [ ] @pnkfelix\n* [ ] @the8472\n* [x] @thomcc\n* [ ] @wesleywiser\n\nConcerns:\n\n* dynamically-links-cppstdlib (https://github.com/rust-lang/rust/pull/117873#issuecomment-1838112937)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1838112937,
+      "author": "thomcc",
+      "created_at": "2023-12-04T09:05:29Z",
+      "updated_at": "2023-12-04T09:05:29Z",
+      "body": "@rfcbot concern dynamically-links-cppstdlib\n\nI think the fact that this requires that we [dynamically link against the C++ standard library](https://github.com/rust-lang/rust/pull/117873#issuecomment-1833433599) is fairly concerning.\n\nIt doesn't mean we can't do it (assuming that library is guaranteed to be present), but the addition of a runtime dependency like that can cause a number of subtle problems, and seems like a good reason not to do this..."
+    },
+    {
+      "id": 1839300872,
+      "author": "thomcc",
+      "created_at": "2023-12-04T19:13:10Z",
+      "updated_at": "2023-12-04T19:13:10Z",
+      "body": "Okay. If this just adjusts a -Z flag, I don't think it needs FCP.\n\n@rfcbot fcp cancel"
+    },
+    {
+      "id": 1839300918,
+      "author": "rfcbot",
+      "created_at": "2023-12-04T19:13:12Z",
+      "updated_at": "2023-12-04T19:13:12Z",
+      "body": "@thomcc proposal cancelled."
+    }
+  ]
+}

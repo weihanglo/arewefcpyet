@@ -1,0 +1,51 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 10344,
+  "title": "Auto-switch to multi-sources vendor directory layout",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "weihanglo",
+  "created_at": "2022-01-31T04:31:17Z",
+  "closed_at": "2022-04-21T04:00:27Z",
+  "labels": [
+    "S-waiting-on-author",
+    "T-cargo"
+  ],
+  "comments": [
+    {
+      "id": 1035052340,
+      "author": "alexcrichton",
+      "created_at": "2022-02-10T15:26:36Z",
+      "updated_at": "2022-02-10T15:26:36Z",
+      "body": "This all looks great to me, thanks again! Since this is a meaningful change I'm gonna ping some other folks here as well to ensure that everyone's ok with this:\n\n@rfcbot fcp merge\n\nFor those being cc'd this is fixing an issue in `cargo vendor` where if the same name/version pair comes from two different sources previously `cargo vendor` would error and now it will automatically switch the layout of the `vendor` directory generated to have `vendor/foo-1.2.3`-style vendorings for the largest source of packages and other sources will have `vendor/@git+deadbeef/foo-1.2.3`.  This automatically happens and doesn't require a flag to `cargo vendor`. \n\nIdeally this shouldn't impact any users today since we're just making cases that previously error'd start to work now."
+    },
+    {
+      "id": 1035052370,
+      "author": "rfcbot",
+      "created_at": "2022-02-10T15:26:37Z",
+      "updated_at": "2022-02-25T18:39:32Z",
+      "body": "Team member @alexcrichton has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Eh2406\n* [x] @alexcrichton\n* [x] @ehuss\n* [ ] @joshtriplett\n\nConcerns:\n\n* directory-source (https://github.com/rust-lang/cargo/pull/10344#issuecomment-1035305157)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1035305157,
+      "author": "joshtriplett",
+      "created_at": "2022-02-10T18:32:46Z",
+      "updated_at": "2022-02-10T18:32:46Z",
+      "body": "I like this idea, and how automatic it is.\n\nOne concern, though: doesn't cargo's \"directory source\" support only look one directory down, not two or more? So, if someone was using a directory source to point to the directory maintained by `cargo vendor`, that would break in this case.\n\nI think we should either make directory sources work with this layout, or require an explicit option to enable this layout.\n\n@rfcbot concern directory-source"
+    },
+    {
+      "id": 1104682818,
+      "author": "weihanglo",
+      "created_at": "2022-04-21T04:00:11Z",
+      "updated_at": "2022-04-21T04:00:11Z",
+      "body": "@rfcbot cancel\n\nI'm going to close this due to the current solution might not be compatible with future syntax of https://github.com/rust-lang/rfcs/pull/3243. Feel free to take it if coming up with a better solution."
+    },
+    {
+      "id": 1104682824,
+      "author": "rfcbot",
+      "created_at": "2022-04-21T04:00:12Z",
+      "updated_at": "2022-04-21T04:00:12Z",
+      "body": "@weihanglo proposal cancelled."
+    }
+  ]
+}

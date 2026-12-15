@@ -1,0 +1,48 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 73166,
+  "title": "Update stdarch",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "jethrogb",
+  "created_at": "2020-06-09T12:24:51Z",
+  "closed_at": "2020-09-15T21:03:02Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 683169891,
+      "author": "dtolnay",
+      "created_at": "2020-08-28T22:17:08Z",
+      "updated_at": "2020-08-28T22:17:08Z",
+      "body": "In that case I think I would be inclined to say just blame this one on the vendor and land this change. There are some ways in which it's reasonable to try to be more stable than the vendors, but whether we try to version these signatures on our end or stick with the mismatched one it's going to be more of a headache to users than simply adopting the most recent signature.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 683169896,
+      "author": "rfcbot",
+      "created_at": "2020-08-28T22:17:09Z",
+      "updated_at": "2020-08-29T12:07:55Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @KodrAus\n* [x] @SimonSapin\n* [x] @dtolnay\n* [x] @sfackler\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 683281860,
+      "author": "rfcbot",
+      "created_at": "2020-08-29T12:08:09Z",
+      "updated_at": "2020-08-29T12:08:09Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/73166#issuecomment-683169896). :bell:"
+    },
+    {
+      "id": 688824744,
+      "author": "rfcbot",
+      "created_at": "2020-09-08T12:09:58Z",
+      "updated_at": "2020-09-08T12:09:58Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/73166#issuecomment-683169896), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

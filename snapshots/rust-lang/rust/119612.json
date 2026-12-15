@@ -1,0 +1,70 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 119612,
+  "title": "Tracking Issue for `min_exhaustive_patterns`",
+  "kind": "issue",
+  "state": "closed",
+  "author": "Nadrieril",
+  "created_at": "2024-01-05T10:30:25Z",
+  "closed_at": "2024-08-10T15:41:24Z",
+  "labels": [
+    "A-exhaustiveness-checking",
+    "C-tracking-issue",
+    "F-exhaustive_patterns",
+    "F-min_exhaustive_patterns",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1932488928,
+      "author": "nikomatsakis",
+      "created_at": "2024-02-07T17:00:54Z",
+      "updated_at": "2024-02-07T17:00:54Z",
+      "body": "@rfcbot fcp merge\n\nThis covers the majority of cases I've encountered myself. I'd be very excited to see this subset move forward. Let's do it!"
+    },
+    {
+      "id": 1932488978,
+      "author": "rfcbot",
+      "created_at": "2024-02-07T17:00:55Z",
+      "updated_at": "2024-02-08T07:06:20Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @pnkfelix\n* [x] @scottmcm\n* [ ] @tmandry\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1933468254,
+      "author": "scottmcm",
+      "created_at": "2024-02-08T07:04:44Z",
+      "updated_at": "2024-02-08T07:04:44Z",
+      "body": "This sounds great.  By-value-only covers the two places that I immediately think of for this:\n1. `let Ok(x) = foo.try_into();` where it's using `Error = !`, and\n2. The matches that are used for residuals in the `try_trait_v2` stuff.\n\nSo I'd be quite happy to start with that and worry about the rest afterwards.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 1933469685,
+      "author": "scottmcm",
+      "created_at": "2024-02-08T07:06:03Z",
+      "updated_at": "2024-02-08T07:06:03Z",
+      "body": "Sorry, it's too late for me to be looking at things, apparently, if I can't even hit the right button 🤦 \n\nRestarting the FCP from https://github.com/rust-lang/rust/issues/119612#issuecomment-1932488928\n@rfcbot fcp merge "
+    },
+    {
+      "id": 1933469731,
+      "author": "rfcbot",
+      "created_at": "2024-02-08T07:06:05Z",
+      "updated_at": "2024-02-13T08:03:18Z",
+      "body": "Team member @scottmcm has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @pnkfelix\n* [x] @scottmcm\n* [ ] @tmandry\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1940694748,
+      "author": "rfcbot",
+      "created_at": "2024-02-13T08:15:06Z",
+      "updated_at": "2024-02-13T08:15:06Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/119612#issuecomment-1933469731). :bell:"
+    },
+    {
+      "id": 1960902846,
+      "author": "rfcbot",
+      "created_at": "2024-02-23T08:20:50Z",
+      "updated_at": "2024-02-23T08:20:50Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/119612#issuecomment-1933469731), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

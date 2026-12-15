@@ -1,0 +1,53 @@
+{
+  "repo": "rust-lang/lang-team",
+  "number": 286,
+  "title": "Meeting proposal: rename \"object safety\" to \"dyn compatibility\"",
+  "kind": "issue",
+  "state": "closed",
+  "author": "notriddle",
+  "created_at": "2024-08-04T05:19:00Z",
+  "closed_at": "2024-11-06T17:41:57Z",
+  "labels": [
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 2338904679,
+      "author": "joshtriplett",
+      "created_at": "2024-09-09T19:23:19Z",
+      "updated_at": "2024-09-09T19:23:19Z",
+      "body": "We talked about this at today's meeting, and we're generally in favor of making this change. Starting an FCP to confirm.\n\n@rfcbot merge"
+    },
+    {
+      "id": 2338905118,
+      "author": "rfcbot",
+      "created_at": "2024-09-09T19:23:35Z",
+      "updated_at": "2024-09-17T17:32:49Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [ ] @pnkfelix\n* [x] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2356519775,
+      "author": "traviscross",
+      "created_at": "2024-09-17T17:32:36Z",
+      "updated_at": "2024-09-17T17:32:36Z",
+      "body": "@rfcbot reviewed\n\nI agree that dyn compatible is a better term to describe which traits may be used with `dyn`.  Specifically, I'd probably frame it that dyn-safety / trait object safety is something that Rust ensures, and that what it requires from users is that they write dyn compatible traits.\n"
+    },
+    {
+      "id": 2356521987,
+      "author": "rfcbot",
+      "created_at": "2024-09-17T17:32:51Z",
+      "updated_at": "2024-09-17T17:32:51Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/lang-team/issues/286#issuecomment--1956062178). :bell:"
+    },
+    {
+      "id": 2379756470,
+      "author": "rfcbot",
+      "created_at": "2024-09-27T17:33:26Z",
+      "updated_at": "2024-09-27T17:33:26Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/lang-team/issues/286#issuecomment--1956062178), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

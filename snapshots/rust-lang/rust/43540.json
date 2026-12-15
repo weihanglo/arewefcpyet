@@ -1,0 +1,44 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 43540,
+  "title": "syntax: Relax path grammar",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "petrochenkov",
+  "created_at": "2017-07-29T12:12:26Z",
+  "closed_at": "2017-08-22T01:34:54Z",
+  "labels": [
+    "T-lang",
+    "final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 319162721,
+      "author": "nikomatsakis",
+      "created_at": "2017-07-31T18:54:53Z",
+      "updated_at": "2017-07-31T18:54:53Z",
+      "body": "@rfcbot fcp merge\n\nI propose that we accept this change. To summarize: the idea is to accept `Foo::<T>`in all contexts, but in *type* contexts, we also accept `Foo<T>`. This makes it easier to have a generic path syntax that will work everything (e.g., for use in macros). I think a motivating example is wanting to have the path to a struct constructor that can double as the type (where the path may include type parameters). I'm also nominating just to bring this to people's attention (and/or discuss at lang meeting). \n\nI confess I have some reservations: this doesn't seem actively harmful, but it introduces \"more than one way to do it\", and I'm not sure how strong the motivation is. But I'm nonetheless proposing to merge in order to spur conversation forward."
+    },
+    {
+      "id": 319171504,
+      "author": "rfcbot",
+      "created_at": "2017-07-31T19:29:49Z",
+      "updated_at": "2017-08-09T04:23:00Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @aturon\n* [x] @eddyb\n* [x] @nikomatsakis\n* [x] @nrc\n* [x] @pnkfelix\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/dikaiosune/rust-dashboard/blob/master/RFCBOT.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 321151544,
+      "author": "rfcbot",
+      "created_at": "2017-08-09T04:46:20Z",
+      "updated_at": "2017-08-09T04:46:20Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/43540#issuecomment-319171504). :bell:"
+    },
+    {
+      "id": 323501157,
+      "author": "rfcbot",
+      "created_at": "2017-08-19T05:09:13Z",
+      "updated_at": "2017-08-19T05:09:13Z",
+      "body": "The final comment period is now complete."
+    }
+  ]
+}

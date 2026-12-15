@@ -1,0 +1,39 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 121641,
+  "title": "Tracking Issue for `OnceCell/Lock::get_mut_or_init`",
+  "kind": "issue",
+  "state": "open",
+  "author": "tisonkun",
+  "created_at": "2024-02-26T17:08:57Z",
+  "closed_at": null,
+  "labels": [
+    "C-tracking-issue",
+    "T-libs",
+    "disposition-merge",
+    "final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 3821243141,
+      "author": "dtolnay",
+      "created_at": "2026-01-30T01:15:17Z",
+      "updated_at": "2026-01-30T01:15:17Z",
+      "body": "This and https://github.com/rust-lang/rust/issues/109737 can be stabilized together if we are going to keep `Result` in all the signatures (which is my preference).\n\n@rfcbot merge libs-api"
+    },
+    {
+      "id": 3821243226,
+      "author": "rust-rfcbot",
+      "created_at": "2026-01-30T01:15:20Z",
+      "updated_at": "2026-12-08T17:47:35Z",
+      "body": "@dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [ ] @the8472\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/libs-ping: FCP proposed for libs, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 7525850773,
+      "author": "rust-rfcbot",
+      "created_at": "2026-12-08T17:50:19Z",
+      "updated_at": "2026-12-08T17:50:19Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/121641#issuecomment-3821243226). :bell:"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 73862,
+  "title": "Stabilize casts and coercions to `&[T]` in const fn",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "oli-obk",
+  "created_at": "2020-06-29T15:07:05Z",
+  "closed_at": "2020-07-11T10:25:45Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 651237816,
+      "author": "nikomatsakis",
+      "created_at": "2020-06-29T16:48:15Z",
+      "updated_at": "2020-06-29T16:48:15Z",
+      "body": "@rfcbot fcp merge\n\nI move that we merge this proposal. It permits const functions to coerce `&[T; N]` to `&[T]`. It's hard to imagine not wanting to allow this eventually."
+    },
+    {
+      "id": 651237828,
+      "author": "rfcbot",
+      "created_at": "2020-06-29T16:48:16Z",
+      "updated_at": "2020-06-29T19:20:22Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @cramertj\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 651311672,
+      "author": "rfcbot",
+      "created_at": "2020-06-29T19:23:07Z",
+      "updated_at": "2020-06-29T19:23:07Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/73862#issuecomment-651237828). :bell:"
+    },
+    {
+      "id": 656309675,
+      "author": "rfcbot",
+      "created_at": "2020-07-09T19:29:09Z",
+      "updated_at": "2020-07-09T19:29:09Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/73862#issuecomment-651237828), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

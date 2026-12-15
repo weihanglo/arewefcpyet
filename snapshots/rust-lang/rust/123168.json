@@ -1,0 +1,62 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 123168,
+  "title": "Add `size_of` and `size_of_val` and `align_of` and `align_of_val` to the prelude",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "joshtriplett",
+  "created_at": "2024-03-28T14:37:07Z",
+  "closed_at": "2024-06-05T14:17:13Z",
+  "labels": [
+    "A-io",
+    "A-raw-pointers",
+    "A-rc",
+    "A-slice-vec",
+    "O-unix",
+    "S-waiting-on-bors",
+    "T-bootstrap",
+    "T-libs-api",
+    "T-release",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "needs-fcp",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 2032573486,
+      "author": "joshtriplett",
+      "created_at": "2024-04-02T16:54:58Z",
+      "updated_at": "2024-04-02T16:54:58Z",
+      "body": "We discussed this in today's @rust-lang/libs-api meeting.\n\nEveryone was in favor of adding `align_of` in addition to `size_of`. (I've retitled accordingly, though I haven't updated the PR yet.)\n\nWe want to wait for the conclusion on the lint change before actually merging this. The amount of warnings that that lint change produces for adding a function to the prelude is very high, making it more difficult to introduce functions in the prelude.\n\nThe lint is very likely to impact libs-api policy on additions to the prelude. If the lint stays as-is, we're likely to only add items to the prelude in new editions. If the lint is adjusted somehow (e.g. by reverting it or by adding some kind of exception for preludes or re-exports), then we can add things to the common prelude for all editions.\n\nMeanwhile, though, there seemed to be consensus to add these to the prelude, conditional on resolving the lint issue (and then deciding whether to use the 2024 prelude or the common prelude). So:\n\n@rfcbot merge\n@rfcbot concern settle-redundant-import-lint"
+    },
+    {
+      "id": 2032573534,
+      "author": "rfcbot",
+      "created_at": "2024-04-02T16:55:00Z",
+      "updated_at": "2024-05-13T13:03:16Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [x] @m-ou-se\n\nConcerns:\n\n* ~~settle-redundant-import-lint~~ resolved by https://github.com/rust-lang/rust/pull/123168#issuecomment-2107522431\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2107522431,
+      "author": "joshtriplett",
+      "created_at": "2024-05-13T13:03:11Z",
+      "updated_at": "2024-05-13T13:03:11Z",
+      "body": "@rfcbot resolved settle-redundant-import-lint"
+    },
+    {
+      "id": 2107522794,
+      "author": "rfcbot",
+      "created_at": "2024-05-13T13:03:18Z",
+      "updated_at": "2024-05-13T13:03:18Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/123168#issuecomment-2032573534). :bell:"
+    },
+    {
+      "id": 2127056267,
+      "author": "rfcbot",
+      "created_at": "2024-05-23T13:04:16Z",
+      "updated_at": "2024-05-23T13:04:16Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/123168#issuecomment-2032573534), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

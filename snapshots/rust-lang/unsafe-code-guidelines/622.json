@@ -1,0 +1,52 @@
+{
+  "repo": "rust-lang/unsafe-code-guidelines",
+  "number": 622,
+  "title": "No subobject provenance for arrays/slices",
+  "kind": "issue",
+  "state": "open",
+  "author": "RalfJung",
+  "created_at": "2026-08-23T22:06:46Z",
+  "closed_at": null,
+  "labels": [
+    "T-opsem",
+    "disposition-merge",
+    "proposed-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 5388725936,
+      "author": "RalfJung",
+      "created_at": "2026-08-23T22:06:56Z",
+      "updated_at": "2026-08-23T22:06:56Z",
+      "body": "@rfcbot fcp merge opsem"
+    },
+    {
+      "id": 5388726131,
+      "author": "rust-rfcbot",
+      "created_at": "2026-08-23T22:06:58Z",
+      "updated_at": "2026-09-02T20:28:46Z",
+      "body": "@RalfJung has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @CAD97\n* [x] @RalfJung\n* [ ] @digama0\n* [ ] @joshlf\n* [ ] @saethlin\n\nConcerns:\n\n* consistency (https://github.com/rust-lang/unsafe-code-guidelines/issues/622#issuecomment-5502476361)\n* data (https://github.com/rust-lang/unsafe-code-guidelines/issues/622#issuecomment-5505696648)\n* types-as-arrays (https://github.com/rust-lang/unsafe-code-guidelines/issues/622#issuecomment-5515943971)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 5502476361,
+      "author": "joshlf",
+      "created_at": "2026-09-02T00:26:33Z",
+      "updated_at": "2026-09-02T00:27:39Z",
+      "body": "@rfcbot concern consistency\n\nI agree with @CAD97 – I think we should avoid special-cases which make it harder for programmers to remember what's allowed and what's not\n\n---\n\nImagine a world in which we retain sub-object provenance for *both* structs *and* for arrays/slices. What would be the syntaxes for struct field and array/slice element projection that would *preserve* provenance to the entire outer byte range?\n\nThe reason I ask is that embedded and kernel users often want to do funky things like have a linked list whose next pointer points into the middle of a node and then \"walk the pointer backwards\" to reconstruct a pointer to the *entire* node. If we end up with sub-object provenance for structs and/or for arrays/slices, what would the syntaxes be that would allow you to opt into a projection which *doesn't* shrink provenance?\n\nIf we have a consistent and teachable syntax for this – or if we can develop one – then maybe it's fine to retain this as UB and just get better about teaching developers how to do the sound thing."
+    },
+    {
+      "id": 5505696648,
+      "author": "RalfJung",
+      "created_at": "2026-09-02T06:53:59Z",
+      "updated_at": "2026-09-02T07:14:56Z",
+      "body": "> Furthermore, we allow\n\nYeah, we do. The \"narrowing\" of the provenance is attached to the projections (`path.field`), so we still have a well-defined semantics in this case -- we don't rely on any notion of \"actual underlying type\".\n\n> I think I'd be more confident e.g. only doing subobject provenance slicing on protected retags (i.e. function arguments)\n\nI don't think that's meaningfully different than doing it everywhere, given how often things are passed through functions. I am also hesitant to make function calls even more special.\n\n> Upon reflection, I think it would be nice to see how existing code is using this. Are people taking a reference to an array index and then immediately casting it to a pointer, or are they doing other things with the reference first? (If the first case is predominant, we might just want to add a lint telling people to use &raw.)\n\nThat is fair, we should get more data.\n@rfcbot concern data\n\nI could fairly easily implement \"full\" subobject provenance in Tree Borrows, so one could do two Miri runs (one with regular TB, one with TB + subobj provenance) to get an idea of how much breaks. That doesn't really evaluate the proposal under consideration though. Doing *that* would require more implementation work that I'll not get around to any time soon.\n@saethlin could you do a comparative crater-at-home run for something like this (comparing two semantics against each other), and how much work would that be?\n\n>  I think we should avoid special-cases which make it harder for programmers to remember what's allowed and what's not\n\nI think sometimes it is better to have special-cases to allow more code, than to add a lot of UB in the name of consistency. Consistency is valuable, but so is not unleashing nasal demons onto people.\n\n> Imagine a world in which we retain sub-object provenance for both structs and for arrays/slices. What would be the syntaxes for struct field and array/slice element projection that would preserve provenance to the entire outer byte range?\n\n`&raw mut (*ptr).field` / `&raw mut (*ptr)[n]`. You must make sure that there are no `Deref`/`DerefMut`/`Index`/`IndexMut` coercions here, only built-in field and index projections."
+    },
+    {
+      "id": 5515943971,
+      "author": "joshlf",
+      "created_at": "2026-09-02T20:28:39Z",
+      "updated_at": "2026-09-02T21:07:21Z",
+      "body": "@rfcbot concern types-as-arrays\n\n~~Credit to @jswrenn for pointing out that [generic-array](https://crates.io/crates/generic-array) represents arrays as nested `#[repr(C)]` structs, and so this sub-object provenance carveout wouldn't apply to generic-array arrays despite it advertising types which otherwise behave identically to arrays. The same is probably true of code elsewhere in the ecosystem which, for whatever reason, uses non-array types designed to have the same layout as an array of a particular (or generic) size.~~\n\nEDIT: Looks like `generic-array` derives its slice by casting the whole `&GenericArray`, not `&self.data` ([code](https://github.com/fizyk20/generic-array/blob/6b6c76f39994a8752686dd2d09408ad4a08c320c/src/lib.rs#L884-L897)).\n\nBut I found some other examples:\n- [`glam::Vec3`](https://github.com/bitshifter/glam-rs/blob/e9ca1eeff134dc36ff1aaaf070483389dc3147ef/src/f32/vec3.rs#L19-L32) returns direct field references from [`Index`/`IndexMut`](https://github.com/bitshifter/glam-rs/blob/e9ca1eeff134dc36ff1aaaf070483389dc3147ef/src/f32/vec3.rs#L2144-L2167), while [`AsRef<[f32; 3]>`](https://github.com/bitshifter/glam-rs/blob/e9ca1eeff134dc36ff1aaaf070483389dc3147ef/src/f32/vec3.rs#L2074-L2086) casts the whole object; those two ways of obtaining its first “element” would get different provenance\n- `skia-safe::V2` implements safe `as_array`/`as_mut_array` by constructing multi-element slices from `&self.x/&mut self.x` ([code](https://github.com/rust-skia/rust-skia/blob/b0260d93e48425b4b39f701c33a9a1b373e7dbcd/skia-safe/src/core/m44.rs#L11-L58)).\n"
+    }
+  ]
+}

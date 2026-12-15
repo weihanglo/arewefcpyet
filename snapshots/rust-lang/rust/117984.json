@@ -1,0 +1,49 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 117984,
+  "title": "Make `IMPLIED_BOUNDS_ENTAILMENT` into a hard error from a lint",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "compiler-errors",
+  "created_at": "2023-11-16T19:50:41Z",
+  "closed_at": "2023-12-16T04:17:16Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-types",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "needs-fcp",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 1835887791,
+      "author": "lcnr",
+      "created_at": "2023-12-01T10:57:10Z",
+      "updated_at": "2023-12-01T11:07:43Z",
+      "body": "See #105572 for a description of the fixed issue.\n\nThis lint has been deny by default + future compat report now since version 1.68, merged on Jan 14th: #106465.\n\n## Remaining breakage\n\n- `assertor-0.0.1` ignored PR https://github.com/google/assertor/pull/1\n- `schema-analysis-0.3.4` merged PR https://github.com/QuartzLibrary/schema_analysis/pull/5 new crate version published, not as a patch release however. Only affected dependent is https://github.com/lizelive/gusteau, PR updating `schema_analysis` in https://github.com/lizelive/gusteau/pull/5\n- `rustc-serialize`\n\n## `rustc-serialize`\n\nThe last commit to this crate was in 2017 and it has been deprecated for even longer. It is still the root cause of nearly 3000 crater regressions. We published a patch release fixing the breakage today, thanks @pietroalbini and @thomcc for your help :heart: This means that users now have an easy path towards fixing the breakage. Given that we've emitted a future compat report for nearly a year now, I believe that this is acceptable and we should move towards closing this soundness regression.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 1835887825,
+      "author": "rfcbot",
+      "created_at": "2023-12-01T10:57:12Z",
+      "updated_at": "2023-12-04T15:50:25Z",
+      "body": "Team member @lcnr has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @BoxyUwU\n* [ ] @aliemjay\n* [x] @compiler-errors\n* [x] @jackh726\n* [x] @lcnr\n* [ ] @nikomatsakis\n* [x] @oli-obk\n* [x] @spastorino\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1838932931,
+      "author": "rfcbot",
+      "created_at": "2023-12-04T15:51:34Z",
+      "updated_at": "2023-12-04T15:51:34Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/117984#issuecomment-1835887825). :bell:"
+    },
+    {
+      "id": 1856102314,
+      "author": "rfcbot",
+      "created_at": "2023-12-14T15:53:23Z",
+      "updated_at": "2023-12-14T15:53:23Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/117984#issuecomment-1835887825), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 11188,
+  "title": "Omit checksum verification for local git dependencies",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "jarhodes314",
+  "created_at": "2022-10-07T13:33:00Z",
+  "closed_at": "2024-09-20T12:04:14Z",
+  "labels": [
+    "S-waiting-on-review",
+    "T-cargo"
+  ],
+  "comments": [
+    {
+      "id": 1317837806,
+      "author": "weihanglo",
+      "created_at": "2022-11-16T23:54:28Z",
+      "updated_at": "2022-11-16T23:54:28Z",
+      "body": "@rfcbot merge\n\nThis PR is primarily for local registry source. It contains two changes I'd like to call out:\n\n* It [skips verification] of checksum for local registry, if given checksum from local registry is an empty string. \n  This affects local registry only.\n* `Resolve` now only includes the checksum from a `Summary` [only if a checksum is a non-empty string]. That entails lockfiles isn't possible to contain `checksum = \"\"` anymore. \n  This might impact other source kind, but I am not aware of any generating empty cksum.\n\nI think these changes should be safe. From my observation, `cargo local-registry` might be the only public tool generating local registry sources. It has the ability to vendor git dependency but will create a line of index file with empty cksum `{… \"cksum\":\"\"}`. Cargo usually skips checksum validation for git deps, so we make an assumption that an empty `cksum` from a local registry is always originated from a git dep, and we're happy to skip.\n\nThis is somewhat a special case for an external tool `cargo local-registry`, though.\n(It seems to be a semi-official tool in the old days?)\n\n[skips verification]: https://github.com/rust-lang/cargo/pull/11188/files#diff-ee8bac7d8b4ced121758a0692f72bf318a8821bf1d244f90830d42cba0fb3537R132-R136\n[only if a checksum is a non-empty string]: https://github.com/rust-lang/cargo/pull/11188/files#diff-ebf960f030fe60e669bff9c364f8f8c44fda2fe78c6bbaa8858f69c0ba5b15eaR150-R153"
+    },
+    {
+      "id": 1317837836,
+      "author": "rfcbot",
+      "created_at": "2022-11-16T23:54:29Z",
+      "updated_at": "2023-03-14T18:08:36Z",
+      "body": "Team member @weihanglo has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Eh2406\n* [x] @ehuss\n* [ ] @epage\n* [x] @joshtriplett\n* [x] @weihanglo\n\nConcerns:\n\n* src-cache-not-update (https://github.com/rust-lang/cargo/pull/11188#issuecomment-1379466969)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1377670742,
+      "author": "rfcbot",
+      "created_at": "2023-01-10T18:22:14Z",
+      "updated_at": "2023-01-10T18:22:14Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/cargo/pull/11188#issuecomment-1317837836). :bell:"
+    },
+    {
+      "id": 1379466969,
+      "author": "weihanglo",
+      "created_at": "2023-01-11T20:48:47Z",
+      "updated_at": "2023-02-13T11:58:39Z",
+      "body": "@rfcbot concern src-cache-not-update\n\nAs @ehuss pointed out <https://github.com/rust-lang/cargo/pull/11188#issuecomment-1377800294>, With the current patch, Cargo's src cache is not aware of a git dependency has been updated. \n\n<details>\n<summary>Click to see steps to reproduce</summary>\n\n1. Add your own git dependency without any rev/branch specified.\n2. Run `cargo generate-lockfile`\n3. Run `cargo local-registry -s Cargo.lock local-reg --git`\n4. Add the follow configurations to `.cargo/config.toml`\n   ```toml\n   [source.local-registry]\n   local-registry = \"local-reg\"\n\n   [source.gitdep]\n   git = \"https://github.com/<username>/<pkg>.git\"\n   replace-with = \"local-registry\"\n   ```\n5. Observe `cargo build` to work without any issue.\n6. Add a new function to your git dependency and push it to the remote.\n7. Comment out `.cargo/config.toml`\n8. Run `cargo update` and observe in `Cargo.lock` the hash of git dep URL changed\n9. Run `cargo local-registry -s Cargo.lock local-reg --git` to update local registry\n10. Uncomment `.cargo/config.toml`\n11. Edit your main package to call the newly added function in git dependency.\n12. Run `cargo build` and observe a failure on missing that function.\n\n</details>\n\nIf my findings are correct, the situation of this patch is still half broken. I am sorry I don't have too much inputs about how to fix it at this moment."
+    }
+  ]
+}

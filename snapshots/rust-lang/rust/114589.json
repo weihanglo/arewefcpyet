@@ -1,0 +1,47 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 114589,
+  "title": "impl Default for ExitCode",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "ijackson",
+  "created_at": "2023-08-07T15:48:19Z",
+  "closed_at": "2023-10-16T04:04:44Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors"
+  ],
+  "comments": [
+    {
+      "id": 1710761450,
+      "author": "dtolnay",
+      "created_at": "2023-09-07T20:57:00Z",
+      "updated_at": "2023-09-07T20:57:00Z",
+      "body": "@rust-lang/libs-api:\n@rfcbot fcp merge\n\nAlready in Rust 1.73 (current beta) we have approved `impl Default for ExitStatus` in https://github.com/rust-lang/rust/pull/106425, producing the success exit status.\n\nRecall that [`ExitStatus`](https://doc.rust-lang.org/std/process/struct.ExitStatus.html) is the thing you get from a subprocess and [`ExitCode`](https://doc.rust-lang.org/std/process/struct.ExitCode.html) is the thing you return from `main`. :sneezing_face:  "
+    },
+    {
+      "id": 1710761475,
+      "author": "rfcbot",
+      "created_at": "2023-09-07T20:57:01Z",
+      "updated_at": "2023-10-05T16:54:23Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [x] @m-ou-se\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1745025543,
+      "author": "rfcbot",
+      "created_at": "2023-10-03T13:52:10Z",
+      "updated_at": "2023-10-03T13:52:10Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/114589#issuecomment-1710761475). :bell:"
+    },
+    {
+      "id": 1761570091,
+      "author": "rfcbot",
+      "created_at": "2023-10-13T13:58:59Z",
+      "updated_at": "2023-10-13T13:58:59Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/114589#issuecomment-1710761475), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 55052,
+  "title": "Use read_unaligned instead of read in transmute_copy",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "newpavlov",
+  "created_at": "2018-10-13T22:02:21Z",
+  "closed_at": "2018-11-13T03:50:23Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 436389420,
+      "author": "alexcrichton",
+      "created_at": "2018-11-06T20:03:04Z",
+      "updated_at": "2018-11-06T20:03:04Z",
+      "body": "@rfcbot fcp merge\n\nI would personally agree that these semantics are correct for this function, not requiring the alignments match up. I'd like to make sure others agree, though"
+    },
+    {
+      "id": 436389424,
+      "author": "rfcbot",
+      "created_at": "2018-11-06T20:03:05Z",
+      "updated_at": "2018-11-11T22:43:19Z",
+      "body": "Team member @alexcrichton has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @Kimundi\n* [ ] @SimonSapin\n* [x] @alexcrichton\n* [x] @dtolnay\n* [x] @sfackler\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 437712748,
+      "author": "rfcbot",
+      "created_at": "2018-11-11T22:50:06Z",
+      "updated_at": "2018-11-11T22:50:06Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/55052#issuecomment-436389424). :bell:"
+    }
+  ]
+}

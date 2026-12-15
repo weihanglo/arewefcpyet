@@ -1,0 +1,61 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 3498,
+  "title": "Lifetime Capture Rules 2024",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "traviscross",
+  "created_at": "2023-09-25T07:06:08Z",
+  "closed_at": "2023-11-04T20:08:21Z",
+  "labels": [
+    "A-edition-2024",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 1745476410,
+      "author": "nikomatsakis",
+      "created_at": "2023-10-03T18:08:05Z",
+      "updated_at": "2023-10-03T18:08:05Z",
+      "body": "@rfcbot fcp merge\n\nThere hasn't been a lot of discussion here, but this decision has been discussed quite a bit elsewhere, including two design meetings and numerous bits of Zulip discussion. It's also important for consistency with async fn and RPIT in traits, as discussed in https://github.com/rust-lang/rust/pull/115822. Let's do it!"
+    },
+    {
+      "id": 1745476443,
+      "author": "rfcbot",
+      "created_at": "2023-10-03T18:08:06Z",
+      "updated_at": "2023-10-25T15:17:25Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @pnkfelix\n* [ ] @scottmcm\n* [x] @tmandry\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1745929130,
+      "author": "tmandry",
+      "created_at": "2023-10-04T00:21:36Z",
+      "updated_at": "2023-10-04T00:21:36Z",
+      "body": "Thank you for writing this RFC about such a detailed and nuanced topic, @traviscross, and for your earlier work driving the design conversations around it.\n\nI have left some feedback in comments above, but none of it is about the normative changes in the RFC itself. I feel confident that we have the right set of rules here.\n\nWhat's more, I'm really excited to tell users (especially async users) that we just made all those niggling lifetime bounds in their RPITs, and the ensuing confusion described in this RFC, disappear. I believe this is really a case where, syntactically speaking, less is more.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 1779515681,
+      "author": "joshtriplett",
+      "created_at": "2023-10-25T15:17:21Z",
+      "updated_at": "2023-10-25T15:17:21Z",
+      "body": "I can't help but wonder if we're going to end up wanting an equivalent to RFC 66 related to precise capture here in the future, but in the meantime:\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 1779515902,
+      "author": "rfcbot",
+      "created_at": "2023-10-25T15:17:27Z",
+      "updated_at": "2023-10-25T15:17:27Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3498#issuecomment-1745476443). :bell:"
+    },
+    {
+      "id": 1793473020,
+      "author": "rfcbot",
+      "created_at": "2023-11-04T15:19:05Z",
+      "updated_at": "2023-11-04T15:19:05Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3498#issuecomment-1745476443), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

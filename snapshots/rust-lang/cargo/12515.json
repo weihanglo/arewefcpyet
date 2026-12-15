@@ -1,0 +1,63 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 12515,
+  "title": "config: merge lists in precedence order",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "arlosi",
+  "created_at": "2023-08-16T16:25:58Z",
+  "closed_at": "2023-08-22T23:28:33Z",
+  "labels": [
+    "A-configuration",
+    "A-documenting-cargo-itself",
+    "S-waiting-on-bors",
+    "T-cargo",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 1680947746,
+      "author": "arlosi",
+      "created_at": "2023-08-16T16:48:45Z",
+      "updated_at": "2023-08-16T16:50:08Z",
+      "body": "Since this is a bug fix breaking change, let's make sure everyone is OK with it.\n\n@rfcbot merge"
+    },
+    {
+      "id": 1680951848,
+      "author": "arlosi",
+      "created_at": "2023-08-16T16:51:56Z",
+      "updated_at": "2023-08-16T16:51:56Z",
+      "body": "Thanks @weihanglo. Let's try again.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 1680951876,
+      "author": "rfcbot",
+      "created_at": "2023-08-16T16:51:57Z",
+      "updated_at": "2023-08-22T18:17:13Z",
+      "body": "Team member @arlosi has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Eh2406\n* [x] @Muscraft\n* [x] @arlosi\n* [x] @ehuss\n* [x] @epage\n* [x] @joshtriplett\n* [x] @weihanglo\n\nConcerns:\n\n* ~~raise-awareness~~ resolved by https://github.com/rust-lang/cargo/pull/12515#issuecomment-1688684580\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1684909142,
+      "author": "weihanglo",
+      "created_at": "2023-08-19T09:59:39Z",
+      "updated_at": "2023-08-19T09:59:39Z",
+      "body": "I'll check my box here but want to raise the awareness to a wider audience. I knew some large cooperations do weird configurations around `build.rustflags`. We should have a way to solicit feedback before specifying an unspecified behavior. An FCP period sounds too short to me.\n\n@rfcbot reviewed\n@rfcbot concern raise-awareness"
+    },
+    {
+      "id": 1688684580,
+      "author": "weihanglo",
+      "created_at": "2023-08-22T18:11:46Z",
+      "updated_at": "2023-08-22T18:11:46Z",
+      "body": "Oh no it's rfcbot\n\n@rfcbot resolve raise-awareness"
+    },
+    {
+      "id": 1688684718,
+      "author": "rfcbot",
+      "created_at": "2023-08-22T18:11:53Z",
+      "updated_at": "2023-08-22T18:11:53Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/cargo/pull/12515#issuecomment-1680951876). :bell:"
+    }
+  ]
+}

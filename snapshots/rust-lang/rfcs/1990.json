@@ -1,0 +1,95 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 1990,
+  "title": "Add external doc attribute to rustc",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "mgattozzi",
+  "created_at": "2017-05-04T18:31:59Z",
+  "closed_at": "2017-09-21T04:20:54Z",
+  "labels": [
+    "A-attributes",
+    "T-dev-tools",
+    "T-doc",
+    "T-rustdoc"
+  ],
+  "comments": [
+    {
+      "id": 321196961,
+      "author": "nrc",
+      "created_at": "2017-08-09T09:00:29Z",
+      "updated_at": "2017-08-09T09:00:29Z",
+      "body": "We discussed this again at this week's dev-tools meeting. I was pretty much alone in preferring the `include_str!` syntax. The feeling was that it was a bit hacky feeling and we'd prefer the nicer syntax (even if that was simply a sugar for `include_str!`).\n\nSo, with that in mind, I propose we enter FCP with intention to merge.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 321196963,
+      "author": "rfcbot",
+      "created_at": "2017-08-09T09:00:29Z",
+      "updated_at": "2017-08-15T17:28:05Z",
+      "body": "Team member @nrc has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @GuillaumeGomez\n* [x] @QuietMisdreavus\n* [x] @brson\n* [x] @frewsxcv\n* [x] @japaric\n* [x] @jonathandturner\n* [x] @killercup\n* [x] @michaelwoerister\n* [x] @nrc\n* [x] @steveklabnik\n\nNo concerns currently listed.\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/dikaiosune/rust-dashboard/blob/master/RFCBOT.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 321205956,
+      "author": "killercup",
+      "created_at": "2017-08-09T09:37:48Z",
+      "updated_at": "2017-08-09T09:37:48Z",
+      "body": "I'm in favor of `#[doc(include=\"...\")]`. You can find the minutes from the dev tools team meeting [here](https://github.com/nrc/dev-tools-team/blob/12594abd868a189318db32d900ec72cca1b286e6/minutes/meeting%20notes%202017-08-07.md#rfc-add-external-doc-attribute-to-rustc).\n\nOne thing to consider: When this feature is available, we should review our best practices for adding docs to crates. For example: Do we want to add a `docs/` directory and include the files as module-level docs? (I'm not proposing that here; just want to note that we should talk about that.)\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 321208434,
+      "author": "GuillaumeGomez",
+      "created_at": "2017-08-09T09:48:29Z",
+      "updated_at": "2017-08-09T09:48:29Z",
+      "body": "I'm also in favor of `#[doc(include=\"...\")]`.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 321252148,
+      "author": "QuietMisdreavus",
+      "created_at": "2017-08-09T13:17:16Z",
+      "updated_at": "2017-08-09T13:17:16Z",
+      "body": "@rfcbot reviewed\n\nScrolling up a little, i don't think we addressed this comment directly:\n\n> Regardless of syntax, would pointing to a missing or empty file cause the `missing_docs` lint to fire, or would it be a compile error?\n\nMy assumption would be that it would be just like `include_str!` and friends: If the file doesn't exist, it's a compile error."
+    },
+    {
+      "id": 321350731,
+      "author": "sophiajt",
+      "created_at": "2017-08-09T19:02:28Z",
+      "updated_at": "2017-08-09T19:02:28Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 322053411,
+      "author": "japaric",
+      "created_at": "2017-08-13T16:56:47Z",
+      "updated_at": "2017-08-13T16:56:47Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 322141736,
+      "author": "michaelwoerister",
+      "created_at": "2017-08-14T09:27:40Z",
+      "updated_at": "2017-08-14T09:27:40Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 322534817,
+      "author": "rfcbot",
+      "created_at": "2017-08-15T17:34:48Z",
+      "updated_at": "2017-08-15T17:34:48Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/1990#issuecomment-321196963). :bell:"
+    },
+    {
+      "id": 323845565,
+      "author": "QuietMisdreavus",
+      "created_at": "2017-08-21T20:33:09Z",
+      "updated_at": "2017-08-21T20:33:09Z",
+      "body": "@rfcbot concern Where paths are based"
+    },
+    {
+      "id": 325002701,
+      "author": "rfcbot",
+      "created_at": "2017-08-25T18:29:57Z",
+      "updated_at": "2017-08-25T18:29:57Z",
+      "body": "The final comment period is now complete."
+    }
+  ]
+}

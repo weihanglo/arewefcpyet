@@ -1,0 +1,68 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 65355,
+  "title": "Stabilize `!` in Rust 1.41.0",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "Centril",
+  "created_at": "2019-10-13T03:12:21Z",
+  "closed_at": "2019-11-21T17:53:08Z",
+  "labels": [
+    "A-never-type",
+    "S-waiting-on-author",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 541381214,
+      "author": "Centril",
+      "created_at": "2019-10-13T03:13:21Z",
+      "updated_at": "2019-10-13T03:16:40Z",
+      "body": "Dear language team and the community at large.\nHereby, I propose (which is the fourth time around for us) that we do stabilize `never_type`.\n\n@rfcbot merge"
+    },
+    {
+      "id": 541381215,
+      "author": "rfcbot",
+      "created_at": "2019-10-13T03:13:22Z",
+      "updated_at": "2019-11-06T20:46:54Z",
+      "body": "Team member @Centril has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Centril\n* [x] @cramertj\n* [x] @eddyb\n* [ ] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @pnkfelix\n* [x] @scottmcm\n* [x] @withoutboats\n\nConcerns:\n\n* ~~fallback~~ resolved by https://github.com/rust-lang/rust/pull/65355#issuecomment-548527922\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 541568377,
+      "author": "withoutboats",
+      "created_at": "2019-10-14T09:10:53Z",
+      "updated_at": "2019-10-14T09:10:53Z",
+      "body": "@rfcbot concern fallback\n\nThanks for raising this issue Simon. Because of your comment, I've taken a closer look at the fallback issue; previously I had been sitting out of this and letting other contributors handle it. I had not understood the extent of the breakage it introduced until now. This seems like a very egregiously breaking change to me:\n\n* This breakage causes undefined behavior in user code, not just a compilation error.\n* This breakage has known examples which crater could not catch because they were in platform specific code.\n* It would be unreasonable, in my opinion, to claim that the current fallback behavior was unspecified in a way that unsafe code could not rely on.\n* This breakage is not strictly necessary to unblock the most important component of this change (stabilizing `!`).\n\nPreviously, not following closely, I had understood the fallback issue to *only* be a matter of introducing type errors. But this is a much more serious breakage than that, and I don't think there has been enough work in proposing a plan to communicate this breakage and help the community prevent introducing UB as a result of this change.\n\nI'm personally still in favor of merging the proposal in #58184 as soon as possible. It does not seem appropriate to me to block #58184 while doing nothing to resolve the very valid concerns that have been blocking a more extensive stabilization."
+    },
+    {
+      "id": 548527922,
+      "author": "withoutboats",
+      "created_at": "2019-10-31T19:14:54Z",
+      "updated_at": "2019-10-31T19:16:50Z",
+      "body": "@rfcbot resolve fallback\n\n@scottmcm I don't understand the point.. if the trait is implemented by `()`, it should surely also work if the fallback is `()`. EDIT: I guess the point is maybe that you *don't* want this behavior? But `!` unifies with any type, so it should be valid as any return type at all."
+    },
+    {
+      "id": 550493414,
+      "author": "nikomatsakis",
+      "created_at": "2019-11-06T20:46:51Z",
+      "updated_at": "2019-11-07T10:49:38Z",
+      "body": "@rfcbot fcp reviewed\n\nI am happy to check my box (in fact, I thought I already did so) but I am feeling some concerns about the follow-up work. \n\nSpecifically, I am not sure if I think that an \"opt-in\" lint is sufficient. I do find @Centril's arguments [here](https://github.com/rust-lang/rust/pull/65355#issuecomment-550193109) fairly persuasive: I think the chance of this fallback change resulting in UB are fairly small. But I also agree with @Aaron1011 that it is hard for us to be sure.\n\nI think I would feel better if we were able to achieve a future-compatibility warning (ideally) or maybe a lint that came *after the fact* and detected code that was effected (not sure why that'd be easier), as opposed to an opt-in lint.\n\nHowever, I think that such a thing may be possible. I don't think the approach we used earlier was very good (*) (it effectively did \"taint tracking\" by having two different versions of unit), but I think we could try to do taint tracking at the point where we impose the fallback -- basically figuring out \"which types were resolved as a result of falling back to unit\". We could then see whether any of those types wound up in \"live MIR\".  There are different levels of this, but doing this well enough to detect cases like objc (and that is indeed the only pattern that I've seen in the wild) feels like it would suffice. @llogiq I'd be happy to talk to you on Zulip perhaps about how to implement that.\n\n(*) EDIT: I just want to clarify that this isn't a slight against the work that was done, it's just that over time it came to feel invasive, and I wouldn't want to repeat that approach.\n\nI think my preference here would be to go forward with the stabilization as planned and to open a separate tracking issue regarding the fallback. We would try to move quickly and create a lint that is good enough to detect the objc case of fallback \"tainting\" live values. We would then be able to do a crater run where we can use compilation failures as a good indication of potentially affected code.  I suppose that it would be even better if we were able to make use of an outdated objc crate a hard error, but at minimum getting a warning would be great.\n\n@Centril, I'd like to get your take on the above. I don't really think is a big delta on what we discussed in the meeting: the primary difference is that I feel like I am not sure yet if an opt-in lint would feel sufficient or not (but I feel pretty sure that a future-compat lint would be good)."
+    },
+    {
+      "id": 550493440,
+      "author": "rfcbot",
+      "created_at": "2019-11-06T20:46:56Z",
+      "updated_at": "2019-11-06T20:46:56Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/65355#issuecomment-541381215). :bell:"
+    },
+    {
+      "id": 554673061,
+      "author": "rfcbot",
+      "created_at": "2019-11-16T20:49:37Z",
+      "updated_at": "2019-11-16T20:49:37Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/65355#issuecomment-541381215), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

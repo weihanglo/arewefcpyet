@@ -1,0 +1,100 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 159744,
+  "title": "Allow unary operand types to be inferred later",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "chenyukang",
+  "created_at": "2026-07-22T21:44:24Z",
+  "closed_at": "2026-10-12T07:18:03Z",
+  "labels": [
+    "I-lang-radar",
+    "S-waiting-on-bors",
+    "T-compiler",
+    "T-lang",
+    "T-types",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce",
+    "waived-reference-pr"
+  ],
+  "comments": [
+    {
+      "id": 5414382306,
+      "author": "jackh726",
+      "created_at": "2026-08-25T17:45:15Z",
+      "updated_at": "2026-08-25T17:45:15Z",
+      "body": "@rfcbot merge types\n\nMinor change here. This `Not` and `Neg` unary operators use `resolve_vars_with_obligations` instead of `structurally_resolve_type`, which lets us infer the output from later information."
+    },
+    {
+      "id": 5414383652,
+      "author": "rust-rfcbot",
+      "created_at": "2026-08-25T17:45:22Z",
+      "updated_at": "2026-09-23T15:37:19Z",
+      "body": "@jackh726 has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @BoxyUwU\n* [x] @jackh726\n* [x] @lcnr\n* [x] @oli-obk\n* [ ] @spastorino\n\nConcerns:\n\n* ~~lang-decision~~ resolved by https://github.com/rust-lang/rust/pull/159744#issuecomment-5797813669\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 5632167614,
+      "author": "rust-rfcbot",
+      "created_at": "2026-09-11T09:08:54Z",
+      "updated_at": "2026-09-11T09:08:54Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/159744#issuecomment-5414383652). :bell:"
+    },
+    {
+      "id": 5700115689,
+      "author": "jackh726",
+      "created_at": "2026-09-16T15:32:38Z",
+      "updated_at": "2026-09-16T15:32:38Z",
+      "body": "@rfcbot concern lang-decision\n\n@rust-lang/lang wants to discuss this further"
+    },
+    {
+      "id": 5797808268,
+      "author": "nikomatsakis",
+      "created_at": "2026-09-23T15:36:53Z",
+      "updated_at": "2026-09-23T15:39:02Z",
+      "body": "@rfcbot poll\n\nWe discussed this in the lang-team meeting. Meeting consensus was that we are ok with this and so we decided not to create a rfcbot merge (but I'm using the poll so people can signal their assent).\n\nWe discussed two questions: what is the motivation for this change and are we ok with not having auto-deref here. The answer to both came down to a consistency argument. We felt that `!x` is conceptually similar to binary operators like `x + y` that consume a value and *not* similar to place-operators like index and field access. This change (iiuc) makes the type checker for `!` behave more analogously to `+` (i.e., it consumes the value it is applied to directly and it creates a pending trait obligation that can be constrained at any point during method type checking). Similarly, `+` does not autoderef. Therefore, this makes sense."
+    },
+    {
+      "id": 5797809279,
+      "author": "rust-rfcbot",
+      "created_at": "2026-09-23T15:36:57Z",
+      "updated_at": "2026-09-23T15:41:23Z",
+      "body": "@nikomatsakis has asked teams: T-compiler, T-types, for consensus on: \n > \n\n* [ ] @BoxyUwU\n* [ ] @Mark-Simulacrum\n* [ ] @TaKO8Ki\n* [ ] @davidtwco\n* [ ] @estebank\n* [ ] @jackh726\n* [ ] @jdonszelmann\n* [ ] @jieyouxu\n* [ ] @lcnr\n* [ ] @nnethercote\n* [ ] @oli-obk\n* [ ] @petrochenkov\n* [ ] @spastorino\n* [ ] @wesleywiser\n"
+    },
+    {
+      "id": 5797813669,
+      "author": "jackh726",
+      "created_at": "2026-09-23T15:37:14Z",
+      "updated_at": "2026-09-23T15:37:14Z",
+      "body": "@rfcbot resolve lang-decision\n\nsee poll"
+    },
+    {
+      "id": 5797815779,
+      "author": "rust-rfcbot",
+      "created_at": "2026-09-23T15:37:22Z",
+      "updated_at": "2026-09-23T15:37:22Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/159744#issuecomment-5414383652). :bell:"
+    },
+    {
+      "id": 5797826681,
+      "author": "nikomatsakis",
+      "created_at": "2026-09-23T15:38:04Z",
+      "updated_at": "2026-09-23T15:38:04Z",
+      "body": "@rfcbot poll lang\n\nWe discussed this in the lang-team meeting. Meeting consensus was that we are ok with this and so we decided not to create a rfcbot merge (but I'm using the poll so people can signal their assent).\n\nWe discussed two questions: what is the motivation for this change and are we ok with not having auto-deref here. The answer to both came down to a consistency argument. We felt that !x is conceptually similar to binary operators like x + y that consume a value and not similar to place-operators like index and field access. This change (iiuc) makes the type checker for ! behave more analogously to + (i.e., it consumes the value it is applied to directly and it creates a pending trait obligation that can be constrained at any point during method type checking). Similarly, + does not autoderef. Therefore, this makes sense."
+    },
+    {
+      "id": 5797827379,
+      "author": "rust-rfcbot",
+      "created_at": "2026-09-23T15:38:06Z",
+      "updated_at": "2026-09-23T15:38:06Z",
+      "body": "@nikomatsakis has asked teams: T-lang, for consensus on: \n > \n\n"
+    },
+    {
+      "id": 5970665160,
+      "author": "rust-rfcbot",
+      "created_at": "2026-10-03T15:39:23Z",
+      "updated_at": "2026-10-03T15:39:23Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/159744#issuecomment-5414383652), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

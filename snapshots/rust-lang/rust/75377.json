@@ -1,0 +1,43 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 75377,
+  "title": "Fix Debug implementations of some of the HashMap and BTreeMap iterator types",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "canova",
+  "created_at": "2020-08-10T21:10:11Z",
+  "closed_at": "2020-10-03T00:43:24Z",
+  "labels": [
+    "A-btree",
+    "A-collections",
+    "A-hashtable",
+    "S-waiting-on-bors",
+    "S-waiting-on-fcp",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 671642247,
+      "author": "dtolnay",
+      "created_at": "2020-08-10T23:38:24Z",
+      "updated_at": "2020-08-10T23:38:24Z",
+      "body": "@rfcbot fcp merge\n\nThis PR relaxes the bounds on the following stable Debug impls:\n\n```diff\n\n  impl<K, V> Debug for std::collections::btree_map::ValuesMut<'_, K, V>\n  where\n-     K: Debug,\n      V: Debug;\n\n  impl<K, V> Debug for std::collections::hash_map::ValuesMut<'_, K, V>\n  where\n-     K: Debug,\n      V: Debug;\n```\n\nIt also does the same for these, though all of these are unstable types:\n\n```diff\n  impl<K, V> Debug for std::collections::btree_map::IntoKeys<K, V>\n  where\n      K: Debug,\n-     V: Debug;\n\n  impl<K, V> Debug for std::collections::btree_map::IntoValues<K, V>\n  where\n-     K: Debug,\n      V: Debug;\n\n  impl<K, V> Debug for std::collections::hash_map::IntoKeys<K, V>\n  where\n      K: Debug,\n-     V: Debug;\n\n  impl<K, V> Debug for std::collections::hash_map::IntoValues<K, V>\n  where\n-     K: Debug,\n      V: Debug;\n```\n\nThis matches the existing signatures of the Debug impls on these stable types:\n\n- `std::collections::btree_map::Keys`\n- `std::collections::btree_map::Values`\n- `std::collections::hash_map::Keys`\n- `std::collections::hash_map::Values`"
+    },
+    {
+      "id": 671642255,
+      "author": "rfcbot",
+      "created_at": "2020-08-10T23:38:25Z",
+      "updated_at": "2020-09-29T04:10:45Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @KodrAus\n* [ ] @SimonSapin\n* [x] @dtolnay\n* [x] @sfackler\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 700415696,
+      "author": "rfcbot",
+      "created_at": "2020-09-29T04:15:49Z",
+      "updated_at": "2020-09-29T04:15:49Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/75377#issuecomment-671642255). :bell:"
+    }
+  ]
+}

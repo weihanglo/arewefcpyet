@@ -1,0 +1,48 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 113199,
+  "title": "Infer type in irrefutable slice patterns with fixed length as array ",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "b-naber",
+  "created_at": "2023-06-30T12:02:45Z",
+  "closed_at": "2023-08-03T13:36:56Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-types",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 1630243555,
+      "author": "lcnr",
+      "created_at": "2023-07-11T06:47:16Z",
+      "updated_at": "2023-07-13T09:22:31Z",
+      "body": "This PR infers the type of slice pattern in irrefutable positions, i.e. let bindings, to an array with the length of the pattern. This inference incompletely assumes that no match ergonomics are taking place and the type of the pattern is an array, not a reference to an array. This matches the behavior of other patterns: https://github.com/rust-lang/rust/issues/76342#issuecomment-1578787870. We do not make inference progress if the slice pattern contains a `..` subpattern.\n\nThis behavior is generally desirable when using `TryFrom`, i.e. `let [a, b] = slice.try_into()?;`.\n\n```rust\n#![allow(unused_variables)]\nstruct Zeroes;\nimpl Into<&'static [usize; 3]> for Zeroes {\n    fn into(self) -> &'static [usize; 3] { &[0; 3] }\n}\nimpl Into<[usize; 3]> for Zeroes {\n    fn into(self) -> [usize; 3] { [0; 3] }\n}\nfn main() {\n    let [a, b, c] = Zeroes.into();\n    let [d, e, f] = <Zeroes as Into<&'static [usize; 3]>>::into(Zeroes);\n    let &[g, h, i] = Zeroes.into();\n    let [j, k, l]: [usize; _] = Zeroes.into();\n    let [m, n, o]: &[usize; _] = Zeroes.into();\n\n    // check the binding mode of these patterns:\n    let _: &[usize] = &[a, b, c, g, h, i, j, k, l];\n    let _: &[&usize] = &[d, e, f, m, n, o];\n\n}\n```\n\nThis also works for nested slice pattern, see https://github.com/rust-lang/rust/blob/046d751e4f5351e40e1a7f96dc3ee73ab0fe5dc7/tests/ui/pattern/slice-patterns-nested.rs#L4-L15\n\n\nGiven that this is a detail of type inference, I think this is full t-types, cc @rust-lang/lang \n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 1630243572,
+      "author": "rfcbot",
+      "created_at": "2023-07-11T06:47:17Z",
+      "updated_at": "2023-07-18T03:27:27Z",
+      "body": "Team member @lcnr has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @BoxyUwU\n* [x] @aliemjay\n* [x] @compiler-errors\n* [x] @jackh726\n* [x] @lcnr\n* [ ] @nikomatsakis\n* [x] @oli-obk\n* [x] @spastorino\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1639287875,
+      "author": "rfcbot",
+      "created_at": "2023-07-18T03:30:41Z",
+      "updated_at": "2023-07-18T03:30:41Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/113199#issuecomment-1630243572). :bell:"
+    },
+    {
+      "id": 1654937780,
+      "author": "rfcbot",
+      "created_at": "2023-07-28T03:34:13Z",
+      "updated_at": "2023-07-28T03:34:13Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/113199#issuecomment-1630243572), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

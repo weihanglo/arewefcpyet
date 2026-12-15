@@ -1,0 +1,65 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 43570,
+  "title": "Tracking issue for RefCell::{replace, swap}",
+  "kind": "issue",
+  "state": "closed",
+  "author": "alexcrichton",
+  "created_at": "2017-07-31T15:46:26Z",
+  "closed_at": "2019-03-31T20:28:01Z",
+  "labels": [
+    "B-RFC-approved",
+    "B-RFC-implemented",
+    "B-unstable",
+    "C-tracking-issue",
+    "E-easy",
+    "E-help-wanted",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 373921609,
+      "author": "SimonSapin",
+      "created_at": "2018-03-17T13:50:43Z",
+      "updated_at": "2018-03-17T13:50:43Z",
+      "body": "`replace_with` was not stabilized together with `replace` and `swap` in #46517 because it wasn’t part of https://github.com/rust-lang/rfcs/pull/2057.\n\nLet’s stabilize it now, perhaps with the “corresponds to `std::mem::replace`” bit of doc removed per https://github.com/rust-lang/rust/pull/45819#issuecomment-347847981\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 373921611,
+      "author": "rfcbot",
+      "created_at": "2018-03-17T13:50:44Z",
+      "updated_at": "2019-02-20T18:16:08Z",
+      "body": "Team member @SimonSapin has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Kimundi\n* [x] @SimonSapin\n* [ ] @alexcrichton\n* [x] @aturon\n* [x] @dtolnay\n* [x] @sfackler\n* [x] @withoutboats\n\nConcerns:\n\n* ~~footgun~~ resolved by https://github.com/rust-lang/rust/issues/43570#issuecomment-465694156\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 374230403,
+      "author": "alexcrichton",
+      "created_at": "2018-03-19T14:26:14Z",
+      "updated_at": "2018-03-19T14:26:14Z",
+      "body": "@rfcbot concern footgun\n\nI'd personally be somewhat concerned about the `replace_with` API in terms of the intended use case of `RefCell`. Used in the case where mutability doesn't cut it usage of `RefCell` often implies lots of aliasing all over the place which is often difficult to determine statically. As a result correct progress mostly minimize the amount of time a `RefCell` is borrowed or otherwise used for. I'd be worried that allowing an arbitrary closure in `replace_with` is hiding the fact that you're borrowing the `RefCell` for the duration of the entire closure. It may be clearer to force authors to explicitly take a borrow and map it to see where the borrow duration runs?"
+    },
+    {
+      "id": 465694156,
+      "author": "alexcrichton",
+      "created_at": "2019-02-20T18:16:07Z",
+      "updated_at": "2019-02-20T18:16:07Z",
+      "body": "@rfcbot resolve footgun\n\nI don't want to personally be on the hook for blocking this any more"
+    },
+    {
+      "id": 465694173,
+      "author": "rfcbot",
+      "created_at": "2019-02-20T18:16:09Z",
+      "updated_at": "2019-02-20T18:16:09Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/43570#issuecomment-373921611). :bell:"
+    },
+    {
+      "id": 468946401,
+      "author": "rfcbot",
+      "created_at": "2019-03-02T18:23:12Z",
+      "updated_at": "2019-03-02T18:23:12Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/43570#issuecomment-373921611), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

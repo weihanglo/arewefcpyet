@@ -1,0 +1,56 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 70530,
+  "title": "Tracking Issue for {BTreeMap,BTreeSet}::extract_if",
+  "kind": "issue",
+  "state": "closed",
+  "author": "ssomers",
+  "created_at": "2020-03-29T11:10:35Z",
+  "closed_at": "2025-09-13T13:58:42Z",
+  "labels": [
+    "A-btree",
+    "B-unstable",
+    "C-tracking-issue",
+    "I-libs-radar",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 2972049263,
+      "author": "Amanieu",
+      "created_at": "2025-06-14T00:46:56Z",
+      "updated_at": "2025-06-14T00:46:56Z",
+      "body": "In our previous meeting the range argument was the only concern. Now that this is resolved this should be good to stabilize.\n\n@rfcbot merge"
+    },
+    {
+      "id": 2972049294,
+      "author": "rfcbot",
+      "created_at": "2025-06-14T00:46:58Z",
+      "updated_at": "2025-08-05T13:02:56Z",
+      "body": "Team member @Amanieu has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @BurntSushi\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [x] @m-ou-se\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2972239241,
+      "author": "dtolnay",
+      "created_at": "2025-06-14T04:15:17Z",
+      "updated_at": "2025-06-14T04:17:04Z",
+      "body": "The signature of `BTreeSet::extract_if` is weird. I put up a fix in https://github.com/rust-lang/rust/pull/142484.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 3155129271,
+      "author": "rfcbot",
+      "created_at": "2025-08-05T13:03:18Z",
+      "updated_at": "2025-08-05T13:03:18Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/70530#issuecomment-2972049294). :bell:"
+    },
+    {
+      "id": 3191454465,
+      "author": "rfcbot",
+      "created_at": "2025-08-15T13:04:09Z",
+      "updated_at": "2025-08-15T13:04:09Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/70530#issuecomment-2972049294), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

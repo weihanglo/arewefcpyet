@@ -1,0 +1,60 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 63599,
+  "title": "Stabilize RFC 2451, re-rebalance coherence",
+  "kind": "issue",
+  "state": "closed",
+  "author": "nikomatsakis",
+  "created_at": "2019-08-15T15:53:36Z",
+  "closed_at": "2019-11-09T09:33:17Z",
+  "labels": [
+    "F-re_rebalance_coherence",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 521693269,
+      "author": "nikomatsakis",
+      "created_at": "2019-08-15T15:55:30Z",
+      "updated_at": "2019-08-15T15:55:30Z",
+      "body": "@rfcbot fcp merge\n\nDear @rust-lang/lang, I propose that we **stabilize** the re-rebalancing coherence changes. This issue opens with a description of the changes and some examination of test cases. Please review and feel free to note any missing patterns, I'm opening a PR shortly adding and adjusting tests as needed. \n\nAlso, I don't think we've updated the reference, so I've included a checklist item to do that."
+    },
+    {
+      "id": 521693592,
+      "author": "rfcbot",
+      "created_at": "2019-08-15T15:56:26Z",
+      "updated_at": "2019-10-14T06:33:57Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Centril\n* [x] @cramertj\n* [x] @eddyb\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @pnkfelix\n* [x] @scottmcm\n* [x] @withoutboats\n\nConcerns:\n\n* ~~make-sure-we-add-these-tests~~ resolved by https://github.com/rust-lang/rust/issues/63599#issuecomment-541519161\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 521763679,
+      "author": "Centril",
+      "created_at": "2019-08-15T19:19:54Z",
+      "updated_at": "2019-08-15T19:19:54Z",
+      "body": "> I will open a PR shortly covering one missing pattern, where the Ti with the local type is T2:\n> \n>     * `impl<T> Foreign<Foreign<T>, Local> for Foreign<T>`\n> \n>     * XXX tests involving fundamental\n\n@rfcbot concern make-sure-we-add-these-tests\n\n:)"
+    },
+    {
+      "id": 541519161,
+      "author": "Centril",
+      "created_at": "2019-10-14T06:33:55Z",
+      "updated_at": "2019-10-14T06:33:55Z",
+      "body": "@rfcbot resolve make-sure-we-add-these-tests\n@rfcbot reviewed\n\nLet's handle the tests with the stabilization PR. :)\n@weiznich Perhaps you'd like to author the stabilization PR?"
+    },
+    {
+      "id": 541519175,
+      "author": "rfcbot",
+      "created_at": "2019-10-14T06:33:58Z",
+      "updated_at": "2019-10-14T06:33:58Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/63599#issuecomment-521693592). :bell:"
+    },
+    {
+      "id": 545770029,
+      "author": "rfcbot",
+      "created_at": "2019-10-24T06:42:16Z",
+      "updated_at": "2019-10-24T06:42:16Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/63599#issuecomment-521693592), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

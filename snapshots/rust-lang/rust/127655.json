@@ -1,0 +1,54 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 127655,
+  "title": "turn `invalid_type_param_default` into a `FutureReleaseErrorReportInDeps`",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "RalfJung",
+  "created_at": "2024-07-12T14:36:54Z",
+  "closed_at": "2024-08-05T06:54:46Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "S-waiting-on-fcp",
+    "T-types",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 2229247607,
+      "author": "compiler-errors",
+      "created_at": "2024-07-15T19:39:44Z",
+      "updated_at": "2024-07-15T19:45:20Z",
+      "body": "This PR bumps `invalid_type_param_default` to an FCW that **does** report in deps, and removes the `default_type_parameter_fallback` feature gate which currently exists **solely** to suppress that lint. Given the complicated nature of type parameter fallback, this feature deserves a total redesign and right now represents a (very light, but still worth cleaning up) tech debt burden in the compiler.\n\nGiven the feature being an (intended) type system feature, this seems to me a pretty clear types FCP.\n\nThere should be no fallout (so ignore the crater run above) since this PR was adjusted **not** to bump the lint to an error but instead just make the FCW report in deps, due to a lot of fallout (namely, lots of transitive dependents of `typemap`).\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 2229247656,
+      "author": "rfcbot",
+      "created_at": "2024-07-15T19:39:46Z",
+      "updated_at": "2024-07-25T14:40:48Z",
+      "body": "Team member @compiler-errors has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @BoxyUwU\n* [ ] @aliemjay\n* [x] @compiler-errors\n* [ ] @jackh726\n* [x] @lcnr\n* [x] @nikomatsakis\n* [x] @oli-obk\n* [x] @spastorino\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2250503929,
+      "author": "nikomatsakis",
+      "created_at": "2024-07-25T14:40:33Z",
+      "updated_at": "2024-07-25T14:40:33Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 2250504811,
+      "author": "rfcbot",
+      "created_at": "2024-07-25T14:40:50Z",
+      "updated_at": "2024-07-25T14:40:50Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/127655#issuecomment--2065719640). :bell:"
+    },
+    {
+      "id": 2267567828,
+      "author": "rfcbot",
+      "created_at": "2024-08-04T14:43:36Z",
+      "updated_at": "2024-08-04T14:43:36Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/127655#issuecomment--2065719640), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

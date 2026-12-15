@@ -1,0 +1,43 @@
+{
+  "repo": "rust-lang/unsafe-code-guidelines",
+  "number": 620,
+  "title": "Does `&[!]` have a restriction on its length metadata?",
+  "kind": "issue",
+  "state": "closed",
+  "author": "scottmcm",
+  "created_at": "2026-08-20T22:31:36Z",
+  "closed_at": "2026-09-06T13:38:14Z",
+  "labels": [
+    "T-opsem"
+  ],
+  "comments": [
+    {
+      "id": 5423212175,
+      "author": "RalfJung",
+      "created_at": "2026-08-26T09:19:46Z",
+      "updated_at": "2026-08-31T01:57:14Z",
+      "body": "Since I think we effectively left this unresolved in our previous FCP on references to uninhabited types being themselves uninhabited, I propose that for validity of wide references to unsized types, we defined inhabitedness of the unsized tail as follows:\n- `dyn Trait` inherits the inhabitedness from the actual underlying type encoded in the metadata. In particular, `&dyn Send` with a vtable for the `!` type is invalid as the pointee type is uninhabited.\n- `[U]` is inhabited if `U` is inhabited or the length metadata is 0. In particular, `&[!]` requires the length metadata to be 0.\n\n\n@rfcbot fcp merge "
+    },
+    {
+      "id": 5423212797,
+      "author": "rust-rfcbot",
+      "created_at": "2026-08-26T09:19:49Z",
+      "updated_at": "2026-08-31T01:57:37Z",
+      "body": "@RalfJung has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @CAD97\n* [x] @RalfJung\n* [ ] @digama0\n* [ ] @joshlf\n* [x] @saethlin\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 5559585168,
+      "author": "RalfJung",
+      "created_at": "2026-09-06T13:37:34Z",
+      "updated_at": "2026-09-06T13:37:34Z",
+      "body": "Looks like we're doing this via joint FCP with t-lang in https://github.com/rust-lang/reference/pull/2337. I'll close this one and carry over the checkmarks.\n\n@rfcbot fcp cancel"
+    },
+    {
+      "id": 5559586109,
+      "author": "rust-rfcbot",
+      "created_at": "2026-09-06T13:37:44Z",
+      "updated_at": "2026-09-06T13:37:44Z",
+      "body": "@RalfJung proposal cancelled."
+    }
+  ]
+}

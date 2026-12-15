@@ -1,0 +1,46 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 3283,
+  "title": "RFC 3283: Backward compatible default features",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "tbu-",
+  "created_at": "2022-06-23T14:06:07Z",
+  "closed_at": "2022-11-11T17:59:14Z",
+  "labels": [
+    "T-cargo",
+    "closed",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 1298865846,
+      "author": "joshtriplett",
+      "created_at": "2022-11-01T17:25:31Z",
+      "updated_at": "2022-11-01T17:25:31Z",
+      "body": "We've discussed this in a few @rust-lang/cargo meetings. In particular, we're especially not in favor of the idea of having the version specified in `Cargo.toml` affect feature resolution, as opposed to the version actually selected by the resolver.\n\nIn general, we feel like we're favoring an approach more like https://github.com/rust-lang/cargo/issues/3126 rather than this approach. (That still needs some details worked out, though.)\n\n@rfcbot close"
+    },
+    {
+      "id": 1298865879,
+      "author": "rfcbot",
+      "created_at": "2022-11-01T17:25:32Z",
+      "updated_at": "2022-11-01T17:47:57Z",
+      "body": "Team member @joshtriplett has proposed to close this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Eh2406\n* [x] @ehuss\n* [x] @epage\n* [x] @joshtriplett\n* [ ] @weihanglo\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1298893964,
+      "author": "rfcbot",
+      "created_at": "2022-11-01T17:49:57Z",
+      "updated_at": "2022-11-01T17:49:57Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3283#issuecomment-1298865879). :bell:"
+    },
+    {
+      "id": 1312004751,
+      "author": "rfcbot",
+      "created_at": "2022-11-11T17:59:12Z",
+      "updated_at": "2022-11-11T17:59:12Z",
+      "body": "The final comment period, with a disposition to **close**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3283#issuecomment-1298865879), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis is now closed."
+    }
+  ]
+}

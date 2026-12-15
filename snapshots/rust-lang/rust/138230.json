@@ -1,0 +1,93 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 138230,
+  "title": "Add `raw_borrows_via_references` lint",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "obeis",
+  "created_at": "2025-03-08T14:44:17Z",
+  "closed_at": "2026-07-31T08:06:52Z",
+  "labels": [
+    "A-query-system",
+    "I-lang-radar",
+    "O-windows",
+    "S-waiting-on-bors",
+    "T-compiler",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 4796792952,
+      "author": "traviscross",
+      "created_at": "2026-06-25T07:15:16Z",
+      "updated_at": "2026-07-14T21:04:25Z",
+      "body": "Makes sense to me.  Thanks @obeis and @RalfJung.\n\n\nThis lint is proposed at allow-by-default so it can land while we adjust the standard library and gauge effects on the ecosystem.\n\n*Edit 2026-07-14*[^1]: I propose this lint under the name `raw_borrows_via_references`.\n\n[^1]: Nobody on lang other than me had checked a box at the point of this edit.\n\n@rfcbot fcp merge lang\n\n---\n\nIn terms of the current implementation, I understand the following to be true.\n\n```rust\nfn redundant_block(x: u8) {\n    let _x = { &x } as *const u8;\n}\n```\n\nIt doesn't fire for the above, but should.\n\n```rust\nfn vec_index_deref(x: *mut Vec<u8>) -> *mut u8 {\n    unsafe { &mut (*x)[0] as *mut u8 }\n}\n```\n\nIt fires for this one, but should not, because the place isn't reachable through built-in projections and so a reference is materialized in MIR regardless.  After applying the lint's suggestion, the MIR is the same, and the `dangerous_implicit_autorefs` lint still fires.\n\n```rust\nfn vec_index(v: &mut Vec<u8>) -> *mut u8 {\n    &mut v[0] as *mut u8\n}\n```\n\nSimilar to the above, the lint fires and applying the suggestion results in code that produces the same MIR.  (In this case, though, `dangerous_implicit_autorefs` doesn't fire.)\n"
+    },
+    {
+      "id": 4796793208,
+      "author": "rust-rfcbot",
+      "created_at": "2026-06-25T07:15:19Z",
+      "updated_at": "2026-07-20T05:39:47Z",
+      "body": "@traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nConcerns:\n\n* ~~name-and-scope~~ resolved by https://github.com/rust-lang/rust/pull/138230#issuecomment-5019125725\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 4802292738,
+      "author": "traviscross",
+      "created_at": "2026-06-25T17:16:31Z",
+      "updated_at": "2026-06-25T17:16:31Z",
+      "body": "@rfcbot concern name-and-scope\n\n@ehuss asked:\n\n> Is there an intention for this lint to cover any situation where a borrow is \"unnecessary\"? For example, would it also encompass [`clippy::needless_borrow`](https://rust-lang.github.io/rust-clippy/master/index.html?search=refer#needless_borrow) in the future? I ask because:\n> \n> * The current description doesn't say what the current limitations are, or what the future intentions are.\n> * `needless_borrow` can be a little controversial. (It seems from comments here, even `borrow_as_ptr` is a little controversial, though seems less so.)\n> * The lint name can be confusing depending on what the intentions are here.\n\n@RalfJung's reply was:\n\n> > Is there an intention for this lint to cover any situation where a borrow is \"unnecessary\"?\n> \n> Not from my side, no. It is specifically about borrows that are unnecessary _where removing them actually can make a semantic difference_ (which I think can only happen if removing the borrow entirely avoids creating any reference, using only raw pointers instead).\n\nIf we mean to limit the scope of the lint in this way, probably the current name is a bit too encompassing.  Do we have any other ideas for that?  As @ehuss notes, it'd be good to include these intended scope restrictions in the lint documentation as well."
+    },
+    {
+      "id": 4982505059,
+      "author": "scottmcm",
+      "created_at": "2026-07-15T15:44:11Z",
+      "updated_at": "2026-07-15T15:44:11Z",
+      "body": "Now that we have `&raw`, let's do this!  Helping people stay in pointer-land is good.\n\n@rfcbot reviewed "
+    },
+    {
+      "id": 4982547337,
+      "author": "tmandry",
+      "created_at": "2026-07-15T15:48:26Z",
+      "updated_at": "2026-07-15T15:48:26Z",
+      "body": "I like the new proposed name `raw_borrows_via_references`.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 4982554993,
+      "author": "nikomatsakis",
+      "created_at": "2026-07-15T15:49:13Z",
+      "updated_at": "2026-07-15T15:49:13Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 4982557969,
+      "author": "joshtriplett",
+      "created_at": "2026-07-15T15:49:29Z",
+      "updated_at": "2026-07-15T15:49:29Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 5019125725,
+      "author": "traviscross",
+      "created_at": "2026-07-20T05:39:38Z",
+      "updated_at": "2026-07-20T05:39:38Z",
+      "body": "Thanks @obeis and @Urgau.  And thanks to @kpreid for the naming suggestion.\n\n@rfcbot resolve name-and-scope\n\n"
+    },
+    {
+      "id": 5019126582,
+      "author": "rust-rfcbot",
+      "created_at": "2026-07-20T05:39:49Z",
+      "updated_at": "2026-07-20T05:39:49Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/138230#issuecomment-4796793208). :bell:"
+    },
+    {
+      "id": 5127056493,
+      "author": "rust-rfcbot",
+      "created_at": "2026-07-30T05:40:57Z",
+      "updated_at": "2026-07-30T05:40:57Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/138230#issuecomment-4796793208), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

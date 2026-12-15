@@ -1,0 +1,45 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 2369,
+  "title": "RFC: Non-selfexhausting Drain",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "Emerentius",
+  "created_at": "2018-03-24T14:04:04Z",
+  "closed_at": "2018-04-09T09:01:08Z",
+  "labels": [
+    "T-libs-api",
+    "final-comment-period",
+    "postponed"
+  ],
+  "comments": [
+    {
+      "id": 376888462,
+      "author": "SimonSapin",
+      "created_at": "2018-03-28T13:34:28Z",
+      "updated_at": "2018-03-28T13:34:28Z",
+      "body": "This RFC came up when the libs team discussed the unstable `drain_filter` method https://github.com/rust-lang/rust/issues/43244 and the consensus was to **not** stabilize more `drain`-like methods at the moment.\n\nWe’d like to see experimentation to attempt to generalize into a smaller API surface various combinations of draining:\n\n* A sub-range (through `RangeArgument` a.k.a. `RangeBounds`) v.s. the entire collection (though the latter could be achieved by passing `..`, a value of type `RangeFull`).\n* Draining everything (possibly within that range) v.s. only elements that match a boolean predicate\n* Self-exhausting on drop v.s. not (leaving the rest of the elements in the collection).\n\nPossibilities might include \"overloading\" a method by making it generic, or a builder pattern.\n\n(One constraint is that the `drain` method is stable. It can possibly be generalized, but only in backward-compatible ways.)\n\nThis would likely be in a new RFC rather than taking this one as-is:\n\n@rfcbot fcp postpone"
+    },
+    {
+      "id": 376888465,
+      "author": "rfcbot",
+      "created_at": "2018-03-28T13:34:29Z",
+      "updated_at": "2018-04-10T08:43:08Z",
+      "body": "Team member @SimonSapin has proposed to postpone this. The next step is review by the rest of the tagged teams:\n\n* [x] @Kimundi\n* [x] @SimonSapin\n* [x] @alexcrichton\n* [x] @aturon\n* [x] @dtolnay\n* [x] @sfackler\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 377191896,
+      "author": "rfcbot",
+      "created_at": "2018-03-29T10:22:14Z",
+      "updated_at": "2018-03-29T10:22:14Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2369#issuecomment-376888465). :bell:"
+    },
+    {
+      "id": 379539411,
+      "author": "rfcbot",
+      "created_at": "2018-04-08T10:30:47Z",
+      "updated_at": "2018-04-08T10:30:47Z",
+      "body": "The final comment period is now complete."
+    }
+  ]
+}

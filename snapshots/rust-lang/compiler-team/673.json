@@ -1,0 +1,45 @@
+{
+  "repo": "rust-lang/compiler-team",
+  "number": 673,
+  "title": " Add `$message_type` field to distinguish json diagnostic outputs",
+  "kind": "issue",
+  "state": "closed",
+  "author": "jsgf",
+  "created_at": "2023-09-09T06:35:31Z",
+  "closed_at": "2023-11-17T10:46:48Z",
+  "labels": [
+    "T-compiler",
+    "major-change",
+    "major-change-accepted"
+  ],
+  "comments": [
+    {
+      "id": 1713521544,
+      "author": "oli-obk",
+      "created_at": "2023-09-11T09:33:46Z",
+      "updated_at": "2023-09-11T09:33:46Z",
+      "body": "since this is insta-stable\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 1713521573,
+      "author": "rfcbot",
+      "created_at": "2023-09-11T09:33:47Z",
+      "updated_at": "2023-11-02T16:07:09Z",
+      "body": "Team member @oli-obk has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Aaron1011\n* [x] @cjgillot\n* [x] @compiler-errors\n* [x] @davidtwco\n* [x] @eddyb\n* [x] @estebank\n* [x] @jackh726\n* [x] @lcnr\n* [x] @matthewjasper\n* [x] @michaelwoerister\n* [ ] @nagisa\n* [x] @oli-obk\n* [x] @petrochenkov\n* [x] @pnkfelix\n* [x] @wesleywiser\n\nConcerns:\n\n* ~~`type` field name is confusing~~ resolved by https://github.com/rust-lang/compiler-team/issues/673#issuecomment-1761965419\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1714437135,
+      "author": "oli-obk",
+      "created_at": "2023-09-11T19:11:37Z",
+      "updated_at": "2023-09-11T19:11:37Z",
+      "body": "@rfcbot concern `type` field name is confusing\n\nThe first impression several compiler contributors (including me) had, was that the field will be storing a type that is somehow relevant to some diagnostics.\n\nWe should pick something that isn't confusable with other information that is often used in a similar context. `output_kind`, `message_kind`, or sth seem less ambiguous "
+    },
+    {
+      "id": 1761965419,
+      "author": "oli-obk",
+      "created_at": "2023-10-13T18:08:44Z",
+      "updated_at": "2023-10-13T18:08:44Z",
+      "body": "@rfcbot resolve `type` field name is confusing"
+    }
+  ]
+}

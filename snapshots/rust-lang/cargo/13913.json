@@ -1,0 +1,42 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 13913,
+  "title": "Add special `check-cfg` lint config for the `unexpected_cfgs` lint",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "Urgau",
+  "created_at": "2024-05-14T20:12:30Z",
+  "closed_at": "2024-05-17T17:24:10Z",
+  "labels": [
+    "A-build-execution",
+    "A-documenting-cargo-itself",
+    "A-manifest",
+    "S-waiting-on-bors",
+    "T-cargo",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 2115949246,
+      "author": "epage",
+      "created_at": "2024-05-16T18:38:00Z",
+      "updated_at": "2024-05-16T21:30:55Z",
+      "body": "@rfcbot fcp merge\n\nThis is a straw poll (no 10 day waiting period) to get a more official sign off on this solution to some of the concerns raised in rust-lang/rust#124800\n\nThis adds support for `lints.rust.unexpected_cfgs.check-cfg` as a declarative alternative to `build.rs`.  My assumption with this is `cargo::rustc-check-cfg` should be used if `cargo::rustc-cfg` is used, otherwise `lints.rust.unexpected_cfgs.check-cfg` should be used.  There is also the [`build.rustflags`](https://doc.rust-lang.org/cargo/reference/config.html#buildrustflags) alternative.\n\nWhile we had rejected a `[cfg]` table in https://github.com/rust-lang/cargo/pull/11631#issuecomment-1487424886, the supposition here is that this strikes a better balance by being a low level mechanism tied to rustc.  Longer term, we are hoping [global features](https://internals.rust-lang.org/t/pre-rfc-mutually-excusive-global-features/19618), #10881, and #10882 can reduce the need for this.\n\nExample:\n```toml\n[lints.rust]\nunexpected_cfgs = { level = \"warn\", check-cfg = ['cfg(has_foo)', 'cfg(has_bar, values(\"yes\", \"no\"))'] }\n```\n- To keep this PR focused, `level` is still required.\n\nTo lower the chance for false-positives, users could disable checking of names but preserve the checking of values with:\n```toml\n[lints.rust]\nunexpected_cfgs = { level = \"warn\", check-cfg = ['cfg(any())'] }\n```\n\n\nFollow up work\n- Update `unexpected_cfgs` docs to mention this\n- Generally scour docs and error messages to make sure they made sense\n- Consider making `level` optional"
+    },
+    {
+      "id": 2115949313,
+      "author": "rfcbot",
+      "created_at": "2024-05-16T18:38:03Z",
+      "updated_at": "2024-05-18T15:56:32Z",
+      "body": "Team member @epage has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Eh2406\n* [x] @Muscraft\n* [x] @arlosi\n* [x] @ehuss\n* [x] @epage\n* [x] @joshtriplett\n* [x] @weihanglo\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2117365240,
+      "author": "rfcbot",
+      "created_at": "2024-05-17T11:23:03Z",
+      "updated_at": "2024-05-17T11:23:03Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/cargo/pull/13913#issuecomment-2115949313). :bell:"
+    }
+  ]
+}

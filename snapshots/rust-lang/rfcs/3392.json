@@ -1,0 +1,102 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 3392,
+  "title": "Add RFC on governance, establishing the Leadership Council",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "sophiajt",
+  "created_at": "2023-02-22T22:45:19Z",
+  "closed_at": "2023-06-15T22:03:51Z",
+  "labels": [
+    "T-interim-leadership-chat",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 1440969560,
+      "author": "joshtriplett",
+      "created_at": "2023-02-22T23:01:51Z",
+      "updated_at": "2023-02-22T23:01:51Z",
+      "body": "Starting the process of gathering consensus or objections:\n\n@rfcbot merge"
+    },
+    {
+      "id": 1440969601,
+      "author": "rfcbot",
+      "created_at": "2023-02-22T23:01:53Z",
+      "updated_at": "2023-04-19T15:24:43Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Manishearth\n* [x] @Mark-Simulacrum\n* [x] @Turbo87\n* [x] @badboy\n* [x] @cuviper\n* [x] @jntrnr\n* [x] @joshtriplett\n* [x] @jtgeibel\n* [x] @khionu\n* [x] @m-ou-se\n* [x] @nikomatsakis\n* [x] @pietroalbini\n* [x] @pnkfelix\n* [x] @rylev\n* [x] @technetos\n* [x] @tmandry\n* [x] @wesleywiser\n* [x] @yaahc\n\nConcerns:\n\n* ~~require-all-checkmarks~~ resolved by https://github.com/rust-lang/rfcs/pull/3392#issuecomment-1514932410\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1442831233,
+      "author": "yaahc",
+      "created_at": "2023-02-24T05:30:46Z",
+      "updated_at": "2023-02-24T05:30:46Z",
+      "body": "@rfcbot concern require-all-checkmarks\n\nFor this RFC we want to get all checkboxes, not n-2. This is not an objection, it is purely meant to prevent the FCP from starting until **all** checkboxes have been filled."
+    },
+    {
+      "id": 1468845423,
+      "author": "nikomatsakis",
+      "created_at": "2023-03-14T21:06:28Z",
+      "updated_at": "2023-03-14T21:06:28Z",
+      "body": "First off, I want to thank the authors who put so much time into this RFC. The challenge of building a new top-level governance structure for the project is tiring, difficult work, but it's really important. \n\nIn my view, the most important step is to establish the council so that we have a clear forum from which to address some of the organizational questions facing the project. Like any Rust team, I expect the council will continue to iterate and grow over time as we learn what works well and what doesn't.\n\nI like the way the RFC builds on the existing team structure. I think it's really important to keep the council and the Rust teams in sync, but I also think it's good that the council is not composed of team leads, as that role can be demanding enough. The RFC seems to have done a good job highlighting places where the existing setup didn't work and trying to address them. \n\nI do foresee a few challenges in practice. As @carols10cents said, finding people is always hard. The RFC's emphasis on delegation and having the council be open will help, I think, to address that, but it still take concentrated effort to bring people in. I know very well that when situations are stressful it's easy to hunker down and to feel you have to solve everything yourself; that kind of pressure often leads to the biggest problems. \n\nI've also noticed a tendency for the details that appear in RFCs to get forgotten almost as soon as the RFC is merged, especially on procedural matters, so I think it'd be great to try and get the various procedures and things that appear in here up onto [forge.rust-lang.org](https://forge.rust-lang.org/) with a nice table of contents.\n\nI've read over the thread and some of the objections, both here and on reddit. There are good points to be made, and no doubt opportunities for improvement, but I didn't see anything that made me doubt that the council is the right way forward. Therefore....\n\n@rfcbot fcp reviewed\n\n:purple_heart: "
+    },
+    {
+      "id": 1479393822,
+      "author": "m-ou-se",
+      "created_at": "2023-03-22T11:30:25Z",
+      "updated_at": "2023-03-22T11:31:09Z",
+      "body": "As many of you know, I've been very involved in the governance reform efforts until about a year ago, working together with Ryan to create a path forward and collect ideas and opinions from the team and community for this governance reform. However, shortly afterwards, I slowly stepped back to avoid burning myself out after a hectic and mentally draining time.\n\nSo, for me it's been very exciting to see the authors of this RFC enthusiastically and productively work together to turn all the ideas and requirements into a coherent proposal for a new top level governance model for the Rust project. The result looks great to me.\n\nAfter the latest updates, I only have few remaining concerns that I do not think need to be addressed as part of this RFC, but are just things to keep in mind for the council:\n\n- I'm worried it might be tricky (now or in the future) to find enough people to fill all the positions mentioned in the RFC. With the council, moderation team, and contingent moderators, there are a lot of (non-overlapping) positions to be filled. For many roles in the project, a new contributor can just show up to do the work, but these roles require people who have already established a high level of trust within the team. This means it can become a serious problem if we can't find enough people willing to fill these roles.\n\n- If the council spawns a new team for handling some important task that was formerly done by the core team (for example, a new 'public relations team' to handle things like Twitter, blog posts, press contact, etc.), then how do we balance the amount of trust required and (initial) authority given? In one extreme, the new team would immediately get full authority (e.g. publishing Tweets and blog posts), and because of that we'd only allow highly trusted project members to be part of the new team (who tend to not have much energy or time). In another other extreme, we allow any enthusiastic person to be part of it, but not give the team any authority since we don't know the new members (yet). Neither extreme works well.\n\n  We need to have a way for new people to get involved and build up trust in a natural way, otherwise we might end up delegating all the important tasks to the same (overworked) people over and over again.\n  \n- I'm carefully optimistic but somewhat worried about the first few months of the council. Eventually, once the council is fully up and running, it shouldn't require too much time and energy from its members. But during the first few months, the council will have to work hard on establishing their own processes to turn itself into a well functioning team. This can require a lot of energy, so we should be very careful not to accidentally burn anyone out.\n\nOther than that I only had a few smaller comments which already have been addressed.\n\nOverall, I think this RFC sets a great foundation. I hope we can merge this soon and start building on top of it.\n\nJane, Josh, JT, Khionu, Mark, Olive, Ryan: thank you so much for all the work you all put into this. :yellow_heart:\n\n@rfcbot fcp reviewed"
+    },
+    {
+      "id": 1485215390,
+      "author": "emilyalbini",
+      "created_at": "2023-03-27T14:27:20Z",
+      "updated_at": "2023-03-27T14:27:20Z",
+      "body": "Checking my box on behalf of the Infrastructure Team, no members of the team have blocking concerns on this RFC.\n\n@rfcbot fcp reviewed"
+    },
+    {
+      "id": 1485861662,
+      "author": "badboy",
+      "created_at": "2023-03-27T21:05:58Z",
+      "updated_at": "2023-03-27T21:05:58Z",
+      "body": "First I'd like to start with a big thank you to everyone involved in the process of creating this RFC. That includes the main authors, but also a bunch more people giving input. Thanks! 💚\n\nThere's a lot of work ahead of us, this RFC provides a start in the right direction.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 1487581753,
+      "author": "pnkfelix",
+      "created_at": "2023-03-28T20:57:20Z",
+      "updated_at": "2023-03-28T20:57:43Z",
+      "body": "I have two main pieces of feedback regarding this RFC, which I have already shared privately with some of its authors, but I'll now post publicly.\n\n 1. Broad issue: building upon what [others have](https://github.com/rust-lang/rfcs/pull/3392#issuecomment-1461224942) already [said about](https://github.com/rust-lang/rfcs/pull/3392#issuecomment-1468845423) the known difficulty within the project of finding human beings to do the requested work: the RFC has laid out a number of constraints (e.g. limits w.r.t. affiliation, plus one representative per top-level team) that complicate the problem, but another big issue is something the RFC has left unaddressed: There is no stated upper-bounds, or even a rough target, on how much of a *time commitment* is expected for a representative serving on the leadership council. How can we ask people to sign up for this without giving any clue as to what they're signing up *for* ? Will there be limits on the amount of raw text that every representative is expected to consume as part of their role? ([Insert witty reference to Blaise Pascal here.](https://en.wikipedia.org/wiki/Lettres_provinciales#Other))\n     * One might make a guess as to what the time commitment will be is going to be based how much effort was put into this RFC and the resulting *size* of the RFC text; but that guess does not bode well. (One can well argue that this would be a *bad* basis for a guess, given the amount of emphasis the RFC text has put on both *delegation* and *structured process*, which should hopefully lighten the load for the representatives themselves.)\n2. Narrow cornercase: I am not 100% clear on when the criteria when the co-affiliation limit drops from at most two to at most one. In particular: if one or more reps from top-level teams are not attending meetings and are otherwise not engaged, such that only five reps are effectively present, does that cause the limit to drop to one? (If so, I can imagine a chain reaction where you think you have six or more members, but the number actively present in the conversation is actually five, and then you end up actually having to disqualify two of them.)\n\nHowever, I do not feel strongly enough about either of these issues to believe they warrant registering a formal concern with this RFC. I would like them to be addressed in the future in some manner, but that can be part of the work undertaken by the leadership council over the course of its operations and/or establishment of policy.\n\n@rfcbot reviewed "
+    },
+    {
+      "id": 1513902207,
+      "author": "sophiajt",
+      "created_at": "2023-04-18T23:18:09Z",
+      "updated_at": "2023-04-18T23:48:16Z",
+      "body": "# FCP begins\n\nGreetings all. With this, we've now met the requirements for FCP. All teams are now ready to select their representatives, [comments have been addressed](https://github.com/rust-lang/rfcs/pull/3392#issuecomment-1504038341), and we have posted the [role description for a Council representative](https://github.com/rust-lang/rfcs/pull/3392#issuecomment-1505697944).\n\nNow that FCP has begun, teams can officially select their representative. The FCP period will continue until all representatives have been chosen. If you have any question during this process, please feel free to reach out to anyone on the Governance WG team. Some of the other details of the FCP period are covered in our [previous post](https://github.com/rust-lang/rfcs/pull/3392#issuecomment-1488991285), so please check that out as well.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 1514932410,
+      "author": "yaahc",
+      "created_at": "2023-04-19T15:24:37Z",
+      "updated_at": "2023-04-19T15:24:37Z",
+      "body": "@rfcbot resolved require-all-checkmarks"
+    },
+    {
+      "id": 1514932589,
+      "author": "rfcbot",
+      "created_at": "2023-04-19T15:24:45Z",
+      "updated_at": "2023-04-19T15:24:45Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3392#issuecomment-1440969601). :bell:"
+    },
+    {
+      "id": 1528812542,
+      "author": "rfcbot",
+      "created_at": "2023-04-29T15:26:43Z",
+      "updated_at": "2023-04-29T15:26:43Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3392#issuecomment-1440969601), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

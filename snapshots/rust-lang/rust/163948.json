@@ -1,0 +1,99 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 163948,
+  "title": "put guards' fake reads in the failure block and only put necessary fake reads in the success block",
+  "kind": "pull_request",
+  "state": "open",
+  "author": "dianne",
+  "created_at": "2026-10-07T14:53:53Z",
+  "closed_at": null,
+  "labels": [
+    "I-lang-radar",
+    "S-waiting-on-review",
+    "T-compiler",
+    "T-lang",
+    "T-types",
+    "disposition-merge",
+    "needs-crater",
+    "proposed-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 6048311260,
+      "author": "traviscross",
+      "created_at": "2026-10-07T22:39:11Z",
+      "updated_at": "2026-10-07T22:39:11Z",
+      "body": "To summarize: for soundness, we add fake shallow borrows and fake reads in `match` lowering.  But we have a problem (<https://github.com/rust-lang/rust/issues/161578>): we're inserting reads after guard success but not after guard failure, which allows later arms to read memory made invalid by guards of earlier arms.  How do we fix this?\n\nObviously we need to add the fake reads after guard failure.  But this problem raises the question of what we're trying to express, fundamentally.  We asked @dianne to explore whether we should forbid mutation of the relevant places anywhere in guards, as a possible way to simplify the mental model.  @dianne tried that in <https://github.com/rust-lang/rust/pull/162242>.  But this turns out to not be so simple.  The fake reads necessary for this also prevent *moving* values during early exits.  This breaks reasonable-looking [code](https://github.com/apache/datafusion/blob/4cae81363e29f011c6602a7a7a54e1aaee841046/datafusion/optimizer/src/unwrap_cast_in_comparison.rs#L134-L262), found by crater.  That's enough to convince me we shouldn't do that, as it would be in tension with the intuitions that people pick up, due to NLL, about how borrows work in Rust otherwise.  Niko was also [persuaded](https://github.com/rust-lang/rust/pull/162242#issuecomment-5927813245).\n\nThis suggests another model, which @dianne set out in <https://github.com/rust-lang/rust/pull/162242#issuecomment-5915773985>: adopt precise semantics that place the borrows and the reads so as to achieve articulable language properties.  What are those properties?\n\n1. Checks we've done earlier remain valid as we evaluate the arms sequentially.\n2. When an arm matches, the by-value bindings can be created.\n3. Whether a guard is valid does not depend on how the compiler orders tests or reuses results.\n\nUpholding those properties suggests that we (fake) borrow each place the `match` inspects and every reference it reads through; on guard failure, we (fake) read all of those borrows; on guard success, we (fake) read only the borrows needed to create the arm's by-value bindings.\n\nThat's what this PR does.  This is both a breaking change for the soundness fix (we're not expecting ecosystem breakage) and a change that accepts new code (due to being more precise about the reads after guard success).  Let's (propose to) do it.\n\n@rfcbot fcp merge lang\n\n(Cc @rust-lang/types, @rust-lang/opsem.  If you want in on this FCP (<https://github.com/rust-lang/rust/pull/161581#issuecomment-5931479089>), no worries, say so and I'll restart.)\n"
+    },
+    {
+      "id": 6048312800,
+      "author": "rust-rfcbot",
+      "created_at": "2026-10-07T22:39:18Z",
+      "updated_at": "2026-10-08T18:53:49Z",
+      "body": "@traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @joshtriplett\n* [ ] @nikomatsakis\n* [ ] @scottmcm\n* [ ] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 6063414487,
+      "author": "traviscross",
+      "created_at": "2026-10-08T15:34:12Z",
+      "updated_at": "2026-10-08T18:54:15Z",
+      "body": "@rfcbot cancel"
+    },
+    {
+      "id": 6063415441,
+      "author": "rust-rfcbot",
+      "created_at": "2026-10-08T15:34:15Z",
+      "updated_at": "2026-10-08T18:54:23Z",
+      "body": "@traviscross proposal cancelled."
+    },
+    {
+      "id": 6063419194,
+      "author": "traviscross",
+      "created_at": "2026-10-08T15:34:27Z",
+      "updated_at": "2026-10-08T15:34:27Z",
+      "body": "@rfcbot fcp merge lang,types"
+    },
+    {
+      "id": 6063423617,
+      "author": "rust-rfcbot",
+      "created_at": "2026-10-08T15:34:41Z",
+      "updated_at": "2026-10-15T04:31:54Z",
+      "body": "@traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @BoxyUwU\n* [ ] @jackh726\n* [x] @joshtriplett\n* [ ] @lcnr\n* [x] @nikomatsakis\n* [ ] @oli-obk\n* [x] @scottmcm\n* [ ] @spastorino\n* [x] @tmandry\n* [x] @traviscross\n\nConcerns:\n\n* complexity (https://github.com/rust-lang/rust/pull/163948#issuecomment-6184460801)\n* details-and-motivation (https://github.com/rust-lang/rust/pull/163948#issuecomment-6184460801)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 6171757042,
+      "author": "tmandry",
+      "created_at": "2026-10-14T15:20:00Z",
+      "updated_at": "2026-10-14T15:20:00Z",
+      "body": "Yes, I was excluding guards in my statement above. It seems like we are in agreement about the model here, so\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 6171781441,
+      "author": "nikomatsakis",
+      "created_at": "2026-10-14T15:21:11Z",
+      "updated_at": "2026-10-14T15:21:11Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 6171854545,
+      "author": "scottmcm",
+      "created_at": "2026-10-14T15:24:42Z",
+      "updated_at": "2026-10-14T15:24:42Z",
+      "body": "Thanks for exploring so many directions here, dianne! \n\n@rfcbot reviewed "
+    },
+    {
+      "id": 6184452750,
+      "author": "rustbot",
+      "created_at": "2026-10-15T04:31:13Z",
+      "updated_at": "2026-10-15T04:31:13Z",
+      "body": "**Error**: Cannot set `@rustbot concern` on an active [rfcbot](https://rfcbot.rs/) FCP, use `@rfcbot concern` instead.\n\n*Please file an issue on GitHub at [triagebot](https://github.com/rust-lang/triagebot) if there's a problem with this bot, or reach out on [#triagebot](https://rust-lang.zulipchat.com/#narrow/channel/224082-triagebot) on Zulip.*\n"
+    },
+    {
+      "id": 6184460801,
+      "author": "jackh726",
+      "created_at": "2026-10-15T04:31:49Z",
+      "updated_at": "2026-10-15T04:31:49Z",
+      "body": "@rfcbot concern details-and-motivation\n\n@rfcbot concern complexity\n\nsee above"
+    }
+  ]
+}

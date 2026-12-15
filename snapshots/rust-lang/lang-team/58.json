@@ -1,0 +1,53 @@
+{
+  "repo": "rust-lang/lang-team",
+  "number": 58,
+  "title": "Restrict promotion to infallible operations",
+  "kind": "issue",
+  "state": "closed",
+  "author": "RalfJung",
+  "created_at": "2020-10-04T14:08:40Z",
+  "closed_at": "2020-11-02T20:04:12Z",
+  "labels": [
+    "T-lang",
+    "finished-final-comment-period",
+    "major-change",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 703834180,
+      "author": "joshtriplett",
+      "created_at": "2020-10-05T19:15:03Z",
+      "updated_at": "2020-10-05T19:15:30Z",
+      "body": "We discussed this in today's @rust-lang/lang meeting. Consensus was that we're in favor of this, as long as it doesn't cause serious breakage. The backup plans give more confidence in that approach.\n\n@RalfJung Have you considered a future-incompatibility warning here, continuing to do full promotion for now but issuing future-incompat warnings for such cases?\n\nWe're assuming the work described here would happen under the auspices of the const-eval group.\n\n@rfcbot merge"
+    },
+    {
+      "id": 703861384,
+      "author": "rfcbot",
+      "created_at": "2020-10-05T20:09:40Z",
+      "updated_at": "2020-10-10T13:21:41Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @cramertj\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 704263498,
+      "author": "nikomatsakis",
+      "created_at": "2020-10-06T13:19:45Z",
+      "updated_at": "2020-10-06T13:19:45Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 705770064,
+      "author": "rfcbot",
+      "created_at": "2020-10-08T19:16:43Z",
+      "updated_at": "2020-10-08T19:16:43Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/lang-team/issues/58#issuecomment-703861384). :bell:\n\n*psst @joshtriplett, I wasn't able to add the `final-comment-period` label, please do so.*"
+    },
+    {
+      "id": 711398093,
+      "author": "rfcbot",
+      "created_at": "2020-10-18T19:19:08Z",
+      "updated_at": "2020-10-18T19:19:08Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/lang-team/issues/58#issuecomment-703861384), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

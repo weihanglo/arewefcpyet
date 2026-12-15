@@ -1,0 +1,75 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 115538,
+  "title": "check `FnDef` return type for WF",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "lcnr",
+  "created_at": "2023-09-04T16:30:04Z",
+  "closed_at": "2024-04-04T10:45:17Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-types",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors"
+  ],
+  "comments": [
+    {
+      "id": 1818013312,
+      "author": "jackh726",
+      "created_at": "2023-11-19T23:26:50Z",
+      "updated_at": "2023-11-19T23:26:50Z",
+      "body": "@rfcbot merge\n\nShould we check `FnDef` return types for WF? This takes a step forward to mostly #84533. Crater shows no regressions."
+    },
+    {
+      "id": 1818013325,
+      "author": "rfcbot",
+      "created_at": "2023-11-19T23:26:52Z",
+      "updated_at": "2023-11-28T22:21:06Z",
+      "body": "Team member @jackh726 has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @BoxyUwU\n* [x] @aliemjay\n* [x] @compiler-errors\n* [x] @jackh726\n* [x] @lcnr\n* [ ] @nikomatsakis\n* [ ] @oli-obk\n* [x] @spastorino\n\nConcerns:\n\n* ~~as an alternate short term solution how breaking would removing implied bounds derived from return types be?~~ resolved by https://github.com/rust-lang/rust/pull/115538#issuecomment-1830851490\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1820889913,
+      "author": "aliemjay",
+      "created_at": "2023-11-21T13:05:25Z",
+      "updated_at": "2023-11-21T13:05:25Z",
+      "body": "Note that this can break valid code. The only way I can think of is when the fn item is used in an RPIT in the following example. Also note the new inconsistency between closures and fn items.\n```rust\nfn id<X>(x: X) -> X { x }\n\npub fn get<T>() -> impl Fn(&'static T) -> &'static T {\n    id //~ OK -> ERROR; requires `T: 'static`\n    //|x| id(x) // still OK\n}\n```\n\nI think this breakage is not necessary for soundness (see below for an alternative approach) but given that it is arguably a niche case, and the crater results are clear, I'm fine with it.\n@rfcbot reviewed\n\nIn my opinion, a better way to deal with the unsoundness is to lint the erroneous functions at the definition site:\n```rust\nfn foo<'c, 'd>() -> PhantomData<&'c &'d ()> { //~ ERROR; requires '`d: 'c`\n    PhantomData\n}\n```\nI think this is more correct because it deals with late bound lifetimes as well, forcing them to be downgraded to be early-bound because of the required where clause. It is also consistent with how we check trait impls for well-formedness - in this example we error at the impl site, not where the impl is used.\n```rust\nimpl<'c, 'd> FnOnce<()> for typeof(foo::<'c, 'd>) {\n    type Output = PhantomData<&'c &'d ()>; //~ ERROR; requires `'d: 'c`\n    // ...\n}\n```\nAdditionally, I believe it would be easy to implement as lint in wfcheck: just do wfcheck of the function without the implied bounds of the return type, if failed, redo the check now with full implied bounds, compare the results and lint in case of disparity. "
+    },
+    {
+      "id": 1825809523,
+      "author": "rfcbot",
+      "created_at": "2023-11-24T15:16:23Z",
+      "updated_at": "2023-11-24T15:16:23Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/115538#issuecomment-1818013325). :bell:"
+    },
+    {
+      "id": 1825813970,
+      "author": "BoxyUwU",
+      "created_at": "2023-11-24T15:20:04Z",
+      "updated_at": "2023-11-24T15:20:04Z",
+      "body": "@rfcbot concern as an alternate short term solution how breaking would removing implied bounds derived from return types be?"
+    },
+    {
+      "id": 1830851490,
+      "author": "BoxyUwU",
+      "created_at": "2023-11-28T22:21:02Z",
+      "updated_at": "2023-11-28T22:21:02Z",
+      "body": "@rfcbot resolve as an alternate short term solution how breaking would removing implied bounds derived from return types be?"
+    },
+    {
+      "id": 1830851616,
+      "author": "rfcbot",
+      "created_at": "2023-11-28T22:21:08Z",
+      "updated_at": "2023-11-28T22:21:08Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/115538#issuecomment-1818013325). :bell:"
+    },
+    {
+      "id": 1847916364,
+      "author": "rfcbot",
+      "created_at": "2023-12-08T22:23:01Z",
+      "updated_at": "2023-12-08T22:23:01Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/115538#issuecomment-1818013325), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

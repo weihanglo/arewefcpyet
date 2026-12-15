@@ -1,0 +1,46 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 10086,
+  "title": "Port cargo from toml-rs to toml_edit",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "epage",
+  "created_at": "2021-11-16T19:41:13Z",
+  "closed_at": "2022-01-20T04:33:56Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-cargo",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1010463711,
+      "author": "joshtriplett",
+      "created_at": "2022-01-11T23:37:19Z",
+      "updated_at": "2022-01-11T23:37:19Z",
+      "body": "I reviewed `toml_edit`'s implementation, and it seems reasonable to me. It seems like a reasonable toml implementation, with the added constraint of remembering comments and ordering and similar so that it can recreate the file. I also appreciate that it can use a parser combinator library (`combine`) rather than a hand-rolled parser.\n\nI also reviewed the Cargo change, and it seems reasonable; looks like the `easy` layer does 90% of the porting work for us here.\n\nTo avoid substantial churn in expected test output, I think we should wait for https://github.com/Marwes/combine/pull/335 to go in and get released, and then depend on a version of toml_edit that depends on at least that version of combine. For other minor formatting changes I think we can wait and incorporate them later, but that change is going to affect a large number of test cases.\n\nOnce that goes in and this PR is updated to use it, I think we can merge this.\n\n@rfcbot merge\n@rfcbot concern wait-for-expected-formatting-fix"
+    },
+    {
+      "id": 1010463723,
+      "author": "rfcbot",
+      "created_at": "2022-01-11T23:37:20Z",
+      "updated_at": "2022-01-20T03:55:26Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Eh2406\n* [x] @alexcrichton\n* [x] @ehuss\n* [x] @joshtriplett\n\nConcerns:\n\n* ~~wait-for-expected-formatting-fix~~ resolved by https://github.com/rust-lang/cargo/pull/10086#issuecomment-1011933769\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1011933769,
+      "author": "joshtriplett",
+      "created_at": "2022-01-13T09:05:02Z",
+      "updated_at": "2022-01-13T09:05:02Z",
+      "body": "Looks much better, thank you!\n\n@rfcbot resolve wait-for-expected-formatting-fix"
+    },
+    {
+      "id": 1011933922,
+      "author": "rfcbot",
+      "created_at": "2022-01-13T09:05:13Z",
+      "updated_at": "2022-01-13T09:05:13Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/cargo/pull/10086#issuecomment-1010463723). :bell:"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 44045,
+  "title": "Revert \"Auto merge of #43690 - scalexm:issue-28229, r=nikomatsakis\"",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "arielb1",
+  "created_at": "2017-08-22T20:47:20Z",
+  "closed_at": "2017-08-31T13:57:00Z",
+  "labels": [
+    "T-lang"
+  ],
+  "comments": [
+    {
+      "id": 324183239,
+      "author": "nikomatsakis",
+      "created_at": "2017-08-22T23:56:19Z",
+      "updated_at": "2017-08-22T23:56:19Z",
+      "body": "@rfcbot fcp close\n\nOK, so as I wrote on https://github.com/rust-lang/rust/pull/43690, I kind of screwed up the process here. In particular, I accepted the PR, but @eddyb had some lingering objections. In particular, the PR has the compiler \"auto-generate\" clone impls. Some of these clone impls are sort of *required* -- in particular, those for `Copy` types. So, e.g., the compiler would auto-generate an impl (now) for `[u8; 256]` (which was not previously included) or `fn(&u32) -> &u32` (same). This is required to avoid ICEs, since those types are `Copy` (which implies they must be `Clone`).\n\nHowever, the PR also extends support for a few other things. Notably, `[T; N]` is now `Clone` so long as `T: Clone`, whereas this was not true before (the macro-generated impls required that `T: Copy` and only went up to `N <= 32`). It [appears](https://github.com/rust-lang/rust/pull/43690#issuecomment-324038058) that there was not a good reason to limit things to `T: Copy` except for language limitations. (As a side benefit of the PR, for those cases where the array type actually is copy once monomorphized, we will generate an efficient impl that uses memcpy.)\n\nI personally think this is all very desirable. I also do not think the changes are major enough to require a full RFC. But I do think we should use the consensus process to ensure we are all in agreement on this point. Therefore, @arielb1 prepared this PR to **revert** the change. Since I support the change, I am moving to **close** this RFC (and hence accept the change)."
+    },
+    {
+      "id": 324183879,
+      "author": "rfcbot",
+      "created_at": "2017-08-23T00:01:16Z",
+      "updated_at": "2017-08-30T21:52:23Z",
+      "body": "Team member @nikomatsakis has proposed to close this. The next step is review by the rest of the tagged teams:\n\n* [ ] @aturon\n* [ ] @eddyb\n* [x] @nikomatsakis\n* [x] @nrc\n* [x] @pnkfelix\n* [ ] @withoutboats\n\nConcerns:\n\n* derive-consistency (https://github.com/rust-lang/rust/issues/44045#issuecomment-325294065)\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/dikaiosune/rust-dashboard/blob/master/RFCBOT.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 325294065,
+      "author": "eddyb",
+      "created_at": "2017-08-28T08:32:53Z",
+      "updated_at": "2017-08-28T08:33:52Z",
+      "body": "@rfcbot concern derive-consistency\n\nCurrently we have one primary mechanism (the builtin set of `#[derive]`-able traits) for generating `impl`s without involving user-defined syntactic expansion (procedural derives / macros), and it's *also* syntactical. This means it can't access semantic type information, for example, to make decisions based on type properties (without relying on specialization, at least).\n\nA more annoying consequence of syntactic deriving is it *can't* generate the right bounds (see #26925 - although it might not the best issue to explain the problem, let me know if there's another):\n* if it places bounds on every field type, you can end up with mutually recursive bounds on the generated `impl`s (from mutually data-recursive type definitions), which according to @nikomatsakis (correct me if I'm wrong) require a coinductive strategy to be soundly resolved - and the introduction of coinduction is posited as being complex/problematic and for now such `impl`s produce trait bound recursion errors\n* if it places bounds on type parameters, it may be wrong if the type parameter isn't used directly in the type, e.g. `Rc<T>: Clone` and `&T: Copy` always hold, and `T::AssociatedType` is a wild card\n\nSo far in the compiler, `impl`s that are not syntactically available have very thin shims, with the only one that *remotely* looks like a `#[derive]` being \"drop glue\" (dropping all fields, recursively).\n\nBut after #43690, we have *two* ways to derive a `Clone` `impl`, the one being added using the same shim system \"drop glue\" uses nowadays, generating MIR from type information on the fly.\nFor `T: Copy` types, the shim is trivial (returning `*self`) and that *by itself* wouldn't bother me to have around - after all, we *do* claim these types are `Copy`, as @nikomatsakis has mentioned.\n\nBut deriving `Clone` for aggregates in two different ways in the same compiler is something that I would *at least* require a small technical RFC for. *Preferably*, we would implement *all* `#[derive(Clone)]` in this manner, which I'd be happy to have, if it can side-step the \"correct bounds\" issue *and* the generated MIR be properly verified (i.e. type & borrow-checked)."
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 156508,
+  "title": "Infer all anonymous lifetimes in assoc consts as `'static`",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "oli-obk",
+  "created_at": "2026-05-12T17:57:51Z",
+  "closed_at": "2026-07-10T05:17:02Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-rust-analyzer",
+    "T-types",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 4643132744,
+      "author": "oli-obk",
+      "created_at": "2026-06-07T15:41:21Z",
+      "updated_at": "2026-06-07T15:41:21Z",
+      "body": "@rfcbot fcp merge types\n\nSee the main comment of this PR for a description of the changes and rationale"
+    },
+    {
+      "id": 4643132807,
+      "author": "rust-rfcbot",
+      "created_at": "2026-06-07T15:41:23Z",
+      "updated_at": "2026-06-23T14:10:18Z",
+      "body": "@oli-obk has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @BoxyUwU\n* [x] @jackh726\n* [x] @lcnr\n* [x] @oli-obk\n* [ ] @spastorino\n\nConcerns:\n\n* ~~pls make this an error, thx uwu~~ resolved by https://github.com/rust-lang/rust/pull/156508#issuecomment-4742644324\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 4660790394,
+      "author": "lcnr",
+      "created_at": "2026-06-09T14:28:07Z",
+      "updated_at": "2026-06-09T14:28:39Z",
+      "body": "@rfcbot concern pls make this an error, thx uwu\n\nAs in, the case where we have an assoc const of type `S` without having an explicitly elided lifetime "
+    },
+    {
+      "id": 4742644324,
+      "author": "lcnr",
+      "created_at": "2026-06-18T13:53:18Z",
+      "updated_at": "2026-06-18T13:53:18Z",
+      "body": "coolio\n\n@rfcbot resolve pls make this an error, thx uwu"
+    },
+    {
+      "id": 4780133337,
+      "author": "rust-rfcbot",
+      "created_at": "2026-06-23T14:11:50Z",
+      "updated_at": "2026-06-23T14:11:50Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/156508#issuecomment-4643132807). :bell:"
+    },
+    {
+      "id": 4877130113,
+      "author": "rust-rfcbot",
+      "created_at": "2026-07-03T14:12:55Z",
+      "updated_at": "2026-07-03T14:12:55Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/156508#issuecomment-4643132807), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

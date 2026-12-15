@@ -1,0 +1,50 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 6395,
+  "title": "progress.rs: don't fail if not a tty",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "srwalter",
+  "created_at": "2018-12-07T16:34:54Z",
+  "closed_at": "2019-04-26T14:49:01Z",
+  "labels": [
+    "T-cargo"
+  ],
+  "comments": [
+    {
+      "id": 445946523,
+      "author": "alexcrichton",
+      "created_at": "2018-12-10T19:43:35Z",
+      "updated_at": "2018-12-10T19:43:35Z",
+      "body": "Seems reasonable to me! Let's see what others think.\n\n@rfcbot fcp merge\n\nAs one question, do others have thoughts on the name? Would we maybe want to generalize `--progress` slightly or leave it targeted as it is now?"
+    },
+    {
+      "id": 445965273,
+      "author": "rfcbot",
+      "created_at": "2018-12-10T20:43:13Z",
+      "updated_at": "2019-03-02T11:01:21Z",
+      "body": "Team member @alexcrichton has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Eh2406\n* [x] @alexcrichton\n* [x] @dwijnand\n* [ ] @ehuss\n* [x] @joshtriplett\n* [ ] @nrc\n* [ ] @withoutboats\n* [ ] @wycats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 468910264,
+      "author": "dwijnand",
+      "created_at": "2019-03-02T11:01:19Z",
+      "updated_at": "2019-03-02T11:01:19Z",
+      "body": "I've come around to this now, seeing how it mirrors `--color`.\n\n@rfcbot reviewed\n\n> Eventually I'd like to implement an arbitrary `--config` CLI option as well so you can use that instead of an env var too!\n\nJust cc'ing here too: there's now a proposal for that idea which we might want to consider: https://github.com/rust-lang/cargo/issues/6699"
+    },
+    {
+      "id": 470967257,
+      "author": "alexcrichton",
+      "created_at": "2019-03-08T15:27:58Z",
+      "updated_at": "2019-03-08T15:27:58Z",
+      "body": "@rfcbot fcp cancel\n\nI'm gonna cancel the FCP request has this has gone a bit stale. @srwalter would you be up for switching this to a config option like I [mentioned above](https://github.com/rust-lang/cargo/pull/6395#issuecomment-446648993)?"
+    },
+    {
+      "id": 470967260,
+      "author": "rfcbot",
+      "created_at": "2019-03-08T15:27:58Z",
+      "updated_at": "2019-03-08T15:27:58Z",
+      "body": "@alexcrichton proposal cancelled."
+    }
+  ]
+}

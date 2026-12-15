@@ -1,0 +1,62 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 140593,
+  "title": "Temporary lifetime extension through tuple struct and tuple variant constructors",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "m-ou-se",
+  "created_at": "2025-05-02T17:02:52Z",
+  "closed_at": "2025-06-14T12:36:30Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "needs-fcp",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 2848580129,
+      "author": "joshtriplett",
+      "created_at": "2025-05-03T11:27:31Z",
+      "updated_at": "2025-05-03T11:27:31Z",
+      "body": "This seems great to me. As you said, we *already* do this for struct constructors in general, *except* tuple struct constructors. This is a consistency improvement and a usability improvement.\n\n@rfcbot merge"
+    },
+    {
+      "id": 2848580151,
+      "author": "rfcbot",
+      "created_at": "2025-05-03T11:27:34Z",
+      "updated_at": "2025-05-05T14:27:51Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @scottmcm\n* [ ] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2848586626,
+      "author": "traviscross",
+      "created_at": "2025-05-03T11:47:12Z",
+      "updated_at": "2025-05-03T11:47:12Z",
+      "body": "@rfcbot reviewed\n\nThis sounds right to me.  We earlier decided #138458 partly on the basis that we see `Some(x)` as simple syntactic sugar for `Some { 0: x }`[^1], and this I think goes along well with that.\n\nIt does make me think, though, that maybe we also should have an attribute that authors can apply to function parameters to opt-in the corresponding arguments to temporary lifetime extension.  I'm thinking here about how many `new` constructors that mostly just pass through their inputs into the output ADT really want this same behavior for the same reasons we want it for `Some(..)`.  But we can take that up another day.\n\n[^1]: Though there, it was in pattern position.\n"
+    },
+    {
+      "id": 2851193989,
+      "author": "nikomatsakis",
+      "created_at": "2025-05-05T14:27:45Z",
+      "updated_at": "2025-05-05T14:27:45Z",
+      "body": "I've given this some thought. I'm in favor.\n\n@rfcbot reviewed\n\nBut I do want to be clear about something... @traviscross wrote\n\n> We have more unlikely things than this as experiments. I'd say do it, and let's see how it feels.\n\n...but I had the impression this was an insta-stable change. At least, I don't see any feature-gate-dependent code in the diff (and I don't know why we would need an FCP otherwise)."
+    },
+    {
+      "id": 2851194367,
+      "author": "rfcbot",
+      "created_at": "2025-05-05T14:27:53Z",
+      "updated_at": "2025-05-05T14:27:53Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/140593#issuecomment-2848580151). :bell:"
+    },
+    {
+      "id": 2884026278,
+      "author": "rfcbot",
+      "created_at": "2025-05-15T14:27:57Z",
+      "updated_at": "2025-05-15T14:27:57Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/140593#issuecomment-2848580151), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

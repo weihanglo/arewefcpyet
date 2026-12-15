@@ -1,0 +1,47 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 5655,
+  "title": "Offline mode",
+  "kind": "issue",
+  "state": "closed",
+  "author": "matklad",
+  "created_at": "2018-06-26T15:33:59Z",
+  "closed_at": "2019-05-13T13:54:04Z",
+  "labels": [
+    "A-offline",
+    "C-tracking-issue",
+    "T-cargo",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 488347426,
+      "author": "ehuss",
+      "created_at": "2019-05-01T17:17:44Z",
+      "updated_at": "2019-05-01T17:17:44Z",
+      "body": "This is a proposal to stabilize the offline feature.\n\n@rfcbot fcp merge\n\nStabilization Target: 1.36 — Release date July 4 2019\nOriginal Issue: #4686\n\n## What is being stabilized\n\nThe offline feature adds a flag to prevent Cargo from accessing the network, and to perform dependency resolution if the required dependencies are already downloaded.\n\nI propose making the following changes when stabilizing:\n\n- Change `-Zoffline` to a global flag `--offline`.\n- Add a `net.offline` config value for an alternate way to set offline mode (also `CARGO_NET_OFFLINE=true` environment variable).\n\nThe offline mode behavior is fairly straightforward. An overview of when running in offline mode:\n\n- The resolver will avoid updating the index, and if the required packages are already downloaded, then it will proceed as normal. If the required packages are not available, then it will give an error with a hint to run without offline mode.\n- If the index has never been downloaded, it will give an error suggesting running without offline.\n- Commands that must use the network, like `cargo publish`, provide a straightforward error message that it cannot be used in offline mode.\n\n`cargo fetch` may be used to download an individual package's dependencies before going offline. I have published an experimental command [`cargo-prefetch`](https://crates.io/crates/cargo-prefetch) to download popular dependencies.\n"
+    },
+    {
+      "id": 488347429,
+      "author": "rfcbot",
+      "created_at": "2019-05-01T17:17:44Z",
+      "updated_at": "2019-05-31T01:13:48Z",
+      "body": "Team member @ehuss has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Eh2406\n* [x] @alexcrichton\n* [x] @ehuss\n* [x] @joshtriplett\n* [x] @nrc\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 488412335,
+      "author": "rfcbot",
+      "created_at": "2019-05-01T20:35:26Z",
+      "updated_at": "2019-05-01T20:35:26Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/cargo/issues/5655#issuecomment-488347429). :bell:"
+    },
+    {
+      "id": 491543773,
+      "author": "rfcbot",
+      "created_at": "2019-05-11T21:05:47Z",
+      "updated_at": "2019-05-11T21:05:47Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/cargo/issues/5655#issuecomment-488347429), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

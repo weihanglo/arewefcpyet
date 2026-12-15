@@ -1,0 +1,49 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 89337,
+  "title": "Avoid allocations and copying in Vec::leak",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "mbrubeck",
+  "created_at": "2021-09-28T20:26:52Z",
+  "closed_at": "2021-10-15T19:04:02Z",
+  "labels": [
+    "A-slice-vec",
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 929842465,
+      "author": "dtolnay",
+      "created_at": "2021-09-29T05:14:01Z",
+      "updated_at": "2021-09-29T05:14:01Z",
+      "body": "I was not involved in the discussion over at https://github.com/rust-lang/rfcs/pull/2969, but I think this is pretty clearly the right behavior, for the reasons described by @m-ou-se in https://github.com/rust-lang/rfcs/pull/2969#pullrequestreview-485089769.\n\n- Using \"leak\" to mean \"leak A COPY OF, but destroy the argument\" rather than \"leak the argument\" is uncharacteristic.\n\n- If leak does not shrink, getting shrink behavior is as simple as `vec.shrink_to_fit(); vec.leak()`, or `Box::leak(vec.into_boxed_slice())`. If leak does shrink, getting the non-shrinking behavior requires the user to write unsafe code.\n\nI'll add one more:\n\n- If the user has built a data structure containing pointers into the vector, it's reasonable to want to be able to leak without all those pointers getting invalidated.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 929842470,
+      "author": "rfcbot",
+      "created_at": "2021-09-29T05:14:02Z",
+      "updated_at": "2021-10-04T05:51:14Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [x] @m-ou-se\n* [x] @yaahc\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 930437769,
+      "author": "rfcbot",
+      "created_at": "2021-09-29T18:30:23Z",
+      "updated_at": "2021-09-29T18:30:23Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/89337#issuecomment-929842470). :bell:"
+    },
+    {
+      "id": 939341999,
+      "author": "rfcbot",
+      "created_at": "2021-10-09T18:32:07Z",
+      "updated_at": "2021-10-09T18:32:07Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/89337#issuecomment-929842470), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 90896,
+  "title": "Stabilize some `MaybeUninit` behavior as const",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "jhpratt",
+  "created_at": "2021-11-14T05:49:51Z",
+  "closed_at": "2021-11-28T13:04:26Z",
+  "labels": [
+    "A-const-eval",
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 971806901,
+      "author": "m-ou-se",
+      "created_at": "2021-11-17T17:38:54Z",
+      "updated_at": "2021-11-17T17:38:54Z",
+      "body": "@rfcbot merge"
+    },
+    {
+      "id": 971818725,
+      "author": "dtolnay",
+      "created_at": "2021-11-17T17:54:12Z",
+      "updated_at": "2021-11-17T17:54:12Z",
+      "body": "@rust-lang/libs-api\n@rfcbot fcp merge\n\nThis stabilizes `const` for the following already stable signatures:\n\n```rust\nimpl<T> MaybeUninit<T> {\n    pub const fn as_ptr(&self) -> *const T;\n    pub const unsafe fn assume_init(self) -> T;\n    pub const unsafe fn assume_init_ref(&self) -> &T;\n}\n```"
+    },
+    {
+      "id": 971976593,
+      "author": "rfcbot",
+      "created_at": "2021-11-17T20:35:53Z",
+      "updated_at": "2021-11-18T01:52:57Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @BurntSushi\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [x] @m-ou-se\n* [x] @yaahc\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 972428408,
+      "author": "rfcbot",
+      "created_at": "2021-11-18T01:52:59Z",
+      "updated_at": "2021-11-18T01:52:59Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/90896#issuecomment-971976593). :bell:"
+    },
+    {
+      "id": 980822254,
+      "author": "rfcbot",
+      "created_at": "2021-11-28T02:03:10Z",
+      "updated_at": "2021-11-28T02:03:10Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/90896#issuecomment-971976593), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 3841,
+  "title": "Demote `x86_64-apple-darwin` from Tier 1 to Tier 2 with host tools",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "shepmaster",
+  "created_at": "2025-07-23T13:31:31Z",
+  "closed_at": "2025-08-11T14:54:48Z",
+  "labels": [
+    "T-compiler",
+    "T-release",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 3109318722,
+      "author": "Noratrieb",
+      "created_at": "2025-07-23T16:21:50Z",
+      "updated_at": "2025-07-23T16:21:50Z",
+      "body": "Starting FCP already, we don't have many options here.\n@rfcbot fcp merge"
+    },
+    {
+      "id": 3109318802,
+      "author": "rfcbot",
+      "created_at": "2025-07-23T16:21:52Z",
+      "updated_at": "2025-07-29T10:37:08Z",
+      "body": "Team member @Noratrieb has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @BoxyUwU\n* [x] @Dylan-DPC\n* [x] @Mark-Simulacrum\n* [x] @Noratrieb\n* [x] @SparrowLii\n* [ ] @cjgillot\n* [x] @compiler-errors\n* [x] @cuviper\n* [x] @davidtwco\n* [x] @estebank\n* [x] @jieyouxu\n* [x] @matthewjasper\n* [x] @nagisa\n* [x] @oli-obk\n* [x] @petrochenkov\n* [x] @pietroalbini\n* [ ] @spastorino\n* [x] @wesleywiser\n\nConcerns:\n\n* ~~test-coverage-wording~~ resolved by https://github.com/rust-lang/rfcs/pull/3841#issuecomment-3130524116\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3127771502,
+      "author": "RalfJung",
+      "created_at": "2025-07-28T15:29:45Z",
+      "updated_at": "2025-07-28T15:29:45Z",
+      "body": "@rfcbot concern dont-commit-to-dropping-all-test-coverage\n\n(Not sure if I can raise concerns here? I'm in t-compiler but not a \"maintainer\".)\n\nI think we shouldn't prescribe in the RFC that we stop all tests. I think we should just say we stop *guaranteeing* that all tests are run. That's a big difference. The stats show there's still a lot of x86_64-apple users out there, so it's too early to drop all test coverage entirely."
+    },
+    {
+      "id": 3127894504,
+      "author": "jieyouxu",
+      "created_at": "2025-07-28T15:54:48Z",
+      "updated_at": "2025-07-28T15:54:48Z",
+      "body": "@rfcbot concern test-coverage-wording\n\n> I think we shouldn't prescribe in the RFC that we stop all tests. I think we should just say we stop guaranteeing that all tests are run. That's a big difference. The stats show there's still a lot of x86_64-apple users out there, so it's too early to drop all test coverage entirely.\n>\n> -- https://github.com/rust-lang/rfcs/pull/3841#issuecomment-3127771502"
+    },
+    {
+      "id": 3130524116,
+      "author": "jieyouxu",
+      "created_at": "2025-07-29T03:37:26Z",
+      "updated_at": "2025-07-29T03:37:26Z",
+      "body": "Resolving test-coverage-wording concern given [positive feedback](https://github.com/rust-lang/rfcs/pull/3841#discussion_r2237872339) and wording adjustment.\n\n@rfcbot resolve test-coverage-wording"
+    },
+    {
+      "id": 3131881465,
+      "author": "rfcbot",
+      "created_at": "2025-07-29T10:48:05Z",
+      "updated_at": "2025-07-29T10:48:05Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3841#issuecomment-3109318802). :bell:"
+    },
+    {
+      "id": 3167460925,
+      "author": "rfcbot",
+      "created_at": "2025-08-08T10:51:30Z",
+      "updated_at": "2025-08-08T10:51:30Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3841#issuecomment-3109318802), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

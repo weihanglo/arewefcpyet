@@ -1,0 +1,48 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 7614,
+  "title": "Should build-plans be deleted?",
+  "kind": "issue",
+  "state": "closed",
+  "author": "alexcrichton",
+  "created_at": "2019-11-21T15:57:27Z",
+  "closed_at": "2025-11-06T16:10:40Z",
+  "labels": [
+    "S-needs-team-input",
+    "T-cargo",
+    "Z-build-plan",
+    "disposition-close",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 3377367890,
+      "author": "epage",
+      "created_at": "2025-10-07T15:11:03Z",
+      "updated_at": "2025-10-07T15:11:03Z",
+      "body": "Thank you everyone for your feedback on build plans!\n\nThe Cargo team looked over the feedback we received in our meeting today.  We recognize there is a lot of interest in this space and are looking forward to [plumbing commands](https://github.com/crate-ci/cargo-plumbing) helping to fill that gap.  While plumbing commands will have its own problems to work out, we hope it will avoid the problems we found with build plans.  In terms of concrete users, the ones we saw in this thread either have a stable alternative (#7622) or seem to be unmaintained at this point.\n\nIn light of that, we propose that we go ahead and remove this specific take on how to solve build system integration.  We expect to remove it after the next beta branch (October 24th) to give a ample time for feedback and transition for people using this unstable feature.\n\n@rfcbot fcp close"
+    },
+    {
+      "id": 3377368066,
+      "author": "rust-rfcbot",
+      "created_at": "2025-10-07T15:11:05Z",
+      "updated_at": "2025-10-13T22:51:35Z",
+      "body": "Team member @epage has proposed to close this. The next step is review by the rest of the tagged team members:\n\n* [x] @0xPoe\n* [ ] @Eh2406\n* [x] @Muscraft\n* [x] @arlosi\n* [x] @ehuss\n* [x] @epage\n* [x] @joshtriplett\n* [x] @weihanglo\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3382550003,
+      "author": "rust-rfcbot",
+      "created_at": "2025-10-08T17:28:39Z",
+      "updated_at": "2025-10-08T17:28:39Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/cargo/issues/7614#issuecomment-3377368066). :bell:"
+    },
+    {
+      "id": 3418685472,
+      "author": "rust-rfcbot",
+      "created_at": "2025-10-18T17:33:27Z",
+      "updated_at": "2025-10-18T17:33:27Z",
+      "body": "The final comment period, with a disposition to **close**, as per the [review above](https://github.com/rust-lang/cargo/issues/7614#issuecomment-3377368066), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

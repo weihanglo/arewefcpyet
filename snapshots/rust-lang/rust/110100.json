@@ -1,0 +1,70 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 110100,
+  "title": "do not allow inference in `predicate_must_hold` (alternative approach)",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "compiler-errors",
+  "created_at": "2023-04-09T01:27:15Z",
+  "closed_at": "2023-05-19T06:28:26Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-types",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "perf-regression",
+    "perf-regression-triaged"
+  ],
+  "comments": [
+    {
+      "id": 1507562924,
+      "author": "compiler-errors",
+      "created_at": "2023-04-13T20:18:26Z",
+      "updated_at": "2023-04-13T21:04:58Z",
+      "body": "This PR changes the behavior of `evaluate_obligation` so that it now returns `EvalutedToAmbig` if some inference var is constrained as part of solving it.\n\nGiven, for example,\n\n```rust\ntrait Trait {}\n\nstruct Ty<T>(T);\n\nimpl Trait for Ty<i32> {}\n```\n\nThe concern is that `Ty<?0>: Trait` returns \"evaluated-to-ok-modulo-regions\", but later when `?0` is constrained to some concrete type like `?0 = usize`, it no longer holds. Instead, `Ty<?0>: Trait` should be ambiguous (though not evaluted-to-err, since it may hold for *some* substitution of `?0`).\n\nThis breaks one UI test, `tests/ui/traits/copy-guessing.rs`, and one crate, [`secp256kfun`](https://crater-reports.s3.amazonaws.com/pr-110100/try%23f1594433169cca61dd6137e11b86ca894968fb2f/reg/secp256kfun-0.8.2/log.txt). The former specifically says \"I am not sure what is the \"correct\" behaviour, but we should at least not ICE.\" and for the latter, it can be fixed by some extra type annotation (LLFourn/secp256kfun#156). I'm okay with the breakage given that our inference algorithm is not guaranteed.\n\nAlso, there's a slight perf regression which I'm ok with swallowing, but if that's a problem then obviously file a concern then!\n\nr? types (already talked this over a bit with @lcnr but it's worth another review, probably)\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 1507562947,
+      "author": "rfcbot",
+      "created_at": "2023-04-13T20:18:28Z",
+      "updated_at": "2023-05-08T21:43:13Z",
+      "body": "Team member @compiler-errors has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @aliemjay\n* [x] @compiler-errors\n* [x] @jackh726\n* [x] @lcnr\n* [x] @nikomatsakis\n* [x] @oli-obk\n* [x] @spastorino\n\nConcerns:\n\n* ~~regression-triage~~ resolved by https://github.com/rust-lang/rust/pull/110100#issuecomment-1510416228\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1508625086,
+      "author": "jackh726",
+      "created_at": "2023-04-14T14:18:28Z",
+      "updated_at": "2023-04-14T14:18:28Z",
+      "body": "@rfcbot concern regression-triage\n\nI'd like a little bit more of an explanation of the regressions in `secp256kfun` (and to a lesser extent the test). Namely, *why* did these regress? Is it that we're arbitrarily picking a type? That some type isn't actually needed overall, but intermediate type checking steps do? etc.\n\nI'm not necessarily against tightening up the inference (particularly since the regressions are minimal), if it solely makes the solver logic cleaner. *However*, I don't think we should blindly accept such changes, without at least knowing specifically the path taken to get regressions (because another alternative to regressions is to not use `predicate_must_hold`, but rather a different, more holistic, approach). "
+    },
+    {
+      "id": 1510416228,
+      "author": "jackh726",
+      "created_at": "2023-04-16T15:40:55Z",
+      "updated_at": "2023-04-16T15:40:55Z",
+      "body": "whoops\n\n@rfcbot resolve regression-triage"
+    },
+    {
+      "id": 1538499204,
+      "author": "nikomatsakis",
+      "created_at": "2023-05-08T14:57:35Z",
+      "updated_at": "2023-05-08T14:57:35Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 1538499352,
+      "author": "rfcbot",
+      "created_at": "2023-05-08T14:57:40Z",
+      "updated_at": "2023-05-08T14:57:40Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/110100#issuecomment-1507562947). :bell:"
+    },
+    {
+      "id": 1553192452,
+      "author": "rfcbot",
+      "created_at": "2023-05-18T14:58:54Z",
+      "updated_at": "2023-05-18T14:58:54Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/110100#issuecomment-1507562947), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

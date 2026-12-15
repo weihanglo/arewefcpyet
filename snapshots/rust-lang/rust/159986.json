@@ -1,0 +1,65 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 159986,
+  "title": "lint on more incorrect usages of `core::ffi::c_void`",
+  "kind": "pull_request",
+  "state": "open",
+  "author": "Jules-Bertholet",
+  "created_at": "2026-07-27T01:51:03Z",
+  "closed_at": null,
+  "labels": [
+    "A-FFI",
+    "I-lang-radar",
+    "S-waiting-on-author",
+    "T-compiler",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "relnotes",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 5269182993,
+      "author": "joshtriplett",
+      "created_at": "2026-08-12T15:53:57Z",
+      "updated_at": "2026-08-12T15:53:57Z",
+      "body": "These all seem completely sensible, and will catch real errors. They're going to show up in various real code, but that's a good thing, since we're catching real issues.\n\nShall we ship these lints?\n\n@rfcbot merge lang"
+    },
+    {
+      "id": 5269183547,
+      "author": "rust-rfcbot",
+      "created_at": "2026-08-12T15:54:00Z",
+      "updated_at": "2026-08-12T15:55:45Z",
+      "body": "@joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [x] @scottmcm\n* [ ] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 5269187302,
+      "author": "traviscross",
+      "created_at": "2026-08-12T15:54:19Z",
+      "updated_at": "2026-08-12T15:54:19Z",
+      "body": "Thanks @Jules-Bertholet.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 5269201892,
+      "author": "scottmcm",
+      "created_at": "2026-08-12T15:55:38Z",
+      "updated_at": "2026-08-12T15:55:38Z",
+      "body": "Yes, we should ship them.  Agreed they should start at `warn`, but also agreed that in 2..=12 months we should move them to deny.\n\n@rfcbot reviewed\n\nNo strong feelings about one lint vs multiple lints or whether there should be a group.  I don't think people should be allowing them as a group, so not having a single allow for them is probably fine?"
+    },
+    {
+      "id": 5269203664,
+      "author": "rust-rfcbot",
+      "created_at": "2026-08-12T15:55:48Z",
+      "updated_at": "2026-08-12T15:55:48Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/159986#issuecomment-5269183547). :bell:"
+    },
+    {
+      "id": 5381287549,
+      "author": "rust-rfcbot",
+      "created_at": "2026-08-22T15:57:14Z",
+      "updated_at": "2026-08-22T15:57:14Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/159986#issuecomment-5269183547), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

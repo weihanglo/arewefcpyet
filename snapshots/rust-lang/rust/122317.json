@@ -1,0 +1,49 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 122317,
+  "title": "Use fulfillment in method probe, not evaluation",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "compiler-errors",
+  "created_at": "2024-03-11T00:25:39Z",
+  "closed_at": "2024-04-23T16:11:07Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-types",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "perf-regression",
+    "perf-regression-triaged"
+  ],
+  "comments": [
+    {
+      "id": 2047153755,
+      "author": "lcnr",
+      "created_at": "2024-04-10T10:25:11Z",
+      "updated_at": "2024-04-10T10:25:11Z",
+      "body": "This PR changes method probing to use a \"fulfillment loop\" for nested goals of candidates. We currently simply check whether evaluating any nested goal fails. By using a fulfillment loop we apply the constraints from nested goals until we reach a fixpoint which causes method selection to be more powerful:\n```rust\n\n#[derive(Default)]\nstruct W<A, B>(A, B);\n\ntrait Constrain {\n    type Output;\n}\nimpl Constrain for i32 {\n    type Output = u32;\n}\n\ntrait Impossible {}\n\nimpl<A, B> W<A, B> where A: Constrain<Output = B>, B: Impossible {\n    fn method(&self) {}\n}\n\nimpl W<i32, u32> {\n    fn method(&self) {}\n}\n\nfn main() {\n    let w: W<i32, _> = W::default();\n    // Currently ambiguous because both `i32: Constrain<Output = ?0>`\n    // and `?0: Impossible` don't result in an error by themselves.\n    //\n    // With this PR we successfully discard that generic impl because the\n    // constraints from the first bound are now used by the second one, causing\n    // it to definitely not hold.\n    w.method(); \n}\n```\nThis will be necessary for the new solver, as it only lazily relates aliases via nested `AliasRelate` goals. As mentioned in the PR description, it's also just generally an antipattern to check multiple nested goals in isolation without using fulfillment.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 2047153832,
+      "author": "rfcbot",
+      "created_at": "2024-04-10T10:25:13Z",
+      "updated_at": "2024-04-10T16:23:58Z",
+      "body": "Team member @lcnr has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @BoxyUwU\n* [x] @aliemjay\n* [x] @compiler-errors\n* [x] @jackh726\n* [x] @lcnr\n* [ ] @nikomatsakis\n* [x] @oli-obk\n* [x] @spastorino\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2047928240,
+      "author": "rfcbot",
+      "created_at": "2024-04-10T15:59:38Z",
+      "updated_at": "2024-04-10T15:59:38Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/122317#issuecomment-2047153832). :bell:"
+    },
+    {
+      "id": 2067715471,
+      "author": "rfcbot",
+      "created_at": "2024-04-20T15:59:44Z",
+      "updated_at": "2024-04-20T15:59:44Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/122317#issuecomment-2047153832), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

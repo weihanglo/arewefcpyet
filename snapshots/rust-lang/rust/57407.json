@@ -1,0 +1,47 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 57407,
+  "title": "Stabilize extern_crate_self",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "mehcode",
+  "created_at": "2019-01-07T16:09:38Z",
+  "closed_at": "2019-01-26T20:58:51Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 452566839,
+      "author": "Centril",
+      "created_at": "2019-01-09T04:19:09Z",
+      "updated_at": "2019-01-15T10:58:18Z",
+      "body": "# Stabilization report\n\nr? @Centril \n\n**I propose that we stabilize `#[feature(extern_crate_self)]` with 1.34 as the earliest stable version.**\n\n@rfcbot merge\n\n## History\n\n+ Proposed in: https://github.com/rust-lang/rust/pull/55275 and accepted by fcp-merge https://github.com/rust-lang/rust/pull/55275#issuecomment-435574377.\n+ Implementation PR: https://github.com/rust-lang/rust/pull/55275 (reviewed by: @eddyb)\n+ Days since in nightly: 39 (~5.57 weeks)\n+ Tracking issue: https://github.com/rust-lang/rust/issues/56409\n+ [Feature gate test being removed](https://github.com/rust-lang/rust/blob/789a15a4221acbbbd2ec1352a0a5ce9f497a4425/src/test/ui/feature-gates/feature-gate-extern_crate_self.rs)\n+ Documentation issue in reference: https://github.com/rust-lang-nursery/reference/issues/501\n\n## Motivation\n\nTo resolve https://github.com/rust-lang/rust/issues/54647 (and so that proc macro crates can migrate to 2018). Also see https://github.com/rust-lang/rust/issues/56409#issuecomment-451776791.\n\nAs noted in https://github.com/rust-lang/rust/pull/55275#issue-224835313, this solution doesn't introduce any new syntax and has minimal maintenance cost.\n\n## What is stabilized\n\nSuppose that we have the following item in the current crate:\n\n```rust\nfn the_answer() -> usize { 42 }\n```\n\nIt now becomes *semantically* possible ([test](https://github.com/rust-lang/rust/blob/f79eeaa02d6c4fa5f21f69b30aed5e7ccbd21ad7/src/test/ui/imports/extern-crate-self-pass.rs)) (it *already* was *syntactically* possible) to write `extern crate self as ALIAS;` where `ALIAS` is an identifier. The semantics of `extern crate self as ALIAS;` is `ALIAS` is added to the extern prelude and will refer to the current crate. Since `ALIAS` is now in the extern prelude you may now write `::ALIAS::the_answer` and `ALIAS::the_answer` under the rules due to https://github.com/rust-lang/rust/pull/54658.\n\nSince `ALIAS` is any identifier, you may now for example write: `extern crate self as serde;` and then refer to `the_answer` by `serde::the_answer`.\n\nYou may also write:\n\n+ ```rust\n  macro_rules! alias_self {\n      ($alias:ident) => { extern crate self as $alias; }\n  }\n  \n  alias_self!(the_alias);\n  \n  fn main() {\n      assert_eq!(the_alias::the_answer(), 42);\n  }\n  ```\n\n+ ```rust\n  macro_rules! extern_something {\n      ($alias:ident) => { extern crate $alias as the_alias; }\n  }\n \n  extern_something!(self);\n \n  fn main() {\n      assert_eq!(the_alias::the_answer(), 42);\n  }\n  ```\n\n  ~(@mehcode: please extend the set of tests to include both as `// run-pass` tests..)~ Done.\n\n## What is not stabilized:\n\n+ `extern crate self;` is semantically rejected ([test](https://github.com/rust-lang/rust/blob/f79eeaa02d6c4fa5f21f69b30aed5e7ccbd21ad7/src/test/ui/imports/extern-crate-self-fail.rs)) since it would add `self` to the extern prelude thus coming into conflict with `self::`.\n\n  However, it is already syntactically valid and will remain so.\n  For example:\n\n  ```rust\n  macro_rules! accept_item { ($x:item) => {} }\n\n  accept_item! {\n      extern crate self;\n  }\n  ```\n\n  ~(@mehcode: please extend the set of tests to include this as a `// compile-pass` test..)~ Done.\n\n"
+    },
+    {
+      "id": 452566843,
+      "author": "rfcbot",
+      "created_at": "2019-01-09T04:19:09Z",
+      "updated_at": "2019-01-16T11:56:11Z",
+      "body": "Team member @Centril has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @Centril\n* [ ] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @nrc\n* [x] @pnkfelix\n* [x] @scottmcm\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 454754645,
+      "author": "rfcbot",
+      "created_at": "2019-01-16T12:01:37Z",
+      "updated_at": "2019-01-16T12:01:37Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/57407#issuecomment-452566843). :bell:"
+    },
+    {
+      "id": 457826926,
+      "author": "rfcbot",
+      "created_at": "2019-01-26T12:20:59Z",
+      "updated_at": "2019-01-26T12:20:59Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/57407#issuecomment-452566843), is now **complete**."
+    }
+  ]
+}

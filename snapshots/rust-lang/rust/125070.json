@@ -1,0 +1,49 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 125070,
+  "title": "Panic if `PathBuf::set_extension` would add a path separator",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "tbu-",
+  "created_at": "2024-05-13T12:23:06Z",
+  "closed_at": "2024-05-26T06:22:18Z",
+  "labels": [
+    "A-path",
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 2112985376,
+      "author": "joshtriplett",
+      "created_at": "2024-05-15T16:29:36Z",
+      "updated_at": "2024-05-15T16:29:36Z",
+      "body": "We discussed this in today's @rust-lang/libs meeting. We were generally in favor of panicking in `set_extension` here.\n\n(We were hesitant to advocate the same for `set_file_name` because there *might* be existing code out there that depends on being able to pass things with path separators there. Though if we were confident that were not the case we'd love to do that too.)\n\n@rfcbot merge"
+    },
+    {
+      "id": 2112985428,
+      "author": "rfcbot",
+      "created_at": "2024-05-15T16:29:38Z",
+      "updated_at": "2024-05-15T17:10:02Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [x] @m-ou-se\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2112991716,
+      "author": "rfcbot",
+      "created_at": "2024-05-15T16:33:08Z",
+      "updated_at": "2024-05-15T16:33:08Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/125070#issuecomment-2112985428). :bell:"
+    },
+    {
+      "id": 2131349630,
+      "author": "rfcbot",
+      "created_at": "2024-05-25T16:33:50Z",
+      "updated_at": "2024-05-25T16:33:50Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/125070#issuecomment-2112985428), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

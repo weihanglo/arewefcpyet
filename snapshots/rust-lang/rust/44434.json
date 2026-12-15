@@ -1,0 +1,89 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 44434,
+  "title": "Provide an API to extract fields from Command builder",
+  "kind": "issue",
+  "state": "closed",
+  "author": "euclio",
+  "created_at": "2017-09-08T20:53:43Z",
+  "closed_at": "2022-07-19T21:24:10Z",
+  "labels": [
+    "C-feature-accepted",
+    "C-tracking-issue",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 865374681,
+      "author": "yaahc",
+      "created_at": "2021-06-21T22:04:28Z",
+      "updated_at": "2021-06-21T22:04:28Z",
+      "body": "@rfcbot merge"
+    },
+    {
+      "id": 865374685,
+      "author": "rfcbot",
+      "created_at": "2021-06-21T22:04:29Z",
+      "updated_at": "2021-08-18T19:18:37Z",
+      "body": "Team member @yaahc has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [ ] @m-ou-se\n* [x] @sfackler\n* [x] @yaahc\n\nConcerns:\n\n* ~~arg0~~ resolved by https://github.com/rust-lang/rust/issues/44434#issuecomment-901366767\n* ~~preprocessing~~ resolved by https://github.com/rust-lang/rust/issues/44434#issuecomment-892898786\n* ~~use-case~~ resolved by https://github.com/rust-lang/rust/issues/44434#issuecomment-892898516\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 888561532,
+      "author": "joshtriplett",
+      "created_at": "2021-07-28T19:24:42Z",
+      "updated_at": "2021-07-28T19:24:42Z",
+      "body": "@rfcbot concern arg0\n\nI'm concerned about the potential for confusion introduced by indexing args without account for arg0."
+    },
+    {
+      "id": 888564097,
+      "author": "joshtriplett",
+      "created_at": "2021-07-28T19:28:45Z",
+      "updated_at": "2021-07-28T19:28:45Z",
+      "body": "@rfcbot concern preprocessing\n\nAs discussed in today's @rust-lang/libs-api meeting, we're concerned about any platform-specific preprocessing that Command may do internally, and whether the data provided back via these APIs is preprocessed in some platform-specific way or needs to have that preprocessing reversed."
+    },
+    {
+      "id": 888567128,
+      "author": "joshtriplett",
+      "created_at": "2021-07-28T19:33:52Z",
+      "updated_at": "2021-07-28T19:33:52Z",
+      "body": "@rfcbot concern use-case\n\nBased on discussion from today's @rust-lang/libs-api meeting:\n\nCould we get some additional information about the use case of this? We understand the use case for *setting* these fields (e.g. \"Change command to different path and run again\", or \"change one argument and run again\", or \"change one environment variable and run again\"). Methods like `spawn` don't consume the `Command`, so it would be possible to use one `Command` to do several similar command invocations.\n\nIt's not as clear to us what the use case for *getting* these fields is, though, and a \"get\" API seems more complex (not least of which with all the unresolved questions), compared to a \"set\" API."
+    },
+    {
+      "id": 892898516,
+      "author": "joshtriplett",
+      "created_at": "2021-08-04T19:02:11Z",
+      "updated_at": "2021-08-04T19:02:11Z",
+      "body": "@rfcbot resolve use-case"
+    },
+    {
+      "id": 892898786,
+      "author": "joshtriplett",
+      "created_at": "2021-08-04T19:02:34Z",
+      "updated_at": "2021-08-04T19:02:34Z",
+      "body": "@rfcbot resolve preprocessing"
+    },
+    {
+      "id": 901366767,
+      "author": "joshtriplett",
+      "created_at": "2021-08-18T19:18:16Z",
+      "updated_at": "2021-08-18T19:18:16Z",
+      "body": "@rfcbot resolve arg0"
+    },
+    {
+      "id": 901366794,
+      "author": "rfcbot",
+      "created_at": "2021-08-18T19:18:19Z",
+      "updated_at": "2021-08-18T19:18:19Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/44434#issuecomment-865374685). :bell:"
+    },
+    {
+      "id": 907676618,
+      "author": "rfcbot",
+      "created_at": "2021-08-28T19:19:03Z",
+      "updated_at": "2021-08-28T19:19:03Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/44434#issuecomment-865374685), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

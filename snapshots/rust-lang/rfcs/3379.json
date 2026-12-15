@@ -1,0 +1,37 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 3379,
+  "title": "Add text for the CFG OS Version RFC",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "chriswailes",
+  "created_at": "2023-01-25T19:13:31Z",
+  "closed_at": "2025-01-27T01:34:38Z",
+  "labels": [
+    "T-cargo",
+    "T-lang"
+  ],
+  "comments": [
+    {
+      "id": 1850479702,
+      "author": "ehuss",
+      "created_at": "2023-12-11T16:55:36Z",
+      "updated_at": "2023-12-11T16:55:36Z",
+      "body": "I'm going to propose to postpone this RFC. I think we all agree that this would be a great thing to have, but I think there are some big questions, particularly around how version support of pre-built std works, how it might tie into supporting [target requirements](https://github.com/rust-lang/cargo/issues/6179), how the version information is determined, etc. Primarily, there isn't anyone on the team who has the capacity at this time to champion this feature.\n\n@rfcbot fcp postpone\n"
+    },
+    {
+      "id": 1850479807,
+      "author": "rfcbot",
+      "created_at": "2023-12-11T16:55:40Z",
+      "updated_at": "2024-10-01T14:21:02Z",
+      "body": "Team member @ehuss has proposed to postpone this. The next step is review by the rest of the tagged team members:\n\n* [x] @Eh2406\n* [x] @Muscraft\n* [x] @arlosi\n* [x] @ehuss\n* [x] @epage\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [ ] @pnkfelix\n* [ ] @scottmcm\n* [ ] @tmandry\n* [x] @weihanglo\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2614702445,
+      "author": "traviscross",
+      "created_at": "2025-01-27T01:34:38Z",
+      "updated_at": "2025-01-27T01:34:38Z",
+      "body": "@rfcbot cancel\n\nRegardless of the stalled FCP, I think we can consider this broader-scoped matter postponed, and we can close this in favor of the more narrowly-scoped:\n\n- https://github.com/rust-lang/rfcs/pull/3750\n"
+    }
+  ]
+}

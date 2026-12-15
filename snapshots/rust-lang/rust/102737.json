@@ -1,0 +1,72 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 102737,
+  "title": "poll_fn and Unpin: fix pinning",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "RalfJung",
+  "created_at": "2022-10-06T11:38:43Z",
+  "closed_at": "2022-10-29T02:40:19Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "beta-accepted",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "perf-regression",
+    "perf-regression-triaged",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 1282618397,
+      "author": "m-ou-se",
+      "created_at": "2022-10-18T15:51:49Z",
+      "updated_at": "2022-10-18T15:51:49Z",
+      "body": "We briefly discussed this in the libs-api meeting, but we're not convinced we should change this.\n\nFCP-close to confirm:\n\n@rfcbot close"
+    },
+    {
+      "id": 1282618440,
+      "author": "rfcbot",
+      "created_at": "2022-10-18T15:51:51Z",
+      "updated_at": "2022-10-18T15:51:53Z",
+      "body": "Team member @m-ou-se has proposed to close this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Amanieu\n* [ ] @BurntSushi\n* [ ] @dtolnay\n* [ ] @joshtriplett\n* [x] @m-ou-se\n* [ ] @yaahc\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1290195272,
+      "author": "m-ou-se",
+      "created_at": "2022-10-25T08:38:47Z",
+      "updated_at": "2022-10-25T08:41:09Z",
+      "body": "> One point we do seem to have consensus on though is that pinning closure captures is very subtle at best, and the `Pin::new_unchecked` docs should call that out: #103396.\n\nAgreed!\n\n> What I am taking away is that you consider pinning closure captures just impossibly subtle and we shouldn't support people doing that. The risk of closure capture pinning is so big that we should disallow it entirely. Is that your argument or did I misunderstand?\n\nBasically, yeah.\n\n> The reason I am not convinced by this argument is that the way we are \"disallowing\" closure capture pinning is by introducing extra UB that nobody benefits from. I don't think that's helpful.\n\nI mostly agree. The only thing I'm worried about is making the question \"how to write sound code?\" a much harder one to answer, if we add more subtle edge cases. \"Never pin a closure capture\" is easier to reason about than \"it's fine to pin a closure capture, but you have to make sure that {insert possibly very complicated/subtle things here}\", even if the second one allows more programs to be sound.\n\nHowever, while subtle and somewhat complicated, it seems like the resulting situation after the proposed change is not as subtle or complicated as I originally feared.\n\nThe only remaining worry I have is accidentally encouraging users to use `poll_fn` for closures that need to be pinned. I don't mind making it possible, but I think we should be careful not to make it seem like this is a normal/recommended thing to do. But that might just be a documentation thing.\n\nI'm canceling the fcp-to-close and nominating this again for the libs-api meeting today.\n\n@rfcbot cancel"
+    },
+    {
+      "id": 1290195309,
+      "author": "rfcbot",
+      "created_at": "2022-10-25T08:38:49Z",
+      "updated_at": "2022-10-25T08:38:49Z",
+      "body": "@m-ou-se proposal cancelled."
+    },
+    {
+      "id": 1290717713,
+      "author": "m-ou-se",
+      "created_at": "2022-10-25T15:06:28Z",
+      "updated_at": "2022-10-25T15:06:28Z",
+      "body": "As discussed in the libs-api meeting:\n\n@rfcbot merge"
+    },
+    {
+      "id": 1290717783,
+      "author": "rfcbot",
+      "created_at": "2022-10-25T15:06:30Z",
+      "updated_at": "2022-10-25T15:07:38Z",
+      "body": "Team member @m-ou-se has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [x] @m-ou-se\n* [ ] @yaahc\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1290720771,
+      "author": "rfcbot",
+      "created_at": "2022-10-25T15:07:45Z",
+      "updated_at": "2022-10-25T15:07:45Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/102737#issuecomment-1290717783). :bell:"
+    }
+  ]
+}

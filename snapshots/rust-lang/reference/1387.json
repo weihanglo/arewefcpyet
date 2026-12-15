@@ -1,0 +1,136 @@
+{
+  "repo": "rust-lang/reference",
+  "number": 1387,
+  "title": "replace 'UB on raw ptr deref' with UB on place projection/access",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "RalfJung",
+  "created_at": "2023-07-31T12:47:51Z",
+  "closed_at": "2023-10-07T19:43:50Z",
+  "labels": [
+    "T-lang",
+    "T-opsem",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1658589665,
+      "author": "RalfJung",
+      "created_at": "2023-07-31T15:21:27Z",
+      "updated_at": "2023-07-31T17:19:26Z",
+      "body": "I am not sure if this counts as a \"small\" decision that t-opsem can just make without t-lang involvement, so I'll add both teams. This is an irreversible decision after all and a change to the core \"list of UB\", that seems quite fundamental.\n\nThe justification for why we think this first example should not be UB is mostly that many people are confused about the entire place expression business, so they don't realize `addr_of!(*ptr)` is \"dereferencing\" a pointer. There's also not a clear benefit from making it UB -- our current codegen is already completely compatible with this change, the UB we are removing is only recognized by Miri but never exploited by the compiler.\n\nThe justification for keeping the later 2 examples UB is that our current codegen actually *does* exploit both of them, so allowing them comes at a cost. The first example should be rather uncontroversial; the fact that every access has to be in-bounds and aligned has never been up for debate. The second example is probably less clear, but we do want to keep using `getelementptr inbounds` for place projections, so we have to make this UB. (Maybe we will come back to this later and weaken place projections from \"inbounds\" to \"nowrap\". But for now we don't see a good motivation for doing this, and without a good motivation it is unlikely someone is going to put in the work of implementing those semantics in the codegen backend. LLVM currently only supports \"inbounds\" and \"wrapping\", and we definitely don't want \"wrapping\".)\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 1658675033,
+      "author": "rfcbot",
+      "created_at": "2023-07-31T16:01:43Z",
+      "updated_at": "2023-08-23T22:03:27Z",
+      "body": "Team member @RalfJung has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @CAD97\n* [x] @JakobDegen\n* [x] @RalfJung\n* [x] @digama0\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [x] @pnkfelix\n* [x] @saethlin\n* [x] @scottmcm\n* [x] @tmandry\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1659014165,
+      "author": "JakobDegen",
+      "created_at": "2023-07-31T19:34:52Z",
+      "updated_at": "2023-07-31T19:34:52Z",
+      "body": "Fwiw I don't expect this example to have needed T-lang signoff, but there's no harm.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 1660099737,
+      "author": "saethlin",
+      "created_at": "2023-08-01T11:10:23Z",
+      "updated_at": "2023-08-01T11:10:23Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 1667339639,
+      "author": "digama0",
+      "created_at": "2023-08-07T07:31:53Z",
+      "updated_at": "2023-08-07T07:31:53Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 1668074403,
+      "author": "CAD97",
+      "created_at": "2023-08-07T15:17:27Z",
+      "updated_at": "2023-08-07T15:17:27Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 1684026054,
+      "author": "rfcbot",
+      "created_at": "2023-08-18T14:44:15Z",
+      "updated_at": "2023-08-18T14:44:15Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/reference/pull/1387#issuecomment-1658675033). :bell:\n\n*psst @RalfJung, I wasn't able to add the `final-comment-period` label, please do so.*"
+    },
+    {
+      "id": 1693443662,
+      "author": "RalfJung",
+      "created_at": "2023-08-25T14:22:16Z",
+      "updated_at": "2023-08-25T14:22:16Z",
+      "body": "@rfcbot fcp cancel\n\nI was asked to re-start FCP since I made substantial changes to the PR text after starting initial FCP -- specifically, I originally forgot to define when a load from a place is considered misaligned, and the definition is not obvious at all."
+    },
+    {
+      "id": 1693462092,
+      "author": "RalfJung",
+      "created_at": "2023-08-25T14:34:23Z",
+      "updated_at": "2023-09-17T19:16:20Z",
+      "body": "So, let's go again: @rfcbot fcp merge\n\nThe summary at the top is still accurate. For alignment, the text now says that it is UB to access (loading from or storing to) a place that is dangling or based on a misaligned pointer. The latter is defined as follows:\n\n> A place is said to be \"based on a misaligned pointer\" if the last `*` projection\nduring place computation was performed on a pointer that was not aligned for its\ntype. (If there is no `*` projection in the place expression, then this is\naccessing the field of a local and rustc will guarantee proper alignment.)\n>\n> For instance, if `ptr` has type `*const S` where `S` has an alignment of 8, then\n`ptr` must be 8-aligned or else `(*ptr).f` is \"based on an misaligned pointer\".\nThis is true even if the type of the field `f` is `u8` (i.e., a type with\nalignment 1). In other words, the alignment requirement derives from the type of\nthe pointer that was dereferenced, *not* the type of the field that is being\naccessed.\n\nThis effectively means that every load/store that is currently UB due to misalignment remains UB due to misalignment. (However, `addr_of!(...)` incurs no alignment requirement; the requirement only arises if an actual load/store happens.) If you had expected this to just say that we have UB if the load/store occurs from a place that does not match the alignment of its type, consider packed fields -- that definition would render loads from `struct.packed_field` UB, which we surely want to avoid. We could do something clever based on the projections that occurred since the \"base\", but in the t-opsem meeting we couldn't actually find a usecase for allowing any of the code that would allow, and it was pointed out that the extra alignment could be quite useful e.g. when accessing fields of `repr(aligned)` structs (imagine a case like https://github.com/rust-lang/rust/issues/54028 but using raw pointers). Additionally the proposed spec leads (in my opinion) to a simpler implementation in both MiniRust and Miri.\n\nI also want to use this opportunity to clarify that there is *no* alignment constraint on offset projections. Those require the preconditions of `ptr::offset` but nothing else. Only loads/stores require alignment (and creating a reference requires the alignment of the pointee type)."
+    },
+    {
+      "id": 1693503713,
+      "author": "rfcbot",
+      "created_at": "2023-08-25T14:59:25Z",
+      "updated_at": "2023-08-25T14:59:25Z",
+      "body": "@RalfJung proposal cancelled."
+    },
+    {
+      "id": 1693560162,
+      "author": "RalfJung",
+      "created_at": "2023-08-25T15:41:32Z",
+      "updated_at": "2023-08-25T16:18:07Z",
+      "body": "Looks like it only got the first message...\n@rfcbot fcp merge\n\n[ed: see also the original comment, <https://github.com/rust-lang/reference/pull/1387#issuecomment-1693462092>]"
+    },
+    {
+      "id": 1693584723,
+      "author": "rfcbot",
+      "created_at": "2023-08-25T16:01:41Z",
+      "updated_at": "2023-09-25T23:30:07Z",
+      "body": "Team member @RalfJung has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @CAD97\n* [x] @JakobDegen\n* [x] @RalfJung\n* [x] @digama0\n* [ ] @joshtriplett\n* [ ] @nikomatsakis\n* [x] @pnkfelix\n* [x] @saethlin\n* [x] @scottmcm\n* [x] @tmandry\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1693586329,
+      "author": "digama0",
+      "created_at": "2023-08-25T16:02:55Z",
+      "updated_at": "2023-08-25T16:02:55Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 1694534375,
+      "author": "JakobDegen",
+      "created_at": "2023-08-27T00:51:02Z",
+      "updated_at": "2023-08-27T00:51:02Z",
+      "body": "Hmm, I'm not convinced that these are the semantics we want in the long term. But switching to the version discussed in the meeting on Tuesday is forwards compatible, so I'm fine with this FCP as it is now\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 1734581111,
+      "author": "saethlin",
+      "created_at": "2023-09-25T23:05:02Z",
+      "updated_at": "2023-09-25T23:05:02Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 1734600703,
+      "author": "rfcbot",
+      "created_at": "2023-09-25T23:30:08Z",
+      "updated_at": "2023-09-25T23:30:08Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/reference/pull/1387#issuecomment-1693584723). :bell:\n\n*psst @RalfJung, I wasn't able to add the `final-comment-period` label, please do so.*"
+    },
+    {
+      "id": 1749793491,
+      "author": "rfcbot",
+      "created_at": "2023-10-05T23:33:52Z",
+      "updated_at": "2023-10-05T23:33:52Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/reference/pull/1387#issuecomment-1693584723), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon.\n\n*psst @RalfJung, I wasn't able to add the `finished-final-comment-period` label, please do so.*"
+    }
+  ]
+}

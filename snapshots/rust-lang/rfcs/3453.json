@@ -1,0 +1,54 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 3453,
+  "title": "Add `f16` and `f128` float types",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "aaronfranke",
+  "created_at": "2023-07-02T06:39:53Z",
+  "closed_at": "2023-10-18T22:24:26Z",
+  "labels": [
+    "T-lang",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 1665987676,
+      "author": "scottmcm",
+      "created_at": "2023-08-04T18:00:45Z",
+      "updated_at": "2023-08-04T18:00:45Z",
+      "body": "Since we define `f32` and `f64` to be IEEE `binary32` and `binary64`, it seems entirely reasonable to also include `binary16` and `binary128` as well, working analogously.\n\nLet's see what others think:\n@rfcbot fcp merge\n\nThough I do expect that this will be non-trivial to stabilize, in terms of implementation effort, like how `u128` was easy to RFC but very hard to make *work* broadly.\n\nCompiler folks: Please comment if you think this should be postponed as impractical to implement in the foreseeable future.\n\n(Practically, we might not accept `f128: Display + FromStr` for a while even on nightly, because of size impacts of being able to accurately print/parse such precision, for example.)\n"
+    },
+    {
+      "id": 1665987694,
+      "author": "rfcbot",
+      "created_at": "2023-08-04T18:00:46Z",
+      "updated_at": "2023-09-27T19:14:16Z",
+      "body": "Team member @scottmcm has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [ ] @m-ou-se\n* [ ] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n* [x] @tmandry\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1701703532,
+      "author": "tmandry",
+      "created_at": "2023-08-31T20:00:27Z",
+      "updated_at": "2023-08-31T20:00:27Z",
+      "body": "> I get that people want to opt-out of softfloats, but given that we already have targets with softfloats for f32/f64, I do feel like making that work is a separate RFC to this one. f16/f128 should then just pick up the same approach.\n\nI agree with this comment. The situation with floating point is arguably not ideal, but that doesn't need to stop us from adding additional useful types.\n\n@rfcbot reviewed\n\nThe thing I would most like to see in the RFC is a summary of which targets, particularly Tier 1 if any, would need softfloat implementations."
+    },
+    {
+      "id": 1737944405,
+      "author": "rfcbot",
+      "created_at": "2023-09-27T19:15:24Z",
+      "updated_at": "2023-09-27T19:15:24Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3453#issuecomment-1665987694). :bell:"
+    },
+    {
+      "id": 1751799183,
+      "author": "rfcbot",
+      "created_at": "2023-10-07T19:20:30Z",
+      "updated_at": "2023-10-07T19:20:30Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3453#issuecomment-1665987694), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

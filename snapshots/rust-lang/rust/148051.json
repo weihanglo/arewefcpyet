@@ -1,0 +1,128 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 148051,
+  "title": "Stabilize Frontmatter",
+  "kind": "pull_request",
+  "state": "open",
+  "author": "epage",
+  "created_at": "2025-10-23T21:08:04Z",
+  "closed_at": null,
+  "labels": [
+    "F-frontmatter",
+    "I-lang-radar",
+    "S-blocked",
+    "T-lang",
+    "T-rustdoc-frontend",
+    "T-style",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 3567363701,
+      "author": "traviscross",
+      "created_at": "2025-11-23T01:57:28Z",
+      "updated_at": "2025-11-23T01:57:28Z",
+      "body": "Having now read through the stabilization report and the linked PRs, issues, and threads, this seems to me to be ready for stabilization modulo the open rustdoc item mentioned by @epage, getting the Reference PR into a final state, and documenting the behavior of `include!` with respect to frontmatter (for which I'll file a concern).  Consequently, I propose...\n\n@rfcbot fcp merge lang\n\nThanks to @epage for the thorough stabilization report and for his many efforts in pushing along this feature.\n"
+    },
+    {
+      "id": 3567363708,
+      "author": "rust-rfcbot",
+      "created_at": "2025-11-23T01:57:29Z",
+      "updated_at": "2026-01-29T19:56:28Z",
+      "body": "Team member @traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nConcerns:\n\n* ~~document-frontmatter-removal~~ resolved by https://github.com/rust-lang/rust/pull/148051#issuecomment-3819967505\n* ~~do-we-care-about-context-free-grammar~~ resolved by https://github.com/rust-lang/rust/pull/148051#issuecomment-3608121517\n* ~~do-we-want-to-allow-carriage-returns~~ resolved by https://github.com/rust-lang/rust/pull/148051#issuecomment-3819967505\n* ~~jack-should-we-strip-frontmatter-in-item-context~~ resolved by https://github.com/rust-lang/rust/pull/148051#issuecomment-3819967505\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3567383545,
+      "author": "traviscross",
+      "created_at": "2025-11-23T02:11:38Z",
+      "updated_at": "2025-11-23T02:11:38Z",
+      "body": "@rfcbot concern document-frontmatter-removal\n\nIn the Reference, we [document](https://doc.rust-lang.org/nightly/reference/input-format.html#r-input.shebang) shebang removal, including the [exception](https://doc.rust-lang.org/nightly/reference/input-format.html#r-input.shebang.inner-attribute) for when `#!` is followed (even after intervening comments and/or whitespace) by `[`, and we document (in an admonition) the behavior of `include!` with respect to this shebang removal.\n\nLet's please document the behavior of frontmatter removal, including how it interacts with the documented shebang removal exception and how this removal is applied by `include!` (i.e., including with respect to how this differs between item and expression contexts).\n\nIt may also be worth including this in the core library documentation, but I'd at least like to see this in the Reference.  In particular, I want to see this detail documented to confirm my understanding is correct on exactly what we're accepting as part of this stabilization.\n"
+    },
+    {
+      "id": 3569486455,
+      "author": "traviscross",
+      "created_at": "2025-11-24T08:25:50Z",
+      "updated_at": "2025-11-24T10:03:32Z",
+      "body": "@rfcbot concern do-we-care-about-context-free-grammar\n\nAs far as I'm aware, 1) Rust currently has a context-free grammar, and 2) without a finite upper bound on the number of dashes used for a fence (as we [do](https://doc.rust-lang.org/nightly/reference/tokens.html#r-lex.token.literal.str-raw.intro) with raw string literals), the grammar for frontmatter would not be context-free and would make Rust a context-sensitive language.\n\n(In testing, I notice that the compiler ICEs with greater than 65535 fencing dashes with \"Formatting argument out of range\" (presumably due to https://github.com/rust-lang/rust/pull/136932), but this limit isn't documented, doesn't seem intentional, and would be much higher than the limit of 255 `#`s for a raw string literal.)\n\nDo we care about preserving Rust's context-free grammar?  Might we want to set the same upper limit here that we do for raw string literals?  I'm filing this concern to hold space for that discussion.\n"
+    },
+    {
+      "id": 3569815435,
+      "author": "traviscross",
+      "created_at": "2025-11-24T09:47:47Z",
+      "updated_at": "2025-11-24T09:47:47Z",
+      "body": "@rfcbot concern do-we-want-to-allow-carriage-returns\n\nFor raw string literals, I notice that we [don't allow](https://doc.rust-lang.org/nightly/reference/tokens.html#r-lex.token.literal.str-raw.syntax) any carriage returns that have survived [CRLF normalization](https://doc.rust-lang.org/nightly/reference/input-format.html#r-input.crlf).  I can think of a number of good reasons for this.\n\nDo any of those reasons apply to frontmatter (which currently allows them)?  I'm thinking, e.g., about the possibility of a line such as `lol\\r---` that might be rendered rather differently than how it would be parsed.  More generally, given how frontmatter is defined in a line-oriented way, I wonder whether there are any contexts in which these CRs might confuse the user or other tools about what is meant by a line in this context.\n"
+    },
+    {
+      "id": 3582214963,
+      "author": "joshtriplett",
+      "created_at": "2025-11-26T16:46:44Z",
+      "updated_at": "2025-11-26T16:47:30Z",
+      "body": "> @rfcbot concern do-we-care-about-context-free-grammar\n> \n> As far as I'm aware, 1) Rust currently has a context-free grammar, and 2) without a finite upper bound on the number of dashes used for a fence (as we [do](https://doc.rust-lang.org/nightly/reference/tokens.html#r-lex.token.literal.str-raw.intro) with raw string literals), the grammar for frontmatter would not be context-free and would make Rust a context-sensitive language.\n> \n> (In testing, I notice that the compiler ICEs with greater than 65535 fencing dashes with \"Formatting argument out of range\" (presumably due to #136932), but this limit isn't documented, doesn't seem intentional, and would be much higher than the limit of 255 `#`s for a raw string literal.)\n> \n> Do we care about preserving Rust's context-free grammar? Might we want to set the same upper limit here that we do for raw string literals? I'm filing this concern to hold space for that discussion.\n\nI *don't* think we particularly need to preserve CFG as a property here for its own sake, and don't think we should do it for *that* reason, but for purely practical reasons I think it'd be reasonable to say \"at most 255 dashes\"."
+    },
+    {
+      "id": 3582936555,
+      "author": "traviscross",
+      "created_at": "2025-11-26T19:34:34Z",
+      "updated_at": "2025-11-26T19:34:34Z",
+      "body": "Proxying that lang-advisor concern:\n\n@rfcbot concern jack-should-we-strip-frontmatter-in-item-context"
+    },
+    {
+      "id": 3608121517,
+      "author": "traviscross",
+      "created_at": "2025-12-03T18:02:23Z",
+      "updated_at": "2025-12-03T18:02:23Z",
+      "body": "Thanks, indeed.\n\n@rfcbot resolve do-we-care-about-context-free-grammar"
+    },
+    {
+      "id": 3608436373,
+      "author": "traviscross",
+      "created_at": "2025-12-03T19:15:50Z",
+      "updated_at": "2025-12-03T19:15:50Z",
+      "body": "> @rfcbot concern do-we-want-to-allow-carriage-returns\n\nWe talked about this in the lang call today.  We generally agreed that, in the interest of consistency and conservatism, it'd make sense to not allow CRs that survive CRLF normalization within frontmatter, just as we reject these within raw string literals.  If someone has a use-case for these, we could always allow it later (with a lint), and if we did, perhaps it'd make sense to similarly allow it (with a lint) for raw string literals.\n"
+    },
+    {
+      "id": 3756859210,
+      "author": "nikomatsakis",
+      "created_at": "2026-01-15T21:04:56Z",
+      "updated_at": "2026-01-15T21:04:56Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 3813266918,
+      "author": "tmandry",
+      "created_at": "2026-01-28T18:57:57Z",
+      "updated_at": "2026-01-28T18:58:31Z",
+      "body": "I'm very happy to see this ship. Many thanks to @epage for your effort driving this forward.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 3813270197,
+      "author": "nikomatsakis",
+      "created_at": "2026-01-28T18:58:27Z",
+      "updated_at": "2026-01-28T18:58:27Z",
+      "body": "@rfcbot reviewed\n\nMy take on the concerns raised is that I am with any outcome as long as others agree."
+    },
+    {
+      "id": 3819967505,
+      "author": "traviscross",
+      "created_at": "2026-01-29T19:56:22Z",
+      "updated_at": "2026-01-29T19:56:22Z",
+      "body": "Thanks @epage.\n\nWe had talked about this in the lang call yesterday.  The crux of the concern on CRs boiled down to the peculiarities of single-pass CRLF normalization and how it may be desirable to push in the direction of simplifying the grammar by entirely disallowing CRs not removed as part of this normalization.  Crater is unlikely to be useful in detecting breakage in how people are using Rust with frontmatter, which may limit the confidence we can build in later making breaking changes relevant to it.  Since there's no current use case for needing these CRs to be accepted as part of frontmatter, and since we could always relax this restriction, we agreed, in keeping with our [earlier decision](https://github.com/rust-lang/rust/pull/148051#issuecomment-3608436373), to disallow CRs in the frontmatter grammar rule for now.\n\n@rfcbot resolve do-we-want-to-allow-carriage-returns\n\nWe talked also about shebang/frontmatter stripping on `include!` in item context.  We were happy for frontmatter to go forward in a way that's consistent with the current semantic for shebang-stripping, which is that it's stripped in item context but not in expression context (c.f. #146340, #146377).  @jackh726 confirmed that resolves his advisor concern.\n\n@rfcbot resolve document-frontmatter-removal\n@rfcbot resolve jack-should-we-strip-frontmatter-in-item-context\n\nThese resolutions will put this stabilization into FCP.  We're all excited, I think, to see this important feature move forward.  And I appreciate all the work that @epage, the Cargo team as a whole, and the many reviewers have done to push forward cargo script.\n"
+    },
+    {
+      "id": 3819968719,
+      "author": "rust-rfcbot",
+      "created_at": "2026-01-29T19:56:33Z",
+      "updated_at": "2026-01-29T19:56:33Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/148051#issuecomment-3567363708). :bell:"
+    },
+    {
+      "id": 3868109254,
+      "author": "rust-rfcbot",
+      "created_at": "2026-02-08T19:57:40Z",
+      "updated_at": "2026-02-08T19:57:40Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/148051#issuecomment-3567363708), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

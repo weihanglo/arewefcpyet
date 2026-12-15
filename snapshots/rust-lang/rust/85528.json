@@ -1,0 +1,49 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 85528,
+  "title": "Implement iterator specialization traits on more adapters",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "the8472",
+  "created_at": "2021-05-20T20:58:07Z",
+  "closed_at": "2024-01-21T13:15:39Z",
+  "labels": [
+    "A-iterators",
+    "S-waiting-on-bors",
+    "T-libs",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors"
+  ],
+  "comments": [
+    {
+      "id": 1665507622,
+      "author": "Amanieu",
+      "created_at": "2023-08-04T12:09:27Z",
+      "updated_at": "2023-08-04T12:09:27Z",
+      "body": "This causes a minor behavior change, see https://github.com/rust-lang/rust/pull/85528#issuecomment-1239777302. However I don't expect this to be an issue in practice since this behavior was never guaranteeed.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 1665507642,
+      "author": "rfcbot",
+      "created_at": "2023-08-04T12:09:28Z",
+      "updated_at": "2023-09-28T03:36:26Z",
+      "body": "Team member @Amanieu has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @BurntSushi\n* [x] @cuviper\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [x] @m-ou-se\n* [x] @the8472\n* [x] @thomcc\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1738390891,
+      "author": "rfcbot",
+      "created_at": "2023-09-28T03:45:05Z",
+      "updated_at": "2023-09-28T03:45:05Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/85528#issuecomment-1665507642). :bell:"
+    },
+    {
+      "id": 1751911694,
+      "author": "rfcbot",
+      "created_at": "2023-10-08T03:55:33Z",
+      "updated_at": "2023-10-08T03:55:33Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/85528#issuecomment-1665507642), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

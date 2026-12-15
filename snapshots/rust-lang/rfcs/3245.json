@@ -1,0 +1,74 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 3245,
+  "title": "Refined trait implementations",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "tmandry",
+  "created_at": "2022-03-22T16:56:32Z",
+  "closed_at": "2022-08-26T20:55:53Z",
+  "labels": [
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 1102935825,
+      "author": "nikomatsakis",
+      "created_at": "2022-04-19T18:02:32Z",
+      "updated_at": "2022-05-03T17:40:36Z",
+      "body": "@rfcbot fcp merge\n\nI think we've got consensus on most of this here -- the main question is whether, in the next edition, `#[refine]` ought to be required in order to see the effects of the change or optional (perhaps with a lint). I'm going to separate propose a concern to move this to an unresolved question, I dont' see why it should block this RFC from going forward now."
+    },
+    {
+      "id": 1102937650,
+      "author": "nikomatsakis",
+      "created_at": "2022-04-19T18:04:36Z",
+      "updated_at": "2022-05-03T17:40:45Z",
+      "body": "@rfcbot concern unresolved-question-for-next-edition\n\nLet's add an official \"unresovled question\" about the behavior in the next edition. I think the options to choose between are:\n\n* no edition dependent behavior: `#[refine]` is required in Rust 2024 to have an impl commit to a refined interface\n* refine recommend in Rust 2024: in Rust 2024, refined impls are always visible to clients, but we warn if the interface diverges from the trait and there is no `#[refine]` attribute to document that fact\n* refine not required in Rust 2024: `#[refine]` is not required and not recommended in Rust 2024, we just present a refined interface always"
+    },
+    {
+      "id": 1116370985,
+      "author": "nikomatsakis",
+      "created_at": "2022-05-03T17:40:25Z",
+      "updated_at": "2022-05-03T17:40:25Z",
+      "body": "@rfcbot fcp merge\n\nI think we've got consensus on most of this here -- the main question is whether, in the next edition, `#[refine]` ought to be required in order to see the effects of the change or optional (perhaps with a lint). I'm going to separate propose a concern to move this to an unresolved question, I dont' see why it should block this RFC from going forward now."
+    },
+    {
+      "id": 1116370994,
+      "author": "rfcbot",
+      "created_at": "2022-05-03T17:40:26Z",
+      "updated_at": "2022-06-14T17:20:06Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @cramertj\n* [ ] @joshtriplett\n* [x] @nikomatsakis\n* [x] @pnkfelix\n* [ ] @scottmcm\n\nConcerns:\n\n* ~~unresolved-question-for-next-edition~~ resolved by https://github.com/rust-lang/rfcs/pull/3245#issuecomment-1155485530\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1116371336,
+      "author": "nikomatsakis",
+      "created_at": "2022-05-03T17:40:48Z",
+      "updated_at": "2022-05-03T17:40:48Z",
+      "body": "@rfcbot concern unresolved-question-for-next-edition\n\nLet's add an official \"unresovled question\" about the behavior in the next edition. I think the options to choose between are:\n\n* no edition dependent behavior: `#[refine]` is required in Rust 2024 to have an impl commit to a refined interface\n* refine recommend in Rust 2024: in Rust 2024, refined impls are always visible to clients, but we warn if the interface diverges from the trait and there is no `#[refine]` attribute to document that fact\n* refine not required in Rust 2024: `#[refine]` is not required and not recommended in Rust 2024, we just present a refined interface always"
+    },
+    {
+      "id": 1155485530,
+      "author": "nikomatsakis",
+      "created_at": "2022-06-14T17:20:03Z",
+      "updated_at": "2022-06-14T17:20:03Z",
+      "body": "@rfcbot resolve unresolved-question-for-next-edition"
+    },
+    {
+      "id": 1155485596,
+      "author": "rfcbot",
+      "created_at": "2022-06-14T17:20:08Z",
+      "updated_at": "2022-06-14T17:20:08Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3245#issuecomment-1116370994). :bell:"
+    },
+    {
+      "id": 1165779345,
+      "author": "rfcbot",
+      "created_at": "2022-06-24T17:22:18Z",
+      "updated_at": "2022-06-24T17:22:18Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3245#issuecomment-1116370994), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

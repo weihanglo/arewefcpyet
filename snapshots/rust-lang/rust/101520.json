@@ -1,0 +1,55 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 101520,
+  "title": "Allow transmutes between the same types after erasing lifetimes",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "oli-obk",
+  "created_at": "2022-09-07T07:53:14Z",
+  "closed_at": "2022-10-08T17:39:29Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-lang",
+    "T-types",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "needs-fcp"
+  ],
+  "comments": [
+    {
+      "id": 1252016235,
+      "author": "oli-obk",
+      "created_at": "2022-09-20T08:29:20Z",
+      "updated_at": "2022-09-20T08:29:20Z",
+      "body": "transmuting between (generic) types is only allowed for specific subsets of types. Usually this means that you can transmute between types where the sizes are known (e.g. pointers) or structs of a single field of such a type.\n\nThe problem with those rules is that you can easily end up in a situation where `transmute<Foo<'a, T>, Foo<'b, T>>(x)` is rejected, because there are some non-zst fields:\n\n```rust\nstruct Foo<'a, T: ?Sized>(&'a T, i32);\n\nfn foo<'a, 'b, T: ?Sized>(x: Foo<'a, T>) -> Foo<'b, T> {\n    unsafe { std::mem::transmute(x) }\n    // ^ only an error if the `i32` field is there, otherwise compiles fine\n}\n```\n\nI propose to relax the rules on transmutes and allow transmutes between types that are equal (ignoring regions). This means we lock ourselves into a world where we can never use specialization on lifetimes to change types. As far as I can tell this would be unsound for other reasons anyway, so it's not a loss.\n\n@rfcbot merge"
+    },
+    {
+      "id": 1252016268,
+      "author": "rfcbot",
+      "created_at": "2022-09-20T08:29:22Z",
+      "updated_at": "2022-09-28T21:17:28Z",
+      "body": "Team member @oli-obk has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @compiler-errors\n* [ ] @cramertj\n* [x] @jackh726\n* [x] @joshtriplett\n* [x] @lcnr\n* [x] @nikomatsakis\n* [x] @oli-obk\n* [x] @pnkfelix\n* [x] @scottmcm\n* [x] @spastorino\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1252756170,
+      "author": "nikomatsakis",
+      "created_at": "2022-09-20T18:32:37Z",
+      "updated_at": "2022-09-20T18:32:37Z",
+      "body": "@rfcbot reviewed\n\n"
+    },
+    {
+      "id": 1252822302,
+      "author": "rfcbot",
+      "created_at": "2022-09-20T19:40:07Z",
+      "updated_at": "2022-09-20T19:40:07Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/101520#issuecomment-1252016268). :bell:"
+    },
+    {
+      "id": 1263951961,
+      "author": "rfcbot",
+      "created_at": "2022-09-30T19:41:10Z",
+      "updated_at": "2022-09-30T19:41:10Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/101520#issuecomment-1252016268), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

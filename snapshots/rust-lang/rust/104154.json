@@ -1,0 +1,69 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 104154,
+  "title": "Change `bindings_with_variant_name` to deny-by-default",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "timrobertsdev",
+  "created_at": "2022-11-08T15:30:18Z",
+  "closed_at": "2023-01-21T07:18:01Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-compiler",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "needs-fcp",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 1307473530,
+      "author": "lcnr",
+      "created_at": "2022-11-08T16:16:21Z",
+      "updated_at": "2022-11-08T16:16:21Z",
+      "body": "Crater silently ignores lints from dependencies and having `deny` by default lints impact the root should be fine, as that's something the user can easily change themselves. Afaik upgrading a lint to deny is therefore generally not considered breaking.\n\nI encountered this lint multiple times myself and iirc I never wanted to continue compilation in these cases as this lint always detected a bug.\n\nI think this requires compiler signoff?\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 1307473562,
+      "author": "rfcbot",
+      "created_at": "2022-11-08T16:16:22Z",
+      "updated_at": "2023-01-20T08:07:42Z",
+      "body": "Team member @lcnr has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Aaron1011\n* [x] @cjgillot\n* [x] @davidtwco\n* [x] @eddyb\n* [x] @estebank\n* [x] @lcnr\n* [x] @matthewjasper\n* [x] @michaelwoerister\n* [ ] @nagisa\n* [x] @nikomatsakis\n* [x] @oli-obk\n* [x] @petrochenkov\n* [x] @pnkfelix\n* [x] @wesleywiser\n\nConcerns:\n\n* ~~proc-macros~~ resolved by https://github.com/rust-lang/rust/pull/104154#issuecomment-1308082616\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1307566873,
+      "author": "estebank",
+      "created_at": "2022-11-08T17:21:57Z",
+      "updated_at": "2022-11-08T17:21:57Z",
+      "body": "@rfcbot concern proc-macros\nHow does this lint in particular interact with evaluated proc macros? I could see a weird situation where a clash occurs intentionally on the part of the macro author, but will the link either not trigger at all or only trigger on the macro's *users*' code?"
+    },
+    {
+      "id": 1308082616,
+      "author": "estebank",
+      "created_at": "2022-11-09T01:44:56Z",
+      "updated_at": "2022-11-09T01:44:56Z",
+      "body": "@rfcbot resolve proc-macros"
+    },
+    {
+      "id": 1353239134,
+      "author": "rfcbot",
+      "created_at": "2022-12-15T15:08:23Z",
+      "updated_at": "2022-12-15T15:08:23Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/104154#issuecomment-1307473562). :bell:"
+    },
+    {
+      "id": 1364524694,
+      "author": "nikomatsakis",
+      "created_at": "2022-12-24T12:43:30Z",
+      "updated_at": "2022-12-24T12:43:30Z",
+      "body": "@rfcbot fcp reviewed"
+    },
+    {
+      "id": 1364696970,
+      "author": "rfcbot",
+      "created_at": "2022-12-25T15:15:48Z",
+      "updated_at": "2022-12-25T15:15:48Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/104154#issuecomment-1307473562), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

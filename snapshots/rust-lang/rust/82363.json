@@ -1,0 +1,52 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 82363,
+  "title": "Tracking Issue for NonZero_c_* integers",
+  "kind": "issue",
+  "state": "closed",
+  "author": "KodrAus",
+  "created_at": "2021-02-21T09:42:41Z",
+  "closed_at": "2024-01-30T19:21:02Z",
+  "labels": [
+    "A-FFI",
+    "C-tracking-issue",
+    "T-libs-api"
+  ],
+  "comments": [
+    {
+      "id": 905897977,
+      "author": "joshtriplett",
+      "created_at": "2021-08-25T21:45:34Z",
+      "updated_at": "2021-08-25T21:45:34Z",
+      "body": "FCP for stabilization:\n\n@rfcbot merge"
+    },
+    {
+      "id": 905897982,
+      "author": "rfcbot",
+      "created_at": "2021-08-25T21:45:35Z",
+      "updated_at": "2021-08-26T19:50:06Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Amanieu\n* [x] @BurntSushi\n* [ ] @dtolnay\n* [x] @joshtriplett\n* [ ] @m-ou-se\n* [ ] @yaahc\n\nConcerns:\n\n* generic NonZero (https://github.com/rust-lang/rust/issues/82363#issuecomment-906696548)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 906696548,
+      "author": "Amanieu",
+      "created_at": "2021-08-26T19:50:04Z",
+      "updated_at": "2021-08-26T19:50:04Z",
+      "body": "I also think that these names are *very* ugly and would vastly prefer a generic `NonZero` type based on a sealed trait.\n\n@rfcbot concern generic NonZero"
+    },
+    {
+      "id": 934067714,
+      "author": "joshtriplett",
+      "created_at": "2021-10-05T05:08:08Z",
+      "updated_at": "2021-10-05T05:08:08Z",
+      "body": "Cancelling in favor of generic NonZero.\n@rfcbot cancel"
+    },
+    {
+      "id": 934067725,
+      "author": "rfcbot",
+      "created_at": "2021-10-05T05:08:09Z",
+      "updated_at": "2021-10-05T05:08:09Z",
+      "body": "@joshtriplett proposal cancelled."
+    }
+  ]
+}

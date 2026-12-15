@@ -1,0 +1,58 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 158136,
+  "title": "Lint against empty `cfg(any()/all())`",
+  "kind": "pull_request",
+  "state": "open",
+  "author": "clubby789",
+  "created_at": "2026-06-19T13:56:40Z",
+  "closed_at": null,
+  "labels": [
+    "A-attributes",
+    "I-lang-radar",
+    "O-windows",
+    "S-waiting-on-t-lang",
+    "T-clippy",
+    "T-compiler",
+    "T-lang",
+    "disposition-merge",
+    "proposed-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 4790869065,
+      "author": "nikomatsakis",
+      "created_at": "2026-06-24T15:23:11Z",
+      "updated_at": "2026-06-24T15:33:04Z",
+      "body": "@rfcbot fcp merge\n\nWe discussed this in the lang-team meeting. Everyone agreed the newer style is better. There was some question about how far we want to go in stylistic lints and where the line between rustc and clippy falls.\n\nI'm moving to merge to help move the discussion forward. @traviscross mentioned in the meeting that he would raise a concern about finalizing the naming, which makes sense. I think he or others may also raise a concern to talk about the bigger question (I'll give my thoughts on that separately)."
+    },
+    {
+      "id": 4790960504,
+      "author": "nikomatsakis",
+      "created_at": "2026-06-24T15:32:54Z",
+      "updated_at": "2026-06-24T15:32:54Z",
+      "body": "Try this again...\n\n@rfcbot fcp merge lang\n\nWe discussed this in the lang-team meeting. Everyone agreed the newer style is better. There was some question about how far we want to go in stylistic lints and where the line between rustc and clippy falls.\n\nI'm moving to merge to help move the discussion forward. @traviscross mentioned in the meeting that he would raise a concern about finalizing the naming, which makes sense. I think he or others may also raise a concern to talk about the bigger question (I'll give my thoughts on that separately)."
+    },
+    {
+      "id": 4790964594,
+      "author": "rust-rfcbot",
+      "created_at": "2026-06-24T15:33:20Z",
+      "updated_at": "2026-06-24T16:49:20Z",
+      "body": "@nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @scottmcm\n* [ ] @tmandry\n* [ ] @traviscross\n\nConcerns:\n\n* consistency-and-plan (https://github.com/rust-lang/rust/pull/158136#issuecomment-4791638613)\n* naming (https://github.com/rust-lang/rust/pull/158136#issuecomment-4791395756)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 4791395756,
+      "author": "traviscross",
+      "created_at": "2026-06-24T16:18:06Z",
+      "updated_at": "2026-06-24T16:18:06Z",
+      "body": "@rfcbot concern naming\n\nThere's an open discussion on the name for this in https://github.com/rust-lang/rust/pull/158136#discussion_r3465185210.  Since the name is part of what we accept in the FCP, I'd like to let this settle first.\n"
+    },
+    {
+      "id": 4791638613,
+      "author": "traviscross",
+      "created_at": "2026-06-24T16:49:15Z",
+      "updated_at": "2026-06-24T16:49:15Z",
+      "body": "@rfcbot concern consistency-and-plan\n\nThis lint goes beyond what we normally do with warn-by-default rustc lints.  It's not linting against a likely bug or typographical error.  It's not pushing a *key* stylistic convention, such as capitalization, that we lean on as a language matter.  It's not something with unclear or shifting semantics that we're trying to drive out of the language.  It's a minor stylistic point.\n\nI'm not sure that we should light up CI for people on this.\n\nThat said, I agree that it can sometimes make sense to push our perspective on preferred usage with linting.  If we want to absorb more of Clippy into rustc by creating appropriate lint groups and discussing whether lints in those groups should be allow-by-default or warn-by-default, I'm open to that.  I'd want to finish that discussion first and agree on a plan (probably in the form of an RFC) before accepting lints that break from our established conventions and only make sense in that world.\n"
+    }
+  ]
+}

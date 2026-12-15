@@ -1,0 +1,72 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 110738,
+  "title": "Stabilize `ThreadId::as_u64`",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "ibraheemdev",
+  "created_at": "2023-04-23T19:59:06Z",
+  "closed_at": "2023-06-21T00:12:39Z",
+  "labels": [
+    "S-waiting-on-author",
+    "T-libs-api"
+  ],
+  "comments": [
+    {
+      "id": 1519180985,
+      "author": "Amanieu",
+      "created_at": "2023-04-23T22:15:17Z",
+      "updated_at": "2023-04-23T22:15:17Z",
+      "body": "I think that we shouldn't apply a permutation to the output, and just return the sequential thread ID directly. This is the least surprising behavior.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 1519180988,
+      "author": "rfcbot",
+      "created_at": "2023-04-23T22:15:18Z",
+      "updated_at": "2023-04-24T03:18:02Z",
+      "body": "Team member @Amanieu has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @cuviper\n* [x] @joshtriplett\n* [ ] @m-ou-se\n* [ ] @the8472\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1519197122,
+      "author": "Amanieu",
+      "created_at": "2023-04-23T23:44:02Z",
+      "updated_at": "2023-04-23T23:44:02Z",
+      "body": "@rfcbot fcp cancel"
+    },
+    {
+      "id": 1519197132,
+      "author": "rfcbot",
+      "created_at": "2023-04-23T23:44:03Z",
+      "updated_at": "2023-04-23T23:44:03Z",
+      "body": "@Amanieu proposal cancelled."
+    },
+    {
+      "id": 1519197163,
+      "author": "Amanieu",
+      "created_at": "2023-04-23T23:44:12Z",
+      "updated_at": "2023-04-23T23:44:12Z",
+      "body": "@rfcbot fcp merge"
+    },
+    {
+      "id": 1519197165,
+      "author": "rfcbot",
+      "created_at": "2023-04-23T23:44:13Z",
+      "updated_at": "2023-04-24T12:34:47Z",
+      "body": "Team member @Amanieu has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [ ] @dtolnay\n* [x] @joshtriplett\n* [ ] @m-ou-se\n\nConcerns:\n\n* docs (https://github.com/rust-lang/rust/pull/110738#issuecomment-1520069374)\n* thread-id-generation (https://github.com/rust-lang/rust/pull/110738#issuecomment-1520075329)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1520069374,
+      "author": "BurntSushi",
+      "created_at": "2023-04-24T12:30:12Z",
+      "updated_at": "2023-04-24T12:30:12Z",
+      "body": "The [documentation for `ThreadId::as_u64`](https://doc.rust-lang.org/nightly/std/thread/struct.ThreadId.html#method.as_u64) does not look ideal to me. Here is the meat of it:\n\n> As noted in the documentation for the type itself, it is essentially an opaque ID, but is guaranteed to be unique for each thread. The returned value is entirely opaque – only equality testing is stable. Note that it is not guaranteed which values new threads will return, and this may change across Rust versions.\n\nSo the first sentence says that \"it is essentially an opaque ID\" and the second sentence says \"the returned value is entirely opaque.\" This, to me, leaves me confused. To say something is \"essentially an opaque ID\" leaves a little room for ambiguity.\n\nI think the docs should also call out _why_ someone might want to use this routine. If one already has a `ThreadId` and that implements all of the usual traits, then why does one need a `u64`? (I suppose this is also me asking, \"what is the motivation for this API in the first place.\" I'm somewhat assuming there is a good one, but it does appear to be unstated in this issue.)\n\n@rfcbot concern docs"
+    },
+    {
+      "id": 1520075329,
+      "author": "BurntSushi",
+      "created_at": "2023-04-24T12:34:39Z",
+      "updated_at": "2023-04-24T12:34:39Z",
+      "body": "I suppose this is perhaps not a stabilization concern, but I think it would be good to at least have a discussion of permute versus non-permute before stabilizing. Just to make sure I am understanding things correctly, I think there are two choices on the table?\n\n* A new thread ID is computed by simply incrementing the previous thread ID by 1.\n* A new thread ID is computed by generating a pseudo random integer that is guaranteed to be unique from all other threads.\n\nIt seems to me like we should do the latter if we can. If we do the former, it seems inevitable that folks will rely on it implicitly. And then we'll be pragmatically locked into that choice. So to me, and the reason why it's important to discuss this during stabilization, is that if we're going to go with the former then it seems like we should just be realistic and add that as part of our API promise.\n\n@rfcbot concern thread-id-generation"
+    }
+  ]
+}

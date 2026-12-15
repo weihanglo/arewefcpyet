@@ -1,0 +1,63 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 123239,
+  "title": "Implement a lint for implicit autoref of raw pointer dereference - take 2",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "Urgau",
+  "created_at": "2024-03-30T16:28:03Z",
+  "closed_at": "2025-04-28T11:34:47Z",
+  "labels": [
+    "A-attributes",
+    "A-slice-vec",
+    "A-str",
+    "CI-spurious-fail-mingw",
+    "CI-spurious-fail-rust-lld-crash",
+    "L-dangerous_implicit_autorefs",
+    "O-SGX",
+    "S-waiting-on-bors",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "perf-regression",
+    "perf-regression-triaged"
+  ],
+  "comments": [
+    {
+      "id": 2790416718,
+      "author": "scottmcm",
+      "created_at": "2025-04-09T17:08:54Z",
+      "updated_at": "2025-04-09T17:08:54Z",
+      "body": "I agree that I don't like rustc lints that suggest suppressing them, so the change the suggest adding explicit `&`s if they're ok makes sense to me.\n\nLet's do this.  The `addr_of!((*ptr)[..16])` example is a really nice one, since `[16]` and `[..16]` sure *look* like they might be the same related to this, but they're not.\n\n@rfcbot fcp merge \n"
+    },
+    {
+      "id": 2790416795,
+      "author": "rfcbot",
+      "created_at": "2025-04-09T17:08:56Z",
+      "updated_at": "2025-04-09T17:59:06Z",
+      "body": "Team member @scottmcm has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @joshtriplett\n* [ ] @nikomatsakis\n* [x] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2790502413,
+      "author": "traviscross",
+      "created_at": "2025-04-09T17:48:25Z",
+      "updated_at": "2025-04-09T17:48:25Z",
+      "body": "Sounds right.  Thanks to @Urgau for pushing this forward and answering some of my earlier questions on it.  Thanks to @JakobDegen for putting together [the algorithm](https://github.com/rust-lang/rust/pull/103735#issuecomment-1370420305) for this.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 2790525500,
+      "author": "rfcbot",
+      "created_at": "2025-04-09T17:59:10Z",
+      "updated_at": "2025-04-09T17:59:10Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/123239#issuecomment-2790416795). :bell:"
+    },
+    {
+      "id": 2816806518,
+      "author": "rfcbot",
+      "created_at": "2025-04-19T18:00:06Z",
+      "updated_at": "2025-04-19T18:00:06Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/123239#issuecomment-2790416795), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

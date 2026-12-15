@@ -1,0 +1,106 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 2545,
+  "title": "RFC: Elide array size",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "llogiq",
+  "created_at": "2018-09-17T22:57:25Z",
+  "closed_at": "2021-04-03T19:21:35Z",
+  "labels": [
+    "A-array",
+    "A-const-generics",
+    "A-inference",
+    "A-typesystem",
+    "T-lang",
+    "finished-final-comment-period",
+    "postponed",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 449133334,
+      "author": "joshtriplett",
+      "created_at": "2018-12-20T20:58:41Z",
+      "updated_at": "2018-12-20T20:58:41Z",
+      "body": "@rfcbot merge"
+    },
+    {
+      "id": 449133335,
+      "author": "rfcbot",
+      "created_at": "2018-12-20T20:58:41Z",
+      "updated_at": "2020-04-30T19:10:05Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Centril\n* [x] @aturon\n* [ ] @cramertj\n* [x] @eddyb\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [x] @nrc\n* [x] @pnkfelix\n* [ ] @scottmcm\n* [ ] @withoutboats\n\nConcerns:\n\n* general-value-inference (https://github.com/rust-lang/rfcs/pull/2545#issuecomment-449146388)\n* rfc-is-vague-or-maybe-niko-is-just-lazy (https://github.com/rust-lang/rfcs/pull/2545#issuecomment-449134514)\n* ~~state-contextual-constraints-up-front~~ resolved by https://github.com/rust-lang/rfcs/pull/2545#issuecomment-595433944\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 449134514,
+      "author": "nikomatsakis",
+      "created_at": "2018-12-20T21:03:09Z",
+      "updated_at": "2018-12-20T21:03:09Z",
+      "body": "@rfcbot concern rfc-is-vague-or-maybe-niko-is-just-lazy\n\nThe reference-level text states:\n\n> This feature is a simple extension of the parser plus AST transformation. In its proposed form, there are no corner cases, because the only thing it enables that is currently disallowed is to put a `_` wildcard in place of the number of elements in array types in lets, consts and statics.\n\nI felt a bit unclear what was really being proposed here. Are we proposing that we will type the body of the static/const and then infer the resulting `_` from that?\n\nWhat happens in the event of cycles?\n\nCan this be used in more complex types, e.g., `([u8; _], [u16; _])`? Or must the type be *precisely* an array?\n\nSorry if these questions are all answered in the RFC, I don't have time this second for a detailed reading."
+    },
+    {
+      "id": 449146388,
+      "author": "Centril",
+      "created_at": "2018-12-20T21:49:10Z",
+      "updated_at": "2018-12-20T21:49:10Z",
+      "body": "To add to @nikomatsakis's point, can I write `const FOO: [u8; { _ }]= expr;` (note the `_` as a placeholder expression)? My overall feeling is that not much has changed and that this is too focused on arrays specifically rather than inferring constrained values.\n\n@rfcbot concern general-value-inference"
+    },
+    {
+      "id": 477941629,
+      "author": "pnkfelix",
+      "created_at": "2019-03-29T10:06:26Z",
+      "updated_at": "2019-03-29T10:06:26Z",
+      "body": "@rfcbot concern state-contextual-constraints-up-front\n\nAs I was reading the RFC, I was asking myself \"is one allowed to write `fn foo() -> [u32; _] { ... }`?\" (and I was hoping the answer was \"no\").\n\nThe current RFC text says in the *reference* section \"In its proposed form, there are no corner cases, because the only thing it enables that is currently disallowed is to put a _ wildcard in place of the number of elements in array types in lets, consts and statics.\"\n\nThis was the *first* occurrence of text mentioning the constraint that this is only allowed for array types in lets, consts, and statics. The phrase \"allow to elide the size in the type and put an underscore there instead if it can be inferred\" could lead one to think that the `_` is valid in function return types. \n\nIn my opinion, I should not have had to wait until the reference section to discover the answer to my question. I'd point it out sooner; even just replace \"In array types, ...\" with \"In array types used in `static`, `const`, and `let` declarations, ...\" in the summary."
+    },
+    {
+      "id": 595433944,
+      "author": "pnkfelix",
+      "created_at": "2020-03-05T20:35:27Z",
+      "updated_at": "2020-03-05T20:35:27Z",
+      "body": "@rfcbot resolved state-contextual-constraints-up-front"
+    },
+    {
+      "id": 644411428,
+      "author": "nikomatsakis",
+      "created_at": "2020-06-15T21:57:22Z",
+      "updated_at": "2020-06-15T21:57:22Z",
+      "body": "@rfcbot fcp cancel\n\nSo this FCP is ancient. I'm canceling it, along with some other ancient FCPs. \n\nThat said, I suppose that the \"core conflict\" remains: do we want to try and do a targeted fix or fix this via a more general mechanism building on const generics?\n\nIn today's meeting we discussed the idea of creating a proposal based on the general motivation of permitting things like `const FOO: [u32; _] = [1, 2, 3]` and, if accepted, forming a project group to figure out the best way forward. \n\nIn any case, as I said, I'm going to cancel the FCP and we can decide whether to move forward based on whether (a) we have people motivated in helping to push this proposal through to completion (including impl) and (b) we feel we have a willing liaison and enough bandwidth on lang-team to see that through.\n\n"
+    },
+    {
+      "id": 644411435,
+      "author": "rfcbot",
+      "created_at": "2020-06-15T21:57:22Z",
+      "updated_at": "2020-06-15T21:57:22Z",
+      "body": "@nikomatsakis proposal cancelled."
+    },
+    {
+      "id": 805261652,
+      "author": "joshtriplett",
+      "created_at": "2021-03-23T21:08:03Z",
+      "updated_at": "2021-03-23T21:08:03Z",
+      "body": "Since this was previously discussed, min_const_generics is now on the path to stabilization.\n\nGiven that, and the amount of time that has passed since this proposal, we think this likely needs to be revisited as a [project proposal](https://lang-team.rust-lang.org/proposing_a_project.html). That project proposal would need to look at the impact of `min_const_generics`, and what this should look like in light of that.\n\n@rfcbot postpone"
+    },
+    {
+      "id": 805261665,
+      "author": "rfcbot",
+      "created_at": "2021-03-23T21:08:04Z",
+      "updated_at": "2021-04-03T19:39:05Z",
+      "body": "Team member @joshtriplett has proposed to postpone this. The next step is review by the rest of the tagged team members:\n\n* [x] @cramertj\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 806085532,
+      "author": "rfcbot",
+      "created_at": "2021-03-24T19:12:55Z",
+      "updated_at": "2021-03-24T19:12:55Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/2545#issuecomment-805261665). :bell:"
+    },
+    {
+      "id": 812913768,
+      "author": "rfcbot",
+      "created_at": "2021-04-03T19:21:33Z",
+      "updated_at": "2021-04-03T19:21:33Z",
+      "body": "The final comment period, with a disposition to **postpone**, as per the [review above](https://github.com/rust-lang/rfcs/pull/2545#issuecomment-805261665), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC is now postponed."
+    }
+  ]
+}

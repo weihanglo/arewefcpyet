@@ -1,0 +1,62 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 142325,
+  "title": "Stabilize the `breakpoint` function",
+  "kind": "pull_request",
+  "state": "open",
+  "author": "joshtriplett",
+  "created_at": "2025-06-10T23:57:41Z",
+  "closed_at": null,
+  "labels": [
+    "I-lang-nominated",
+    "P-lang-drag-4",
+    "S-waiting-on-t-lang",
+    "T-lang",
+    "disposition-merge",
+    "proposed-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 2963301735,
+      "author": "traviscross",
+      "created_at": "2025-06-11T15:34:37Z",
+      "updated_at": "2025-06-11T15:34:37Z",
+      "body": "It's correct, I think, for us to review this, as with exposing other intrinsics, to be sure we're happy with any effects on our language definition.  As it is, I think this is OK, so let's...\n\n@rfcbot fcp merge\n"
+    },
+    {
+      "id": 2963301835,
+      "author": "rfcbot",
+      "created_at": "2025-06-11T15:34:39Z",
+      "updated_at": "2026-06-07T15:05:42Z",
+      "body": "@traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nConcerns:\n\n* settle-on-specification (https://github.com/rust-lang/rust/pull/142325#issuecomment-2963453860)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2963317585,
+      "author": "nikomatsakis",
+      "created_at": "2025-06-11T15:40:04Z",
+      "updated_at": "2025-06-11T15:41:31Z",
+      "body": "@rfcbot reviewed\n\nTo the point of semantics, @RalfJung, it seems to me that the API docs are \"sufficiently clear\" for the spec team to do its work. Based on what it says, it seems clear that `breakpoint()` without a debugger attached cannot cause UB since it is guaranteed not to continue execution. I presume in practice it will signal or trap on an illegal instruction.  (Though I gather @joshtriplett has a plan to make them more precise, which is good.)"
+    },
+    {
+      "id": 2963321184,
+      "author": "tmandry",
+      "created_at": "2025-06-11T15:41:12Z",
+      "updated_at": "2025-06-11T15:41:12Z",
+      "body": "The exact semantics (abort if no debugger) are somewhat surprising to me. But I understand that this is the most straightforward low level operation that we can stabilize, because there is no portable way to implement \"break but only if there is a debugger attached\".\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 2963321675,
+      "author": "rfcbot",
+      "created_at": "2025-06-11T15:41:19Z",
+      "updated_at": "2025-06-11T15:41:19Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/142325#issuecomment-2963301835). :bell:"
+    },
+    {
+      "id": 2963453860,
+      "author": "traviscross",
+      "created_at": "2025-06-11T16:22:41Z",
+      "updated_at": "2025-06-12T23:32:21Z",
+      "body": "@rfcbot concern settle-on-specification\n\nWe should settle on the language definition for this before stabilizing.  I debated whether or not to file the concern, but it just seems better to settle this first so we don't confuse the people who are trying to write down the meaning of our language.\n\nIn my view, the language definition for this intrinsic is that it nondeterministically aborts or falls through, and that valid implementation choices include (but are not limited to) emitting a no-op, emitting an unconditional abort, and emitting `if rand() % 2 == 0 { abort() }`.\n\nSince we weren't able to settle on that unanimously, though, let's continue discussing, as above, and leave this nominated.\n\ncc @ehuss @RalfJung"
+    }
+  ]
+}

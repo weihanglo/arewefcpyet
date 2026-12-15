@@ -1,0 +1,57 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 125507,
+  "title": "Re-implement a type-size based limit",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "compiler-errors",
+  "created_at": "2024-05-24T18:15:15Z",
+  "closed_at": "2024-07-03T14:14:29Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-types",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "perf-regression",
+    "perf-regression-triaged",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 2163465607,
+      "author": "compiler-errors",
+      "created_at": "2024-06-12T16:31:47Z",
+      "updated_at": "2024-06-12T16:31:47Z",
+      "body": "👍 ok\n\n@rfcbot fcp merge\n\nsee pr description"
+    },
+    {
+      "id": 2163466341,
+      "author": "rfcbot",
+      "created_at": "2024-06-12T16:32:10Z",
+      "updated_at": "2024-06-18T20:29:29Z",
+      "body": "Team member @compiler-errors has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @BoxyUwU\n* [ ] @aliemjay\n* [x] @compiler-errors\n* [x] @jackh726\n* [x] @lcnr\n* [x] @nikomatsakis\n* [x] @oli-obk\n* [x] @spastorino\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2173729934,
+      "author": "nikomatsakis",
+      "created_at": "2024-06-17T15:34:11Z",
+      "updated_at": "2024-06-17T15:34:11Z",
+      "body": "@rfcbot reviewed\n\nI'm generally in favor of type-size limits as a means of limiting run-away computation, as they are stack independent. I'm not sure I understand the full circumstances of this PR but based on the description I didn't see anything concerning."
+    },
+    {
+      "id": 2173824284,
+      "author": "rfcbot",
+      "created_at": "2024-06-17T16:16:58Z",
+      "updated_at": "2024-06-17T16:16:58Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/125507#issuecomment--2131500955). :bell:"
+    },
+    {
+      "id": 2195146877,
+      "author": "rfcbot",
+      "created_at": "2024-06-27T16:19:10Z",
+      "updated_at": "2024-06-27T16:19:10Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/125507#issuecomment--2131500955), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 9959,
+  "title": "Print executable name on `cargo test --no-run`.",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "vrongmeal",
+  "created_at": "2021-10-04T21:53:39Z",
+  "closed_at": "2022-02-20T16:30:30Z",
+  "labels": [
+    "S-waiting-on-author",
+    "T-cargo",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 938129611,
+      "author": "ehuss",
+      "created_at": "2021-10-07T20:25:12Z",
+      "updated_at": "2021-10-07T20:25:12Z",
+      "body": "Thanks, looks good.  Since this is a somewhat prominent change in cargo's output, I just wanted to double check with the rest of the team:\n\n@rfcbot fcp merge\n\nAlso, just a few minor observations. You don't have to make these changes if you don't want to, since the old output had the same issues, but it might be nice to fix it while we are changing it:\n\n* If you have a lib and bin, the output can be confusing:\n\n```\n   Compiling foo v0.1.0 (/Users/eric/Temp/foo)\n    Finished test [unoptimized + debuginfo] target(s) in 0.41s\n  Executable unittests (target/debug/deps/foo-4f58aab180f74d2e)\n  Executable unittests (target/debug/deps/foo-688670071dc25e8f)\n```\n\n  Which of those two executables is for the library and which is for the binary?  I might suggest making the first term be a little more descriptive.  Maybe something like `Executable unittests src/lib.rs` and `Executable unittests src/main.rs`.\n\n* `cargo bench` indicates `unittests` for everything, including things in the `benches` directory:\n\n```\n   Compiling foo v0.1.0 (/Users/eric/Temp/foo)\n    Finished bench [optimized] target(s) in 0.28s\n  Executable unittests (target/release/deps/foo-6302f637f80147b5)\n  Executable unittests (target/release/deps/foo-17cf3e5ac006e4ef)\n  Executable unittests (target/release/deps/b1-5d74936019546851)\n```\n\n  I might suggest changing the first term to differentiate depending on if this is `cargo bench` or `cargo test`.  Maybe something like `Executable benches/b1.rs` for things in `benches`, and then `Executable bench src/lib.rs` and `Executable bench src/main.rs` for example.\n\n"
+    },
+    {
+      "id": 938129618,
+      "author": "rfcbot",
+      "created_at": "2021-10-07T20:25:13Z",
+      "updated_at": "2021-10-26T19:15:24Z",
+      "body": "Team member @ehuss has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Eh2406\n* [x] @alexcrichton\n* [x] @ehuss\n* [x] @joshtriplett\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 952236631,
+      "author": "rfcbot",
+      "created_at": "2021-10-26T19:17:02Z",
+      "updated_at": "2021-10-26T19:17:02Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/cargo/pull/9959#issuecomment-938129618). :bell:"
+    },
+    {
+      "id": 962156624,
+      "author": "rfcbot",
+      "created_at": "2021-11-05T19:19:01Z",
+      "updated_at": "2021-11-05T19:19:01Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/cargo/pull/9959#issuecomment-938129618), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

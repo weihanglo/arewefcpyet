@@ -1,0 +1,47 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 49799,
+  "title": "lint: convert incoherent_fundamental_impls into hard error",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "hdhoang",
+  "created_at": "2018-04-09T07:31:33Z",
+  "closed_at": "2019-05-18T01:59:06Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors"
+  ],
+  "comments": [
+    {
+      "id": 491047132,
+      "author": "nikomatsakis",
+      "created_at": "2019-05-09T20:07:41Z",
+      "updated_at": "2019-05-09T20:07:41Z",
+      "body": "We discussed this in the @rust-lang/lang meeting. Everyone who was there felt it was time to move forward, but that we ought to have an FCP. Therefore:\n\n@rfcbot fcp merge\n\nI propose to **merge** this PR, which will convert https://github.com/rust-lang/rust/issues/46205 into a hard error. This is a longstanding soundness hole in our coherence guarantees, and it became a warning in Nov of 2017. \n\n@hdhoang has heroically opened a lot of PRs (see attached comments on this PR). The number of known regressions **on crates.io** appears fairly minimal. I didn't count, but I would eyeball it at around 20-30 crates, none of which appeared to be major (but I might have missed some). I believe the errors can largely be corrected by upgrading dependencies (or merging pending PRs). There are also a fair number of regressions in random git repositories.\n\n"
+    },
+    {
+      "id": 491047137,
+      "author": "rfcbot",
+      "created_at": "2019-05-09T20:07:42Z",
+      "updated_at": "2019-05-16T19:06:28Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Centril\n* [x] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [ ] @joshtriplett\n* [x] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 493194424,
+      "author": "Centril",
+      "created_at": "2019-05-16T19:07:58Z",
+      "updated_at": "2019-05-16T19:07:58Z",
+      "body": "@rfcbot reviewed\n\nPlease wake up bot... :)"
+    },
+    {
+      "id": 493194454,
+      "author": "rfcbot",
+      "created_at": "2019-05-16T19:08:03Z",
+      "updated_at": "2019-05-16T19:08:03Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/49799#issuecomment-491047137). :bell:"
+    }
+  ]
+}

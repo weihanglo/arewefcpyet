@@ -1,0 +1,48 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 60932,
+  "title": "Support ? Kleene macro operator in 2015",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "Centril",
+  "created_at": "2019-05-18T06:26:38Z",
+  "closed_at": "2019-06-09T07:48:28Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 494189802,
+      "author": "Centril",
+      "created_at": "2019-05-20T23:54:15Z",
+      "updated_at": "2019-05-20T23:54:15Z",
+      "body": "r? @petrochenkov for actual code review.\n\n@rfcbot merge\n\nPer note in https://github.com/rust-lang/rust/issues/56668#issuecomment-447114860 we said that we would do this if crater said it didn't break anyone and indeed it does not. Therefore, I propose that we extend support for `?` as the Kleene at-most-one macro operator to 2015. The rationale is provided in https://github.com/rust-lang/rust/issues/56668#issue-389196697. The gist of it is that we want to reduce technical debt in the compiler, the spec, and also reduce edition differences that must be learned. The original stabilization report summarizing the behavior on 2018 can be found in https://github.com/rust-lang/rust/issues/48075#issuecomment-433243048."
+    },
+    {
+      "id": 494189804,
+      "author": "rfcbot",
+      "created_at": "2019-05-20T23:54:15Z",
+      "updated_at": "2019-05-29T22:24:14Z",
+      "body": "Team member @Centril has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Centril\n* [x] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [ ] @joshtriplett\n* [x] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 497131312,
+      "author": "rfcbot",
+      "created_at": "2019-05-29T22:26:38Z",
+      "updated_at": "2019-05-29T22:26:38Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/60932#issuecomment-494189804). :bell:"
+    },
+    {
+      "id": 500170253,
+      "author": "rfcbot",
+      "created_at": "2019-06-08T22:30:35Z",
+      "updated_at": "2019-06-08T22:30:35Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/60932#issuecomment-494189804), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

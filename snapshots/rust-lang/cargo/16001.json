@@ -1,0 +1,68 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 16001,
+  "title": "feat(publish): read token from stdin",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "omskscream",
+  "created_at": "2025-09-23T17:00:00Z",
+  "closed_at": "2025-10-03T15:33:34Z",
+  "labels": [
+    "A-cli",
+    "A-cli-help",
+    "A-documenting-cargo-itself",
+    "Command-publish",
+    "T-cargo"
+  ],
+  "comments": [
+    {
+      "id": 3328768847,
+      "author": "weihanglo",
+      "created_at": "2025-09-24T14:18:06Z",
+      "updated_at": "2025-09-24T14:18:06Z",
+      "body": "@rfcbot fcp merge\n\nI'd like to propose we\n\n* (this PR) Support reading the registry token from stdin for `cargo publish`\n* (future PR) Deprecate the `--token` option in `cargo publish` in terms of\n  * Remove the mention of the `--token` option from help text and doc.\n  * Give a warning when the `--token` option is used\n  \n  \nNote that `cargo login` already does it since 1.86 and an FCP was done: <https://github.com/rust-lang/cargo/pull/15057#issuecomment-2596115264>.\n\n"
+    },
+    {
+      "id": 3328769505,
+      "author": "rust-rfcbot",
+      "created_at": "2025-09-24T14:18:09Z",
+      "updated_at": "2025-09-29T01:22:27Z",
+      "body": "Team member @weihanglo has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @0xPoe\n* [ ] @Eh2406\n* [ ] @Muscraft\n* [ ] @arlosi\n* [ ] @ehuss\n* [x] @epage\n* [ ] @joshtriplett\n* [x] @weihanglo\n\nConcerns:\n\n* ~~behavior-change~~ resolved by https://github.com/rust-lang/cargo/pull/16001#issuecomment-3330647448\n* heuristics (https://github.com/rust-lang/cargo/pull/16001#issuecomment-3344529276)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3328813838,
+      "author": "epage",
+      "created_at": "2025-09-24T14:25:47Z",
+      "updated_at": "2025-09-24T14:25:47Z",
+      "body": "@rfcbot concern behavior-change\n\nhttps://github.com/rust-lang/cargo/pull/16001/files#r2375989885"
+    },
+    {
+      "id": 3330647448,
+      "author": "epage",
+      "created_at": "2025-09-24T20:43:21Z",
+      "updated_at": "2025-09-24T20:43:21Z",
+      "body": "@rfcbot resolve behavior-change"
+    },
+    {
+      "id": 3344529276,
+      "author": "ehuss",
+      "created_at": "2025-09-29T01:22:22Z",
+      "updated_at": "2025-09-29T01:22:22Z",
+      "body": "@rfcbot concern heuristics\n\nI worry that this is making a heavy assumption that in non-interactive environments stdin is connected to `/dev/null` (or equivalent), thus reading an \"empty\" token. I don't know how universally that works. I believe things like cron set stdin to `/dev/null`, but do all environments do the same? What about the myriad CI environments? What about various Windows environments? I worry that `cargo publish` could get stuck in some situations trying to read from stdin. IsTerminal uses a bunch of heuristics that may not always be correct.\n\nI also worry that `cargo publish` won't get much widespread testing on nightly. If it hits stable, and then people have problems, what do we do? Once it is stable, we can't (easily) just revert it.\n\nI understand there is some concern that there would be a lack of symmetry with `cargo login`, but I think `cargo login` is a fundamentally different command or action than `cargo publish`.\n\nCan we consider some explicit means of saying \"read from stdin\"?\n"
+    },
+    {
+      "id": 3363198083,
+      "author": "weihanglo",
+      "created_at": "2025-10-02T21:32:57Z",
+      "updated_at": "2025-10-02T21:32:57Z",
+      "body": "@rfcbot fcp cancel\n\nThe team discussed the proposal. The concern raised was that implicitly reading from stdin introduces risks: subprocesses might inadvertently consume the token, and passing stdin through could lead to confusing or unsafe behavior. Unlike `cargo login`, `cargo publish` tends to do more load-bearing stuff. For example, we have <https://github.com/rust-lang/cargo/issues/14685> asking for running tests through `cargo publish`. With implicit stdin reading stdin the behavior becomes confusing and not compatible.\n\nWe came to the conclusion that we should stick with the original plan of just deprecating the flag, and to not try to read from stdin. Instead, we guide users toward cargo login and environment variables as safer and more explicit mechanisms. Deprecating without a direct replacement also leaves room for users to provide feedback on missing use cases."
+    },
+    {
+      "id": 3363198551,
+      "author": "rust-rfcbot",
+      "created_at": "2025-10-02T21:33:00Z",
+      "updated_at": "2025-10-02T21:33:00Z",
+      "body": "@weihanglo proposal cancelled."
+    }
+  ]
+}

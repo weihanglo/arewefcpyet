@@ -1,0 +1,62 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 2386,
+  "title": "RFC: #[used] static variables",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "japaric",
+  "created_at": "2018-04-03T18:24:34Z",
+  "closed_at": "2018-05-27T21:50:19Z",
+  "labels": [
+    "A-attributes",
+    "A-ffi",
+    "A-linkage",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 384726076,
+      "author": "aturon",
+      "created_at": "2018-04-26T17:37:32Z",
+      "updated_at": "2018-04-26T17:37:32Z",
+      "body": "We briefly discussed this RFC in the last lang team meeting to generally positive response. We need to resolve the naming, but I'm going to go ahead and push toward FCP/full review:\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 384726078,
+      "author": "rfcbot",
+      "created_at": "2018-04-26T17:37:33Z",
+      "updated_at": "2018-05-17T20:06:31Z",
+      "body": "Team member @aturon has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @nrc\n* [ ] @pnkfelix\n* [x] @scottmcm\n* [x] @withoutboats\n\nConcerns:\n\n* ~~attribute-name~~ resolved by https://github.com/rust-lang/rfcs/issues/2386#issuecomment-389992879\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 384761373,
+      "author": "joshtriplett",
+      "created_at": "2018-04-26T19:24:57Z",
+      "updated_at": "2018-04-26T19:26:33Z",
+      "body": "@rfcbot concern attribute-name\n\n@nagisa That's a very good point! I hadn't thought about the potential implication there, but you're right, this *doesn't* affect the linker, it affects the compiler. That does make `#[link_keep]` the wrong name for this.\n\nGiven that, I'd personally favor `#[used]`, for compatibility with existing C code and knowledge. I'd hesitate to introduce a new name for this.\n\nI think this goes beyond bikeshedding, because there's a serious question here about compatibility (with widespread existing understanding) and descriptiveness (*can* we make something sufficiently more descriptive that it's worth not using the name \"used\" with all the understanding attached to that name)."
+    },
+    {
+      "id": 389992879,
+      "author": "joshtriplett",
+      "created_at": "2018-05-17T20:06:27Z",
+      "updated_at": "2018-05-17T20:06:27Z",
+      "body": "@rfcbot resolved attribute-name\n\nWe discussed this in the lang team meeting, and ended up deciding to paint this bikeshed `used`-colored. :)"
+    },
+    {
+      "id": 389992916,
+      "author": "rfcbot",
+      "created_at": "2018-05-17T20:06:32Z",
+      "updated_at": "2018-05-17T20:06:32Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2386#issuecomment-384726078). :bell:"
+    },
+    {
+      "id": 392362462,
+      "author": "rfcbot",
+      "created_at": "2018-05-27T20:07:19Z",
+      "updated_at": "2018-05-27T20:07:19Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2386#issuecomment-384726078), is now **complete**."
+    }
+  ]
+}

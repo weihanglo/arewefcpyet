@@ -1,0 +1,31 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 48784,
+  "title": "`repeat` method for (byte) slices?",
+  "kind": "issue",
+  "state": "closed",
+  "author": "alexreg",
+  "created_at": "2018-03-06T17:09:31Z",
+  "closed_at": "2019-10-11T21:35:51Z",
+  "labels": [
+    "C-tracking-issue",
+    "T-libs-api",
+    "disposition-merge"
+  ],
+  "comments": [
+    {
+      "id": 433644979,
+      "author": "kennytm",
+      "created_at": "2018-10-27T18:38:06Z",
+      "updated_at": "2018-10-27T18:38:06Z",
+      "body": "@rfcbot poll @rust-lang/libs I'd like to stabilize `[T]::repeat`.\n\nThe signature in #48999 is \n\n```rust\nfn repeat(&self, n: usize) -> Vec<T> where T: Copy;\n```\n\nand the implementation uses on `copy_nonoverlapping` which relies on the property of `Copy`. There's [suggestion](https://github.com/rust-lang/rust/issues/48784#issuecomment-370976457) to generalize the bound to `T: Clone`, however I don't think this is a stabilization blocker:\n\n1. `T: Copy` is what makes `slice::repeat` special. If `T: Clone + !Copy`, the performance is probably just similar to `iter::repeat(_).take(_).flatten().collect()` and can be used instead.\n\n2. Since `Copy` is a subtrait of `Clone`, we can upgrade the bound to `T: Clone` without breaking backward compatibility. \n\nOTOH it is really simple to extend the bound to `T: Clone` today as we could use specialization internally (as explained in https://github.com/rust-lang/rust/issues/48784#issuecomment-371387279):\n\n```rust\n// note: private trait \ntrait RepeatSlice: Sized {\n    fn repeat_slice(slice: &[Self], n: usize) -> Vec<Self>;\n}\n\nimpl<T: Clone> RepeatSlice for T {\n    default fn repeat_slice(slice: &[Self], n: usize) -> Vec<Self> {\n        let mut res = Vec::with_capacity(n * slice.len());\n        for _ in 0..n {\n            res.extend_from_slice(slice);\n        }\n        res\n    }\n}\n\nimpl<T: Copy> RepeatSlice for T {\n    fn repeat_slice(slice: &[Self], n: usize) -> Vec<Self> {\n        // the original copy_nonoverlapping implementation\n    }\n}\n\nimpl<T> [T] {\n    pub fn repeat(&self, n: usize) -> Vec<T> \n    where \n        T: Clone,\n    {\n        T::repeat_slice(self, n)\n    }\n}\n```\n"
+    },
+    {
+      "id": 433644981,
+      "author": "rfcbot",
+      "created_at": "2018-10-27T18:38:06Z",
+      "updated_at": "2019-06-19T04:49:31Z",
+      "body": "Team member @kennytm has asked teams: T-libs, for consensus on: \n > I'd like to stabilize `[T]::repeat`.\n\n* [x] @Kimundi\n* [x] @SimonSapin\n* [x] @alexcrichton\n* [x] @dtolnay\n* [ ] @sfackler\n* [ ] @withoutboats\n"
+    }
+  ]
+}

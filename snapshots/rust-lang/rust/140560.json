@@ -1,0 +1,65 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 140560,
+  "title": "Allow `#![doc(test(attr(..)))]` everywhere",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "Urgau",
+  "created_at": "2025-05-01T17:40:41Z",
+  "closed_at": "2025-06-08T02:03:36Z",
+  "labels": [
+    "A-attributes",
+    "A-doctests",
+    "A-run-make",
+    "S-waiting-on-bors",
+    "T-rustdoc",
+    "T-rustdoc-frontend",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "needs-fcp"
+  ],
+  "comments": [
+    {
+      "id": 2847399424,
+      "author": "GuillaumeGomez",
+      "created_at": "2025-05-02T14:52:30Z",
+      "updated_at": "2025-05-02T14:52:30Z",
+      "body": "Thanks! Let's start the FCP. I'll add my concern as well.\n\n@rfcbot fcp merge\n@rfcbot concern non-overloadable attributes"
+    },
+    {
+      "id": 2847399486,
+      "author": "rfcbot",
+      "created_at": "2025-05-02T14:52:32Z",
+      "updated_at": "2025-05-28T02:37:53Z",
+      "body": "Team member @GuillaumeGomez has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @GuillaumeGomez\n* [x] @Manishearth\n* [x] @Nemo157\n* [ ] @aDotInTheVoid\n* [x] @camelid\n* [x] @fmease\n* [ ] @jsha\n* [x] @notriddle\n\nConcerns:\n\n* ~~non-overloadable attributes~~ resolved by https://github.com/rust-lang/rust/pull/140560#issuecomment-2895707553\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2874603033,
+      "author": "fmease",
+      "created_at": "2025-05-12T23:59:11Z",
+      "updated_at": "2025-05-14T11:14:17Z",
+      "body": "Q: I guess we warn on `#[doc(test(attr(..)))]` in invalid positions with `unused_attributes`? E.g., on ForeignMods `unsafe extern \"..\" { .. }` (they can't be documented) or on type parameters? ~~Should we hard-error on them as we're not bound by backward compatibility?~~\n\n**Edit**: Nvm, we shouldn't hard error as we are indeed bound by backcompat: The attr is already allowed in all positions. I shouldn't be reviewing things tired past 1am.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 2895707553,
+      "author": "GuillaumeGomez",
+      "created_at": "2025-05-20T20:09:06Z",
+      "updated_at": "2025-05-20T20:09:06Z",
+      "body": "@rfcbot resolve non-overloadable attributes"
+    },
+    {
+      "id": 2914717521,
+      "author": "rfcbot",
+      "created_at": "2025-05-28T02:42:00Z",
+      "updated_at": "2025-05-28T02:42:00Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/140560#issuecomment-2847399486). :bell:"
+    },
+    {
+      "id": 2951533458,
+      "author": "rfcbot",
+      "created_at": "2025-06-07T02:53:16Z",
+      "updated_at": "2025-06-07T02:53:16Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/140560#issuecomment-2847399486), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

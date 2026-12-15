@@ -1,0 +1,74 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 3591,
+  "title": "Add support for `use Trait::func`",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "obsgolem",
+  "created_at": "2024-03-19T21:57:05Z",
+  "closed_at": "2024-12-23T16:26:01Z",
+  "labels": [
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 2107067854,
+      "author": "joshtriplett",
+      "created_at": "2024-05-13T09:19:37Z",
+      "updated_at": "2024-05-13T09:19:37Z",
+      "body": "I'm going to go ahead and start the process of seeing if we have consensus on this:\n\n@rfcbot merge\n\nPlease do either add support for associated constants inline in the RFC (if it's straightforward to do so) or mention them in future work (if not):\n\n@rfcbot concern associated-constants"
+    },
+    {
+      "id": 2107067927,
+      "author": "rfcbot",
+      "created_at": "2024-05-13T09:19:39Z",
+      "updated_at": "2024-10-30T16:52:27Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [ ] @pnkfelix\n* [x] @scottmcm\n* [x] @tmandry\n\nConcerns:\n\n* ~~associated-constants~~ resolved by https://github.com/rust-lang/rfcs/pull/3591#issuecomment--1863482531\n* ~~what-about-turbofish~~ resolved by https://github.com/rust-lang/rfcs/pull/3591#issuecomment--1847172281\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2134070093,
+      "author": "scottmcm",
+      "created_at": "2024-05-27T21:38:32Z",
+      "updated_at": "2024-05-27T21:38:32Z",
+      "body": "👍 to the motivation here.\n\n@rfcbot concern what-about-turbofish\n\nOne thing I think needs to be addressed in the reference section is what's supposed to happen with generic parameters.\n\nIf one has\n```rust\ntrait Trait<A> {\n    fn method<B>(…);\n}\n```\nand does a\n```\nuse othermod::Trait::method;\n```\nWhat happens?  Can you turbofish it?  Which generics are there there?\n\nThe precedent from enum variants doesn't cover generics on the associated items, so something needs to specified for it.\n"
+    },
+    {
+      "id": 2359593061,
+      "author": "tmandry",
+      "created_at": "2024-09-18T22:56:54Z",
+      "updated_at": "2024-09-18T22:56:54Z",
+      "body": "@rfcbot reviewed\n\n> This RFC does not propose the ability to import Type::method where method is contained in an impl block. Such a feature would be a natural extension of this work, and would enable numeric features like that discussed in [motivation](https://github.com/obsgolem/rfcs/blob/master/text/0000-import-trait-associated-functions.md#motivation) without the need for the [num_traits](https://docs.rs/num-traits/latest/num_traits/) crate. This feature is not proposed in this RFC since initial investigations revealed that it would be [difficult](https://rust-lang.zulipchat.com/#narrow/stream/213817-t-lang/topic/Writing.20an.20RFC.20for.20.60use.20Default.3A.3Adefault.60/near/427804375) to implement in today's rustc.\n\nI would very much like to see this, though I am okay waiting for a future RFC once the implementation challenges are worked out.\n\n> If we add a compatibility mechanism to implement a supertrait method when implementing its subtrait, without having to separately implement the supertrait (such that a new supertrait can be extracted from a trait without breaking compatibility), we would also need to lift the limitation on using a supertrait method via a subtrait.\n\nI would also very much like to see this, but yes it belongs in another RFC. While I would prefer to lift the subtrait/supertrait restriction part of _this_ RFC, it sounds annoying to do so it can wait for the next RFC.\n\n> The restriction on importing parent trait associated functions is a consequence of this desugaring, see https://play.rust-lang.org/?version=stable&mode=debug&edition=2021&gist=51bef9ba69ce1fc20248e987bf106bd4 for examples of the errors you get when you try to call parent trait associated functions through a child trait. We will likely want better error messages than this if a user tries to import a parent function.\n\nThose errors are bizarre and I agree we should make them better (and as I said, eventually remove them altogether)."
+    },
+    {
+      "id": 2431484765,
+      "author": "joshtriplett",
+      "created_at": "2024-10-23T09:32:03Z",
+      "updated_at": "2024-10-23T09:32:03Z",
+      "body": "@rfcbot resolved associated-constants"
+    },
+    {
+      "id": 2447795015,
+      "author": "scottmcm",
+      "created_at": "2024-10-30T16:52:20Z",
+      "updated_at": "2024-10-30T16:52:20Z",
+      "body": "Ok, with the update to say\n\n> Generics on `Trait` are not directly specifiable when a function is called in this way. To call a function with explicit types specified you must use the usual fully qualified syntax.\n\n@rfcbot resolve what-about-turbofish\n\nI do think that people will want to turbofish this in the future, but I'm happy to say that for now they just can't, like we did with APIT, and we can reconsider things later as needed.\n"
+    },
+    {
+      "id": 2447795397,
+      "author": "rfcbot",
+      "created_at": "2024-10-30T16:52:29Z",
+      "updated_at": "2024-10-30T16:52:29Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3591#issuecomment-2107067927). :bell:"
+    },
+    {
+      "id": 2466289539,
+      "author": "rfcbot",
+      "created_at": "2024-11-09T16:55:33Z",
+      "updated_at": "2024-11-09T16:55:33Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3591#issuecomment-2107067927), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

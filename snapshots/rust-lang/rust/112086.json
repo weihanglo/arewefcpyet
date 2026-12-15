@@ -1,0 +1,46 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 112086,
+  "title": "resolve: Remove artificial import ambiguity errors",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "petrochenkov",
+  "created_at": "2023-05-29T21:07:14Z",
+  "closed_at": "2023-06-30T05:58:41Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1579271190,
+      "author": "scottmcm",
+      "created_at": "2023-06-06T18:39:23Z",
+      "updated_at": "2023-06-06T18:44:52Z",
+      "body": "I was a bit confused by the `_` in the example, but if I'm understanding correctly, it's just showing that the `use` resolution is different from the in-a-type resolution.\n\nI see that this also fails today\n```rust\nmod foo { pub struct S; }\n\nfn main() {\n    mod foo { pub struct S; }\n\n    use foo::S; // error[E0659]: `foo` is ambiguous\n\n    let s = S;\n}\n```\n\nwhich I assume would also be resolved by this.\n\nBut in general, today's meeting discussion seemed positive towards making the use lookup consistent with the type lookup, so\n\n@rfcbot fcp merge\n"
+    },
+    {
+      "id": 1579271210,
+      "author": "rfcbot",
+      "created_at": "2023-06-06T18:39:24Z",
+      "updated_at": "2023-06-06T19:10:31Z",
+      "body": "Team member @scottmcm has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [ ] @pnkfelix\n* [x] @scottmcm\n* [x] @tmandry\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1579310634,
+      "author": "rfcbot",
+      "created_at": "2023-06-06T19:11:49Z",
+      "updated_at": "2023-06-06T19:11:49Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/112086#issuecomment-1579271210). :bell:"
+    },
+    {
+      "id": 1595181575,
+      "author": "rfcbot",
+      "created_at": "2023-06-16T19:22:06Z",
+      "updated_at": "2023-06-16T19:22:06Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/112086#issuecomment-1579271210), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

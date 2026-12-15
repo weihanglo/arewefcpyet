@@ -1,0 +1,51 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 2221,
+  "title": "Guard Clause Flow Typing",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "danielpclark",
+  "created_at": "2017-11-19T12:44:36Z",
+  "closed_at": "2018-02-14T06:47:11Z",
+  "labels": [
+    "T-lang",
+    "final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 360558677,
+      "author": "nikomatsakis",
+      "created_at": "2018-01-25T18:37:08Z",
+      "updated_at": "2018-01-25T18:37:08Z",
+      "body": "@rfcbot fcp close\n\nIf I understand correctly, this RFC proposes a flow sensitive typing in which we remember which the variants against which we have attempted to match, and thus permit exhaustive matching in cases where it would otherwise be forbidden:\n\n```rust\nlet x = File::new( ...) ;\nif let Ok(v) = x { }\n\n// now we know `x` must be `Err`, so this is allowed:\nlet Err(e) = x;\n```\n\nAs others have noted, the [primary motivation here seems to be the same as `let ... else`](https://github.com/rust-lang/rfcs/pull/2221#issuecomment-346515977), but the setup is significantly more complex to implement, and I think quite likely more confusing for users as well. \n\nI'm actually not sure how we would implement this -- I don't doubt it's possible, but it doesn't trivially integrate into the existing exhaustiveness check, and we'd have to figure out quite a bit to make it work. The problem being solved doesn't seem to merit that much effort. =) Moreover, I think if we were going to address this problem, I'd prefer a syntactic setup like `let .. else` than introducing this form of reasoning into the compiler.  \n\nTherefore, I move to close. \n\nThanks to @danielpclark for the novel suggestion, in any case. I think it's a clever idea, if not one I think we should adopt at this time."
+    },
+    {
+      "id": 360558682,
+      "author": "rfcbot",
+      "created_at": "2018-01-25T18:37:09Z",
+      "updated_at": "2018-01-31T20:59:57Z",
+      "body": "Team member @nikomatsakis has proposed to close this. The next step is review by the rest of the tagged teams:\n\n* [x] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [x] @nikomatsakis\n* [x] @nrc\n* [x] @pnkfelix\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/RFCBOT.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 362068766,
+      "author": "rfcbot",
+      "created_at": "2018-01-31T21:00:10Z",
+      "updated_at": "2018-01-31T21:00:10Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2221#issuecomment-360558682). :bell:"
+    },
+    {
+      "id": 362068770,
+      "author": "rfcbot",
+      "created_at": "2018-01-31T21:00:11Z",
+      "updated_at": "2018-01-31T21:00:11Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2221#issuecomment-360558682). :bell:"
+    },
+    {
+      "id": 364692784,
+      "author": "rfcbot",
+      "created_at": "2018-02-10T21:13:06Z",
+      "updated_at": "2018-02-10T21:13:06Z",
+      "body": "The final comment period is now complete."
+    }
+  ]
+}

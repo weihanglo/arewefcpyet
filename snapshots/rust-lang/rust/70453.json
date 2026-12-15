@@ -1,0 +1,47 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 70453,
+  "title": "Should enum discriminants have generics in scope?",
+  "kind": "issue",
+  "state": "closed",
+  "author": "eddyb",
+  "created_at": "2020-03-27T01:19:48Z",
+  "closed_at": "2020-05-03T15:11:40Z",
+  "labels": [
+    "P-medium",
+    "T-compiler",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 612041359,
+      "author": "Centril",
+      "created_at": "2020-04-10T14:01:41Z",
+      "updated_at": "2020-04-10T14:01:41Z",
+      "body": "Based on the discussion thus far, I believe everyone who has commented is in favor of option 2. (see https://github.com/rust-lang/rust/issues/70453#issue-588822132) which means that the answer to the question in the title is: \"Yes, enum discriminants should have generics in scope.\"\n\nHowever, this also makes certain commitments which will be observable on stable, e.g., when `#![feature(arbitrary_enum_discriminant)]` is stabilized. Therefore, to confirm this choice through the proper process, I would propose that we confirm that we are going with option 2 (https://github.com/rust-lang/rust/pull/70825).\n\nWith that said,\n@rfcbot merge"
+    },
+    {
+      "id": 612041368,
+      "author": "rfcbot",
+      "created_at": "2020-04-10T14:01:42Z",
+      "updated_at": "2020-04-22T17:02:24Z",
+      "body": "Team member @Centril has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Centril\n* [x] @cramertj\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 614844348,
+      "author": "rfcbot",
+      "created_at": "2020-04-16T19:13:59Z",
+      "updated_at": "2020-04-16T19:13:59Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/70453#issuecomment-612041368). :bell:"
+    },
+    {
+      "id": 619608728,
+      "author": "rfcbot",
+      "created_at": "2020-04-26T19:14:09Z",
+      "updated_at": "2020-04-26T19:14:09Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/70453#issuecomment-612041368), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

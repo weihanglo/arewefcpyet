@@ -1,0 +1,44 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 154665,
+  "title": "add safety section for mem::zeroed",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "hxuhack",
+  "created_at": "2026-04-01T05:58:44Z",
+  "closed_at": "2026-09-20T13:11:00Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-libs"
+  ],
+  "comments": [
+    {
+      "id": 4380683795,
+      "author": "the8472",
+      "created_at": "2026-05-05T15:24:38Z",
+      "updated_at": "2026-05-05T15:24:38Z",
+      "body": "We discussed this in a libs-api meeting again today, those present were in favor of guaranteeing the panic.\n\n@rfcbot fcp merge libs-api"
+    },
+    {
+      "id": 4380684087,
+      "author": "rust-rfcbot",
+      "created_at": "2026-05-05T15:24:40Z",
+      "updated_at": "2026-05-05T15:25:02Z",
+      "body": "Team member @the8472 has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @BurntSushi\n* [ ] @dtolnay\n* [ ] @joshtriplett\n* [x] @the8472\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 4380941926,
+      "author": "Amanieu",
+      "created_at": "2026-05-05T16:01:12Z",
+      "updated_at": "2026-05-05T16:01:12Z",
+      "body": "#155989 came up later in our meeting agenda and we actually prefer that approach to having a panic. Cancelling FCP in favor of that one.\n\n@rfcbot cancel"
+    },
+    {
+      "id": 4380942257,
+      "author": "rust-rfcbot",
+      "created_at": "2026-05-05T16:01:15Z",
+      "updated_at": "2026-05-05T16:01:15Z",
+      "body": "@Amanieu proposal cancelled."
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 1712,
+  "title": "Add 'else match' blocks to if expressions.",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "phoenixenero",
+  "created_at": "2016-08-11T07:50:38Z",
+  "closed_at": "2017-03-06T17:49:48Z",
+  "labels": [
+    "T-lang",
+    "final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 260062667,
+      "author": "nikomatsakis",
+      "created_at": "2016-11-11T21:44:37Z",
+      "updated_at": "2016-11-11T21:44:37Z",
+      "body": "@rfcbot fcp merge\n\nThis is a small bit of syntactic sugar, but it seems harmless enough, and I know that I have found myself wanting it many times. It frequently happens because I have some guards I need to execute all the time, and then I want to do a bunch of matching in the general case. So I propose we merge it. I would start small: just `else match`, basically on the premise that `match` and `if` are generalizations of one another.\n"
+    },
+    {
+      "id": 260066046,
+      "author": "rfcbot",
+      "created_at": "2016-11-11T22:03:04Z",
+      "updated_at": "2016-12-26T16:02:09Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [ ] @aturon\n* [x] @eddyb\n* [x] @nikomatsakis\n* [x] @nrc\n* [ ] @pnkfelix\n* [ ] @withoutboats\n\nConcerns:\n\n* what-the-heck-is-if-match (https://github.com/rust-lang/rfcs/issues/1712#issuecomment-269222247)\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/dikaiosune/rust-dashboard/blob/master/RFCBOT.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 269222247,
+      "author": "pnkfelix",
+      "created_at": "2016-12-26T15:55:14Z",
+      "updated_at": "2016-12-26T15:55:14Z",
+      "body": "@rfcbot concern what-the-heck-is-if-match\n\nThis is transcribed from a comment I left on the diff (apparently rfcbot is not monitoring the comments there)\n\nI'm trying to understand the semantics of the construct being proposed in this `if match` alternative.\n\nIs the idea of this alternative extended proposal that the new `if match` form would provide a way to describe a (non-exhaustive) match that has an (non-optional) `else` attached? (And if the given match is exhaustive, then the attached else becomes optional and in fact pointless?)\n\nE.g. are you suggesting something like this:\n\n```rust\nenum Cases { Case1, Case2, Case3 }\nif match Case2 { Case1 => 1, Case2 => 2 } else { 3 }; // => 2\nif match Case3 { Case1 => 1, Case2 => 2 } else { 3 }; // => 3\n```\n\nI know this is only an alternative so it may not seem as important to tie down the described semantics; but I would like to understand the proposal so that I can evaluate the main text in the appropriate context."
+    },
+    {
+      "id": 271937436,
+      "author": "nikomatsakis",
+      "created_at": "2017-01-11T17:40:47Z",
+      "updated_at": "2017-01-11T17:44:00Z",
+      "body": "@rfcbot fcp cancel\n\nI'm ready to back off. I would at this point support closing. I'm still not opposed to `else match`, but it opens lots of annoying questions, and I have to admit that I also find it... a little harder for my eyes to parse than I expected. (Though I maybe I just need time to grow accustomed to it.)"
+    },
+    {
+      "id": 271938026,
+      "author": "rfcbot",
+      "created_at": "2017-01-11T17:43:03Z",
+      "updated_at": "2017-01-11T17:43:03Z",
+      "body": "@nikomatsakis proposal cancelled."
+    },
+    {
+      "id": 279573396,
+      "author": "nikomatsakis",
+      "created_at": "2017-02-14T00:56:08Z",
+      "updated_at": "2017-02-14T00:57:01Z",
+      "body": "@rfcbot fcp close\n\nHonestly, I feel like this discussion has been kind of going around in circles. It seems clear that people's intuitions differ here. Therefore, I am moving to close this RFC: I think we ought to just leave things as they are for now. The status quo is reasonable and we can consider more extensions in the future. \n\nTo summarize some of the recent discussion:\n\n- Just support `else match { ... }` strikes some (ahem, at least me) as reasonable, but strikes others as a kind of surprising limitation. They would expect to be able to substitute any keyword, at minimum, in that spot.\n- But for others, supporting `else match { ... }` seems to imply that `match { ... } else { ... }` ought to work. Others find this form sort of surprising.\n- Still others find that if we support `else match { ... }` we might consider keywords in other places, such as `loop if { ... }`, but the meaning of such constructs can be quite confusing.\n\nSome things that might help a future revision of this topic make progress:\n\n- Gathering data on how often various patterns arise in practice."
+    },
+    {
+      "id": 279573397,
+      "author": "rfcbot",
+      "created_at": "2017-02-14T00:56:09Z",
+      "updated_at": "2017-02-23T19:14:50Z",
+      "body": "Team member @nikomatsakis has proposed to close this. The next step is review by the rest of the tagged teams:\n\n* [x] @aturon\n* [x] @eddyb\n* [x] @nikomatsakis\n* [x] @nrc\n* [x] @pnkfelix\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/dikaiosune/rust-dashboard/blob/master/RFCBOT.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 282093351,
+      "author": "rfcbot",
+      "created_at": "2017-02-23T19:23:24Z",
+      "updated_at": "2017-02-23T19:23:24Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/1712#issuecomment-279573397). :bell:"
+    },
+    {
+      "id": 284253356,
+      "author": "rfcbot",
+      "created_at": "2017-03-05T19:25:44Z",
+      "updated_at": "2017-03-05T19:25:44Z",
+      "body": "The final comment period is now complete."
+    }
+  ]
+}

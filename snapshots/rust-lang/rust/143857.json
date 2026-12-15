@@ -1,0 +1,59 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 143857,
+  "title": "Port #[macro_export] to the new attribute parsing infrastructure",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "Periodic1911",
+  "created_at": "2025-07-12T22:00:14Z",
+  "closed_at": "2025-09-21T23:37:16Z",
+  "labels": [
+    "A-attributes",
+    "A-rustdoc-json",
+    "I-lang-radar",
+    "S-waiting-on-bors",
+    "T-clippy",
+    "T-lang",
+    "T-rustdoc-frontend",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "needs-fcp"
+  ],
+  "comments": [
+    {
+      "id": 3079175663,
+      "author": "tmandry",
+      "created_at": "2025-07-16T15:34:42Z",
+      "updated_at": "2025-07-16T15:34:42Z",
+      "body": "We discussed this in the lang team triage meeting. We agreed on a plan to upgrade `invalid_macro_export_arguments` to FCW showing in dependencies, and also upgrade it to deny by default.\n\nIf and when we upgrade this lint to a hard error, we can add it to the removed_lints list and that should handle it correctly.\n\nFCP to ratify this plan:\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 3079175833,
+      "author": "rfcbot",
+      "created_at": "2025-07-16T15:34:44Z",
+      "updated_at": "2025-07-16T15:35:48Z",
+      "body": "Team member @tmandry has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [x] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3079177105,
+      "author": "traviscross",
+      "created_at": "2025-07-16T15:35:03Z",
+      "updated_at": "2025-07-16T15:35:03Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 3079186778,
+      "author": "rfcbot",
+      "created_at": "2025-07-16T15:37:35Z",
+      "updated_at": "2025-07-16T15:37:35Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/143857#issuecomment-3079175833). :bell:"
+    },
+    {
+      "id": 3122066338,
+      "author": "rfcbot",
+      "created_at": "2025-07-26T15:43:30Z",
+      "updated_at": "2025-07-26T15:43:30Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/143857#issuecomment-3079175833), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

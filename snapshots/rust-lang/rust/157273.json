@@ -1,0 +1,144 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 157273,
+  "title": "Stabilize `optimize` attribute",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "veluca93",
+  "created_at": "2026-06-01T20:23:46Z",
+  "closed_at": "2026-10-08T00:14:52Z",
+  "labels": [
+    "A-attributes",
+    "A-rustdoc-json",
+    "I-lang-radar",
+    "S-waiting-on-bors",
+    "T-compiler",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "has-reference-pr",
+    "missed-reference-pr",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 4691981180,
+      "author": "traviscross",
+      "created_at": "2026-06-12T14:02:18Z",
+      "updated_at": "2026-06-12T14:02:18Z",
+      "body": "Thanks @veluca93 for pushing forward this work.  I propose that we accept this stabilization.\n\n(If we're to accept https://github.com/rust-lang/rust/pull/157802 or a similar PR, we'll ensure that lands before this PR is merged.)\n\n@rfcbot fcp merge lang,compiler\n"
+    },
+    {
+      "id": 4691981605,
+      "author": "rust-rfcbot",
+      "created_at": "2026-06-12T14:02:21Z",
+      "updated_at": "2026-09-23T18:00:56Z",
+      "body": "@traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Mark-Simulacrum\n* [x] @TaKO8Ki\n* [x] @davidtwco\n* [x] @estebank\n* [x] @jdonszelmann\n* [x] @jieyouxu\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [x] @nnethercote\n* [x] @oli-obk\n* [x] @petrochenkov\n* [x] @scottmcm\n* [x] @spastorino\n* [x] @tmandry\n* [x] @traviscross\n* [x] @wesleywiser\n\nConcerns:\n\n* ~~make-optimize-none-be-c-opt-level-0~~ resolved by https://github.com/rust-lang/rust/pull/157273#issuecomment-5800147529\n* ~~optimize-none-not-being-none-muddles-motivation~~ resolved by https://github.com/rust-lang/rust/pull/157273#issuecomment-5120432771\n* ~~optimize-speed-does-nothing~~ resolved by https://github.com/rust-lang/rust/pull/157273#issuecomment-4848702241\n* ~~should-apply-to-closures~~ resolved by https://github.com/rust-lang/rust/pull/157273#issuecomment-5688008185\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 4718695973,
+      "author": "petrochenkov",
+      "created_at": "2026-06-16T12:24:08Z",
+      "updated_at": "2026-06-16T12:24:08Z",
+      "body": "@rfcbot reviewed\n(In assumption that it doesn't apply to nested items.)"
+    },
+    {
+      "id": 4747387120,
+      "author": "tmandry",
+      "created_at": "2026-06-19T01:06:09Z",
+      "updated_at": "2026-06-19T01:06:09Z",
+      "body": "We shouldn't stabilize `#[optimize(speed)]` if it does nothing in our primary backend.\n\n@rfcbot concern optimize-speed-does-nothing"
+    },
+    {
+      "id": 4749023014,
+      "author": "veluca93",
+      "created_at": "2026-06-19T06:21:49Z",
+      "updated_at": "2026-06-19T06:21:49Z",
+      "body": "> We shouldn't stabilize `#[optimize(speed)]` if it does nothing in our primary backend.\n> \n> @rfcbot concern optimize-speed-does-nothing\n\nAgreed. @nikic, is there a way to get `optimize(speed)` to work? How does clang handle GCC-style push-option attributes?\n\nMy two cents: it'd be nice to stabilize `optimize(speed)` if LLVM can easily support it, but if it can't, then I think we should go forward with `size` and `none`."
+    },
+    {
+      "id": 4848702241,
+      "author": "tmandry",
+      "created_at": "2026-06-30T23:19:13Z",
+      "updated_at": "2026-06-30T23:19:13Z",
+      "body": "@rfcbot resolve optimize-speed-does-nothing\n\nSee https://github.com/rust-lang/rust/pull/157273#issuecomment-4749429843."
+    },
+    {
+      "id": 4849404699,
+      "author": "tmandry",
+      "created_at": "2026-07-01T01:26:21Z",
+      "updated_at": "2026-07-01T01:26:21Z",
+      "body": "@rfcbot concern should-apply-to-closures\n\nI think this attribute should apply to closures. Not doing so would make sense if we viewed closures as standalone anonymous function objects, but I think it is better to view them as callable extensions of the current function. In this view, code inside a closure is \"part of\" the enclosing function.\n\nMy proposal is different from how `#[inline]` applies to closures today. But on reflection, I think it would be a mistake to base the behavior of every new codegen attribute on `inline`, especially when it comes to closures. The `inline` hint is framed around the mechanics of the function call boundary itself, and its implications are sensitive to the context of caller and callee as well as the compiler and backend implementations. It is not obvious that the inline setting for a function should be applied to a closure, especially in the case of `inline(never)`.\n\n`optimize`, on the other hand, has a much smoother applicability relationship, and we can say that what applies to an outer function should likely apply to a closure. We have a stable precedent in `#[target_feature]`, which [applies to closures](https://doc.rust-lang.org/reference/attributes/codegen.html#r-attributes.codegen.target_feature.closures) in a function. I think [coverage](https://github.com/rust-lang/rust/issues/134749) (not yet stable) should behave similarly. What all of these have in common is that they apply to the function body rather than the call boundary."
+    },
+    {
+      "id": 4849682324,
+      "author": "tmandry",
+      "created_at": "2026-07-01T02:21:12Z",
+      "updated_at": "2026-07-01T04:11:46Z",
+      "body": "Besides the concern I just filed about closures, I've reviewed the other aspects of this feature and come to the conclusion that I'm happy to ship it as-is. Thanks to @veluca93 for picking up this work and writing the stabilization report.\n\n@rfcbot reviewed\n\n### Purpose\n\nI understand the purpose of this attribute to be setting the optimization goal for a function body. This is framed around intent rather than mechanics. It does not offer fine-grained control over backend-specific optimization levels. (The implementation offers limited control by letting compiler flags influence that.)\n\nOne can imagine adding more fine-grained control later. At the language level this would be useful to application-specific code. But this feature is already useful for libraries. Library authors tend to know the performance-sensitive areas of their code better than users, and when paired with information about the intended use case this can be enough to override the globally configured optimization goal of the program or crate.\n\nThis applies most of all to `#[optimize(speed)]`. I think the motivation for `#[optimize(size)]` is weaker on its own – it's certainly useful at the application level where binary size is a problem, but that use case would be better served with more fine-grained controls. Still, both are useful compared to what we have now, and it makes sense to offer the two of them together.\n\n### Applicability to inner items\n\nOn the question I brought up of whether `#[optimize]` should apply to inner items, I think we should leave it as implemented for now; that is, not applying to inner items. The RFC left open the question of applicability to inner items, but it did not cover options like `#[optimize(default)]` or `#[optimize(pop)]` to return to the higher-level option.\n\nI would have preferred to see the question handled in the RFC, so those implications could have been handled at the design stage. But given that we are at this stage, and because this is relatively difficult to change now and relatively easy to change later, I would rather stick with a version we can ship now than keep exploring the design space.\n\nI think there should be some affordance for applying `#[optimize]` at the module level; see https://github.com/rust-lang/rust/pull/157273#issuecomment-4696776357. That said, I can at least see the argument that attributes should bind tightly to items for the sake of consistency, and that there should be an alternative syntax. I could see myself supporting that if the consistency argument felt compelling enough, or there were enough attributes where the desired applicability to inner items was not \"obvious\", or where some combination of the two made it undesirable to just pick a behavior for each attribute."
+    },
+    {
+      "id": 4901813702,
+      "author": "veluca93",
+      "created_at": "2026-07-07T08:40:04Z",
+      "updated_at": "2026-07-07T08:40:04Z",
+      "body": "> @rfcbot concern should-apply-to-closures\n> \n> I think this attribute should apply to closures. Not doing so would make sense if we viewed closures as standalone anonymous function objects, but I think it is better to view them as callable extensions of the current function. In this view, code inside a closure is \"part of\" the enclosing function.\n> \n> My proposal is different from how `#[inline]` applies to closures today. But on reflection, I think it would be a mistake to base the behavior of every new codegen attribute on `inline`, especially when it comes to closures. The `inline` hint is framed around the mechanics of the function call boundary itself, and its implications are sensitive to the context of caller and callee as well as the compiler and backend implementations. It is not obvious that the inline setting for a function should be applied to a closure, especially in the case of `inline(never)`.\n> \n> `optimize`, on the other hand, has a much smoother applicability relationship, and we can say that what applies to an outer function should likely apply to a closure. We have a stable precedent in `#[target_feature]`, which [applies to closures](https://doc.rust-lang.org/reference/attributes/codegen.html#r-attributes.codegen.target_feature.closures) in a function. I think [coverage](https://github.com/rust-lang/rust/issues/134749) (not yet stable) should behave similarly. What all of these have in common is that they apply to the function body rather than the call boundary.\n\nSee https://github.com/rust-lang/rust/pull/158901."
+    },
+    {
+      "id": 5071489640,
+      "author": "scottmcm",
+      "created_at": "2026-07-24T15:23:29Z",
+      "updated_at": "2026-07-24T15:23:29Z",
+      "body": "@rfcbot concern optimize-none-not-being-none-muddles-motivation\n\nRalf pointed out in https://github.com/rust-lang/rust/pull/128657#discussion_r3644690371 that the PR implementing `optimize(none)` actually force-enabled some optimization passes that can remove UB.\n\nIf it's not \"none\" (and I guess also different from opt-level=0 or that change wouldn't have been needed?) but \"well, sorta none but also optimized enough that operations on ZSTs don't make it to codegen (and maybe more things)\", now I'm puzzled what the point of it is.\n\nDid people actually want `optimize(debug)` or something?"
+    },
+    {
+      "id": 5071692738,
+      "author": "veluca93",
+      "created_at": "2026-07-24T15:45:22Z",
+      "updated_at": "2026-07-24T15:49:23Z",
+      "body": "> @rfcbot concern optimize-none-not-being-none-muddles-motivation\n> \n> Ralf pointed out in [#128657 (comment)](https://github.com/rust-lang/rust/pull/128657#discussion_r3644690371) that the PR implementing `optimize(none)` actually force-enabled some optimization passes that can remove UB.\n> \n> If it's not \"none\" (and I guess also different from opt-level=0 or that change wouldn't have been needed?) but \"well, sorta none but also optimized enough that operations on ZSTs don't make it to codegen (and maybe more things)\", now I'm puzzled what the point of it is.\n> \n> Did people actually want `optimize(debug)` or something?\n\nFWIW I am significantly more interested in `optimize(size)` and `optimize(speed)` -- enough that I'd be happy to skip stabilizing `optimize(none)` for now.\n\n(And among those, I moreover care more about `optimize(size)`)"
+    },
+    {
+      "id": 5077652492,
+      "author": "veluca93",
+      "created_at": "2026-07-25T08:12:35Z",
+      "updated_at": "2026-07-25T08:12:35Z",
+      "body": "> @rfcbot concern optimize-none-not-being-none-muddles-motivation\n> \n> Ralf pointed out in [#128657 (comment)](https://github.com/rust-lang/rust/pull/128657#discussion_r3644690371) that the PR implementing `optimize(none)` actually force-enabled some optimization passes that can remove UB.\n> \n> If it's not \"none\" (and I guess also different from opt-level=0 or that change wouldn't have been needed?) but \"well, sorta none but also optimized enough that operations on ZSTs don't make it to codegen (and maybe more things)\", now I'm puzzled what the point of it is.\n> \n> Did people actually want `optimize(debug)` or something?\n\nReading back the comments on the tracking issue, it seems that people do indeed want `optimize(debug)`. I don't have especially strong opinions on the naming, but I will note that `optimize(none)` matches the C++ name for equivalent functionality (https://clang.llvm.org/docs/AttributeReference.html#optnone, which does not guarantee *no* optimizations either)"
+    },
+    {
+      "id": 5120432771,
+      "author": "scottmcm",
+      "created_at": "2026-07-29T16:09:34Z",
+      "updated_at": "2026-07-29T16:09:34Z",
+      "body": "We talked about my fuzzy concern (that I didn't want to leave open for long) in the lang triage meeting today.\n\nThere was general agreement that there's no intent here to create a \"less than `-C opt-level=0`\" category here: `optimize(none)` should be requesting one of the tiers that already exists, not creating a new one.  For example: existing things like the always-on analysis pass in `cg_ssa` is not expected to be removed by this; that `optimize(none)` should still be running the same `-Z mir-opt-level=1` passes as `-C opt-level=0` already does; etc.  For example, it's explicitly *not* a bug if someone's code \"breaks\" in `optimize(none)` because they have UB.\n\n@rfcbot concern make-optimize-none-be-c-opt-level-0\n\nTC is going to post a separate comment with a more lang-like phrasing of how to describe this.  My one above is admittedly too compiler-implementation-terminology.\n\n@rfcbot resolve optimize-none-not-being-none-muddles-motivation"
+    },
+    {
+      "id": 5688008185,
+      "author": "tmandry",
+      "created_at": "2026-09-15T20:59:51Z",
+      "updated_at": "2026-09-15T20:59:51Z",
+      "body": "@rfcbot resolve should-apply-to-closures"
+    },
+    {
+      "id": 5800147529,
+      "author": "scottmcm",
+      "created_at": "2026-09-23T18:00:19Z",
+      "updated_at": "2026-09-23T18:00:19Z",
+      "body": "@rfcbot resolve make-optimize-none-be-c-opt-level-0"
+    },
+    {
+      "id": 5800150296,
+      "author": "rust-rfcbot",
+      "created_at": "2026-09-23T18:00:29Z",
+      "updated_at": "2026-09-23T18:00:29Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/157273#issuecomment-4691981605). :bell:"
+    },
+    {
+      "id": 5971975449,
+      "author": "rust-rfcbot",
+      "created_at": "2026-10-03T18:05:28Z",
+      "updated_at": "2026-10-03T18:05:28Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/157273#issuecomment-4691981605), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

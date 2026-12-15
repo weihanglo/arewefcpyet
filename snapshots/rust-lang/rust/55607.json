@@ -1,0 +1,69 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 55607,
+  "title": "Tracking issue for unsafe operations in const fn",
+  "kind": "issue",
+  "state": "closed",
+  "author": "Centril",
+  "created_at": "2018-11-02T06:03:54Z",
+  "closed_at": "2018-12-24T10:04:34Z",
+  "labels": [
+    "A-const-eval",
+    "B-RFC-approved",
+    "C-tracking-issue",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 435549534,
+      "author": "Centril",
+      "created_at": "2018-11-03T01:15:04Z",
+      "updated_at": "2018-12-10T16:35:52Z",
+      "body": "@rfcbot merge\n\n**I propose that we extend the stable `const unsafe? fn` fragment of the language marginally,** as provided for by https://github.com/rust-lang/rfcs/pull/911 and in particular https://github.com/rust-lang/rfcs/pull/1245, with (as noted in the issue description):\n\n0. Constructing types (e.g. `NonZero`) with `#[rustc_layout_scalar_valid_range_start]` becomes `unsafe`. This is an internal bug-fix that has no user facing consequences. A motivation is given in https://github.com/rust-lang/rust/issues/55607#issuecomment-435574626 and in https://github.com/rust-lang/rust/issues/55607#issuecomment-435579016.\n1. Calling `const unsafe fn` functions inside `const fn` functions inside an `unsafe { ... }` block.\n2. Calling `const unsafe fn` functions inside `const unsafe fn` functions.\n\nThe points 1-2 are **_very_ conservative** ~(in particular, 3. makes it even more conservative...)~ and provides a natural evolution of the piecemeal stabilization of `const fn` that we started with in https://github.com/rust-lang/rust/issues/53555.\n\n**Among other things we will *not* allow** (as noted in the issue description):\n\n3. ~Calling `const unsafe fn` functions directly inside other `const unsafe fn` functions.\n    For example:~\n\n    ```rust\n    const unsafe fn foo() {}\n    const unsafe fn foo() {\n        bar(); // <-- ERROR! You must write `unsafe { bar(); }`.\n    }\n    ```\n\n    ~We impose this restriction because @RalfJung has noted that this is not a good thing in `unsafe fn` and `fn`. Thus, for now, we want to avoid making the situation worse in `const unsafe fn`. We can lift the restriction later if we want to.~\n\n   EDIT: This restriction has been removed.\n\n4. Calling `ptr::read`, `mem::transmute` or other functions that can't be written as `const unsafe fn` in user code (see discussion above...).\n\n5. Defererencing raw pointers; Tracked in https://github.com/rust-lang/rust/issues/51911.\n\n6. Union field accesses; Tracked in https://github.com/rust-lang/rust/issues/51909.\n\n7. Casting raw pointers to integers\n\n8. Taking references to fields of packed structs\n\n9. accessing `extern static`s\n\n-----------------\n\n**The implementation and tests for it is pending in https://github.com/rust-lang/rust/pull/55635.**\nWhile that is not yet merged, let's wait for that to happen, and so therefore:\n\n@rfcbot concern implementation\n@rfcbot concern tests"
+    },
+    {
+      "id": 435549535,
+      "author": "rfcbot",
+      "created_at": "2018-11-03T01:15:05Z",
+      "updated_at": "2018-12-11T21:28:28Z",
+      "body": "Team member @Centril has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @Centril\n* [x] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @nrc\n* [x] @pnkfelix\n* [x] @scottmcm\n* [x] @withoutboats\n\nConcerns:\n\n* ~~implementation~~ resolved by https://github.com/rust-lang/rust/issues/55607#issuecomment-444964114\n* ~~tests~~ resolved by https://github.com/rust-lang/rust/issues/55607#issuecomment-444964114\n* ~~unsafe-in-unsafe~~ resolved by https://github.com/rust-lang/rust/issues/55607#issuecomment-445896650\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 444964114,
+      "author": "Centril",
+      "created_at": "2018-12-06T17:47:46Z",
+      "updated_at": "2018-12-06T17:47:46Z",
+      "body": "@rfcbot resolve implementation\n@rfcbot resolve tests\n\nBoth done in https://github.com/rust-lang/rust/pull/55635."
+    },
+    {
+      "id": 445871067,
+      "author": "withoutboats",
+      "created_at": "2018-12-10T16:09:10Z",
+      "updated_at": "2018-12-10T16:09:10Z",
+      "body": "@rfcbot concern unsafe-in-unsafe\n\nI don't really have an opinion on whether or not the decision to allow calling unsafe functions inside of other unsafe functions was right or not, but I don't think the behavior should diverge for const fn. `const` and `unsafe` are orthogonal modifiers and users should be able to expect the same behavior for unsafe in both const and non-const items.\n\nIf we want to change the behavior of `unsafe`, that should be done across the board (probably through an edition change)."
+    },
+    {
+      "id": 445896650,
+      "author": "withoutboats",
+      "created_at": "2018-12-10T17:17:51Z",
+      "updated_at": "2018-12-10T17:17:51Z",
+      "body": "@rfcbot resolve unsafe-in-unsafe"
+    },
+    {
+      "id": 446062052,
+      "author": "rfcbot",
+      "created_at": "2018-12-11T03:43:56Z",
+      "updated_at": "2018-12-11T03:43:56Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/55607#issuecomment-435549535). :bell:"
+    },
+    {
+      "id": 449233057,
+      "author": "rfcbot",
+      "created_at": "2018-12-21T03:45:17Z",
+      "updated_at": "2018-12-21T03:45:17Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/55607#issuecomment-435549535), is now **complete**."
+    }
+  ]
+}

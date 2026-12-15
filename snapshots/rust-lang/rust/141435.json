@@ -1,0 +1,61 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 141435,
+  "title": "Add (back) `unsupported_calling_conventions` lint to reject more invalid calling conventions",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "RalfJung",
+  "created_at": "2025-05-23T10:32:47Z",
+  "closed_at": "2025-06-09T08:26:33Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors"
+  ],
+  "comments": [
+    {
+      "id": 2916876502,
+      "author": "traviscross",
+      "created_at": "2025-05-28T16:05:34Z",
+      "updated_at": "2025-05-28T16:05:34Z",
+      "body": "Let's propose to do it.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 2916876580,
+      "author": "rfcbot",
+      "created_at": "2025-05-28T16:05:36Z",
+      "updated_at": "2025-05-28T16:07:54Z",
+      "body": "Team member @traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [x] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2916877126,
+      "author": "tmandry",
+      "created_at": "2025-05-28T16:05:47Z",
+      "updated_at": "2025-05-28T16:05:47Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 2916882676,
+      "author": "joshtriplett",
+      "created_at": "2025-05-28T16:07:49Z",
+      "updated_at": "2025-05-28T16:07:49Z",
+      "body": "@rfcbot reviewed\n\nI think, in the case of `extern \"stdcall\"`, we should consider proviing a suggestion for `extern \"system\"`.\n\n`extern \"fastcall\"` is uncommon enough that it's not *that* onerous if we tell people to either use `cfg` (despite the substantial duplication at the moment) or use a macro for this."
+    },
+    {
+      "id": 2916882999,
+      "author": "rfcbot",
+      "created_at": "2025-05-28T16:07:56Z",
+      "updated_at": "2025-05-28T16:07:56Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/141435#issuecomment-2916876580). :bell:"
+    },
+    {
+      "id": 2952717479,
+      "author": "rfcbot",
+      "created_at": "2025-06-07T16:12:33Z",
+      "updated_at": "2025-06-07T16:12:33Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/141435#issuecomment-2916876580), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

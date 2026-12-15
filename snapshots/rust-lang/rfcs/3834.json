@@ -1,0 +1,82 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 3834,
+  "title": "RFC: `#[export_visibility = ...]` attribute",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "anforowicz",
+  "created_at": "2025-06-16T19:34:28Z",
+  "closed_at": "2026-01-20T19:23:14Z",
+  "labels": [
+    "I-lang-radar",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 3349497262,
+      "author": "tmandry",
+      "created_at": "2025-09-30T00:26:37Z",
+      "updated_at": "2025-09-30T00:26:37Z",
+      "body": "@rfcbot fcp merge"
+    },
+    {
+      "id": 3349497345,
+      "author": "rust-rfcbot",
+      "created_at": "2025-09-30T00:26:39Z",
+      "updated_at": "2025-12-04T01:18:48Z",
+      "body": "Team member @tmandry has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [ ] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nConcerns:\n\n* ~~due diligence on tier 1 platforms~~ resolved by https://github.com/rust-lang/rfcs/pull/3834#issuecomment-3407641301\n* ~~specify how inlining interacts with hidden symbols~~ resolved by https://github.com/rust-lang/rfcs/pull/3834#issuecomment-3407641301\n* ~~UB potential of interposable~~ resolved by https://github.com/rust-lang/rfcs/pull/3834#issuecomment-3407641301\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3354062969,
+      "author": "tmandry",
+      "created_at": "2025-09-30T23:05:07Z",
+      "updated_at": "2025-09-30T23:05:07Z",
+      "body": "I did another pass over the RFC and remembered a few things that need to be resolved before merging. I'm still positive on the RFC overall.\n\n@rfcbot concern specify how inlining interacts with hidden symbols\n\n> Can we solve this with a check that public `#[inline]` and generic functions do not call a function with `#[export_visibility = \"hidden\"]`? I don't think we need any kind of transitive call-graph analysis, just to check which functions are directly called.\n\nhttps://github.com/rust-lang/rfcs/pull/3834#discussion_r2392945771\n\n@rfcbot concern due diligence on tier 1 platforms\n\n> The RFC should demonstrate that the parameters it gives for each option can be implemented for at least our Tier 1 platforms, or specify where there are exceptions or particular unknowns.\n\nhttps://github.com/rust-lang/rfcs/pull/3834#discussion_r2392960106\n\n@rfcbot concern UB potential of interposable\n\n> Is there no way to enable semantic interposition on a per-symbol basis? It seems like a stronger version of #[inline(never)] would be close to what you want.\n>\n> Otherwise it sounds like we can't implement \"interposable\" soundly without disabling a bunch of optimizations, so we should either remove it or mark the attribute unsafe.\n\nhttps://github.com/rust-lang/rfcs/pull/3834#discussion_r2392978472"
+    },
+    {
+      "id": 3374682803,
+      "author": "anforowicz",
+      "created_at": "2025-10-07T00:01:32Z",
+      "updated_at": "2025-10-07T00:01:32Z",
+      "body": "@tmandry, can you please clarify the concern below? \n\n> [#3834 (comment)](https://github.com/rust-lang/rfcs/pull/3834#discussion_r2392945771)\n> \n> @rfcbot concern due diligence on tier 1 platforms\n> \n> > The RFC should demonstrate that the parameters it gives for each option can be implemented for at least our Tier 1 platforms, or specify where there are exceptions or particular unknowns.\n\nIIUC the RFC does _not_ add any new kinds of visibility to `rustc` - the RFC simply reuses existing visibility kinds, which `rustc` maps to LLVM visibility kinds.  I assume that if LLVM supports/exposes a given visibility kind, then this visibility makes (some) sense for all LLVM-supported platforms.  At the very least, if a visibility is problematic for a specific platform, then it probably should be seen as an LLVM problem, not a problem with Rust language or `rustc`, right?  See https://llvm.org/docs/LangRef.html#visibility-styles for LLVM definitions.\n\nIf you think that delegating the responsibility to LLVM is not okay, then can you please help me understand what kind of test results or what kind of data you'd like to see added to the RFC?"
+    },
+    {
+      "id": 3403039933,
+      "author": "anforowicz",
+      "created_at": "2025-10-14T18:06:15Z",
+      "updated_at": "2025-10-14T18:06:15Z",
+      "body": "> [#3834 (comment)](https://github.com/rust-lang/rfcs/pull/3834#discussion_r2392945771)\n> \n> @rfcbot concern due diligence on tier 1 platforms\n> \n> > The RFC should demonstrate that the parameters it gives for each option can be implemented for at least our Tier 1 platforms, or specify where there are exceptions or particular unknowns.\n\n@tmandry, I have taken the following steps to address the concern above:\n\n* I have edited the RFC to initially only support `#[export_visibility = \"inherit\"]`.\n    * This means that `#[export = \"inherited\"]` defers the choice of an actual visibility level to                                                                                                                                                                          \n        1. Session-wide default of [`SymbolVisibility::Interposable`](https://github.com/rust-lang/rust/blob/910617d84d611e9ba508fd57a058c59b8a767697/compiler/rustc_session/src/session.rs#L551-L557)        \n        2. Unless overridden by target platform’s default visibility specified in [`rustc_target::spec::TargetOptions`](https://github.com/rust-lang/rust/blob/910617d84d611e9ba508fd57a058c59b8a767697/compiler/rustc_target/src/spec/mod.rs#L2225-L2230),\n        3. Or overridden by [`-Zdefault-visibility=...`](https://doc.rust-lang.org/beta/unstable-book/compiler-flags/default-visibility.html) command-line flag.\n    * This means that _this_ RFC doesn't necessarily need to define the exact semantics and behavior of supported visibility levels.                                                                                                       \n* Even though the exact definitions are deferred to future work, we probably want to have a reasonable confidence level that those kinds of definitions are actually possible in the future.  To address this, I share below results of end-to-end tests for effects of the `#[export_visibility = \"inherit\"]` on an ELF binary.\n* I am sadly unable to run the tests on an Mach-O binary (I don't have an easy access to a Mac machine)\n* So far my attempts to run `x.ps1 build` on a Windows machine have failed.  I'll keep investigating, but so far I am not able to share test results for a PE binary.\n\nWould you be able to please:\n\n* Clarify if Mach-O and PE test results are a hard blocker/requirement for proceeding with the RFC (even though the RFC itself doesn't anymore mention any specific visibility levels)\n* Help with running end-to-end tests against an Mach-O binary\n\n------------------------------\n\nREPRO STEPS (Linux host and target):\n\n1. Checkout https://github.com/anforowicz/rust/tree/export-visibility => https://github.com/rust-lang/rust/commit/091cc7fa4e835de0a83772db028769f541aef973.  For example:\n\n    ```\n    $ git clone https://github.com/anforowicz/rust.git\n    $ cd rust\n    $ git checkout 091cc7fa4e835de0a83772db028769f541aef973\n    $ cat compiler/rustc_attr_parsing/src/attributes/codegen_attrs.rs | grep ExportVisibility # (just to verify we have the right code/branch/commit)\n    …\n    ```\n\n2. Build `rustc` - e.g. `./[x.py](http://x.py/) build`\n3. Prepare a Rust source file that exercises the proposed `#[export_visibility = …]` attribute:\n\n    ```\n    $ cat ~/scratch/export_visibility_end_to_end_test.rs\n    #![feature(export_visibility)]\n    \n    #[unsafe(export_name = \"test_fn_no_attr\")]\n    unsafe extern \"C\" fn test_fn_no_attr() -> u32 {\n        line!()\n    }\n    \n    #[unsafe(export_name = \"test_fn_inherit\")]\n    #[export_visibility = \"inherit\"]\n    unsafe extern \"C\" fn test_fn_asks_to_inherit() -> u32 {\n        line!()\n    }\n    ```\n\n4. Build a DSO (using `--crate-type=cdylib`) using the locally-build `rustc`.  Do this twice:\n    * Once with no extra command-line arguments - for example:\n`build/x86_64-unknown-linux-gnu/stage1/bin/rustc ~/scratch/export_visibility_end_to_end_test.rs --crate-type=cdylib -o ~/scratch/export_visibility_end_to_end_test_with_no_cmdline_args.so`\n    * Once with `-Zdefault-visibility=hidden` - for example:\n`build/x86_64-unknown-linux-gnu/stage1/bin/rustc ~/scratch/export_visibility_end_to_end_test.rs --crate-type=cdylib -o ~/scratch/export_visibility_end_to_end_test_with_hidden_default_visibility.so -Zdefault-visibility=hidden`\n5. Inspect the DSOs built in the previous step.  For example:\n\n    ```\n    $ readelf --dyn-syms --demangle ~/scratch/export_visibility_end_to_end_test_with_no_cmdline_args.so | grep test_fn\n        55: 0000000000035950     6 FUNC    GLOBAL DEFAULT   15 test_fn_inherit\n        56: 0000000000035960     6 FUNC    GLOBAL DEFAULT   15 test_fn_no_attr\n    \n    $ readelf --dyn-syms --demangle ~/scratch/export_visibility_end_to_end_test_with_hidden_default_visibility.so | grep test_fn\n        55: 00000000000358f0     6 FUNC    GLOBAL DEFAULT   15 test_fn_no_attr\n    ```\n\n\n\n"
+    },
+    {
+      "id": 3407641301,
+      "author": "tmandry",
+      "created_at": "2025-10-15T17:57:11Z",
+      "updated_at": "2025-10-15T17:57:11Z",
+      "body": "@rfcbot resolve due diligence on tier 1 platforms\n\nWith only \"target_default\" option in this RFC now, there's no question of how how that gets expressed on multiple platforms.\n\n> Clarify if Mach-O and PE test results are a hard blocker/requirement for proceeding with the RFC (even though the RFC itself doesn't anymore mention any specific visibility levels)\n\nTesting is not required for the RFC; the question was whether the RFC defines semantics that _make sense_ on all platforms. Including only \"target_default\" sidesteps the question.\n\nAnd since \"hidden\" and \"interposable\" have been removed from the RFC, these concerns are no longer relevant:\n\n@rfcbot resolve specify how inlining interacts with hidden symbols\n@rfcbot resolve UB potential of interposable"
+    },
+    {
+      "id": 3609505696,
+      "author": "traviscross",
+      "created_at": "2025-12-04T01:18:44Z",
+      "updated_at": "2025-12-04T01:18:44Z",
+      "body": "Thanks to @anforowicz for writing this detailed RFC and pushing it forward.  It will indeed be good to address the kind of issues that you describe Chromium having encountered.  Thanks too for including the suggested edits to the Reference; that's helpful for understanding the exact nature of the change.\n\nGiven that, as specified, this attribute would effectively be a no-op on most targets without setting [`-Zdefault-visibility=...`](https://doc.rust-lang.org/beta/unstable-book/compiler-flags/default-visibility.html), I'd anticipate that we'd want to stabilize that compiler option before stabilizing this -- unless we were to add explicit visibility options to the attribute.  Otherwise there wouldn't be much to say about this feature in the Reference and other documentation focused on users of stable Rust.\n\nSimilarly, one worry I have here is that, while eliminating `export_visibility = \"hidden\"` and similar made this RFC simpler, tying everything to the target default could make the behavior somewhat opaque to the user.  One must know what the target default is for the relevant targets, whether and where it will be overridden, etc.  I'd estimate that we would end up wanting to allowing `export_visibility = \"hidden\"` and similar to provide for more predictable behavior.\n\nOverall, though, those seems to be things we can work out, and I'm happy to accept this RFC.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 3609505932,
+      "author": "rust-rfcbot",
+      "created_at": "2025-12-04T01:18:50Z",
+      "updated_at": "2025-12-04T01:18:50Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3834#issuecomment-3349497345). :bell:"
+    },
+    {
+      "id": 3650021902,
+      "author": "rust-rfcbot",
+      "created_at": "2025-12-14T01:19:30Z",
+      "updated_at": "2025-12-14T01:19:30Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3834#issuecomment-3349497345), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

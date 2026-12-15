@@ -1,0 +1,55 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 94954,
+  "title": "Extend ptr::null and null_mut to all thin (including extern) types",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "SimonSapin",
+  "created_at": "2022-03-15T09:33:06Z",
+  "closed_at": "2022-05-25T16:39:41Z",
+  "labels": [
+    "A-raw-pointers",
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors"
+  ],
+  "comments": [
+    {
+      "id": 1081261542,
+      "author": "yaahc",
+      "created_at": "2022-03-28T23:53:53Z",
+      "updated_at": "2022-03-28T23:53:53Z",
+      "body": "@rfcbot fcp merge\n\nThis PR finishes work that began back in 2017[^1] and resolves a significant ergonomic shortcoming[^2] of `extern` types. This PR was opened in response to the [lang team](https://github.com/rust-lang/rust/issues/43467#issuecomment-1034059907) expressing interest in making progress on extern types.\n\n[^1]: https://github.com/rust-lang/rust/issues/43467#issuecomment-321678621\n[^2]: https://github.com/rust-lang/rust/issues/43467#issuecomment-408254613"
+    },
+    {
+      "id": 1081278609,
+      "author": "dtolnay",
+      "created_at": "2022-03-29T00:27:10Z",
+      "updated_at": "2022-03-29T00:27:10Z",
+      "body": "@rust-lang/libs-api:\n@rfcbot fcp merge"
+    },
+    {
+      "id": 1081278617,
+      "author": "rfcbot",
+      "created_at": "2022-03-29T00:27:11Z",
+      "updated_at": "2022-05-08T22:46:13Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @BurntSushi\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [x] @m-ou-se\n* [x] @yaahc\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1120500479,
+      "author": "rfcbot",
+      "created_at": "2022-05-08T22:48:37Z",
+      "updated_at": "2022-05-08T22:48:37Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/94954#issuecomment-1081278617). :bell:"
+    },
+    {
+      "id": 1130672512,
+      "author": "rfcbot",
+      "created_at": "2022-05-18T22:52:50Z",
+      "updated_at": "2022-05-18T22:52:50Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/94954#issuecomment-1081278617), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

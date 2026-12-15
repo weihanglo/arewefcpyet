@@ -1,0 +1,46 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 75802,
+  "title": "resolve: Do not put nonexistent crate `meta` into prelude",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "petrochenkov",
+  "created_at": "2020-08-22T10:08:03Z",
+  "closed_at": "2020-10-17T22:00:23Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 703851955,
+      "author": "joshtriplett",
+      "created_at": "2020-10-05T19:51:31Z",
+      "updated_at": "2020-10-05T19:51:31Z",
+      "body": "This seems reasonable. Our policy changed since the 2018 edition, and we no longer reserve keyword-like things until there's a concrete proposal.\n\nThere's still support in the @rust-lang/lang team for using the name `meta` for any future introduction of things from the sysroot, to avoid introducing more top-level names. But it makes sense that doing so should require some indication in Cargo.toml`, rather than something fully implicit.\n\nGiven that:\n\n@rfcbot merge\n\nWe'd welcome someone submitting concrete patches adding sysroot names under a built-in crate `meta`, along with cargo patches, though."
+    },
+    {
+      "id": 703851965,
+      "author": "rfcbot",
+      "created_at": "2020-10-05T19:51:32Z",
+      "updated_at": "2020-10-12T19:28:41Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @cramertj\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 704612346,
+      "author": "rfcbot",
+      "created_at": "2020-10-06T23:51:59Z",
+      "updated_at": "2020-10-06T23:51:59Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/75802#issuecomment-703851965). :bell:"
+    },
+    {
+      "id": 710701917,
+      "author": "rfcbot",
+      "created_at": "2020-10-16T23:58:44Z",
+      "updated_at": "2020-10-16T23:58:44Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/75802#issuecomment-703851965), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

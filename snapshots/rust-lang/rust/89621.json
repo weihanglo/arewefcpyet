@@ -1,0 +1,62 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 89621,
+  "title": "doc: guarantee call order for sort_by_cached_key",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "digama0",
+  "created_at": "2021-10-07T10:33:23Z",
+  "closed_at": "2022-01-19T18:18:26Z",
+  "labels": [
+    "A-slice-vec",
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "needs-fcp"
+  ],
+  "comments": [
+    {
+      "id": 939180518,
+      "author": "yaahc",
+      "created_at": "2021-10-08T23:42:38Z",
+      "updated_at": "2021-10-08T23:42:38Z",
+      "body": "I cant think of any reasons we'd want to change the iteration order for how we setup the keys, so I see no reason not to commit to a stable iteration order and am happy to start the FCP.\n\n@rfcbot merge"
+    },
+    {
+      "id": 939180524,
+      "author": "rfcbot",
+      "created_at": "2021-10-08T23:42:39Z",
+      "updated_at": "2022-01-04T20:58:07Z",
+      "body": "Team member @yaahc has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @BurntSushi\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [x] @m-ou-se\n* [x] @yaahc\n\nConcerns:\n\n* ~~example-usecases~~ resolved by https://github.com/rust-lang/rust/pull/89621#issuecomment-1005165239\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 941271147,
+      "author": "yaahc",
+      "created_at": "2021-10-12T18:28:21Z",
+      "updated_at": "2021-10-12T18:29:24Z",
+      "body": "> Regarding potential future sorting algorithms: If we grant that the key function must not be called more than once per key, then it is easy to prove that for len >= 2 a correct implementation must call `f` exactly once on every key, but it is still possible for the function to be called in reverse order, or in some permutation. The algorithm would have to choose the permutation in advance of seeing (most of) the keys, so it is difficult to imagine a genuine use for this outside some adversarial shuffling.\n\nSimilarly, I'm having difficulty imagining any scenario where we optimize this function by somehow changing how we create the keys used by the sort. The way we cache the keys seems orthogonal to how the sort is then executed. Though I absolutely agree with @BurntSushi that I would like to have some better example usecases for this guarantee.\n\n@rfcbot concern example-usecases"
+    },
+    {
+      "id": 1005165239,
+      "author": "yaahc",
+      "created_at": "2022-01-04T20:58:05Z",
+      "updated_at": "2022-01-04T20:58:05Z",
+      "body": "@rfcbot resolve example-usecases"
+    },
+    {
+      "id": 1005165269,
+      "author": "rfcbot",
+      "created_at": "2022-01-04T20:58:09Z",
+      "updated_at": "2022-01-04T20:58:09Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/89621#issuecomment-939180524). :bell:"
+    },
+    {
+      "id": 1013469955,
+      "author": "rfcbot",
+      "created_at": "2022-01-14T21:00:07Z",
+      "updated_at": "2022-01-14T21:00:07Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/89621#issuecomment-939180524), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

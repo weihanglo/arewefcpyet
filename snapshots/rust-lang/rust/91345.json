@@ -1,0 +1,81 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 91345,
+  "title": "Tracking Issue for `result_option_inspect`",
+  "kind": "issue",
+  "state": "closed",
+  "author": "ibraheemdev",
+  "created_at": "2021-11-29T04:27:05Z",
+  "closed_at": "2023-11-13T21:46:18Z",
+  "labels": [
+    "C-tracking-issue",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1755767518,
+      "author": "Amanieu",
+      "created_at": "2023-10-10T16:09:44Z",
+      "updated_at": "2023-10-10T16:09:44Z",
+      "body": "We discussed this in the libs-api meeting today, and the consensus was that we're mostly happy to add this. However we would like to change the signature to give a `&mut T` to the closure instead of a `&T`.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 1755767557,
+      "author": "rfcbot",
+      "created_at": "2023-10-10T16:09:46Z",
+      "updated_at": "2023-10-10T16:10:35Z",
+      "body": "Team member @Amanieu has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @BurntSushi\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [ ] @m-ou-se\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1757026087,
+      "author": "TheNeikos",
+      "created_at": "2023-10-11T07:36:10Z",
+      "updated_at": "2023-10-11T07:36:10Z",
+      "body": "> We discussed this in the libs-api meeting today, and the consensus was that we're mostly happy to add this. However we would like to change the signature to give a `&mut T` to the closure instead of a `&T`.\n> \n> @rfcbot fcp merge\n\nIs there a transcript of this meeting or the minutes? I am interested in why *inspect* is able to potentially mutate things? \n\nIn code reviews I’d have to be careful if I see inspect, as my first instinct is that it is a “safe” function to call whenever. If it is now mutable, and closure args don’t have their types spelled out, it is easy to miss."
+    },
+    {
+      "id": 1758012957,
+      "author": "Amanieu",
+      "created_at": "2023-10-11T15:57:33Z",
+      "updated_at": "2023-10-11T15:57:33Z",
+      "body": "I'm going to cancel the FCP since this turned out to be more controversial than I expected.\n\nGiven the reactions, I'm not entirely opposed to changing this back to `&T`. \n\n@rfcbot fcp cancel"
+    },
+    {
+      "id": 1758012987,
+      "author": "rfcbot",
+      "created_at": "2023-10-11T15:57:34Z",
+      "updated_at": "2023-10-11T15:57:34Z",
+      "body": "@Amanieu proposal cancelled."
+    },
+    {
+      "id": 1765089865,
+      "author": "Amanieu",
+      "created_at": "2023-10-16T18:50:03Z",
+      "updated_at": "2023-10-16T18:50:03Z",
+      "body": "Considering the points raised, let's try this again, this time keeping the closure argument as `&T`.\n\nThe fact that this function is not as general as it could be isn't a big issue: after all this is just a convenience method, you can always use `map` for the more complex but rarer cases where mutation is needed.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 1765089924,
+      "author": "rfcbot",
+      "created_at": "2023-10-16T18:50:06Z",
+      "updated_at": "2023-10-16T19:00:53Z",
+      "body": "Team member @Amanieu has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [ ] @m-ou-se\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1765105325,
+      "author": "rfcbot",
+      "created_at": "2023-10-16T19:01:27Z",
+      "updated_at": "2023-10-16T19:01:27Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/91345#issuecomment-1765089924). :bell:"
+    },
+    {
+      "id": 1781733293,
+      "author": "rfcbot",
+      "created_at": "2023-10-26T19:01:43Z",
+      "updated_at": "2023-10-26T19:01:43Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/91345#issuecomment-1765089924), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

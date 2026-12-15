@@ -1,0 +1,50 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 66358,
+  "title": "Tracking issue for `UnsafeCell::raw_get`",
+  "kind": "issue",
+  "state": "closed",
+  "author": "RalfJung",
+  "created_at": "2019-11-13T08:06:35Z",
+  "closed_at": "2021-09-01T11:47:18Z",
+  "labels": [
+    "A-raw-pointers",
+    "B-unstable",
+    "C-tracking-issue",
+    "I-libs-radar",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "requires-nightly"
+  ],
+  "comments": [
+    {
+      "id": 892898860,
+      "author": "dtolnay",
+      "created_at": "2021-08-04T19:02:42Z",
+      "updated_at": "2021-08-04T19:02:42Z",
+      "body": "@rust-lang/libs-api:\n@rfcbot fcp merge\n\nI am proposing to stabilize the UnsafeCell::raw_get associated function as currently implemented in nightly:\n\n```rust\nimpl<T: ?Sized> UnsafeCell<T> {\n     pub const fn raw_get(this: *const Self) -> *mut T;\n}\n```\n\nAt the call site, use of this associated function looks like:\n\n```rust\nlet m = MaybeUninit::<UnsafeCell<i32>>::uninit();\nunsafe { UnsafeCell::raw_get(m.as_ptr()).write(5); }\nlet uc = unsafe { m.assume_init() };\n```\n\nIn response to the unresolved issue that method syntax would be cleaner at the call site, apparently this use case is already covered by https://github.com/rust-lang/rust/issues/44874. We can backward compatibly replace `this: *const Self` with `self: *const Self` in a future release.\n\nDemo:\n\n```rust\n#![feature(arbitrary_self_types)]\n\nuse std::mem::MaybeUninit;\n\nstruct UnsafeCell;\nstruct T;\n\nimpl UnsafeCell {\n    fn raw_get(self: *const Self) -> *mut T { unimplemented!() }\n}\n\nfn main() {\n    let m = MaybeUninit::<UnsafeCell>::uninit();\n    unsafe { m.as_ptr().raw_get().write(T) }\n    let _uc = unsafe { m.assume_init() };\n}\n```"
+    },
+    {
+      "id": 892898866,
+      "author": "rfcbot",
+      "created_at": "2021-08-04T19:02:43Z",
+      "updated_at": "2021-08-11T11:51:24Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [x] @m-ou-se\n* [x] @yaahc\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 893700600,
+      "author": "rfcbot",
+      "created_at": "2021-08-05T18:53:08Z",
+      "updated_at": "2021-08-05T18:53:08Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/66358#issuecomment-892898866). :bell:"
+    },
+    {
+      "id": 899095068,
+      "author": "rfcbot",
+      "created_at": "2021-08-15T18:53:32Z",
+      "updated_at": "2021-08-15T18:53:32Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/66358#issuecomment-892898866), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

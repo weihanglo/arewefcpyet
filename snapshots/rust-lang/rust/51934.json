@@ -1,0 +1,45 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 51934,
+  "title": "Change behavior of `?` as a macro separator and Kleene op in 2018 edition",
+  "kind": "issue",
+  "state": "closed",
+  "author": "mark-i-m",
+  "created_at": "2018-06-30T02:08:12Z",
+  "closed_at": "2018-07-26T13:30:49Z",
+  "labels": [
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 401882440,
+      "author": "nikomatsakis",
+      "created_at": "2018-07-02T17:48:03Z",
+      "updated_at": "2018-07-02T17:48:03Z",
+      "body": "@rfcbot fcp merge\n\nI'm going to propose that we **accept** this proposal. I feel like using an edition here for backwards compatibility is the right thing to do and it's an easy enough for us to do.\n\nThe one thing that gives me pause here is that we are effectively losing expressiveness: there is no (convenient, at least) way in Rust 2018 to get the equivalent of `$(foo)?*` -- but I agree with @petrochenkov that this is quite the edge-case and we can live with it. I'm not sure anyone cares.\n\nAt worst, I suppose, you could isolate the macro to Rust 2015 crate that you use as a dependency. =)"
+    },
+    {
+      "id": 401882443,
+      "author": "rfcbot",
+      "created_at": "2018-07-02T17:48:04Z",
+      "updated_at": "2018-07-12T19:23:16Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @nrc\n* [ ] @pnkfelix\n* [x] @scottmcm\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 404381138,
+      "author": "rfcbot",
+      "created_at": "2018-07-12T03:53:04Z",
+      "updated_at": "2018-07-12T03:53:04Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/51934#issuecomment-401882443). :bell:"
+    },
+    {
+      "id": 406839374,
+      "author": "rfcbot",
+      "created_at": "2018-07-22T04:00:40Z",
+      "updated_at": "2018-07-22T04:00:40Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/51934#issuecomment-401882443), is now **complete**."
+    }
+  ]
+}

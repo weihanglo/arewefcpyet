@@ -1,0 +1,29 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 1676,
+  "title": "Unified machine word trait",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "Kile-Asmussen",
+  "created_at": "2016-07-14T08:52:03Z",
+  "closed_at": "2017-02-28T21:24:04Z",
+  "labels": [
+    "T-libs-api"
+  ],
+  "comments": [
+    {
+      "id": 276536926,
+      "author": "aturon",
+      "created_at": "2017-02-01T00:22:29Z",
+      "updated_at": "2017-02-01T00:22:29Z",
+      "body": "Thanks much for the RFC. As [some others have mentioned](https://github.com/rust-lang/rfcs/pull/1676#issuecomment-232627265), numeric traits like this have had a long, sad history in the standard library. The strong preference of the libs team has been for both generic numeric programming, and a numeric hierarchy, to live outside of the standard library, at least at first. If such an external crate saw widespread use, we could imagine moving it into the standard library. But we've gotten it wrong too many times to start immediately with `std`. We even had something relatively close to this design, and ended up abandoning it.\n\nAs such, I'm going to propose closing this RFC for the time being, in favor of development in crates.io.\n\n@rfcbot fcp close"
+    },
+    {
+      "id": 276536927,
+      "author": "rfcbot",
+      "created_at": "2017-02-01T00:22:30Z",
+      "updated_at": "2017-02-28T21:20:33Z",
+      "body": "Team member @aturon has proposed to close this. The next step is review by the rest of the tagged teams:\n\n* [ ] @BurntSushi\n* [x] @Kimundi\n* [x] @alexcrichton\n* [x] @aturon\n* [x] @brson\n* [x] @sfackler\n\nNo concerns currently listed.\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/dikaiosune/rust-dashboard/blob/master/RFCBOT.md) for info about what commands tagged team members can give me."
+    }
+  ]
+}

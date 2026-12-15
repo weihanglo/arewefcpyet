@@ -1,0 +1,106 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 160877,
+  "title": "rustc: Stabilize the WebAssembly `wide-arithmetic` feature",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "alexcrichton",
+  "created_at": "2026-08-10T20:08:52Z",
+  "closed_at": "2026-10-10T19:01:33Z",
+  "labels": [
+    "I-lang-radar",
+    "S-waiting-on-bors",
+    "T-compiler",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "has-reference-pr",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 5246871340,
+      "author": "alexcrichton",
+      "created_at": "2026-08-10T22:45:20Z",
+      "updated_at": "2026-08-10T22:45:20Z",
+      "body": "> I was just gonna say I don't think we have any test coverage for the target feature\n\nOops yes sorry forgot to do that but reading over #131080 reminded me of the test we have for this!\n\n---\n\nUnsure if this'll work, but now that CI's green let's see:\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 5248194603,
+      "author": "wesleywiser",
+      "created_at": "2026-08-11T02:05:33Z",
+      "updated_at": "2026-08-11T02:05:33Z",
+      "body": "@rfcbot fcp merge"
+    },
+    {
+      "id": 5248194776,
+      "author": "rust-rfcbot",
+      "created_at": "2026-08-11T02:05:35Z",
+      "updated_at": "2026-09-25T19:00:16Z",
+      "body": "@wesleywiser has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Mark-Simulacrum\n* [x] @TaKO8Ki\n* [x] @davidtwco\n* [x] @estebank\n* [x] @jdonszelmann\n* [x] @jieyouxu\n* [x] @nnethercote\n* [x] @oli-obk\n* [x] @petrochenkov\n* [x] @spastorino\n* [x] @wesleywiser\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 5685533219,
+      "author": "rust-rfcbot",
+      "created_at": "2026-09-15T18:10:52Z",
+      "updated_at": "2026-09-15T18:10:52Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/160877#issuecomment-5248194776). :bell:"
+    },
+    {
+      "id": 5837264541,
+      "author": "rust-rfcbot",
+      "created_at": "2026-09-25T18:13:44Z",
+      "updated_at": "2026-09-25T18:13:44Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/160877#issuecomment-5248194776), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    },
+    {
+      "id": 5841158956,
+      "author": "traviscross",
+      "created_at": "2026-09-25T23:43:10Z",
+      "updated_at": "2026-09-25T23:43:10Z",
+      "body": "Thanks @RalfJung.\n\n@rfcbot cancel\n"
+    },
+    {
+      "id": 5841159213,
+      "author": "rust-rfcbot",
+      "created_at": "2026-09-25T23:43:12Z",
+      "updated_at": "2026-09-25T23:43:12Z",
+      "body": "@traviscross proposal cancelled."
+    },
+    {
+      "id": 5841172677,
+      "author": "traviscross",
+      "created_at": "2026-09-25T23:45:10Z",
+      "updated_at": "2026-09-25T23:45:10Z",
+      "body": "@rfcbot fcp merge lang,compiler\n\n(Since everyone on compiler-fcp took the time to review and check a box, let's dual FCP this one and propagated those checkboxes.)\n"
+    },
+    {
+      "id": 5841173130,
+      "author": "rust-rfcbot",
+      "created_at": "2026-09-25T23:45:14Z",
+      "updated_at": "2026-09-30T15:26:45Z",
+      "body": "@traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Mark-Simulacrum\n* [x] @TaKO8Ki\n* [x] @davidtwco\n* [x] @estebank\n* [x] @jdonszelmann\n* [x] @jieyouxu\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @nnethercote\n* [x] @oli-obk\n* [x] @petrochenkov\n* [x] @scottmcm\n* [x] @spastorino\n* [x] @tmandry\n* [x] @traviscross\n* [x] @wesleywiser\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 5914365757,
+      "author": "tmandry",
+      "created_at": "2026-09-30T15:26:13Z",
+      "updated_at": "2026-09-30T15:26:13Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 5914368942,
+      "author": "rust-rfcbot",
+      "created_at": "2026-09-30T15:26:23Z",
+      "updated_at": "2026-09-30T15:26:23Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/160877#issuecomment-5841173130). :bell:"
+    },
+    {
+      "id": 6099107405,
+      "author": "rust-rfcbot",
+      "created_at": "2026-10-10T15:29:40Z",
+      "updated_at": "2026-10-10T15:29:40Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/160877#issuecomment-5841173130), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

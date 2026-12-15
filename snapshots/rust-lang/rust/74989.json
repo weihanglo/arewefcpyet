@@ -1,0 +1,49 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 74989,
+  "title": "Implement `Index` and `IndexMut` for arrays",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "pubfnbar",
+  "created_at": "2020-07-31T20:30:42Z",
+  "closed_at": "2020-11-17T01:15:04Z",
+  "labels": [
+    "F-const_generics",
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "needs-fcp",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 686870035,
+      "author": "KodrAus",
+      "created_at": "2020-09-04T02:54:15Z",
+      "updated_at": "2020-09-04T02:54:15Z",
+      "body": "Based on the precedent of #74060 I'd be comfortable stabilizing these signatures with their use of const generics, and since this has only been possible to write for ~6months I wouldn't expect a lot of breakage. But just in case anybody else thinks a crater run is necessary I'll kick one off that we can cancel if we don't think it's needed.\n\n@rfcbot fcp merge\n\nThis proposes stabilizing implementations of `Index` for `[T; N]` that forward to `[T]`."
+    },
+    {
+      "id": 686870040,
+      "author": "rfcbot",
+      "created_at": "2020-09-04T02:54:16Z",
+      "updated_at": "2020-09-04T11:13:03Z",
+      "body": "Team member @KodrAus has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @KodrAus\n* [ ] @dtolnay\n* [x] @sfackler\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 687081609,
+      "author": "rfcbot",
+      "created_at": "2020-09-04T11:13:46Z",
+      "updated_at": "2020-09-04T11:13:46Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/74989#issuecomment-686870040). :bell:"
+    },
+    {
+      "id": 691986686,
+      "author": "rfcbot",
+      "created_at": "2020-09-14T11:15:01Z",
+      "updated_at": "2020-09-14T11:15:01Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/74989#issuecomment-686870040), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 72279,
+  "title": "add raw_ref macros",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "RalfJung",
+  "created_at": "2020-05-16T18:20:34Z",
+  "closed_at": "2020-06-19T05:04:18Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 631142100,
+      "author": "nikomatsakis",
+      "created_at": "2020-05-19T23:32:29Z",
+      "updated_at": "2020-05-19T23:32:29Z",
+      "body": "@rfcbot fcp merge\n\n# Proposal\n\nIntroduce two macros\n\n* `raw_ref!(path)`\n* `raw_ref_mut!(path)`\n\nwhich borrow the contents at `path` and produce (respectively) `*const T` and `*mut T` raw pointers. \n\n# Motivation for exposing these capabilities\n\nUnlike the `&` syntax, no \"safe reference\" is created. This means that the resulting raw pointer can be misaligned\nor invalid to dereference and that is not UB until the pointer is actually dereferenced. For more details see [RFC 2582].\n\n[RFC 2582]: https://github.com/rust-lang/rfcs/pull/2582\n\n# Motivation for using macro-based syntax\n\nThis is an alternative to the previous syntax specified in [RFC 2582], which was `&raw const` and `&raw mut`.\n\nThe motivations for making this change is that the syntax `&raw const` and `&raw mut` is not seen as particularly ideal. Among its downsides:\n\n* It is verbose and wordy.\n* It introduces a fresh contextual keyword `raw`.\n* It breaks the symmetry that we previously have had, where `&foo` creates a `&T` type (and `&mut foo` creates a `&mut T`) type.\n\nFurther, we think that there may be an opportunity to revisit raw-pointer ergonomics in a bigger way that could improve the language overall (some background available in [these](https://github.com/rust-lang/rust/issues/27060#issuecomment-614745027) [three](https://github.com/rust-lang/rust/issues/27060#issuecomment-616567717) [messages](https://github.com/rust-lang/rust/issues/27060#issuecomment-616571760), particularly the final one). We don't feel ready to decide if that opportunity is worth the resulting churn, but we don't feel the need to commit to syntax like `&raw const` that may become deprecated.\n\n# Future possibilities\n\nThe `raw_ref` and `raw_ref_mut` macros would be stable and hence usable in perpetuity. If we do wind up adopting a larger \"raw pointer reform\" than these macros might be deprecated in favor of the newer types and operators.\n\nOn the other hand, if we wind up deciding that larger \"raw pointer reform\" doesn't make sense, we might add some more \"builtin\" syntax than the `raw_ref` macros. Alternatively, we might simply keep the macros as they are, as they address a somewhat niche concern (creating raw pointers to invalid or unaligned memory, where the rules for a standard reference would be invalid)."
+    },
+    {
+      "id": 631142108,
+      "author": "rfcbot",
+      "created_at": "2020-05-19T23:32:30Z",
+      "updated_at": "2020-06-01T19:50:00Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @cramertj\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 637060613,
+      "author": "rfcbot",
+      "created_at": "2020-06-01T19:35:09Z",
+      "updated_at": "2020-06-01T19:35:09Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/72279#issuecomment-631142108). :bell:"
+    },
+    {
+      "id": 637067109,
+      "author": "scottmcm",
+      "created_at": "2020-06-01T19:49:39Z",
+      "updated_at": "2020-06-01T19:49:39Z",
+      "body": "@rfcbot reviewed\n\nDefinitely no concerns with this as unstable."
+    },
+    {
+      "id": 642891620,
+      "author": "rfcbot",
+      "created_at": "2020-06-11T19:44:47Z",
+      "updated_at": "2020-06-11T19:44:47Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/72279#issuecomment-631142108), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

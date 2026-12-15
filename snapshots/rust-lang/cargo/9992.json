@@ -1,0 +1,44 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 9992,
+  "title": "Implement \"artifact dependencies\" (RFC-3028)",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "Byron",
+  "created_at": "2021-10-21T10:08:31Z",
+  "closed_at": "2022-02-22T04:43:12Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-cargo"
+  ],
+  "comments": [
+    {
+      "id": 998688479,
+      "author": "joshtriplett",
+      "created_at": "2021-12-21T11:08:20Z",
+      "updated_at": "2021-12-21T11:08:20Z",
+      "body": "I think this is ready for others to look at. I did a detailed code review, and already posted comments for the handful of things I would like to see changed. (And, of course, the couple of test failures need fixing.)\n\nI think it'd be appropriate to go ahead and gauge consensus, in parallel with the last few details getting fixed; I think the overall structure of this looks correct.\n\n@rfcbot merge"
+    },
+    {
+      "id": 998688490,
+      "author": "rfcbot",
+      "created_at": "2021-12-21T11:08:21Z",
+      "updated_at": "2022-01-06T10:30:01Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Eh2406\n* [ ] @alexcrichton\n* [ ] @ehuss\n* [x] @joshtriplett\n\nConcerns:\n\n* ~~address-review-comments~~ resolved by https://github.com/rust-lang/cargo/pull/9992#issuecomment-1006454764\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 998688871,
+      "author": "joshtriplett",
+      "created_at": "2021-12-21T11:08:52Z",
+      "updated_at": "2021-12-21T11:08:52Z",
+      "body": "@rfcbot concern address-review-comments"
+    },
+    {
+      "id": 1006454764,
+      "author": "joshtriplett",
+      "created_at": "2022-01-06T10:29:59Z",
+      "updated_at": "2022-01-06T10:29:59Z",
+      "body": "Looks reasonable to me! `PackageFeaturesKey` looks like a nice cleanup.\n\n@rfcbot resolved address-review-comments"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 164200,
+  "title": "Guarantee that the global allocator never unwinds",
+  "kind": "pull_request",
+  "state": "open",
+  "author": "maxdexh",
+  "created_at": "2026-10-12T09:42:39Z",
+  "closed_at": null,
+  "labels": [
+    "A-allocators",
+    "S-waiting-on-fcp",
+    "T-libs",
+    "disposition-merge",
+    "final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 6864784953,
+      "author": "clarfonthey",
+      "created_at": "2026-11-13T20:59:36Z",
+      "updated_at": "2026-11-13T20:59:36Z",
+      "body": "Yeah, as mentioned earlier, I'm just going to go with \"if there's any doubt, just do FCP.\"\n\nThis might technically be made elsewhere but I think it's simple enough people won't have any issues.\n\n@rfcbot merge libs"
+    },
+    {
+      "id": 6864785971,
+      "author": "rust-rfcbot",
+      "created_at": "2026-11-13T20:59:39Z",
+      "updated_at": "2026-12-08T17:45:36Z",
+      "body": "@clarfonthey has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @ChrisDenton\n* [x] @Mark-Simulacrum\n* [ ] @cuviper\n* [x] @dtolnay\n* [x] @joshtriplett\n* [x] @nia-e\n* [ ] @the8472\n* [x] @thomcc\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/libs-ping: FCP proposed for libs, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 7525845947,
+      "author": "rust-rfcbot",
+      "created_at": "2026-12-08T17:50:08Z",
+      "updated_at": "2026-12-08T17:50:08Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/164200#issuecomment-6864785971). :bell:"
+    }
+  ]
+}

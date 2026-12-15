@@ -1,0 +1,60 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 7132,
+  "title": "Add kind/platform info to `cargo metadata`",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "ehuss",
+  "created_at": "2019-07-14T21:05:14Z",
+  "closed_at": "2019-11-14T15:30:33Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-cargo",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 515068635,
+      "author": "alexcrichton",
+      "created_at": "2019-07-25T14:33:36Z",
+      "updated_at": "2019-07-25T14:33:36Z",
+      "body": "Ok I think this has sat long enough, let's see support from the team about adding these fields!\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 515072871,
+      "author": "rfcbot",
+      "created_at": "2019-07-25T14:43:38Z",
+      "updated_at": "2019-11-13T23:41:44Z",
+      "body": "Team member @alexcrichton has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Eh2406\n* [x] @alexcrichton\n* [x] @ehuss\n* [ ] @joshtriplett\n* [x] @nrc\n* [ ] @withoutboats\n\nConcerns:\n\n* ~~Document handling of features (and decide if we should emit a `features` field)~~ resolved by https://github.com/rust-lang/cargo/pull/7132#issuecomment-553645271\n* ~~`target` should be `cfg` or similar~~ resolved by https://github.com/rust-lang/cargo/pull/7132#issuecomment-530548793\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 521401828,
+      "author": "joshtriplett",
+      "created_at": "2019-08-14T20:16:36Z",
+      "updated_at": "2019-08-14T20:16:36Z",
+      "body": "Based on discussion in the cargo meeting:\n\n@rfcbot concern `target` should be `cfg` or similar\n\n@rfcbot concern Document handling of features (and decide if we should emit a `features` field)"
+    },
+    {
+      "id": 530548793,
+      "author": "joshtriplett",
+      "created_at": "2019-09-11T20:19:45Z",
+      "updated_at": "2019-09-11T20:19:45Z",
+      "body": "@rfcbot resolve `target` should be `cfg` or similar\n\nWithdrawn, I didn't know `target` was already used elsewhere in the same structure for the same purpose, and I agree that we want consistency."
+    },
+    {
+      "id": 553645271,
+      "author": "joshtriplett",
+      "created_at": "2019-11-13T23:05:20Z",
+      "updated_at": "2019-11-13T23:05:20Z",
+      "body": "@ehuss Thank you for the explanation. Given how Cargo handles features internally...\n\n@rfcbot resolve Document handling of features (and decide if we should emit a `features` field)"
+    },
+    {
+      "id": 553656358,
+      "author": "rfcbot",
+      "created_at": "2019-11-13T23:41:46Z",
+      "updated_at": "2019-11-13T23:41:46Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/cargo/pull/7132#issuecomment-515072871). :bell:"
+    }
+  ]
+}

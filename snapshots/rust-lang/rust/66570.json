@@ -1,0 +1,47 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 66570,
+  "title": "stabilize Result::map_or",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "tesuji",
+  "created_at": "2019-11-20T09:43:43Z",
+  "closed_at": "2019-12-16T15:31:44Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 559251314,
+      "author": "dtolnay",
+      "created_at": "2019-11-27T21:08:07Z",
+      "updated_at": "2019-11-27T21:08:07Z",
+      "body": "Thanks @lzutao!\n\nThis is a brand new API (#66292) but it is a sensible complement to Result::map_or_else which we have decided already to stabilize in 1.41.0 (#66322) and matches [Option::map_or](https://doc.rust-lang.org/std/option/enum.Option.html#method.map_or) which has existed since 1.0.0.\n\n```rust\nimpl<T, E> Result<T, E> {\n    pub fn map_or<U, F: FnOnce(T) -> U>(self, default: U, f: F) -> U {\n        match self {\n            Ok(t) => f(t),\n            Err(_) => default,\n        }\n    }\n}\n```\n@rfcbot fcp merge"
+    },
+    {
+      "id": 559251318,
+      "author": "rfcbot",
+      "created_at": "2019-11-27T21:08:08Z",
+      "updated_at": "2019-12-05T10:48:05Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @Kimundi\n* [x] @KodrAus\n* [x] @SimonSapin\n* [x] @alexcrichton\n* [x] @dtolnay\n* [x] @sfackler\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 562076630,
+      "author": "rfcbot",
+      "created_at": "2019-12-05T10:49:11Z",
+      "updated_at": "2019-12-05T10:49:11Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/66570#issuecomment-559251318). :bell:"
+    },
+    {
+      "id": 565799223,
+      "author": "rfcbot",
+      "created_at": "2019-12-15T11:07:37Z",
+      "updated_at": "2019-12-15T11:07:37Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/66570#issuecomment-559251318), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 68716,
+  "title": "Stabilize `Span::mixed_site`",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "petrochenkov",
+  "created_at": "2020-01-31T22:31:02Z",
+  "closed_at": "2020-04-27T05:48:07Z",
+  "labels": [
+    "A-macros",
+    "S-waiting-on-bors",
+    "T-lang",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 599283266,
+      "author": "dtolnay",
+      "created_at": "2020-03-15T23:52:44Z",
+      "updated_at": "2020-03-15T23:52:44Z",
+      "body": "@rust-lang/libs @rust-lang/lang: This PR stabilizes `proc_macro::Span::mixed_site`.\n\n```rust\nimpl Span {\n    pub fn mixed_site() -> Self;\n}\n```\n\nA procedural macro that emits mixed site spans behaves equivalently to a macro_rules macro producing the same tokens. In particular, using a mixed site span for the span of a **local variable** or **'label** restricts that name to the hygiene context of the expanded code, which implies both of the following:\n\n- code outside what is produced by the current macro expansion can't refer to it;\n- it can't refer to something defined outside the current macro expansion.\n\nFor all things other than local variables and 'labels, a mixed site span is indistinguishable from a call site span.\n\nThis feature is a prerequisite for stabilizing bang proc macros in expression, pattern and statement positions; without it, proc macros in those positions would be as bad as what you would have if macro_rules didn't have hygiene for variable names.\n\nYou can find @petrochenkov's more detailed stabilization report in https://github.com/rust-lang/rust/pull/68716#issuecomment-581076337.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 599283267,
+      "author": "rfcbot",
+      "created_at": "2020-03-15T23:52:45Z",
+      "updated_at": "2020-04-16T00:33:56Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @Centril\n* [x] @KodrAus\n* [x] @SimonSapin\n* [x] @cramertj\n* [x] @dtolnay\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n* [x] @sfackler\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 611186771,
+      "author": "nikomatsakis",
+      "created_at": "2020-04-08T20:48:46Z",
+      "updated_at": "2020-04-08T20:48:46Z",
+      "body": "@rfcbot reviewed\n\nI'm going to check my box here. I agree that exposing \"macro-rules hygiene\" seems like a pretty logical thing to do, and it's certainly a useful thing to have in the toolbox (although \"true hygiene\", that handles item references, would obviously be even better). \n\nI'm not sure I understand the discussion about making mixed-site a \"default\" -- it doesn't seem to me to be \"obviously right\" behavior. In particular, I at least frequently hit toe stubs around its non-hygienic aspects, since it forces one to write absolute paths to name items (and of course those aren't robust against crate renamings and the like). Am I missing something here?\n\nObviously my biggest concern here is us continuing to inch down the path of adopting a hygiene model where we have relatively limited understanding of what's happening and hence a fairly high bus factor. \n\nOn the other hand, I understand that this is just exposing what macro-rules macros already do, so in some sense there is 'nothing new' happening here (as @petrochenkov points out, this is the 'most stable' form of hygiene). It seems like no matter **what** we do, we obviously want some way for procedural macros to \"behave just like macro-rules\", if for no other reason than wanting some kind of compatible pathway for people to move from macro-rules to procedural macros.\n\nFurthermore, I think that having some stable alternative to `proc-macro-hack` seems like a relatively high priority, and I understand this to be a blocker for that path (since we would need some kind of workable hygiene). I frequently encounter requests for that -- it came up, for example, in several of the async interviews. \n\nThat said, I would appreciate some discussion of the **downsides** of adding this mechanism. The main one that I can think of would be \"people will use it\" -- i.e., we know that `mixed-site` is not \"true hygiene\", but since it's the closet thing available, people will start using it. Does that sound right?\n\n"
+    },
+    {
+      "id": 611378521,
+      "author": "scottmcm",
+      "created_at": "2020-04-09T07:34:13Z",
+      "updated_at": "2020-04-09T07:34:13Z",
+      "body": "I don't want to block, so consider this me abstaining.  I'd definitely like to have a writeup for hygiene as mentioned in https://github.com/rust-lang/rust/pull/68716#issuecomment-611187674\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 611615651,
+      "author": "rfcbot",
+      "created_at": "2020-04-09T16:14:44Z",
+      "updated_at": "2020-04-09T16:14:44Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/68716#issuecomment-599283267). :bell:"
+    },
+    {
+      "id": 616173262,
+      "author": "rfcbot",
+      "created_at": "2020-04-19T16:15:52Z",
+      "updated_at": "2020-04-19T16:15:52Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/68716#issuecomment-599283267), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

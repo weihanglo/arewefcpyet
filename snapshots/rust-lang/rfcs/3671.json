@@ -1,0 +1,55 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 3671,
+  "title": "Promote aarch64-apple-darwin to Tier 1",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "shepmaster",
+  "created_at": "2024-07-09T16:02:22Z",
+  "closed_at": "2024-08-03T02:51:20Z",
+  "labels": [
+    "T-compiler",
+    "T-infra",
+    "T-release",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 2221478506,
+      "author": "compiler-errors",
+      "created_at": "2024-07-10T21:10:03Z",
+      "updated_at": "2024-07-10T21:10:03Z",
+      "body": "I don't see any reason to not kick off this FCP immediately, given the number of people on the FCP.\n\nRegarding the specific team set, this is the same set of teams used for the [FCP for aarch64-unknown-linux-gnu](https://github.com/rust-lang/rfcs/pull/2959#issuecomment-696632770).\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 2221478710,
+      "author": "rfcbot",
+      "created_at": "2024-07-10T21:10:09Z",
+      "updated_at": "2024-07-19T02:45:18Z",
+      "body": "Team member @compiler-errors has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Aaron1011\n* [x] @BoxyUwU\n* [x] @Dylan-DPC\n* [x] @Kobzol\n* [x] @Mark-Simulacrum\n* [x] @cjgillot\n* [x] @compiler-errors\n* [x] @cuviper\n* [x] @davidtwco\n* [x] @eddyb\n* [x] @estebank\n* [x] @jackh726\n* [x] @jdno\n* [x] @kennytm\n* [x] @lcnr\n* [x] @matthewjasper\n* [x] @michaelwoerister\n* [x] @nagisa\n* [x] @oli-obk\n* [x] @petrochenkov\n* [x] @pietroalbini\n* [ ] @pnkfelix\n* [x] @shepmaster\n* [x] @tmandry\n* [x] @wesleywiser\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2221699918,
+      "author": "tmandry",
+      "created_at": "2024-07-10T23:28:29Z",
+      "updated_at": "2024-07-10T23:28:29Z",
+      "body": "> Tier 1 status requires increased continuous integration resource usage which means increased cost to the project. However, the aarch64-apple-darwin target has been treated as Tier 1 since https://github.com/rust-lang/rust/pull/120509 without causing financial concern.\n\nServer availability and cost are my only reservation. Five months is long enough to have data, but we should make sure we are sustainable in the long run, even if our current sponsorships don't continue.\n\nI expect the infra team will be able to weigh in on this after consulting with the foundation, so I'll check my box for now and trust that the due diligence will happen.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 2237617113,
+      "author": "rfcbot",
+      "created_at": "2024-07-18T21:07:47Z",
+      "updated_at": "2024-07-18T21:07:47Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3671#issuecomment--2073488586). :bell:"
+    },
+    {
+      "id": 2254650395,
+      "author": "rfcbot",
+      "created_at": "2024-07-28T21:13:45Z",
+      "updated_at": "2024-07-28T21:13:45Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3671#issuecomment--2073488586), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

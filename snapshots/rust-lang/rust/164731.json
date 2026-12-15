@@ -1,0 +1,79 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 164731,
+  "title": "core: Stabilize `abort_immediate` as `crash`",
+  "kind": "pull_request",
+  "state": "open",
+  "author": "tgross35",
+  "created_at": "2026-10-22T07:45:22Z",
+  "closed_at": null,
+  "labels": [
+    "A-process",
+    "A-run-make",
+    "I-lang-radar",
+    "S-blocked",
+    "T-lang",
+    "T-libs",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 6336275907,
+      "author": "tgross35",
+      "created_at": "2026-10-22T08:26:04Z",
+      "updated_at": "2026-10-22T08:26:04Z",
+      "body": "For libs there are a couple questions, mostly name. Personally I'm most okay with `crash` or `abort_ungraceful`/`abort_ungracefully`. I could live with `abort_immediate`/`abort_immediately` but understand the hesitation, since `abort` itself is reasonably \"immediate\".\n\nI am going to propose FCP here but expect there will be naming discussion at the meeting. So I suppose only check your box if you're okay with any name, otherwise hold off until Tuesday.\n\nFor lang, this is a new const intrinsic that does something slightly novel. It's right on the line of what's been delegated so I think having your FCP doesn't hurt, but it is effectively a less nice `panic!()`.\n\n@rfcbot merge libs,lang\n@rustbot label +I-libs-nominated,+I-lang-nominated\nCc feature author @CAD97"
+    },
+    {
+      "id": 6336277101,
+      "author": "rust-rfcbot",
+      "created_at": "2026-10-22T08:26:08Z",
+      "updated_at": "2026-10-28T16:06:52Z",
+      "body": "@tgross35 has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @ChrisDenton\n* [x] @Mark-Simulacrum\n* [x] @cuviper\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [x] @nia-e\n* [x] @nikomatsakis\n* [x] @scottmcm\n* [ ] @the8472\n* [x] @thomcc\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\ncc @rust-lang/libs-ping: FCP proposed for libs, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 6353120169,
+      "author": "traviscross",
+      "created_at": "2026-10-22T22:55:20Z",
+      "updated_at": "2026-10-22T22:55:20Z",
+      "body": "Thanks for thinking of lang.  Agreed this is nominally a new intrinsic.  From a lang side:\n\n@rfcbot reviewed\n\nAs input to the libs decision on the name, I think that `crash` is a great name for this.  Short, evocative, *visceral*.  It's not *fussy*, like `abort_something_something`.  Everything a good name should be.  +1 to @tgross35's choice on this.\n"
+    },
+    {
+      "id": 6353747029,
+      "author": "scottmcm",
+      "created_at": "2026-10-22T23:39:38Z",
+      "updated_at": "2026-10-22T23:39:38Z",
+      "body": "Lang hat: zero concerns here.  The extremely similar `let _g = OnDrop::new(|| panic!()); panic!()` is already on the \"obviously should be const\" list for me, so giving a more direct way to do something fatal isn't a concern.  Or I guess `const extern \"C\" fn foo() { panic!() }` already compiles and calling it aborts because the panic isn't allowed to unwind across the function boundary.\n\n@rfcbot reviewed \n\n---\n\nPersonally: I like `crash`, actually.  Gives a nice distinction from `exit` in why you might want to use one or the other if both are available to you, in a way that \"abort immediately\" doesn't do as well to me.\n"
+    },
+    {
+      "id": 6453490286,
+      "author": "tmandry",
+      "created_at": "2026-10-27T21:03:07Z",
+      "updated_at": "2026-10-27T21:03:07Z",
+      "body": "No concerns from me on the name or the new intrinsic.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 6472888958,
+      "author": "nikomatsakis",
+      "created_at": "2026-10-28T15:16:53Z",
+      "updated_at": "2026-10-28T15:16:53Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 6474119361,
+      "author": "rust-rfcbot",
+      "created_at": "2026-10-28T16:07:11Z",
+      "updated_at": "2026-10-28T16:07:11Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/164731#issuecomment-6336277101). :bell:"
+    },
+    {
+      "id": 6709559653,
+      "author": "rust-rfcbot",
+      "created_at": "2026-11-07T16:08:09Z",
+      "updated_at": "2026-11-07T16:08:09Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/164731#issuecomment-6336277101), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

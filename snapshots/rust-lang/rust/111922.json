@@ -1,0 +1,50 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 111922,
+  "title": "feat: implement `DoubleEndedSearcher` for `CharArray[Ref]Searcher`",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "vaporoxx",
+  "created_at": "2023-05-24T20:35:53Z",
+  "closed_at": "2023-11-17T20:56:21Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "S-waiting-on-fcp",
+    "T-libs-api",
+    "beta-accepted",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "needs-fcp"
+  ],
+  "comments": [
+    {
+      "id": 1722359996,
+      "author": "dtolnay",
+      "created_at": "2023-09-17T01:17:09Z",
+      "updated_at": "2023-09-17T01:17:09Z",
+      "body": "@rust-lang/libs-api:\n@rfcbot fcp merge\n\nThis PR makes iterators from `split_inclusive([char; N])` and `split_inclusive(&[char; N])` usable as a DoubleEndedIterator. The searcher when a slice is used as the pattern, `split_inclusive(&[char])`, already has the impl for this. All 3 of these iterators perform the same behavior so it makes no sense to have DoubleEndedIterator for some but not all.\n\n```rust\nfn main() {\n    let mut iter = \"x86_64-unknown-none\".split_inclusive(['-', '_']);\n    let _ = iter.next_back();\n}\n```\n\nBe aware that the above code already compiles without this PR, but that is a **bug**. #100806"
+    },
+    {
+      "id": 1722359999,
+      "author": "rfcbot",
+      "created_at": "2023-09-17T01:17:11Z",
+      "updated_at": "2023-11-07T15:28:06Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [x] @m-ou-se\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1798874061,
+      "author": "rfcbot",
+      "created_at": "2023-11-07T15:28:49Z",
+      "updated_at": "2023-11-07T15:28:49Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/111922#issuecomment-1722359999). :bell:"
+    },
+    {
+      "id": 1816636813,
+      "author": "rfcbot",
+      "created_at": "2023-11-17T15:30:02Z",
+      "updated_at": "2023-11-17T15:30:02Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/111922#issuecomment-1722359999), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

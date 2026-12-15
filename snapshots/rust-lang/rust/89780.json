@@ -1,0 +1,53 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 89780,
+  "title": "Tracking Issue for poll.ready()?",
+  "kind": "issue",
+  "state": "closed",
+  "author": "dtolnay",
+  "created_at": "2021-10-11T19:15:35Z",
+  "closed_at": "2024-04-07T05:59:08Z",
+  "labels": [
+    "A-async-await",
+    "AsyncAwait-Triaged",
+    "C-tracking-issue",
+    "T-libs-api"
+  ],
+  "comments": [
+    {
+      "id": 1057495148,
+      "author": "joshtriplett",
+      "created_at": "2022-03-02T23:31:10Z",
+      "updated_at": "2022-03-02T23:31:10Z",
+      "body": "@rfcbot merge"
+    },
+    {
+      "id": 1057495167,
+      "author": "rfcbot",
+      "created_at": "2022-03-02T23:31:12Z",
+      "updated_at": "2022-03-22T19:49:49Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Amanieu\n* [ ] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [ ] @m-ou-se\n* [ ] @yaahc\n\nConcerns:\n\n* try impl contradicts existing try impls (https://github.com/rust-lang/rust/issues/89780#issuecomment-1075570747)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1075570747,
+      "author": "yaahc",
+      "created_at": "2022-03-22T19:49:46Z",
+      "updated_at": "2022-03-22T19:52:49Z",
+      "body": "@rfcbot concern try impl contradicts existing try impls\n\nI'm really worried that introducing a Try impl on `Ready` and adding this API around `?` will significantly increase the risk of accidentally introducing logic errors. The existing try impls, undesirable as they are, propagate out a `Poll::Ready`. This new impl will instead propagate out a `Poll::Pending`. Now, using the specific example @cramertj and @ibraheemdev linked, we have two equivalent snippets:\n\n```rust\nfn some_stream_impl() -> Poll<Option<Result<(), ()>>> {\n    some_check()?.ready()?;\n    Poll::Ready(Some(Ok(())))\n}\n\n// and \n\nfn some_stream_impl() -> Poll<Option<Result<(), ()>>> {\n    some_check().ready()??;\n    Poll::Ready(Some(Ok(())))\n}\n```\n\nThe first example attempts to more clearly communicate what is being propagated, but there's an assumption that `some_check()` will return a `Result`, or a `Poll<Result<..>>` or a `Poll<Option<Result<..>>` or something for which the `FromResidual` impl on `Poll<...>` ends up being set to `Ready(Err)` of some shape. These question marks have almost exactly contradictory meanings, one is saying we're ready, the other is saying we're not. In the second examples the question marks are right next to each other, which I think only increases how confusing this will be to read, and the compiler does absolutely nothing to push you towards the former example, this would be handled purely by convention as people become more aware of this footgun. I think this will significantly increase how confusing the intersection between futures and error handling is, and I don't think we should add this unless we can find some way to disallow the currently stable `?` behavior on `Poll<Result<...>>` and friends.\n\ncc @scottmcm "
+    },
+    {
+      "id": 1176578015,
+      "author": "joshtriplett",
+      "created_at": "2022-07-06T19:10:36Z",
+      "updated_at": "2022-07-06T19:10:36Z",
+      "body": "Canceling the FCP on this in favor of `ready!()`, which seems to have consensus. We're not ruling out the possibility of something like this in the future, but it clearly needs more exploration, and shouldn't sit in FCP while that exploration takes place.\n\n@rfcbot cancel"
+    },
+    {
+      "id": 1176578051,
+      "author": "rfcbot",
+      "created_at": "2022-07-06T19:10:39Z",
+      "updated_at": "2022-07-06T19:10:39Z",
+      "body": "@joshtriplett proposal cancelled."
+    }
+  ]
+}

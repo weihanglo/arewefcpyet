@@ -1,0 +1,65 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 156749,
+  "title": "remove `box_patterns`",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "cyrgani",
+  "created_at": "2026-05-19T12:04:35Z",
+  "closed_at": "2026-08-25T11:58:41Z",
+  "labels": [
+    "I-lang-radar",
+    "S-waiting-on-bors",
+    "T-clippy",
+    "T-compiler",
+    "T-lang",
+    "T-rustfmt",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 4556104699,
+      "author": "tmandry",
+      "created_at": "2026-05-27T15:39:47Z",
+      "updated_at": "2026-05-27T15:41:37Z",
+      "body": "I don't expect the crater breakage to be significant; if it is, we should discuss again.\n\n@rfcbot merge lang"
+    },
+    {
+      "id": 4556105090,
+      "author": "rust-rfcbot",
+      "created_at": "2026-05-27T15:39:50Z",
+      "updated_at": "2026-06-20T02:14:40Z",
+      "body": "@tmandry has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [x] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nConcerns:\n\n* ~~crater~~ resolved by https://github.com/rust-lang/rust/pull/156749#issuecomment-4756030269\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 4559428417,
+      "author": "traviscross",
+      "created_at": "2026-05-27T23:10:24Z",
+      "updated_at": "2026-05-27T23:10:24Z",
+      "body": "Looks good to me pending crater results; thanks @cyrgani.\n\n@rfcbot reviewed\n@rfcbot concern crater"
+    },
+    {
+      "id": 4756030269,
+      "author": "traviscross",
+      "created_at": "2026-06-20T02:14:34Z",
+      "updated_at": "2026-06-20T02:14:34Z",
+      "body": "> As I understand it, the way we'd see breakage in stable rust is if a macro was relying on `box $pat` or `$patpath { box $ident }` being parsed as a pattern, since we weren't feature-gating `box_patterns` pre-expansion. As far as I could tell at least, nothing like that turned up in this crater report.\n\nBased on this understanding, we can proceed.\n\n@rfcbot resolve crater"
+    },
+    {
+      "id": 4756030529,
+      "author": "rust-rfcbot",
+      "created_at": "2026-06-20T02:14:42Z",
+      "updated_at": "2026-06-20T02:14:42Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/156749#issuecomment-4556105090). :bell:"
+    },
+    {
+      "id": 4839291840,
+      "author": "rust-rfcbot",
+      "created_at": "2026-06-30T02:19:37Z",
+      "updated_at": "2026-06-30T02:19:37Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/156749#issuecomment-4556105090), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 112594,
+  "title": "Return `Ok` on kill if process has already exited",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "ChrisDenton",
+  "created_at": "2023-06-13T20:24:02Z",
+  "closed_at": "2023-07-05T13:19:12Z",
+  "labels": [
+    "A-process",
+    "S-waiting-on-bors",
+    "S-waiting-on-fcp",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors"
+  ],
+  "comments": [
+    {
+      "id": 1589976973,
+      "author": "Amanieu",
+      "created_at": "2023-06-13T20:28:13Z",
+      "updated_at": "2023-06-13T20:28:13Z",
+      "body": "@rfcbot fcp merge"
+    },
+    {
+      "id": 1589977031,
+      "author": "rfcbot",
+      "created_at": "2023-06-13T20:28:15Z",
+      "updated_at": "2023-06-20T13:53:44Z",
+      "body": "Team member @Amanieu has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [ ] @m-ou-se\n\nConcerns:\n\n* ~~breaking-change~~ resolved by https://github.com/rust-lang/rust/pull/112594#issuecomment-1598837353\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1590025988,
+      "author": "rfcbot",
+      "created_at": "2023-06-13T21:05:05Z",
+      "updated_at": "2023-06-13T21:05:05Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/112594#issuecomment-1589977031). :bell:"
+    },
+    {
+      "id": 1590026755,
+      "author": "BurntSushi",
+      "created_at": "2023-06-13T21:05:44Z",
+      "updated_at": "2023-06-13T21:05:44Z",
+      "body": "@rfcbot concern breaking-change\n\nI am somewhat concerned by the breaking change here. The routine here explicitly documented that an `InvalidInput` error would be returned if `kill` was called on a process that had already terminated. I do agree that an `Ok(())` here probably makes more sense, and this seems like a sensible resolution to the linked bug report. But it is also a breaking change.\n\nDo we have any user stories of folks that might be relying on the previous behavior that would be impacted by this change? My *sense* is that this is probably fine, but I think we should try to think about potential breakage here before making the change. A crater run might be helpful here too, although I'd be surprised if it provoked the necessary conditions to detect a breaking change here."
+    },
+    {
+      "id": 1598837353,
+      "author": "BurntSushi",
+      "created_at": "2023-06-20T13:53:40Z",
+      "updated_at": "2023-06-20T13:53:40Z",
+      "body": "@m-ou-se ah I get it now! Thanks for explaining a bit more. That makes sense.\n\n@rfcbot resolve breaking-change"
+    },
+    {
+      "id": 1598837532,
+      "author": "rfcbot",
+      "created_at": "2023-06-20T13:53:46Z",
+      "updated_at": "2023-06-20T13:53:46Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/112594#issuecomment-1589977031). :bell:"
+    },
+    {
+      "id": 1614690310,
+      "author": "rfcbot",
+      "created_at": "2023-06-30T13:55:07Z",
+      "updated_at": "2023-06-30T13:55:07Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/112594#issuecomment-1589977031), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

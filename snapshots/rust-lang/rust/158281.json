@@ -1,0 +1,45 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 158281,
+  "title": "Mark more locals as moved to avoid building drops for them.",
+  "kind": "pull_request",
+  "state": "open",
+  "author": "cjgillot",
+  "created_at": "2026-06-23T02:51:13Z",
+  "closed_at": null,
+  "labels": [
+    "I-lang-nominated",
+    "I-lang-radar",
+    "P-lang-drag-1",
+    "S-waiting-on-review",
+    "T-compiler",
+    "T-lang",
+    "T-types",
+    "disposition-merge",
+    "perf-regression",
+    "proposed-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 6985891765,
+      "author": "traviscross",
+      "created_at": "2026-11-18T17:13:49Z",
+      "updated_at": "2026-11-18T17:13:49Z",
+      "body": "Thanks.  Based on the understanding in https://github.com/rust-lang/rust/pull/158281#issuecomment-6983795604, let's propose to do this:\n\n@rfcbot fcp merge lang,types\n\nAnd based on @Nadrieril's question in https://github.com/rust-lang/rust/pull/158281#issuecomment-6984377770 about how clear the new rules are and my question in https://github.com/rust-lang/rust/pull/158281#issuecomment-6983795604 about what is still rejected, let's:\n\n@rfcbot concern what-are-the-new-rules-exactly\n"
+    },
+    {
+      "id": 6985894205,
+      "author": "rust-rfcbot",
+      "created_at": "2026-11-18T17:13:54Z",
+      "updated_at": "2026-12-09T16:47:14Z",
+      "body": "@traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @BoxyUwU\n* [ ] @jackh726\n* [x] @joshtriplett\n* [ ] @lcnr\n* [ ] @nikomatsakis\n* [ ] @oli-obk\n* [ ] @scottmcm\n* [ ] @spastorino\n* [x] @tmandry\n* [x] @traviscross\n\nConcerns:\n\n* what-are-the-new-rules-exactly (https://github.com/rust-lang/rust/pull/158281#issuecomment-6985891765)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 6987573620,
+      "author": "tmandry",
+      "created_at": "2026-11-18T18:21:28Z",
+      "updated_at": "2026-11-18T18:21:28Z",
+      "body": "This makes borrow check match the written language in the intuitive way we would expect. Thanks @traviscross for the summary in https://github.com/rust-lang/rust/pull/158281#issuecomment-6983795604 and @cjgillot for the fix.\n\n@rfcbot reviewed"
+    }
+  ]
+}

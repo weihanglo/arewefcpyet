@@ -1,0 +1,67 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 123617,
+  "title": "sanitizers: Stabilize AddressSanitizer and LeakSanitizer",
+  "kind": "pull_request",
+  "state": "open",
+  "author": "rcvalle",
+  "created_at": "2024-04-08T03:25:39Z",
+  "closed_at": null,
+  "labels": [
+    "A-LLVM",
+    "A-compiletest",
+    "A-meta",
+    "A-run-make",
+    "A-rust-for-linux",
+    "A-testsuite",
+    "I-lang-radar",
+    "PG-exploit-mitigations",
+    "S-waiting-on-author",
+    "S-waiting-on-concerns",
+    "T-bootstrap",
+    "T-compiler",
+    "T-infra",
+    "T-lang",
+    "T-rustdoc-frontend",
+    "disposition-merge",
+    "needs-fcp",
+    "proposed-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 2135121269,
+      "author": "davidtwco",
+      "created_at": "2024-05-28T12:40:41Z",
+      "updated_at": "2024-05-28T12:40:41Z",
+      "body": "@rfcbot fcp merge"
+    },
+    {
+      "id": 2135121317,
+      "author": "rfcbot",
+      "created_at": "2024-05-28T12:40:43Z",
+      "updated_at": "2026-06-07T15:04:46Z",
+      "body": "@davidtwco has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Aaron1011\n* [x] @cjgillot\n* [x] @compiler-errors\n* [x] @davidtwco\n* [x] @eddyb\n* [x] @estebank\n* [x] @jackh726\n* [x] @lcnr\n* [x] @matthewjasper\n* [x] @michaelwoerister\n* [x] @nagisa\n* [x] @oli-obk\n* [x] @petrochenkov\n* [x] @pnkfelix\n* [x] @wesleywiser\n\nConcerns:\n\n* stabilization-scope (https://github.com/rust-lang/rust/pull/123617#issuecomment-2192330122)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2192330122,
+      "author": "wesleywiser",
+      "created_at": "2024-06-26T18:08:07Z",
+      "updated_at": "2024-06-26T19:16:36Z",
+      "body": "> Doesn't the sanitizers require rebuilding the Rust Standard Library (i.e., Cargo build-std feature)?\nWe will prioritize stabilizing sanitizers that provide incremental value without requiring rebuilding the Rust Standard Library (i.e., Cargo build-std feature).\n\nI'm a bit confused. #78533 suggests that AddressSanitizer, MemorySanitizer and ThreadSanitizer need the standard library to be built with support (this is backed up by some of the sanitizers' respective documentation: [Memory](https://github.com/google/sanitizers/wiki/MemorySanitizer#:~:text=It%20is%20critical%20that%20you%20should%20build%20all%20the%20code%20in%20your%20program%20(including%20libraries%20it%20uses%2C%20in%20particular%2C%20C%2B%2B%20standard%20library)%20with%20MSan) and [Thread](https://github.com/google/sanitizers/wiki/ThreadSanitizerCppManual#:~:text=If%20some%20code%20(e.g.%20dynamic%20libraries)%20is%20not%20compiled%20with%20the%20flag%2C%20it%20can%20lead%20to%20false%20positive%20race%20reports%2C%20false%20negative%20race%20reports%20and/or%20missed%20stack%20frames%20in%20reports%20depending%20on%20the%20nature%20of%20non%2Dinstrumented%20code.)). ThreadSanitizer's documentation in particular calls out the possibility of both false-positives and false-negatives when failing to fully instrument all libraries in a binary which seems really bad. (AddressSanitizer's documentation suggests that it may miss some issues in un-instrumented code but won't produce false-positives which feels acceptable to me for the standard library)\n\nI think it would be best to stabilize only AddressSanitizer and LeakSanitizer at this time (provided my understanding that they do not need a specially built standard library is correct). I don't think making the other sanitizers available but providing no way to correctly use the other sanitizers on a stable compiler is helpful to users. \n\nAdditionally, there are also a few open issues that seem like quality of implementation bugs in `rustc` itself, rather than more general sanitizer bugs:\n- https://github.com/rust-lang/rust/issues/121028\n- https://github.com/rust-lang/rust/issues/114127\n    - Probably just needs a decision about the correct solution for this issue and then documenting it (ie, we could decide to not to support this scenario for AddressSanitizer binaries at this time)\n- https://github.com/rust-lang/rust/issues/124390\n- https://github.com/rust-lang/rust/issues/99428\n- https://github.com/rust-lang/rust/issues/98454\n- https://github.com/rust-lang/rust/issues/81722\n\nI think we should at least triage and decide which should be fixed prior to stabilization and which are not as critical (or out of scope for a MVP Sanitizer feature). \n\nWith all of that being said, I'm still very much in favor of starting to stabilize sanitizers in general. Thank you @rcvalle, et al. for your efforts!\n\n@rfcbot concern stabilization-scope\n"
+    },
+    {
+      "id": 2566698001,
+      "author": "traviscross",
+      "created_at": "2024-12-31T20:27:22Z",
+      "updated_at": "2024-12-31T20:39:11Z",
+      "body": "@rfcbot fcp cancel // The bot will ignore me.\n@rustbot labels +I-lang-nominated +T-lang\n\n> * Stabilize the `no_sanitize` attribute.\n\nLang owns attributes, so this proposed FCP will need to include lang.\n\nI wouldn't yet repropose FCP, because I don't see immediately if or where we've ever discussed this matter, and we may want to consider other spellings.  E.g., @ehuss proposed `#[sanitize(off)]` to be consistent with what we intend to do with `#[coverage(off)]`.\n\nWhen we do repropose FCP, we can check the boxes checked here:\n\n- https://github.com/rust-lang/rust/pull/123617#issuecomment-2135121317\n\nAnd we'll also need to refile @wesleywiser's concern from here:\n\n- https://github.com/rust-lang/rust/pull/123617#issuecomment-2192330122\n"
+    },
+    {
+      "id": 2608312409,
+      "author": "rcvalle",
+      "created_at": "2025-01-22T21:31:58Z",
+      "updated_at": "2025-01-22T21:33:16Z",
+      "body": "> @rfcbot fcp cancel // The bot will ignore me. @rustbot labels +I-lang-nominated +T-lang\n> \n> > * Stabilize the `no_sanitize` attribute.\n> \n> Lang owns attributes, so this proposed FCP will need to include lang.\n> \n> I wouldn't yet repropose FCP, because I don't see immediately if or where we've ever discussed this matter, and we may want to consider other spellings. E.g., @ehuss proposed `#[sanitize(off)]` to be consistent with what we intend to do with `#[coverage(off)]`.\n> \n> When we do repropose FCP, we can check the boxes checked here:\n> \n>    * [sanitizers: Stabilize AddressSanitizer and LeakSanitizer for the Tier 1 targets #123617 (comment)](https://github.com/rust-lang/rust/pull/123617#issuecomment-2135121317)\n> \n> \n> And we'll also need to refile @wesleywiser's concern from here:\n> \n>    * [sanitizers: Stabilize AddressSanitizer and LeakSanitizer for the Tier 1 targets #123617 (comment)](https://github.com/rust-lang/rust/pull/123617#issuecomment-2192330122)\n\nThanks for pointing it out! I've created a [Zulip thread](https://rust-lang.zulipchat.com/#narrow/channel/343119-project-exploit-mitigations/topic/Stabilize.20the.20.60no_sanitize.60.20attribute) for us to discuss the next steps and stabilizing the `no_sanitize` attribute."
+    }
+  ]
+}

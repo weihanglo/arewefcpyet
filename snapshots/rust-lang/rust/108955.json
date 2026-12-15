@@ -1,0 +1,102 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 108955,
+  "title": "Add `internal_features` lint",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "Noratrieb",
+  "created_at": "2023-03-09T21:38:07Z",
+  "closed_at": "2023-08-04T00:45:29Z",
+  "labels": [
+    "A-query-system",
+    "A-testsuite",
+    "A-translation",
+    "S-waiting-on-bors",
+    "T-bootstrap",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "needs-fcp",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 1564739001,
+      "author": "scottmcm",
+      "created_at": "2023-05-26T18:02:26Z",
+      "updated_at": "2023-05-26T18:02:26Z",
+      "body": "I was pondering whether this is more lang or more compiler, but with a compiler MCP already complete,\n\n@rfcbot fcp merge\n\nI support giving stronger discouragement from using `S-tracking-perma-unstable` things.\n"
+    },
+    {
+      "id": 1564739018,
+      "author": "rfcbot",
+      "created_at": "2023-05-26T18:02:27Z",
+      "updated_at": "2023-06-22T16:25:27Z",
+      "body": "Team member @scottmcm has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @pnkfelix\n* [x] @scottmcm\n* [x] @tmandry\n\nConcerns:\n\n* ~~does-this-now-need-a-compiler-team-fcp-as-well~~ resolved by https://github.com/rust-lang/rust/pull/108955#issuecomment-1602970795\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1587021192,
+      "author": "nikomatsakis",
+      "created_at": "2023-06-12T10:10:51Z",
+      "updated_at": "2023-06-12T10:10:51Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 1592023698,
+      "author": "pnkfelix",
+      "created_at": "2023-06-14T21:38:27Z",
+      "updated_at": "2023-06-14T21:38:27Z",
+      "body": "@rfcbot concern does-this-now-need-a-compiler-team-fcp-as-well\n\nThe text of https://github.com/rust-lang/compiler-team/issues/596 that was seconded and had no objections from T-compiler was arguably about an experimental lint, not an insta-stable one. (Although one might argue that the comparison with `incomplete_features` means that we should always have expected this to be in stable, analogous to how that lint is also in stable, for reasons I do not claim to  understand fully.)\n\nAnyways, lets see if anyone at the thursday triage meeting wants to argue that this should go through T-compiler FCP as well."
+    },
+    {
+      "id": 1593980753,
+      "author": "tmandry",
+      "created_at": "2023-06-16T02:06:33Z",
+      "updated_at": "2023-06-16T02:06:33Z",
+      "body": "> Any use of this lint automatically implies they're using internal features, which means that regular stability guarantees are already out the window, no?\n\nVery pedantically, one could now write `#![allow(internal_features)]` and not use any unstable features, while also not writing `#![allow(unknown_lints)]`. So in that very odd edge case, removal would break working code.\n\nIn any case, I agree with this going forward.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 1602820393,
+      "author": "oli-obk",
+      "created_at": "2023-06-22T15:14:27Z",
+      "updated_at": "2023-06-22T15:15:47Z",
+      "body": "@rfcbot resolve does-this-now-need-a-compiler-team-fcp-as-well"
+    },
+    {
+      "id": 1602821469,
+      "author": "oli-obk",
+      "created_at": "2023-06-22T15:15:09Z",
+      "updated_at": "2023-06-22T15:15:42Z",
+      "body": "@rfcbot concern does-this-now-need-a-compiler-team-fcp-as-well"
+    },
+    {
+      "id": 1602970795,
+      "author": "pnkfelix",
+      "created_at": "2023-06-22T16:25:23Z",
+      "updated_at": "2023-06-22T16:25:23Z",
+      "body": "@rfcbot resolve does-this-now-need-a-compiler-team-fcp-as-well"
+    },
+    {
+      "id": 1602970898,
+      "author": "rfcbot",
+      "created_at": "2023-06-22T16:25:29Z",
+      "updated_at": "2023-06-22T16:25:29Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/108955#issuecomment-1564739018). :bell:"
+    },
+    {
+      "id": 1602984288,
+      "author": "pnkfelix",
+      "created_at": "2023-06-22T16:35:08Z",
+      "updated_at": "2023-06-22T16:35:08Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 1616722563,
+      "author": "rfcbot",
+      "created_at": "2023-07-02T16:31:53Z",
+      "updated_at": "2023-07-02T16:31:53Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/108955#issuecomment-1564739018), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

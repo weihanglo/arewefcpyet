@@ -1,0 +1,48 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 62756,
+  "title": "Stabilize duration_float",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "newpavlov",
+  "created_at": "2019-07-17T15:38:17Z",
+  "closed_at": "2019-08-10T05:01:46Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 516040996,
+      "author": "alexcrichton",
+      "created_at": "2019-07-29T15:29:57Z",
+      "updated_at": "2019-07-29T15:29:57Z",
+      "body": "I'm personally in favor of stabilizing these functions, so I'm going to propose such.\n\n@rfcbot fcp merge\n\nThe major new APIs here that I would proposed for stabilization are:\n\n```rust\nimpl Duration {\n    pub fn as_secs_f64(&self) -> f64;\n    pub fn as_secs_f32(&self) -> f32;\n    pub fn from_secs_f64(secs: f64) -> Duration; // panics on overflow\n    pub fn from_secs_f32(secs: f32) -> Duration; // panics on overflow\n}\n```\n\nthen using those new APIs implementations are provided for:\n\n```rust\nimpl Duration {\n    pub fn mul_f64(self, rhs: f64) -> Duration; // panics on overflow\n    pub fn mul_f32(self, rhs: f32) -> Duration; // panics on overflow\n    pub fn div_f64(self, rhs: f64) -> Duration;\n    pub fn div_f32(self, rhs: f32) -> Duration;\n}\n```\n\n... and finally there are these two methods which also use `as_secs_*` but I would personally propose they not be stabilized at this time since they seem a bit odd and not really buying much over just doing what the implementation already does (`self.as_secs_f32() / rhs.as_secs_f32()`)\n\n```rust\nimpl Duration {\n    pub fn div_duration_f64(self, rhs: Duration) -> f64;\n    pub fn div_duration_f32(self, rhs: Duration) -> f32;\n}\n```"
+    },
+    {
+      "id": 516043210,
+      "author": "rfcbot",
+      "created_at": "2019-07-29T15:35:31Z",
+      "updated_at": "2019-07-30T19:24:56Z",
+      "body": "Team member @alexcrichton has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @Kimundi\n* [x] @SimonSapin\n* [x] @alexcrichton\n* [x] @dtolnay\n* [x] @sfackler\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 516558992,
+      "author": "rfcbot",
+      "created_at": "2019-07-30T19:25:36Z",
+      "updated_at": "2019-07-30T19:25:36Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/62756#issuecomment-516043210). :bell:"
+    },
+    {
+      "id": 520036178,
+      "author": "rfcbot",
+      "created_at": "2019-08-09T19:26:05Z",
+      "updated_at": "2019-08-09T19:26:05Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/62756#issuecomment-516043210), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

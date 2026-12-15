@@ -1,0 +1,57 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 144386,
+  "title": "Extract TraitImplHeader in AST/HIR",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "camsteffen",
+  "created_at": "2025-07-24T02:58:40Z",
+  "closed_at": "2025-08-12T16:08:07Z",
+  "labels": [
+    "A-attributes",
+    "I-lang-radar",
+    "S-waiting-on-bors",
+    "T-clippy",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "needs-fcp"
+  ],
+  "comments": [
+    {
+      "id": 3134928870,
+      "author": "traviscross",
+      "created_at": "2025-07-30T05:46:06Z",
+      "updated_at": "2025-07-30T05:46:46Z",
+      "body": "Interestingly, if we decide to accept this PR, the Reference is already correct ([here](https://doc.rust-lang.org/nightly/reference/items/implementations.html)) (it does mean to specify what's accepted pre-expansion).\n\nBased on that and on my general inclination to match parsing to our semantics where reasonable, I proposed to do this.\n\n@rfcbot fcp merge\n\nThat said, though I appreciate the optimism, this is not the kind of thing that's an easy decision for us.\n\n@rustbot labels -I-lang-easy-decision"
+    },
+    {
+      "id": 3134928939,
+      "author": "rfcbot",
+      "created_at": "2025-07-30T05:46:08Z",
+      "updated_at": "2025-07-30T15:30:39Z",
+      "body": "Team member @traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [ ] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3136846142,
+      "author": "tmandry",
+      "created_at": "2025-07-30T15:30:33Z",
+      "updated_at": "2025-07-30T15:30:33Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 3136846615,
+      "author": "rfcbot",
+      "created_at": "2025-07-30T15:30:41Z",
+      "updated_at": "2025-07-30T15:30:41Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/144386#issuecomment-3134928939). :bell:"
+    },
+    {
+      "id": 3171838183,
+      "author": "rfcbot",
+      "created_at": "2025-08-09T15:37:48Z",
+      "updated_at": "2025-08-09T15:37:48Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/144386#issuecomment-3134928939), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

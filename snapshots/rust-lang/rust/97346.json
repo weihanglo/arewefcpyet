@@ -1,0 +1,53 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 97346,
+  "title": "Remove a back-compat hack on lazy TAIT",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "JohnTitor",
+  "created_at": "2022-05-24T09:00:18Z",
+  "closed_at": "2022-06-28T16:10:37Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-types",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1157848160,
+      "author": "oli-obk",
+      "created_at": "2022-06-16T16:04:41Z",
+      "updated_at": "2022-06-16T16:06:31Z",
+      "body": "@rfcbot merge\n\nThis change removes an accidental feature that allowed return position impl trait in associates type position, without fulfilling all the trait bounds of that associated type, as long as the hidden type satisfies said bounds. There is one known regression in a crate on github. The workaround is trivial (just add the bounds). The PR diff shows the regression test made for that one regression."
+    },
+    {
+      "id": 1157848180,
+      "author": "rfcbot",
+      "created_at": "2022-06-16T16:04:42Z",
+      "updated_at": "2022-06-20T11:12:26Z",
+      "body": "Team member @oli-obk has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @compiler-errors\n* [x] @jackh726\n* [x] @lcnr\n* [ ] @nikomatsakis\n* [x] @oli-obk\n* [x] @spastorino\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1157883342,
+      "author": "jackh726",
+      "created_at": "2022-06-16T16:32:57Z",
+      "updated_at": "2022-06-16T16:32:57Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 1157883399,
+      "author": "rfcbot",
+      "created_at": "2022-06-16T16:33:01Z",
+      "updated_at": "2022-06-16T16:33:01Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/97346#issuecomment-1157848180). :bell:"
+    },
+    {
+      "id": 1166581734,
+      "author": "rfcbot",
+      "created_at": "2022-06-26T16:34:56Z",
+      "updated_at": "2022-06-26T16:34:56Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/97346#issuecomment-1157848180), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

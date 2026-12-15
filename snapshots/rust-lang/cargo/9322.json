@@ -1,0 +1,67 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 9322,
+  "title": "Configure hosts separately from targets when --target is specified.",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "jameshilliard",
+  "created_at": "2021-04-02T04:37:34Z",
+  "closed_at": "2021-06-01T20:31:50Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-cargo",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 823853114,
+      "author": "joshtriplett",
+      "created_at": "2021-04-21T07:45:35Z",
+      "updated_at": "2021-04-21T07:45:35Z",
+      "body": "Looks good to me!\n\n@rfcbot merge"
+    },
+    {
+      "id": 823853124,
+      "author": "rfcbot",
+      "created_at": "2021-04-21T07:45:36Z",
+      "updated_at": "2021-04-21T07:45:38Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Eh2406\n* [ ] @alexcrichton\n* [ ] @ehuss\n* [x] @joshtriplett\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 825306329,
+      "author": "joshtriplett",
+      "created_at": "2021-04-23T00:49:07Z",
+      "updated_at": "2021-04-23T00:50:51Z",
+      "body": "@jameshilliard and I discussed this extensively on Zulip. Here's a summary of that discussion:\n\n- We agreed that there needs to be an opt-in for the new behavior where host compilations don't look at the target table. (The current PR doesn't have an opt-in.)\n- I proposed that the opt-in be a top-level `target-applies-to-host = false` option. That has the advantage of not being target-specific, so you only have to specify it *once*, not once per target section. You'll also be able to specify it with `CARGO_TARGET_APPLIES_TO_HOST=false` as an environment variable.\n- `target-applies-to-host` will default to `true` for now to avoid breaking backwards-compatibility, and after an announcement  and transition period, we can change the default to `false`.\n- The logic for both cross-compilations *and* native compilations will be: if there's a host table use that configuration, otherwise if `target-applies-to-host` is not `false` then use the matching target configuration, otherwise use no configuration.\n- The host table and `target-applies-to-host` will both be gated behind `-Z host-config`.\n- `-Z host-config` will *just* be a feature-gate; it won't affect the defaults.\n- As soon as this goes in, we should start asking people to test `-Z host-config`, so that we can stabilize it in a timely fashion.\n- As soon as `-Z host-config` is stable, people can start using `target-applies-to-host = false` to opt into the better defaults.\n- We can make an announcement and start the transition to the new default for `target-applies-to-host` as soon as we stabilize `-Z host-config` and that change releases in a stable Cargo.\n\nI'm cancelling the FCP for now, and I'll restart it as soon as the above logic is implemented.\n\n@rfcbot cancel"
+    },
+    {
+      "id": 825306333,
+      "author": "rfcbot",
+      "created_at": "2021-04-23T00:49:08Z",
+      "updated_at": "2021-04-23T00:49:08Z",
+      "body": "@joshtriplett proposal cancelled."
+    },
+    {
+      "id": 829753442,
+      "author": "joshtriplett",
+      "created_at": "2021-04-30T02:29:28Z",
+      "updated_at": "2021-04-30T02:29:28Z",
+      "body": "Alright, this design seems reasonable to me, thank you!\n\nI saw a few code cleanups that I'd like to get in before applying this. Rather than force a feedback cycle for those, I fixed them locally and pushed to the branch.\n\nI think this is ready for @rust-lang/cargo review now.\n\n@rfcbot merge"
+    },
+    {
+      "id": 829753446,
+      "author": "rfcbot",
+      "created_at": "2021-04-30T02:29:29Z",
+      "updated_at": "2021-06-01T19:10:47Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Eh2406\n* [x] @alexcrichton\n* [ ] @ehuss\n* [x] @joshtriplett\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 852378482,
+      "author": "rfcbot",
+      "created_at": "2021-06-01T19:10:51Z",
+      "updated_at": "2021-06-01T19:10:51Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/cargo/pull/9322#issuecomment-829753446). :bell:"
+    }
+  ]
+}

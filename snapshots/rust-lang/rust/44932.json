@@ -1,0 +1,73 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 44932,
+  "title": "Remove `T: Sized` on pointer `as_ref()` and `as_mut()`",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "cuviper",
+  "created_at": "2017-09-29T19:37:39Z",
+  "closed_at": "2017-11-07T23:53:26Z",
+  "labels": [
+    "S-waiting-on-review",
+    "T-libs-api",
+    "final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 333291857,
+      "author": "alexcrichton",
+      "created_at": "2017-09-30T07:57:57Z",
+      "updated_at": "2017-09-30T07:58:08Z",
+      "body": "Looks great to me! Since this'll be instantly stable, let's....\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 333292182,
+      "author": "rfcbot",
+      "created_at": "2017-09-30T08:05:08Z",
+      "updated_at": "2017-10-25T14:42:45Z",
+      "body": "Team member @alexcrichton has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [ ] @BurntSushi\n* [x] @Kimundi\n* [x] @alexcrichton\n* [x] @aturon\n* [ ] @dtolnay\n* [x] @sfackler\n\nConcerns:\n\n* go (https://github.com/rust-lang/rust/issues/44932#issuecomment-333388501)\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/dikaiosune/rust-dashboard/blob/master/RFCBOT.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 333388501,
+      "author": "dtolnay",
+      "created_at": "2017-10-01T16:31:32Z",
+      "updated_at": "2017-10-01T16:31:32Z",
+      "body": "This is not the behavior that Go has for comparing interfaces (read: traits) against nil (read: null). Are we sure the behavior in this PR is useful? How does Go justify their behavior and do they regret it?\n\nThe `as_ref` / `as_mut` changes seem fine.\n\n```go\npackage main\n\nimport \"fmt\"\n\ntype S struct {}\n\nfunc (*S) String() string {\n\treturn \"S\"\n}\n\nfunc main() {\n\tvar s fmt.Stringer = (*S)(nil)\n\tfmt.Println(s == nil) // false\n}\n```\n\n@rfcbot concern go"
+    },
+    {
+      "id": 340922970,
+      "author": "alexcrichton",
+      "created_at": "2017-10-31T22:11:23Z",
+      "updated_at": "2017-10-31T22:11:23Z",
+      "body": "@rfcbot fcp cancel\n\nWe discussed this today during libs triage and @dtolnay has convinced me that we don't want to merge this for now. It sounded like this is contentious enough that we're not ready to have a PR along these lines, so I'd like to close this in favor of https://github.com/rust-lang/rfcs/issues/433 at this point\n\n@cuviper what do you think about that?"
+    },
+    {
+      "id": 340922972,
+      "author": "rfcbot",
+      "created_at": "2017-10-31T22:11:24Z",
+      "updated_at": "2017-10-31T22:11:24Z",
+      "body": "@alexcrichton proposal cancelled."
+    },
+    {
+      "id": 341498009,
+      "author": "dtolnay",
+      "created_at": "2017-11-02T17:28:08Z",
+      "updated_at": "2017-11-02T17:28:08Z",
+      "body": "@ExpHP that code is stable already so changing it would not be on the table.\n\nI read your comments again and I find the point about `as_ref` constructing a borrow compelling. I see why that means `as_ref` and `as_mut` are not problematic the way `is_null` is. Thanks for spelling it out for us! That + removing `is_null` from the PR resolves the concern I had so I think we can try this again (I will copy over the previous checkboxes).\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 341498013,
+      "author": "rfcbot",
+      "created_at": "2017-11-02T17:28:08Z",
+      "updated_at": "2017-11-07T00:10:19Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @BurntSushi\n* [x] @Kimundi\n* [x] @alexcrichton\n* [x] @aturon\n* [x] @dtolnay\n* [x] @sfackler\n\nNo concerns currently listed.\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/dikaiosune/rust-dashboard/blob/master/RFCBOT.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 342331755,
+      "author": "rfcbot",
+      "created_at": "2017-11-07T00:14:32Z",
+      "updated_at": "2017-11-07T00:14:32Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/44932#issuecomment-341498013). :bell:"
+    }
+  ]
+}

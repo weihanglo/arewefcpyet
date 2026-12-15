@@ -1,0 +1,48 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 156160,
+  "title": "feat: add symmetric PartialEq impls for Vec, &[T], &mut [T] versus Cow<'_, [T]>",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "kx0101",
+  "created_at": "2026-05-04T21:44:29Z",
+  "closed_at": "2026-08-23T07:18:46Z",
+  "labels": [
+    "A-slice-vec",
+    "S-waiting-on-bors",
+    "T-libs",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 4842805333,
+      "author": "Mark-Simulacrum",
+      "created_at": "2026-06-30T11:19:42Z",
+      "updated_at": "2026-06-30T11:20:04Z",
+      "body": "@rfcbot fcp merge libs-api\n\nThis adds these impls (I think these are transcribed right out of the macro). Crater didn't find any inference breakage as a result of adding them.\n\n```rust\nimpl<T, U: Clone + PartialEq<T>, A: Allocator> PartialEq<Cow<'_, [U]>> for Vec<T, A> {}\nimpl<T, U: Clone + PartialEq<T>> PartialEq<Cow<'_, [U]>> for &[T] {}\nimpl<T, U: Clone + PartialEq<T>> PartialEq<Cow<'_, [U]>> for &mut [T] {}\n```"
+    },
+    {
+      "id": 4842805664,
+      "author": "rust-rfcbot",
+      "created_at": "2026-06-30T11:19:44Z",
+      "updated_at": "2026-08-18T15:02:31Z",
+      "body": "@Mark-Simulacrum has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [x] @the8472\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 5255037649,
+      "author": "rust-rfcbot",
+      "created_at": "2026-08-11T15:11:47Z",
+      "updated_at": "2026-08-11T15:11:47Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/156160#issuecomment-4842805664). :bell:"
+    },
+    {
+      "id": 5371725334,
+      "author": "rust-rfcbot",
+      "created_at": "2026-08-21T15:13:14Z",
+      "updated_at": "2026-08-21T15:13:14Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/156160#issuecomment-4842805664), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

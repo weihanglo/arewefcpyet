@@ -1,0 +1,56 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 8933,
+  "title": "Tracking Issue for credential-process RFC 2730",
+  "kind": "issue",
+  "state": "closed",
+  "author": "ehuss",
+  "created_at": "2020-12-03T03:08:31Z",
+  "closed_at": "2023-09-18T02:05:02Z",
+  "labels": [
+    "A-credential-provider",
+    "A-registry-authentication",
+    "C-tracking-issue",
+    "S-waiting-on-feedback",
+    "T-cargo",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1711990123,
+      "author": "arlosi",
+      "created_at": "2023-09-08T17:14:41Z",
+      "updated_at": "2023-09-08T18:02:47Z",
+      "body": "## Stabilize `registry-auth` and `credential-process`\n\nUsers have been requesting a way to have authenticated private registries for some time, and the `registry-auth` feature has received significant testing, with multiple commercial and non-commercial offerings implementing the current unstable protocol.\n\nThe Cargo team has been reluctant to stabilize it as-is because it uses static plaintext tokens which are at greator risk of being leaked (accidentally or maliciously).\n\nTo improve the security situation, work continued on `credential-process` and `asymmetric-token` unstable features and the team agreed to only stabilize `registry-auth` if it was combined with one of these two approaches for improved security. `credential-process` allows the token to be stored securely by the operating system, or for people to build external credential providers that can generate short-lived tokens for registries. I believe the `credential-process` feature is ready to be stabilized, which also unblocks `registry-auth`.\n\nAttempts to use an authenticated registry without a credential provider configured will encounter an error such as:\n```\nauthenticated registries require a credential-provider to be configured\nsee https://doc.rust-lang.org/cargo/reference/registry-authentication.html for details\n```\n\nFor contexts like CI where a more secure credential provider may not be available, the existing behavior of reading from config or the `*_TOKEN` environment variables can be enabled by selecting the `cargo:token` provider.\n\n\n### Stabilization summary (`registry-auth`) (#10474)\n* The `auth-required` field in the registry index's `config.json`\n  * Enables authenticated sparse index, crate downloads, and search API\n* Automatically retrying requests to `config.json` in sparse registries with authorization included on HTTP 401 errors.\n* Note: Attempting to use these features without a credential provider configured is an error.\n\n### Stabilization summary (`credential-process`):\n* The built-in credential providers: `cargo:token`, `cargo:wincred`, `cargo:macos-keychain`, `cargo:libsecret`, `cargo:token-from-stdout <path> <args>`\n* The credential provider v1 JSON protocol for external credential providers\n* The `registry.global-credential-providers` config value\n* The `registries.<NAME>.credential-provider` config value\n* The `[credential-alias]` config table\n\nTo review these changes in more detail, I recommend looking at the documentation changes in the draft stabilization PR rust-lang/cargo#12649.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 1711990145,
+      "author": "rfcbot",
+      "created_at": "2023-09-08T17:14:43Z",
+      "updated_at": "2023-09-16T04:48:45Z",
+      "body": "Team member @arlosi has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Eh2406\n* [x] @Muscraft\n* [x] @arlosi\n* [x] @ehuss\n* [x] @epage\n* [ ] @joshtriplett\n* [x] @weihanglo\n\nConcerns:\n\n* ~~future-compatibility~~ resolved by https://github.com/rust-lang/cargo/issues/8933#issuecomment-1722134167\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1712065151,
+      "author": "epage",
+      "created_at": "2023-09-08T18:23:47Z",
+      "updated_at": "2023-09-08T18:26:40Z",
+      "body": "@rfcbot concern future-compatibility\n\nBuilt-in providers start with `cargo:` but on non-Windows systems, a binary could be created with a name like that or on all platforms a credential alias could be named that.  Either approach means we have a potential compatibility hazard if we want to add more built-ins in the future.\n\nEDIT: Do we care enough about this vs taking the risk of breaking people?  Allowing this intentionally allows polyfills."
+    },
+    {
+      "id": 1722134167,
+      "author": "epage",
+      "created_at": "2023-09-16T04:48:33Z",
+      "updated_at": "2023-09-16T04:48:33Z",
+      "body": "@rfcbot resolve future-compatibility\n\nSee #12671 "
+    },
+    {
+      "id": 1722134182,
+      "author": "rfcbot",
+      "created_at": "2023-09-16T04:48:39Z",
+      "updated_at": "2023-09-16T04:48:39Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/cargo/issues/8933#issuecomment-1711990145). :bell:"
+    }
+  ]
+}

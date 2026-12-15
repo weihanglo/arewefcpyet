@@ -1,0 +1,45 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 69557,
+  "title": "Return error for current_exe on nonexistent file",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "tsurai",
+  "created_at": "2020-02-28T16:49:45Z",
+  "closed_at": "2020-04-26T01:26:50Z",
+  "labels": [
+    "T-libs-api",
+    "disposition-close",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 609411019,
+      "author": "Amanieu",
+      "created_at": "2020-04-05T12:46:38Z",
+      "updated_at": "2020-04-05T12:46:38Z",
+      "body": "There are many ways in which the string returned by `readlink(/proc/self/exe)` can be misleading:\n- It could point to a deleted file (`\" (deleted)\"` suffix).\n- It could point to a path outside the current chroot namespace.\n- It could even point to something that isn't even a file, e.g. a memfd.\n\nIn light of this I feel that we should simply update the documentation of `current_exe` to say that this function is \"best effort\" but shouldn't be relied on to return a valid path. It should mainly be used for logging/debugging output.\n\n@rfcbot fcp close"
+    },
+    {
+      "id": 609411021,
+      "author": "rfcbot",
+      "created_at": "2020-04-05T12:46:39Z",
+      "updated_at": "2020-04-15T11:29:35Z",
+      "body": "Team member @Amanieu has proposed to close this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @KodrAus\n* [x] @SimonSapin\n* [x] @dtolnay\n* [x] @sfackler\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 613983451,
+      "author": "rfcbot",
+      "created_at": "2020-04-15T11:31:54Z",
+      "updated_at": "2020-04-15T11:31:54Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/69557#issuecomment-609411021). :bell:"
+    },
+    {
+      "id": 619365287,
+      "author": "rfcbot",
+      "created_at": "2020-04-25T11:32:34Z",
+      "updated_at": "2020-04-25T11:32:34Z",
+      "body": "The final comment period, with a disposition to **close**, as per the [review above](https://github.com/rust-lang/rust/pull/69557#issuecomment-609411021), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 8165,
+  "title": "Add a term option to configure the progress bar",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "mchernyavsky",
+  "created_at": "2020-04-27T08:48:53Z",
+  "closed_at": "2020-09-23T21:51:49Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-cargo",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 693620188,
+      "author": "ehuss",
+      "created_at": "2020-09-16T19:31:30Z",
+      "updated_at": "2020-09-16T19:31:30Z",
+      "body": "@rfcbot fcp merge\n\n@rust-lang/cargo This adds a new, **stable** configuration option. I feel like it is minor enough that it does not need to go through the unstable process, though feel free to disagree. The option is `term.progress` which allows controlling the progress bar. It takes the following values:\n\n* `\"never\"`: Complete disables the progress bar. This has been requested a few times for different contexts. Currently, there are relatively awkward ways to do this, such as setting the `CI` environment variables.\n* `\"auto\"`: This is the current behavior.\n* `{when: \"always\", width: 100}`: Always enables the progress bar with the given screen width.\n\n"
+    },
+    {
+      "id": 693620197,
+      "author": "rfcbot",
+      "created_at": "2020-09-16T19:31:31Z",
+      "updated_at": "2020-09-16T22:17:53Z",
+      "body": "Team member @ehuss has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Eh2406\n* [x] @alexcrichton\n* [x] @ehuss\n* [x] @joshtriplett\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 693636841,
+      "author": "rfcbot",
+      "created_at": "2020-09-16T20:06:11Z",
+      "updated_at": "2020-09-16T20:06:11Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/cargo/pull/8165#issuecomment-693620197). :bell:"
+    }
+  ]
+}

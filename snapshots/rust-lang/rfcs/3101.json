@@ -1,0 +1,88 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 3101,
+  "title": "RFC: Reserved prefixes in the 2021 edition",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "bstrie",
+  "created_at": "2021-04-01T21:14:03Z",
+  "closed_at": "2021-05-06T10:04:36Z",
+  "labels": [
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 816757361,
+      "author": "nikomatsakis",
+      "created_at": "2021-04-09T15:18:11Z",
+      "updated_at": "2021-04-09T15:18:11Z",
+      "body": "@rfcbot fcp merge\n\nIn our [2021-04-06](https://github.com/rust-lang/lang-team/blob/master/minutes/2021-04-06.md#rfc-reserved-prefixes-in-the-2021-edition-rfcs3101) meeting, we decided that we'd like to move forward with this RFC.\n\nThere were also a few other notes with respect to the right time to report an error and so forth (we felt reporting the error during tokenization time would be better, gives us maximal choices later)."
+    },
+    {
+      "id": 816757372,
+      "author": "rfcbot",
+      "created_at": "2021-04-09T15:18:12Z",
+      "updated_at": "2021-04-20T18:10:17Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @cramertj\n* [ ] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @pnkfelix\n* [x] @scottmcm\n\nConcerns:\n\n* ~~error-on-unknown-reserved-syntax~~ resolved by https://github.com/rust-lang/rfcs/pull/3101#issuecomment-823492692\n* ~~lex-error~~ resolved by https://github.com/rust-lang/rfcs/pull/3101#issuecomment-819413238\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 818045280,
+      "author": "nikomatsakis",
+      "created_at": "2021-04-12T18:46:31Z",
+      "updated_at": "2021-04-12T18:46:31Z",
+      "body": "@rfcbot concern lex-error\n\nI agree with @m-ou-se that full lexer error doesn't seem right, if there are existing crates that rely on lexing `f\"...\"` (and which peek at the whitespace to decide what to do). I think we can probably come up with some sensible rules that we can live with going forward regarding what lexes and how."
+    },
+    {
+      "id": 819413238,
+      "author": "nikomatsakis",
+      "created_at": "2021-04-14T10:29:12Z",
+      "updated_at": "2021-04-14T10:29:12Z",
+      "body": "@rfcbot resolve lex-error"
+    },
+    {
+      "id": 819763798,
+      "author": "rfcbot",
+      "created_at": "2021-04-14T19:08:43Z",
+      "updated_at": "2021-04-14T19:08:43Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3101#issuecomment-816757372). :bell:"
+    },
+    {
+      "id": 821499420,
+      "author": "joshtriplett",
+      "created_at": "2021-04-16T19:06:44Z",
+      "updated_at": "2021-04-16T19:06:44Z",
+      "body": "@rfcbot concern error-on-unknown-reserved-syntax\n\nPlease note, this is a concern I'm open to discussing further. I just feel like the RFC has changed substantially since I originally checked the rfcbot box, and I'm not sure where it ended up will be sufficiently future-proof.\n\nWhile I don't specifically feel this needs to be a lex error, I *do* think it's important for us to have a compiler error at some phase on any use of unknown reserved syntax. A rule like \"ends in `r`\" doesn't seem like something we should commit to just so we can lex unknown reserved syntax; we could use that as a recovery heuristic, but I don't think we should commit to it for all future language extensions.\n\n-----\n\nThis originally started out proposing to reserve `ident#ident`. The addition of `ident\"string\"` and `ident'c'` has turned up conflicts with existing macros that people already have, and I understand not wanting to break those macros. But I don't think that we should reduce the degree to which we future-proof this syntax reservation because of that. If we reserve syntax, and we're choosing not to make unknown syntax an error because macros might touch it, then those same macros may prevent us from *defining* some new syntax in the future, which defeats the purpose of the syntax reservation.\n\nIf necessary, I would much rather see the proposal pared back to just reserve `ident#ident`, if that would be sufficient to allow reserving the syntax in a future-proof manner. We could always reserve `ident\"string\"` and similar at another time, and discuss what that reservation should look like and how to handle it smoothly."
+    },
+    {
+      "id": 823440930,
+      "author": "scottmcm",
+      "created_at": "2021-04-20T16:50:43Z",
+      "updated_at": "2021-04-20T16:50:43Z",
+      "body": "Thanks for the updates!  I read through this again after the round 3 updates, and I like the text and plan.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 823492692,
+      "author": "joshtriplett",
+      "created_at": "2021-04-20T18:10:15Z",
+      "updated_at": "2021-04-20T18:10:15Z",
+      "body": "@rfcbot resolved error-on-unknown-reserved-syntax"
+    },
+    {
+      "id": 823492742,
+      "author": "rfcbot",
+      "created_at": "2021-04-20T18:10:19Z",
+      "updated_at": "2021-04-20T18:10:19Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3101#issuecomment-816757372). :bell:"
+    },
+    {
+      "id": 830271281,
+      "author": "rfcbot",
+      "created_at": "2021-04-30T18:10:23Z",
+      "updated_at": "2021-04-30T18:10:23Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3101#issuecomment-816757372), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

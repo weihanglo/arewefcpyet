@@ -1,0 +1,88 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 3637,
+  "title": "Guard Patterns",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "max-niederman",
+  "created_at": "2024-05-15T07:03:42Z",
+  "closed_at": "2024-09-04T21:32:44Z",
+  "labels": [
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 2166920471,
+      "author": "joshtriplett",
+      "created_at": "2024-06-13T22:54:04Z",
+      "updated_at": "2024-06-13T22:54:04Z",
+      "body": "This seems reasonable. I've wanted this a few times myself, and it's always inconvenient to work around.\n\nIt looks like the issue of edition handling has been addressed, and the issue of `if let` guards is covered in \"future work\" (which seems sufficient since `if let` guards aren't stable yet).\n\nLet's see if we have a consensus on this:\n\n@rfcbot merge"
+    },
+    {
+      "id": 2166920765,
+      "author": "rfcbot",
+      "created_at": "2024-06-13T22:54:28Z",
+      "updated_at": "2024-08-21T15:37:51Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @pnkfelix\n* [x] @scottmcm\n* [ ] @tmandry\n\nConcerns:\n\n* ~~binding-rules-clarification~~ resolved by https://github.com/rust-lang/rfcs/pull/3637#issuecomment--2002179957\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2174509180,
+      "author": "nikomatsakis",
+      "created_at": "2024-06-17T22:03:00Z",
+      "updated_at": "2024-06-17T22:03:00Z",
+      "body": "@rfcbot reviewed\n\nThis seems like a logical extension, I can't really see any reason *not* to do this."
+    },
+    {
+      "id": 2291852194,
+      "author": "traviscross",
+      "created_at": "2024-08-15T17:51:11Z",
+      "updated_at": "2024-08-15T17:51:11Z",
+      "body": "> I am aware that these are not supported today, I am simply arguing that they're an important part of this feature in my view.\n\nInteresting.  I took a much more narrow reading of this RFC.  Even re-reading it now, I still don't see where it proposes to change these rules.  But given the evidence here and in the meeting that some view this as included in the RFC, this should definitely be clarified.\n\n@rfcbot concern binding-rules-clarification\n\n@max-niederman: Does this RFC propose, or mean to propose, changing the rules for what bindings are allowed on either side of disjunctive patterns?\n\nIf so, a lot more detail is going to be needed in the RFC about how this would work.\n\nIf not, it'd be worth adding some language to the document to clarify that, in allowing guards to be nested, the RFC is not changing the binding rules.  Perhaps you could add a future possibility speaking to the use case that @Nadrieril mentions.\n\nIn my view, it'd be easier for us to accept and stabilize this RFC if it did not change the binding rules.  There's plenty of value just in allowing the guards to be nested, and that raises many fewer questions.\n"
+    },
+    {
+      "id": 2292787339,
+      "author": "traviscross",
+      "created_at": "2024-08-16T04:32:34Z",
+      "updated_at": "2024-08-16T04:32:34Z",
+      "body": "Great, thanks for clarifying that.  The changes to the document look good.\n\n@rfcbot resolve binding-rules-clarification\n"
+    },
+    {
+      "id": 2302392580,
+      "author": "nikomatsakis",
+      "created_at": "2024-08-21T15:35:59Z",
+      "updated_at": "2024-08-21T15:35:59Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 2302394084,
+      "author": "scottmcm",
+      "created_at": "2024-08-21T15:36:41Z",
+      "updated_at": "2024-08-21T15:36:41Z",
+      "body": "Thinking about what I wrote in https://github.com/rust-lang/rfcs/pull/3637#issuecomment-2289208407, there's some tweaks I think would be good later, but nothing that would block starting on this.  I would love to have `matches!` just take a pattern that works :) \n\n@rfcbot reviewed"
+    },
+    {
+      "id": 2302396636,
+      "author": "rfcbot",
+      "created_at": "2024-08-21T15:37:53Z",
+      "updated_at": "2024-08-21T15:37:53Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3637#issuecomment--2128046531). :bell:"
+    },
+    {
+      "id": 2307826237,
+      "author": "tmandry",
+      "created_at": "2024-08-23T21:20:38Z",
+      "updated_at": "2024-08-23T21:20:38Z",
+      "body": "@rfcbot reviewed\n\n> This RFC does not propose to change what bindings are allowed in disjunctions, even when those bindings are used only within guard patterns.\n\nIf you ask me we should absolutely do this, and this RFC provides ample justification for doing so. I can't think of any reason we would keep the restriction. Would you consider moving this to an \"Open question\" so we can consider it at stabilization time without a new RFC?"
+    },
+    {
+      "id": 2322937747,
+      "author": "rfcbot",
+      "created_at": "2024-08-31T15:40:38Z",
+      "updated_at": "2024-08-31T15:40:38Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3637#issuecomment--2128046531), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

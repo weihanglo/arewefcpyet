@@ -1,0 +1,82 @@
+{
+  "repo": "rust-lang/libc",
+  "number": 3068,
+  "title": "Upgrade musl supported version to 1.2.3",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "wesleywiser",
+  "created_at": "2023-01-12T22:47:31Z",
+  "closed_at": "2025-06-19T09:23:38Z",
+  "labels": [
+    "O-musl",
+    "S-waiting-on-author",
+    "T-libs",
+    "T-release",
+    "breakage-candidate"
+  ],
+  "comments": [
+    {
+      "id": 1381113594,
+      "author": "Amanieu",
+      "created_at": "2023-01-12T23:47:12Z",
+      "updated_at": "2023-01-12T23:47:12Z",
+      "body": "This is technically a breaking change due to the change to `time_t`, and quite a significant change. However, it's something that will have to be done anyways as we follow upstream musl.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 1381118967,
+      "author": "JohnTitor",
+      "created_at": "2023-01-12T23:56:19Z",
+      "updated_at": "2023-01-12T23:56:19Z",
+      "body": "FCP has to be run on repos that enable @rfcbot.\n\nThis also affects the library users, I guess we have to release this as 0.3."
+    },
+    {
+      "id": 1381151618,
+      "author": "rfcbot",
+      "created_at": "2023-01-13T00:29:16Z",
+      "updated_at": "2023-02-22T16:06:02Z",
+      "body": "Team member @Amanieu has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @Dylan-DPC\n* [ ] @Mark-Simulacrum\n* [x] @cuviper\n* [ ] @joshtriplett\n* [x] @m-ou-se\n* [ ] @pietroalbini\n* [ ] @the8472\n* [x] @tmandry\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1381156063,
+      "author": "cuviper",
+      "created_at": "2023-01-13T00:34:53Z",
+      "updated_at": "2023-01-13T00:34:53Z",
+      "body": "@rfcbot reviewed\n\n> This also affects the library users, I guess we have to release this as 0.3.\n\nStrictly, yes, but I think we can exercise leeway here -- it only affects a subset of targets, and those targets made the same breaking change at their root."
+    },
+    {
+      "id": 1397804813,
+      "author": "tmandry",
+      "created_at": "2023-01-20T01:07:13Z",
+      "updated_at": "2023-01-20T01:07:13Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 1440310640,
+      "author": "m-ou-se",
+      "created_at": "2023-02-22T16:01:30Z",
+      "updated_at": "2023-02-22T16:01:30Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 1452793194,
+      "author": "Amanieu",
+      "created_at": "2023-03-03T01:12:14Z",
+      "updated_at": "2023-03-03T01:12:14Z",
+      "body": "@rfcbot fcp cancel"
+    },
+    {
+      "id": 1452797635,
+      "author": "rfcbot",
+      "created_at": "2023-03-03T01:19:20Z",
+      "updated_at": "2023-03-03T01:19:20Z",
+      "body": "@Amanieu proposal cancelled."
+    },
+    {
+      "id": 1866703353,
+      "author": "Amanieu",
+      "created_at": "2023-12-21T17:44:55Z",
+      "updated_at": "2023-12-21T17:44:55Z",
+      "body": "@rfcbot cancel"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 55149,
+  "title": "Tracking issue for RFC 2514, \"Union initialization and Drop\"",
+  "kind": "issue",
+  "state": "closed",
+  "author": "Centril",
+  "created_at": "2018-10-17T14:24:05Z",
+  "closed_at": "2022-07-14T02:22:49Z",
+  "labels": [
+    "B-RFC-approved",
+    "B-RFC-implemented",
+    "B-unstable",
+    "C-tracking-issue",
+    "F-untagged_unions",
+    "T-lang",
+    "disposition-close",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1150197680,
+      "author": "joshtriplett",
+      "created_at": "2022-06-08T17:29:15Z",
+      "updated_at": "2022-06-08T17:29:15Z",
+      "body": "It sounds like this has been fully implemented, and the current state of unions is roughly where we want them to be. `ManuallyDrop` is available, and unions (in stable) don't allow Drop/non-Copy fields.\n\nWe'd like to close the remainder of this, and just not allow non-Copy union fields in general, changing that from a feature gate to an error.\n\n@rfcbot close"
+    },
+    {
+      "id": 1150197697,
+      "author": "rfcbot",
+      "created_at": "2022-06-08T17:29:16Z",
+      "updated_at": "2022-06-08T17:31:05Z",
+      "body": "Team member @joshtriplett has proposed to close this. The next step is review by the rest of the tagged team members:\n\n* [ ] @cramertj\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1150201133,
+      "author": "rfcbot",
+      "created_at": "2022-06-08T17:32:58Z",
+      "updated_at": "2022-06-08T17:32:58Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/55149#issuecomment-1150197697). :bell:"
+    },
+    {
+      "id": 1159521351,
+      "author": "rfcbot",
+      "created_at": "2022-06-18T17:36:42Z",
+      "updated_at": "2022-06-18T17:36:42Z",
+      "body": "The final comment period, with a disposition to **close**, as per the [review above](https://github.com/rust-lang/rust/issues/55149#issuecomment-1150197697), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

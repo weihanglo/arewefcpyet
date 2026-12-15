@@ -1,0 +1,74 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 157572,
+  "title": "stabilize size_of_val_raw, align_of_val_raw, Layout::for_value_raw",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "RalfJung",
+  "created_at": "2026-06-07T13:18:14Z",
+  "closed_at": "2026-08-01T17:15:30Z",
+  "labels": [
+    "A-allocators",
+    "I-lang-radar",
+    "S-waiting-on-bors",
+    "T-compiler",
+    "T-lang",
+    "T-libs",
+    "T-opsem",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce",
+    "waived-reference-pr"
+  ],
+  "comments": [
+    {
+      "id": 4866244854,
+      "author": "RalfJung",
+      "created_at": "2026-07-02T13:27:24Z",
+      "updated_at": "2026-07-02T13:29:28Z",
+      "body": "The 10-day FCP for libs has started in https://github.com/rust-lang/rust/issues/69835 so this is unlikely to change further. So let's start the checkboxing for our side of things.\n\n@rfcbot fcp merge lang,opsem\n\n(Including lang based on [this message](https://github.com/rust-lang/rust/pull/157572#issuecomment-4727408770) which doesn't sound like lang has consensus for letting this one be opsem-only.)"
+    },
+    {
+      "id": 4866245305,
+      "author": "rust-rfcbot",
+      "created_at": "2026-07-02T13:27:27Z",
+      "updated_at": "2026-09-19T23:04:33Z",
+      "body": "@RalfJung has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @CAD97\n* [x] @RalfJung\n* [x] @digama0\n* [ ] @joshlf\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @saethlin\n* [x] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 4912727178,
+      "author": "traviscross",
+      "created_at": "2026-07-08T08:11:41Z",
+      "updated_at": "2026-07-08T08:11:41Z",
+      "body": "Thanks @RalfJung.\n\n@rfcbot reviewed\n"
+    },
+    {
+      "id": 4916683988,
+      "author": "nikomatsakis",
+      "created_at": "2026-07-08T15:55:58Z",
+      "updated_at": "2026-07-08T15:55:58Z",
+      "body": "@rfcbot reviewed\n\nMy take is: this is a sensible thing to stabilize. I think these are the correct safety conditions. I think the safety conditions will ultimately be dependent on the type, so the approach we have done now of saying \"this is valid for exactly these sets of types but not necessarily future `?Sized` types that get added\" is the right one and is backwards compatible. \n\nI expect at some point we will want a subtrait that designates \"this is safe so long as metadata is valid, data pointer doesn't matter\". But we don't have that yet. \n\n(This intersects a discussion I had with @tmandry @davidtwco and @the8472 the other day.)"
+    },
+    {
+      "id": 4982488692,
+      "author": "tmandry",
+      "created_at": "2026-07-15T15:42:32Z",
+      "updated_at": "2026-07-15T15:42:32Z",
+      "body": "The safety requirements make sense to me.\n\nOne thing to note about `extern type` (mentioned in the description): With the Sized hierarchy RFC I believe we will give these functions a `T: MetadataSized` bound, so they statically could not be called with an extern type.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 4982490112,
+      "author": "rust-rfcbot",
+      "created_at": "2026-07-15T15:42:40Z",
+      "updated_at": "2026-07-15T15:42:40Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/157572#issuecomment-4866245305). :bell:"
+    },
+    {
+      "id": 5079119364,
+      "author": "rust-rfcbot",
+      "created_at": "2026-07-25T15:46:31Z",
+      "updated_at": "2026-07-25T15:46:31Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/157572#issuecomment-4866245305), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

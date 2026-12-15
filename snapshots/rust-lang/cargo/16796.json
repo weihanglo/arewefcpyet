@@ -1,0 +1,63 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 16796,
+  "title": "feat(compile): Stabilize `build.warnings`",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "epage",
+  "created_at": "2026-03-26T21:46:53Z",
+  "closed_at": "2026-04-24T21:10:02Z",
+  "labels": [
+    "A-configuration",
+    "A-documenting-cargo-itself",
+    "A-unstable",
+    "T-cargo",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 4138461970,
+      "author": "epage",
+      "created_at": "2026-03-26T21:47:06Z",
+      "updated_at": "2026-03-26T21:47:06Z",
+      "body": "@rfcbot fcp merge cargo"
+    },
+    {
+      "id": 4138464811,
+      "author": "rust-rfcbot",
+      "created_at": "2026-03-26T21:47:24Z",
+      "updated_at": "2026-04-20T15:03:14Z",
+      "body": "Team member @epage has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @0xPoe\n* [x] @Eh2406\n* [x] @Muscraft\n* [x] @arlosi\n* [x] @ehuss\n* [x] @epage\n* [x] @joshtriplett\n* [x] @weihanglo\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 4246892605,
+      "author": "rust-rfcbot",
+      "created_at": "2026-04-14T20:24:47Z",
+      "updated_at": "2026-04-14T20:24:47Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/cargo/pull/16796#issuecomment-4138464811). :bell:"
+    },
+    {
+      "id": 4247323218,
+      "author": "weihanglo",
+      "created_at": "2026-04-14T21:37:29Z",
+      "updated_at": "2026-04-15T00:59:50Z",
+      "body": "@rust-rfcbot  reviewed\n\n\nThough\n\n> only errors for lint warnings and not hard warnings\n>\n> only hide lint warnings and not hard warnings \n\nCould we have some definition of hard warnings written down somewhere? I don't think we need to make a formal/stable definition, but at least we should capture what we have today. I guess they are\n\n* `cargo::warnings` from Cargo build scripts\n* Compiler diagnostics that doesn't have a `code` field in their JSON diagonstic\n\n\nThe current implementation is somehow subtle and I am lost\n\n"
+    },
+    {
+      "id": 4253176174,
+      "author": "epage",
+      "created_at": "2026-04-15T15:03:54Z",
+      "updated_at": "2026-04-15T15:03:54Z",
+      "body": "> @rust-rfcbot reviewed\n> \n> Though\n> \n> > only errors for lint warnings and not hard warnings\n> > only hide lint warnings and not hard warnings\n> \n> Could we have some definition of hard warnings written down somewhere? I don't think we need to make a formal/stable definition, but at least we should capture what we have today. I guess they are\n> \n>     * `cargo::warnings` from Cargo build scripts\n> \n>     * Compiler diagnostics that doesn't have a `code` field in their JSON diagonstic\n> \n> \n> The current implementation is somehow subtle and I am lost\n\nHard warnings are those that you cannot control the level of, including\n- build script warnings\n- some compiler diagnostics\n- warnings that are currently stable within Cargo"
+    },
+    {
+      "id": 4316106961,
+      "author": "rust-rfcbot",
+      "created_at": "2026-04-24T20:25:22Z",
+      "updated_at": "2026-04-24T20:25:22Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/cargo/pull/16796#issuecomment-4138464811), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

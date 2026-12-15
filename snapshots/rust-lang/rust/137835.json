@@ -1,0 +1,60 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 137835,
+  "title": "Use `BinOp::Cmp` for `iNN::signum`",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "scottmcm",
+  "created_at": "2025-03-01T03:56:26Z",
+  "closed_at": "2025-04-11T23:20:27Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-libs",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 2692447165,
+      "author": "scottmcm",
+      "created_at": "2025-03-01T22:22:23Z",
+      "updated_at": "2025-03-01T22:22:23Z",
+      "body": "Hello lang!  I propose that we stabilize the indirect use of the `three_way_compare` intrinsic in const.  This is the one already used in `Ord::cmp` for `iN`, `uN`, and `char`, but this would be the first stable use of it in `const fn`, since the trait impls are not yet `const` themselves.\n\nThis doesn't expose anything fundamentally new, since the comparison operators are const-stable on these types and thus open-coding this was already possible.  Ralf says that it \"seems fine\" (https://github.com/rust-lang/rust/pull/137835#discussion_r1976429382).\n\n(The PR uses it in the implementation of the stable `iNN::signum` method, which would be the first accessible use from stable.  The intrinsic itself will, of course, remain unstable.)\n\n@rfcbot fcp merge \n"
+    },
+    {
+      "id": 2692447189,
+      "author": "rfcbot",
+      "created_at": "2025-03-01T22:22:25Z",
+      "updated_at": "2025-03-19T16:07:17Z",
+      "body": "Team member @scottmcm has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @joshtriplett\n* [ ] @nikomatsakis\n* [x] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2692470162,
+      "author": "traviscross",
+      "created_at": "2025-03-01T23:36:36Z",
+      "updated_at": "2025-03-01T23:37:34Z",
+      "body": "@rfcbot reviewed\n\nLooks good to me.\n"
+    },
+    {
+      "id": 2737220574,
+      "author": "tmandry",
+      "created_at": "2025-03-19T16:07:11Z",
+      "updated_at": "2025-03-19T16:07:11Z",
+      "body": "@rfcbot reviewed\n\nSeems like there's no interesting surface area being stabilized."
+    },
+    {
+      "id": 2737220949,
+      "author": "rfcbot",
+      "created_at": "2025-03-19T16:07:19Z",
+      "updated_at": "2025-03-19T16:07:19Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/137835#issuecomment-2692447189). :bell:"
+    },
+    {
+      "id": 2763610762,
+      "author": "rfcbot",
+      "created_at": "2025-03-29T16:08:53Z",
+      "updated_at": "2025-03-29T16:08:53Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/137835#issuecomment-2692447189), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

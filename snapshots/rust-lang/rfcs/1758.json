@@ -1,0 +1,54 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 1758,
+  "title": "Specify #[repr(transparent)]",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "nox",
+  "created_at": "2016-09-26T08:53:25Z",
+  "closed_at": "2017-07-03T19:08:54Z",
+  "labels": [
+    "A-data-types",
+    "A-machine",
+    "A-repr",
+    "T-lang",
+    "final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 284836721,
+      "author": "aturon",
+      "created_at": "2017-03-07T19:44:05Z",
+      "updated_at": "2017-03-07T19:44:05Z",
+      "body": "@SimonSapin I feel like there's some confusion about the representation aspects here. As others have pointed out, this attribute doesn't affect internal representation per se, but rather *calling convention*, which for C code can vary between a primitive type and a struct containing that primitive type.\n\nThat is, while I think we probably do want to make some guarantees about the internal representation of newtypes, it's not obvious to me that we want to make the *calling convention* implications guaranteed. (Otherwise, we'd have no way to match the calling convention for a struct with a single field.)\n\nIn the interest of making progress here, I'm going to go ahead and propose to merge:\n\n@rfcbot fcp merge\n\nWhile I think there are ways the RFC could be further improved in terms of its *text*, I think we've at least reached a steady state on the basic design, and it'd be good for the full lang team to provide any blocking feedback at this point."
+    },
+    {
+      "id": 284836728,
+      "author": "rfcbot",
+      "created_at": "2017-03-07T19:44:06Z",
+      "updated_at": "2017-04-27T22:18:00Z",
+      "body": "Team member @aturon has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @aturon\n* [x] @eddyb\n* [x] @nikomatsakis\n* [x] @nrc\n* [x] @pnkfelix\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/dikaiosune/rust-dashboard/blob/master/RFCBOT.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 290757466,
+      "author": "pnkfelix",
+      "created_at": "2017-03-31T16:13:36Z",
+      "updated_at": "2017-03-31T16:13:36Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 297854745,
+      "author": "rfcbot",
+      "created_at": "2017-04-27T22:18:01Z",
+      "updated_at": "2017-04-27T22:18:01Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/1758#issuecomment-284836728). :bell:"
+    },
+    {
+      "id": 299741286,
+      "author": "rfcbot",
+      "created_at": "2017-05-07T22:53:45Z",
+      "updated_at": "2017-05-07T22:53:45Z",
+      "body": "The final comment period is now complete."
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 163499,
+  "title": "vec: stabilise allocators for into_iter",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "nia-e",
+  "created_at": "2026-09-29T17:42:12Z",
+  "closed_at": "2026-10-26T02:15:18Z",
+  "labels": [
+    "A-allocators",
+    "A-slice-vec",
+    "S-waiting-on-bors",
+    "T-libs",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 5895501821,
+      "author": "nia-e",
+      "created_at": "2026-09-29T17:43:10Z",
+      "updated_at": "2026-09-29T17:43:10Z",
+      "body": "This was also discussed in today's libs meeting together with the linked issue, and the team's vibe appeared to be in favour of stabilisation asap.\n\n@rfcbot fcp merge libs"
+    },
+    {
+      "id": 5895502691,
+      "author": "rust-rfcbot",
+      "created_at": "2026-09-29T17:43:13Z",
+      "updated_at": "2026-10-15T13:49:43Z",
+      "body": "@nia-e has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @ChrisDenton\n* [x] @Mark-Simulacrum\n* [x] @cuviper\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [x] @nia-e\n* [ ] @the8472\n* [x] @thomcc\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/libs-ping: FCP proposed for libs, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 5895755493,
+      "author": "cuviper",
+      "created_at": "2026-09-29T18:00:04Z",
+      "updated_at": "2026-09-29T18:00:04Z",
+      "body": "@rfcbot reviewed\n\nThis type is also used by `IntoIterator for Box<[T], A>`, but that's fine.\n\nAlong those lines, `IntoIterator for Box<[T; N], A>` gives `BoxedArrayIntoIter<T, const N, A>`, and this is stabilizing in **1.99**, even though `Box`'s `A` itself will only be stable in 1.100. I don't think this is a problem either, but it does mean that `vec::IntoIter` is playing catch-up here. (and we probably should add `BoxedArrayIntoIter::allocator`.)"
+    },
+    {
+      "id": 6193677743,
+      "author": "rust-rfcbot",
+      "created_at": "2026-10-15T13:49:59Z",
+      "updated_at": "2026-10-15T13:49:59Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/163499#issuecomment-5895502691). :bell:"
+    },
+    {
+      "id": 6398480134,
+      "author": "rust-rfcbot",
+      "created_at": "2026-10-25T13:51:19Z",
+      "updated_at": "2026-10-25T13:51:19Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/163499#issuecomment-5895502691), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

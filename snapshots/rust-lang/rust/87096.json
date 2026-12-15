@@ -1,0 +1,83 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 87096,
+  "title": "Tracking Issue for `Stdin::lines` forwarder method",
+  "kind": "issue",
+  "state": "closed",
+  "author": "tlyu",
+  "created_at": "2021-07-13T01:15:58Z",
+  "closed_at": "2022-04-07T02:41:28Z",
+  "labels": [
+    "A-io",
+    "C-tracking-issue",
+    "D-newcomer-roadblock",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 950842899,
+      "author": "joshtriplett",
+      "created_at": "2021-10-25T11:50:01Z",
+      "updated_at": "2021-10-25T11:50:01Z",
+      "body": "These methods have been around for a while, and they seem reasonable. I think it'd be appropriate to consider stabilizing them.\n\n@rfcbot merge"
+    },
+    {
+      "id": 950842917,
+      "author": "rfcbot",
+      "created_at": "2021-10-25T11:50:02Z",
+      "updated_at": "2022-01-22T13:10:37Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [x] @m-ou-se\n* [ ] @yaahc\n\nConcerns:\n\n* ~~better temporary lifetimes~~ resolved by https://github.com/rust-lang/rust/issues/87096#issuecomment-999885821\n* ~~split-is-too-niche~~ resolved by https://github.com/rust-lang/rust/issues/87096#issuecomment-1019255325\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 953144007,
+      "author": "dtolnay",
+      "created_at": "2021-10-27T17:21:01Z",
+      "updated_at": "2021-10-27T17:21:01Z",
+      "body": "https://github.com/rust-lang/rust/issues/15023 is an accepted RFC to just make `let lines = io::stdin().lock().lines()` work.\n\nI think I would want to check in with the lang team and/or compiler team on an outlook for that before we start adding surface area like this only motivated by working around it.\n\n@rfcbot concern better temporary lifetimes"
+    },
+    {
+      "id": 999885821,
+      "author": "dtolnay",
+      "created_at": "2021-12-22T21:18:35Z",
+      "updated_at": "2021-12-22T21:18:35Z",
+      "body": "We discussed this API briefly in the libs-api meeting. After another look, I am on board with these methods since the motivation isn't *just* about working around the way that temporary lifetimes are currently handled &mdash; it's beneficial to be able to iterate lines of stdin without needing to consider that locking needs to be involved.\n\n@rfcbot resolve better temporary lifetimes"
+    },
+    {
+      "id": 999886213,
+      "author": "rfcbot",
+      "created_at": "2021-12-22T21:19:17Z",
+      "updated_at": "2021-12-22T21:19:17Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/87096#issuecomment-950842917). :bell:"
+    },
+    {
+      "id": 1003620806,
+      "author": "rfcbot",
+      "created_at": "2022-01-01T21:22:03Z",
+      "updated_at": "2022-01-01T21:22:03Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/87096#issuecomment-950842917), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    },
+    {
+      "id": 1004098271,
+      "author": "BurntSushi",
+      "created_at": "2022-01-03T13:37:38Z",
+      "updated_at": "2022-01-03T13:37:38Z",
+      "body": "@rfcbot concern split-is-too-niche\n\nYeah I think there is some concern with `split` here. If we're adding these routines specifically to work around common use cases, then I'm not sure `split` is one of them in a way that's consistent with the rest of std's APIs (which really wants all text oriented processing to happen inside `String`/`&str`). It looks like the FCP is done though, so I'm not sure if registering a concern is possible? I'm just now catching up with stuff after the holidays.\n\nAlso, these APIs are very poorly documented at the moment. I kind of feel like APIs should have full documentation on them before we consider stabilization. For example, I think these APIs should mention the motivation for their existence, in that it permits more convenient line iteration when compared to having to deal with locking stdin explicitly."
+    },
+    {
+      "id": 1019255325,
+      "author": "BurntSushi",
+      "created_at": "2022-01-22T13:10:32Z",
+      "updated_at": "2022-01-22T13:10:32Z",
+      "body": "@rfcbot resolve split-is-too-niche"
+    },
+    {
+      "id": 1019255380,
+      "author": "rfcbot",
+      "created_at": "2022-01-22T13:10:38Z",
+      "updated_at": "2022-01-22T13:10:38Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/87096#issuecomment-950842917). :bell:"
+    }
+  ]
+}

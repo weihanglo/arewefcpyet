@@ -1,0 +1,63 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 149058,
+  "title": "FCW Lint when using an ambiguously glob imported trait",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "LorrensP-2158466",
+  "created_at": "2025-11-18T11:54:03Z",
+  "closed_at": "2026-01-20T18:31:20Z",
+  "labels": [
+    "I-lang-radar",
+    "S-waiting-on-bors",
+    "T-compiler",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 3720174533,
+      "author": "tmandry",
+      "created_at": "2026-01-07T18:25:59Z",
+      "updated_at": "2026-01-07T18:25:59Z",
+      "body": "\nThanks for the change description @LorrensP-2158466. This makes sense to me, with the understanding that the desired end state is to allow the imports, but error on any use of the ambiguously imported traits.\n\n@rfcbot fcp merge lang\n\n"
+    },
+    {
+      "id": 3720174627,
+      "author": "rust-rfcbot",
+      "created_at": "2026-01-07T18:26:00Z",
+      "updated_at": "2026-01-07T18:28:25Z",
+      "body": "Team member @tmandry has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3720175362,
+      "author": "traviscross",
+      "created_at": "2026-01-07T18:26:15Z",
+      "updated_at": "2026-01-07T18:26:15Z",
+      "body": "Sounds right to me.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 3720184477,
+      "author": "nikomatsakis",
+      "created_at": "2026-01-07T18:28:19Z",
+      "updated_at": "2026-01-07T18:28:19Z",
+      "body": "@rfcbot reviewed\n\nThis looks right!"
+    },
+    {
+      "id": 3720184886,
+      "author": "rust-rfcbot",
+      "created_at": "2026-01-07T18:28:27Z",
+      "updated_at": "2026-01-07T18:28:27Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/149058#issuecomment-3720174627). :bell:"
+    },
+    {
+      "id": 3764191318,
+      "author": "rust-rfcbot",
+      "created_at": "2026-01-17T18:33:14Z",
+      "updated_at": "2026-01-17T18:33:14Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/149058#issuecomment-3720174627), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

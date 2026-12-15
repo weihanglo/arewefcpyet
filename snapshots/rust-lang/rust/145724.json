@@ -1,0 +1,62 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 145724,
+  "title": "the `#[track_caller]` shim should not inherit `#[no_mangle]`",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "folkertdev",
+  "created_at": "2025-08-21T20:51:06Z",
+  "closed_at": "2025-10-18T09:28:48Z",
+  "labels": [
+    "I-lang-radar",
+    "S-waiting-on-bors",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 3304629732,
+      "author": "traviscross",
+      "created_at": "2025-09-17T21:32:45Z",
+      "updated_at": "2025-09-17T21:32:45Z",
+      "body": "This PR makes sense to me.  As @folkertdev explained in the meeting, this is really about making function pointers work with `no_mangle` + `track_caller` functions, and it'd be surprising at that level if they didn't.  Given what's currently stable and what we documented in the Reference, it's hard to see any better alternative here.\n\n@rfcbot fcp merge\n\nOver in https://github.com/rust-lang/rust/issues/61415#issuecomment-3304348722, @nikomatsakis also meant to propose this for FCP:\n\n> [@rfcbot](https://github.com/rfcbot) fcp merge\n> \n> After discussion in today's lang-team meeting, I think we should merge this PR. There's some confusion here but from what I understand the goal of this PR is to ensure that `#[track_caller]` fn items can be converted into fn pointers. In that case, the obvious result should be that the fn pointer points to a function with the number of arguments declared in the type (after all, it might also point to a fn without `#[track_caller]`). This is the same as you would get with a dyn Trait dispatch that does not have `#[track_caller]` declared in the trait, which is good.\n> \n> From what I understand, the current behavior is that if #[no_mangle] is included, you wind up with a shim (which has the signature the user declared) and the underlying function (which has an extra argument), both of which have no-mangle and hence which cause linker errors. Bad. But the point here is that you should be able to create a `fn()` from a `#[track_caller]` function (well, or it could've been an error, but that ship has sailed); the `no_mangle` is just a sideshow.\n> \n> This interacts with a curious discovery that (1) `#[track_caller]` and `#[no_mangle]` can be combined, which is not obviously good; (2) the behavior specified in the RFC (the function that receives the name from the no-mangle attribute does NOT have the extra argument) is not what is currently implemented (that receives the name from the no-mangle attribute DOES have the extra argument). But that is not a decision that really interacts with this PR in particular, and anyway, the behavior is stable now and documented in the reference. Also, given that `#[track_caller]` can only be applied to `extern \"Rust\"` functions, the current behavior makes a certain amount of sense: you can't legally call it from anywhere but the Rust compiler, since the ABI is impl defined, and then as long as you are consistent with labeling it with `#[track_caller]`, you might as well preserve the information (it certainly affects our definition of UB, since no-mangle functions must agree on their track-caller status).\n\nI'll check his box as well."
+    },
+    {
+      "id": 3304629808,
+      "author": "rust-rfcbot",
+      "created_at": "2025-09-17T21:32:47Z",
+      "updated_at": "2025-10-02T01:36:12Z",
+      "body": "Team member @traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3306452913,
+      "author": "tmandry",
+      "created_at": "2025-09-18T09:25:35Z",
+      "updated_at": "2025-09-18T09:25:35Z",
+      "body": "The PR makes sense to me. It doesn't seem like we are even limiting our future options with this decision, except to affirm that `#[track_caller] #[no_mangle] fn` (which already works) should continue to work.\n\n@rfcbot reviewed "
+    },
+    {
+      "id": 3306453367,
+      "author": "rust-rfcbot",
+      "created_at": "2025-09-18T09:25:43Z",
+      "updated_at": "2025-09-18T09:25:43Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/145724#issuecomment-3304629808). :bell:"
+    },
+    {
+      "id": 3342695236,
+      "author": "rust-rfcbot",
+      "created_at": "2025-09-28T09:31:35Z",
+      "updated_at": "2025-09-28T09:31:35Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/145724#issuecomment-3304629808), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    },
+    {
+      "id": 3357003625,
+      "author": "scottmcm",
+      "created_at": "2025-10-01T15:36:23Z",
+      "updated_at": "2025-10-01T15:36:23Z",
+      "body": "@rfcbot reviewed\n\nAgreed that the thing you declared should get the name, not the shim getting it too."
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "repo": "rust-lang/reference",
+  "number": 1152,
+  "title": "Specify guarantees for repr(rust) structs",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "Darksonn",
+  "created_at": "2022-01-31T13:06:24Z",
+  "closed_at": "2022-09-19T21:35:01Z",
+  "labels": [
+    "S-waiting-on-author",
+    "T-lang"
+  ],
+  "comments": [
+    {
+      "id": 1075444253,
+      "author": "joshtriplett",
+      "created_at": "2022-03-22T17:51:23Z",
+      "updated_at": "2022-03-22T17:51:23Z",
+      "body": "@rfcbot merge"
+    },
+    {
+      "id": 1075453670,
+      "author": "rfcbot",
+      "created_at": "2022-03-22T18:00:29Z",
+      "updated_at": "2022-08-31T18:02:46Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @cramertj\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [ ] @pnkfelix\n* [x] @scottmcm\n\nConcerns:\n\n* ~~tuple-layout~~ resolved by https://github.com/rust-lang/reference/pull/1152#issuecomment-1233226776\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1129124249,
+      "author": "cramertj",
+      "created_at": "2022-05-17T17:20:19Z",
+      "updated_at": "2022-05-17T17:20:19Z",
+      "body": "@rfcbot concern tuple-layout\n\nSee https://github.com/rust-lang/reference/pull/1152#discussion_r832497012"
+    },
+    {
+      "id": 1233226776,
+      "author": "cramertj",
+      "created_at": "2022-08-31T17:35:38Z",
+      "updated_at": "2022-08-31T17:35:38Z",
+      "body": "@rfcbot resolve tuple-layout\n\nI think the intention is to clarify here that tuple layout and struct layout are not guaranteed to be the same. With that in mind, the rest of this looks great to me! Sorry for forgetting this thread for ages :("
+    },
+    {
+      "id": 1233250883,
+      "author": "rfcbot",
+      "created_at": "2022-08-31T18:02:46Z",
+      "updated_at": "2022-08-31T18:02:46Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/reference/pull/1152#issuecomment-1075453670). :bell:\n\n*psst @joshtriplett, I wasn't able to add the `final-comment-period` label, please do so.*"
+    },
+    {
+      "id": 1242778011,
+      "author": "rfcbot",
+      "created_at": "2022-09-10T18:02:59Z",
+      "updated_at": "2022-09-10T18:02:59Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/reference/pull/1152#issuecomment-1075453670), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon.\n\n*psst @joshtriplett, I wasn't able to add the `finished-final-comment-period` label, please do so.*"
+    }
+  ]
+}

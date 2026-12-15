@@ -1,0 +1,205 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 48594,
+  "title": "Tracking issue for RFC 2046, label-break-value",
+  "kind": "issue",
+  "state": "closed",
+  "author": "Centril",
+  "created_at": "2018-02-27T19:39:26Z",
+  "closed_at": "2022-08-31T17:33:46Z",
+  "labels": [
+    "B-RFC-implemented",
+    "B-unstable",
+    "C-tracking-issue",
+    "F-label_break_value",
+    "S-tracking-needs-summary",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 421625182,
+      "author": "Centril",
+      "created_at": "2018-09-15T19:55:17Z",
+      "updated_at": "2018-09-15T19:55:17Z",
+      "body": "# Stabilization proposal\n\nThe feature was implemented in https://github.com/rust-lang/rust/pull/50045 by @est31 and has been in nightly since 2018-05-16 (+17 weeks) and so it has baked enough for stabilization. Furthermore, there have been no issues reported since the PR that implemented this was merged. All unresolved questions have also been resolved since, and there is strong consensus that `break` should be the surface syntax instead of `return`.\n\nThus, I move to stabilize label-break-value (RFC 2046).\n\n@rfcbot merge\n\n## Report\n\n+ Feature gate:\n    - https://github.com/rust-lang/rust/blob/master/src/test/ui/feature-gates/feature-gate-label_break_value.rs\n    - https://github.com/rust-lang/rust/blob/master/src/test/ui/feature-gates/feature-gate-label_break_value.stderr\n+ Diagnostics: https://github.com/rust-lang/rust/blob/master/src/librustc_passes/diagnostics.rs#L285\n+ Tests:\n    - https://github.com/rust-lang/rust/blob/master/src/test/ui/label/label_break_value_continue.rs\n    - https://github.com/rust-lang/rust/blob/master/src/test/ui/label/label_break_value_unlabeled_break.rs\n    - https://github.com/rust-lang/rust/blob/master/src/test/ui/label/label_break_value_illegal_uses.rs\n    - https://github.com/rust-lang/rust/blob/master/src/test/ui/lint/unused_labels.rs\n    - https://github.com/rust-lang/rust/blob/master/src/test/ui/run-pass/for-loop-while/label_break_value.rs\n\n## TODO before FCP\n\n@rfcbot concern FIXME-in-tests\n\nThe [last test file](https://github.com/rust-lang/rust/blob/master/src/test/ui/run-pass/for-loop-while/label_break_value.rs#L123) currently has a FIXME:\n\n> ```rust\n> // FIXME: ensure that labeled blocks work if produced by macros and in match arms\n> ```\n\nThis should be resolved before stabilizing.\nI wrote some tests to check that the expected behavior wrt. the FIXME is actually implemented:\n\n```rust\n// run-pass\n\n#![feature(label_break_value)]\n\n#[test]\nfn lbv_match_test() {\n    fn test(c: u8, xe: u8, ye: i8) {\n        let mut x = 0;\n        let y = 'a: {\n            match c {\n                0 => break 'a 0,\n                v if { if v % 2 == 0 { break 'a 1; }; v % 3 == 0 } => { x += 1; },\n                v if { 'b: { break 'b v == 5; } } => { x = 41; },\n                _ => {\n                    'b: {\n                        break 'b ();\n                    }\n                },\n            }\n            x += 1;\n            -1\n        };\n\n        assert_eq!(x, xe);\n        assert_eq!(y, ye);\n    }\n\n    test(0, 0, 0);\n    test(1, 1, -1);\n    test(2, 0, 1);\n    test(3, 2, -1);\n    test(5, 42, -1);\n    test(7, 1, -1);\n}\n\n#[test]\nfn lbv_macro_test() {\n    macro_rules! mac1 {\n        ($target:lifetime, $val:expr) => {\n            break $target $val;\n        };\n    }\n    let x: u8 = 'a: {\n        'b: {\n            mac1!('b, 1);\n        };\n        0\n    };\n    assert_eq!(x, 0);\n    let x: u8 = 'a: {\n        'b: {\n            if true {\n                mac1!('a, 1);\n            }\n        };\n        0\n    };\n    assert_eq!(x, 1);\n}\n```\n\n```rust\n// compile-fail\n\n#![feature(label_break_value)]\n\nfn lbv_macro_test_hygiene_respected() {\n    macro_rules! mac2 {\n        ($val:expr) => {\n            break 'a $val;\n        };\n    }\n    let x: u8 = 'a: {\n        'b: {\n            if true {\n                mac2!(2);\n            }\n        };\n        0\n    };\n    assert_eq!(x, 2);\n\n    macro_rules! mac3 {\n        ($val:expr) => {\n            'a: {\n                $val\n            }\n        };\n    }\n    let x: u8 = mac3!('b: {\n        if true {\n            break 'a 3;\n        }\n        0\n    });\n    assert_eq!(x, 3);\n    let x: u8 = mac3!(break 'a 4);\n    assert_eq!(x, 4);\n}\n```\n\nTests similar to these should be added before we move from proposed-FCP to FCP."
+    },
+    {
+      "id": 421625184,
+      "author": "rfcbot",
+      "created_at": "2018-09-15T19:55:17Z",
+      "updated_at": "2018-10-04T19:04:41Z",
+      "body": "Team member @Centril has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @Centril\n* [x] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [ ] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @nrc\n* [x] @pnkfelix\n* [x] @scottmcm\n* [ ] @withoutboats\n\nConcerns:\n\n* cost-benefit (https://github.com/rust-lang/rust/issues/48594#issuecomment-422235234)\n* FIXME-in-tests (https://github.com/rust-lang/rust/issues/48594#issuecomment-421625182)\n* use-cases (https://github.com/rust-lang/rust/issues/48594#issuecomment-422281176)\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 422235234,
+      "author": "nrc",
+      "created_at": "2018-09-18T02:42:56Z",
+      "updated_at": "2018-09-18T02:42:56Z",
+      "body": "@rfcbot concern cost-benefit\n\nFrom the [RFC FCP proposal](https://github.com/rust-lang/rfcs/pull/2046#issuecomment-358794318):\n\n> Another group felt that the \"cost benefit\" of this feature to the language didn't quite make the cut. In other words, the increased complexity that the feature would bring -- put another way, the possibility that people would actually use it and you'd have to read their code, I suppose, as well as the overall size of the language -- wasn't commensurate with its utility.\n\nI still don't think we should have this feature at all. Since it's been implemented has it been used a lot? In the cases that it has been used is it significantly worse to use functions? If there is a benefit here, does it outweigh the cost of making the language larger and more complex?"
+    },
+    {
+      "id": 422281176,
+      "author": "joshtriplett",
+      "created_at": "2018-09-18T07:13:40Z",
+      "updated_at": "2018-09-18T07:13:40Z",
+      "body": "@rfcbot concern use-cases\n\nSummarizing some discussion on Discord: We'd like to see concrete use cases for this, from actual code, that don't come across more clearly when rewritten to not use this feature."
+    },
+    {
+      "id": 450095622,
+      "author": "joshtriplett",
+      "created_at": "2018-12-27T07:40:09Z",
+      "updated_at": "2018-12-27T07:40:09Z",
+      "body": "@withoutboats Thank you for very effectively articulating many of the same objections I hold as well.\n\nI'm going to go ahead and be bold here:\n\n@rfcbot cancel\n@rfcbot postpone"
+    },
+    {
+      "id": 450095623,
+      "author": "rfcbot",
+      "created_at": "2018-12-27T07:40:09Z",
+      "updated_at": "2018-12-27T07:40:09Z",
+      "body": "@joshtriplett proposal cancelled."
+    },
+    {
+      "id": 450095628,
+      "author": "rfcbot",
+      "created_at": "2018-12-27T07:40:11Z",
+      "updated_at": "2018-12-28T05:56:04Z",
+      "body": "Team member @joshtriplett has proposed to postpone this. The next step is review by the rest of the tagged teams:\n\n* [ ] @Centril\n* [ ] @aturon\n* [ ] @cramertj\n* [ ] @eddyb\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [ ] @nrc\n* [ ] @pnkfelix\n* [ ] @scottmcm\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 450242869,
+      "author": "scottmcm",
+      "created_at": "2018-12-27T22:30:40Z",
+      "updated_at": "2018-12-27T22:30:40Z",
+      "body": "I'm going to go ahead and be bold here:\n\n@rfcbot cancel"
+    },
+    {
+      "id": 450242874,
+      "author": "rfcbot",
+      "created_at": "2018-12-27T22:30:40Z",
+      "updated_at": "2018-12-27T22:30:40Z",
+      "body": "@scottmcm proposal cancelled."
+    },
+    {
+      "id": 451672226,
+      "author": "Centril",
+      "created_at": "2019-01-05T17:04:35Z",
+      "updated_at": "2019-01-05T17:04:35Z",
+      "body": "Based on @nrc's change of heart, I move, yet again, to stabilize `label_break_value`.\nMy report can be found in https://github.com/rust-lang/rust/issues/48594#issuecomment-421625182.\n\n@rfcbot merge\n@rfcbot concern FIXME-in-tests\n\nTo ensure that @joshtriplett and @withoutboats have time to raise any concerns they might still have, I'll record such a concern. I'll lift it once they tell me that they have no such concerns or when one of them has raised their own concern.\n\n@rfcbot concern give-boats-and-josh-time-to-raise-any-concerns-they-might-still-have\n\n*As a process note for this issue and for all others, please avoid cancelling proposals back and forth... if you don't think something should move forward, just use concerns for that.*"
+    },
+    {
+      "id": 451672227,
+      "author": "rfcbot",
+      "created_at": "2019-01-05T17:04:35Z",
+      "updated_at": "2020-05-23T01:12:29Z",
+      "body": "Team member @Centril has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Centril\n* [x] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [ ] @nrc\n* [x] @pnkfelix\n* [ ] @scottmcm\n* [ ] @withoutboats\n\nConcerns:\n\n* blocking (https://github.com/rust-lang/rust/issues/48594#issuecomment-451673194)\n* FIXME-in-tests (https://github.com/rust-lang/rust/issues/48594#issuecomment-451672226)\n* ~~give-boats-and-josh-time-to-raise-any-concerns-they-might-still-have~~ resolved by https://github.com/rust-lang/rust/issues/48594#issuecomment-451673282\n* ~~should-close-not-merge~~ resolved by https://github.com/rust-lang/rust/issues/48594#issuecomment-632960804\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 451673194,
+      "author": "withoutboats",
+      "created_at": "2019-01-05T17:16:59Z",
+      "updated_at": "2019-01-05T17:16:59Z",
+      "body": "@rfcbot concern blocking\n\nI've already expressed my position, which is that Rust should not have this feature. I doubt this will be a high enough priority for the project that I can devote the time to engaging in a consensus-reaching process on this proposal any time in the near future."
+    },
+    {
+      "id": 451673282,
+      "author": "Centril",
+      "created_at": "2019-01-05T17:18:05Z",
+      "updated_at": "2019-01-05T17:18:05Z",
+      "body": "@rfcbot resolve  give-boats-and-josh-time-to-raise-any-concerns-they-might-still-have"
+    },
+    {
+      "id": 451685983,
+      "author": "joshtriplett",
+      "created_at": "2019-01-05T19:57:15Z",
+      "updated_at": "2019-01-05T19:57:15Z",
+      "body": "On January 5, 2019 9:18:29 AM PST, Mazdak Farrokhzad <notifications@github.com> wrote:\n>@rfcbot resolve \n>give-boats-and-josh-time-to-raise-any-concerns-they-might-still-have\n\nWe've raised concerns already, and they amount to \"this shouldn't be in the language\". Those concerns aren't going away.\n\nI prefer nrc's notion that macros should be able to generate IR. That seems like a completely reasonable solution for this and many future possibilities, without necessarily adding to the surface syntax of the language.\n"
+    },
+    {
+      "id": 451687411,
+      "author": "Centril",
+      "created_at": "2019-01-05T20:20:04Z",
+      "updated_at": "2019-01-05T20:20:04Z",
+      "body": "@joshtriplett \n\n> We've raised concerns already, and they amount to \"this shouldn't be in the language\". Those concerns aren't going away.\n\nTo be clear I meant registering them with `@rfcbot` because the bot won't see old concerns registered after a proposal has been canceled. I raised that concern *because* I know that you have concerns, as a courtesy to you.\n\n> I prefer nrc's notion that macros should be able to generate IR. That seems like a completely reasonable solution for this and many future possibilities, without necessarily adding to the surface syntax of the language.\n\nI have no idea what that would look like or that it is a better idea; it seems rather speculative (in the sense of \"this might take years before a design is even agreed to\") and more costly than the rather low-cost solution of `break 'label expr` which also has benefits beyond being the result of macro expansion."
+    },
+    {
+      "id": 451711644,
+      "author": "SoniEx2",
+      "created_at": "2019-01-06T03:16:32Z",
+      "updated_at": "2019-01-06T03:16:32Z",
+      "body": "@rfcbot concern ergonomics and optimization/performance (non-rust example of reduced performance and ergonomics https://gist.github.com/SoniEx2/fc5d3614614e4e3fe131#file-special-lua )\n\nidk if I'm using this right\n\n(note how some of the \"desugaring\" (actually I'd say it's quite the opposite of desugaring - goto is a primitive, loops desugar into goto) is quite awful)\n\n(also note that lua lacks labeled anything so it forces you to use goto. even then, I believe at least one break-block would still be required, but probably with cleaner \"desugaring\".)"
+    },
+    {
+      "id": 451727468,
+      "author": "joshtriplett",
+      "created_at": "2019-01-06T09:24:08Z",
+      "updated_at": "2019-01-06T09:24:08Z",
+      "body": "@rfcbot concern should-close-not-merge\n\n(As suggested by @centril on Discord.)"
+    },
+    {
+      "id": 632960804,
+      "author": "joshtriplett",
+      "created_at": "2020-05-23T01:12:28Z",
+      "updated_at": "2020-05-23T01:12:28Z",
+      "body": "I find that I no longer object to this. I would have objected more strongly to the initial concept of labeled break if it were up for consideration today, but given that that concept exists, I don't think it makes sense for me to continue objecting to its application to arbitrary blocks.\n\n(This applies to the current form, using `break`, not to any other syntax.)\n\n@rfcbot resolve should-close-not-merge\n@rfcbot reviewed"
+    },
+    {
+      "id": 644412468,
+      "author": "nikomatsakis",
+      "created_at": "2020-06-15T22:00:12Z",
+      "updated_at": "2020-06-15T22:00:12Z",
+      "body": "@rfcbot fcp cancel\n\nI'm going to cancel the FCP here as it's been blocked forever. We should probably discuss whether we want to push this future through. If nothing else, it seems like it should be updated to take async blocks into account, and it sounds like that adds a new use case for the feature."
+    },
+    {
+      "id": 644412475,
+      "author": "rfcbot",
+      "created_at": "2020-06-15T22:00:14Z",
+      "updated_at": "2020-06-15T22:00:14Z",
+      "body": "@nikomatsakis proposal cancelled."
+    },
+    {
+      "id": 1186582802,
+      "author": "joshtriplett",
+      "created_at": "2022-07-17T18:10:32Z",
+      "updated_at": "2022-07-17T18:10:32Z",
+      "body": "@jyn514 Thank you for the detailed summary!\n\n@rfcbot merge"
+    },
+    {
+      "id": 1186582807,
+      "author": "rfcbot",
+      "created_at": "2022-07-17T18:10:36Z",
+      "updated_at": "2022-08-16T18:41:24Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @cramertj\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1214260644,
+      "author": "scottmcm",
+      "created_at": "2022-08-14T01:10:06Z",
+      "updated_at": "2022-08-14T19:18:14Z",
+      "body": "I remembered the labels involved in this as not being hygienic, but when I went to test that out I was pleased to see that I was wrong about that: <https://play.rust-lang.org/?version=nightly&mode=debug&edition=2021&gist=02c73a78c1098db8fe2e8dd1624f205b>.  So that resolves my biggest worry about this (since I suspect 90% of loop labels in the wild are just `'a`, and that people would pick the same for in-macro uses of this).\n\nOne objection here a few years ago mentioned graydon's [limits to (some) growth](https://graydon2.dreamwidth.org/263429.html) blog post that I wanted to address specifically, since how I see that applying here is different.\n\nFirst, I think we've already paid most of the costs here because of the existence of labelled loops.  `'a: while x > y {` [was already there in Rust 1.0](https://rust.godbolt.org/z/7WK5n3fza).  The extension of that to `break 'a value` for `'a: loop` in [RFC#1624](https://rust-lang.github.io/rfcs/1624-loop-break-value.html) has been [stable for over 5 years](https://blog.rust-lang.org/2017/07/20/Rust-1.19.html#whats-in-1190-stable).  And while neither is common (nor something you'd put in the first few weeks of a rust course, likely), I've not seen a bunch of confusion or bugs related to them.  So yes, `'a: {` is technically another thing to learn/grok/evaluate, but given that one already needs to do the same for `'a: loop {`, `'a: while`, and `'a: for`, I just don't see it as a problem.  (And we already have any \"why can't I use that label as a reference lifetime?\" confusion possibilities from labelled loops, so this doesn't *introduce* such things.)\n\nSecond, this is *the* structured programming scope exiting construct.  All of those that we have already -- `break`, `continue`, and `return` -- are just sugar for this.  For example, `loop { … A …; continue; … B … }` is `loop { 'continue: { … A …; break 'continue; … B … } }`, `loop { … A …; break; … B … }` is `'break: { loop { … A …; break 'break; … B … } }`, and `fn foo() { … A …; return; … B … }` is `fn foo() { 'fn: { … A …; break 'fn; … B … } }`.  Thus the overall size of the \"core\" of rust plausibly decreases with this feature, as the semantics of a bunch of different things can be described by translation to the one core thing.  And the translation of this into a CFG is well-understood, so it's completely disappeared by the time we're in MIR, meaning that this adds no complexity to things working at that level -- like borrow checking or MIR semantics projects.  Not to mention that, on an implementation complexity front, the compiler will likely need to support it internally anyway as part of implementing other features, meaning exposing it has even less impact than it might seem.  (Notably, [the `?` RFC](https://rust-lang.github.io/rfcs/0243-trait-based-exception-handling.html#early-exit-from-any-block) ended up needing this to describe its behaviour, as further demonstration that a Rust specification will likely end up containing something like this anyway.)\n\nSo this isn't something I want to see *often* in Rust code, but I think it's well worth supporting for those few places where it's appropriate, since the cost seems to be low to me.  For example, I could imagine a r-a refactoring for inlining `foo()` where sometimes the cleanest way for it to do that would be as a `'foo: { ... }` block so that `return x`s in the inlined function can become `break 'foo x`s.  Certainly *most* of the time I'd expect it try to rewrite it to `if-else`s or something to avoid needing that, but I'm confident there could still be cases where that's not the best option.  (Honestly, with a time machine I think I'd put this in 1.0 and never have labelled loops at all -- that way the unusual thing of it would stand out even more, the grammar is that much simpler, there's no extra `continue 'foo` concept, and one can still do all the same things.)\n\nI still weakly prefer `return 'label` for this over `break 'label`, but [as I said above](https://github.com/rust-lang/rust/issues/48594#issuecomment-381390664), but I'm fine with `break` since [others](https://github.com/rust-lang/rust/issues/48594#issuecomment-369695742) seem to have much stronger opinions here that `break` is the better choice.\n\n@rfcbot reviewed\n\n---\n\nOh, one other thing as I was re-skimming the thread.  I [still](https://github.com/rust-lang/rust/issues/48594#issuecomment-390811730) consider it a good thing that this *requires* a block.  This isn't the kind of thing that's so pervasive that eliding it is worth allowing.  I do agree it would be [possible](https://github.com/rust-lang/rust/issues/48594#issuecomment-1146744400) to allow it in more places, but I really don't want that.  (This reminds me of attributes, for example -- in general I think it's good to put attributes on blocks, so it's clear to what they apply, rather than support them everywhere and subject people to wondering what `a + #[b] c * d` means.  And similarly, I really don't want to have to define what `a + 'b: c * break 'b d` means.  Having a block gives the label an obvious lexical scope for resolution -- `a + 'b: { c } * break 'b d` is then clearly an error, and `a + 'b: { c * break 'b d }` clearly works, but is silly, giving a dead code lint.)\n\n"
+    },
+    {
+      "id": 1214260650,
+      "author": "rfcbot",
+      "created_at": "2022-08-14T01:10:11Z",
+      "updated_at": "2022-08-14T01:10:11Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/48594#issuecomment-1186582807). :bell:"
+    },
+    {
+      "id": 1217002091,
+      "author": "nikomatsakis",
+      "created_at": "2022-08-16T18:32:08Z",
+      "updated_at": "2022-08-16T18:32:08Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 1225050040,
+      "author": "rfcbot",
+      "created_at": "2022-08-24T01:11:19Z",
+      "updated_at": "2022-08-24T01:11:19Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/48594#issuecomment-1186582807), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 84662,
+  "title": "Move UnwindSafe, RefUnwindSafe, AssertUnwindSafe to core",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "dtolnay",
+  "created_at": "2021-04-28T17:06:06Z",
+  "closed_at": "2021-08-01T05:16:55Z",
+  "labels": [
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors"
+  ],
+  "comments": [
+    {
+      "id": 840010967,
+      "author": "dtolnay",
+      "created_at": "2021-05-12T18:38:00Z",
+      "updated_at": "2021-05-12T18:38:00Z",
+      "body": "We discussed this change briefly in a meeting of the libs team. One concern was that there is a sense we may want to deprecate `UnwindSafe` and `RefUnwindSafe` and remove them as a bound from the `catch_unwind` argument. (Probably this would require an RFC, to get better visibility from people who may currently be finding the bound valuable. There is no way to add it back later!)\n\nFrom following up with @Amanieu, whenever that deprecation were to happen it seems fine to deprecate simultaneously in both places (core::panic and std::panic). In the meantime I think I'd still like to have the traits available for using in trait objects in no_std crates.\n\nGonna try this to get an impression from folks who weren't in that meeting too:\n@rfcbot fcp merge\n@rust-lang/libs"
+    },
+    {
+      "id": 840010980,
+      "author": "rfcbot",
+      "created_at": "2021-05-12T18:38:01Z",
+      "updated_at": "2021-05-14T19:51:36Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [ ] @m-ou-se\n* [ ] @sfackler\n* [x] @yaahc\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 841467989,
+      "author": "rfcbot",
+      "created_at": "2021-05-14T19:52:48Z",
+      "updated_at": "2021-05-14T19:52:48Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/84662#issuecomment-840010980). :bell:"
+    },
+    {
+      "id": 847294468,
+      "author": "rfcbot",
+      "created_at": "2021-05-24T19:53:55Z",
+      "updated_at": "2021-05-24T19:53:55Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/84662#issuecomment-840010980), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

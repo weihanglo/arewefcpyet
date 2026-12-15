@@ -1,0 +1,97 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 1937,
+  "title": "RFC: `?` in `main`",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "zackw",
+  "created_at": "2017-03-01T18:36:46Z",
+  "closed_at": "2017-07-17T22:36:20Z",
+  "labels": [
+    "A-error-handling",
+    "A-expressions",
+    "A-syntax",
+    "T-lang",
+    "T-libs-api",
+    "final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 303823119,
+      "author": "nikomatsakis",
+      "created_at": "2017-05-24T19:12:54Z",
+      "updated_at": "2017-05-24T19:12:54Z",
+      "body": "@rfcbot fcp merge\n\nI move that we **accept** this RFC. The RFC proposes generalizing `main` to permit alternative return types. It permits any return type `T` that implements the `Termination` trait, which basically means `()` (success), `ExitStatus` (success or error, depending on status), `!` (never terminates), and -- notably -- `Result<(), E>` where `E: Error`. This last case permits us to use the `?` operator in main functions, provided that the declare a suitable return type.\n\nThe RFC also describes how we can extend doc tests so that they also support `?` by changing the default `main()` that gets generated.\n\nFinally, it describes how we can modify the unit test runner to support the same family of return types (in addition to the `()` that is supported today), with \"error\" meaning \"test failure\". \n\nThe discussion in the thread has *primarily* focused on the traits. The initial version of the RFC described a somewhat different set of traits that permitted more control over the output, but in the final version, the traits are scaled back and simplified. This means that more advanced applications may want to \"take control\" of the output (e.g., by returning just an `ExitStatus`), but that seems fine."
+    },
+    {
+      "id": 303823121,
+      "author": "rfcbot",
+      "created_at": "2017-05-24T19:12:54Z",
+      "updated_at": "2017-07-06T19:59:28Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @BurntSushi\n* [x] @Kimundi\n* [x] @alexcrichton\n* [x] @aturon\n* [x] @brson\n* [x] @dtolnay\n* [x] @eddyb\n* [x] @nikomatsakis\n* [x] @nrc\n* [x] @pnkfelix\n* [x] @sfackler\n* [x] @withoutboats\n\nConcerns:\n\n* ~~rollout-strategy~~ resolved by https://github.com/rust-lang/rfcs/issues/1937#issuecomment-311185511\n* ~~signals-in-exit-status~~ resolved by https://github.com/rust-lang/rfcs/issues/1937#issuecomment-311185439\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/dikaiosune/rust-dashboard/blob/master/RFCBOT.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 303847041,
+      "author": "dtolnay",
+      "created_at": "2017-05-24T20:47:33Z",
+      "updated_at": "2017-05-24T20:47:33Z",
+      "body": "This seems good to me as long as we agree not to use `description()` for the `Result<(), E>` case like the RFC writes. As far as I know there is no reason to ever use description over Display, right? Most errors will have significantly more helpful Display representation than what the signature of `description` allows.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 303913288,
+      "author": "alexcrichton",
+      "created_at": "2017-05-25T03:33:23Z",
+      "updated_at": "2017-05-25T03:33:23Z",
+      "body": "oh er:\n\n@rfcbot concern rollout-strategy\n\n@rfcbot concern signals-in-exit-status"
+    },
+    {
+      "id": 303913648,
+      "author": "alexcrichton",
+      "created_at": "2017-05-25T03:36:26Z",
+      "updated_at": "2017-05-25T03:36:26Z",
+      "body": "Er only one concern per comment:\n\n@rfcbot concern signals-in-exit-status\n\n(concern actually located in https://github.com/rust-lang/rfcs/pull/1937#issuecomment-303913239)"
+    },
+    {
+      "id": 311185439,
+      "author": "alexcrichton",
+      "created_at": "2017-06-26T21:20:57Z",
+      "updated_at": "2017-06-26T21:20:57Z",
+      "body": "@rfcbot resolved signals-in-exit-status\n\n"
+    },
+    {
+      "id": 311185511,
+      "author": "alexcrichton",
+      "created_at": "2017-06-26T21:21:17Z",
+      "updated_at": "2017-06-26T21:21:17Z",
+      "body": "@rfcbot resolved rollout-strategy\n\nThanks for the updates @zackw!"
+    },
+    {
+      "id": 313508102,
+      "author": "rfcbot",
+      "created_at": "2017-07-06T20:20:35Z",
+      "updated_at": "2017-07-06T20:20:35Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/1937#issuecomment-303823121). :bell:"
+    },
+    {
+      "id": 313508104,
+      "author": "rfcbot",
+      "created_at": "2017-07-06T20:20:35Z",
+      "updated_at": "2017-07-06T20:20:35Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/1937#issuecomment-303823121). :bell:"
+    },
+    {
+      "id": 315635101,
+      "author": "rfcbot",
+      "created_at": "2017-07-16T20:32:40Z",
+      "updated_at": "2017-07-16T20:32:40Z",
+      "body": "The final comment period is now complete."
+    },
+    {
+      "id": 315635102,
+      "author": "rfcbot",
+      "created_at": "2017-07-16T20:32:41Z",
+      "updated_at": "2017-07-16T20:32:41Z",
+      "body": "The final comment period is now complete."
+    }
+  ]
+}

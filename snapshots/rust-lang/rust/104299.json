@@ -1,0 +1,60 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 104299,
+  "title": "Clarify stability guarantee for lifetimes in enum discriminants",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "mkrasnitski",
+  "created_at": "2022-11-11T19:17:16Z",
+  "closed_at": "2023-09-08T15:32:59Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1451325893,
+      "author": "tmandry",
+      "created_at": "2023-03-02T05:34:42Z",
+      "updated_at": "2023-03-02T05:34:42Z",
+      "body": "@rfcbot fcp merge\n\nThis PR documents that the discriminants of enums that are generic over a lifetime do not change when only the concrete value of the lifetime changes.\n\nIt does look related to the decision in https://github.com/rust-lang/rust/pull/101520, but that was about transmutes, and this is about the value of enum discriminants.\n\nI don't see how we could sensibly do anything different here, so I think we should go ahead and document this."
+    },
+    {
+      "id": 1451325906,
+      "author": "rfcbot",
+      "created_at": "2023-03-02T05:34:44Z",
+      "updated_at": "2023-03-14T18:23:23Z",
+      "body": "Team member @tmandry has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @pnkfelix\n* [x] @scottmcm\n* [x] @tmandry\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1458807862,
+      "author": "scottmcm",
+      "created_at": "2023-03-07T20:18:26Z",
+      "updated_at": "2023-03-07T20:18:26Z",
+      "body": "I agree we can't do anything different here -- any attempt would presumably hit the same lifetime soundness issue that's blocking arbitrary specialization -- so it makes sense to guarantee it.\n\n@rfcbot reviewed\n\nThat said, I wonder if we could be more direct about \"will not change\" in the docs somehow, since \"the discriminant\" has a couple different possible meanings (variant index, encoded discriminant, declared discriminant, `mem::Discriminant`).\n\nQuick attempt:\n> The value of a `mem::Discriminant<T>` is independent of any _lifetimes_ in `T`.  As such, reading or writing a `Discriminant<Foo<'a>>` as a `Discriminant<Foo<'b>>` (whether via `transmute` or otherwise) is sound.  (Note that this is **not** true for other kinds of generic parameters; `Discriminant<Foo<A>>` and `Discriminant<Foo<B>>` might be incompatible.)\n"
+    },
+    {
+      "id": 1468615308,
+      "author": "nikomatsakis",
+      "created_at": "2023-03-14T18:23:19Z",
+      "updated_at": "2023-03-14T18:23:19Z",
+      "body": "@rfcbot reviewed\n\nWe are pretty committed to lifetime erasure :)"
+    },
+    {
+      "id": 1468615431,
+      "author": "rfcbot",
+      "created_at": "2023-03-14T18:23:26Z",
+      "updated_at": "2023-03-14T18:23:26Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/104299#issuecomment-1451325906). :bell:"
+    },
+    {
+      "id": 1483237397,
+      "author": "rfcbot",
+      "created_at": "2023-03-24T18:25:15Z",
+      "updated_at": "2023-03-24T18:25:15Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/104299#issuecomment-1451325906), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

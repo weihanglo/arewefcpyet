@@ -1,0 +1,53 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 79850,
+  "title": "Allow unused variables with todo!",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "charles-r-earp",
+  "created_at": "2020-12-09T06:00:10Z",
+  "closed_at": "2021-05-24T17:55:27Z",
+  "labels": [
+    "A-lints",
+    "T-lang",
+    "disposition-close",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 839046965,
+      "author": "nikomatsakis",
+      "created_at": "2021-05-11T19:28:12Z",
+      "updated_at": "2021-05-11T19:28:12Z",
+      "body": "We discussed this in our @rust-lang/lang meeting on [2021-05-04](https://github.com/rust-lang/lang-team/blob/master/minutes/2021-05-04.md#allow-unused-variables-with-todo-rust79850). There was definitely a block of us -- maybe even a consensus -- who felt that, early on in the development process, the avalanche of warnings from rustc for \"WIP\" code could be more annoying than helpful. However, there was generally not a lot of enthusiasm for this *particular* proposal.\n\nOne thing we were thinking about is the proposal from [RFC 2383](https://rust-lang.github.io/rfcs/2383-lint-reasons.html#expect-lint-attribute) (tracking issue: https://github.com/rust-lang/rust/issues/54503) to add a `#[expect(lint)]` level. This level would silence the given lint within the given scope -- but report an error if the lint does not fire.\n\nThe core idea for this was to enable people to silence \"expected\" lints for WIP things without accidentally leaving those silences lints in production code (a theme which also arose on this PR).\n\nBased on the conversation, I'm going to go and ahead and move to close, but if folks from @rust-lang/lang feel that's the wrong decision, please speak up. In any case, I'd like to encourage people to consider work on the `#[expect]` idea!\n\n@rfcbot fcp close\n\n"
+    },
+    {
+      "id": 839047002,
+      "author": "rfcbot",
+      "created_at": "2021-05-11T19:28:13Z",
+      "updated_at": "2021-05-13T22:41:47Z",
+      "body": "Team member @nikomatsakis has proposed to close this. The next step is review by the rest of the tagged team members:\n\n* [ ] @cramertj\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @pnkfelix\n* [x] @scottmcm\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 839185448,
+      "author": "scottmcm",
+      "created_at": "2021-05-11T21:25:30Z",
+      "updated_at": "2021-05-11T21:25:30Z",
+      "body": "@rfcbot reviewed\n\n---\n\nAnother possibility that comes to mind here is somehow deemphasizing some of the less important stylistic lints when there are also bigger concerns found.  I agree that while in the middle of working on something I tend not to care about, say, having accidentally put parens around my `if` condition, but I more likely would like to see that I typo'd a constant so one of the match arms is unreachable, or similar.  (I don't actually have a suggestion for how to do that, just that I'm sympathetic to the general goal here even if I think closing this specific check is the right way to go.)"
+    },
+    {
+      "id": 840877041,
+      "author": "rfcbot",
+      "created_at": "2021-05-13T22:44:50Z",
+      "updated_at": "2021-05-13T22:44:50Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/79850#issuecomment-839047002). :bell:"
+    },
+    {
+      "id": 846635703,
+      "author": "rfcbot",
+      "created_at": "2021-05-23T22:45:02Z",
+      "updated_at": "2021-05-23T22:45:02Z",
+      "body": "The final comment period, with a disposition to **close**, as per the [review above](https://github.com/rust-lang/rust/pull/79850#issuecomment-839047002), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 107462,
+  "title": "Implement `FromIterator` for `(impl Default + Extend, impl Default + Extend)`",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "WaffleLapkin",
+  "created_at": "2023-01-30T09:06:02Z",
+  "closed_at": "2024-04-14T05:18:12Z",
+  "labels": [
+    "A-iterators",
+    "S-waiting-on-bors",
+    "S-waiting-on-fcp",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors"
+  ],
+  "comments": [
+    {
+      "id": 1954799936,
+      "author": "Amanieu",
+      "created_at": "2024-02-20T18:15:22Z",
+      "updated_at": "2024-02-20T18:15:22Z",
+      "body": "We discussed this in the libs-api meeting today. We're happy to add this, but it should include a doc comment with an example.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 1954799992,
+      "author": "rfcbot",
+      "created_at": "2024-02-20T18:15:24Z",
+      "updated_at": "2024-04-03T18:11:11Z",
+      "body": "Team member @Amanieu has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [ ] @m-ou-se\n\nConcerns:\n\n* ~~doc-example~~ resolved by https://github.com/rust-lang/rust/pull/107462#issuecomment-2035277372\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1969076703,
+      "author": "BurntSushi",
+      "created_at": "2024-02-28T14:16:10Z",
+      "updated_at": "2024-02-28T14:16:10Z",
+      "body": "@rfcbot concern doc-example\n\nI'm just registering this to make sure this impl gets some docs _with an example_ before it's officially stabilized."
+    },
+    {
+      "id": 2035277372,
+      "author": "BurntSushi",
+      "created_at": "2024-04-03T18:11:08Z",
+      "updated_at": "2024-04-03T18:11:08Z",
+      "body": "@rfcbot resolve doc-example"
+    },
+    {
+      "id": 2035277516,
+      "author": "rfcbot",
+      "created_at": "2024-04-03T18:11:13Z",
+      "updated_at": "2024-04-03T18:11:13Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/107462#issuecomment-1954799992). :bell:"
+    },
+    {
+      "id": 2053720884,
+      "author": "rfcbot",
+      "created_at": "2024-04-13T18:13:52Z",
+      "updated_at": "2024-04-13T18:13:52Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/107462#issuecomment-1954799992), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

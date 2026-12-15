@@ -1,0 +1,37 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 9221,
+  "title": "Added support for negative --jobs parameter, counting backwards from max CPUs.",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "orlp",
+  "created_at": "2021-03-01T16:10:00Z",
+  "closed_at": "2021-12-14T17:52:03Z",
+  "labels": [
+    "S-waiting-on-author",
+    "T-cargo"
+  ],
+  "comments": [
+    {
+      "id": 791750838,
+      "author": "alexcrichton",
+      "created_at": "2021-03-05T22:24:05Z",
+      "updated_at": "2021-03-05T22:24:05Z",
+      "body": "Ok this seems reasonable enough to me to go ahead and merge. We'll be trailblazers here in that there's not really any precedent for this, but I don't think that's the end of the world.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 791750863,
+      "author": "rfcbot",
+      "created_at": "2021-03-05T22:24:06Z",
+      "updated_at": "2021-03-08T16:13:46Z",
+      "body": "Team member @alexcrichton has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Eh2406\n* [x] @alexcrichton\n* [ ] @ehuss\n* [x] @joshtriplett\n\nConcerns:\n\n* docs (https://github.com/rust-lang/cargo/pull/9221#issuecomment-792866763)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 792866763,
+      "author": "ehuss",
+      "created_at": "2021-03-08T16:13:44Z",
+      "updated_at": "2021-03-08T16:13:44Z",
+      "body": "@rfcbot concern docs\n\nThis needs some documentation updates. Can you make the following updates?\n\n* https://github.com/rust-lang/cargo/blob/master/src/doc/man/includes/options-jobs.md\n    * And then go to `src/doc` and run `./build-man.sh` to rebuild the man pages (docs [here](https://github.com/rust-lang/cargo/tree/master/src/doc#building-the-man-pages))\n* I think a mention in the [config docs](https://github.com/rust-lang/cargo/blob/master/src/doc/src/reference/config.md#buildjobs) would also be good.\n\n"
+    }
+  ]
+}

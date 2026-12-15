@@ -1,0 +1,120 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 96992,
+  "title": "Tracking Issue for `waker_getters`",
+  "kind": "issue",
+  "state": "closed",
+  "author": "oxalica",
+  "created_at": "2022-05-12T19:32:31Z",
+  "closed_at": "2024-09-05T10:10:48Z",
+  "labels": [
+    "A-async-await",
+    "AsyncAwait-Triaged",
+    "C-tracking-issue",
+    "I-async-nominated",
+    "T-libs-api",
+    "WG-async",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1902780274,
+      "author": "dtolnay",
+      "created_at": "2024-01-21T22:01:13Z",
+      "updated_at": "2024-01-21T22:38:28Z",
+      "body": "@rust-lang/libs-api:\n@rfcbot fcp merge\n\nI propose that we stabilize the following 3 accessors, which have been available since Rust 1.60-nightly (2 years).\n\n```rust\n// core::task\nimpl RawWaker {\n    pub fn data(&self) -> *const ();\n    pub fn vtable(&self) -> &'static RawWakerVTable;\n}\nimpl Waker {\n    pub fn as_raw(&self) -> &RawWaker;\n}\n```\n\nThe use case is described succinctly and convincingly in https://github.com/rust-lang/rust/issues/96992#issuecomment-1343487771.\n\n> It's effectively downcast_ref for Waker. It allows validating Waker VTables, ad-hoc optimization, or retrieving data from known Wakers, where the async runtime only supports Wakers from itself.\n\n[Here is code in `embassy-executor` that needs downcasting, and does it in a nasty way today to work around the lack of stable accessors.](https://github.com/embassy-rs/embassy/blob/43b6258a69b12e6b01f8d1f69626174579420c81/embassy-executor/src/raw/waker.rs#L35-L52) The workaround involves assuming implementation details of the standard library's data structures and compiler's struct layout.\n\n```rust\nfn task_from_waker(waker: &Waker) -> TaskRef {\n    ///🤞\n    struct WakerHack {\n        data: *const (),\n        vtable: &'static RawWakerVTable,\n    }\n\n    let hack: &WakerHack = unsafe { mem::transmute(waker) };\n    if hack.vtable != &VTABLE {\n        panic!(\"Found waker not created by the Embassy executor. `embassy_time::Timer` only works with the Embassy executor.\");\n    }\n\n    unsafe { TaskRef::from_ptr(hack.data as *const TaskHeader) }\n}\n```\n\nBy making stable accessors available, this would be:\n\n```rust\nfn task_from_waker(waker: &Waker) -> TaskRef {\n    let raw_waker = waker.as_raw();     // <--\n    if raw_waker.vtable() != &VTABLE {  // <--\n        panic!(\"...\");\n    }\n    let ptr = raw_waker.data();         // <--\n    unsafe { TaskRef::from_ptr(ptr as *const TaskHeader) }\n}\n```\n\nThe importance of this use case is reinforced by https://github.com/rust-lang/rust/issues/96992#issuecomment-1900106571, and https://github.com/rust-lang/rust/issues/96992#issuecomment-1880141049.\n\n### Alternatives\n\nI would be open to considering making public fields on `RawWaker`, instead of accessors. This is in fact what is shown in the [`core::task` stabilization RFC](https://rust-lang.github.io/rfcs/2592-futures.html#waking-up). As far as I can tell, https://github.com/rust-lang/rfcs/pull/2592#issuecomment-458944053 is what precipitated the change to private fields under the possibility that adding a 3rd field `Option<TypeId>` would turn out to be useful, which seems obsolete as a rationale.\n\n```rust\n// core::task\npub struct RawWaker {\n    pub data: *const (),\n    pub vtable: &'static RawWakerVTable,\n}\nimpl RawWaker {\n    pub const fn new(data: *const (), vtable: &'static RawWakerVTable) -> Self;  // (already stable)\n}\n```\n\nOr, move the accessors to `Waker` and phase out the use of `RawWaker`. I tried looking into why `Waker` and `RawWaker` are separate types and failed to find a good reason. My guess is this pre-dates the separation of `Waker` from `Context`, and might no longer be well motivated now that `Context` serves as our extension point going forward (for things like [`LocalWaker` support](https://github.com/rust-lang/libs-team/issues/191)) and `Waker` will remain permanently just a `RawWaker` as articulated in https://github.com/rust-lang/rust/issues/96992#issuecomment-1900106571.\n\n```rust\n// core::task\npub struct Waker {\n    data: *const (),\n    vtable: &'static RawWakerVTable,\n}\nimpl Waker {\n    pub const unsafe fn new(data: *const (), vtable: &'static RawWakerVTable) -> Self;\n    pub fn data(&self) -> *const ();\n    pub fn vtable(&self) -> &'static RawWakerVTable;\n    #[deprecated]\n    pub unsafe fn from_raw(waker: RawWaker) -> Self;\n}\n```"
+    },
+    {
+      "id": 1902780285,
+      "author": "rfcbot",
+      "created_at": "2024-01-21T22:01:15Z",
+      "updated_at": "2024-02-13T16:48:59Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [ ] @m-ou-se\n\nConcerns:\n\n* Alternative 1: public RawWaker fields (https://github.com/rust-lang/rust/issues/96992#issuecomment-1902780569)\n* Alternative 2: phase out RawWaker (https://github.com/rust-lang/rust/issues/96992#issuecomment-1902780569)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1902780569,
+      "author": "dtolnay",
+      "created_at": "2024-01-21T22:02:28Z",
+      "updated_at": "2024-01-21T22:02:28Z",
+      "body": "@rfcbot concern Alternative 1: public RawWaker fields\n@rfcbot concern Alternative 2: phase out RawWaker"
+    },
+    {
+      "id": 1906570410,
+      "author": "dtolnay",
+      "created_at": "2024-01-23T17:29:37Z",
+      "updated_at": "2024-01-23T17:29:37Z",
+      "body": "@rfcbot fcp cancel\n\nWe talked about this in today's libs-api meeting and think we're on board with giving `RawWaker` public `data` and `vtable` fields, rather than a `.data()` and `.vtable()` accessor method\n\nLet me go ahead and FCP that (Alternative 1 from above)."
+    },
+    {
+      "id": 1906570478,
+      "author": "rfcbot",
+      "created_at": "2024-01-23T17:29:39Z",
+      "updated_at": "2024-01-23T17:29:39Z",
+      "body": "@dtolnay proposal cancelled."
+    },
+    {
+      "id": 1906586789,
+      "author": "dtolnay",
+      "created_at": "2024-01-23T17:37:21Z",
+      "updated_at": "2024-01-23T17:37:21Z",
+      "body": "@rust-lang/libs-api:\n@rfcbot fcp merge\n\nI propose stabilizing the following counterproposal:\n\n```rust\n// core::task\nimpl Waker {\n    pub fn as_raw(&self) -> &RawWaker;  // unstable since 1.60-nightly\n}\npub struct RawWaker {\n    pub data: *const (),                  // change from private to public\n    pub vtable: &'static RawWakerVTable,  // change from private to public\n}\n```\n\nand **deleting** these 2 unstable accessors currently tracked by this tracking issue:\n\n```rust\nimpl RawWaker {\n    pub fn data(&self) -> *const ();\n    pub fn vtable(&self) -> &'static RawWakerVTable;\n}\n```\n\n`RawWaker` was originally stabilized with private fields related to a plan to maybe add a 3rd field `Option<TypeId>` (https://github.com/rust-lang/rfcs/pull/2592#issuecomment-458944053).\n\nAn `Option<TypeId>` field was envisioned to support downcasting Waker based on the type of object pointed to by `data`.\n\nInstead, modern implementations such as embassy have done downcasting based on the value of `vtable`, not the type of the object pointed by `data`. This is just as good and no separate `TypeId` is needed. See https://github.com/rust-lang/rust/issues/96992#issuecomment-1902780274 for links to the relevant code."
+    },
+    {
+      "id": 1906586850,
+      "author": "rfcbot",
+      "created_at": "2024-01-23T17:37:23Z",
+      "updated_at": "2024-02-13T16:49:05Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [ ] @m-ou-se\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1941992457,
+      "author": "rfcbot",
+      "created_at": "2024-02-13T16:49:35Z",
+      "updated_at": "2024-02-13T16:49:35Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/96992#issuecomment-1906586850). :bell:"
+    },
+    {
+      "id": 1941997658,
+      "author": "dtolnay",
+      "created_at": "2024-02-13T16:52:29Z",
+      "updated_at": "2024-02-13T16:52:29Z",
+      "body": "@rfcbot fcp cancel"
+    },
+    {
+      "id": 1941997752,
+      "author": "rfcbot",
+      "created_at": "2024-02-13T16:52:33Z",
+      "updated_at": "2024-02-13T16:52:33Z",
+      "body": "@dtolnay proposal cancelled."
+    },
+    {
+      "id": 1941998046,
+      "author": "dtolnay",
+      "created_at": "2024-02-13T16:52:42Z",
+      "updated_at": "2024-02-13T16:52:42Z",
+      "body": "@rfcbot fcp merge\n\nThis is Alternative 2 from https://github.com/rust-lang/rust/issues/96992#issuecomment-1902780274.\n\nBy adding accessors (`data` and `vtable`) *and* constructor (`new`) on `Waker`, the `RawWaker` type becomes vestigial. There should never be any remaining reason to use `RawWaker`.\n\n```rust\n// core::task\n\npub struct Waker {\n    data: *const (),\n    vtable: &'static RawWakerVTable,\n}\n\nimpl Waker {\n    pub const unsafe fn new(data: *const (), vtable: &'static RawWakerVTable) -> Self;\n    pub fn data(&self) -> *const ();\n    pub fn vtable(&self) -> &'static RawWakerVTable;\n\n    // will do separate FCP later to deprecate (not part of this FCP)\n    #[deprecated]\n    pub unsafe fn from_raw(waker: RawWaker) -> Self;\n}\n\n// will do separate FCP later to deprecate (not part of this FCP)\n#[deprecated]\npub struct RawWaker {...}\n```"
+    },
+    {
+      "id": 1941998099,
+      "author": "rfcbot",
+      "created_at": "2024-02-13T16:52:44Z",
+      "updated_at": "2024-02-14T12:38:00Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [ ] @m-ou-se\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1942010382,
+      "author": "rfcbot",
+      "created_at": "2024-02-13T16:59:37Z",
+      "updated_at": "2024-02-13T16:59:37Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/96992#issuecomment-1941998099). :bell:"
+    },
+    {
+      "id": 1961679831,
+      "author": "rfcbot",
+      "created_at": "2024-02-23T16:59:41Z",
+      "updated_at": "2024-02-23T16:59:41Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/96992#issuecomment-1941998099), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

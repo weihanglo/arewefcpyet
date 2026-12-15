@@ -1,0 +1,69 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 149218,
+  "title": "Make PinCoerceUnsized require Deref",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "theemathas",
+  "created_at": "2025-11-22T16:12:21Z",
+  "closed_at": "2026-03-25T16:52:22Z",
+  "labels": [
+    "A-coercions",
+    "A-pin",
+    "I-lang-radar",
+    "O-SGX",
+    "T-lang",
+    "T-libs-api",
+    "T-types",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "needs-fcp",
+    "relnotes",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 3721507988,
+      "author": "traviscross",
+      "created_at": "2026-01-08T01:22:48Z",
+      "updated_at": "2026-01-08T02:12:21Z",
+      "body": "*Proposal*: Let's merge this PR, but in accepting this let's leave open the question of whether `Deref` should be a supertrait of `PinCoerceUnsized` or whether we'd be better served doing something else.\n\n@rfcbot fcp merge lang,libs-api\n"
+    },
+    {
+      "id": 3721508032,
+      "author": "rust-rfcbot",
+      "created_at": "2026-01-08T01:22:50Z",
+      "updated_at": "2026-02-04T16:29:47Z",
+      "body": "Team member @traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @scottmcm\n* [ ] @the8472\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3750969095,
+      "author": "tmandry",
+      "created_at": "2026-01-14T18:18:21Z",
+      "updated_at": "2026-01-14T18:18:21Z",
+      "body": "Agreed with the plan to revisit the `PinCoerceUnsized`/`Deref` relationship when we go to stabilize that. The removed coercion from `Pin<&mut T>` to `Pin<*{const,mut} dyn Trait>` can be added back later.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 3750972172,
+      "author": "nikomatsakis",
+      "created_at": "2026-01-14T18:19:10Z",
+      "updated_at": "2026-01-14T18:19:10Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 3848463585,
+      "author": "rust-rfcbot",
+      "created_at": "2026-02-04T16:30:26Z",
+      "updated_at": "2026-02-04T16:30:26Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/149218#issuecomment-3721508032). :bell:"
+    },
+    {
+      "id": 3902139740,
+      "author": "rust-rfcbot",
+      "created_at": "2026-02-14T16:32:52Z",
+      "updated_at": "2026-02-14T16:32:52Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/149218#issuecomment-3721508032), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

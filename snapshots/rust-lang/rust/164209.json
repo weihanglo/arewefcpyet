@@ -1,0 +1,87 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 164209,
+  "title": "stabilize `-Znext-solver=globally`",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "lcnr",
+  "created_at": "2026-10-12T14:11:15Z",
+  "closed_at": "2026-12-04T22:54:37Z",
+  "labels": [
+    "A-CI",
+    "A-compiletest",
+    "A-rustc-dev-guide",
+    "A-testsuite",
+    "I-lang-radar",
+    "T-bootstrap",
+    "T-clippy",
+    "T-compiler",
+    "T-infra",
+    "T-lang",
+    "T-types",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "relnotes",
+    "to-announce",
+    "waived-reference-pr"
+  ],
+  "comments": [
+    {
+      "id": 6126178922,
+      "author": "lcnr",
+      "created_at": "2026-10-12T14:21:45Z",
+      "updated_at": "2026-10-12T14:24:11Z",
+      "body": "instead of pinging individual teams which are affected by this change here, let's go with\n\n@rust-lang/all this stabilization results in a huge amount of changes and is definitely unusual as far as stabilizations go. If you have any questions or concerns here or you would like more information on any of the changes, please don't hesitate to reach out  [on zulip](https://rust-lang.zulipchat.com/#narrow/channel/364551-t-types.2Ftrait-system-refactor/topic/casual.20chat.20and.20support/with/630519246).\n\n@rfcbot fcp merge types"
+    },
+    {
+      "id": 6126179916,
+      "author": "rust-rfcbot",
+      "created_at": "2026-10-12T14:21:48Z",
+      "updated_at": "2026-10-23T17:06:06Z",
+      "body": "@lcnr has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @BoxyUwU\n* [x] @jackh726\n* [x] @lcnr\n* [x] @oli-obk\n* [x] @spastorino\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 6163784802,
+      "author": "rust-rfcbot",
+      "created_at": "2026-10-14T08:03:16Z",
+      "updated_at": "2026-10-14T08:03:16Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/164209#issuecomment-6126179916). :bell:"
+    },
+    {
+      "id": 6321098905,
+      "author": "nikomatsakis",
+      "created_at": "2026-10-21T16:32:03Z",
+      "updated_at": "2026-10-21T16:32:22Z",
+      "body": "@rfcbot concern just-messing-with-you\n\nWait, this happened way too fast. Can we spend a few more years discussing?\n\n(Luckily for the team, I gave up my types team checkboxes ;)\n\n"
+    },
+    {
+      "id": 6321115415,
+      "author": "nikomatsakis",
+      "created_at": "2026-10-21T16:32:46Z",
+      "updated_at": "2026-10-21T16:32:46Z",
+      "body": "@rfcbot resolve just-messing-with-you\n\nJust in case I do still have the ability to block progress here 😁 \n\n"
+    },
+    {
+      "id": 6321816393,
+      "author": "tmandry",
+      "created_at": "2026-10-21T17:05:21Z",
+      "updated_at": "2026-10-21T18:08:52Z",
+      "body": "I'm grateful for the enormous effort that went into this, and for the care and attention to detail that everyone showed in landing this work and preparing this stabilization.\n\nWe previously discussed with @lcnr that the stabilization is big enough to warrant lang review. This didn't happen on this PR, so lcnr and I agreed that we should break off an issue for the lang team to FCP separately.\n\nThe lang team will review this as a product-level decision for the language; we trust the types team to handle the details. So the question is this: Do we think the cost of stabilizing the new trait solver is worth it, compared to the cost of not stabilizing it? From talking to the members of lang I think we all believe the answer is yes, and I opened #164701 to record that consensus formally.\n\n@rfcbot concern finish lang team review"
+    },
+    {
+      "id": 6323029102,
+      "author": "tmandry",
+      "created_at": "2026-10-21T18:05:51Z",
+      "updated_at": "2026-10-21T18:05:51Z",
+      "body": "@rfcbot resolve finish lang team review\n\n#164701 is in FCP. We can proceed with the waiting period for both FCPs in parallel."
+    },
+    {
+      "id": 6381801860,
+      "author": "rust-rfcbot",
+      "created_at": "2026-10-24T08:07:43Z",
+      "updated_at": "2026-10-24T08:07:43Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/164209#issuecomment-6126179916), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

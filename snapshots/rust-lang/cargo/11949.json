@@ -1,0 +1,46 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 11949,
+  "title": "Use registry.default for login/logout",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "ehuss",
+  "created_at": "2023-04-09T17:21:02Z",
+  "closed_at": "2023-04-12T14:38:20Z",
+  "labels": [
+    "A-cli",
+    "A-registries",
+    "A-registry-authentication",
+    "A-sparse-registry",
+    "Command-login",
+    "Command-logout",
+    "S-waiting-on-bors",
+    "T-cargo",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 1501961640,
+      "author": "epage",
+      "created_at": "2023-04-10T15:33:21Z",
+      "updated_at": "2023-04-10T15:33:21Z",
+      "body": "> I'm a bit uncertain how to proceed, since this is technically a breaking change particularly if someone has scripted it. I suspect that the number of users that use registry.default is very small, and those that script cargo login are even smaller, and thus the intersection is probably small or nonexistent. However, there is some risk here.\n\nTechnically, any behavior change from any big fix could be a breaking change.  Since this was the former `login` behavior, the documentation still says it works that way, and the use case seems small, I'm inclined to say let's merge this.\n\nHowever, I think it would be good to do a straw poll on whether we should risk breaking some people with this bug fix.  Note that `logout` is not yet stablized (#11950) so only `login` users would be potentially broken.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 1501961668,
+      "author": "rfcbot",
+      "created_at": "2023-04-10T15:33:22Z",
+      "updated_at": "2023-04-11T21:45:16Z",
+      "body": "Team member @epage has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Eh2406\n* [x] @Muscraft\n* [x] @arlosi\n* [x] @ehuss\n* [x] @epage\n* [ ] @joshtriplett\n* [ ] @weihanglo\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1504139300,
+      "author": "rfcbot",
+      "created_at": "2023-04-11T21:45:33Z",
+      "updated_at": "2023-04-11T21:45:33Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/cargo/pull/11949#issuecomment-1501961668). :bell:"
+    }
+  ]
+}

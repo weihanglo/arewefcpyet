@@ -1,0 +1,32 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 166571,
+  "title": "fix `core::ffi::*` types for UEFI targets",
+  "kind": "pull_request",
+  "state": "open",
+  "author": "folkertdev",
+  "created_at": "2026-11-25T20:38:38Z",
+  "closed_at": null,
+  "labels": [
+    "S-waiting-on-review",
+    "T-libs",
+    "disposition-merge",
+    "proposed-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 7325290520,
+      "author": "tgross35",
+      "created_at": "2026-12-01T20:48:03Z",
+      "updated_at": "2026-12-01T20:48:03Z",
+      "body": "So the net change is `c_char` from unsigned to signed, and `c_long`/`c_ulong` from 64 to 32 bits? That seems reasonable but we'll need the target maintainers to confirm.\n\nI believe we've done FCPs on previous changes to FFI types, starting this one with the assumption that target maintainers will okay the change.\n\n@rfcbot fcp merge libs\n\n> From my reading, we should basically always treat `uefi` as `windows`, and this makes using `cfg(windows)` kind of dangerous in `core` and `std`.\n\nThis is kind of tricky, we have other less severe situations like that where e.g. target_env of `ohos` and `musl`. Yet another case for cfg aliases I suppose."
+    },
+    {
+      "id": 7325292597,
+      "author": "rust-rfcbot",
+      "created_at": "2026-12-01T20:48:08Z",
+      "updated_at": "2026-12-08T17:43:53Z",
+      "body": "@tgross35 has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @ChrisDenton\n* [ ] @Mark-Simulacrum\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [x] @nia-e\n* [ ] @the8472\n* [ ] @thomcc\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/libs-ping: FCP proposed for libs, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    }
+  ]
+}

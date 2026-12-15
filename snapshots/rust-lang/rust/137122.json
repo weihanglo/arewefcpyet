@@ -1,0 +1,62 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 137122,
+  "title": "Specialize `Iterator::eq{_by}` for `TrustedLen` iterators",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "yotamofek",
+  "created_at": "2025-02-16T10:52:08Z",
+  "closed_at": "2025-09-19T02:18:04Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-libs",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 2669499833,
+      "author": "the8472",
+      "created_at": "2025-02-19T18:54:12Z",
+      "updated_at": "2025-02-19T18:54:12Z",
+      "body": "We discussed this during today's libs meeting, albeit with limited attendance.\nThose present didn't object to either approach (TrustedLen or sized_hint), but this PR we want to go with the TrustedLen approach since that should be the least controversial one.\nIt could be expanded to size_hint in a followup PR and be discussed separately there, if there's appetite for that.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 2669499914,
+      "author": "rfcbot",
+      "created_at": "2025-02-19T18:54:15Z",
+      "updated_at": "2025-08-27T16:04:10Z",
+      "body": "Team member @the8472 has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @cuviper\n* [ ] @joshtriplett\n* [x] @m-ou-se\n* [x] @the8472\n* [x] @thomcc\n\nConcerns:\n\n* ~~side-effects~~ resolved by https://github.com/rust-lang/rust/pull/137122#issuecomment-3228815840\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2669558898,
+      "author": "cuviper",
+      "created_at": "2025-02-19T19:23:48Z",
+      "updated_at": "2025-02-19T19:23:48Z",
+      "body": "Let's formally register that...\n\n@rfcbot concern side-effects\n\nCan we get a crater-test run to gauge this?"
+    },
+    {
+      "id": 3228815840,
+      "author": "cuviper",
+      "created_at": "2025-08-27T16:04:06Z",
+      "updated_at": "2025-08-27T16:04:06Z",
+      "body": "@rfcbot resolve side-effects\n@rfcbot reviewed"
+    },
+    {
+      "id": 3228816327,
+      "author": "rust-rfcbot",
+      "created_at": "2025-08-27T16:04:12Z",
+      "updated_at": "2025-08-27T16:04:12Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/137122#issuecomment-2669499914). :bell:"
+    },
+    {
+      "id": 3262499336,
+      "author": "rust-rfcbot",
+      "created_at": "2025-09-06T16:05:36Z",
+      "updated_at": "2025-09-06T16:05:36Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/137122#issuecomment-2669499914), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 30877,
+  "title": "Tracking issue for RangeBounds",
+  "kind": "issue",
+  "state": "closed",
+  "author": "durka",
+  "created_at": "2016-01-13T18:46:03Z",
+  "closed_at": "2018-05-26T01:09:14Z",
+  "labels": [
+    "B-unstable",
+    "C-tracking-issue",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 302145224,
+      "author": "sfackler",
+      "created_at": "2017-05-17T16:27:47Z",
+      "updated_at": "2017-05-17T16:27:47Z",
+      "body": "Seems reasonable to FCP for stabilization. I'd be fine renaming as part of that!\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 302149895,
+      "author": "rfcbot",
+      "created_at": "2017-05-17T16:44:52Z",
+      "updated_at": "2017-05-23T23:55:49Z",
+      "body": "Team member @sfackler has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @BurntSushi\n* [x] @Kimundi\n* [x] @alexcrichton\n* [x] @aturon\n* [x] @brson\n* [x] @dtolnay\n* [x] @sfackler\n\nNo concerns currently listed.\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/dikaiosune/rust-dashboard/blob/master/RFCBOT.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 303582273,
+      "author": "rfcbot",
+      "created_at": "2017-05-24T00:46:18Z",
+      "updated_at": "2017-05-24T00:46:18Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/30877#issuecomment-302149895). :bell:"
+    },
+    {
+      "id": 305939575,
+      "author": "rfcbot",
+      "created_at": "2017-06-03T01:00:06Z",
+      "updated_at": "2017-06-03T01:00:06Z",
+      "body": "The final comment period is now complete."
+    },
+    {
+      "id": 330014651,
+      "author": "dtolnay",
+      "created_at": "2017-09-17T03:41:25Z",
+      "updated_at": "2017-09-17T03:41:25Z",
+      "body": "There is a PR to stabilize this in #44564 but from the discussion here it doesn't look like we are ready for that yet.\n\n@rfcbot fcp cancel\n\nHere is a summary of what has happened since the FCP:\n\n- Naming? \"RangeBounds\" seems to be preferred over \"RangeArgument\" because nothing limits it to being used in argument position.\n\n- Do we want a constraint of T: PartialOrd on the type parameter of RangeArgument? With implied bounds, such bounds are now more useful than they have been in the past. Answer: no.\n\n- Do we need methods like `contains` and `is_empty` on the RangeArgument trait? Answer: no.\n\n- #42268 tried to move alloc::Bound to core::collections::Bound but it didn't work out.\n\n- #42745 moved alloc::Bound to core::ops::Bound and alloc::range::RangeArgument to core::ops::RangeArgument, deprecated std::collections::range in favor of std::ops and alloc::range in favor of core::ops. Also stabilized it all. Reverted in #42991 because it was not ready to stabilize, but with a promise to move things back to core in a subsequent PR.\n\n- #43033 tried to replace alloc::range::RangeArgument trait with a core::ops::RangeBounds struct holding a pair of Bound\\<T> with some From impls. Moved alloc::Bound to core::ops::Bound. Deprecated std::collections::range in favor of std::ops and alloc::range in favor of core::ops. PR was one rebase away from being merged but went inactive.\n\n- #44518 is a rebase of the previous. There appears to be a roadblock with borrowed ranges."
+    },
+    {
+      "id": 330017843,
+      "author": "rfcbot",
+      "created_at": "2017-09-17T04:03:51Z",
+      "updated_at": "2017-09-17T04:03:51Z",
+      "body": "@dtolnay proposal cancelled."
+    },
+    {
+      "id": 377552775,
+      "author": "SimonSapin",
+      "created_at": "2018-03-30T15:42:20Z",
+      "updated_at": "2018-03-30T15:42:20Z",
+      "body": "The libs team discussed this and consensus was to **stabilize** after renaming the methods to `start_bound` and `end_bound` to avoid name collision with new inherent `start` and `end` methods of `RangeInclusive`.\n\n@rfcbot fcp merge\n\nAffected APIs are:\n\n```rust\npub trait RangeBounds<T: ?Sized> {\n    fn start_bound(&self) -> Bound<&T>;\n    fn end_bound(&self) -> Bound<&T>;\n}\n\nimpl<T: ?Sized> RangeBounds<T> for RangeFull {…}\nimpl<T> RangeBounds<T> for RangeFrom<T> {…}\nimpl<T> RangeBounds<T> for RangeTo<T> {…}\nimpl<T> RangeBounds<T> for Range<T> {…}\nimpl<T> RangeBounds<T> for RangeInclusive<T> {…}\nimpl<T> RangeBounds<T> for RangeToInclusive<T> {…}\nimpl<T> RangeBounds<T> for (Bound<T>, Bound<T>) {…}\nimpl<'a, T: ?Sized + 'a> RangeBounds<T> for (Bound<&'a T>, Bound<&'a T>) {…}\nimpl<'a, T> RangeBounds<T> for RangeFrom<&'a T> {…}\nimpl<'a, T> RangeBounds<T> for RangeTo<&'a T> {…}\nimpl<'a, T> RangeBounds<T> for Range<&'a T> {…}\nimpl<'a, T> RangeBounds<T> for RangeInclusive<&'a T> {…}\nimpl<'a, T> RangeBounds<T> for RangeToInclusive<&'a T> {…}\n```"
+    },
+    {
+      "id": 377552777,
+      "author": "rfcbot",
+      "created_at": "2018-03-30T15:42:20Z",
+      "updated_at": "2018-04-11T14:01:39Z",
+      "body": "Team member @SimonSapin has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @Kimundi\n* [x] @SimonSapin\n* [x] @alexcrichton\n* [x] @aturon\n* [x] @dtolnay\n* [ ] @sfackler\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 380463782,
+      "author": "rfcbot",
+      "created_at": "2018-04-11T14:04:18Z",
+      "updated_at": "2018-04-11T14:04:18Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/30877#issuecomment-377552777). :bell:"
+    },
+    {
+      "id": 383299289,
+      "author": "rfcbot",
+      "created_at": "2018-04-21T14:16:34Z",
+      "updated_at": "2018-04-21T14:16:34Z",
+      "body": "The final comment period is now complete."
+    }
+  ]
+}

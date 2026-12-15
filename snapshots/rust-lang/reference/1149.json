@@ -1,0 +1,57 @@
+{
+  "repo": "rust-lang/reference",
+  "number": 1149,
+  "title": "Add undocumented Punctuation token Tilde `~`",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "pushkine",
+  "created_at": "2022-01-29T17:09:45Z",
+  "closed_at": "2022-03-11T19:15:45Z",
+  "labels": [
+    "T-lang"
+  ],
+  "comments": [
+    {
+      "id": 1025176658,
+      "author": "ehuss",
+      "created_at": "2022-01-30T16:14:44Z",
+      "updated_at": "2022-01-30T16:14:44Z",
+      "body": "Thanks, this has been on my todo list.\n\nSince this is new content that was never explicitly decided upon, I'm going to check with the libs team.\n\n@rust-lang/lang The `~` token has been part of rust since the very early days as part of the old box syntax.  It was never removed or feature gated.  Since it has been on stable ever since, I think we should include it as a documented token since it can be used in macros.  I also believe there is some interest in using it with `~const`.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 1025217242,
+      "author": "ehuss",
+      "created_at": "2022-01-30T19:49:32Z",
+      "updated_at": "2022-01-30T19:49:32Z",
+      "body": "Can someone at @rust-lang/lang issue the `@rfcbot fcp merge` command? I think rfcbot only allows that command for members of that specific team."
+    },
+    {
+      "id": 1025221350,
+      "author": "joshtriplett",
+      "created_at": "2022-01-30T20:12:09Z",
+      "updated_at": "2022-01-30T20:12:09Z",
+      "body": "@rfcbot merge"
+    },
+    {
+      "id": 1025230269,
+      "author": "rfcbot",
+      "created_at": "2022-01-30T21:01:51Z",
+      "updated_at": "2022-03-01T18:13:39Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @cramertj\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [ ] @pnkfelix\n* [x] @scottmcm\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1055725882,
+      "author": "rfcbot",
+      "created_at": "2022-03-01T18:19:35Z",
+      "updated_at": "2022-03-01T18:19:35Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/reference/pull/1149#issuecomment-1025230269). :bell:\n\n*psst @joshtriplett, I wasn't able to add the `final-comment-period` label, please do so.*"
+    },
+    {
+      "id": 1065375080,
+      "author": "rfcbot",
+      "created_at": "2022-03-11T18:30:10Z",
+      "updated_at": "2022-03-11T18:30:10Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/reference/pull/1149#issuecomment-1025230269), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon.\n\n*psst @joshtriplett, I wasn't able to add the `finished-final-comment-period` label, please do so.*"
+    }
+  ]
+}

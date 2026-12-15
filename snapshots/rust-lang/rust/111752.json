@@ -1,0 +1,57 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 111752,
+  "title": "Lower `Or` pattern without allocating place",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "dingxiangfei2009",
+  "created_at": "2023-05-19T07:53:15Z",
+  "closed_at": "2023-09-01T12:40:03Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "needs-fcp",
+    "perf-regression",
+    "perf-regression-triaged"
+  ],
+  "comments": [
+    {
+      "id": 1641010396,
+      "author": "scottmcm",
+      "created_at": "2023-07-18T21:23:50Z",
+      "updated_at": "2023-07-18T21:23:50Z",
+      "body": "Thanks for the summary, @cjgillot !\n\nI think lowering short-circuiting operators as control flow makes good sense, and fits well with future potential for things like let chains or scoping for an `is` operator.  This does suggest that if we ever allow overriding them then those overrides ought to work via control-flow as well, but I don't see that as blocking anything that we'd need.  (For example, we could still lower the LHS to a call that returns an `Option`, and have the lowering work on that `Option`.)\n\n@rfcbot merge"
+    },
+    {
+      "id": 1641010420,
+      "author": "rfcbot",
+      "created_at": "2023-07-18T21:23:51Z",
+      "updated_at": "2023-08-08T19:19:56Z",
+      "body": "Team member @scottmcm has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [ ] @pnkfelix\n* [x] @scottmcm\n* [x] @tmandry\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1670160881,
+      "author": "tmandry",
+      "created_at": "2023-08-08T19:19:52Z",
+      "updated_at": "2023-08-08T19:19:52Z",
+      "body": "My understanding is that the only lang-level change is this makes borrowck see the operand exprs of boolean logic operators as separate nodes in the CFG, which would allow e.g. borrowing the same variable in multiple operand exprs when one of those borrows is mutable.\n\nBased on that understanding,\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 1670161001,
+      "author": "rfcbot",
+      "created_at": "2023-08-08T19:19:59Z",
+      "updated_at": "2023-08-08T19:19:59Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/111752#issuecomment-1641010420). :bell:"
+    },
+    {
+      "id": 1684350310,
+      "author": "rfcbot",
+      "created_at": "2023-08-18T19:29:39Z",
+      "updated_at": "2023-08-18T19:29:39Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/111752#issuecomment-1641010420), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 60123,
+  "title": "Tracking issue for core::arch::{x86, x86_64}::has_cpuid",
+  "kind": "issue",
+  "state": "closed",
+  "author": "gnzlbg",
+  "created_at": "2019-04-19T19:07:37Z",
+  "closed_at": "2024-06-29T20:49:10Z",
+  "labels": [
+    "A-SIMD",
+    "B-unstable",
+    "C-tracking-issue",
+    "T-libs-api",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 484997391,
+      "author": "alexcrichton",
+      "created_at": "2019-04-19T19:47:47Z",
+      "updated_at": "2019-04-19T19:47:47Z",
+      "body": "@rfcbot fcp merge\n\nThere's a [longer description](https://github.com/rust-lang-nursery/stdsimd/pull/730#issue-271958476) of what's being stablilized on the PR, so looking for an official sign-off now!"
+    },
+    {
+      "id": 484997392,
+      "author": "rfcbot",
+      "created_at": "2019-04-19T19:47:47Z",
+      "updated_at": "2019-05-01T17:38:48Z",
+      "body": "Team member @alexcrichton has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @Kimundi\n* [x] @SimonSapin\n* [x] @alexcrichton\n* [ ] @dtolnay\n* [ ] @sfackler\n* [ ] @withoutboats\n\nConcerns:\n\n* not useful (https://github.com/rust-lang/rust/issues/60123#issuecomment-485052736)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 485052736,
+      "author": "dtolnay",
+      "created_at": "2019-04-20T02:47:40Z",
+      "updated_at": "2019-04-20T02:47:40Z",
+      "body": "Registering Brian's point above in https://github.com/rust-lang/rust/issues/60123#issuecomment-485037823. Do we know of someone with a use case that benefits from this function? How did it come to be added originally?\n\n> FWIW, I have code that uses CPUID extensively on all non-SGX x86 and amd64 targets, but I still don't have any use for this function, AFAICT, because it doesn't provide information useful to make a decision.\n\n@rfcbot concern not useful"
+    },
+    {
+      "id": 490608956,
+      "author": "dtolnay",
+      "created_at": "2019-05-08T18:57:50Z",
+      "updated_at": "2019-05-08T18:57:50Z",
+      "body": "@rfcbot fcp cancel"
+    },
+    {
+      "id": 490608961,
+      "author": "rfcbot",
+      "created_at": "2019-05-08T18:57:51Z",
+      "updated_at": "2019-05-08T18:57:51Z",
+      "body": "@dtolnay proposal cancelled."
+    },
+    {
+      "id": 490609154,
+      "author": "dtolnay",
+      "created_at": "2019-05-08T18:58:22Z",
+      "updated_at": "2019-05-08T18:58:22Z",
+      "body": "`core::arch::{x86, x86_64}::has_cpuid` with the following signature:\n\n```rust\nfn has_cpuid() -> bool;\n```\n\nPlease refer to the stabilization PR https://github.com/rust-lang-nursery/stdsimd/pull/730#issue-271958476 for the motivation, reference, implementation details, prior art, alternatives.\n\n*(Relaunching proposed-fcp with both T-libs + T-lang as this library feature exposes something that cannot be implemented today using stable Rust.)*\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 490609177,
+      "author": "rfcbot",
+      "created_at": "2019-05-08T18:58:26Z",
+      "updated_at": "2019-10-31T18:54:43Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @Centril\n* [x] @Kimundi\n* [x] @SimonSapin\n* [x] @alexcrichton\n* [x] @aturon\n* [x] @cramertj\n* [x] @dtolnay\n* [x] @eddyb\n* [ ] @joshtriplett\n* [x] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n* [ ] @sfackler\n* [ ] @withoutboats\n\nConcerns:\n\n* not useful (https://github.com/rust-lang/rust/issues/60123#issuecomment-490609674)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 490609674,
+      "author": "dtolnay",
+      "created_at": "2019-05-08T18:59:59Z",
+      "updated_at": "2019-05-08T18:59:59Z",
+      "body": "Registering the earlier concern from https://github.com/rust-lang/rust/issues/60123#issuecomment-485052736 and https://github.com/rust-lang/rust/issues/60123#issuecomment-490598320.\n\n@rfcbot concern not useful"
+    },
+    {
+      "id": 2176501565,
+      "author": "Amanieu",
+      "created_at": "2024-06-18T16:21:57Z",
+      "updated_at": "2024-06-18T16:21:57Z",
+      "body": "@rfcbot fcp close\n\nWe don't have any targets for i386/i486 (which don't support CPUID) and we're happy to let SGX targets figure out feature detection on their own. As such, let's just remove `has_cpuid`."
+    },
+    {
+      "id": 2176501633,
+      "author": "rfcbot",
+      "created_at": "2024-06-18T16:21:59Z",
+      "updated_at": "2024-06-18T17:41:10Z",
+      "body": "Team member @Amanieu has proposed to close this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [x] @m-ou-se\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2176534110,
+      "author": "rfcbot",
+      "created_at": "2024-06-18T16:39:54Z",
+      "updated_at": "2024-06-18T16:39:54Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/60123#issuecomment--2118465663). :bell:"
+    },
+    {
+      "id": 2197291594,
+      "author": "rfcbot",
+      "created_at": "2024-06-28T16:41:06Z",
+      "updated_at": "2024-06-28T16:41:06Z",
+      "body": "The final comment period, with a disposition to **close**, as per the [review above](https://github.com/rust-lang/rust/issues/60123#issuecomment--2118465663), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

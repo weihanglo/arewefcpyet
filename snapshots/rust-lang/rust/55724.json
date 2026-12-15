@@ -1,0 +1,49 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 55724,
+  "title": "Tracking issue for alloc_layout_extra",
+  "kind": "issue",
+  "state": "closed",
+  "author": "Amanieu",
+  "created_at": "2018-11-06T17:32:42Z",
+  "closed_at": "2026-01-18T14:49:40Z",
+  "labels": [
+    "A-allocators",
+    "B-unstable",
+    "C-tracking-issue",
+    "I-libs-radar",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 3403555985,
+      "author": "Amanieu",
+      "created_at": "2025-10-14T20:44:16Z",
+      "updated_at": "2025-10-14T20:44:16Z",
+      "body": "We discussed this in the @rust-lang/libs-api meeting. We would like to stabilize the following methods:\n- `repeat_packed` and `extend_packed` as-is.\n- `repeat` with the behavior changed to exclude trailing padding on the last element from the total array size.\n- `dangling` with the name changed to `dangling_ptr`.\n\nWe decided against stabilizing `padding_needed_for` for now until a decision about whether to go forward with `Alignment` (#102070).\n\n@rfcbot merge"
+    },
+    {
+      "id": 3403556034,
+      "author": "rust-rfcbot",
+      "created_at": "2025-10-14T20:44:18Z",
+      "updated_at": "2026-01-18T13:34:45Z",
+      "body": "Team member @Amanieu has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [x] @the8472\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3407959546,
+      "author": "rust-rfcbot",
+      "created_at": "2025-10-15T19:29:36Z",
+      "updated_at": "2025-10-15T19:29:36Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/55724#issuecomment-3403556034). :bell:"
+    },
+    {
+      "id": 3447699364,
+      "author": "rust-rfcbot",
+      "created_at": "2025-10-25T19:32:31Z",
+      "updated_at": "2025-10-25T19:32:31Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/55724#issuecomment-3403556034), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

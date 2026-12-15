@@ -1,0 +1,74 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 3855,
+  "title": "Mitigation enforcement",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "arielb1",
+  "created_at": "2025-09-13T19:19:28Z",
+  "closed_at": "2026-03-30T23:59:55Z",
+  "labels": [
+    "T-compiler",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 3668827718,
+      "author": "kennytm",
+      "created_at": "2025-12-18T07:43:18Z",
+      "updated_at": "2025-12-18T07:43:18Z",
+      "body": "@rcvalle do you mean [`@rfcbot fcp merge compiler`](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md#proposing-fcp)"
+    },
+    {
+      "id": 3671577432,
+      "author": "rcvalle",
+      "created_at": "2025-12-18T18:25:19Z",
+      "updated_at": "2025-12-18T18:25:19Z",
+      "body": "Let me try:\n\n@rfcbot fcp merge compiler"
+    },
+    {
+      "id": 3708098190,
+      "author": "davidtwco",
+      "created_at": "2026-01-04T13:42:08Z",
+      "updated_at": "2026-01-04T13:42:08Z",
+      "body": "@rfcbot fcp merge compiler"
+    },
+    {
+      "id": 3708098218,
+      "author": "rust-rfcbot",
+      "created_at": "2026-01-04T13:42:10Z",
+      "updated_at": "2026-03-02T21:22:55Z",
+      "body": "Team member @davidtwco has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Mark-Simulacrum\n* [x] @Noratrieb\n* [x] @SparrowLii\n* [x] @cjgillot\n* [x] @davidtwco\n* [x] @estebank\n* [x] @jieyouxu\n* [ ] @matthewjasper\n* [x] @nagisa\n* [x] @oli-obk\n* [x] @petrochenkov\n* [x] @spastorino\n* [ ] @wesleywiser\n\nConcerns:\n\n* ~~distro-use-case~~ resolved by https://github.com/rust-lang/rfcs/pull/3855#issuecomment-3941339692\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3867987316,
+      "author": "Mark-Simulacrum",
+      "created_at": "2026-02-08T18:59:25Z",
+      "updated_at": "2026-02-08T18:59:25Z",
+      "body": "@rfcbot concern distro-use-case\n\nI'd like to see a section added that explicitly highlights our recommended strategy for enabling options by default by the Project or by Distributions. I think it sounds to me like that's best done with changes to rustc (perhaps something we should standardize support for in bootstrap, if we think it's a good idea) but I'd like to see that explained or at least described clearly as something we can migrate to without breaking users.\n\nOtherwise, checking my box."
+    },
+    {
+      "id": 3941339692,
+      "author": "Mark-Simulacrum",
+      "created_at": "2026-02-22T16:39:23Z",
+      "updated_at": "2026-02-22T16:39:23Z",
+      "body": "@rfcbot resolve distro-use-case"
+    },
+    {
+      "id": 3987048204,
+      "author": "rust-rfcbot",
+      "created_at": "2026-03-02T21:36:41Z",
+      "updated_at": "2026-03-02T21:36:41Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3855#issuecomment-3708098218). :bell:"
+    },
+    {
+      "id": 4050365833,
+      "author": "rust-rfcbot",
+      "created_at": "2026-03-12T21:40:54Z",
+      "updated_at": "2026-03-12T21:40:54Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3855#issuecomment-3708098218), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

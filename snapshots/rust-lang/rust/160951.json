@@ -1,0 +1,54 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 160951,
+  "title": "Stabilize `core::io::{Error(Kind), IoSlice(Mut), Result}`",
+  "kind": "pull_request",
+  "state": "open",
+  "author": "bushrat011899",
+  "created_at": "2026-08-11T22:39:04Z",
+  "closed_at": null,
+  "labels": [
+    "S-waiting-on-fcp",
+    "S-waiting-on-review",
+    "T-libs",
+    "disposition-merge",
+    "proposed-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 5365519832,
+      "author": "nia-e",
+      "created_at": "2026-08-21T05:18:21Z",
+      "updated_at": "2026-08-21T05:18:21Z",
+      "body": "oh, it should have been started! grr. well thankfully i can do it now.\n\n@rfcbot fcp merge libs"
+    },
+    {
+      "id": 5365520096,
+      "author": "rust-rfcbot",
+      "created_at": "2026-08-21T05:18:24Z",
+      "updated_at": "2026-09-21T14:09:50Z",
+      "body": "@nia-e has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Amanieu\n* [ ] @BurntSushi\n* [ ] @cuviper\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [ ] @the8472\n* [x] @thomcc\n\nConcerns:\n\n* solicit-feedback (https://github.com/rust-lang/rust/pull/160951#issuecomment-5458232285)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/libs-ping: FCP proposed for libs, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 5371740511,
+      "author": "joboet",
+      "created_at": "2026-08-21T15:14:33Z",
+      "updated_at": "2026-08-21T15:14:33Z",
+      "body": "To be honest, I still feel uneasy about providing a centralised and opinionated `core::io::Error`. I had a go at analysing the design of all crates in [the list provided in the stabilisation report](https://github.com/rust-lang/rust/issues/154046#issuecomment-5210159168):\n* `embedded_io` makes the error type [an associated type](https://docs.rs/embedded-io/0.7.1/embedded_io/trait.ErrorType.html) bounded by an [`Error` trait](https://docs.rs/embedded-io/0.7.1/embedded_io/trait.Error.html) that allows categorising the error into an `ErrorKind`. `read_exact` returns a [`WriteExactError`](https://docs.rs/embedded-io/0.7.1/embedded_io/enum.ReadExactError.html) wrapper over the error adding a variant for `UnexpectedEof`.\n* `ciborium_io` has an associated `Error` type in both [`Read`](https://docs.rs/ciborium-io/0.2.2/ciborium_io/trait.Read.html) and [`Write`](https://docs.rs/ciborium-io/0.2.2/ciborium_io/trait.Write.html) which can be set to any type. There's only `read_exact` and `write_all`, so there's no need for separate `UnexpectedEof` handling.\n* `bitcoin_io` provides a central [`Error`](https://docs.rs/bitcoin-io/0.6.0/bitcoin_io/error/struct.Error.html) type which has a similar API to `std`'s, but without functions to deal with raw error value from the OS.\n* `no_std_io` provides a central [`Error`](https://docs.rs/no_std_io/0.6.0/no_std_io/io/struct.Error.html) type with a similar, but slightly more restricted API.\n* `corez`'s [`Error`](https://docs.rs/corez/0.1.1/corez/io/struct.Error.html) is basically a carbon-copy of `std::io::Error`.\n* `axio`'s [`Error`](https://docs.rs/axio/0.2.1/axio/enum.Error.html) is akin to `std::io::ErrorKind`, but with guaranteed represenation.\n* `ax-io`'s [`IoError`](https://docs.rs/ax-io/0.6.5/ax_io/enum.IoError.html) is an `ErrorKind`-like `enum`, too.\n* `genio` has an associated, unbounded `Error` associated type on both [`Read`](https://docs.rs/genio/0.2.1/genio/trait.Read.html) and [`Write`](https://docs.rs/genio/0.2.1/genio/trait.Write.html). `read_exact` returns a `WriteExactError` wrapper like with `embedded_io`.\n* `core_io` is a literal carbon-copy of `std::io`.\n* `acid_io` has its own [`Error`](https://docs.rs/acid_io/0.1.0/acid_io/struct.Error.html) type which is restricted to wrapping `ErrorKind`.\n* `hadris_io` has an associated `Error` type on [`Read`](https://docs.rs/hadris-io/2.1.0/hadris_io/sync/trait.Read.html) and [`Write`](https://docs.rs/hadris-io/2.1.0/hadris_io/sync/trait.Write.html), bounded by an `Error` trait that allows categorising errors into `ErrorKind`s. `read_exact` returns an [`Error`](https://docs.rs/hadris-io/2.1.0/hadris_io/enum.Error.html) struct that adds another variant consisting of a string description and an `ErrorKind`.\n* `core2` was yanked.\n* `core3` mirrors `std`.\n\nWhile there are certainly some crates which could trivially switch over to `core::io::Error`, I do not think `core::io::Error` can e.g. supersede crates like the very popular `embedded_io` that generalise errors using an associated type. I think the different designs are evidence of at least three very distinct user stories:\n* `no_std` libraries that run under an existing OS want a nice wrapper for OS error codes. E.g. `getrandom` currently uses its own error type as a thin wrapper over the OS errors. For these, `core::io::Error` doesn't really work without `from_raw_os_error` being in core, too.\n* Embedded systems want an error type that is informative and doesn't allocate. For these crates, `core::io::Error` is okay, but fails the allocation criterion. Raw OS errors don't exist, so those code paths are unnecessary. A `struct` with fields for both an error kind and a message would be better.\n* Operating system kernels have their own error codes (those might not fit `RawOsError`, we shouldn't force people to use `i32` in their OS) and want to pass those to userspace. `core::io::Error` isn't a good design since it encodes more variants that would need to be converted to an error code. E.g. here's @mkroening, a maintainer of Hermit, [describing this problem](https://github.com/rust-lang/rust/issues/154046#issuecomment-5175831469). I imagine the situation is similar for the Rust for Linux people, I don't think they'd want to replace their error type with `core::io::Error`.\n\nI think the current `Error` design is suboptimal in all these cases, and hence I fear that we'll just establish another standard here without superseding the existing ones (https://xkcd.com/927/).\n\nI cannot help but think an associated type design, like in `embedded_io`, is the only one that could work in all these usecases since it allows for the most flexibility. That said, [the existing concerns](https://github.com/rust-lang/rust/issues/154046#issuecomment-4490558518) about the complexity of such a design are definitely justified.\n\nTo make this concern somewhat actionable, I think the best way forward here would be to solicit more feedback from all the relevant parties (especially the embedded and kernel people, since those are the main audience for `no_std`).\n\n@rfcbot concern solicit-feedback"
+    },
+    {
+      "id": 5456011844,
+      "author": "joboet",
+      "created_at": "2026-08-28T18:04:01Z",
+      "updated_at": "2026-08-28T18:04:01Z",
+      "body": "> There is a plan to enable this functionality once default EII is supported. I would also argue there are potential-`no_std` libraries which do not directly interface with error type at all. `image` for example accepts readers and writers so it only emits whatever errors they produce. An associated error type would work for those crates, but so would `core::io::Error`. What really matters is that the traits themselves become available, which this enables.\n\nFair enough.\n\n> To be clear, `core::io::Error` does _not_ allocate under any circumstance. Only with `alloc::io::Error` (not proposed for stabilization in this PR) can (and by extension `std::io::Error`.\n> \n> To the latter point, I'd say #133448 addresses that exact design perfectly while also maintaining the standardized type for a cohesive IO ecosystem. `const_error` is also perfectly compatible with `core::io::Error`, so this would be functionality instantly available once that feature is stable.\n\nYou'd still have code paths and an API surface that assume the other cases can occur, like `get_ref` and `raw_os_error`, and cannot access the message directly, even though you know it's a `&'static str`.\n\n> The definition of `RawOsError` is a separate unstable feature that I don't think needs to be litigated here (in my opinion).\n\nNot the definition per-se, but the question here is whether we want to have it in `core`.\n\n> Having said that, personally, I think `i32` (more specifically `c_int` which we've adjusted `RawOsError` to align with for 16 bit platforms) is a very strong default for error codes across systems programming that I think we'd need some concrete examples of that choice _limiting_ code. Demonstrably, every OS kernel supported by Rust's standard library is capable of using the current definition of `RawOsError`.\n\nMy (unpublished) kernel uses `isize` errors (although I might still change that 😄). In general, I'm just opposed to the idea of defining a type associated with a specific OS when there is no OS. `RawOsError` just doesn't make that much sense for targets like `x86_64-unknown-none` (in contrast to e.g. `x86_64-unknown-linux-none`), but `core` is intended to be used by all.\n\n@rfcbot concern solicit-feedback\n(it didn't register [the first time round](https://github.com/rust-lang/rust/pull/160951#issuecomment-5371740511))"
+    },
+    {
+      "id": 5458232285,
+      "author": "Amanieu",
+      "created_at": "2026-08-28T22:03:46Z",
+      "updated_at": "2026-08-28T22:03:46Z",
+      "body": "On behalf of @joboet: https://github.com/rust-lang/rust/pull/160951#issuecomment-5371740511\n\n@rfcbot concern solicit-feedback"
+    }
+  ]
+}

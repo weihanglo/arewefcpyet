@@ -1,0 +1,82 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 109010,
+  "title": "Initial support for return type notation (RTN)",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "compiler-errors",
+  "created_at": "2023-03-11T04:35:17Z",
+  "closed_at": "2023-03-31T20:38:07Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors"
+  ],
+  "comments": [
+    {
+      "id": 1477524315,
+      "author": "nikomatsakis",
+      "created_at": "2023-03-21T09:36:54Z",
+      "updated_at": "2023-03-21T09:38:35Z",
+      "body": "@rfcbot fcp merge\n\nHey @rust-lang/lang -- per the [experimental](https://lang-team.rust-lang.org/how_to/experiment.html) process, I'm seconding this experiment towards \"return type notation\" (tracking issue https://github.com/rust-lang/rust/issues/109417). The specific feature is targeted at solving the [\"send bounds\" problem](http://smallcultfollowing.com/babysteps/blog/2023/02/01/async-trait-send-bounds-part-1-intro/). The idea is to permit `T: Foo<method(): Send>` or `<T as Foo>::method(): Send` and similar bounds. An RFC is in the works, but the experiment will allow us to gain experience in real-world codebases."
+    },
+    {
+      "id": 1477524341,
+      "author": "rfcbot",
+      "created_at": "2023-03-21T09:36:56Z",
+      "updated_at": "2023-03-21T09:38:29Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Aaron1011\n* [x] @cjgillot\n* [x] @davidtwco\n* [x] @eddyb\n* [x] @estebank\n* [x] @lcnr\n* [x] @matthewjasper\n* [ ] @michaelwoerister\n* [ ] @nagisa\n* [x] @nikomatsakis\n* [ ] @oli-obk\n* [ ] @petrochenkov\n* [ ] @pnkfelix\n* [ ] @wesleywiser\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1477524992,
+      "author": "nikomatsakis",
+      "created_at": "2023-03-21T09:37:30Z",
+      "updated_at": "2023-03-21T09:38:42Z",
+      "body": "@rfcbot fcp cancel \n\nwrong team label"
+    },
+    {
+      "id": 1477525015,
+      "author": "rfcbot",
+      "created_at": "2023-03-21T09:37:32Z",
+      "updated_at": "2023-03-21T09:38:48Z",
+      "body": "@nikomatsakis proposal cancelled."
+    },
+    {
+      "id": 1477525901,
+      "author": "nikomatsakis",
+      "created_at": "2023-03-21T09:38:16Z",
+      "updated_at": "2023-03-21T09:39:28Z",
+      "body": "@rfcbot fcp merge\n\nHey @rust-lang/lang -- per the [experimental](https://lang-team.rust-lang.org/how_to/experiment.html) process, I'm seconding this experiment towards \"return type notation\" (tracking issue https://github.com/rust-lang/rust/issues/109417). The specific feature is targeted at solving the [\"send bounds\" problem](http://smallcultfollowing.com/babysteps/blog/2023/02/01/async-trait-send-bounds-part-1-intro/). The idea is to permit `T: Foo<method(): Send>` or `<T as Foo>::method(): Send` and similar bounds. An RFC is in the works, but the experiment will allow us to gain experience in real-world codebases.\n\ncc @rust-lang/compiler for awareness :) \n\n(I've checked the boxes, as the role here is to give folks a chance to raise objections, not to require active consent)"
+    },
+    {
+      "id": 1477525929,
+      "author": "rfcbot",
+      "created_at": "2023-03-21T09:38:17Z",
+      "updated_at": "2023-03-21T09:39:44Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n* [x] @tmandry\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1477527998,
+      "author": "nikomatsakis",
+      "created_at": "2023-03-21T09:39:58Z",
+      "updated_at": "2023-03-21T09:39:58Z",
+      "body": "@rfcbot fcp reviewed"
+    },
+    {
+      "id": 1477528119,
+      "author": "rfcbot",
+      "created_at": "2023-03-21T09:40:04Z",
+      "updated_at": "2023-03-21T09:40:04Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/109010#issuecomment-1477525929). :bell:"
+    },
+    {
+      "id": 1491641891,
+      "author": "rfcbot",
+      "created_at": "2023-03-31T09:42:29Z",
+      "updated_at": "2023-03-31T09:42:29Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/109010#issuecomment-1477525929), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

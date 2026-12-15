@@ -1,0 +1,46 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 3660,
+  "title": "crates.io: Crate Deletions",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "Turbo87",
+  "created_at": "2024-06-20T10:55:21Z",
+  "closed_at": "2024-08-29T07:55:44Z",
+  "labels": [
+    "T-crates-io",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 2232942001,
+      "author": "Turbo87",
+      "created_at": "2024-07-17T10:11:17Z",
+      "updated_at": "2024-07-17T10:11:17Z",
+      "body": "@clarfonthey as far as I know (part of) our backend storage already keep deleted files around for purposes such as this. deletions already exist, but at the moment they are restricted to admins.\n\n@maia-s thanks for the feedback. as the RFC text mentions, these thresholds are not set in stone. if we notice that the thresholds are not sufficient we can always tweak the numbers.\n\nIt looks like so far no major blockers to such a change have been identified. I appreciate the feedback so far and the crates.io team will take it into consideration when deciding on this RFC :)\n\nOver the past days, our support email address has received a significant number of deletion requests again from users that no longer think their crates are useful and would like to release those names to the public again. This currently leads to quite a bit of manual work for us, even if it is just responding with a rejection message.\n\nTo move this RFC one step further forward I propose to move it into FCP status, which will still be gated on reviews and support from the rest of the crates.io team for now:\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 2232942504,
+      "author": "rfcbot",
+      "created_at": "2024-07-17T10:11:32Z",
+      "updated_at": "2024-08-16T14:13:29Z",
+      "body": "Team member @Turbo87 has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @JohnTitor\n* [x] @LawnGnome\n* [ ] @Rustin170506\n* [x] @Turbo87\n* [x] @carols10cents\n* [x] @eth3lbert\n* [x] @jtgeibel\n* [x] @mdtro\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2293589441,
+      "author": "rfcbot",
+      "created_at": "2024-08-16T14:13:37Z",
+      "updated_at": "2024-08-16T14:13:37Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3660#issuecomment--2062024792). :bell:"
+    },
+    {
+      "id": 2310327430,
+      "author": "rfcbot",
+      "created_at": "2024-08-26T14:15:53Z",
+      "updated_at": "2024-08-26T14:15:53Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3660#issuecomment--2062024792), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

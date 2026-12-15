@@ -1,0 +1,89 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 124211,
+  "title": "Bump `elided_lifetimes_in_associated_constant` to deny",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "compiler-errors",
+  "created_at": "2024-04-20T22:16:38Z",
+  "closed_at": "2024-07-10T08:50:17Z",
+  "labels": [
+    "L-elided_lifetimes_in_associated_constant",
+    "S-waiting-on-bors",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 2100888120,
+      "author": "tmandry",
+      "created_at": "2024-05-08T15:50:13Z",
+      "updated_at": "2024-05-08T15:50:13Z",
+      "body": "@rfcbot fcp merge"
+    },
+    {
+      "id": 2100888160,
+      "author": "rfcbot",
+      "created_at": "2024-05-08T15:50:15Z",
+      "updated_at": "2024-06-28T20:34:33Z",
+      "body": "Team member @tmandry has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @joshtriplett\n* [ ] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n* [x] @tmandry\n\nConcerns:\n\n* ~~let's just use 'static~~ resolved by https://github.com/rust-lang/rust/pull/124211#issuecomment-2101631745\n* ~~wait for FCP to default to 'static~~ resolved by https://github.com/rust-lang/rust/pull/124211#issuecomment--2097346367\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2100911979,
+      "author": "tmandry",
+      "created_at": "2024-05-08T16:02:41Z",
+      "updated_at": "2024-05-08T16:02:41Z",
+      "body": "Actually, I don't believe we should have this lint at all and should just use `'static` everywhere. I'm about ready to file a different issue and FCP to remove the lint, but we wanted to hear from @nikomatsakis if he has any rationale for landing the lint.\n\n@rfcbot concern let's just use 'static"
+    },
+    {
+      "id": 2100947723,
+      "author": "scottmcm",
+      "created_at": "2024-05-08T16:23:15Z",
+      "updated_at": "2024-05-08T16:23:15Z",
+      "body": "I'd be happy continuing with our previous direction here, so\n@rfcbot reviewed\n\nBut I'm also sympathetic to tyler's idea that it might be reasonable to decide to add an elision rule for this.  I *don't* like an elision rule for `fn foo() -> &T`, but given that even associated it's still a `const`, it might be fine to have elision force unspecified to `'static` for it."
+    },
+    {
+      "id": 2101631745,
+      "author": "tmandry",
+      "created_at": "2024-05-08T22:56:43Z",
+      "updated_at": "2024-05-08T22:57:21Z",
+      "body": "@compiler-errors Does going straight to `'static` only allow strictly more code to compile than before?\n\n> I still think we should still first unstabilize this behavior before deciding on what actually to do here.\n\nGenerally sympathetic, and from the notes we decided to do this before. At the same time, it is churn that feels unnecessary if we are going to turn around and allow all of the code again. Speaking of which: Did we ever look at how much churn there is in crater?\n\nWhile the decision of using `'static` looks trivial to me, I see references in the tracking issue to it needing an RFC and being more subtle than I expect. Modulo the \"level of churn\" question, I'm comfortable letting this FCP + stabilization cycle be a forcing function for us to find a better way, rather than block an already-agreed path (undoing the stabilization) on somebody doing more work.\n\n@rfcbot resolve let's just use 'static"
+    },
+    {
+      "id": 2101631825,
+      "author": "rfcbot",
+      "created_at": "2024-05-08T22:56:49Z",
+      "updated_at": "2024-05-08T22:56:49Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/124211#issuecomment-2100888160). :bell:"
+    },
+    {
+      "id": 2116312928,
+      "author": "tmandry",
+      "created_at": "2024-05-16T22:34:46Z",
+      "updated_at": "2024-05-16T22:34:46Z",
+      "body": "@rfcbot concern wait for FCP to default to 'static"
+    },
+    {
+      "id": 2197620929,
+      "author": "tmandry",
+      "created_at": "2024-06-28T20:34:24Z",
+      "updated_at": "2024-06-28T20:34:24Z",
+      "body": "@rfcbot resolve wait for FCP to default to 'static"
+    },
+    {
+      "id": 2197621142,
+      "author": "rfcbot",
+      "created_at": "2024-06-28T20:34:35Z",
+      "updated_at": "2024-06-28T20:34:35Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/124211#issuecomment-2100888160). :bell:"
+    },
+    {
+      "id": 2215229150,
+      "author": "rfcbot",
+      "created_at": "2024-07-08T20:34:42Z",
+      "updated_at": "2024-07-08T20:34:42Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/124211#issuecomment-2100888160), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

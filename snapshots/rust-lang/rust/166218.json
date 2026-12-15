@@ -1,0 +1,37 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 166218,
+  "title": "Stabilize `Box::pin_in`",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "maxdexh",
+  "created_at": "2026-11-19T18:41:07Z",
+  "closed_at": "2026-12-01T17:07:27Z",
+  "labels": [
+    "A-box",
+    "T-libs"
+  ],
+  "comments": [
+    {
+      "id": 7089499420,
+      "author": "jhpratt",
+      "created_at": "2026-11-23T01:53:43Z",
+      "updated_at": "2026-11-23T01:53:43Z",
+      "body": "You should be able to start FCP yourself :)\n\n@rfcbot merge libs"
+    },
+    {
+      "id": 7089499934,
+      "author": "rust-rfcbot",
+      "created_at": "2026-11-23T01:53:45Z",
+      "updated_at": "2026-11-29T23:28:34Z",
+      "body": "@jhpratt has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @ChrisDenton\n* [ ] @Mark-Simulacrum\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [x] @nia-e\n* [ ] @the8472\n* [ ] @thomcc\n\nConcerns:\n\n* is-this-needed (https://github.com/rust-lang/rust/pull/166218#issuecomment-7205737911)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/libs-ping: FCP proposed for libs, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 7205737911,
+      "author": "Mark-Simulacrum",
+      "created_at": "2026-11-26T23:39:42Z",
+      "updated_at": "2026-11-26T23:39:42Z",
+      "body": "@rfcbot concern is-this-needed\n\nWas there an ACP for this API? Is there a reason we feel that we need it?\n\nI'm not convinced we should stabilize ~duplicate `_in` APIs across the surface area of std, especially where there's a safe, two-function variant that is already stable. It may make sense for us to have some discussion in a libs meeting or dedicated issue/ACP on that -- each individual API is not really a problem, but my suspicion is that we'd end up adding a lot of extra surface area and it's not obvious to me that the benefits are worth it, at least given limited adoption of custom allocators today."
+    }
+  ]
+}

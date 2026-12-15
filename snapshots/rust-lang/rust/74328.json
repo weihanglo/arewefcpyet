@@ -1,0 +1,49 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 74328,
+  "title": "Stabilize core::future::{pending,ready}",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "yoshuawuyts",
+  "created_at": "2020-07-14T14:05:26Z",
+  "closed_at": "2020-09-12T04:00:59Z",
+  "labels": [
+    "A-async-await",
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 658692139,
+      "author": "withoutboats",
+      "created_at": "2020-07-15T10:37:03Z",
+      "updated_at": "2020-07-15T10:37:03Z",
+      "body": "@rfcbot fcp merge\n\nThese two functions return, respectively, a future that is ready and a future that is pending. The ready function takes an argument, which will be returned.\n\nThe pending version would have to be implemented basically as it is.\n\nThe ready version is importantly distinct from the async identity function because it implements Unpin and has a named future that can be stored in a struct."
+    },
+    {
+      "id": 658692148,
+      "author": "rfcbot",
+      "created_at": "2020-07-15T10:37:04Z",
+      "updated_at": "2020-08-24T14:19:34Z",
+      "body": "Team member @withoutboats has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @SimonSapin\n* [x] @dtolnay\n* [x] @sfackler\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 660297419,
+      "author": "rfcbot",
+      "created_at": "2020-07-17T19:26:49Z",
+      "updated_at": "2020-07-17T19:26:49Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/74328#issuecomment-658692148). :bell:"
+    },
+    {
+      "id": 664592431,
+      "author": "rfcbot",
+      "created_at": "2020-07-27T19:27:32Z",
+      "updated_at": "2020-07-27T19:27:32Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/74328#issuecomment-658692148), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

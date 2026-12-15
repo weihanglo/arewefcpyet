@@ -1,0 +1,66 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 53485,
+  "title": "Tracking issue for RFC 2351, \"Add `is_sorted` to the standard library\"",
+  "kind": "issue",
+  "state": "closed",
+  "author": "Centril",
+  "created_at": "2018-08-19T08:44:12Z",
+  "closed_at": "2024-07-28T11:39:22Z",
+  "labels": [
+    "A-iterators",
+    "A-slice-vec",
+    "B-RFC-approved",
+    "B-unstable",
+    "C-tracking-issue",
+    "I-libs-radar",
+    "Libs-Small",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 2124904100,
+      "author": "Amanieu",
+      "created_at": "2024-05-22T14:11:12Z",
+      "updated_at": "2024-05-22T14:11:12Z",
+      "body": "Now that the concerned from the [previous](https://github.com/rust-lang/rust/issues/53485#issuecomment-1726616457) stabilization report have been address, let's stabilize this.\n\nThis specifically proposes to keep the current API and not add `std::cmp::is_sorted` which was proposed as an alternative in the RFC.\n\nIt also doesn't do anything to address #34162, but that already applies to the existing `_by_key` functions such as `sort_by_key`. Any solution for that issue could be applied to all `_by_key` functions.\n\n@rfcbot merge\n\n```rust\nimpl<T> [T] {\n    pub fn is_sorted(&self) -> bool\n    where\n        T: PartialOrd;\n\n    pub fn is_sorted_by<'a, F>(&'a self, mut compare: F) -> bool\n    where\n        F: FnMut(&'a T, &'a T) -> bool;\n\n    pub fn is_sorted_by_key<'a, F, K>(&'a self, f: F) -> bool\n    where\n        F: FnMut(&'a T) -> K,\n        K: PartialOrd;\n}\n```\n\n```rust\n// core::iter\n\npub trait Iterator {\n    fn is_sorted(self) -> bool\n    where\n        Self: Sized,\n        Self::Item: PartialOrd;\n\n    fn is_sorted_by<F>(mut self, compare: F) -> bool\n    where\n        Self: Sized,\n        F: FnMut(&Self::Item, &Self::Item) -> bool;\n\n    fn is_sorted_by_key<F, K>(self, f: F) -> bool\n    where\n        Self: Sized,\n        F: FnMut(Self::Item) -> K,\n        K: PartialOrd;\n}\n```"
+    },
+    {
+      "id": 2124904186,
+      "author": "rfcbot",
+      "created_at": "2024-05-22T14:11:13Z",
+      "updated_at": "2024-07-02T16:31:27Z",
+      "body": "Team member @Amanieu has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [x] @m-ou-se\n\nConcerns:\n\n* ~~inconsistent-with-sort~~ resolved by https://github.com/rust-lang/rust/issues/53485#issuecomment--2091187091\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2125001907,
+      "author": "BurntSushi",
+      "created_at": "2024-05-22T14:51:14Z",
+      "updated_at": "2024-05-22T14:51:14Z",
+      "body": "@rfcbot concern inconsistent-with-sort\n\nI'm registering this concern because I'm not a fan of the inconsistency between these APIs and our existing `sort` APIs. I'm not saying they _have_ to be consistent, but I don't think I'm seeing a compelling justification for doing something different here.\n\n> If you have `PartialOrd` types then you should probably be using `is_sorted` or `is_sorted_by_key`. `is_sorted_by` is intended for cases where you want full control to answer the question \"are there 2 elements in order?\". It makes sense to return a `bool` here.\n\nYeah but as #34162 demonstrates, you often need to use `is_sorted_by` because `is_sorted_by_key` doesn't work due to a limitation in its type signature and/or Rust's expressiveness (depending on how you view it I suppose). This happens a lot in practice for me where the natural thing to use is indeed `sort_by_key`, but I can't because of the lifetime issue. So I end up needing to use `sort_by`. I assume the same will be true for `is_sorted_by` and `is_sorted_by_key`.\n\n> I read it as \"is it sorted how you want\", asc, desc, in a circle, etc.\n\nI guess this makes sense. It wasn't what I saw on first impression, but I suppose that can be fixed with docs.\n\n> Leaving the meaning blank actually feels more flexible; you get to use .partial_cmp or .cmp in your closure and give it readable semantics rather than the tricky-to-skim-read Ordering return value (IMO just as hard as -1,0,+1 returns in the JS' optional Array.sort argument). E.g., returning Ordering::Greater for lower numbers when trying to sort in a descending fashion is weird.\n\nI don't think I want to get into a \"what's easier to read as a comparator, `bool` or `Ordering`\" discussion here. Rust's standard library uses the latter pretty much everywhere as far as I can tell whenever comparisons come up. Why are we doing it differently here? Are we going to commit to the abdication of `Ordering` in favor of `bool` for any future comparator oriented APIs?\n\nI think I overall need this inconsistency spelled out a bit more for me. Like I said, I'm not trying to say we should be consistent for consistency's sake. (\"A foolish consistency is the hobgoblin of little minds.\") But that consistency has _value_ and I'm not sure we're gaining enough to justify throwing away that value here."
+    },
+    {
+      "id": 2203780205,
+      "author": "BurntSushi",
+      "created_at": "2024-07-02T16:30:49Z",
+      "updated_at": "2024-07-02T16:30:49Z",
+      "body": "> In this case, we only check whether two elements are \"sorted\" yes or no, which is a boolean decision.\n\nI found this phrasing compelling. Thank you!\n\n@rfcbot resolve inconsistent-with-sort"
+    },
+    {
+      "id": 2203781344,
+      "author": "rfcbot",
+      "created_at": "2024-07-02T16:31:29Z",
+      "updated_at": "2024-07-02T16:31:29Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/53485#issuecomment-2124904186). :bell:"
+    },
+    {
+      "id": 2225934833,
+      "author": "rfcbot",
+      "created_at": "2024-07-12T16:34:00Z",
+      "updated_at": "2024-07-12T16:34:00Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/53485#issuecomment-2124904186), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

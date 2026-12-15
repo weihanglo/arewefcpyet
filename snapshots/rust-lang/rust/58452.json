@@ -1,0 +1,68 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 58452,
+  "title": "Tracking issue for vectored IO support",
+  "kind": "issue",
+  "state": "closed",
+  "author": "sfackler",
+  "created_at": "2019-02-14T04:10:09Z",
+  "closed_at": "2019-04-29T23:35:20Z",
+  "labels": [
+    "B-unstable",
+    "C-tracking-issue",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 481839338,
+      "author": "alexcrichton",
+      "created_at": "2019-04-10T19:57:46Z",
+      "updated_at": "2019-04-10T19:57:46Z",
+      "body": "@rfcbot fcp merge\n\nI continue to at least personally be confident in this approach for implementing vectored I/O in the standard library, so I'd like to propose that we stabilize this. With https://github.com/rust-lang/rust/pull/59852 I believe we've also implemented it for all necessary types and such in the standard library."
+    },
+    {
+      "id": 481839344,
+      "author": "rfcbot",
+      "created_at": "2019-04-10T19:57:47Z",
+      "updated_at": "2019-04-15T14:52:52Z",
+      "body": "Team member @alexcrichton has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @Kimundi\n* [x] @SimonSapin\n* [x] @alexcrichton\n* [x] @dtolnay\n* [x] @sfackler\n* [x] @withoutboats\n\nConcerns:\n\n* ~~name~~ resolved by https://github.com/rust-lang/rust/issues/58452#issuecomment-483285244\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 482567405,
+      "author": "rfcbot",
+      "created_at": "2019-04-12T13:07:03Z",
+      "updated_at": "2019-04-12T13:07:03Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/58452#issuecomment-481839344). :bell:"
+    },
+    {
+      "id": 483204845,
+      "author": "withoutboats",
+      "created_at": "2019-04-15T10:55:58Z",
+      "updated_at": "2019-04-15T10:55:58Z",
+      "body": "@rfcbot concern name\n\nI want to raise a question actually: is iovec the right name for these types? We've just taken the name used by UNIX, which is something in the past we moved away from (renaming the various fs functions for example). In particular, I think Io*Vec* is somewhat confusing because in Rust its pretty established that Vec specifically means our heap allocated buffer type. Perhaps it would be wise to rename them?"
+    },
+    {
+      "id": 483285244,
+      "author": "withoutboats",
+      "created_at": "2019-04-15T14:52:49Z",
+      "updated_at": "2019-04-15T14:52:49Z",
+      "body": "@rfcbot resolve name"
+    },
+    {
+      "id": 483285340,
+      "author": "rfcbot",
+      "created_at": "2019-04-15T14:52:59Z",
+      "updated_at": "2019-04-15T14:52:59Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/58452#issuecomment-481839344). :bell:"
+    },
+    {
+      "id": 486706767,
+      "author": "rfcbot",
+      "created_at": "2019-04-25T14:52:56Z",
+      "updated_at": "2019-04-25T14:52:56Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/58452#issuecomment-481839344), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

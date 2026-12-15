@@ -1,0 +1,48 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 116172,
+  "title": "Broaden the consequences of recursive TLS initialization",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "joboet",
+  "created_at": "2023-09-26T10:59:20Z",
+  "closed_at": "2023-10-15T23:04:01Z",
+  "labels": [
+    "A-thread",
+    "S-waiting-on-bors",
+    "S-waiting-on-fcp",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1735481513,
+      "author": "m-ou-se",
+      "created_at": "2023-09-26T12:50:52Z",
+      "updated_at": "2023-09-26T12:55:01Z",
+      "body": "@rfcbot merge\n\nThis allows thread locals to be implemented as a OnceCell.\n\n(Right now, the behavior is a bit weird: you can initialize a thread local twice (or more) by recursively using `.with`. So, a non-mutable thread local can have different values over its lifetime, which seems like a bug to me. See discussion starting here: https://github.com/rust-lang/rust/issues/110897#issuecomment-1525738849)"
+    },
+    {
+      "id": 1735481556,
+      "author": "rfcbot",
+      "created_at": "2023-09-26T12:50:53Z",
+      "updated_at": "2023-10-05T17:19:25Z",
+      "body": "Team member @m-ou-se has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [x] @m-ou-se\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1749348909,
+      "author": "rfcbot",
+      "created_at": "2023-10-05T17:24:28Z",
+      "updated_at": "2023-10-05T17:24:28Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/116172#issuecomment-1735481556). :bell:"
+    },
+    {
+      "id": 1763456076,
+      "author": "rfcbot",
+      "created_at": "2023-10-15T17:35:20Z",
+      "updated_at": "2023-10-15T17:35:20Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/116172#issuecomment-1735481556), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

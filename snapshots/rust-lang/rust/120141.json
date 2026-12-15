@@ -1,0 +1,56 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 120141,
+  "title": "Tracking Issue for enum access in offset_of",
+  "kind": "issue",
+  "state": "open",
+  "author": "GKFX",
+  "created_at": "2024-01-19T20:20:24Z",
+  "closed_at": null,
+  "labels": [
+    "C-tracking-issue",
+    "F-offset_of_enum",
+    "I-lang-nominated",
+    "I-lang-radar",
+    "P-lang-drag-4",
+    "T-lang",
+    "T-libs"
+  ],
+  "comments": [
+    {
+      "id": 2174477327,
+      "author": "Amanieu",
+      "created_at": "2024-06-17T21:42:28Z",
+      "updated_at": "2024-06-17T21:42:28Z",
+      "body": "@rfcbot fcp merge"
+    },
+    {
+      "id": 2174477390,
+      "author": "rfcbot",
+      "created_at": "2024-06-17T21:42:30Z",
+      "updated_at": "2024-07-17T18:30:46Z",
+      "body": "Team member @Amanieu has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @BurntSushi\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [x] @m-ou-se\n* [ ] @nikomatsakis\n* [ ] @pnkfelix\n* [ ] @scottmcm\n* [ ] @tmandry\n\nConcerns:\n\n* consistent-future-syntax (https://github.com/rust-lang/rust/issues/120141#issuecomment--2115643493)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2179323803,
+      "author": "joshtriplett",
+      "created_at": "2024-06-19T19:00:35Z",
+      "updated_at": "2024-06-19T19:00:35Z",
+      "body": "@rfcbot concern consistent-future-syntax\n\nGiven that this item (unlike nested fields) isn't as urgent, *and* that we don't have any syntax for this elsewhere in the language (unlike nested fields), I'd like to make sure that either:\n\n1) The syntax we choose here is consistent with any future syntax we might want to use elsewhere in the language, or\n2) We don't actually want to provide any syntax for this elsewhere in the language, so we're fine with inventing a syntax for this here.\n\n(We currently have pattern syntax for extracting fields, but the syntax proposed for `offset_of` here is not pattern syntax. That doesn't necessarily mean it *should* be, but that means we're introducing a new syntax here and we should decide if that's the syntax we want.)"
+    },
+    {
+      "id": 2614630723,
+      "author": "traviscross",
+      "created_at": "2025-01-26T23:21:02Z",
+      "updated_at": "2025-01-26T23:21:02Z",
+      "body": "@rfcbot cancel\n\nThis still seems worthwhile in some form, of course, but the FCP has stalled a bit, so let's cancel it so this can be approached anew.\n\nThese days we prefer to do our stabilization FCPs for language changes on the stabilization PRs themselves, so my suggestion here would be to revise the stabilization report to summarize and discuss the various things that have been raised in this thread, including the interaction with https://github.com/rust-lang/rfcs/pull/3727, and then to include that report in a stabilization PR that's nominated for us.\n\ncc @dingxiangfei2009\n"
+    },
+    {
+      "id": 2614630744,
+      "author": "rfcbot",
+      "created_at": "2025-01-26T23:21:04Z",
+      "updated_at": "2025-01-26T23:21:04Z",
+      "body": "@traviscross proposal cancelled."
+    }
+  ]
+}

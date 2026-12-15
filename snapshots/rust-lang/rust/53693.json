@@ -1,0 +1,69 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 53693,
+  "title": "Support an explicit annotation for marker traits",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "scottmcm",
+  "created_at": "2018-08-25T07:59:53Z",
+  "closed_at": "2018-09-25T06:06:02Z",
+  "labels": [
+    "F-marker_trait_attr",
+    "S-waiting-on-bors",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 416355324,
+      "author": "nikomatsakis",
+      "created_at": "2018-08-27T20:20:47Z",
+      "updated_at": "2018-08-27T20:20:47Z",
+      "body": "@rfcbot fcp merge\n\nThis PR modifies the special treatment of marker traits in two ways. First, you have to declare the traits explicitly, by writing `#[marker]`, but secondly, it permits items in those traits -- so long as those items have defaults. However, once a trait is defined as `#[marker]`, impls of the trait are then disallowed from containing any items, so you know that the defaults from the trait will be used.\n\nSeems reasonable to me. "
+    },
+    {
+      "id": 416355333,
+      "author": "rfcbot",
+      "created_at": "2018-08-27T20:20:48Z",
+      "updated_at": "2018-09-18T02:48:12Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @Centril\n* [x] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @nrc\n* [x] @pnkfelix\n* [x] @scottmcm\n* [ ] @withoutboats\n\nConcerns:\n\n* ~~concrete-syntax~~ resolved by https://github.com/rust-lang/rust/issues/53693#issuecomment-416583563\n* ~~needs-rfc~~ resolved by https://github.com/rust-lang/rust/issues/53693#issuecomment-416583563\n* ~~vague~~ resolved by https://github.com/rust-lang/rust/issues/53693#issuecomment-416461688\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 416364951,
+      "author": "withoutboats",
+      "created_at": "2018-08-27T20:53:16Z",
+      "updated_at": "2018-08-27T20:53:16Z",
+      "body": "@rfcbot concern vague\n\nI'm :+1: on having a `#[marker]` annotation for marker traits with no items, and requiring that to get the overlapping allowance as a statement of your indefinite, permanent intent that this trait is a marker trait.\n\nI'm not so convinced that redefining marker trait to include traits with default items and then adding additional checks that those are never overriden is a good idea. It comes at a nontrivial cost of complexity for users in terms of understanding the meaning and mechanics of *both* default methods and marker traits. The motivation doesn't seem that strong to me."
+    },
+    {
+      "id": 416368265,
+      "author": "Centril",
+      "created_at": "2018-08-27T21:04:33Z",
+      "updated_at": "2018-08-27T21:04:33Z",
+      "body": "I very much agree that the incoherency should be opt-in rather than be implicit.\n\nHowever; this was not discussed in the RFC (unless I somehow missed that but I did look at every comment...) and this could use some more elaborate and detailed justification.\nFor example, the changes wrt. provided definitions could use some more explaining per @withoutboats's concern. This is also, relatively speaking to the size of the original RFC, quite a large change.\nTherefore I'd like to move this back to the drawing board, so:\n\n@rfcbot concern needs-rfc\n\nIn addition; I am not so sure about the concrete syntax here.\nFor example, it seems to me that `#[overlappable]` (as suggested by @Vurich in https://github.com/rust-lang/rust/issues/29864#issuecomment-368480582) or `#[incoherent]` is more informative than `#[marker]` as to what effect it has. I think this holds particularly if associated items with defaults are permitted but can't be overridden as it isn't a marker trait anymore.\n\nThe choice of using an attribute rather than some keyword as a prefix to the trait (e.g. `overlappable trait Foo { .. })` hasn't been sufficiently justified either in my opinion. The justification that has been given (https://github.com/rust-lang/rust/issues/29864#issuecomment-357081249) is merely that there is precedent to use an attribute. But precedent alone is not sufficient. In would like to see a discussion of this in an RFC. As such:\n\n@rfcbot concern concrete-syntax"
+    },
+    {
+      "id": 416461688,
+      "author": "withoutboats",
+      "created_at": "2018-08-28T06:03:12Z",
+      "updated_at": "2018-08-28T06:03:12Z",
+      "body": "@rfcbot resolve vague"
+    },
+    {
+      "id": 416583563,
+      "author": "Centril",
+      "created_at": "2018-08-28T13:27:35Z",
+      "updated_at": "2018-08-28T13:27:35Z",
+      "body": "@rfcbot resolve needs-rfc\n@rfcbot resolve concrete-syntax\n\nLet's get this PR through with `#[marker]` as temporary syntax :)\nBut before stabilization I'd like to see an RFC.\nI'd also prefer a different naming; I'll elaborate on why in the tracking issue."
+    },
+    {
+      "id": 422110416,
+      "author": "rfcbot",
+      "created_at": "2018-09-17T17:54:12Z",
+      "updated_at": "2018-09-17T17:54:12Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/53693#issuecomment-416355333). :bell:"
+    }
+  ]
+}

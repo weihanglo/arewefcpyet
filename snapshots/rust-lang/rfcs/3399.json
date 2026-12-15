@@ -1,0 +1,53 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 3399,
+  "title": "Allow cfg-attributes in where clauses",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "recatek",
+  "created_at": "2023-03-11T18:44:58Z",
+  "closed_at": "2023-09-06T03:47:31Z",
+  "labels": [
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 1640750790,
+      "author": "joshtriplett",
+      "created_at": "2023-07-18T18:38:32Z",
+      "updated_at": "2023-07-18T18:38:32Z",
+      "body": "@rfcbot merge"
+    },
+    {
+      "id": 1640750937,
+      "author": "rfcbot",
+      "created_at": "2023-07-18T18:38:40Z",
+      "updated_at": "2023-09-06T03:42:59Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n* [x] @tmandry\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1678574109,
+      "author": "scottmcm",
+      "created_at": "2023-08-15T08:16:15Z",
+      "updated_at": "2023-08-15T08:16:15Z",
+      "body": "TBH I much prefer when we can put attributes on grouped constructs so it's clear where they end, but the parallel to existing behaviour in the generic declaration list convinced me that this is consistent enough with existing practice to just do it.\n\nAnd doing it at that list level makes me feel way better than doing it in the RHS, since the RHS can just be split up if it really needs to be cfg'd separately.\n\n@rfcbot reviewed\n"
+    },
+    {
+      "id": 1678574229,
+      "author": "rfcbot",
+      "created_at": "2023-08-15T08:16:21Z",
+      "updated_at": "2023-08-15T08:16:21Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3399#issuecomment-1640750937). :bell:"
+    },
+    {
+      "id": 1692960264,
+      "author": "rfcbot",
+      "created_at": "2023-08-25T08:19:16Z",
+      "updated_at": "2023-08-25T08:19:16Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3399#issuecomment-1640750937), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

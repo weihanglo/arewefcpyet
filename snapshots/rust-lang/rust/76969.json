@@ -1,0 +1,55 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 76969,
+  "title": "Make RawFd implement the RawFd traits",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "withoutboats",
+  "created_at": "2020-09-20T11:22:22Z",
+  "closed_at": "2020-10-01T17:45:18Z",
+  "labels": [
+    "A-io",
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors"
+  ],
+  "comments": [
+    {
+      "id": 695999201,
+      "author": "withoutboats",
+      "created_at": "2020-09-21T09:19:42Z",
+      "updated_at": "2020-09-21T09:19:42Z",
+      "body": "I agree that it's unfortunate that we made `RawFd` an alias instead of a newtype, but the footgun stems from that choice and not whether we implement these traits. Anything that wants to use a rawfd (as I, for example, need to do for low-level usages of io-uring) is dealing with any i32 already.\n\nThe footgunniness is a consequence of that decision we have already made and stabilized; hobbling the API because of it is just leaving us in a worst-of-all-worlds situation where we have a footgunny API that is incomplete.\n\nThe previous PR and reversion in 2017 seems to have happened with basically no discussion. Going to FCP to get a discussion.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 695999392,
+      "author": "withoutboats",
+      "created_at": "2020-09-21T09:20:07Z",
+      "updated_at": "2020-09-21T09:20:07Z",
+      "body": "@rfcbot fcp merge\n\n(with team tags)"
+    },
+    {
+      "id": 695999403,
+      "author": "rfcbot",
+      "created_at": "2020-09-21T09:20:08Z",
+      "updated_at": "2020-09-25T17:06:24Z",
+      "body": "Team member @withoutboats has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @KodrAus\n* [x] @dtolnay\n* [ ] @sfackler\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 696444830,
+      "author": "rfcbot",
+      "created_at": "2020-09-22T00:07:41Z",
+      "updated_at": "2020-09-22T00:07:41Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/76969#issuecomment-695999403). :bell:"
+    },
+    {
+      "id": 699044797,
+      "author": "dtolnay",
+      "created_at": "2020-09-25T17:06:04Z",
+      "updated_at": "2020-09-25T17:06:04Z",
+      "body": "I think this is fine. @rfcbot reviewed\n\nI notice another thing we would want but can't do is `impl<F> AsRawFd for &F where F: ?Sized + AsRawFd`. :/"
+    }
+  ]
+}

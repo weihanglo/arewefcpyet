@@ -1,0 +1,40 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 10133,
+  "title": "Support abbreviating `--release` as `-r`",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "joshtriplett",
+  "created_at": "2021-11-29T04:23:46Z",
+  "closed_at": "2021-12-05T20:19:41Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-cargo",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 983749534,
+      "author": "alexcrichton",
+      "created_at": "2021-12-01T15:24:07Z",
+      "updated_at": "2021-12-01T15:24:07Z",
+      "body": "Nah `--dev` I don't believe is really all that common at all, I was mostly considering for symmetry. Also you're right that `--profile` conflicts with `-p` as `--package` so we can't add that. In that case this seems reasonable to me and there's not necessarily anything else obvious to add at this time.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 983749554,
+      "author": "rfcbot",
+      "created_at": "2021-12-01T15:24:08Z",
+      "updated_at": "2021-12-05T19:44:24Z",
+      "body": "Team member @alexcrichton has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Eh2406\n* [x] @alexcrichton\n* [x] @ehuss\n* [x] @joshtriplett\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 984072220,
+      "author": "rfcbot",
+      "created_at": "2021-12-01T21:31:13Z",
+      "updated_at": "2021-12-01T21:31:13Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/cargo/pull/10133#issuecomment-983749554). :bell:"
+    }
+  ]
+}

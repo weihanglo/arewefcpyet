@@ -1,0 +1,53 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 102635,
+  "title": "make `order_dependent_trait_objects` show up in future-breakage reports",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "lcnr",
+  "created_at": "2022-10-03T20:00:32Z",
+  "closed_at": "2022-10-22T02:28:08Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-types",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1265977768,
+      "author": "lcnr",
+      "created_at": "2022-10-03T20:14:36Z",
+      "updated_at": "2022-10-03T20:15:31Z",
+      "body": "looking at #97743 this may need some team input but I don't know which team should actually sign this off :thinking:\n\nHey @rust-lang/types @rust-lang/compiler, any thoughts about who's responsible here? The [stabilization report for `future-breakage report`](https://github.com/rust-lang/rust/issues/71249#issuecomment-955577914) mentions the following which may not apply with the introduction of `t-types`:\n\n> I think it is up to the compiler team what the timeframes in-between steps should be, but hopefully conservative (and depending on the severity and urgency of making the change).\n\n@rfcbot fcp merge\n\nI am open to extending that FCP to the compiler team as well if someone thinks this is appropriate.\n\n"
+    },
+    {
+      "id": 1265977789,
+      "author": "rfcbot",
+      "created_at": "2022-10-03T20:14:37Z",
+      "updated_at": "2022-11-09T23:57:06Z",
+      "body": "Team member @lcnr has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @compiler-errors\n* [x] @jackh726\n* [x] @lcnr\n* [x] @nikomatsakis\n* [x] @oli-obk\n* [ ] @spastorino\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1270114773,
+      "author": "nikomatsakis",
+      "created_at": "2022-10-06T14:05:38Z",
+      "updated_at": "2022-10-06T14:05:38Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 1270114901,
+      "author": "rfcbot",
+      "created_at": "2022-10-06T14:05:43Z",
+      "updated_at": "2022-10-06T14:05:43Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/102635#issuecomment-1265977789). :bell:"
+    },
+    {
+      "id": 1279977963,
+      "author": "rfcbot",
+      "created_at": "2022-10-16T14:10:40Z",
+      "updated_at": "2022-10-16T14:10:40Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/102635#issuecomment-1265977789), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

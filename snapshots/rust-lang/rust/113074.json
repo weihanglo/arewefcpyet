@@ -1,0 +1,65 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 113074,
+  "title": "rustdoc: redesign [+]/[−] controls",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "notriddle",
+  "created_at": "2023-06-26T21:21:14Z",
+  "closed_at": "2024-08-26T22:28:25Z",
+  "labels": [
+    "S-waiting-on-review",
+    "T-rustdoc"
+  ],
+  "comments": [
+    {
+      "id": 1611917886,
+      "author": "notriddle",
+      "created_at": "2023-06-28T18:53:25Z",
+      "updated_at": "2023-06-28T18:53:25Z",
+      "body": "@rfcbot fcp merge"
+    },
+    {
+      "id": 1611917911,
+      "author": "rfcbot",
+      "created_at": "2023-06-28T18:53:27Z",
+      "updated_at": "2023-12-04T20:04:19Z",
+      "body": "Team member @notriddle has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @GuillaumeGomez\n* [x] @Manishearth\n* [x] @Nemo157\n* [ ] @aDotInTheVoid\n* [x] @camelid\n* [ ] @jsha\n* [x] @notriddle\n\nConcerns:\n\n* ~~bigger-plus-sign~~ resolved by https://github.com/rust-lang/rust/pull/113074#issuecomment-1618304483\n* why-not-triangle (https://github.com/rust-lang/rust/pull/113074#issuecomment-1677469680)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1615929019,
+      "author": "notriddle",
+      "created_at": "2023-07-01T13:58:53Z",
+      "updated_at": "2023-07-01T13:58:53Z",
+      "body": "@rfcbot concern bigger-plus-sign"
+    },
+    {
+      "id": 1618304483,
+      "author": "notriddle",
+      "created_at": "2023-07-03T13:45:23Z",
+      "updated_at": "2023-07-03T13:45:23Z",
+      "body": "I guess :heart: means it fixed it.\n\n@rfcbot resolve bigger-plus-sign"
+    },
+    {
+      "id": 1677469680,
+      "author": "jsha",
+      "created_at": "2023-08-14T14:49:23Z",
+      "updated_at": "2023-08-14T14:49:23Z",
+      "body": "Thanks for working on this! It looks good. \n\nOne question: In #107658 it seems like we had pretty good support for switching to a triangle disclosure widget ⏵ / ▼, which is aligned with what browsers do by default for `<details>/<summary>`, and I think it more common on the web in general. As far as I can tell from the history we never explicitly decided against that; the PR just succumbed to merge conflicts. What are your current thoughts on triangle widgets?\n\n@rfcbot concern why-not-triangle\n\nAlso I'm still of the opinion that the default state should be \"no disclosure widgets (until needed)\". The disclosure widgets should only appear after (a) clicking the \"collapse all\" or (b) enabling one of the \"auto-hide\" settings. But that doesn't need to block this."
+    },
+    {
+      "id": 1937864378,
+      "author": "GuillaumeGomez",
+      "created_at": "2024-02-11T20:43:23Z",
+      "updated_at": "2024-02-11T20:43:23Z",
+      "body": "I forgot to resolve concern in [this comment](https://github.com/rust-lang/rust/pull/113074#issuecomment-1840500138).\n\n@rfcbot resolve bigger-plus-sign"
+    },
+    {
+      "id": 1937864515,
+      "author": "GuillaumeGomez",
+      "created_at": "2024-02-11T20:43:54Z",
+      "updated_at": "2024-02-11T20:43:54Z",
+      "body": "Wrong concern...\n\n@rfcbot resolve why-not-triangle"
+    }
+  ]
+}

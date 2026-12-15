@@ -1,0 +1,96 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 133700,
+  "title": "const-eval: detect more pointers as definitely not-null",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "RalfJung",
+  "created_at": "2024-12-01T12:07:30Z",
+  "closed_at": "2025-01-18T21:26:23Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-compiler",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 2518046037,
+      "author": "nikomatsakis",
+      "created_at": "2024-12-04T17:06:50Z",
+      "updated_at": "2024-12-04T17:07:57Z",
+      "body": "@rfcbot fcp merge\n\nBased on discussion in the lang-team meeting we felt this needed an FCP. We discussed a few points we'd like to see clarified\n\n* overall this doesn't seem to be an undue complication on the model itself -- i.e., it's not adding new information into the abstracted form of values that CTFE thinks about, only making better use of the data it already has\n\n*but* it is still complicating the spec, and it's not obvious when this function (or any other) will be \"smart enough\", so @tmandry was looking for better motivation than an issue (does this represent a real-world pattern?). The other question came from @pnkfelix who was wondering if the logic could be invalidated by people casting unaligned pointers or doing other things that don't respect alignment."
+    },
+    {
+      "id": 2518046330,
+      "author": "rfcbot",
+      "created_at": "2024-12-04T17:06:58Z",
+      "updated_at": "2024-12-04T17:07:47Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Mark-Simulacrum\n* [ ] @Noratrieb\n* [ ] @SparrowLii\n* [ ] @cjgillot\n* [ ] @compiler-errors\n* [ ] @davidtwco\n* [ ] @estebank\n* [ ] @joshtriplett\n* [ ] @matthewjasper\n* [ ] @nagisa\n* [x] @nikomatsakis\n* [ ] @oli-obk\n* [ ] @petrochenkov\n* [ ] @pnkfelix\n* [ ] @scottmcm\n* [ ] @spastorino\n* [ ] @tmandry\n* [ ] @traviscross\n* [ ] @wesleywiser\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2518046888,
+      "author": "nikomatsakis",
+      "created_at": "2024-12-04T17:07:14Z",
+      "updated_at": "2024-12-04T17:07:14Z",
+      "body": "Oh dear. @rfcbot cancel\n\n@labels -T-compiler "
+    },
+    {
+      "id": 2518047669,
+      "author": "nikomatsakis",
+      "created_at": "2024-12-04T17:07:35Z",
+      "updated_at": "2024-12-04T17:07:35Z",
+      "body": "@rustbot labels -T-compiler\n\n@rfcbot fcp cancel"
+    },
+    {
+      "id": 2518048538,
+      "author": "rfcbot",
+      "created_at": "2024-12-04T17:07:59Z",
+      "updated_at": "2024-12-04T17:07:59Z",
+      "body": "@nikomatsakis proposal cancelled."
+    },
+    {
+      "id": 2518048685,
+      "author": "nikomatsakis",
+      "created_at": "2024-12-04T17:08:02Z",
+      "updated_at": "2024-12-04T17:08:02Z",
+      "body": "@rfcbot fcp merge\n\nBased on discussion in the lang-team meeting we felt this needed an FCP. We discussed a few points we'd like to see clarified\n\n* overall this doesn't seem to be an undue complication on the model itself -- i.e., it's not adding new information into the abstracted form of values that CTFE thinks about, only making better use of the data it already has\n\n*but* it is still complicating the spec, and it's not obvious when this function (or any other) will be \"smart enough\", so @tmandry was looking for better motivation than an issue (does this represent a real-world pattern?). The other question came from @pnkfelix who was wondering if the logic could be invalidated by people casting unaligned pointers or doing other things that don't respect alignment."
+    },
+    {
+      "id": 2518050453,
+      "author": "rfcbot",
+      "created_at": "2024-12-04T17:08:49Z",
+      "updated_at": "2025-01-08T17:42:33Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @joshtriplett\n* [x] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2518466062,
+      "author": "traviscross",
+      "created_at": "2024-12-04T20:11:49Z",
+      "updated_at": "2024-12-04T20:11:49Z",
+      "body": "What @RalfJung and @JakobDegen said makes sense to me.\n\n@rfcbot reviewed\n"
+    },
+    {
+      "id": 2576591583,
+      "author": "tmandry",
+      "created_at": "2025-01-08T02:40:42Z",
+      "updated_at": "2025-01-08T02:40:42Z",
+      "body": "Thanks for the discussion. Reading https://github.com/rust-lang/rust/issues/133523#issuecomment-2503027946 (which I missed before) was helpful for understanding a real-world use case.\n\nMaking const eval less willing to give up in a case where we know a pointer can't be null makes sense to me.\n\n@rfcbot reviewed\n\nDo you think the behavior should be documented in the reference somewhere? I guess it stays out of detailed CTFE mechanics like this?"
+    },
+    {
+      "id": 2576591819,
+      "author": "rfcbot",
+      "created_at": "2025-01-08T02:40:59Z",
+      "updated_at": "2025-01-08T02:40:59Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/133700#issuecomment--1776916843). :bell:"
+    },
+    {
+      "id": 2599485708,
+      "author": "rfcbot",
+      "created_at": "2025-01-18T02:48:51Z",
+      "updated_at": "2025-01-18T02:48:51Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/133700#issuecomment--1776916843), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

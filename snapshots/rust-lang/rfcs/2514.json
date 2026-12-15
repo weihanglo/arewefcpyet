@@ -1,0 +1,64 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 2514,
+  "title": "Union initialization and Drop",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "RalfJung",
+  "created_at": "2018-08-03T15:35:13Z",
+  "closed_at": "2018-10-17T14:25:10Z",
+  "labels": [
+    "A-data-types",
+    "A-drop",
+    "A-expressions",
+    "A-typesystem",
+    "A-unions",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 411872123,
+      "author": "joshtriplett",
+      "created_at": "2018-08-09T19:36:10Z",
+      "updated_at": "2018-08-09T19:36:10Z",
+      "body": "@rfcbot merge\n\nBased on discussion in the lang team and with Ralf, I think this is ready to merge. Fields in unions that impl Drop have never been part of stable Rust, so this isn't a breaking change, and this fixes various concerns and painful corner cases that kept coming up."
+    },
+    {
+      "id": 411872134,
+      "author": "rfcbot",
+      "created_at": "2018-08-09T19:36:11Z",
+      "updated_at": "2018-10-04T19:20:16Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [ ] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @nrc\n* [x] @pnkfelix\n* [x] @scottmcm\n* [ ] @withoutboats\n\nConcerns:\n\n* ~~pnkfelix-wants-a-chance-to-read-this-before-he-checks-his-box~~ resolved by https://github.com/rust-lang/rfcs/issues/2514#issuecomment-427132301\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 425221956,
+      "author": "pnkfelix",
+      "created_at": "2018-09-27T19:54:54Z",
+      "updated_at": "2018-09-27T19:55:21Z",
+      "body": "@rfcbot concern pnkfelix-wants-a-chance-to-read-this-before-he-checks-his-box\n\nI've been swamped, but this is an area I sort of care about and  I want to read this"
+    },
+    {
+      "id": 427132301,
+      "author": "pnkfelix",
+      "created_at": "2018-10-04T18:58:48Z",
+      "updated_at": "2018-10-04T18:58:48Z",
+      "body": "@rfcbot  resolve pnkfelix-wants-a-chance-to-read-this-before-he-checks-his-box\n\nread it, looks good."
+    },
+    {
+      "id": 427139198,
+      "author": "rfcbot",
+      "created_at": "2018-10-04T19:22:01Z",
+      "updated_at": "2018-10-04T19:22:01Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2514#issuecomment-411872134). :bell:"
+    },
+    {
+      "id": 429654750,
+      "author": "rfcbot",
+      "created_at": "2018-10-14T19:27:42Z",
+      "updated_at": "2018-10-14T19:27:42Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2514#issuecomment-411872134), is now **complete**."
+    }
+  ]
+}

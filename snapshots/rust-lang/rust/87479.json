@@ -1,0 +1,47 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 87479,
+  "title": "GATs: Decide whether to have defaults for `where Self: 'a`",
+  "kind": "issue",
+  "state": "open",
+  "author": "nikomatsakis",
+  "created_at": "2021-07-26T14:00:27Z",
+  "closed_at": null,
+  "labels": [
+    "A-GATs",
+    "T-lang",
+    "T-types",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 951326009,
+      "author": "nikomatsakis",
+      "created_at": "2021-10-25T21:00:07Z",
+      "updated_at": "2021-10-25T21:00:07Z",
+      "body": "@rfcbot fcp merge\n\nThe currently plan (implemented in #89970, modulo some ongoing discussion):\n\n* We are going to apply the \"defaulting algorithm\" [described here](https://rust-lang.github.io/generic-associated-types-initiative/explainer/required_bounds.html#precise-rules), but instead of adding the where clauses by default, we will error if the where clauses are not written explicitly.\n* This ensures that we have the freedom to add defaults in the future, and also ensures that people will notice if those defaults are causing them problems.\n* The error message will reflect that request.\n\nI'm therefore moving to FCP that decision for the lang team. "
+    },
+    {
+      "id": 951326041,
+      "author": "rfcbot",
+      "created_at": "2021-10-25T21:00:10Z",
+      "updated_at": "2021-10-26T18:42:24Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @cramertj\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 952154260,
+      "author": "rfcbot",
+      "created_at": "2021-10-26T17:26:44Z",
+      "updated_at": "2021-10-26T17:26:44Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/87479#issuecomment-951326041). :bell:"
+    },
+    {
+      "id": 962081500,
+      "author": "rfcbot",
+      "created_at": "2021-11-05T17:28:15Z",
+      "updated_at": "2021-11-05T17:28:15Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/87479#issuecomment-951326041), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

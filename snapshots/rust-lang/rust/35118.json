@@ -1,0 +1,126 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 35118,
+  "title": "Tracking issue for 128-bit integer support (RFC 1504)",
+  "kind": "issue",
+  "state": "closed",
+  "author": "nikomatsakis",
+  "created_at": "2016-07-29T19:56:34Z",
+  "closed_at": "2018-11-19T13:02:00Z",
+  "labels": [
+    "B-RFC-approved",
+    "B-unstable",
+    "C-tracking-issue",
+    "T-lang",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 328866415,
+      "author": "alexcrichton",
+      "created_at": "2017-09-12T14:15:48Z",
+      "updated_at": "2017-09-12T14:15:48Z",
+      "body": "@rfcbot fcp merge\n\nOk this has been sitting for some time now and hasn't seen a whole lot of activity, but that being said I don't think we've seen many surprises or bugs with the 128-bit integers so far. We've long had to write our own support in compiler-rt but that's now done in the compiler-builtins project where we write many of the intrinsics ourselves (and hopefully is a bit more cross-platform!). \n\nAs expected there are LLVM targets that have yet to implement support for i128/u128, ranging from embedded targets like AVR to \"weird\" targets like NVPTX to larger ones like Emscripten. Despite this, however, the presence of 128-bit integers I feel doesn't preclude Rust working on these targets. It's already the case that an arbitrary library won't work on one of these targets today, and I don't think i128/u128 will make the situation worse or better! Some points on this though:\n\n* Right now libcore doesn't have a compilation profile where 128-bit integers are omitted, but I personally feel this is pretty reasonable to add in the future. \n* Maximally portable code will likely still not use 128-bit integers, for example we likely won't use it in the standard library for these reasons (e.g. we want libstd working with Emscripten). Many codebases, however, don't need that level of portability, and can certainly benefit from i128/u128!\n\nOf the remaining blockers listed for stabilization on this issue only one remains, https://github.com/rust-lang/rust/issues/41799. This to me is an open question in Rust that's *already* a problem with issues like https://github.com/rust-lang/rust/issues/10184 and https://github.com/rust-lang/rust/issues/15536. Like the portability issue, I don't think i128/u128 are making this story worse than it is today, and presumably whatever solution we come up with in the future will naturally extend to 128-bit integers as well. Along these lines, I'd propose stabilizing 128-bit integer support before requiring this to be fixed.\n\nSo concretely what's being proposed for stabilization is:\n\n* The `i128` and `u128` types\n* Language level support for mathematical operations on these types and casts\n* All various API support in libstd/libcore, e.g. the i64/u64 API but reflected on 128-bit types\n  * [i128 primitive type](https://doc.rust-lang.org/nightly/std/primitive.i128.html)\n  * [u128 primitive type](https://doc.rust-lang.org/nightly/std/primitive.u128.html)\n  * [i128 module](https://doc.rust-lang.org/nightly/std/i128/)\n  * [u128 module](https://doc.rust-lang.org/nightly/std/u128/)\n  * impls like [`From<u128> for Ipv6Addr`](https://doc.rust-lang.org/nightly/std/net/struct.Ipv6Addr.html#impl-From%3Cu128%3E)\n\nWhat is **not** being stabilized is:\n\n* `#[repr(i128)]` on an `enum`, this is behind a separate feature gate.\n* 128-bit integers as \"ffi safe types\" so we have the freedom to tweak the API in the future as necessary.\n\nI'm curious to hear what others think about this!"
+    },
+    {
+      "id": 328866645,
+      "author": "rfcbot",
+      "created_at": "2017-09-12T14:16:33Z",
+      "updated_at": "2017-09-18T02:44:14Z",
+      "body": "Team member @alexcrichton has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @BurntSushi\n* [x] @Kimundi\n* [x] @alexcrichton\n* [x] @aturon\n* [x] @cramertj\n* [x] @dtolnay\n* [x] @eddyb\n* [x] @nikomatsakis\n* [x] @nrc\n* [x] @pnkfelix\n* [ ] @sfackler\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/dikaiosune/rust-dashboard/blob/master/RFCBOT.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 332357072,
+      "author": "alexcrichton",
+      "created_at": "2017-09-26T22:41:16Z",
+      "updated_at": "2017-09-26T22:41:16Z",
+      "body": "@rfcbot fcp cancel\n\nOk I've now been convinced by @sfackler and other members of the libs team that we have a new blocker for stabilization, which is a \"reasonable ish\" story for enabling this type to work on all platforms. Today's incompatibility with Emscripten is pretty worrying, and the prospects of adding popular future platforms that also don't support 128-bit integers was also somewhat worrying.\n\nI think that the best way forward for fixing this concern (and then moving back on the path to stabilization) would be to likely implement a lowering for 128-bit integers in rustc itself. It seems that if we implement this in LLVM it may lead to an implementation-per-platform whereas if we were to implement it at the rustc translation layer it may end up being much more platform-agnostic, only requiring us to implement it once."
+    },
+    {
+      "id": 332365990,
+      "author": "rfcbot",
+      "created_at": "2017-09-26T23:36:38Z",
+      "updated_at": "2017-09-26T23:36:38Z",
+      "body": "@alexcrichton proposal cancelled."
+    },
+    {
+      "id": 361380871,
+      "author": "withoutboats",
+      "created_at": "2018-01-29T20:47:14Z",
+      "updated_at": "2018-01-29T20:47:14Z",
+      "body": "@rfcbot fcp merge\n\n>  Those then need to be fixed. Then we can ship :).\n\nSince shipping takes roughly 3 months, it seems like a good idea to mobilize now and light a fire under ourselves to actually finish this.\n\nWe knew emscripten needed this, does the new wasm target need it as well? Comments on this thread make it seem like these are the only platforms we consider supported that this is a problem for, if there are others, add them to the list."
+    },
+    {
+      "id": 361380874,
+      "author": "rfcbot",
+      "created_at": "2018-01-29T20:47:15Z",
+      "updated_at": "2018-02-16T22:04:56Z",
+      "body": "Team member @withoutboats has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @BurntSushi\n* [x] @Kimundi\n* [x] @KodrAus\n* [x] @alexcrichton\n* [x] @aturon\n* [x] @cramertj\n* [x] @dtolnay\n* [x] @eddyb\n* [x] @nikomatsakis\n* [x] @nrc\n* [x] @pnkfelix\n* [ ] @sfackler\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 366362538,
+      "author": "rfcbot",
+      "created_at": "2018-02-16T21:24:17Z",
+      "updated_at": "2018-02-16T21:24:17Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/35118#issuecomment-361380874). :bell:"
+    },
+    {
+      "id": 366362540,
+      "author": "rfcbot",
+      "created_at": "2018-02-16T21:24:17Z",
+      "updated_at": "2018-02-16T21:24:17Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/35118#issuecomment-361380874). :bell:"
+    },
+    {
+      "id": 366370392,
+      "author": "cramertj",
+      "created_at": "2018-02-16T21:58:37Z",
+      "updated_at": "2018-02-16T21:58:37Z",
+      "body": "@rfcbot Are you having a bad day? @sfackler hasn't checked their box yet."
+    },
+    {
+      "id": 366370419,
+      "author": "cramertj",
+      "created_at": "2018-02-16T21:58:43Z",
+      "updated_at": "2018-02-16T21:58:43Z",
+      "body": "@rfcbot fcp cancel"
+    },
+    {
+      "id": 366370421,
+      "author": "rfcbot",
+      "created_at": "2018-02-16T21:58:44Z",
+      "updated_at": "2018-02-16T21:58:44Z",
+      "body": "@cramertj proposal cancelled."
+    },
+    {
+      "id": 366371877,
+      "author": "cramertj",
+      "created_at": "2018-02-16T22:05:07Z",
+      "updated_at": "2018-02-16T22:05:07Z",
+      "body": "@rfcbot fcp merge"
+    },
+    {
+      "id": 366371885,
+      "author": "rfcbot",
+      "created_at": "2018-02-16T22:05:08Z",
+      "updated_at": "2018-02-16T22:05:28Z",
+      "body": "Team member @cramertj has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @alexcrichton\n* [x] @aturon\n* [x] @cramertj\n* [x] @dtolnay\n* [x] @eddyb\n* [x] @nikomatsakis\n* [x] @nrc\n* [x] @pnkfelix\n* [ ] @sfackler\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 366371983,
+      "author": "rfcbot",
+      "created_at": "2018-02-16T22:05:28Z",
+      "updated_at": "2018-02-16T22:05:28Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/35118#issuecomment-366371885). :bell:"
+    },
+    {
+      "id": 368667914,
+      "author": "rfcbot",
+      "created_at": "2018-02-26T22:06:49Z",
+      "updated_at": "2018-02-26T22:06:49Z",
+      "body": "The final comment period is now complete."
+    }
+  ]
+}

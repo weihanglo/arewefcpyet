@@ -1,0 +1,81 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 32310,
+  "title": "Tracking issue for {Vec,String}::splice",
+  "kind": "issue",
+  "state": "closed",
+  "author": "alexcrichton",
+  "created_at": "2016-03-17T16:23:33Z",
+  "closed_at": "2017-09-18T23:46:09Z",
+  "labels": [
+    "B-unstable",
+    "C-tracking-issue",
+    "T-libs-api",
+    "final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 317632129,
+      "author": "aturon",
+      "created_at": "2017-07-25T05:18:39Z",
+      "updated_at": "2017-07-25T05:18:39Z",
+      "body": "@clarcharr Nope! I'll get the wheels in motion:\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 317634810,
+      "author": "rfcbot",
+      "created_at": "2017-07-25T05:38:56Z",
+      "updated_at": "2017-08-23T01:16:00Z",
+      "body": "Team member @aturon has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @BurntSushi\n* [x] @Kimundi\n* [x] @alexcrichton\n* [x] @aturon\n* [x] @brson\n* [x] @dtolnay\n* [x] @sfackler\n\nConcerns:\n\n* ~~IndexAssign~~ resolved by https://github.com/rust-lang/rust/issues/32310#issuecomment-324075679\n* ~~return value of String::splice~~ resolved by https://github.com/rust-lang/rust/issues/32310#issuecomment-324077667\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/dikaiosune/rust-dashboard/blob/master/RFCBOT.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 318871373,
+      "author": "dtolnay",
+      "created_at": "2017-07-30T01:38:05Z",
+      "updated_at": "2017-07-30T01:38:05Z",
+      "body": "Why would you ever use the return value from String::splice?\n\n1. The String and the replacement str are in scope (start of 'a and 'b).\n2. Call `splice`, receive `Splice` struct.\n3. The String is exclusively borrowed and unusable.\n4. Process the replaced segment one char at a time.\n5. Drop the `Splice` struct.\n6. Drop the String and the replacement str (end of 'a and 'b, must happen after 5).\n\nGiven that 'a and 'b are required to outlive `Splice`, wouldn't it always be simpler and at least as efficient to do this?\n\n1. The String and the replacement str are in scope (start of 'a and 'b).\n2. Grab the soon replaced segment &s[range].\n3. The String is shared borrowed but otherwise usable.\n4. Process the soon replaced segment one char at a time or as an ordinary &str.\n5. Call `splice` which eagerly does the replace and returns ().\n6. Drop the String and the replacement str (end of 'a and 'b).\n\n@rfcbot concern return value of String::splice"
+    },
+    {
+      "id": 318871538,
+      "author": "dtolnay",
+      "created_at": "2017-07-30T01:43:48Z",
+      "updated_at": "2017-07-30T01:43:48Z",
+      "body": "If IndexAssign (or IndexSet or whatever, https://github.com/rust-lang/rfcs/issues/997) existed today, would we be using that instead? Would we want both?\n\n```rust\nlet mut s: String = /* ... */;\ns[from..to] = \"replacement\";\n```\n\n@rfcbot concern IndexAssign"
+    },
+    {
+      "id": 324075679,
+      "author": "dtolnay",
+      "created_at": "2017-08-22T16:11:21Z",
+      "updated_at": "2017-08-22T16:11:21Z",
+      "body": "I agree that IndexSet is too far away to block this.\n\n@rfcbot resolved IndexAssign"
+    },
+    {
+      "id": 324077667,
+      "author": "dtolnay",
+      "created_at": "2017-08-22T16:18:18Z",
+      "updated_at": "2017-08-22T16:18:18Z",
+      "body": "I filed #44038 to follow up on changing the signature of String::splice.\n\n@rfcbot resolved return value of String::splice"
+    },
+    {
+      "id": 324077901,
+      "author": "dtolnay",
+      "created_at": "2017-08-22T16:19:13Z",
+      "updated_at": "2017-08-22T16:19:13Z",
+      "body": "The following applies only to Vec::splice.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 324199820,
+      "author": "rfcbot",
+      "created_at": "2017-08-23T02:02:02Z",
+      "updated_at": "2017-08-23T02:02:02Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/32310#issuecomment-317634810). :bell:"
+    },
+    {
+      "id": 326715386,
+      "author": "rfcbot",
+      "created_at": "2017-09-02T02:07:03Z",
+      "updated_at": "2017-09-02T02:07:03Z",
+      "body": "The final comment period is now complete."
+    }
+  ]
+}

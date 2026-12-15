@@ -1,0 +1,61 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 53130,
+  "title": "(Modules) Tracking issue for Picking a Module Path System variant",
+  "kind": "issue",
+  "state": "closed",
+  "author": "Centril",
+  "created_at": "2018-08-06T20:50:11Z",
+  "closed_at": "2019-01-12T23:00:19Z",
+  "labels": [
+    "B-RFC-approved",
+    "C-tracking-issue",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 418824862,
+      "author": "aturon",
+      "created_at": "2018-09-05T18:02:05Z",
+      "updated_at": "2018-09-05T23:25:56Z",
+      "body": "**EDIT**: see [this](https://github.com/rust-lang/rust/issues/53130#issuecomment-418913061) important update to the proposal.\n\nWe're getting close to the cut-off point for stabilizations for the Edition, and of course this feature is one of the most important ones remaining to get nailed down.\n\nBased on the commentary in this tracking issue, the previous tracking issue, and various forum posts, I think it's fair to say that **the strong majority of people who have tried *any* variant of 2018 modules prefer it to 2015 modules**. And rustfix migration seems to be working well to limit the amount of manual churn required. So from a high level, I think we're in good shape to stabilize *some* variant for Rust 2018.\n\nHowever, there's less agreement on which variant to prefer:\n\n- Anchored paths, where `use` statements always start with either an external crate name or a keyword. Importing from submodules requires a leading `self::`\n\n- Uniform paths, where `use` statements can also begin with a local item name, and hence work just like paths elsewhere\n\nThe \"uniform paths\" variant makes paths work more consistently, and eliminates a common stumbling block around forgetting `self::` in `use` statements. However:\n\n- It also makes it a bit more difficult to tell what's being imported. It's possible that we should encourage a style in which local `use` statements are grouped separately, but in that case `use self::{ ... }` is arguably more clear, and requiring it would help enforce the style. \n\n- With the other changes to paths, it's possible that forgetting `self::` will become less common -- we don't really know yet. \n\n- It's not totally clear yet how often local items and extern crate names will clash, requiring disambiguation in `use` statements.\n\n- Finally, as @rpjohnst mentions, there are a few remaining implementation concerns around uniform paths -- though I suspect we can eliminate these over the next release cycle.\n\n**Given the limited time we have, I want to propose that we take a conservative route**. We would ship the anchored paths variant, but with *future-proofing* that would make it possible to move to uniform paths later. The future proofing is simple: if `foo` is *both* an external crate name and a local item name, then a `use` statement must either say `use ::foo` or `use self::foo`, just as it would in the uniform paths variant.\n\nWith this conservative approach, we can undergo the major path migration as part of Rust 2018, and reap much of the benefit. Then we can take our time to determine whether to eliminate the need for `self::` after we've collectively gotten more comfortable with 2018-style paths.\n\nThe main downside, of course, is that churn is potentially split over multiple steps, rather than done all at once. However, the churn of removing no-longer-needed `self::` is different from the migration churn; it's purely an idiom adjustment. We already plan to grow the set of \"idiom lints\" over time, and use rustfix to perform them, so this is probably not a huge issue.\n\nIn the interest of getting to a decision, I'm going to formally propose we take this conservative route and stabilize the feature:\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 418824905,
+      "author": "rfcbot",
+      "created_at": "2018-09-05T18:02:11Z",
+      "updated_at": "2018-09-06T19:15:21Z",
+      "body": "Team member @aturon has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @Centril\n* [x] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [ ] @nrc\n* [x] @pnkfelix\n* [x] @scottmcm\n* [x] @withoutboats\n\nConcerns:\n\n* ~~forward-compatibility~~ resolved by https://github.com/rust-lang/rust/issues/53130#issuecomment-418913326\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 418837509,
+      "author": "joshtriplett",
+      "created_at": "2018-09-05T18:41:39Z",
+      "updated_at": "2018-09-05T18:47:55Z",
+      "body": "@rfcbot concern forward-compatibility\n\nWhile I understand the desire to go with the more cautious choice at this phase, I'm not sure that \"anchored use paths with forward compatibility\" *is* a cautious choice. In particular, of the few concerns I've seen expressed about uniform_paths, the biggest ones have been the cases in which it raises ambiguity errors in cases where they feel it shouldn't. Effectively, adding \"forward compatibility' ambiguity errors to anchored use paths gives it the primary remaining pain point (the \"implementation quirks\") of uniform paths, without the corresponding benefit, and I think making the result more usable will require exactly the same fixes that would polish the last nits of uniform paths.\n\nFor instance, we've already made `use somecrate;` emit a much more straightforward error (effectively \"you can just remove this\"). We need to make `pub use somecrate;` work for a `somecrate` that's already in scope due to `extern_prelude`, and make `use somecrate::*;` not issue an error about `somecrate` itself already being in scope (when `self::somecrate` refers to exactly the same thing as `::somecrate`).\n\nI'd be particularly interested in hearing @eddyb's thoughts comparing the remaining work needed for uniform paths to the hypothetical (not yet written) code for forward-compatibility of anchored use paths. It seems to me that, aside from *implementing* the latter, we'd still need the same work to make both more usable in cases like `pub use somecrate;` and `use somecrate::*;`.\n\nBy way of clarification: I'm absolutely open to making the cautious choice at this point; please don't take this as an argument against doing so at all. I'm specifically suggesting that I don't think the proposed path forward gives us that."
+    },
+    {
+      "id": 418913326,
+      "author": "joshtriplett",
+      "created_at": "2018-09-05T23:26:37Z",
+      "updated_at": "2018-09-05T23:26:37Z",
+      "body": "@aturon Sounds good to me, thank you!\n\n@rfcbot resolved forward-compatibility\n@rfcbot reviewed"
+    },
+    {
+      "id": 419210055,
+      "author": "rfcbot",
+      "created_at": "2018-09-06T19:15:55Z",
+      "updated_at": "2018-09-06T19:15:55Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/53130#issuecomment-418824905). :bell:"
+    },
+    {
+      "id": 421819199,
+      "author": "rfcbot",
+      "created_at": "2018-09-16T19:35:24Z",
+      "updated_at": "2018-09-16T19:35:24Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/53130#issuecomment-418824905), is now **complete**."
+    }
+  ]
+}

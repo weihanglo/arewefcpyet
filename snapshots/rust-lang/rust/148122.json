@@ -1,0 +1,62 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 148122,
+  "title": "Make deref_nullptr deny by default instead of warn",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "saethlin",
+  "created_at": "2025-10-26T03:08:47Z",
+  "closed_at": "2025-11-25T17:51:21Z",
+  "labels": [
+    "I-lang-radar",
+    "S-waiting-on-bors",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors"
+  ],
+  "comments": [
+    {
+      "id": 3462289908,
+      "author": "scottmcm",
+      "created_at": "2025-10-29T15:34:08Z",
+      "updated_at": "2025-10-29T15:34:08Z",
+      "body": "We discussed this in the lang meeting today.  Everyone was in favour of moving it to deny, but we did discuss the fact that derefing a null pointer is no longer UB for a *ZST pointee*: https://doc.rust-lang.org/1.90.0/reference/behavior-considered-undefined.html#r-undefined.dangling.zero-size\n\n---\n\nThus we propose that this does go to **deny**, but with an additional update that it *not lint* if the pointee is *known* to be a ZST.  (So not lint if it's `*ptr::null::<()>()`, for example.)  It would be fine to lint for a generic (or other layout-unknown things) pointee that we don't know for sure is a ZST.\n\n@rfcbot fcp merge\n\n---\n\nThe other thing that came up, but is not part of the FCP, is that eventually the cases of reading a *known* ZST through a pointer might want a new warn (but not deny) lint about them in some form, perhaps suggesting <https://doc.rust-lang.org/nightly/std/mem/fn.conjure_zst.html> instead as the \"blessed\" way to create a ZST from nothing.  But *this* PR wouldn't need to wait on having something to lint on the `*ptr::null::<()>()` cases.\n"
+    },
+    {
+      "id": 3462290291,
+      "author": "rust-rfcbot",
+      "created_at": "2025-10-29T15:34:10Z",
+      "updated_at": "2025-10-29T16:09:54Z",
+      "body": "Team member @scottmcm has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @joshtriplett\n* [ ] @nikomatsakis\n* [x] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3462372051,
+      "author": "tmandry",
+      "created_at": "2025-10-29T15:46:02Z",
+      "updated_at": "2025-10-29T15:46:02Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 3462496936,
+      "author": "traviscross",
+      "created_at": "2025-10-29T16:09:48Z",
+      "updated_at": "2025-10-29T16:09:48Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 3462497720,
+      "author": "rust-rfcbot",
+      "created_at": "2025-10-29T16:09:57Z",
+      "updated_at": "2025-10-29T16:09:57Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/148122#issuecomment-3462290291). :bell:"
+    },
+    {
+      "id": 3506688417,
+      "author": "rust-rfcbot",
+      "created_at": "2025-11-08T16:19:49Z",
+      "updated_at": "2025-11-08T16:19:49Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/148122#issuecomment-3462290291), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

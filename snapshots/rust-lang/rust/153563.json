@@ -1,0 +1,66 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 153563,
+  "title": "Lint against iterator functions that panic when `N` is zero ",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "Urgau",
+  "created_at": "2026-03-08T12:14:42Z",
+  "closed_at": "2026-07-28T09:33:38Z",
+  "labels": [
+    "A-attributes",
+    "A-slice-vec",
+    "I-lang-radar",
+    "S-waiting-on-bors",
+    "T-compiler",
+    "T-lang",
+    "T-libs",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 4614417269,
+      "author": "scottmcm",
+      "created_at": "2026-06-03T16:09:53Z",
+      "updated_at": "2026-06-03T16:09:53Z",
+      "body": "This seems like clearly worth linting, under the usual intent of \"we should lint anything that will *always* panic if reached\".\n@rfcbot merge lang\n\n---\n\nNot this PR and not this FCP: I would love to see attributes like this move into the diagnostics namespace to let more things be self-serve for libraries to get lints.  If we could no longer need lints like <https://rust-lang.github.io/rust-clippy/stable/index.html?search=step_#iterator_step_by_zero> because the definition of `Iterator::step_by` includes `#[diagnostics::always_panics_if(eq(0)) step: usize`, that'd be wonderful.  (No idea if that's the right way to spell it or the right way to encode a predicate in a macro, but hopefully gets the idea across.)\n"
+    },
+    {
+      "id": 4614420053,
+      "author": "rust-rfcbot",
+      "created_at": "2026-06-03T16:10:13Z",
+      "updated_at": "2026-06-17T15:48:16Z",
+      "body": "@scottmcm has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [x] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 4616489253,
+      "author": "traviscross",
+      "created_at": "2026-06-03T20:35:32Z",
+      "updated_at": "2026-06-03T20:35:32Z",
+      "body": "Makes sense to me.  It's important that it not lint the `if N > 0 { array_windows::<N>() }` case.  It doesn't, since it doesn't resolve `N` here.  So let's do it.\n\n@rfcbot reviewed\n"
+    },
+    {
+      "id": 4732454601,
+      "author": "tmandry",
+      "created_at": "2026-06-17T15:48:10Z",
+      "updated_at": "2026-06-17T15:48:10Z",
+      "body": "Thank you @Urgau.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 4732455857,
+      "author": "rust-rfcbot",
+      "created_at": "2026-06-17T15:48:18Z",
+      "updated_at": "2026-06-17T15:48:18Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/153563#issuecomment-4614420053). :bell:"
+    },
+    {
+      "id": 4818958256,
+      "author": "rust-rfcbot",
+      "created_at": "2026-06-27T15:58:06Z",
+      "updated_at": "2026-06-27T15:58:06Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/153563#issuecomment-4614420053), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

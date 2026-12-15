@@ -1,0 +1,55 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 110702,
+  "title": "[mir-opt] SimplifyLocals should also clean up debuginfo",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "scottmcm",
+  "created_at": "2023-04-22T20:10:13Z",
+  "closed_at": "2025-03-20T23:26:58Z",
+  "labels": [
+    "A-testsuite",
+    "S-waiting-on-author",
+    "T-compiler",
+    "T-infra",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1528821027,
+      "author": "cjgillot",
+      "created_at": "2023-04-29T16:11:02Z",
+      "updated_at": "2023-04-29T16:11:02Z",
+      "body": "I convinced myself that this PR, as written, is the simpler and more consistent solution. Since there hasn't been a clear statement of policy on the matter of opt-level/debuginfo interaction, this deserves a FCP.\n\n# Change summary\n\nThis PR starts using the `-Cdebuginfo` flag to allow MIR optimizations to degrade debuginfo in MIR. This is a change from the current policy in which MIR opts preserve debuginfo at the expense of optimizations. I believe it consistent with the discussion in https://rust-lang.zulipchat.com/#narrow/stream/238009-t-compiler.2Fmeetings/topic/.5Bsteering.5D.202023-03-17.20scope.20and.20goals.20of.20rust-lang.2Frust.20opti in which using two flags instead of one (opt-level and debuginfo) was discussed.\n\nIn the current behaviour, MIR always have full debug info whatever `-Cdebuginfo` says, and the crate doing codegen decides what is the amount to give to LLVM.\n\nIn the proposed behaviour, MIR will respect the debuginfo level of the crate that MIR-optimizes it. This means that generics from a dependency compiled with `-Cdebuginfo=0` will have degraded debuginfo, whatever the flags for the downstream crates are. The downstream crate doing codegen will still decide what is gives to LLVM, but may have less to start with.\n\nThis change is user visible, although the behaviour of `-Cdebuginfo` on MIR is currently undocumented. The impact is however unlikely, except:\n- manually invoked rustc with different debuginfo levels;\n- `rlib` files shipped by a vendor with low debuginfo level.\n\nThis creates many different combinations of debuginfo, weird cases with MIR inlining. However, I think this is the right approach: if the user requests a specific debuginfo level on one crate, possibly different from the one of other crates, we should respect this request, and leverage it into optimizations.\n\n@rfcbot merge"
+    },
+    {
+      "id": 1528821029,
+      "author": "rfcbot",
+      "created_at": "2023-04-29T16:11:03Z",
+      "updated_at": "2023-05-20T03:44:10Z",
+      "body": "Team member @cjgillot has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Aaron1011\n* [x] @cjgillot\n* [x] @davidtwco\n* [x] @eddyb\n* [x] @estebank\n* [x] @lcnr\n* [x] @matthewjasper\n* [x] @michaelwoerister\n* [x] @nagisa\n* [x] @nikomatsakis\n* [x] @oli-obk\n* [x] @petrochenkov\n* [x] @pnkfelix\n* [x] @wesleywiser\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1552738817,
+      "author": "nikomatsakis",
+      "created_at": "2023-05-18T08:47:15Z",
+      "updated_at": "2023-05-18T08:47:15Z",
+      "body": "@rfcbot fcp reviewed\n\nHmm. I am going to check my box but I also want to raise a mild concern (with a lower-case 'c') -- the experience of using Rust in a debugger is already somewhere between 'unusable' and 'not great', and from what I understand a lot of that has to do with LLVM not preserving debuginfo very well when doing optimizations. I agree that the behavior here makes sense but I am nervous about it giving us license to land an optimization and disable debuginfo rather than going the extra mile to land the optimization *and* find a way to preserve debuginfo.\n\nIn short, I think this policy makes sense, but I think that just as we go the extra mile to preserve span information and make great error messages, we should go the extra mile to preserve debug info."
+    },
+    {
+      "id": 1552874101,
+      "author": "rfcbot",
+      "created_at": "2023-05-18T10:47:54Z",
+      "updated_at": "2023-05-18T10:47:54Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/110702#issuecomment-1528821029). :bell:"
+    },
+    {
+      "id": 1566083312,
+      "author": "rfcbot",
+      "created_at": "2023-05-28T10:51:06Z",
+      "updated_at": "2023-05-28T10:51:06Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/110702#issuecomment-1528821029), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

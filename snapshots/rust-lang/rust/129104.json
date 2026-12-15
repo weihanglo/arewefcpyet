@@ -1,0 +1,180 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 129104,
+  "title": "Decide on name for `derive(SmartPtr)`",
+  "kind": "issue",
+  "state": "closed",
+  "author": "traviscross",
+  "created_at": "2024-08-14T18:26:48Z",
+  "closed_at": "2024-11-15T18:57:33Z",
+  "labels": [
+    "C-discussion",
+    "F-derive_coerce_pointee",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 2389225308,
+      "author": "nikomatsakis",
+      "created_at": "2024-10-02T17:28:16Z",
+      "updated_at": "2024-10-02T17:28:16Z",
+      "body": "I'm going to go ahead and move to merge to move this up the lang priority\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 2389225406,
+      "author": "rfcbot",
+      "created_at": "2024-10-02T17:28:18Z",
+      "updated_at": "2024-10-02T17:28:20Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @pnkfelix\n* [ ] @scottmcm\n* [ ] @tmandry\n* [ ] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2389273236,
+      "author": "nikomatsakis",
+      "created_at": "2024-10-02T17:54:27Z",
+      "updated_at": "2024-10-02T17:54:27Z",
+      "body": "@rfcbot fcp cancel\n\nCanceling FCP because we are live discussing alternatives."
+    },
+    {
+      "id": 2389273313,
+      "author": "rfcbot",
+      "created_at": "2024-10-02T17:54:29Z",
+      "updated_at": "2024-10-02T17:54:29Z",
+      "body": "@nikomatsakis proposal cancelled."
+    },
+    {
+      "id": 2389807803,
+      "author": "traviscross",
+      "created_at": "2024-10-02T22:41:17Z",
+      "updated_at": "2024-10-03T09:43:45Z",
+      "body": "*Update*: See [here](https://github.com/rust-lang/rust/issues/129104#issuecomment-2390957469).  I'm no longer proposing `#[derive(UnsizeInner)]`.\n\nMaybe the logic below still argues for `#[derive(UnsizePointee)]`.  Let's discuss and see about that or something better.\n\n---\n\n@rfcbot fcp merge\n\nWe talked through this in the planning meeting today, and in the end, the proposal is:[^1]\n\n```rust\n#[derive(UnsizeInner)]\n```\n\nSo I propose that for FCP merge.  Read on for why.\n\n*(Please see the footnote [^1] for some description of the history of proposals.)*\n\nWe rejected `#[derive(DynReceiver)]` after confirming that this does not in fact derive `Receiver`, which would make that name weird.\n\nWe then considered `#[derive(DynCapablePointer)]`.  There are some problems with this.\n\nFirst, and trivially, we'd earlier leaned toward saying `Ptr` rather than `Pointer` out of consistency with existing things.\n\nSecond, we'd just decided to call traits that are compatible with `dyn` \"dyn compatible\" rather than \"dyn capable\" (in our dicta, not in the language, but still).  We considered whether this is in fact different, and decided that it isn't really.\n\nThat left us with `#[derive(DynCompatiblePtr)]`.  That's just kind of an unpleasantly long name, so we considered shorter alternatives like `#[derive(DynPtr)]` and `#[derive(DynablePtr)]`.  We momentary liked `DynablePtr`.\n\nBut there's a meaningful problem with using \"dyn\" here.  The inner type can also be sliced, and that really has nothing to do with it being \"dynable\".  So \"dyn\" here implies the wrong causality.  The true causality is that the things are dynable because they can be unsized, and they can be sliced also because they can be unsized.\n\nOn that basis, we considered `#[derive(UnsizablePtr)]`.  Against this was a potential ambiguity about whether this is \"un(sizeable) ptr\" or \"(unsize)able ptr\" (that is, \"unable to be sizable\" or \"able to be unsized\").  However, we didn't really want to drop back to `UnsizeCompatiblePtr`.  For one thing, there's some precedent that we're setting in this choice.  If we do an `XCompatibleThing`, then it's probably going to make it less likely that we'd ever do `XableThing` instead, and in most cases, if something is \"X compatible\", then it's going to be \"Xable\", so it'd be an unfortunate precedent.\n\nTwo observations at this point led to the penultimate solution:\n\n- We're not really talking about the capabilities of the *pointer* here, we're talking about the capabilities with respect to the *pointee*.\n- Traits like `Unsize` and `Copy` already imply capabilities -- we don't say `Copyable` or `CopyCompatible`.\n\nThat landed us on `#[derive(UnsizePointee)]`.  Then one more observation, that...\n\n- We say \"inner\" a lot in Rust, e.g. in the standard library.  We don't often say \"pointee\", and it makes sense that we're affecting the \"inner type\" here.\n\n...led to the ultimate proposal here:\n\n```rust\n#[derive(UnsizeInner)]\n```\n\nThat is, we're asking to get back a type where we can act to unsize the inner type.  (In terms of how it sounds, consider, comparably, e.g. `derive(CopyInner)`, if that were a thing).\n\nThat's where we landed.  How did we do?  What does the rest of the team think?\n\n[^1]: In the meeting, the sentiment was pointed toward something with \"unsize\" when the meeting ended.  Then Josh, Alice, and I landed on `UnsizePointee`.  Then in later discussion (and due to thought evoked by writing this up), Josh and I tweaked that to `UnsizeInner`.  The canceled FCP directly below was for `UnsizePointee`."
+    },
+    {
+      "id": 2389807845,
+      "author": "rfcbot",
+      "created_at": "2024-10-02T22:41:19Z",
+      "updated_at": "2024-10-02T23:00:10Z",
+      "body": "Team member @traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [ ] @pnkfelix\n* [x] @scottmcm\n* [ ] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2389902730,
+      "author": "scottmcm",
+      "created_at": "2024-10-02T22:59:58Z",
+      "updated_at": "2024-10-02T22:59:58Z",
+      "body": "I'm happy to stamp a meeting-consensus name 🙂 \n\n@rfcbot reviewed "
+    },
+    {
+      "id": 2389969845,
+      "author": "traviscross",
+      "created_at": "2024-10-02T23:22:29Z",
+      "updated_at": "2024-10-02T23:22:29Z",
+      "body": "@rfcbot cancel\n\nWait, no, sorry, we thought of a slightly better idea."
+    },
+    {
+      "id": 2389969875,
+      "author": "rfcbot",
+      "created_at": "2024-10-02T23:22:31Z",
+      "updated_at": "2024-10-02T23:22:31Z",
+      "body": "@traviscross proposal cancelled."
+    },
+    {
+      "id": 2389973485,
+      "author": "traviscross",
+      "created_at": "2024-10-02T23:27:01Z",
+      "updated_at": "2024-10-03T00:25:50Z",
+      "body": "@rfcbot fcp merge\n\nFinal answer:\n\n```rust\n#[derive(UnsizeInner)]\n```\n\nIncorporate by reference everything said [above](https://github.com/rust-lang/rust/issues/129104#issuecomment-2389807803) (which I'll also edit), and add that:\n\nWe use \"inner\" a lot in the standard library... we don't use \"pointee\" a lot anywhere.  From the user's perspective, this derive allows going from e.g. `Thing<T>` to `Thing<dyn T>`.  In Rust, we'd say that's the \"inner\" type.  So let's call it that.\n\nLet's also include in this FCP changing the attribute from `#[pointee]` to `#[inner]`, both for consistency and for the same reasons."
+    },
+    {
+      "id": 2389973529,
+      "author": "rfcbot",
+      "created_at": "2024-10-02T23:27:05Z",
+      "updated_at": "2024-10-02T23:42:48Z",
+      "body": "Team member @traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [ ] @pnkfelix\n* [ ] @scottmcm\n* [ ] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2390957469,
+      "author": "traviscross",
+      "created_at": "2024-10-03T09:35:06Z",
+      "updated_at": "2024-10-03T09:35:06Z",
+      "body": "@rfcbot fcp cancel\n\nI've growing cold on `derive(UnsizeInner)` due to transparent containers.  Maybe it'd actually be a better name for that.\n\nI'm probably warming back up to `derive(UnsizePointee)`, but let's propose FCP again after the discussion on this thread plays out and we all talk it through on a call.\n\n(With apologies to @Darksonn whom I know wants an answer here.)\n"
+    },
+    {
+      "id": 2390957553,
+      "author": "rfcbot",
+      "created_at": "2024-10-03T09:35:08Z",
+      "updated_at": "2024-10-03T09:35:08Z",
+      "body": "@traviscross proposal cancelled."
+    },
+    {
+      "id": 2392225155,
+      "author": "nikomatsakis",
+      "created_at": "2024-10-03T20:00:10Z",
+      "updated_at": "2024-10-09T18:01:23Z",
+      "body": "@rfcbot fcp merge\n\nI propose the following name:\n\n* `#[derive(std::marker::CoercePointee)]`\n\nReasoning:\n\n* It is named after the primary *action* it enables -- it becomes possible to coerce the pointer's pointee. The other effect, being able to use the type as a `self` type with `dyn Trait` (presuming the type implements `Receiver`) is more a consequence of this.\n* The name `Pointee` is more unambiguous than the alternative proposal, `Referent`, and matches the (unstable) name of the [`Pointee`](https://doc.rust-lang.org/std/ptr/trait.Pointee.html) trait. [The `Pointee` RFC actually does not justify the choice `Pointee` was chosen,](https://github.com/rust-lang/rfcs/blob/master/text/2580-ptr-meta.md#unresolved-questions) but in a straw poll there was significant concern about `Referent` being confusable with the term \"reference\", which is often used to mean `&T` types specifically.\n* It avoids baking in jargon-y terms like unsize, wide pointer, or smart pointer.\n\nEDIT: Adapted to switch from `CoercePointee` to `CoerceReferent`. The only boxes that had been checked were @tmandry and I, and we both prefer \"referent\".\n\nEDIT: Switched back."
+    },
+    {
+      "id": 2392226059,
+      "author": "rfcbot",
+      "created_at": "2024-10-03T20:00:39Z",
+      "updated_at": "2024-10-16T15:17:27Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @pnkfelix\n* [x] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nConcerns:\n\n* ~~pointee-or-referent~~ resolved by https://github.com/rust-lang/rust/issues/129104#issuecomment--1892011893\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2392280198,
+      "author": "tmandry",
+      "created_at": "2024-10-03T20:32:19Z",
+      "updated_at": "2024-10-03T20:32:19Z",
+      "body": "This is better. I prefer \"Referent\" over \"Pointee\" because of the precedent it sets and because \"Referent\" feels more approachable. But I think I can live with either one.\n\n@rfcbot reviewed\n\n(I also argue that \"wide pointer\" is not more jargon-y than \"coerce\", but in any case I agree that naming the derive after an action is preferable.)"
+    },
+    {
+      "id": 2392292010,
+      "author": "nikomatsakis",
+      "created_at": "2024-10-03T20:39:35Z",
+      "updated_at": "2024-10-03T20:39:35Z",
+      "body": "@rfcbot concern pointee-or-referent\n\nI'm filing a concern to finalize the naming convention here.\n\nI'd be curious to get a \"straw poll\" of whether people prefer `Pointee` (react with 🎉) or `Referent` (react with ❤)."
+    },
+    {
+      "id": 2392437798,
+      "author": "nikomatsakis",
+      "created_at": "2024-10-03T22:20:13Z",
+      "updated_at": "2024-10-03T22:20:13Z",
+      "body": "@rfcbot resolve pointee-or-referent\n\nI switched the text to `CoerceReferent`"
+    },
+    {
+      "id": 2392563844,
+      "author": "traviscross",
+      "created_at": "2024-10-04T00:35:23Z",
+      "updated_at": "2024-10-04T00:35:23Z",
+      "body": "@rfcbot reviewed\n\nGreat outcome.  Naming is hard.\n\nLet's CC the RFC 2580 tracking issue...\n\n- https://github.com/rust-lang/rust/issues/81513\n\n...and we'll mention this there, since this FCP will affect the naming of those APIs.\n"
+    },
+    {
+      "id": 2402955403,
+      "author": "nikomatsakis",
+      "created_at": "2024-10-09T18:01:33Z",
+      "updated_at": "2024-10-09T18:01:54Z",
+      "body": "@rfcbot resolve pointee-or-referent — oh, wait, I already did"
+    },
+    {
+      "id": 2402957436,
+      "author": "rfcbot",
+      "created_at": "2024-10-09T18:02:37Z",
+      "updated_at": "2024-10-09T18:02:37Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/129104#issuecomment--1902741237). :bell:"
+    },
+    {
+      "id": 2403509638,
+      "author": "scottmcm",
+      "created_at": "2024-10-09T22:03:55Z",
+      "updated_at": "2024-10-09T22:03:55Z",
+      "body": "Sure, `CoercePointee` works for me.\n\n@rfcbot reviewed "
+    },
+    {
+      "id": 2424111247,
+      "author": "rfcbot",
+      "created_at": "2024-10-19T18:03:08Z",
+      "updated_at": "2024-10-19T18:03:08Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/129104#issuecomment--1902741237), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

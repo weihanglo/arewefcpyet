@@ -1,0 +1,45 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 130800,
+  "title": "Mark `get_mut` and `set_position` in `std::io::Cursor` as const.",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "bjoernager",
+  "created_at": "2024-09-24T20:58:47Z",
+  "closed_at": "2024-11-21T01:04:32Z",
+  "labels": [
+    "A-io",
+    "S-waiting-on-bors",
+    "T-libs-api"
+  ],
+  "comments": [
+    {
+      "id": 2489159543,
+      "author": "joshtriplett",
+      "created_at": "2024-11-20T17:19:42Z",
+      "updated_at": "2024-11-20T17:19:42Z",
+      "body": "@rfcbot merge"
+    },
+    {
+      "id": 2489159617,
+      "author": "rfcbot",
+      "created_at": "2024-11-20T17:19:45Z",
+      "updated_at": "2024-11-20T17:19:46Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Amanieu\n* [ ] @BurntSushi\n* [ ] @dtolnay\n* [x] @joshtriplett\n* [ ] @m-ou-se\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2489171484,
+      "author": "joshtriplett",
+      "created_at": "2024-11-20T17:26:08Z",
+      "updated_at": "2024-11-20T17:26:08Z",
+      "body": "Sorry, in our discussions in the libs meeting, we all missed that this was unstably const. This doesn't need an FCP.\n\n@rfcbot cancel"
+    },
+    {
+      "id": 2489171549,
+      "author": "rfcbot",
+      "created_at": "2024-11-20T17:26:10Z",
+      "updated_at": "2024-11-20T17:26:10Z",
+      "body": "@joshtriplett proposal cancelled."
+    }
+  ]
+}

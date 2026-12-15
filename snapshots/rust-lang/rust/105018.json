@@ -1,0 +1,50 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 105018,
+  "title": "Implement DerefMut for PathBuf",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "zertosh",
+  "created_at": "2022-11-28T16:56:13Z",
+  "closed_at": "2022-12-16T21:08:47Z",
+  "labels": [
+    "A-path",
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "needs-fcp",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 1329791818,
+      "author": "dtolnay",
+      "created_at": "2022-11-28T21:37:58Z",
+      "updated_at": "2022-11-28T21:37:58Z",
+      "body": "Deref from `&mut PathBuf` to `&mut Path` seems non-problematic given that the same thing is already expressible less conveniently as:\n\n```rust\nfn mutate_path_buf(path_buf: &mut PathBuf) {\n    let tmp: PathBuf = mem::take(path_buf);\n    let mut tmp: Box<Path> = tmp.into_boxed_path();\n    mutate_path(&mut *tmp);\n    *path_buf = tmp.to_path_buf();\n}\n\nfn mutate_path(path: &mut Path) {\n    // ...\n}\n```\n\n@rust-lang/libs-api:\n@rfcbot fcp merge"
+    },
+    {
+      "id": 1329791836,
+      "author": "rfcbot",
+      "created_at": "2022-11-28T21:38:00Z",
+      "updated_at": "2022-12-28T14:53:42Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [x] @m-ou-se\n* [ ] @yaahc\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1339611793,
+      "author": "rfcbot",
+      "created_at": "2022-12-06T16:09:36Z",
+      "updated_at": "2022-12-06T16:09:36Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/105018#issuecomment-1329791836). :bell:"
+    },
+    {
+      "id": 1355152055,
+      "author": "rfcbot",
+      "created_at": "2022-12-16T16:09:38Z",
+      "updated_at": "2022-12-16T16:09:38Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/105018#issuecomment-1329791836), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

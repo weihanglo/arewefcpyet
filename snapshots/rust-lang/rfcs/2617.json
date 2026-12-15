@@ -1,0 +1,55 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 2617,
+  "title": "RFC: Local `loop` bindings",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "porky11",
+  "created_at": "2018-12-25T17:26:28Z",
+  "closed_at": "2019-01-19T23:03:10Z",
+  "labels": [
+    "A-control-flow",
+    "A-expressions",
+    "A-syntax",
+    "T-lang",
+    "closed",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 452406674,
+      "author": "cramertj",
+      "created_at": "2019-01-08T18:41:33Z",
+      "updated_at": "2019-01-08T18:41:41Z",
+      "body": "@rfcbot fcp close\n\nI think there's a pretty high bar for adding new, unfamiliar syntax extensions to everyday constructs like `loop`, and I don't think the feature proposed here (which looks to me like a built-in `fold` construct) meets that bar. This code is already expressible via a number of other means, such as regular `loop` statement with a mutation at the end of each iteration and the [`std::iter::fold` method](https://doc.rust-lang.org/beta/std/iter/trait.Iterator.html#method.fold). Additionally, I don't believe that specifying loops in terms of folds is more Rust-idiomatic than iterative mutation, and so I don't believe that `fold` warrants built-in syntax."
+    },
+    {
+      "id": 452437859,
+      "author": "rfcbot",
+      "created_at": "2019-01-08T20:20:09Z",
+      "updated_at": "2019-01-30T09:52:54Z",
+      "body": "Team member @cramertj has proposed to close this. The next step is review by the rest of the tagged teams:\n\n* [x] @Centril\n* [x] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @nrc\n* [ ] @pnkfelix\n* [x] @scottmcm\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 452475115,
+      "author": "aturon",
+      "created_at": "2019-01-08T22:28:47Z",
+      "updated_at": "2019-01-08T22:28:47Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 452896972,
+      "author": "rfcbot",
+      "created_at": "2019-01-09T22:42:08Z",
+      "updated_at": "2019-01-09T22:42:08Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2617#issuecomment-452437859). :bell:"
+    },
+    {
+      "id": 455822472,
+      "author": "rfcbot",
+      "created_at": "2019-01-19T23:03:09Z",
+      "updated_at": "2019-01-19T23:03:09Z",
+      "body": "The final comment period, with a disposition to **close**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2617#issuecomment-452437859), is now **complete**.\n\nBy the power vested in me by Rust, I hereby close this RFC."
+    }
+  ]
+}

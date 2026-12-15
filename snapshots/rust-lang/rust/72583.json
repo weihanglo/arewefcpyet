@@ -1,0 +1,48 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 72583,
+  "title": "impl AsRef<[T]> for vec::IntoIter<T>",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "CAD97",
+  "created_at": "2020-05-25T19:26:15Z",
+  "closed_at": "2020-06-08T20:11:01Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "S-waiting-on-fcp",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 635111931,
+      "author": "dtolnay",
+      "created_at": "2020-05-28T05:28:48Z",
+      "updated_at": "2020-05-28T05:28:48Z",
+      "body": "@rust-lang/libs: this adds `impl<T> AsRef<[T]> for std::vec::IntoIter<T>` exposing the same behavior as the long-stable https://doc.rust-lang.org/std/vec/struct.IntoIter.html#method.as_slice.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 635111938,
+      "author": "rfcbot",
+      "created_at": "2020-05-28T05:28:49Z",
+      "updated_at": "2020-05-28T11:12:00Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Amanieu\n* [x] @SimonSapin\n* [x] @dtolnay\n* [x] @sfackler\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 635280435,
+      "author": "rfcbot",
+      "created_at": "2020-05-28T11:23:24Z",
+      "updated_at": "2020-05-28T11:23:24Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/72583#issuecomment-635111938). :bell:"
+    },
+    {
+      "id": 640202665,
+      "author": "rfcbot",
+      "created_at": "2020-06-07T11:28:29Z",
+      "updated_at": "2020-06-07T11:28:29Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/72583#issuecomment-635111938), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

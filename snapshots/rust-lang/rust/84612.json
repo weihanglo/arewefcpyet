@@ -1,0 +1,61 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 84612,
+  "title": "Use try_reserve and panic in Vec's io::Write",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "kornelski",
+  "created_at": "2021-04-27T12:33:51Z",
+  "closed_at": "2022-10-12T12:39:11Z",
+  "labels": [
+    "S-waiting-on-author",
+    "T-libs",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 831905802,
+      "author": "m-ou-se",
+      "created_at": "2021-05-04T12:32:24Z",
+      "updated_at": "2021-05-04T12:32:47Z",
+      "body": "@rfcbot merge\n \nThis makes it possible for `vec.write()` to return an `Err` when not enough memory is available. There might be code around that assumes writing to a vector never fails, and uses `let _ = vec.write(..);` or similar. See https://github.com/rust-lang/rust/pull/84612#issuecomment-830632444 and https://github.com/rust-lang/rust/pull/84612#issuecomment-830635287 for discussion.\n\n@rust-lang/libs curious to hear your opinions."
+    },
+    {
+      "id": 831905813,
+      "author": "rfcbot",
+      "created_at": "2021-05-04T12:32:25Z",
+      "updated_at": "2021-05-19T18:47:56Z",
+      "body": "Team member @m-ou-se has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [x] @m-ou-se\n* [ ] @sfackler\n* [x] @yaahc\n\nConcerns:\n\n* ~~io-write-vec-infallible~~ resolved by https://github.com/rust-lang/rust/pull/84612#issuecomment-833485184\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 831919918,
+      "author": "BurntSushi",
+      "created_at": "2021-05-04T12:56:07Z",
+      "updated_at": "2021-05-04T12:56:07Z",
+      "body": "@rfcbot concern io-write-vec-infallible\n\nI am also concerned about the change in behavior here, specifically because of things like `let _ = vec.write(...);`. If the failure mode was better than silently dropping data, then I think I'd be more sympathetic to the \"well this is a bug fix, so too bad\" kind of view of things.\n\nDo we have a way of determining how frequent something like `let _ = vec.write(...);` is in the ecosystem? While @kornelski makes a good point about \"using `io::Write` in a generic context means handling errors,\" my suspicion is that there's probably at least plenty of test code that builds generic things specialized to a `Vec`, writes to them and relies on it never failing. Maybe those cases aren't such big deals though."
+    },
+    {
+      "id": 833485184,
+      "author": "BurntSushi",
+      "created_at": "2021-05-06T12:32:16Z",
+      "updated_at": "2021-05-06T12:32:16Z",
+      "body": "@rfcbot resolve io-write-vec-infallible"
+    },
+    {
+      "id": 844376000,
+      "author": "rfcbot",
+      "created_at": "2021-05-19T18:48:46Z",
+      "updated_at": "2021-05-19T18:48:46Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/84612#issuecomment-831905813). :bell:"
+    },
+    {
+      "id": 850882383,
+      "author": "rfcbot",
+      "created_at": "2021-05-29T18:53:08Z",
+      "updated_at": "2021-05-29T18:53:08Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/84612#issuecomment-831905813), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

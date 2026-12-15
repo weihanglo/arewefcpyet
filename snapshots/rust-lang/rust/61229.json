@@ -1,0 +1,55 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 61229,
+  "title": "Stabilize #![feature(repr_align_enum)] in Rust 1.37.0",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "Centril",
+  "created_at": "2019-05-27T06:18:41Z",
+  "closed_at": "2019-06-10T02:35:50Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 496092471,
+      "author": "Centril",
+      "created_at": "2019-05-27T06:20:19Z",
+      "updated_at": "2019-05-27T06:20:19Z",
+      "body": "# Stabilization proposal\n\nI propose that we stabilize `#![feature(repr_align_enum)]`.\n\n@rfcbot merge\n\nTracking issue: https://github.com/rust-lang/rust/issues/57996\nVersion target: 1.37 (2019-07-04 => beta, 2019-08-15 => stable).\n\n## What is stabilized\n\nOn an `enum` item, you may now write:\n\n```rust\n#[repr(align(X))]\nenum Foo {\n    // ...\n}\n```\n\nThis has equivalent effects to first defining:\n\n```rust\n#[repr(align(X))]\nstruct AlignX<T>(T);\n```\n\nand then using `AlignX<Foo>` in `Foo`'s stead.\n\nThe documentation on `#[repr(align(X))]` may be found [in the reference](https://doc.rust-lang.org/nightly/reference/type-layout.html#the-alignment-modifiers).\n\n## What is not stabilized\n\nThere's not much to say here. `#[repr(align(X))]` is already allowed on `struct` and `union` items. As this extends `align(X)` to `enum` items, the story for `align(X)` with respect to sorts of type definitions should be complete.\n\n## Divergences from RFC\n\nThere was no RFC. Rather, we decided [in a language team meeting](https://github.com/rust-lang/rust/pull/57998#issuecomment-459487625) to accept this experimentally since we felt that it was a minor consistent extension of an already existing concept.\n\n## Tests\n\nThe tests can be primarily seen in the PR itself. Here are some of them:\n\n- [Unstable book entry being removed](https://github.com/rust-lang/rust/blob/ed2a5115daaffdab30b102405ffcfb222decf444/src/doc/unstable-book/src/language-features/repr-align-enum.md)\n\n- [The feature gate test being removed](https://github.com/rust-lang/rust/blob/ed2a5115daaffdab30b102405ffcfb222decf444/src/test/ui/feature-gates/feature-gate-repr_align_enum.rs)\n\n- [Codegen test](https://github.com/rust-lang/rust/blob/c25e3d2be5825463cf63c518854b583fbc9e8386/src/test/codegen/align-enum.rs)\n\n- [Tests for the dynamic semantics](https://github.com/rust-lang/rust/blob/c25e3d2be5825463cf63c518854b583fbc9e8386/src/test/run-pass/structs-enums/align-enum.rs)\n\n- [A test showing that `repr(align(X))` can be used on `enum`s](https://github.com/rust-lang/rust/blob/c25e3d2be5825463cf63c518854b583fbc9e8386/src/test/ui/attr-usage-repr.rs)\n\n- [Testing the static semantics of `repr(align(X))` on `enum`s wrt. power-of-twos, max alignment, and requiring integer alignments](https://github.com/Centril/rust/blob/c25e3d2be5825463cf63c518854b583fbc9e8386/src/test/ui/repr/repr-align.rs)\n\n## Motivation\n\nAs aforementioned, the effects of this proposal with respect to dynamic semantics can be achieved through a generic wrapper struct `AlignX<T>`. However, it is not particularly convenient to achieve the desired effect through `AlignX<T>` particularly when the `enum` in question is part of a public API. This disconnects said `enum` from the alignment and infects pattern matching, construction, and denoting the type-with-alignment. By permitting `#[repr(align(X))]` on `enum` items, both ease of writing and reading can be improved.\n\n## History\n\n+ Originally hinted at in [RFC 1358](https://github.com/rust-lang/rfcs/blob/master/text/1358-repr-align.md#detailed-design) as a backwards compatible extension to `align(X)`.\n\n+ Proposed and implemented in https://github.com/rust-lang/rust/pull/57998 by @niklasf.\n\n  The PR was merged on 2019-02-07. Today is 2019-05-07. This means that the PR was merged over 16 weeks ago, well within acceptable bake-times.\n\n  The PR was reviewed by @nagisa."
+    },
+    {
+      "id": 496092476,
+      "author": "rfcbot",
+      "created_at": "2019-05-27T06:20:20Z",
+      "updated_at": "2019-05-30T19:09:36Z",
+      "body": "Team member @Centril has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Centril\n* [x] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [ ] @joshtriplett\n* [x] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 497449256,
+      "author": "Centril",
+      "created_at": "2019-05-30T19:10:47Z",
+      "updated_at": "2019-05-30T19:10:47Z",
+      "body": "@rfcbot review"
+    },
+    {
+      "id": 497449269,
+      "author": "rfcbot",
+      "created_at": "2019-05-30T19:10:50Z",
+      "updated_at": "2019-05-30T19:10:50Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/61229#issuecomment-496092476). :bell:"
+    },
+    {
+      "id": 500237510,
+      "author": "rfcbot",
+      "created_at": "2019-06-09T19:13:18Z",
+      "updated_at": "2019-06-09T19:13:18Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/61229#issuecomment-496092476), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

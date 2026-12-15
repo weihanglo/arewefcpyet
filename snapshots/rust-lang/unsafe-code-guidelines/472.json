@@ -1,0 +1,67 @@
+{
+  "repo": "rust-lang/unsafe-code-guidelines",
+  "number": 472,
+  "title": "Decide on zero-sized offsets and memory accesses",
+  "kind": "issue",
+  "state": "closed",
+  "author": "RalfJung",
+  "created_at": "2023-10-28T20:48:00Z",
+  "closed_at": "2023-11-15T18:05:00Z",
+  "labels": [
+    "T-opsem",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 1793404108,
+      "author": "RalfJung",
+      "created_at": "2023-11-04T10:18:12Z",
+      "updated_at": "2023-11-04T10:18:12Z",
+      "body": "It's been a week and there were no comments. Let's go then.\n@rfcbot merge"
+    },
+    {
+      "id": 1793409130,
+      "author": "rfcbot",
+      "created_at": "2023-11-04T10:43:17Z",
+      "updated_at": "2023-11-05T15:38:03Z",
+      "body": "Team member @RalfJung has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @CAD97\n* [x] @JakobDegen\n* [x] @RalfJung\n* [x] @digama0\n* [ ] @saethlin\n\nConcerns:\n\n* ~~offset_from-different-allocations~~ resolved by https://github.com/rust-lang/unsafe-code-guidelines/issues/472#issuecomment-1793767318\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1793565339,
+      "author": "digama0",
+      "created_at": "2023-11-04T22:01:57Z",
+      "updated_at": "2023-11-04T22:01:57Z",
+      "body": "not sure if I know how to do this:\n\n@rfcbot concern offset_from-different-allocations"
+    },
+    {
+      "id": 1793567926,
+      "author": "rfcbot",
+      "created_at": "2023-11-04T22:17:44Z",
+      "updated_at": "2023-11-04T22:17:44Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/unsafe-code-guidelines/issues/472#issuecomment-1793409130). :bell:"
+    },
+    {
+      "id": 1793767318,
+      "author": "digama0",
+      "created_at": "2023-11-05T15:23:25Z",
+      "updated_at": "2023-11-05T15:23:25Z",
+      "body": "\n@rfcbot resolved offset_from-different-allocations"
+    },
+    {
+      "id": 1793770992,
+      "author": "rfcbot",
+      "created_at": "2023-11-05T15:38:05Z",
+      "updated_at": "2023-11-05T15:38:05Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/unsafe-code-guidelines/issues/472#issuecomment-1793409130). :bell:"
+    },
+    {
+      "id": 1812774641,
+      "author": "rfcbot",
+      "created_at": "2023-11-15T15:42:36Z",
+      "updated_at": "2023-11-15T15:42:36Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/unsafe-code-guidelines/issues/472#issuecomment-1793409130), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

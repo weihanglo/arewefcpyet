@@ -1,0 +1,69 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 2360,
+  "title": "RFC: hint::bench_black_box",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "gnzlbg",
+  "created_at": "2018-03-12T17:20:44Z",
+  "closed_at": "2019-09-02T20:45:42Z",
+  "labels": [
+    "A-hint",
+    "A-profiling",
+    "T-compiler",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 461978617,
+      "author": "dtolnay",
+      "created_at": "2019-02-08T23:11:23Z",
+      "updated_at": "2019-02-08T23:11:23Z",
+      "body": "@rfcbot fcp merge\n\nTL;DR expose the following function as `core::hint::black_box` and `std::hint::black_box`:\n\n```rust\npub fn black_box<T>(x: T) -> T;\n```\n\nThe only guaranteed behavior of this function is that it is operationally equivalent to the identity function. The basic identity function is a conformant implementation of `black_box` on any target/toolchain.\n\nBeyond that, as worded nicely by @kruppe above:\n\n> While it's highly desirable for a Rust implementation to provide a `black_box` that is useful for benchmarking, it is ultimately a quality of implementation matter (like lints), not a matter of correctness."
+    },
+    {
+      "id": 461978619,
+      "author": "rfcbot",
+      "created_at": "2019-02-08T23:11:23Z",
+      "updated_at": "2019-08-26T09:05:09Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Kimundi\n* [x] @SimonSapin\n* [ ] @Zoxc\n* [x] @alexcrichton\n* [x] @cramertj\n* [x] @dtolnay\n* [x] @eddyb\n* [x] @estebank\n* [x] @michaelwoerister\n* [x] @nagisa\n* [x] @nikomatsakis\n* [x] @oli-obk\n* [x] @petrochenkov\n* [x] @pnkfelix\n* [x] @sfackler\n* [x] @varkor\n* [x] @withoutboats\n\nConcerns:\n\n* ~~actually-a-black-box~~ resolved by https://github.com/rust-lang/rfcs/pull/2360#issuecomment-515134962\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 462460296,
+      "author": "estebank",
+      "created_at": "2019-02-11T19:26:04Z",
+      "updated_at": "2019-02-11T19:26:04Z",
+      "body": "@rfcbot review"
+    },
+    {
+      "id": 462873229,
+      "author": "cramertj",
+      "created_at": "2019-02-12T18:17:03Z",
+      "updated_at": "2019-02-12T18:17:03Z",
+      "body": "@rfcbot concern actually-a-black-box\n\n> The only guaranteed behavior of this function is that it is operationally equivalent to the identity function.\n\nI'm strongly opposed to adding a function to the language called `black_box` that doesn't guarantee the expected semantics of a `black_box` function in other languages and systems. There are a number of important `unsafe` operations that rely on the ability to create a \"black box\" from the compiler to show that e.g. a pointer escapes or some other operation is not elided. This is code that people *need to* and *will* write, and we shouldn't leave these users in language-legalese-limbo.\n\nI think it is important to define semantics for this operation that specifies at least a minimal set of guaranteed operations provided by this API, such as:\n- Raw pointers passed to this function have escaped and `black_box` must be treated as though it has side-effects on the pointed-to memory.\n- The creation of any values passed to `black_box` cannot be elided and a call to `black_box` must be treated as though it can read the resulting value."
+    },
+    {
+      "id": 515134962,
+      "author": "cramertj",
+      "created_at": "2019-07-25T17:24:20Z",
+      "updated_at": "2019-07-25T17:24:20Z",
+      "body": "@rfcbot resolve actually-a-black-box\n\nThe new name `bench_black_box` seems pretty clear about how this is supposed to be used."
+    },
+    {
+      "id": 524365106,
+      "author": "rfcbot",
+      "created_at": "2019-08-23T15:46:28Z",
+      "updated_at": "2019-08-23T15:46:28Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/2360#issuecomment-461978619). :bell:"
+    },
+    {
+      "id": 527193383,
+      "author": "rfcbot",
+      "created_at": "2019-09-02T15:59:51Z",
+      "updated_at": "2019-09-02T15:59:51Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/pull/2360#issuecomment-461978619), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

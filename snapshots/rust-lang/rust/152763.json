@@ -1,0 +1,109 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 152763,
+  "title": "Improvements to match formatting",
+  "kind": "issue",
+  "state": "open",
+  "author": "traviscross",
+  "created_at": "2025-04-30T20:20:05Z",
+  "closed_at": null,
+  "labels": [
+    "I-lang-radar",
+    "T-style",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 3916188330,
+      "author": "traviscross",
+      "created_at": "2025-04-30T20:20:25Z",
+      "updated_at": "2025-04-30T20:20:25Z",
+      "body": "@rfcbot fcp merge\n"
+    },
+    {
+      "id": 3916188355,
+      "author": "rfcbot",
+      "created_at": "2025-04-30T20:20:27Z",
+      "updated_at": "2025-05-13T22:18:58Z",
+      "body": "Team member @traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @calebcartwright\n* [x] @joshtriplett\n* [x] @traviscross\n\nConcerns:\n\n* ~~open-question~~ resolved by https://github.com/rust-lang/rust/issues/152763#issuecomment-3916188535\n* the-caleb-example (https://github.com/rust-lang/rust/issues/152763#issuecomment-3916188561)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3916188384,
+      "author": "rfcbot",
+      "created_at": "2025-04-30T20:23:00Z",
+      "updated_at": "2025-04-30T20:23:00Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/152763#issuecomment-3916188355). :bell:\n\n*psst @traviscross, I wasn't able to add the `final-comment-period` label, please do so.*"
+    },
+    {
+      "id": 3916188428,
+      "author": "calebcartwright",
+      "created_at": "2025-05-01T14:29:49Z",
+      "updated_at": "2025-05-01T14:29:49Z",
+      "body": "@rfcbot concern open-question"
+    },
+    {
+      "id": 3916188535,
+      "author": "calebcartwright",
+      "created_at": "2025-05-13T18:58:34Z",
+      "updated_at": "2025-05-13T18:58:34Z",
+      "body": "This was discussed at the t-style meeting last week with some additional review and clarification provided. \nWith that clarity I'll now resolve the concern so that this can advance. \n\n@rfcbot resolve open-question\n\nHowever, I've spent some time processing this but still can't convince myself to check my box to explicitly endorse this change as I don't view these pending changes as objectively better in all cases.\n\nFor example, this prior formatting:\n\n```rust\nfn main() {\n    match x {\n        Token::Dimension {\n            value, ref unit, ..\n        } => foo,\n        _ => bar,\n    }\n}\n```\n\nwould change to require braces around the body of the first arm because the pattern has to be formatted across multiple lines:\n\n```rust\nfn main() {\n    match x {\n        Token::Dimension {\n            value, ref unit, ..\n        } => {\n            foo\n        }\n        _ => bar,\n    }\n}\n```\n\nand I find this to be less readable based on how I visually scan arms (I just find I more quickly grok the logic and flow of arms with short/succinct bodies when they don't have braces and the associated line breaks)\n\nBy the same token, I'm not fully supportive of the change to break before the `=>` operator because I find the appearance of the `=>` at the arm starting indentation level to be visually jarring (this admittedly may just be an unconscious status quo bias and something to which I'd eventually get accustomed though). There are other contexts where existing formatting around edge cases results in an opening brace appearing on its own, and the current/prior behavior for this edge case on match arms felt \"familiar\"\n\nJust my .02 and why I don't fully support these changes, even though I recognize the majority of the team wants to move ahead with them"
+    },
+    {
+      "id": 3916188549,
+      "author": "rfcbot",
+      "created_at": "2025-05-13T18:58:41Z",
+      "updated_at": "2025-05-13T18:58:41Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/152763#issuecomment-3916188355). :bell:\n\n*psst @traviscross, I wasn't able to add the `final-comment-period` label, please do so.*"
+    },
+    {
+      "id": 3916188561,
+      "author": "traviscross",
+      "created_at": "2025-05-13T22:18:53Z",
+      "updated_at": "2025-05-13T22:18:53Z",
+      "body": "@rfcbot concern the-caleb-example\n\nActually, I don't like the rewrite in that case either.  I'm going to file a concern to see if we can't refine the rule to handle that better.  We were mostly focused on the cases where the pattern goes to multiple lines due to alternations.  Where it goes to multiple lines due to delimiters in the pattern like that, I agree the other way is nicer, and I wonder if we can find a way to distinguish that in encoding the rule."
+    },
+    {
+      "id": 3992508472,
+      "author": "traviscross",
+      "created_at": "2026-03-03T17:26:44Z",
+      "updated_at": "2026-03-03T17:26:44Z",
+      "body": "We talked about this in the style team call today.  There were three rules originally proposed:\n\n> 1. We want to always break a match arm body onto a new line if the pattern spans multiple lines (and thus always use braces for such a match arm, given the default setting of `match_arm_blocks`).\n> 2. We want to say that whenever we wrap the `{` to a new line, we always put the `=>` on the same line as the `{` rather than hanging it on the end of the previous line. In other words, \"never break between the `=>` and the `{`\".\n> 3. We want to break the `=> {` onto a new line if the pattern spans multiple lines and has indented continuation lines (because it has an `if` guard).\n\nWe're still happy, I think, with rules 2 and 3.  But @calebcartwright's example gives @calebcartwright (per his comment above) and me pause about rule 1.  That led to the concern I filed in https://github.com/rust-lang/rust/issues/152763#issuecomment-3916188561.\n\nI suspect we may be better off without rule 1 -- or at least, the rule would need more nuance.  Let's go ahead and cancel the FCP so we can repropose this with just the final two rules.\n\n@rfcbot fcp cancel"
+    },
+    {
+      "id": 4076299418,
+      "author": "traviscross",
+      "created_at": "2026-03-17T16:28:45Z",
+      "updated_at": "2026-03-17T16:28:45Z",
+      "body": "@rfcbot fcp cancel"
+    },
+    {
+      "id": 4076312311,
+      "author": "traviscross",
+      "created_at": "2026-03-17T16:30:41Z",
+      "updated_at": "2026-03-17T16:30:41Z",
+      "body": "Proposed for FCP:\n\n> - We want to say that whenever we wrap the `{` to a new line, we always put the `=>` on the same line as the `{` rather than hanging it on the end of the previous line. In other words, \"never break between the `=>` and the `{`\".\n> - We want to break the `=> {` onto a new line if the pattern spans multiple lines and has indented continuation lines (because it has an `if` guard).\n\n@rfcbot fcp merge style\n"
+    },
+    {
+      "id": 4076314895,
+      "author": "rust-rfcbot",
+      "created_at": "2026-03-17T16:31:04Z",
+      "updated_at": "2026-03-17T16:31:11Z",
+      "body": "Team member @traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @calebcartwright\n* [x] @joshtriplett\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 4076316444,
+      "author": "rust-rfcbot",
+      "created_at": "2026-03-17T16:31:17Z",
+      "updated_at": "2026-03-17T16:31:17Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/152763#issuecomment-4076314895). :bell:"
+    },
+    {
+      "id": 4143814070,
+      "author": "rust-rfcbot",
+      "created_at": "2026-03-27T16:34:27Z",
+      "updated_at": "2026-03-27T16:34:27Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/152763#issuecomment-4076314895), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 68129,
+  "title": "Correct inference of primitive operand type behind binary operation",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "varkor",
+  "created_at": "2020-01-11T14:30:40Z",
+  "closed_at": "2020-02-15T02:24:45Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "needs-fcp",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 575378415,
+      "author": "nikomatsakis",
+      "created_at": "2020-01-16T22:33:50Z",
+      "updated_at": "2020-01-16T22:33:50Z",
+      "body": "@rfcbot fcp merge\n\nDiscussed in [today's @rust-lang/lang meeting](https://github.com/rust-lang/lang-team/blob/master/minutes/2020-01-16.md). The consensus of the meeting was that we should make this change, but we're doing an fcp merge to make it official.\n\nWe did think it would be good to add some more tests:\n\n* To cover other sorts of operators, like `<<`\n* To test cases where the integer is \"indirect\", [like this one](https://play.rust-lang.org/?version=stable&mode=debug&edition=2018&gist=431b1d87d4a5e8a895b86d3f365cbc43)\n* To test cases where there is no expected type (which we expect to error)\n"
+    },
+    {
+      "id": 575378419,
+      "author": "rfcbot",
+      "created_at": "2020-01-16T22:33:51Z",
+      "updated_at": "2020-01-23T20:28:14Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Centril\n* [x] @cramertj\n* [x] @eddyb\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @pnkfelix\n* [x] @scottmcm\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 577863978,
+      "author": "rfcbot",
+      "created_at": "2020-01-23T20:33:41Z",
+      "updated_at": "2020-01-23T20:33:41Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/68129#issuecomment-575378419). :bell:"
+    },
+    {
+      "id": 581174188,
+      "author": "rfcbot",
+      "created_at": "2020-02-02T20:33:44Z",
+      "updated_at": "2020-02-02T20:33:44Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/68129#issuecomment-575378419), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

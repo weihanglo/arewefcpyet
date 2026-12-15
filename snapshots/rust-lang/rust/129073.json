@@ -1,0 +1,47 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 129073,
+  "title": "Relate receiver invariantly in method probe for `Mode::Path`",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "compiler-errors",
+  "created_at": "2024-08-14T02:18:45Z",
+  "closed_at": "2024-09-17T15:07:47Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-types",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors"
+  ],
+  "comments": [
+    {
+      "id": 2312112487,
+      "author": "lcnr",
+      "created_at": "2024-08-27T10:11:14Z",
+      "updated_at": "2024-08-27T10:11:14Z",
+      "body": "This PR changes path method lookup to use equality instead of subtyping, causing the following test to go from pass to fail. This does not cause any crater breakage and matches my expected behavior.\n```rust\nstruct B<T>(T);\n\nimpl B<fn(&'static ())> {\n    fn method(self) {\n        println!(\"hey\");\n    }\n}\n\nfn foo(y: B<fn(&'static ())>) {\n    B::<for<'a> fn(&'a ())>::method(y);\n    //[with_this_change]~^ ERROR no function or associated item named `method` found\n}\n```\n@compiler-errors you state that the existing behavior was introduced by #122317, however, the test case already compiled in previous versions: https://rust.godbolt.org/z/3bavf6rsT. Can you clarify what's going on there.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 2312112547,
+      "author": "rfcbot",
+      "created_at": "2024-08-27T10:11:16Z",
+      "updated_at": "2024-09-05T12:10:04Z",
+      "body": "Team member @lcnr has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @BoxyUwU\n* [x] @compiler-errors\n* [x] @jackh726\n* [x] @lcnr\n* [ ] @nikomatsakis\n* [ ] @oli-obk\n* [x] @spastorino\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2331363073,
+      "author": "rfcbot",
+      "created_at": "2024-09-05T12:12:36Z",
+      "updated_at": "2024-09-05T12:12:36Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/129073#issuecomment--1982854749). :bell:"
+    },
+    {
+      "id": 2351566338,
+      "author": "rfcbot",
+      "created_at": "2024-09-15T12:13:04Z",
+      "updated_at": "2024-09-15T12:13:04Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/129073#issuecomment--1982854749), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

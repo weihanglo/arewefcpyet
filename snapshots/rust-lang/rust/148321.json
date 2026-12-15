@@ -1,0 +1,59 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 148321,
+  "title": "parser/lexer: bump to Unicode 17, use faster unicode-ident",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "Marcondiro",
+  "created_at": "2025-10-31T09:23:37Z",
+  "closed_at": "2025-12-29T02:11:40Z",
+  "labels": [
+    "A-Unicode",
+    "A-tidy",
+    "I-lang-radar",
+    "S-waiting-on-bors",
+    "T-bootstrap",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "perf-regression",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 3492130692,
+      "author": "traviscross",
+      "created_at": "2025-11-05T16:19:49Z",
+      "updated_at": "2025-11-05T16:19:49Z",
+      "body": "This fits the model of \"reverting this might be a breaking change\", which is our standard for lang FCP barring a specific delegation, and this is part of the language definition, so let's do the proper thing and propose FCP here.\n\nIf someone wants to write up a request for a specific delegation, as @joshtriplett mentioned above, for us to approve, we'd be interested in reviewing that.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 3492130877,
+      "author": "rust-rfcbot",
+      "created_at": "2025-11-05T16:19:51Z",
+      "updated_at": "2025-11-05T16:21:52Z",
+      "body": "Team member @traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @scottmcm\n* [ ] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3492139138,
+      "author": "nikomatsakis",
+      "created_at": "2025-11-05T16:21:47Z",
+      "updated_at": "2025-11-05T16:21:47Z",
+      "body": "@rfcbot reviewed\n\nI don't particularly think this needs a *lang* FCP per se, but I agree that it needs *somebody* to FCP."
+    },
+    {
+      "id": 3492139650,
+      "author": "rust-rfcbot",
+      "created_at": "2025-11-05T16:21:55Z",
+      "updated_at": "2025-11-05T16:21:55Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/148321#issuecomment-3492130877). :bell:"
+    },
+    {
+      "id": 3536643255,
+      "author": "rust-rfcbot",
+      "created_at": "2025-11-15T16:23:08Z",
+      "updated_at": "2025-11-15T16:23:08Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/148321#issuecomment-3492130877), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

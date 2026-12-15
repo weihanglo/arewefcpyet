@@ -1,0 +1,46 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 49022,
+  "title": "Tracking issue for `start`, `end` and `new` methods of RangeInclusive",
+  "kind": "issue",
+  "state": "closed",
+  "author": "kennytm",
+  "created_at": "2018-03-14T17:27:26Z",
+  "closed_at": "2018-05-18T10:57:18Z",
+  "labels": [
+    "B-unstable",
+    "C-tracking-issue",
+    "T-libs-api",
+    "final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 377533282,
+      "author": "SimonSapin",
+      "created_at": "2018-03-30T14:15:10Z",
+      "updated_at": "2018-03-30T14:15:10Z",
+      "body": "The libs team discussed this and the consensus was to make all fields private, provide accessor methods, and add a boolean field to implement iteration in a way that hopefully optimizes better.\n\n```rust\nimpl<Idx> RangeInclusive<Idx> {\n    pub fn start(&self) -> &Idx {…}\n    pub fn end(&self) -> &Idx {…}\n}\n```\n\nIf someone has a use case for moving bounds out, they should request something like `pub fn into_inner(self) -> (Idx, Idx)` to be added. The methods of the `RangeBounds` trait (formerly `RangeArgument`) are to be renamed `start_bound` and `end_bound` to avoid name collision.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 377533285,
+      "author": "rfcbot",
+      "created_at": "2018-03-30T14:15:11Z",
+      "updated_at": "2018-04-10T08:40:33Z",
+      "body": "Team member @SimonSapin has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @Kimundi\n* [x] @SimonSapin\n* [x] @alexcrichton\n* [x] @aturon\n* [x] @dtolnay\n* [ ] @sfackler\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 380027037,
+      "author": "rfcbot",
+      "created_at": "2018-04-10T09:00:24Z",
+      "updated_at": "2018-04-10T09:00:24Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/49022#issuecomment-377533285). :bell:"
+    },
+    {
+      "id": 383033450,
+      "author": "rfcbot",
+      "created_at": "2018-04-20T09:01:02Z",
+      "updated_at": "2018-04-20T09:01:02Z",
+      "body": "The final comment period is now complete."
+    }
+  ]
+}

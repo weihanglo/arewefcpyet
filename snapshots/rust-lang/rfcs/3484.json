@@ -1,0 +1,82 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 3484,
+  "title": "Unsafe Extern Blocks",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "Lokathor",
+  "created_at": "2023-09-07T01:15:50Z",
+  "closed_at": "2024-05-20T07:25:48Z",
+  "labels": [
+    "A-edition-2024",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 2023097354,
+      "author": "scottmcm",
+      "created_at": "2024-03-27T15:42:49Z",
+      "updated_at": "2024-03-27T15:42:49Z",
+      "body": "Updates here look good!  I this this is a good path forward and this version addresses the previous worries about changing something to be the opposite over an edition boundary.\n\n@rfcbot merge\n"
+    },
+    {
+      "id": 2023097397,
+      "author": "rfcbot",
+      "created_at": "2024-03-27T15:42:51Z",
+      "updated_at": "2024-04-24T15:23:26Z",
+      "body": "Team member @scottmcm has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n* [x] @tmandry\n\nConcerns:\n\n* ~~choice-of-keyword~~ resolved by https://github.com/rust-lang/rfcs/pull/3484#issuecomment-2075208724\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2034929846,
+      "author": "rfcbot",
+      "created_at": "2024-04-03T15:29:35Z",
+      "updated_at": "2024-04-03T15:29:35Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3484#issuecomment-2023097397). :bell:"
+    },
+    {
+      "id": 2034933978,
+      "author": "tmandry",
+      "created_at": "2024-04-03T15:31:01Z",
+      "updated_at": "2024-04-03T15:31:01Z",
+      "body": "Excited about this RFC, particularly the ability to declare extern fn's and static's as safe, but also because it puts the \"burden of proof\" where it belongs, on the declaration of the extern.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 2039501484,
+      "author": "nikomatsakis",
+      "created_at": "2024-04-05T10:55:48Z",
+      "updated_at": "2024-04-05T10:55:48Z",
+      "body": "@rfcbot reviewed\n\nI don't love the `safe` keyword, but I concur with the [reasoning @pnkfelix laid out here](https://github.com/rust-lang/rfcs/pull/3484#issuecomment-1758275493) that got us there. I think we should consider a `trusted` keyword for Rust 2027."
+    },
+    {
+      "id": 2039507884,
+      "author": "nikomatsakis",
+      "created_at": "2024-04-05T10:59:06Z",
+      "updated_at": "2024-04-05T10:59:06Z",
+      "body": "@rfcbot concern choice-of-keyword\n\nI guess, to @rust-lang/lang, I'd like to ask:\n\nShould we opt for `trusted` instead as the contextual keyword, for better future compat? Or do we think `safe { ... }` is the right word? I tend to think \"trusted\" is better at capturing the meaning. Safe implies \"compiler proved it\", to me."
+    },
+    {
+      "id": 2075208724,
+      "author": "nikomatsakis",
+      "created_at": "2024-04-24T15:23:21Z",
+      "updated_at": "2024-04-24T15:23:21Z",
+      "body": "@rfcbot resolve choice-of-keyword\n\nWe discussed this in the @rust-lang/lang meeting and @pnkfelix convinced me that the contextual keyword `safe` is a reasonable choice here -- in particular, the point where the proof obligation is incurred is the *extern block* (which is, effectively, a `trusted extern { ... })`. \n\nThe question I was posing, effectively, is \"if we DID distinguish `trusted` vs `unsafe`, wouldn't we be using the keyword `trusted` here? should we just do that?\" But what @pnkfelix convinced me of is that, in the fullness of time, what we would *really* do is...\n\n\n```rust\ntrusted extern {\n    /*safe*/ fn foo(); \n}\n```\n\nbut we are including an explicit `safe` keyword because flipping the default in one step is too strong."
+    },
+    {
+      "id": 2075208937,
+      "author": "rfcbot",
+      "created_at": "2024-04-24T15:23:28Z",
+      "updated_at": "2024-04-24T15:23:28Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3484#issuecomment-2023097397). :bell:"
+    },
+    {
+      "id": 2094257040,
+      "author": "rfcbot",
+      "created_at": "2024-05-04T15:23:32Z",
+      "updated_at": "2024-05-04T15:23:32Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3484#issuecomment-2023097397), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

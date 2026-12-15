@@ -1,0 +1,68 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 60728,
+  "title": "Tracking issue for Weak::into_raw/from_raw & similar",
+  "kind": "issue",
+  "state": "closed",
+  "author": "vorner",
+  "created_at": "2019-05-11T09:39:27Z",
+  "closed_at": "2020-05-29T11:16:43Z",
+  "labels": [
+    "B-unstable",
+    "C-tracking-issue",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 612525614,
+      "author": "Amanieu",
+      "created_at": "2020-04-11T22:24:35Z",
+      "updated_at": "2020-04-11T22:24:35Z",
+      "body": "@rfcbot fcp merge"
+    },
+    {
+      "id": 612525616,
+      "author": "rfcbot",
+      "created_at": "2020-04-11T22:24:36Z",
+      "updated_at": "2020-05-05T23:14:45Z",
+      "body": "Team member @Amanieu has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @SimonSapin\n* [x] @dtolnay\n* [ ] @sfackler\n* [ ] @withoutboats\n\nConcerns:\n\n* ~~`as_raw` should be `as_ptr`~~ resolved by https://github.com/rust-lang/rust/issues/60728#issuecomment-624354619\n* ~~dangling `Weak` are represented using null~~ resolved by https://github.com/rust-lang/rust/issues/60728#issuecomment-624354619\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 612526288,
+      "author": "Amanieu",
+      "created_at": "2020-04-11T22:29:35Z",
+      "updated_at": "2020-04-11T22:29:35Z",
+      "body": "I would prefer if we made no guarantee as to what pointer value is generated for a dangling `Weak`. This could allow for a slightly more efficient implementation since we could just blindly apply the offset of `usize::MAX` to convert to/from a raw pointer.\n\n@rfcbot concern dangling `Weak` are represented using null\n\nThe convention for returning raw pointers to a value is `as_ptr`. There is no precedent for `as_raw` in the standard library.\n\n@rfcbot concern `as_raw` should be `as_ptr`"
+    },
+    {
+      "id": 612544542,
+      "author": "CAD97",
+      "created_at": "2020-04-12T00:44:37Z",
+      "updated_at": "2020-04-13T00:53:58Z",
+      "body": "@Amanieu Consider not only that other types use `as_ptr`, but that `Arc`/`Rc` already have both `into_raw` and `from_raw`. I don't think any type actually has both the \"`as_ptr`\" and \"`into_raw`\" operations yet:\n\n- [`as_ptr`](https://doc.rust-lang.org/nightly/std/sync/struct.Arc.html?search=%22as_ptr%22): `slice`, `str`, `Cell`, `RefCell`, `CStr`, `MaybeUninit`, `NonNull`, `Vec`\n- [`into_ptr`](https://doc.rust-lang.org/nightly/std/index.html?search=%22into_ptr%22): (none)\n- [`from_ptr`](https://doc.rust-lang.org/nightly/std/sync/struct.Arc.html?search=%22from_ptr%22): `CStr`\n- [`as_raw`](https://doc.rust-lang.org/nightly/std/index.html?search=%22as_raw%22): (unstable) `rc::Weak`, `sync::Weak`\n- [`into_raw`](https://doc.rust-lang.org/nightly/std/index.html?search=%22into_raw%22): `Box`, `CString`, `Rc`, `Arc`, (unstable) `rc::Weak`, `sync::Weak`\n- [`from_raw`](https://doc.rust-lang.org/nightly/std/index.html?search=%22from_raw%22): `ExitStatus`, `ExitStatusExt`, `Box`, `CString`, `Rc`, `Arc`, `Waker`, (unstable) `rc::Weak`, `sync::Weak`\n\nI think sticking to `_raw` methods for the `Rc` family is more consistent than using `as_ptr` here. Consider also: does `from_raw(as_ptr())` look like it should be allowed? `from_raw(as_raw())` is clearly using the same \"raw representation\".\n\nThere's also the fact that I would think \"`as_ptr`\" would be `&*rc`, i.e. `deref` but to a pointer, not a ref. `as_raw` is more subtle because it keeps mutable provenance over the location, and as such can be used for `from_raw`, unlike a deref. ([The standard library got this wrong previously!](https://github.com/rust-lang/rust/pull/67339))\n\n-----\n\nSome small-ish concerns:\n\n`Arc`/`Rc` should have `as_raw`/`as_ptr` to mirror the API surface of `Weak`. Note that `&*arc` is _not enough_ for `as_raw`, see the link above where the standard library got this wrong.\n\n@rfcbot concern api should be mirrored on `Arc`/`Rc` as well\n\nI want to make sure that these functions on `Weak` are forwards-compatible with supporting `T: ?Sized` in the future. When the requirements on pointer metadata for invalid (non-derefable) pointers are clear, the standard library should be able to manufacture some arbitrary pointer metadata for the dangling `Weak` case (at least for some subset of `T: ?Sized`).\n\n@rfcbot concern forwards-compatible to `T: ?Sized`\n\nI don't know if the rfcbot commands will work for me (they probably won't), but might as well try."
+    },
+    {
+      "id": 624354619,
+      "author": "Amanieu",
+      "created_at": "2020-05-05T23:14:41Z",
+      "updated_at": "2020-05-05T23:14:41Z",
+      "body": "@rfcbot resolve dangling `Weak` are represented using null\n@rfcbot resolve `as_raw` should be `as_ptr`"
+    },
+    {
+      "id": 624354648,
+      "author": "rfcbot",
+      "created_at": "2020-05-05T23:14:46Z",
+      "updated_at": "2020-05-05T23:14:46Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/60728#issuecomment-612525616). :bell:"
+    },
+    {
+      "id": 629544420,
+      "author": "rfcbot",
+      "created_at": "2020-05-15T23:15:31Z",
+      "updated_at": "2020-05-15T23:15:31Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/60728#issuecomment-612525616), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

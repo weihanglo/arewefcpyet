@@ -1,0 +1,46 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 143146,
+  "title": "Allow specifying multiple bounds for same associated item (remove E0719)",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "Jules-Bertholet",
+  "created_at": "2025-06-28T15:37:44Z",
+  "closed_at": "2025-09-15T13:49:22Z",
+  "labels": [
+    "I-lang-nominated",
+    "P-lang-drag-1",
+    "T-lang",
+    "needs-fcp"
+  ],
+  "comments": [
+    {
+      "id": 3273422262,
+      "author": "traviscross",
+      "created_at": "2025-09-10T05:57:30Z",
+      "updated_at": "2025-09-10T05:57:30Z",
+      "body": "Makes sense to me.  This change to the language has the virtue of making the Reference more correct.\n\n@rfcbot fcp merge\n"
+    },
+    {
+      "id": 3273422328,
+      "author": "rust-rfcbot",
+      "created_at": "2025-09-10T05:57:32Z",
+      "updated_at": "2025-09-10T15:20:11Z",
+      "body": "Team member @traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [ ] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nConcerns:\n\n* dyn-question (https://github.com/rust-lang/rust/pull/143146#issuecomment-3275351194)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3275351194,
+      "author": "traviscross",
+      "created_at": "2025-09-10T14:55:17Z",
+      "updated_at": "2025-09-10T14:55:17Z",
+      "body": "@rfcbot concern dyn-question\n\nFiling a concern pending the answer to @lcnr's question.\n"
+    },
+    {
+      "id": 3275443740,
+      "author": "tmandry",
+      "created_at": "2025-09-10T15:20:06Z",
+      "updated_at": "2025-09-10T15:20:06Z",
+      "body": "> From a UX perspective I would expect that `T: Iterator<Item = u32, Item = u64>` at least results in a lint however.\n\nI agree with this. I don't think it needs to block necessarily.\n\n+1 for the overall idea, modulo the concern about dyn.\n\n@rfcbot reviewed"
+    }
+  ]
+}

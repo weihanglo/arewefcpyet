@@ -1,0 +1,50 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 116493,
+  "title": "Bump `COINDUCTIVE_OVERLAP_IN_COHERENCE` to deny + warn in deps",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "compiler-errors",
+  "created_at": "2023-10-06T19:47:57Z",
+  "closed_at": "2023-10-18T23:53:43Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "S-waiting-on-fcp",
+    "T-types",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "perf-regression",
+    "perf-regression-triaged"
+  ],
+  "comments": [
+    {
+      "id": 1751642565,
+      "author": "lcnr",
+      "created_at": "2023-10-07T07:56:44Z",
+      "updated_at": "2023-10-07T07:56:44Z",
+      "body": "cc https://github.com/rust-lang/rust/issues/114040 I would like to stabilize the new solver with inductive cycles set to ambiguity, so linting this more strongly for the remaining few months until stablization feels useful to me.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 1751642572,
+      "author": "rfcbot",
+      "created_at": "2023-10-07T07:56:46Z",
+      "updated_at": "2023-10-09T12:51:58Z",
+      "body": "Team member @lcnr has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @BoxyUwU\n* [x] @aliemjay\n* [x] @compiler-errors\n* [x] @jackh726\n* [x] @lcnr\n* [ ] @nikomatsakis\n* [x] @oli-obk\n* [x] @spastorino\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1752046843,
+      "author": "rfcbot",
+      "created_at": "2023-10-08T14:52:38Z",
+      "updated_at": "2023-10-08T14:52:38Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/116493#issuecomment-1751642572). :bell:"
+    },
+    {
+      "id": 1768646098,
+      "author": "rfcbot",
+      "created_at": "2023-10-18T14:56:16Z",
+      "updated_at": "2023-10-18T14:56:16Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/116493#issuecomment-1751642572), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

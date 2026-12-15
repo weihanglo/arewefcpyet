@@ -1,0 +1,61 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 64796,
+  "title": "Tracking issue for RFC 2523, `#[cfg(version(..))]`",
+  "kind": "issue",
+  "state": "open",
+  "author": "Centril",
+  "created_at": "2019-09-26T02:28:32Z",
+  "closed_at": null,
+  "labels": [
+    "B-RFC-approved",
+    "C-tracking-issue",
+    "F-cfg_version",
+    "I-lang-radar",
+    "T-lang"
+  ],
+  "comments": [
+    {
+      "id": 800469801,
+      "author": "cramertj",
+      "created_at": "2021-03-16T17:38:50Z",
+      "updated_at": "2021-03-16T19:40:47Z",
+      "body": "@joshtriplett I agree that it would be better if we could stabilize `accessible` first. However, I do think this is a very useful feature, and there is real harm done to the ecosystem by not providing it. I also believe that, once `accessible` is made available, we will be able to successfully encourage the ecosystem best practices to adapt (over time). `accessible` is currently at the pre-implementation phase, whereas this feature has been implemented and had time to bake on nightly for months. With that in mind, I personally would be in favor of moving forwards with stabilization. Feel free to register a concern if you disagree-- I absolutely understand wanting to make sure that the right best-practices develop within the ecosystem.\n\n@rfcbot merge\n\nEdit: correction, `#[cfg(accessible)]` was partially implemented as `#[cfg_accessible]` in https://github.com/rust-lang/rust/pull/69870. I've updated the tracking issue (https://github.com/rust-lang/rust/issues/64797) to reflect that."
+    },
+    {
+      "id": 800469808,
+      "author": "rfcbot",
+      "created_at": "2021-03-16T17:38:51Z",
+      "updated_at": "2021-03-30T22:58:09Z",
+      "body": "Team member @cramertj has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @cramertj\n* [ ] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @pnkfelix\n* [ ] @scottmcm\n\nConcerns:\n\n* ecosystem-impact-of-version-without-accessible (https://github.com/rust-lang/rust/issues/64796#issuecomment-810632411)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 804106198,
+      "author": "nikomatsakis",
+      "created_at": "2021-03-22T14:27:57Z",
+      "updated_at": "2021-03-22T14:27:57Z",
+      "body": "@rfcbot reviewed\n\nI look forward to having this feature available. It may also help with some questions around the async libraries, as it enables one to have methods that move to libstd and \"disappear\" from the futures crate at the same time."
+    },
+    {
+      "id": 810632411,
+      "author": "joshtriplett",
+      "created_at": "2021-03-30T22:58:08Z",
+      "updated_at": "2021-03-30T22:58:08Z",
+      "body": "@rfcbot concern ecosystem-impact-of-version-without-accessible\n\nI'm going to go ahead and register this as a concern, precisely *because* `accessible` is harder than `version`. Other ecosystems (e.g. C) had version-detection much earlier than they had feature-detection, and the effects of that are quite visible in the ecosystem. I'm quite concerned that `version` will become the \"good enough\" mechanism for detection, and `accessible` won't end up happening.\n\n@est31 To be clear, I do think we need both, precisely because `accessible` only works for library changes, not for language changes. I'd love to have a variant of `accessible` that works for language changes as well, but there are multiple ways we could do that.\n\nNote: this concern is predicated on the understanding that `accessible` is feasible to implement, and \"just\" needs further implementation work. If that turns out to not be the case, and there's some critical blocking issue that prevents implementing `accessible` as specified, then I'd like to see it re-specified in a fashion that'd be more feasible to implement, but I'd be willing to drop this concern because I don't think stabilizing `version` should wait on further *design* work."
+    },
+    {
+      "id": 941274422,
+      "author": "nikomatsakis",
+      "created_at": "2021-10-12T18:32:21Z",
+      "updated_at": "2021-10-12T18:32:21Z",
+      "body": "@rfcbot cancel\n\nHi all. This has been in FCP for a very long time and so I am going to cancel the FCP (my personal philosophy is that FCPs should not last this long). I believe it is currently blocked waiting on progress around some kind of subset of cfg-accessible, as [described by @joshtriplett here](https://github.com/rust-lang/rust/issues/64796#issuecomment-844650096) (or perhaps in comments that @joshtriplett is referencing there). \n\n**If somebody would like to move this issue forward:** The next step would be to open a separate issue regarding that proposal and link it from here, and perhaps we can try to drive that work forward with mentorship or other means?\n"
+    },
+    {
+      "id": 941274433,
+      "author": "rfcbot",
+      "created_at": "2021-10-12T18:32:22Z",
+      "updated_at": "2021-10-12T18:32:22Z",
+      "body": "@nikomatsakis proposal cancelled."
+    }
+  ]
+}

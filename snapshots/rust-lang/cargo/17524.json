@@ -1,0 +1,46 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 17524,
+  "title": "gc: track and clean whole workspace output directories",
+  "kind": "pull_request",
+  "state": "open",
+  "author": "0xPoe",
+  "created_at": "2026-09-27T15:21:22Z",
+  "closed_at": null,
+  "labels": [
+    "A-cli",
+    "A-documenting-cargo-itself",
+    "A-layout",
+    "A-lockfile",
+    "Command-clean",
+    "Command-install",
+    "Command-package",
+    "S-waiting-on-review",
+    "T-cargo",
+    "disposition-merge",
+    "final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 6876734039,
+      "author": "0xPoe",
+      "created_at": "2026-11-14T11:41:13Z",
+      "updated_at": "2026-12-04T21:14:57Z",
+      "body": " @rfcbot fcp merge T-cargo\n\nThis FCP is to approve two decisions for the database schema, which becomes stable on merge:\n\n### 1. Table Schemes:\n\n```sql\nCREATE TABLE workspace (\n    id INTEGER PRIMARY KEY AUTOINCREMENT,\n    manifest_path BLOB UNIQUE NOT NULL\n);\n\nCREATE TABLE build_cache_dir (\n    id INTEGER PRIMARY KEY AUTOINCREMENT,\n    path BLOB UNIQUE NOT NULL,\n    timestamp INTEGER NOT NULL\n);\n\nCREATE TABLE workspace_build (\n    dir_id INTEGER NOT NULL,\n    workspace_id INTEGER NOT NULL,\n    kind TEXT NOT NULL,\n    PRIMARY KEY (dir_id, workspace_id, kind),\n    FOREIGN KEY (dir_id) REFERENCES build_cache_dir (id) ON DELETE CASCADE,\n    FOREIGN KEY (workspace_id) REFERENCES workspace (id) ON DELETE CASCADE\n);\n\nCREATE INDEX workspace_build_workspace_id ON workspace_build (workspace_id);\n```\n\nTargets, build directories, and workspaces form a many-to-many relationship. We added a relationship table to represent this connection and a `kind` field to indicate the directory type. We do not use this field yet, but it is there in case we want to apply different garbage collection policies after we separate the directory types by default. \n\nWe chose TEXT for its type because SQLite has no enum type. The value is self-explanatory when you inspect the database (although we may not want other tools to use it), and you do not need Cargo’s source code to decode a number. For now, it could be `target` and `build`. And Weihang helped run a benchmark to compare how much we could gain by changing it to a number. We found that it would not save much disk space: https://github.com/rust-lang/cargo/pull/17524#discussion_r4552216795 \nI also did some research on GitHub to see how other projects handle this. Most projects use text for enums, so I think it is fine to use text here.\n\nYou can find more discussion with others at https://github.com/rust-lang/cargo/pull/17524#discussion_r4393101782. It shows how we ended this model and what we tried.\n\n### 2. Tie workspace records to the manifest’s lifetime\n\nA workspace row is removed only if no `workspace_build` row refers to it and its manifest is missing. We do not add a workspace expiry timestamp or delete a workspace record just because its build directories have been deleted. \n\nI personally think this would give us more room to change it in the future. Otherwise, this record’s lifetime would be tied to one of the GC features, and changing it later would be much more complex. This lets future features reuse workspace records without older versions of Cargo removing them while the workspace still exists.\n\nYou can find more discussion of this process and why it matters at https://github.com/rust-lang/cargo/pull/17524#discussion_r4542846262.\n\n"
+    },
+    {
+      "id": 6876734602,
+      "author": "rust-rfcbot",
+      "created_at": "2026-11-14T11:41:16Z",
+      "updated_at": "2026-12-07T23:47:48Z",
+      "body": "@0xPoe has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @0xPoe\n* [x] @Eh2406\n* [x] @Muscraft\n* [ ] @arlosi\n* [x] @epage\n* [ ] @joshtriplett\n* [x] @ranger-ross\n* [x] @weihanglo\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 7499875438,
+      "author": "rust-rfcbot",
+      "created_at": "2026-12-07T23:47:51Z",
+      "updated_at": "2026-12-07T23:47:51Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/cargo/pull/17524#issuecomment-6876734602). :bell:"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 120140,
+  "title": "Tracking Issue for nested field access in offset_of",
+  "kind": "issue",
+  "state": "closed",
+  "author": "GKFX",
+  "created_at": "2024-01-19T20:11:05Z",
+  "closed_at": "2024-07-30T00:08:22Z",
+  "labels": [
+    "B-unstable",
+    "C-tracking-issue",
+    "F-offset_of_nested",
+    "T-lang",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 2174477444,
+      "author": "Amanieu",
+      "created_at": "2024-06-17T21:42:33Z",
+      "updated_at": "2024-06-17T21:42:33Z",
+      "body": "@rfcbot fcp merge"
+    },
+    {
+      "id": 2174477951,
+      "author": "rfcbot",
+      "created_at": "2024-06-17T21:42:51Z",
+      "updated_at": "2024-07-18T00:21:35Z",
+      "body": "Team member @Amanieu has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [x] @m-ou-se\n* [x] @nikomatsakis\n* [ ] @pnkfelix\n* [ ] @scottmcm\n* [x] @tmandry\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2179636920,
+      "author": "tmandry",
+      "created_at": "2024-06-20T01:01:24Z",
+      "updated_at": "2024-06-20T01:01:24Z",
+      "body": "I'm unclear on whether this needs an RFC. I would defer to libs-api on that question though, since this is more a question of the syntax the macro supports than the capability it provides, and I think the syntax is more in the libs-api realm than the lang one (though it may be a bit of both).\n\nRegarding the syntax, there is still an open question about supporting enum variants in the future. I'm personally okay with moving forward with this subset for now, especially since I can imagine a syntax I don't dislike: `offset_of!(Struct, (field.a as MyEnum::Variant).0.1)`. But I'm just documenting my thinking here for future reference; we should leave the bikeshed out of this issue if at all possible.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 2225646209,
+      "author": "nikomatsakis",
+      "created_at": "2024-07-12T13:58:10Z",
+      "updated_at": "2024-07-12T13:58:10Z",
+      "body": "@rfcbot reviewed\n\nI don't feel this requires an RFC. I think it is a natural extension to the existing functionality. "
+    },
+    {
+      "id": 2234894833,
+      "author": "rfcbot",
+      "created_at": "2024-07-18T00:28:16Z",
+      "updated_at": "2024-07-18T00:28:16Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/120140#issuecomment--2120489345). :bell:"
+    },
+    {
+      "id": 2240019537,
+      "author": "pnkfelix",
+      "created_at": "2024-07-19T19:51:43Z",
+      "updated_at": "2024-07-19T19:51:43Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 2254295024,
+      "author": "rfcbot",
+      "created_at": "2024-07-28T00:33:14Z",
+      "updated_at": "2024-07-28T00:33:14Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/120140#issuecomment--2120489345), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

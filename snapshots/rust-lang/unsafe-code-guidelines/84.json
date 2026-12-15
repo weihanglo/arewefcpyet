@@ -1,0 +1,60 @@
+{
+  "repo": "rust-lang/unsafe-code-guidelines",
+  "number": 84,
+  "title": "What about: using pointers to fields of an enum to change the active variant?",
+  "kind": "issue",
+  "state": "open",
+  "author": "RalfJung",
+  "created_at": "2019-02-06T10:52:41Z",
+  "closed_at": null,
+  "labels": [
+    "A-validity",
+    "C-open-question",
+    "S-pending-design",
+    "T-opsem"
+  ],
+  "comments": [
+    {
+      "id": 4096930861,
+      "author": "RalfJung",
+      "created_at": "2026-03-20T09:55:05Z",
+      "updated_at": "2026-03-20T15:13:53Z",
+      "body": "@rust-lang/opsem so how do we feel about this these days? I still think that the model currently implemented in Miri and MiniRust is the right choice -- types matter when we perform an operation (typed load/store/copy), but \"in between operations\", memory is untyped.\n\nThe alternative on the table are sketches that involve recording some amount of type or validity invariant information in the aliasing model state, so that it can be used to invalidate references or check validity on protector end. However, none of those proposals has been worked out in more detail or implemented in Miri, and the Reference also doesn't really talk about this so if we were to make this UB that could be considered a breaking change. @digama0 @chorman0773  @CAD97 as the ones who expressed interest in such models -- I wonder what your thinking about that is these days?\n\nPersonally I'd like to propose that we do not record any such type information in memory, i.e., validity only has to hold only on typed loads/stores/copies. Yes, this may cost us some optimizations, but the added UB footguns are too big to justify this. The fact that shared references are immutable and mutable references are unique still allows the compiler to reason a lot about the values stored in memory, even without extra \"in-memory type-like information\".\n\nThis is somewhat related to https://github.com/rust-lang/unsafe-code-guidelines/issues/414 in that both of them relate to how much references guarantee about the data they point to in memory. That said, this issue here also affects local variables themselves, not just references -- i.e., this code currently is allowed by Miri and MiniRust, but would be UB if we say that invariant-breaking writes invalidate tags:\n```rust\nlet mut b = true;\nlet ptr = &raw mut b as *mut u8;\nptr.write(10);\nptr.write(0);\nassert!(!b);\n```\nIn the end, #414 and this are independent decisions. #414 is about *which* references are valid, this here is about *when* things (including references) have to be valid.\n\n@rfcbot merge opsem\n(As usual this just gauges t-opsem consensus but does not immediately turn into a stable guarantee)"
+    },
+    {
+      "id": 4096931201,
+      "author": "rust-rfcbot",
+      "created_at": "2026-03-20T09:55:09Z",
+      "updated_at": "2026-03-26T16:06:58Z",
+      "body": "Team member @RalfJung has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @CAD97\n* [ ] @JakobDegen\n* [x] @RalfJung\n* [ ] @digama0\n* [x] @saethlin\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 4311238512,
+      "author": "RalfJung",
+      "created_at": "2026-04-24T06:49:03Z",
+      "updated_at": "2026-04-24T06:50:00Z",
+      "body": "@rfcbot cancel"
+    },
+    {
+      "id": 4311242542,
+      "author": "RalfJung",
+      "created_at": "2026-04-24T06:49:56Z",
+      "updated_at": "2026-04-24T12:05:01Z",
+      "body": "@rfcbot fcp cancel"
+    },
+    {
+      "id": 4312989479,
+      "author": "RalfJung",
+      "created_at": "2026-04-24T12:04:54Z",
+      "updated_at": "2026-04-24T12:04:54Z",
+      "body": "@rfcbot fcp cancel"
+    },
+    {
+      "id": 4312991574,
+      "author": "rust-rfcbot",
+      "created_at": "2026-04-24T12:05:15Z",
+      "updated_at": "2026-04-24T12:05:15Z",
+      "body": "@RalfJung proposal cancelled."
+    }
+  ]
+}

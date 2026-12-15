@@ -1,0 +1,54 @@
+{
+  "repo": "rust-lang/reference",
+  "number": 2205,
+  "title": "Guarantee size and alignment of more integer primitives",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "joshlf",
+  "created_at": "2026-03-11T16:40:24Z",
+  "closed_at": "2026-03-31T18:20:50Z",
+  "labels": [
+    "I-lang-radar",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 4042698678,
+      "author": "traviscross",
+      "created_at": "2026-03-11T22:41:34Z",
+      "updated_at": "2026-03-11T22:42:38Z",
+      "body": "Thanks.  I pushed a clarification and separated out the rules.\n\nClearly we want to guarantee this for fixed-width integers of the same size.\n\n@rfcbot fcp merge lang\n"
+    },
+    {
+      "id": 4042698846,
+      "author": "rust-rfcbot",
+      "created_at": "2026-03-11T22:41:37Z",
+      "updated_at": "2026-03-18T15:31:26Z",
+      "body": "Team member @traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [x] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 4083417102,
+      "author": "scottmcm",
+      "created_at": "2026-03-18T15:23:49Z",
+      "updated_at": "2026-03-18T15:23:49Z",
+      "body": "Good to see this being specifically about for the stated `N`.  I *hope* we don't need `usize` ever aligned differently from the `uN` of the same size, but that's less \"well obviously\", so sticking with just \"the `i` vs `u` doesn't impact alignment\" as the guarantee sounds good.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 4083494325,
+      "author": "rust-rfcbot",
+      "created_at": "2026-03-18T15:33:44Z",
+      "updated_at": "2026-03-18T15:33:44Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/reference/pull/2205#issuecomment-4042698846). :bell:"
+    },
+    {
+      "id": 4148275260,
+      "author": "rust-rfcbot",
+      "created_at": "2026-03-28T15:34:26Z",
+      "updated_at": "2026-03-28T15:34:26Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/reference/pull/2205#issuecomment-4042698846), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 2581,
+  "title": "RFC: Generic integers",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "clarfonthey",
+  "created_at": "2018-10-28T04:40:59Z",
+  "closed_at": "2019-02-15T14:06:36Z",
+  "labels": [
+    "A-const-generics",
+    "A-primitive",
+    "T-lang",
+    "T-libs-api",
+    "finished-final-comment-period",
+    "postponed"
+  ],
+  "comments": [
+    {
+      "id": 435233740,
+      "author": "scottmcm",
+      "created_at": "2018-11-02T00:40:30Z",
+      "updated_at": "2018-11-02T00:40:30Z",
+      "body": "@rfcbot fcp postpone\n\nWhile I think I'm actually in favour in general of something in this space, I don't think now is the right time to consider it.  I propose that we _postpone_ considering this until we have enough const generics in nightly to have a concrete comparison between this and a pure library solution.  That ought to also give a more confident answer to a variety of questions here, like how things generic over `N` need to be constrained to avoid monomorphization-time errors."
+    },
+    {
+      "id": 435233741,
+      "author": "rfcbot",
+      "created_at": "2018-11-02T00:40:30Z",
+      "updated_at": "2019-02-05T14:03:24Z",
+      "body": "Team member @scottmcm has proposed to postpone this. The next step is review by the rest of the tagged team members:\n\n* [x] @Centril\n* [x] @Kimundi\n* [x] @SimonSapin\n* [x] @alexcrichton\n* [x] @aturon\n* [x] @cramertj\n* [x] @dtolnay\n* [x] @eddyb\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [x] @nrc\n* [x] @pnkfelix\n* [x] @scottmcm\n* [ ] @sfackler\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 460648541,
+      "author": "rfcbot",
+      "created_at": "2019-02-05T14:03:46Z",
+      "updated_at": "2019-02-05T14:03:46Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2581#issuecomment-435233741). :bell:"
+    },
+    {
+      "id": 464061839,
+      "author": "rfcbot",
+      "created_at": "2019-02-15T14:06:34Z",
+      "updated_at": "2019-02-15T14:06:34Z",
+      "body": "The final comment period, with a disposition to **postpone**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2581#issuecomment-435233741), is now **complete**.\n\nBy the power vested in me by Rust, I hereby postpone this RFC."
+    }
+  ]
+}

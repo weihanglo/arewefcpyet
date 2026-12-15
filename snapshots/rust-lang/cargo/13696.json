@@ -1,0 +1,41 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 13696,
+  "title": "Switch to using gitoxide by default for listing files",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "arlosi",
+  "created_at": "2024-04-03T17:10:44Z",
+  "closed_at": "2024-04-04T03:50:18Z",
+  "labels": [
+    "A-unstable",
+    "Command-package",
+    "S-waiting-on-bors",
+    "T-cargo",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 2035322384,
+      "author": "weihanglo",
+      "created_at": "2024-04-03T18:35:10Z",
+      "updated_at": "2024-04-03T18:35:10Z",
+      "body": "The conclusion from the team meeting is to have both git2 and gitoxide work in parallel, and see if there is a divergence. However, during the exploration, Arlo found that the [new gitoxide implementation is more \"correct\"](https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/.60gitoxide.60.20integration.20updates/near/429932508\n) than the old one. \n\nSo, before reviewing it, I'd like to make sure the team is on the same page:\n\n* Make gitoxide file listing the default.\n* Have `__CARGO_GITOXIDE_DISABLE_LIST_FILES` as a escape hatch before the next release\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 2035322461,
+      "author": "rfcbot",
+      "created_at": "2024-04-03T18:35:13Z",
+      "updated_at": "2024-04-04T03:18:28Z",
+      "body": "Team member @weihanglo has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Eh2406\n* [x] @Muscraft\n* [x] @arlosi\n* [x] @ehuss\n* [x] @epage\n* [x] @joshtriplett\n* [x] @weihanglo\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2035644079,
+      "author": "rfcbot",
+      "created_at": "2024-04-03T21:38:11Z",
+      "updated_at": "2024-04-03T21:38:11Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/cargo/pull/13696#issuecomment-2035322461). :bell:"
+    }
+  ]
+}

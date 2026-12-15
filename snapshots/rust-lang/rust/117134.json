@@ -1,0 +1,51 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 117134,
+  "title": "dropck_outlives check whether generator witness needs_drop",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "lcnr",
+  "created_at": "2023-10-24T17:19:25Z",
+  "closed_at": "2023-11-03T00:01:47Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-compiler",
+    "T-types",
+    "beta-accepted",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "perf-regression",
+    "perf-regression-triaged"
+  ],
+  "comments": [
+    {
+      "id": 1780591398,
+      "author": "lcnr",
+      "created_at": "2023-10-26T07:49:38Z",
+      "updated_at": "2023-10-26T07:50:21Z",
+      "body": "assuming that the crater run and perf is acceptable, and to make sure we backport in time:\n\nTo quickly summarize again: *the change from this PR is in **bold***\n- dropping a coroutine witness drops the values stored in its state machine: the content of its `CoroutineWitness`\n- computing the `CoroutineWitness` relies on `mir_built`\n- `mir_built` relies on `fn needs_drop`, we conservatively assume that all generators have to be dropped\n- we do not know the exact lifetimes of the values stored in the witness (as they may be self-referential), so for a coroutine to be *drop live* during `mir_borrowck` we require anything that could theoretically be accessed by the coroutine to be live.\n- however, during `mir_borrowck` we can access the `CoroutineWitness`, so **we only require everything to be live if the coroutine actually contains any field which requires drop. This recursively looks into nested coroutines.**\n\nI believe that this does not result in query cycles as the only way `needs_drop` can access nested coroutines if they are from the same body. Coroutines from other bodies are hidden by an opaque type, which we should not be able to reveal.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 1780591422,
+      "author": "rfcbot",
+      "created_at": "2023-10-26T07:49:39Z",
+      "updated_at": "2023-10-30T20:47:46Z",
+      "body": "Team member @lcnr has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @BoxyUwU\n* [ ] @aliemjay\n* [x] @compiler-errors\n* [x] @jackh726\n* [x] @lcnr\n* [ ] @nikomatsakis\n* [x] @oli-obk\n* [x] @spastorino\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1785371660,
+      "author": "compiler-errors",
+      "created_at": "2023-10-30T14:43:45Z",
+      "updated_at": "2023-10-30T14:44:02Z",
+      "body": "Glad to see no crater regressions\n\n~~@rustbot reviewed~~ lmao @rfcbot reviewed"
+    },
+    {
+      "id": 1786015528,
+      "author": "rfcbot",
+      "created_at": "2023-10-30T20:49:08Z",
+      "updated_at": "2023-10-30T20:49:08Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/117134#issuecomment-1780591422). :bell:"
+    }
+  ]
+}

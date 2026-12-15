@@ -1,0 +1,48 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 57475,
+  "title": "Add signed num::NonZeroI* types",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "SimonSapin",
+  "created_at": "2019-01-09T18:48:38Z",
+  "closed_at": "2019-01-22T08:25:15Z",
+  "labels": [
+    "E-help-wanted",
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 452813594,
+      "author": "SimonSapin",
+      "created_at": "2019-01-09T18:54:00Z",
+      "updated_at": "2019-01-09T18:54:00Z",
+      "body": "The new types are stable in this PR, so let’s get team sign-off:\n\n@rfcbot fcp merge\n\nThey don’t really need to be. But they are very similar to the existing unsigned non-zero integer types, so it seems to me that having them as unstable for a period of time is very unlikely to bring new information. Also, making the signed and unsigned type behave differently (beyond signedness) or have different API seems like it would be unfortunate, and the latter are already stable."
+    },
+    {
+      "id": 452813602,
+      "author": "rfcbot",
+      "created_at": "2019-01-09T18:54:01Z",
+      "updated_at": "2019-01-10T05:37:30Z",
+      "body": "Team member @SimonSapin has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [ ] @Kimundi\n* [x] @SimonSapin\n* [x] @alexcrichton\n* [x] @dtolnay\n* [x] @sfackler\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 452979031,
+      "author": "rfcbot",
+      "created_at": "2019-01-10T05:51:26Z",
+      "updated_at": "2019-01-10T05:51:26Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/57475#issuecomment-452813602). :bell:"
+    },
+    {
+      "id": 455840244,
+      "author": "rfcbot",
+      "created_at": "2019-01-20T05:56:31Z",
+      "updated_at": "2019-01-20T05:56:31Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/57475#issuecomment-452813602), is now **complete**."
+    }
+  ]
+}

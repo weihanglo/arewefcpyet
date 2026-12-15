@@ -1,0 +1,54 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 82846,
+  "title": "rustdoc: allow list syntax for #[doc(alias)] attributes",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "GuillaumeGomez",
+  "created_at": "2021-03-06T21:04:42Z",
+  "closed_at": "2021-03-19T18:23:47Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-rustdoc",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "needs-fcp"
+  ],
+  "comments": [
+    {
+      "id": 793098237,
+      "author": "jyn514",
+      "created_at": "2021-03-08T21:38:03Z",
+      "updated_at": "2021-03-08T21:38:03Z",
+      "body": "@rfcbot fcp merge\n\nThis allows writing `#[doc(alias(\"y\", \"z\")]` instead of\n```rust\n#[doc(alias = \"y\")]\n#[doc(alias = \"z\")]\n```\nThis makes the code more convenient to write, and does not conflict with any other possible features."
+    },
+    {
+      "id": 793098252,
+      "author": "rfcbot",
+      "created_at": "2021-03-08T21:38:05Z",
+      "updated_at": "2021-03-10T02:07:50Z",
+      "body": "Team member @jyn514 has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @GuillaumeGomez\n* [x] @Manishearth\n* [x] @Nemo157\n* [x] @camelid\n* [x] @jyn514\n* [ ] @ollie27\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 793599799,
+      "author": "GuillaumeGomez",
+      "created_at": "2021-03-09T09:16:59Z",
+      "updated_at": "2021-03-09T09:16:59Z",
+      "body": "> @rfcbot fcp merge\n> \n> This allows writing `#[doc(alias(\"y\", \"z\")]` instead of\n\nIt's not instead of. Both syntaxes are working. :)\n\n"
+    },
+    {
+      "id": 793624985,
+      "author": "rfcbot",
+      "created_at": "2021-03-09T09:37:15Z",
+      "updated_at": "2021-03-09T09:37:15Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/82846#issuecomment-793098252). :bell:"
+    },
+    {
+      "id": 802695785,
+      "author": "rfcbot",
+      "created_at": "2021-03-19T09:45:19Z",
+      "updated_at": "2021-03-19T09:45:19Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/82846#issuecomment-793098252), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

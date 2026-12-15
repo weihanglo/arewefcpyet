@@ -1,0 +1,50 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 102012,
+  "title": "Tracking Issue for `const_waker`",
+  "kind": "issue",
+  "state": "closed",
+  "author": "BennoLossin",
+  "created_at": "2022-09-19T12:28:42Z",
+  "closed_at": "2024-07-28T21:13:31Z",
+  "labels": [
+    "A-async-await",
+    "AsyncAwait-Triaged",
+    "C-tracking-issue",
+    "I-async-nominated",
+    "T-libs-api",
+    "WG-async",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1916268631,
+      "author": "dtolnay",
+      "created_at": "2024-01-30T08:00:35Z",
+      "updated_at": "2024-01-30T08:00:35Z",
+      "body": "Thanks Travis! Looks good.\n\nPrior to #95985, the tests related to this feature involved `static Context<'static>` and `static &'static Waker`, which no longer works and those tests were deleted. If putting those types into `const` instead of `static` is useful too, this seems fine to move forward. Let's add the code from https://github.com/rust-lang/rust/issues/102012#issuecomment-1915282956 as a test as part of the stabilization PR.\n\n@rust-lang/libs-api:\n@rfcbot fcp merge"
+    },
+    {
+      "id": 1916268683,
+      "author": "rfcbot",
+      "created_at": "2024-01-30T08:00:36Z",
+      "updated_at": "2024-07-02T14:57:16Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [ ] @m-ou-se\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2203466623,
+      "author": "rfcbot",
+      "created_at": "2024-07-02T15:02:08Z",
+      "updated_at": "2024-07-02T15:02:08Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/102012#issuecomment-1916268683). :bell:"
+    },
+    {
+      "id": 2225782618,
+      "author": "rfcbot",
+      "created_at": "2024-07-12T15:02:27Z",
+      "updated_at": "2024-07-12T15:02:27Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/102012#issuecomment-1916268683), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 3632,
+  "title": "[RFC] externally implementable functions",
+  "kind": "pull_request",
+  "state": "open",
+  "author": "m-ou-se",
+  "created_at": "2024-05-10T09:40:13Z",
+  "closed_at": null,
+  "labels": [
+    "T-lang",
+    "disposition-merge",
+    "proposed-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 2104626747,
+      "author": "joshtriplett",
+      "created_at": "2024-05-10T13:37:32Z",
+      "updated_at": "2024-05-10T13:37:32Z",
+      "body": "I think this is a great idea, and I think we should try it as an experiment.\n\n@rfcbot merge\n\n@rfcbot concern github-suggestions"
+    },
+    {
+      "id": 2104626793,
+      "author": "rfcbot",
+      "created_at": "2024-05-10T13:37:33Z",
+      "updated_at": "2026-06-07T15:04:44Z",
+      "body": "@joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [ ] @pnkfelix\n* [ ] @scottmcm\n* [ ] @tmandry\n\nConcerns:\n\n* ~~github-suggestions~~ resolved by https://github.com/rust-lang/rfcs/pull/3632#issuecomment-2107120772\n* ~~statically-unused-extern-impl-fn~~ resolved by https://github.com/rust-lang/rfcs/pull/3632#issuecomment-2125159873\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2107120772,
+      "author": "joshtriplett",
+      "created_at": "2024-05-13T09:45:07Z",
+      "updated_at": "2024-05-13T09:45:07Z",
+      "body": "@rfcbot resolved github-suggestions"
+    },
+    {
+      "id": 2107121440,
+      "author": "joshtriplett",
+      "created_at": "2024-05-13T09:45:29Z",
+      "updated_at": "2024-05-13T09:45:29Z",
+      "body": "@rfcbot concern statically-unused-extern-impl-fn"
+    },
+    {
+      "id": 2125159873,
+      "author": "joshtriplett",
+      "created_at": "2024-05-22T16:03:15Z",
+      "updated_at": "2024-05-22T16:03:15Z",
+      "body": "@rfcbot resolve statically-unused-extern-impl-fn\n\nResolved by the use of `cfg`."
+    }
+  ]
+}

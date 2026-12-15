@@ -1,0 +1,46 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 99543,
+  "title": "Tracking Issue for `utf8_chunks`",
+  "kind": "issue",
+  "state": "closed",
+  "author": "dylni",
+  "created_at": "2022-07-21T03:26:49Z",
+  "closed_at": "2024-04-28T06:19:31Z",
+  "labels": [
+    "C-tracking-issue",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 2050406568,
+      "author": "dtolnay",
+      "created_at": "2024-04-11T19:47:25Z",
+      "updated_at": "2024-04-11T19:47:25Z",
+      "body": "@rust-lang/libs-api:\n@rfcbot fcp merge\n\nI propose stabilizing `core::str::Utf8Chunks` and `core::str::Utf8Chunk` ❗with the minor modification described in https://github.com/rust-lang/libs-team/issues/190 ❗.\n\nI recently wanted this API for C++ string Debug impls in cxx as described in https://github.com/rust-lang/rust/issues/99543#issuecomment-1825123381, and also in libproc_macro for synthesizing C-string literals in https://github.com/rust-lang/rust/pull/123769."
+    },
+    {
+      "id": 2050406627,
+      "author": "rfcbot",
+      "created_at": "2024-04-11T19:47:27Z",
+      "updated_at": "2024-04-23T15:27:29Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [ ] @m-ou-se\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2050455515,
+      "author": "rfcbot",
+      "created_at": "2024-04-11T20:20:24Z",
+      "updated_at": "2024-04-11T20:20:24Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/99543#issuecomment-2050406627). :bell:"
+    },
+    {
+      "id": 2068187223,
+      "author": "rfcbot",
+      "created_at": "2024-04-21T20:21:30Z",
+      "updated_at": "2024-04-21T20:21:30Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/99543#issuecomment-2050406627), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

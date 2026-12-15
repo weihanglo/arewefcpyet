@@ -1,0 +1,137 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 53224,
+  "title": "Uplift lints from clippy to rustc",
+  "kind": "issue",
+  "state": "closed",
+  "author": "oli-obk",
+  "created_at": "2018-08-09T15:12:42Z",
+  "closed_at": "2020-08-19T05:35:03Z",
+  "labels": [
+    "A-lints",
+    "C-tracking-issue",
+    "T-compiler",
+    "T-lang"
+  ],
+  "comments": [
+    {
+      "id": 411793360,
+      "author": "oli-obk",
+      "created_at": "2018-08-09T15:14:24Z",
+      "updated_at": "2018-08-09T15:14:24Z",
+      "body": "@rfcbot fcp merge\n\nplease raise concerns about specific lints directly with rfcbot"
+    },
+    {
+      "id": 411793365,
+      "author": "rfcbot",
+      "created_at": "2018-08-09T15:14:25Z",
+      "updated_at": "2018-08-12T23:04:59Z",
+      "body": "Team member @oli-obk has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [ ] @Zoxc\n* [x] @cramertj\n* [x] @eddyb\n* [x] @estebank\n* [ ] @michaelwoerister\n* [ ] @nagisa\n* [x] @nikomatsakis\n* [x] @oli-obk\n* [ ] @petrochenkov\n* [ ] @pnkfelix\n* [ ] @varkor\n\nConcerns:\n\n* naming conventions (https://github.com/rust-lang/rust/issues/53224#issuecomment-412378013)\n* some lints are opinionated on how the target platform ought to work (https://github.com/rust-lang/rust/issues/53224#issuecomment-412107556)\n* the descriptions of lints are a little too concise for decision making. (https://github.com/rust-lang/rust/issues/53224#issuecomment-412097880)\n* tying compiler to stdlib implementation details (https://github.com/rust-lang/rust/issues/53224#issuecomment-412097880)\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 412097880,
+      "author": "nagisa",
+      "created_at": "2018-08-10T14:23:56Z",
+      "updated_at": "2018-08-10T14:23:56Z",
+      "body": "> Checks for transmutes that can't ever be correct on any architecture.\n\nRelated: https://github.com/rust-lang/rust/issues/50842\n\n---\n\n> Checks for creation of references to zeroed or uninitialized memory.\n\nIMO description is wrong, as the example shows creation of a zero-reference, not a reference *to* zeroed memory.\n\n---\n\n@rfcbot concern tying compiler to stdlib implementation details\n\nMany of these lints are libstd specific (mostly pertaining to iterators). What mnemonic does clippy use to figure out what libstd items are what and whether the actual libstd is used at all and not e.g. `use my_funky_crate as std;`? How would the *compiler* deal with this without making half of the libstd a language item?\n\n---\n\n@rfcbot concern the descriptions of lints are a little too concise for decision making. \n\nFor example, it is unclear from description of `eq_op` whether it does act on generic code or non-builtin-types, where all of the operators can be overridden to have arbitrary side effects."
+    },
+    {
+      "id": 412107556,
+      "author": "nagisa",
+      "created_at": "2018-08-10T14:54:47Z",
+      "updated_at": "2018-08-10T14:54:47Z",
+      "body": "A good way to test your questions is to use https://play.rust-lang.org/. On the right hand side, there’s a “Tools” dropdown which has Clippy in it.\n\n---\n\n@rfcbot concern some lints are opinionated on how the target platform ought to work\n\nFor example, the `mut_from_ref` lint prevents one from writing code like this, which is fairly common in my, admittedly C-centric, embedded programming experience:\n\n```rust\n// Gets a mutable reference to resource’s register bank\nunsafe fn get_resource(x: &ResourceLock) -> &mut Resource {\n    // THE_RESOURCE is linked by the linker into well known hardware operated range of memory.\n    #[link_section=\"something_wellknown\"]\n    static mut THE_RESOURCE: Resource;\n    take_resource_lock(x); // later released by the caller once they’re finished with the Resource\n    &mut THE_RESOURCE\n}\n```\n\nIf it wasn’t for @japaric and WG-embedded, this is how I’d write my embedded code if I wasn’t really interested in exploring the design avenues that exact moment.\n\n---\n\nOne interesting idea that came to mind was an ability for rustc to use different default lint levels depending on the target platform. The code above, is infinitely unlikely to occur on hosted targets, so the lint can be enabled there, but not on bare-metal targets where the code might be entirely valid and is quite likely to show up."
+    },
+    {
+      "id": 412378013,
+      "author": "petrochenkov",
+      "created_at": "2018-08-12T23:04:55Z",
+      "updated_at": "2018-08-12T23:04:55Z",
+      "body": "@rfcbot concern naming conventions\n\nLints in rustc follow some [naming conventions](https://github.com/rust-lang/rfcs/blob/master/text/0344-conventions-galore.md#lints).\nA number of the lints proposed for uplifting doesn't follow the conventions.\nSupposedly naming for the new lints needs to be harmonized with existing rustc lints."
+    },
+    {
+      "id": 413219735,
+      "author": "varkor",
+      "created_at": "2018-08-15T14:43:20Z",
+      "updated_at": "2018-09-04T23:03:58Z",
+      "body": "@rfcbot concern overly-aggressive stylistic lints\n\nSome of the lints discourage patterns that seem reasonable in practice.\n- `eq_op`: sensible for integer and boolean types, [but not generic types](https://github.com/rust-lang/rust/issues/53224#issuecomment-412923055).\n- `bad_bit_mask`: same concern as for `eq_op`.\n- `infinite_iter`: while it's probably not good practice, I'm not sure it's something the compiler itself should warn about.\n- `mut_from_ref`: the description claims it's \"trivially unsound\", but it seems naïvely like such a signature could be plausible for some sort of allocator.\n\n---\n\n@rfcbot concern possible false positives\n\nWith the current descriptions, some of the lints seem like they could behave incorrectly in some cases. If these are correct, the descriptions should be updated.\n- `ifs_same_cond`: this ignores function calls in the condition, but there are other ways to cause effects within a condition. Does this lint definitely not have false positives?\n- ` logic_bug`: could the comment about ignoring short-circuiting behaviour be elaborated? What expressions will it warn against that might be effectful?\n- `absurd_extreme_comparisons`: `usize` should probably be excluded?\n\n---\nSome other comments, but not blocking concerns.\n`not_unsafe_ptr_arg_deref`: seems reasonable, though it could be helpful to address the limitations in \"Known problems\".\n- `wrong_transmute`: the description doesn't go into which transmutes are actually forbidden.\n- `zero_width_space`: where exactly is this caught? Is it caught inside strings for instance? Are there other characters it'd similarly make sense to forbid (such as other zero-width whitespace characters)?\n\nAll the other suggested lints seem sensible to me."
+    },
+    {
+      "id": 415097696,
+      "author": "Centril",
+      "created_at": "2018-08-22T16:39:41Z",
+      "updated_at": "2018-08-22T16:40:39Z",
+      "body": "Since I don't have time to fix @rfcbot... I'll just have to:\n\n@rfcbot cancel\n@rfcbot merge\n\n-- To save y'all some time I'll tick the boxes that were already ticked.."
+    },
+    {
+      "id": 415097706,
+      "author": "rfcbot",
+      "created_at": "2018-08-22T16:39:44Z",
+      "updated_at": "2018-08-22T16:39:44Z",
+      "body": "@Centril proposal cancelled."
+    },
+    {
+      "id": 415097721,
+      "author": "rfcbot",
+      "created_at": "2018-08-22T16:39:45Z",
+      "updated_at": "2020-01-02T20:39:35Z",
+      "body": "Team member @Centril has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Centril\n* [x] @Zoxc\n* [x] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [x] @estebank\n* [x] @joshtriplett\n* [x] @michaelwoerister\n* [ ] @nagisa\n* [x] @nikomatsakis\n* [x] @nrc\n* [x] @oli-obk\n* [x] @petrochenkov\n* [x] @pnkfelix\n* [ ] @scottmcm\n* [ ] @varkor\n* [ ] @withoutboats\n\nConcerns:\n\n* guidelines (https://github.com/rust-lang/rust/issues/53224#issuecomment-426454093)\n* infinite_iter (https://github.com/rust-lang/rust/issues/53224#issuecomment-417830969)\n* naming conventions 2 (@petrochenkov’s concern) (https://github.com/rust-lang/rust/issues/53224#issuecomment-415100630)\n* overly-aggressive stylistic lints (https://github.com/rust-lang/rust/issues/53224#issuecomment-418545482)\n* possible false positives (https://github.com/rust-lang/rust/issues/53224#issuecomment-418545482)\n* some lints are opinionated on how the target platform ought to work 2 (https://github.com/rust-lang/rust/issues/53224#issuecomment-415100630)\n* the descriptions of lints are a little too concise for decision making 2 (https://github.com/rust-lang/rust/issues/53224#issuecomment-415100630)\n* tying compiler to stdlib implementation details 2 (https://github.com/rust-lang/rust/issues/53224#issuecomment-415100630)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 415100630,
+      "author": "nagisa",
+      "created_at": "2018-08-22T16:49:15Z",
+      "updated_at": "2018-08-22T16:49:15Z",
+      "body": "To ensure that concerns are retained:\n\n---\n\n@rfcbot concern tying compiler to stdlib implementation details 2\n\nMany of these lints are libstd specific (mostly pertaining to iterators). What mnemonic does clippy use to figure out what libstd items are what and whether the actual libstd is used at all and not e.g. `use my_funky_crate as std;`? How would the *compiler* deal with this without making half of the libstd a language item?\n\n---\n\n@rfcbot concern the descriptions of lints are a little too concise for decision making 2\n\nFor example, it is unclear from description of `eq_op` whether it does act on generic code or non-builtin-types, where all of the operators can be overridden to have arbitrary side effects.\n\n---\n\n@rfcbot concern some lints are opinionated on how the target platform ought to work 2\n\nFor example, the `mut_from_ref` lint prevents one from writing code like this, which is fairly common in my, admittedly C-centric, embedded programming experience:\n\n```rust\n// Gets a mutable reference to resource’s register bank\nunsafe fn get_resource(x: &ResourceLock) -> &mut Resource {\n    // THE_RESOURCE is linked by the linker into well known hardware operated range of memory.\n    #[link_section=\"something_wellknown\"]\n    static mut THE_RESOURCE: Resource;\n    take_resource_lock(x); // later released by the caller once they’re finished with the Resource\n    &mut THE_RESOURCE\n}\n```\n\nIf it wasn’t for @japaric and WG-embedded, this is how I’d write my embedded code if I wasn’t really interested in exploring the design avenues that exact moment.\n\n---\n\n@rfcbot concern naming conventions 2 (@petrochenkov’s concern)\nLints in rustc follow some [naming conventions](https://github.com/rust-lang/rfcs/blob/master/text/0344-conventions-galore.md#lints).\nA number of the lints proposed for uplifting doesn't follow the conventions.\nSupposedly naming for the new lints needs to be harmonized with existing rustc lints."
+    },
+    {
+      "id": 417693035,
+      "author": "petrochenkov",
+      "created_at": "2018-08-31T15:04:51Z",
+      "updated_at": "2018-08-31T15:04:51Z",
+      "body": "@rfcbot resolved naming conventions"
+    },
+    {
+      "id": 417830969,
+      "author": "joshtriplett",
+      "created_at": "2018-09-01T04:05:55Z",
+      "updated_at": "2018-09-01T04:05:55Z",
+      "body": "@rfcbot concern infinite_iter\n\nI think the `infinite_iter` lint might be excessively opinionated about desirable style. Looping over an infinite iterator doesn't seem like an inherent problem. On the other hand, an infinite iterator fed to *collect* definitely is."
+    },
+    {
+      "id": 418545482,
+      "author": "varkor",
+      "created_at": "2018-09-04T23:04:20Z",
+      "updated_at": "2018-09-04T23:04:20Z",
+      "body": "(Reposting a previous comment because rfcbot doesn't take edits into account.)\n\n@rfcbot concern overly-aggressive stylistic lints\n\nSome of the lints discourage patterns that seem reasonable in practice.\n- `eq_op`: sensible for integer and boolean types, [but not generic types](https://github.com/rust-lang/rust/issues/53224#issuecomment-412923055).\n- `bad_bit_mask`: same concern as for `eq_op`.\n- `infinite_iter`: while it's probably not good practice, I'm not sure it's something the compiler itself should warn about.\n- `mut_from_ref`: the description claims it's \"trivially unsound\", but it seems naïvely like such a signature could be plausible for some sort of allocator.\n\n---\n\n@rfcbot concern possible false positives\n\nWith the current descriptions, some of the lints seem like they could behave incorrectly in some cases. If these are correct, the descriptions should be updated.\n- `ifs_same_cond`: this ignores function calls in the condition, but there are other ways to cause effects within a condition. Does this lint definitely not have false positives?\n- ` logic_bug`: could the comment about ignoring short-circuiting behaviour be elaborated? What expressions will it warn against that might be effectful?\n- `absurd_extreme_comparisons`: `usize` should probably be excluded?\n\n---\nSome other comments, but not blocking concerns.\n`not_unsafe_ptr_arg_deref`: seems reasonable, though it could be helpful to address the limitations in \"Known problems\".\n- `wrong_transmute`: the description doesn't go into which transmutes are actually forbidden.\n- `zero_width_space`: where exactly is this caught? Is it caught inside strings for instance? Are there other characters it'd similarly make sense to forbid (such as other zero-width whitespace characters)?\n\nAll the other suggested lints seem sensible to me."
+    },
+    {
+      "id": 426454093,
+      "author": "withoutboats",
+      "created_at": "2018-10-02T22:39:17Z",
+      "updated_at": "2018-10-02T22:41:36Z",
+      "body": "@rfcbot concern guidelines\n\nI agree that trying to filter through these lints in a single thread is unworkable, but I am also not thrilled by the idea of each lint being considered individually without establishing a clear consensus regarding guidelines; that would result in inconsistent decision making.\n\nWhen I brought this up in August, @oli-obk pointed out this guidance from the clippy 1.0 RFC:\n\n> I don't think the compler will want all correctness lints here, however if the lint is about a common enough situation where it being not a bug is an exceedingly rare case (i.e. very low false positive frequency) it should probably belong in the compiler.\n\nThis is good guidance, but my interpretation of this guidance would put quite a few of these lints out of the question, especially several of those highlighted in @varkor's previous comment. I'm not certain if this was an oversight or if I am applying the \"very low false positive\" standard more stringently than other users.\n\nMy own experience with the compiler is that I essentially never have a false positive warning, and when I do I am doing something really exceptionally strange. For example, I have had to allow dead code for a field that is never accessed because I want its destructor to run when this object is dropped: this is about the only time I've ever had to permanently allow a lint. I would perceive a change to this situation as a real drawback: false positives make me feel (wrongly) less confident about my understanding of the code and whether or not it is correct.\n\nOn the other hand, I have some objections outside of just the \"low false positive\" standard. Some of these lints are also indirect, highlighting that your code is probably wrong but without highlighting the problematic code. Take `mut_from_ref` for example: based on the signature of this function, it determines that you probably have UB in the function. But it doesn't identify the point in the function where the UB was introduced. Is this actually a net benefit as a part of the ordinary user flow (as opposed to in some static analysis tool users opt into explicitly)? I'm not so certain, I think it would be better if on-by-default lints always pointed you at the *specific code* you need to change to appease them.\n\nSo I think overall the next step should be to determine what the guidelines for correctness lints in the compiler actually are. For me, the requirements I prefer are:\n\n1. The lint identifies a genuine *bug*; not *bad code* but a bug.\n2. The lint has essentially no false positives.\n3. The lint can identify exactly the code it considers to contain the bug.\n\nOnce we have consensus on the guidelines, people can go through individual lints and make a decision following those guidelines."
+    },
+    {
+      "id": 572809328,
+      "author": "Centril",
+      "created_at": "2020-01-09T23:48:46Z",
+      "updated_at": "2020-01-09T23:48:46Z",
+      "body": "@rfcbot close\n\nWe discussed this sometime ago on a language team meeting and came to the conclusion that we don't think considering all lints together is going anywhere. Rather, we would be open to people filing issues or PRs to uplift particular lints on a case-by-case basis. When doing so, please the language team (@rust-lang/lang) and possibly also the compiler team. If you cannot ping the entire team, ping some folks in it and we can forward it. In some cases, we might just accept a PR or we might start a language team FCP. When deciding on whether to file a PR or issue, consider however that we might not accept all uplifts.\n\nI'm leaving this issue open as a tracking issue."
+    },
+    {
+      "id": 572809425,
+      "author": "Centril",
+      "created_at": "2020-01-09T23:49:11Z",
+      "updated_at": "2020-01-09T23:49:11Z",
+      "body": "Oops... wrong command;\n\n@rfcbot cancel"
+    },
+    {
+      "id": 572809429,
+      "author": "rfcbot",
+      "created_at": "2020-01-09T23:49:12Z",
+      "updated_at": "2020-01-09T23:49:12Z",
+      "body": "@Centril proposal cancelled."
+    }
+  ]
+}

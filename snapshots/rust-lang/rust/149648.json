@@ -1,0 +1,40 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 149648,
+  "title": "Mark const SIMD intrinsics as indirectly stable",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "sayantn",
+  "created_at": "2025-12-04T17:08:35Z",
+  "closed_at": "2026-07-27T16:39:18Z",
+  "labels": [
+    "I-lang-radar",
+    "P-lang-drag-1",
+    "T-lang",
+    "T-libs",
+    "needs-fcp"
+  ],
+  "comments": [
+    {
+      "id": 3780137760,
+      "author": "joshtriplett",
+      "created_at": "2026-01-21T17:55:21Z",
+      "updated_at": "2026-01-21T17:55:21Z",
+      "body": "Summary: this makes it possible for functions that indirectly call these SIMD intrinsics to be called from stable const-eval code.\n\nThe lang decision when things are marked as `rustc_intrinsic_const_stable_indirect` is to review what new *language capabilities* are exposed to const evaluation. In this case, as far as I can tell, these intrinsics don't give any new language capabilities, they're just other ways of doing basic operations (e.g. math and memory) that are optimized by SIMD at runtime. So, I think this adds no new const capabilities in practice.\n\n@rfcbot merge lang"
+    },
+    {
+      "id": 3780138267,
+      "author": "rust-rfcbot",
+      "created_at": "2026-01-21T17:55:23Z",
+      "updated_at": "2026-06-07T15:06:00Z",
+      "body": "@joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [ ] @scottmcm\n* [ ] @tmandry\n* [ ] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 5094061242,
+      "author": "RalfJung",
+      "created_at": "2026-07-27T16:38:33Z",
+      "updated_at": "2026-07-27T16:38:33Z",
+      "body": "> If you could speak more to this in particular, that would be helpful. I.e., I'd like to know more about the motivation and what specifically we're unblocking by accepting this. What do we want to do that will be possible after we approve this? An example would help.\n\nGiven a lack of answer to this point (it seems @sayantn you agree that there's currently no clear motivation), I'll close this PR. Feel free to reopen if a motivation surfaces at some point in the future. :)\n\n@rfcbot fcp cancel"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 160534,
+  "title": "stabilize smart pointer map functions",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "Qelxiros",
+  "created_at": "2026-08-04T23:42:30Z",
+  "closed_at": "2026-09-01T15:38:40Z",
+  "labels": [
+    "A-box",
+    "A-rc",
+    "S-waiting-on-bors",
+    "T-libs",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 5194577935,
+      "author": "dtolnay",
+      "created_at": "2026-08-05T16:38:53Z",
+      "updated_at": "2026-08-05T16:38:53Z",
+      "body": "This stabilizes a subset of #144419 &mdash; just the `map` functions and not `try_map`.\n\n- https://doc.rust-lang.org/nightly/std/boxed/struct.Box.html#method.map\n- https://doc.rust-lang.org/nightly/std/rc/struct.UniqueRc.html#method.map\n- https://doc.rust-lang.org/nightly/std/sync/struct.UniqueArc.html#method.map\n- https://doc.rust-lang.org/nightly/std/rc/struct.Rc.html#method.map\n- https://doc.rust-lang.org/nightly/std/sync/struct.Arc.html#method.map\n\n@rfcbot fcp merge libs-api"
+    },
+    {
+      "id": 5194578324,
+      "author": "rust-rfcbot",
+      "created_at": "2026-08-05T16:38:55Z",
+      "updated_at": "2026-08-18T14:51:24Z",
+      "body": "@dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [ ] @the8472\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 5329934526,
+      "author": "rust-rfcbot",
+      "created_at": "2026-08-18T14:53:10Z",
+      "updated_at": "2026-08-18T14:53:10Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/160534#issuecomment-5194578324). :bell:"
+    },
+    {
+      "id": 5454047152,
+      "author": "rust-rfcbot",
+      "created_at": "2026-08-28T14:54:24Z",
+      "updated_at": "2026-08-28T14:54:24Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/160534#issuecomment-5194578324), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

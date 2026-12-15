@@ -1,0 +1,48 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 1598,
+  "title": "Generic associated types (associated type constructors)",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "withoutboats",
+  "created_at": "2016-04-30T05:37:46Z",
+  "closed_at": "2017-09-02T07:24:37Z",
+  "labels": [
+    "A-associated-types",
+    "A-syntax",
+    "A-traits",
+    "A-typesystem",
+    "T-lang",
+    "final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 308187067,
+      "author": "withoutboats",
+      "created_at": "2017-06-13T17:18:18Z",
+      "updated_at": "2017-06-13T18:11:02Z",
+      "body": "@rfcbot fcp merge\n\nSince this is already implemented in chalk, has many awesome use cases we'd like to finally start using, blocks some features we are considering (like impl Trait in the bodies of traits), and has been pretty thoroughly combed over at this point, I'm proposing we merge this RFC.\n\nI am in the process of making changes to the RFC text, here's a checklist:\n\n- [X] Move the restrictions on ATCs to \"alternatives;\" no restrictions on ATCs in the main body\n- [X] Add \"how we teach this section\" Most importantly this proposes transitioning our terminology from \"ATC\" to **generic associated types**\n- [x] Make type argument generic associated types part of the RFC instead of a future extension (this does not include type argument HRTBs). chalk already implements this.\n- [ ] Specify how bounds & where clauses on generic associated types are resolved."
+    },
+    {
+      "id": 308187071,
+      "author": "rfcbot",
+      "created_at": "2017-06-13T17:18:19Z",
+      "updated_at": "2017-07-20T19:30:38Z",
+      "body": "Team member @withoutboats has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @aturon\n* [x] @eddyb\n* [x] @nikomatsakis\n* [x] @nrc\n* [x] @pnkfelix\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/dikaiosune/rust-dashboard/blob/master/RFCBOT.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 316806409,
+      "author": "rfcbot",
+      "created_at": "2017-07-20T19:30:53Z",
+      "updated_at": "2017-07-20T19:30:53Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/1598#issuecomment-308187071). :bell:"
+    },
+    {
+      "id": 318926994,
+      "author": "rfcbot",
+      "created_at": "2017-07-30T20:21:38Z",
+      "updated_at": "2017-07-30T20:21:38Z",
+      "body": "The final comment period is now complete."
+    }
+  ]
+}

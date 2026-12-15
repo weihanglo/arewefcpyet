@@ -1,0 +1,64 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 1769,
+  "title": "Extend entry API to work on borrowed keys.",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "cristicbz",
+  "created_at": "2016-10-12T11:12:25Z",
+  "closed_at": "2018-02-28T14:35:26Z",
+  "labels": [
+    "T-libs-api"
+  ],
+  "comments": [
+    {
+      "id": 271046077,
+      "author": "aturon",
+      "created_at": "2017-01-07T00:27:57Z",
+      "updated_at": "2017-01-07T00:27:57Z",
+      "body": "@cristicbz I've been working through my backlog and finally had a chance to revisit this RFC. I've been pondering your last response, and think you make a quite convincing case around the re-borrowing that your proposal permits; any \"simpler\" proposal I can think of doesn't allow this usage. So I think the \"ideal\" I was hoping for just isn't reachable. (I do think the `Deref` problem can be solved with the `IntoOwned` approach, but the borrowing issue is fundamental.)\n\nIn general, you've done an amazing job sussing out all the details and tradeoffs here, and I think you've arrived at what's likely the best solution. I do think we should rename to something more specialized, like `Query`. The fact that this trait would only show up in `entry`, and not everywhere `Borrow` is currently used with maps, makes me feel somewhat better about the documentation side of things.\n\nSo I think the main questions are:\n\n- Do we feel that this use case is important enough to merit complicating the interface in the proposed way?\n- Are we willing to use specialization to avoid the back-compat hazard around deref coercions?\n\nOn balance, for me the answer is \"yes\" to both, so long as we rename to `Query`. To kick the discussion into gear, I'm therefore going to:\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 271047925,
+      "author": "rfcbot",
+      "created_at": "2017-01-07T00:44:46Z",
+      "updated_at": "2017-02-28T21:15:55Z",
+      "body": "Team member @aturon has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @BurntSushi\n* [x] @Kimundi\n* [x] @alexcrichton\n* [x] @aturon\n* [x] @brson\n* [x] @sfackler\n\nNo concerns currently listed.\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/dikaiosune/rust-dashboard/blob/master/RFCBOT.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 283175767,
+      "author": "rfcbot",
+      "created_at": "2017-02-28T22:03:23Z",
+      "updated_at": "2017-02-28T22:03:23Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/1769#issuecomment-271047925). :bell:"
+    },
+    {
+      "id": 285798669,
+      "author": "rfcbot",
+      "created_at": "2017-03-10T22:10:08Z",
+      "updated_at": "2017-03-10T22:10:08Z",
+      "body": "The final comment period is now complete."
+    },
+    {
+      "id": 285799230,
+      "author": "cristicbz",
+      "created_at": "2017-03-10T22:12:43Z",
+      "updated_at": "2017-03-10T22:12:43Z",
+      "body": "@rfcbot and yet nothing is clearer... "
+    },
+    {
+      "id": 300285754,
+      "author": "aturon",
+      "created_at": "2017-05-09T20:06:54Z",
+      "updated_at": "2017-05-09T20:06:54Z",
+      "body": "I'm going to pull this out of FCP for the time being, while we continue to explore.\n\n@rfcbot fcp cancel"
+    },
+    {
+      "id": 300285758,
+      "author": "rfcbot",
+      "created_at": "2017-05-09T20:06:54Z",
+      "updated_at": "2017-05-09T20:06:54Z",
+      "body": "@aturon proposal cancelled."
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 75204,
+  "title": "Upgrade the FreeBSD toolchain to version 11.4",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "cuviper",
+  "created_at": "2020-08-05T23:07:56Z",
+  "closed_at": "2020-08-10T08:35:51Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-release",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 670068176,
+      "author": "Mark-Simulacrum",
+      "created_at": "2020-08-06T17:25:31Z",
+      "updated_at": "2020-08-06T17:25:31Z",
+      "body": "I am proposing that we merge this change. We don't yet have a formal process or \"things to do\" when doing so, so I'm going to go with an FCP. That'll mean that the community can hopefully see this change if they're interested and weigh in, as well as any members of the release team who may have thoughts about whether we should do this.\n\nNote that this is currently blocking our upgrade of LLVM to LLVM 11. I believe that the LLVM 11 files could be patched to work with older FreeBSD, but in the long term that will not be true.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 670068192,
+      "author": "rfcbot",
+      "created_at": "2020-08-06T17:25:32Z",
+      "updated_at": "2020-08-08T07:22:25Z",
+      "body": "Team member @Mark-Simulacrum has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @BatmanAoD\n* [x] @Dylan-DPC\n* [x] @Mark-Simulacrum\n* [x] @XAMPPRocky\n* [x] @cuviper\n* [x] @jonas-schievink\n* [x] @pietroalbini\n* [ ] @sgrif\n* [ ] @tmandry\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 670837962,
+      "author": "rfcbot",
+      "created_at": "2020-08-08T07:22:45Z",
+      "updated_at": "2020-08-08T07:22:45Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/75204#issuecomment-670068192). :bell:"
+    }
+  ]
+}

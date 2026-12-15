@@ -1,0 +1,39 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 48450,
+  "title": "Stabilize [T]::rotate_{left,right}",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "frewsxcv",
+  "created_at": "2018-02-23T00:54:39Z",
+  "closed_at": "2018-02-28T14:22:50Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "final-comment-period",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 368257253,
+      "author": "alexcrichton",
+      "created_at": "2018-02-24T20:23:16Z",
+      "updated_at": "2018-02-24T20:23:16Z",
+      "body": "Despite having only been added very recently (the `rotate_{left,right}` methods) we've had a method `rotate` for quite some time now. I think that the left/right-taking name seems much better and would be comfortable stabilizing this even though these *specific* apis only landed recently. Curious what others think tough!\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 368257255,
+      "author": "rfcbot",
+      "created_at": "2018-02-24T20:23:17Z",
+      "updated_at": "2018-02-26T06:12:45Z",
+      "body": "Team member @alexcrichton has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @alexcrichton\n* [x] @dtolnay\n* [x] @sfackler\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 368404871,
+      "author": "rfcbot",
+      "created_at": "2018-02-26T06:40:21Z",
+      "updated_at": "2018-02-26T06:40:21Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/48450#issuecomment-368257255). :bell:"
+    }
+  ]
+}

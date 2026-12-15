@@ -1,0 +1,55 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 96097,
+  "title": "Tracking Issue for MaybeUninit methods for arrays",
+  "kind": "issue",
+  "state": "open",
+  "author": "clarfonthey",
+  "created_at": "2022-04-16T00:44:44Z",
+  "closed_at": null,
+  "labels": [
+    "A-array",
+    "A-raw-pointers",
+    "C-tracking-issue",
+    "S-tracking-design-concerns",
+    "S-tracking-needs-summary",
+    "T-libs"
+  ],
+  "comments": [
+    {
+      "id": 2150973405,
+      "author": "dtolnay",
+      "created_at": "2024-06-05T21:14:10Z",
+      "updated_at": "2024-06-05T21:14:10Z",
+      "body": "@rust-lang/libs-api:\n@rfcbot fcp close\n\n(Only in regard to [`MaybeUninit::uninit_array`](https://doc.rust-lang.org/1.78.0/std/mem/union.MaybeUninit.html#method.uninit_array), not the other unstable APIs still tracked by this issue.)\n\nI propose that we accept https://github.com/rust-lang/rust/pull/125082 to remove `MaybeUninit::uninit_array()` in favor of having callers use `[MaybeUninit::uninit(); N]` and `[const { MaybeUninit::uninit() }; N]`. (The const block is required for `T: !Copy`.)\n\nWhen `uninit_array` was originally introduced, it was useful because it was a safe wrapper around an unsafe implementation: `unsafe { MaybeUninit::<[MaybeUninit<T>; N]>::uninit().assume_init() }`. The best equivalent safe way to express what this does used to be significantly more verbose:\n\n```rust\nfn workaround<T, const N: usize>() -> [MaybeUninit<T>; N] {\n    trait Workaround: Sized {\n        const UNINIT: MaybeUninit<Self>;\n    }\n    impl<T> Workaround for T {\n        const UNINIT: MaybeUninit<Self> = MaybeUninit::uninit();\n    }\n    [<T as Workaround>::UNINIT; N]\n}\n```\n\nThese days, with `const {…}` expressions stabilizing in Rust 1.79 (https://github.com/rust-lang/rust/pull/104087), the justification for a dedicated `uninit_array` is weaker and limited to convenience and discoverability.\n\nMy opinion aligns with @kpreid's characterization in the PR description:\n\n> The only remaining question is whether it is an important enough *convenience* to keep it around.\n>\n> I believe it is net good to remove this function, on the principle that it is better to compose two orthogonal features (`MaybeUninit` and array construction) than to have a specific function for the specific combination, now that that is possible.\n\nThe counter perspective is the one in https://github.com/rust-lang/rust/pull/125082#issuecomment-2108313867.\n\n> I still prefer `MaybeUninit::uninit_array()` to `[const { MaybeUninit::uninit() }; N]`, it's shorter and more readable IMHO.\n\nI do not dispute that it is 25% fewer characters.\n\nFor the common case of copyable contents like an uninit u8 buffer, `[MaybeUninit::uninit(); N]` is even shorter than that.\n\nRegarding readability, the comparison assumes one has read and retained this part of https://doc.rust-lang.org/std/mem/union.MaybeUninit.html, which is not free. Superseding a part of the extensive, ad-hoc API of `MaybeUninit` with better composable semantics is probably good for readability.\n\nFor discoverability, I'd expect `[MaybeUninit::uninit(); N]` is more discoverable than `MaybeUninit::uninit_array()`. From there, a compiler diagnostic can hint to add `const` if dealing with a non-Copy element type."
+    },
+    {
+      "id": 2151019414,
+      "author": "dtolnay",
+      "created_at": "2024-06-05T21:50:44Z",
+      "updated_at": "2024-06-05T21:50:44Z",
+      "body": "@rfcbot fcp close"
+    },
+    {
+      "id": 2151168431,
+      "author": "rfcbot",
+      "created_at": "2024-06-06T00:31:12Z",
+      "updated_at": "2024-06-11T17:11:43Z",
+      "body": "Team member @dtolnay has proposed to close this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [ ] @m-ou-se\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2161249705,
+      "author": "rfcbot",
+      "created_at": "2024-06-11T17:13:15Z",
+      "updated_at": "2024-06-11T17:13:15Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/96097#issuecomment--2143798865). :bell:"
+    },
+    {
+      "id": 2183134286,
+      "author": "rfcbot",
+      "created_at": "2024-06-21T17:13:18Z",
+      "updated_at": "2024-06-21T17:13:18Z",
+      "body": "The final comment period, with a disposition to **close**, as per the [review above](https://github.com/rust-lang/rust/issues/96097#issuecomment--2143798865), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

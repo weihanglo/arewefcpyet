@@ -1,0 +1,54 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 53851,
+  "title": "Limit the promotion of const fns to the libstd and the `rustc_promotable` attribute",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "oli-obk",
+  "created_at": "2018-08-31T11:54:03Z",
+  "closed_at": "2018-10-04T09:17:58Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-compiler",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 418762726,
+      "author": "oli-obk",
+      "created_at": "2018-09-05T14:58:24Z",
+      "updated_at": "2018-09-05T14:58:24Z",
+      "body": "@rfcbot merge\n\nI tagged this with T-libs because it changes how the libstd exposes const fns (and even includes one breaking change) and T-compiler because the implementation of the promotion rules and `const fn` detection change significantly and lay out a much more restrictive scheme than what we had before.\n\nLet's start off with the breaking change:\n\n`NonZero*::new_unchecked`, being the only `pub const unsafe fn` stable function in the libstd, is now not promotable anymore. This means `let x: &'static NonZeroU8 = unsafe { &NonZeroU8::new_unchecked(42) };` will now fail to compile, even though that compiles on stable Rust right now.\n\nA crater run has shown that the only const fns on linux crates io used for promotion are `{integer}::max_value` and `{integer}::min_value`. There might be others lurking in windows code or behind cargo features.\n\nNow to the changes in implementation:\n\nAll stable `pub const fn` have been marked with the `rustc_promotable` attribute which is now the sole key for deciding whether a const fn call is promotable. Before we used to allow all stable const fns. If we stabilize further const fns, we don't have to worry about also stabilizing the functions' promotability.\n\nOne can still work around all this by introducing an explicit constant and just promoting that. The explicit constant can call all stable const fns and can thus also call nonpromotable const fns. This is not a problem as the user has explicitly requested a constant and we can error at our heart's desire if they do something like divide by zero or overflow an integer."
+    },
+    {
+      "id": 418762759,
+      "author": "rfcbot",
+      "created_at": "2018-09-05T14:58:29Z",
+      "updated_at": "2018-09-08T19:48:03Z",
+      "body": "Team member @oli-obk has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [ ] @Kimundi\n* [x] @SimonSapin\n* [x] @Zoxc\n* [x] @alexcrichton\n* [x] @cramertj\n* [x] @dtolnay\n* [x] @eddyb\n* [x] @estebank\n* [x] @michaelwoerister\n* [x] @nagisa\n* [x] @nikomatsakis\n* [x] @oli-obk\n* [x] @petrochenkov\n* [x] @pnkfelix\n* [x] @sfackler\n* [x] @varkor\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 419130247,
+      "author": "pnkfelix",
+      "created_at": "2018-09-06T15:08:55Z",
+      "updated_at": "2018-09-06T15:08:55Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 419668987,
+      "author": "rfcbot",
+      "created_at": "2018-09-08T19:57:11Z",
+      "updated_at": "2018-09-08T19:57:11Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/53851#issuecomment-418762759). :bell:"
+    },
+    {
+      "id": 422530782,
+      "author": "rfcbot",
+      "created_at": "2018-09-18T20:00:01Z",
+      "updated_at": "2018-09-18T20:00:01Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/53851#issuecomment-418762759), is now **complete**."
+    }
+  ]
+}

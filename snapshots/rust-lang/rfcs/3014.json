@@ -1,0 +1,55 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 3014,
+  "title": "Adds `must_not_suspend_lint` RFC",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "bIgBV",
+  "created_at": "2020-11-09T17:23:06Z",
+  "closed_at": "2021-03-22T14:59:11Z",
+  "labels": [
+    "A-async-await",
+    "A-lint",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 736765362,
+      "author": "nikomatsakis",
+      "created_at": "2020-12-01T19:23:12Z",
+      "updated_at": "2020-12-01T19:23:29Z",
+      "body": "We discussed this in the @rust-lang/lang meeting today and came to the conclusion that we would like to move this forward to the implementation stage, modulo whatever bikeshedding makes sense for the name. \n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 736765373,
+      "author": "rfcbot",
+      "created_at": "2020-12-01T19:23:13Z",
+      "updated_at": "2021-02-11T20:07:08Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @cramertj\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @pnkfelix\n* [x] @scottmcm\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 748429605,
+      "author": "joshtriplett",
+      "created_at": "2020-12-19T06:44:09Z",
+      "updated_at": "2020-12-19T06:44:09Z",
+      "body": "@bIgBV That's the open question: are there concrete cases people want to use `#[must_not_await]` for where the value being awaited is not just a value returned by a function? (For instance, \"guard\" types seem likely to be returned by functions rather than constructed directly.)\n\nThat said, the more I think about it, the more this fundamentally *does* seem like a property of a type; at the await point, the compiler is holding a value across that await point, and it's more natural to associate the need for a lint with the type of that value than origin-tracking of where that value came from.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 777746485,
+      "author": "rfcbot",
+      "created_at": "2021-02-11T19:48:29Z",
+      "updated_at": "2021-02-11T19:48:29Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3014#issuecomment-736765373). :bell:"
+    },
+    {
+      "id": 782914623,
+      "author": "rfcbot",
+      "created_at": "2021-02-21T19:48:29Z",
+      "updated_at": "2021-02-21T19:48:29Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3014#issuecomment-736765373), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

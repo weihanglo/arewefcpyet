@@ -1,0 +1,102 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 3529,
+  "title": "Add named path bases to cargo (v2)",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "dpaoliello",
+  "created_at": "2023-11-14T00:43:04Z",
+  "closed_at": "2024-08-05T19:22:13Z",
+  "labels": [
+    "T-cargo",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 2176336441,
+      "author": "joshtriplett",
+      "created_at": "2024-06-18T15:05:51Z",
+      "updated_at": "2024-06-18T15:05:51Z",
+      "body": "We discussed this in today's @rust-lang/cargo meeting. We were generally in favor, but wanted to see a few changes made.\n\n@rfcbot merge\n\nFirst, this should be `base-paths`, rather than `base_path`, for consistency with other [manifest fields](https://doc.rust-lang.org/cargo/reference/manifest.html) which use plurals and dashes.\n\n@rfcbot concern rename-to-base-paths\n\nSecond, it should be possible to define this in `Cargo.toml`, not only in `config.toml`. `config.toml` or environment variables can always override, but `Cargo.toml` should be able to define the default values.\n\n@rfcbot concern define-in-manifest-override-in-config\n\nThird, we should restrict the possible names for bases, to reserve space for extension in the future. We felt that base names should be restricted to the same naming as package names: \"The name must use only [alphanumeric](https://doc.rust-lang.org/std/primitive.char.html#method.is_alphanumeric) characters or - or _, and cannot be empty.\"\n\n@rfcbot concern base-names-alphanumeric-with-dash-or-underscore\n\nFinally, this should define a mechanism for Cargo to provide built-in base paths. User-defined base paths should shadow built-in base paths, so that we can add more in the future without creating conflicts. And we should provide a built-in `workspace` base path that refers to your workspace root.\n\n@rfcbot concern allow-built-in-base-paths-with-shadowing\n@rfcbot concern define-built-in-workspace-base-path"
+    },
+    {
+      "id": 2176336500,
+      "author": "rfcbot",
+      "created_at": "2024-06-18T15:05:53Z",
+      "updated_at": "2024-07-25T18:02:50Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Eh2406\n* [x] @Muscraft\n* [x] @arlosi\n* [x] @ehuss\n* [x] @epage\n* [x] @joshtriplett\n* [x] @weihanglo\n\nConcerns:\n\n* ~~allow-built-in-base-paths-with-shadowing~~ resolved by https://github.com/rust-lang/rfcs/pull/3529#issuecomment--2113028022\n* ~~base-names-alphanumeric-with-dash-or-underscore~~ resolved by https://github.com/rust-lang/rfcs/pull/3529#issuecomment--2113026453\n* ~~comments~~ resolved by https://github.com/rust-lang/rfcs/pull/3529#issuecomment--2043870010\n* ~~define-built-in-workspace-base-path~~ resolved by https://github.com/rust-lang/rfcs/pull/3529#issuecomment--2113028022\n* ~~define-in-manifest-override-in-config~~ resolved by https://github.com/rust-lang/rfcs/pull/3529#issuecomment--2113025796\n* ~~need-for-manifest~~ resolved by https://github.com/rust-lang/rfcs/pull/3529#issuecomment--2077011352\n* ~~rename-to-base-paths~~ resolved by https://github.com/rust-lang/rfcs/pull/3529#issuecomment--2113029535\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2181937761,
+      "author": "joshtriplett",
+      "created_at": "2024-06-21T03:31:45Z",
+      "updated_at": "2024-06-21T03:31:45Z",
+      "body": "@rfcbot resolved rename-to-base-paths"
+    },
+    {
+      "id": 2181939274,
+      "author": "joshtriplett",
+      "created_at": "2024-06-21T03:34:03Z",
+      "updated_at": "2024-06-21T03:34:03Z",
+      "body": "@rfcbot resolved allow-built-in-base-paths-with-shadowing\n@rfcbot resolved define-built-in-workspace-base-path"
+    },
+    {
+      "id": 2181940843,
+      "author": "joshtriplett",
+      "created_at": "2024-06-21T03:36:23Z",
+      "updated_at": "2024-06-21T03:36:23Z",
+      "body": "@rfcbot resolved base-names-alphanumeric-with-dash-or-underscore"
+    },
+    {
+      "id": 2181941500,
+      "author": "joshtriplett",
+      "created_at": "2024-06-21T03:37:28Z",
+      "updated_at": "2024-06-21T03:37:28Z",
+      "body": "@rfcbot resolved define-in-manifest-override-in-config"
+    },
+    {
+      "id": 2183299109,
+      "author": "epage",
+      "created_at": "2024-06-21T19:01:19Z",
+      "updated_at": "2024-06-21T19:01:19Z",
+      "body": "@rfcbot concern need-for-manifest\n\nUnfortunately, I wasn't able to be in the team meeting and I'm confused on the manifest use case.  Whether we keep it or not, the reason should be passed along so it can be included in the RFC.\n\nGoing over the notes, unfortunately not much was captured.  I see that some felt it \"weird\".  I'm assuming this is partly from project state being dependent on environment state.\n\nSo one way we go about this, paths must be specified in the manifest and can be overridden in the config (the interpretation of what I saw in the meeting notes but not captured in the RFC).  This negates the primary use case of the RFC as this is trying to help when a package can't know about everything else.\n\nIf we say that we support reading from manifest and config and mix as needed, with config having precedence, then that supports the use case but doesn't resolve what I'm assuming was the \"weird\" factor.  This also means that manifest *or* config is the minimal feature to implement and we don't necessarily need both out the gate.\n\nI also find it weird for us to be supporting (and maybe encouraging) absolute paths for this in manifest (granted, technical any path dependency can be but this features mostly seems centered on it).\n\nIn addition, its not clear to me what users problem we'd be solving by having this in the manifest.  I see the benefit for `base = \"workspace\"` (and we could re-invent the existing path dependencies as defaulting to `base = \"package\"`) but its not clear to me what a repo would look like that is large enough to need \"base\"s while still being one workspace.\n\nbtw last informal chat I remember on this, a way to reframe some of the weirdness about this is to treat this like other sources that are dependent on the config.  I wish I remembered other details of that conversation because the participants at that time felt a lot more hesitance on this than I feel like is being shown now and I worry we lost some useful context for concerns."
+    },
+    {
+      "id": 2217955545,
+      "author": "epage",
+      "created_at": "2024-07-09T14:59:45Z",
+      "updated_at": "2024-07-09T14:59:45Z",
+      "body": "@rfcbot concern comments"
+    },
+    {
+      "id": 2217955944,
+      "author": "epage",
+      "created_at": "2024-07-09T14:59:54Z",
+      "updated_at": "2024-07-09T14:59:54Z",
+      "body": "@rfcbot resolved need-for-manifest"
+    },
+    {
+      "id": 2251097286,
+      "author": "epage",
+      "created_at": "2024-07-25T18:01:43Z",
+      "updated_at": "2024-07-25T18:01:43Z",
+      "body": "@rfcbot resolved comments"
+    },
+    {
+      "id": 2251099420,
+      "author": "rfcbot",
+      "created_at": "2024-07-25T18:02:52Z",
+      "updated_at": "2024-07-25T18:02:52Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3529#issuecomment--2118630796). :bell:"
+    },
+    {
+      "id": 2267624269,
+      "author": "rfcbot",
+      "created_at": "2024-08-04T18:08:35Z",
+      "updated_at": "2024-08-04T18:08:35Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3529#issuecomment--2118630796), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

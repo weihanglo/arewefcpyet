@@ -1,0 +1,47 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 2351,
+  "title": "RFC: Add `is_sorted` to the standard library",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "LukasKalbertodt",
+  "created_at": "2018-02-25T11:50:04Z",
+  "closed_at": "2018-08-19T08:45:34Z",
+  "labels": [
+    "A-iterators",
+    "A-traits-libstd",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 411513925,
+      "author": "SimonSapin",
+      "created_at": "2018-08-08T18:53:44Z",
+      "updated_at": "2018-08-08T18:53:44Z",
+      "body": "The libs team discussed this today and we’d like to **accept** the RFC as-is: three methods for each of slices and iterators, with `PartialOrd`, and `.pairwise().all(|(a, b)| a <= b)` semantics. (With the understanding that these choices can still be revised before stabilization.)\n\n@rfcbot fcp merge\n\nThis algorithm is *just* tricky enough to implement that having it in the standard library seems helpful enough to be worth the added API surface.\n\nSome comments have said that adding `pairwise` / `tuple_windows` / `array_windows` would also be useful, but that should be proposed separately."
+    },
+    {
+      "id": 411513928,
+      "author": "rfcbot",
+      "created_at": "2018-08-08T18:53:45Z",
+      "updated_at": "2018-08-09T15:58:11Z",
+      "body": "Team member @SimonSapin has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @Kimundi\n* [x] @SimonSapin\n* [x] @alexcrichton\n* [x] @dtolnay\n* [ ] @sfackler\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 411604051,
+      "author": "rfcbot",
+      "created_at": "2018-08-09T01:05:46Z",
+      "updated_at": "2018-08-09T01:05:46Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2351#issuecomment-411513928). :bell:"
+    },
+    {
+      "id": 414095875,
+      "author": "rfcbot",
+      "created_at": "2018-08-19T01:05:49Z",
+      "updated_at": "2018-08-19T01:05:49Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2351#issuecomment-411513928), is now **complete**."
+    }
+  ]
+}

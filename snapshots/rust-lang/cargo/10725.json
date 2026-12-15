@@ -1,0 +1,51 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 10725,
+  "title": "Make -Z http-registry use index.crates.io when accessing crates-io",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "arlosi",
+  "created_at": "2022-06-03T02:56:27Z",
+  "closed_at": "2022-06-07T22:36:28Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-cargo"
+  ],
+  "comments": [
+    {
+      "id": 1147884702,
+      "author": "Eh2406",
+      "created_at": "2022-06-06T20:23:55Z",
+      "updated_at": "2022-06-06T20:23:55Z",
+      "body": "This is an insta stable change to how `cargo publish` works with a source-replacement. Currently it errors, now it publishes to the replaced registry. I think we should merge, but want to check with the team.\n@rfcbot fcp merge"
+    },
+    {
+      "id": 1148035909,
+      "author": "Eh2406",
+      "created_at": "2022-06-06T23:33:35Z",
+      "updated_at": "2022-06-06T23:33:35Z",
+      "body": "Trying again:\n@rfcbot fcp merge"
+    },
+    {
+      "id": 1148035921,
+      "author": "rfcbot",
+      "created_at": "2022-06-06T23:33:36Z",
+      "updated_at": "2022-06-06T23:33:38Z",
+      "body": "Team member @Eh2406 has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Eh2406\n* [ ] @ehuss\n* [ ] @epage\n* [ ] @joshtriplett\n* [ ] @weihanglo\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1148858010,
+      "author": "Eh2406",
+      "created_at": "2022-06-07T15:54:43Z",
+      "updated_at": "2022-06-07T15:54:43Z",
+      "body": "@rfcbot fcp cancel\n\nWhatever mechanism we put in place for errors should have hardcoded exceptions for this one \"source replacement\". Publishing to crates.io should not involve downloading the git index."
+    },
+    {
+      "id": 1148858033,
+      "author": "rfcbot",
+      "created_at": "2022-06-07T15:54:45Z",
+      "updated_at": "2022-06-07T15:54:45Z",
+      "body": "@Eh2406 proposal cancelled."
+    }
+  ]
+}

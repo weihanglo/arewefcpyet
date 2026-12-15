@@ -1,0 +1,110 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 3817,
+  "title": "RFC: Promote aarch64-pc-windows-msvc to Tier 1",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "dpaoliello",
+  "created_at": "2025-05-22T19:55:27Z",
+  "closed_at": "2025-08-20T16:52:27Z",
+  "labels": [
+    "T-compiler",
+    "T-release",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 2971696509,
+      "author": "Noratrieb",
+      "created_at": "2025-06-13T21:12:22Z",
+      "updated_at": "2025-06-13T21:12:22Z",
+      "body": "I've read through everything and it seems reasonable to me. While I would say that the current usage of Arm64 Windows falls a bit below our standards for Tier 1, I think the _trend_ is just as important as the current numbers, and there it's very clearly upwards.\nFor Arm64 MacOS it took us way too long to make it Tier 1 (because of GitHub lacking runners), so I'm glad that here we can be more proactive.\nMy only concern here is the mentioned drawback, that the runners, being new, could prove themselves being unstable.\nTherefore, my approval here is predicated on having **reliable** CI for this target, and I think that if this proves to not be the case, it should be *temporarily demoted* until problems are resolved.\n\nLabels are adjusted to T-compiler and T-release as defined by the target tier policy.\n@rfcbot merge\nOne other thing that's missing is infra approval for the new CI job, but we can do this during the FCP."
+    },
+    {
+      "id": 2971696553,
+      "author": "rfcbot",
+      "created_at": "2025-06-13T21:12:25Z",
+      "updated_at": "2025-08-07T23:03:37Z",
+      "body": "Team member @Noratrieb has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @BoxyUwU\n* [x] @Dylan-DPC\n* [x] @Mark-Simulacrum\n* [x] @Noratrieb\n* [x] @SparrowLii\n* [x] @cjgillot\n* [x] @compiler-errors\n* [x] @cuviper\n* [x] @davidtwco\n* [x] @estebank\n* [x] @jieyouxu\n* [x] @matthewjasper\n* [x] @nagisa\n* [x] @oli-obk\n* [x] @petrochenkov\n* [x] @pietroalbini\n* [x] @spastorino\n* [x] @wesleywiser\n\nConcerns:\n\n* ~~aarch64-windows-runners-are-in-public-preview~~ resolved by https://github.com/rust-lang/rfcs/pull/3817#issuecomment-3166086945\n* ~~ci-reliability-testing~~ resolved by https://github.com/rust-lang/rfcs/pull/3817#issuecomment-3165597103\n* ~~infra-approval~~ resolved by https://github.com/rust-lang/rfcs/pull/3817#issuecomment-2976964263\n* ~~resolve ci-reliability-testing~~ resolved by https://github.com/rust-lang/rfcs/pull/3817#issuecomment-3165599695\n* ~~resolve infra-approval~~ resolved by https://github.com/rust-lang/rfcs/pull/3817#issuecomment-2976964263\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2971698870,
+      "author": "Noratrieb",
+      "created_at": "2025-06-13T21:13:33Z",
+      "updated_at": "2025-06-13T21:13:33Z",
+      "body": "@rfcbot concern infra-approval\n\n@rust-lang/infra are you okay with adding a new CI job for Arm64 Windows Tests as added in https://github.com/rust-lang/rust/pull/140136?"
+    },
+    {
+      "id": 2976960585,
+      "author": "Noratrieb",
+      "created_at": "2025-06-16T14:49:13Z",
+      "updated_at": "2025-06-16T14:49:13Z",
+      "body": "@rfcbot concern resolve infra-approval\n@rfcbot concern ci-reliability-testing\n\nOK, in that case you should go ahead and continue with your PR to add the CI. If it works reliably for a few months, we can merge the RFC, officially announcing the promotion and documenting it in the rustc book."
+    },
+    {
+      "id": 2976964263,
+      "author": "Noratrieb",
+      "created_at": "2025-06-16T14:50:05Z",
+      "updated_at": "2025-06-16T14:50:32Z",
+      "body": "@rfcbot resolve infra-approval\n@rfcbot resolve resolve infra-approval\n\noops"
+    },
+    {
+      "id": 3150975615,
+      "author": "jieyouxu",
+      "created_at": "2025-08-04T14:29:03Z",
+      "updated_at": "2025-08-04T14:29:03Z",
+      "body": "@rfcbot concern aarch64-windows-runners-are-in-public-preview\n\nSee https://github.com/rust-lang/rfcs/pull/3817#issuecomment-3150961659"
+    },
+    {
+      "id": 3165568195,
+      "author": "emilyalbini",
+      "created_at": "2025-08-07T20:09:51Z",
+      "updated_at": "2025-08-07T20:09:51Z",
+      "body": "@rfcbot resolve aarch64-windows-runners-are-in-public-preview\n\nRunners are now out of public preview: https://github.blog/changelog/2025-08-07-arm64-hosted-runners-for-public-repositories-are-now-generally-available/"
+    },
+    {
+      "id": 3165597103,
+      "author": "Noratrieb",
+      "created_at": "2025-08-07T20:22:45Z",
+      "updated_at": "2025-08-07T20:22:45Z",
+      "body": "@rfcbot resolve ci-reliability-testing\nlooks like the reliability of it has been good enough, so let's go ahead"
+    },
+    {
+      "id": 3165597768,
+      "author": "Noratrieb",
+      "created_at": "2025-08-07T20:23:03Z",
+      "updated_at": "2025-08-07T20:24:50Z",
+      "body": "@rfcbot concern resolve ci-reliability-testing\n"
+    },
+    {
+      "id": 3165599695,
+      "author": "Noratrieb",
+      "created_at": "2025-08-07T20:23:55Z",
+      "updated_at": "2025-08-07T20:24:55Z",
+      "body": "@rfcbot resolve resolve ci-reliability-testing\nrfcbot :sob: "
+    },
+    {
+      "id": 3166086945,
+      "author": "jieyouxu",
+      "created_at": "2025-08-07T23:03:31Z",
+      "updated_at": "2025-08-07T23:03:31Z",
+      "body": "@rfcbot resolve aarch64-windows-runners-are-in-public-preview"
+    },
+    {
+      "id": 3166088214,
+      "author": "rfcbot",
+      "created_at": "2025-08-07T23:03:39Z",
+      "updated_at": "2025-08-07T23:03:39Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3817#issuecomment-2971696553). :bell:"
+    },
+    {
+      "id": 3194709997,
+      "author": "rfcbot",
+      "created_at": "2025-08-17T23:03:41Z",
+      "updated_at": "2025-08-17T23:03:41Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3817#issuecomment-2971696553), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

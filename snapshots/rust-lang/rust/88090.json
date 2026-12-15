@@ -1,0 +1,74 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 88090,
+  "title": "Perform type inference in range pattern",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "nbdd0121",
+  "created_at": "2021-08-16T20:24:22Z",
+  "closed_at": "2021-10-05T06:54:20Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 924232680,
+      "author": "nikomatsakis",
+      "created_at": "2021-09-21T18:06:58Z",
+      "updated_at": "2021-09-21T18:06:58Z",
+      "body": "@rfcbot fcp merge\n\nWe discussed this in the @rust-lang/lang meeting [today](https://github.com/rust-lang/lang-team/blob/master/minutes/2021-09-21.md#perform-type-inference-in-range-pattern-rust88090). General consensus was that this change was quite reasonable; in order to change the assumption that L/R hand sides of `..` are the same type, we'd have to alter the `Range` type to have multiple type parameters, which would be a very large change (and of course the assumption is already baked in, just enforced later).\n\n\n"
+    },
+    {
+      "id": 924232687,
+      "author": "rfcbot",
+      "created_at": "2021-09-21T18:06:59Z",
+      "updated_at": "2021-09-21T23:32:48Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Aaron1011\n* [x] @cramertj\n* [ ] @davidtwco\n* [ ] @eddyb\n* [x] @estebank\n* [ ] @joshtriplett\n* [ ] @lcnr\n* [ ] @matthewjasper\n* [ ] @michaelwoerister\n* [ ] @nagisa\n* [x] @nikomatsakis\n* [x] @oli-obk\n* [ ] @petrochenkov\n* [ ] @pnkfelix\n* [ ] @scottmcm\n* [ ] @wesleywiser\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 924232924,
+      "author": "nikomatsakis",
+      "created_at": "2021-09-21T18:07:17Z",
+      "updated_at": "2021-09-21T18:07:17Z",
+      "body": "@rfcbot fcp cancel"
+    },
+    {
+      "id": 924232931,
+      "author": "rfcbot",
+      "created_at": "2021-09-21T18:07:18Z",
+      "updated_at": "2021-09-21T18:07:18Z",
+      "body": "@nikomatsakis proposal cancelled."
+    },
+    {
+      "id": 924233687,
+      "author": "nikomatsakis",
+      "created_at": "2021-09-21T18:08:14Z",
+      "updated_at": "2021-09-21T18:08:14Z",
+      "body": "@rfcbot fcp merge\n\nWe discussed this in the @rust-lang/lang meeting [today](https://github.com/rust-lang/lang-team/blob/master/minutes/2021-09-21.md#perform-type-inference-in-range-pattern-rust88090). General consensus was that this change was quite reasonable; in order to change the assumption that L/R hand sides of `..` are the same type, we'd have to alter the `Range` type to have multiple type parameters, which would be a very large change (and of course the assumption is already baked in, just enforced later).\n\n\n"
+    },
+    {
+      "id": 924233702,
+      "author": "rfcbot",
+      "created_at": "2021-09-21T18:08:15Z",
+      "updated_at": "2021-09-21T23:32:52Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @cramertj\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @pnkfelix\n* [x] @scottmcm\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 924402530,
+      "author": "rfcbot",
+      "created_at": "2021-09-21T21:34:24Z",
+      "updated_at": "2021-09-21T21:34:24Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/88090#issuecomment-924233702). :bell:"
+    },
+    {
+      "id": 932853088,
+      "author": "rfcbot",
+      "created_at": "2021-10-03T02:56:48Z",
+      "updated_at": "2021-10-03T02:56:48Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/88090#issuecomment-924233702), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

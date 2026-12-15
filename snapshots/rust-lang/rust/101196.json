@@ -1,0 +1,68 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 101196,
+  "title": "Tracking Issue for `Ready::into_inner()`",
+  "kind": "issue",
+  "state": "closed",
+  "author": "daxpedda",
+  "created_at": "2022-08-30T11:39:06Z",
+  "closed_at": "2024-08-17T01:45:18Z",
+  "labels": [
+    "C-tracking-issue",
+    "T-libs-api",
+    "WG-async",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1756471699,
+      "author": "dtolnay",
+      "created_at": "2023-10-10T23:45:23Z",
+      "updated_at": "2023-10-10T23:45:23Z",
+      "body": "@rust-lang/libs-api:\n@rfcbot fcp merge\n\nSimple function for unpackaging a `core::future::Ready<T>` future **that has not already been polled** into a `T`.\n\nThe contentious part is that this can panic (_\"Called \\`into_inner()\\` on \\`Ready\\` after completion\"_) which is unusual for a function named `.into_inner()`. This design is based on the identical API in the `futures` crate: https://docs.rs/futures/0.3.28/futures/future/struct.Ready.html#method.into_inner. It does not return `Option<T>`.\n\nI feel this was addressed convincingly enough by https://github.com/rust-lang/rust/pull/101189#issuecomment-1232663180: _\"in the `async` world I have encountered the attitude that doing anything with a `Future` that was already polled to completion by returning `Poll::Ready` will panic\"_. The next comment by a different user reinforces that `-> T` is frequently used while they have never seen a case that called for `-> Option<T>`.\n\n`ready.into_inner()` is expressible in a more roundabout way (but still zero-cost, probably) by polling once with a noop waker. (`Waker::noop()` tracking issue: https://github.com/rust-lang/rust/issues/98286. But you can write your own noop waker today on stable with some unsafe code.)\n\n```rust\nuse core::future::{self, Future as _};\nuse core::pin::Pin;\nuse core::task::{Context, Poll, Waker};\n\nlet mut ready = future::ready(...);\nlet value = match Pin::new(&mut ready).poll(&mut Context::from_waker(&Waker::noop())) {\n    Poll::Ready(ready) => ready,\n    Poll::Pending => unreachable!(),\n};\n```\n\nBe aware that a zero-cost conversion to `Option<T>` remains **not expressible**. If unwinding is enabled, one may use `panic::catch_unwind(|| ready.into_inner()).ok()`. Otherwise, someone with that use case will need to propose it under a different name &mdash; `.take()` was discussed for this in the implementation PR."
+    },
+    {
+      "id": 1756471722,
+      "author": "rfcbot",
+      "created_at": "2023-10-10T23:45:24Z",
+      "updated_at": "2024-08-06T18:47:17Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [x] @m-ou-se\n\nConcerns:\n\n* ~~async wg review~~ resolved by https://github.com/rust-lang/rust/issues/101196#issuecomment--2023039013\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1798881108,
+      "author": "rfcbot",
+      "created_at": "2023-11-07T15:32:11Z",
+      "updated_at": "2023-11-07T15:32:11Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/101196#issuecomment-1756471722). :bell:"
+    },
+    {
+      "id": 1799199427,
+      "author": "BurntSushi",
+      "created_at": "2023-11-07T16:55:36Z",
+      "updated_at": "2023-11-07T16:55:36Z",
+      "body": "@rfcbot concern async wg review"
+    },
+    {
+      "id": 2271928283,
+      "author": "BurntSushi",
+      "created_at": "2024-08-06T18:47:09Z",
+      "updated_at": "2024-08-06T18:47:09Z",
+      "body": "@rfcbot resolve async wg review"
+    },
+    {
+      "id": 2271928557,
+      "author": "rfcbot",
+      "created_at": "2024-08-06T18:47:19Z",
+      "updated_at": "2024-08-06T18:47:19Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/101196#issuecomment-1756471722). :bell:"
+    },
+    {
+      "id": 2293994470,
+      "author": "rfcbot",
+      "created_at": "2024-08-16T18:49:17Z",
+      "updated_at": "2024-08-16T18:49:17Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/101196#issuecomment-1756471722), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 41555,
+  "title": "Tracking issue for Path Prefix Remapping",
+  "kind": "issue",
+  "state": "closed",
+  "author": "michaelwoerister",
+  "created_at": "2017-04-26T14:11:29Z",
+  "closed_at": "2018-07-13T12:44:12Z",
+  "labels": [
+    "A-debuginfo",
+    "A-metadata",
+    "B-unstable",
+    "C-tracking-issue",
+    "T-dev-tools",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 320951103,
+      "author": "michaelwoerister",
+      "created_at": "2017-08-08T13:10:30Z",
+      "updated_at": "2017-08-08T13:10:30Z",
+      "body": "This has been discussed in the @rust-lang/dev-tools meeting and the conclusion was that we want to stabilize in the following form:\n* This becomes a single, non-`-C` flag: `--remap-path-prefix`\n* We change parameter passing to the GCC way: the option takes a single string argument of the form `from=to`. This means that the new prefix (the `to` part) cannot contain an equals sign, but otherwise this has the advantage of being shorter than the current unstable form and is close to prior art. \n* The option will only be shown in the extended help output of rustc (i.e. when `--help -v` is passed).\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 320958482,
+      "author": "rfcbot",
+      "created_at": "2017-08-08T13:38:23Z",
+      "updated_at": "2017-08-31T04:40:23Z",
+      "body": "Team member @michaelwoerister has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @brson\n* [x] @japaric\n* [x] @jonathandturner\n* [x] @killercup\n* [x] @michaelwoerister\n* [x] @nrc\n\nNo concerns currently listed.\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/dikaiosune/rust-dashboard/blob/master/RFCBOT.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 321057207,
+      "author": "sophiajt",
+      "created_at": "2017-08-08T19:28:07Z",
+      "updated_at": "2017-08-08T19:28:07Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 321206245,
+      "author": "killercup",
+      "created_at": "2017-08-09T09:39:03Z",
+      "updated_at": "2017-08-09T09:39:03Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 322058588,
+      "author": "japaric",
+      "created_at": "2017-08-13T18:30:12Z",
+      "updated_at": "2017-08-13T18:30:12Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 326189802,
+      "author": "rfcbot",
+      "created_at": "2017-08-31T04:57:42Z",
+      "updated_at": "2017-08-31T04:57:42Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/41555#issuecomment-320958482). :bell:"
+    },
+    {
+      "id": 328322494,
+      "author": "rfcbot",
+      "created_at": "2017-09-10T06:11:11Z",
+      "updated_at": "2017-09-10T06:11:11Z",
+      "body": "The final comment period is now complete."
+    }
+  ]
+}

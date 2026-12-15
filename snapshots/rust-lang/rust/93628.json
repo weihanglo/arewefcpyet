@@ -1,0 +1,134 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 93628,
+  "title": "Stabilize `let else`",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "est31",
+  "created_at": "2022-02-03T19:28:27Z",
+  "closed_at": "2022-09-17T13:38:03Z",
+  "labels": [
+    "A-query-system",
+    "S-waiting-on-bors",
+    "S-waiting-on-fcp",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "needs-fcp",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 1029383577,
+      "author": "joshtriplett",
+      "created_at": "2022-02-03T20:43:03Z",
+      "updated_at": "2022-02-03T20:43:03Z",
+      "body": "Shall we stabilize `let else` syntax? We've had many demonstrated uses, including extensively throughout `rust-lang/rust`, we've seen the value of it, and there aren't any known issues with it.\n\n@rfcbot merge"
+    },
+    {
+      "id": 1029383585,
+      "author": "rfcbot",
+      "created_at": "2022-02-03T20:43:04Z",
+      "updated_at": "2022-09-06T18:17:12Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @cramertj\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n\nConcerns:\n\n* ~~need-consistency-rvalue-temporary-rules-between-let-and-let-else~~ resolved by https://github.com/rust-lang/rust/pull/93628#issuecomment-1238498468\n* ~~not-while-rustfmt-breaks-on-it~~ resolved by https://github.com/rust-lang/rust/pull/93628#issuecomment-1032936704\n* ~~semicolon~~ resolved by https://github.com/rust-lang/rust/pull/93628#issuecomment-1059799661\n* ~~stabilization-report~~ resolved by https://github.com/rust-lang/rust/pull/93628#issuecomment-1033846359\n* ~~summarize-concerns~~ resolved by https://github.com/rust-lang/rust/pull/93628#issuecomment-1056785904\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1029390808,
+      "author": "scottmcm",
+      "created_at": "2022-02-03T20:52:45Z",
+      "updated_at": "2022-02-03T21:05:29Z",
+      "body": "@rfcbot concern not-while-rustfmt-breaks-on-it\n\nI remembered it not formatting last I tried using it in rustc, and sure enough it still seems to fail when I try it in playground: <https://play.rust-lang.org/?version=nightly&mode=debug&edition=2021&gist=350415c3adb74101bbdc002031976b70>\n\n(There's enough people using rustfmt in CI that I think adding formatting support for it after stabilization would be impolite.)\n\nEDIT: \"breaks\" is not the word I should have used here.  I meant \"while rustfmt is unable to normalize formatting for the construct\", since that's what I'd expect rustfmt to do for all stable syntax."
+    },
+    {
+      "id": 1029513177,
+      "author": "nikomatsakis",
+      "created_at": "2022-02-04T00:00:21Z",
+      "updated_at": "2022-02-04T00:00:21Z",
+      "body": "@rfcbot concern stabilization-report\n\nThanks for putting this PR together! I am generally favorable on stabilizing, but I would like to see a stabilization report (can't find the link just now...) In particular I would appreciate a write-up that summarizes the design ultimately implemented (especially if it changed since the RFC) and answers the [unresolved questions](https://github.com/rust-lang/rust/issues/87335#issuecomment-1029234347)."
+    },
+    {
+      "id": 1032936704,
+      "author": "scottmcm",
+      "created_at": "2022-02-08T18:36:31Z",
+      "updated_at": "2022-02-08T21:32:15Z",
+      "body": "Thanks for the extra context, @calebcartwright !  I was unaware of that, so will \n\n@rfcbot resolve not-while-rustfmt-breaks-on-it\n\n(We had a helpful conversation in the lang team meeting about it too <https://github.com/rust-lang/lang-team/blob/master/minutes/2022-02-08.md#stabilize-let-else-rust93628>, and how the difference between \"we leave whatever you wrote alone\" and \"we're actually formatting it\" makes an important difference for a later change to \"here's the official one\".)\n\nOne additional question I have about it, then:\n\n**Can we have the *body* of the block get formatted still?**\n\nIf I use a simpler example <https://play.rust-lang.org/?version=nightly&mode=debug&edition=2021&gist=ccf2d2eae6c3c900055357ce0da94d05>, it would be nice to have the expressions inside the block get formatted as normal even if we have yet to decide on the official format for the `let`-`else` part and thus leave *that* layout alone."
+    },
+    {
+      "id": 1033846359,
+      "author": "nikomatsakis",
+      "created_at": "2022-02-09T14:54:51Z",
+      "updated_at": "2022-02-09T14:54:51Z",
+      "body": "@rfcbot resolve stabilization-report\n\nThanks @est31! Very excited for this to hit stable."
+    },
+    {
+      "id": 1033846592,
+      "author": "nikomatsakis",
+      "created_at": "2022-02-09T14:55:05Z",
+      "updated_at": "2022-02-09T14:55:05Z",
+      "body": "@rfcbot reviewed\n\n"
+    },
+    {
+      "id": 1040619067,
+      "author": "rfcbot",
+      "created_at": "2022-02-15T18:18:45Z",
+      "updated_at": "2022-02-15T18:18:45Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/93628#issuecomment-1029383585). :bell:"
+    },
+    {
+      "id": 1041629280,
+      "author": "nikomatsakis",
+      "created_at": "2022-02-16T15:22:27Z",
+      "updated_at": "2022-02-16T15:22:27Z",
+      "body": "@rfcbot concern summarize-concerns\n\nI'm finding the back-and-forth here a bit confusing, but I'd definitely like to see the stabilization report extended to discuss (a) potential interactions with destructuring assignment and (b) desugaring. @cormacrelf's writeup seems like a great start there. \n\n(Also, can we move to the stabilization report to the OP to make it easy to find?)\n\nThanks @est31!"
+    },
+    {
+      "id": 1055738523,
+      "author": "pnkfelix",
+      "created_at": "2022-03-01T18:35:13Z",
+      "updated_at": "2022-03-01T18:35:13Z",
+      "body": "> > The handling and lifetimes of temporaries should be exactly the same with let and with let else; any understanding or intuitions that people have about let should apply to let else.\n> \n> I think we have a bug then. 😢 (see [playground](https://play.rust-lang.org/?version=nightly&mode=debug&edition=2021&gist=97844d29f488fec5bb242e38d8635483))\n\n@rfcbot concern need-consistency-rvalue-temporary-rules-between-let-and-let-else\n\nWe need to make sure that examples like the one given above, and variations like this:\n\nhttps://play.rust-lang.org/?version=nightly&mode=debug&edition=2021&gist=4c8e1cd80f50ed3c41eb426ae80c350c\n\n(which currently *is* consistent, but one can imagine buggy fixes to the previous playground that subsequently break this case)\n\nare all made consistent and are exercised in the test suite."
+    },
+    {
+      "id": 1056785904,
+      "author": "nikomatsakis",
+      "created_at": "2022-03-02T10:51:25Z",
+      "updated_at": "2022-03-02T10:51:25Z",
+      "body": "@rfcbot resolve summarize-concerns\n\nThanks for the edits to the report, everyone, and to @pnkfelix for filing a more precise concern about temporary rvalues."
+    },
+    {
+      "id": 1059723743,
+      "author": "joshtriplett",
+      "created_at": "2022-03-05T08:51:03Z",
+      "updated_at": "2022-03-05T08:51:56Z",
+      "body": "@rfcbot concern semicolon\n\nSeveral people have independently made the point that most braced blocks of code in Rust don't require a trailing semicolon, and that people are likely to regularly forget this. I'm finding myself starting to agree with that opinion.\n\nI'm filing this as a concern for us to discuss in the next lang team meeting.\n\nThis concern should not be taken as a requirement to make this change, but rather, that we need to discuss and consider such a change before the stabilization goes through."
+    },
+    {
+      "id": 1059799661,
+      "author": "joshtriplett",
+      "created_at": "2022-03-05T17:17:54Z",
+      "updated_at": "2022-03-05T17:17:54Z",
+      "body": "@Fishrock123 Thank you for that detailed response!\n\nWhile I don't think we're going to add destructuring-assignment-else (largely *because* it isn't as distinctly identified), even without that I agree with your assessment of the meaning and potential confusion of omitting the semicolon.\n\n@rfcbot resolved semicolon"
+    },
+    {
+      "id": 1238498468,
+      "author": "pnkfelix",
+      "created_at": "2022-09-06T18:17:10Z",
+      "updated_at": "2022-09-06T18:17:10Z",
+      "body": "With https://github.com/rust-lang/rust/pull/99291, I am more confident that the temporary rvalue lifetime rules have been resolved.\n\n@rfcbot resolve need-consistency-rvalue-temporary-rules-between-let-and-let-else\n\n(however, while this will probably cause the FCP and the 10 day countdown to resume, please do not merge this PR before the remaining ICEs, such as #99975, are all resolved.)"
+    },
+    {
+      "id": 1238498543,
+      "author": "rfcbot",
+      "created_at": "2022-09-06T18:17:13Z",
+      "updated_at": "2022-09-06T18:17:13Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/93628#issuecomment-1029383585). :bell:"
+    },
+    {
+      "id": 1249671204,
+      "author": "rfcbot",
+      "created_at": "2022-09-16T18:21:23Z",
+      "updated_at": "2022-09-16T18:21:23Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/93628#issuecomment-1029383585), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

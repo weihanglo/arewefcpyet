@@ -1,0 +1,82 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 148214,
+  "title": "Consider `Result<T, Uninhabited>` and `ControlFlow<Uninhabited, T>` to be equivalent to `T` for must use lint",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "WaffleLapkin",
+  "created_at": "2025-10-28T15:21:27Z",
+  "closed_at": "2026-05-10T02:01:01Z",
+  "labels": [
+    "A-lints",
+    "I-lang-radar",
+    "L-unused_must_use",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "missed-reference-pr",
+    "needs-fcp",
+    "needs-reference-pr",
+    "relnotes",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 3638170457,
+      "author": "tmandry",
+      "created_at": "2025-12-10T17:25:39Z",
+      "updated_at": "2025-12-10T17:25:39Z",
+      "body": "@rfcbot fcp merge lang\n\nI think we should merge this, for a few reasons.\n\n1. It's intuitive that the lint should work this way.\n2. It reduces noise of `#[must_use]` lints, leading people to pay more attention to them.\n3. For any case where this removes a lint where that removal was _not_ desired, there has always been a more direct way to express your intent: Putting `#[must_use]` on the function.\n\nWe talked about this in the lang call and some people brought up that returning `Result<u32, Uninhabited>` could be used to make sure a caller looks at the u32. But we have `#[must_use]` on functions which should be the way that pattern is expressed.\n\nFor code that _already_ returns `Result<_, Uninhabited>` it's true that this removes some cases that lint, but it's not overly likely that the author _intended_ this; it's just as likely that this lint is noise. If the author did intend this they could have, and arguably, should have put `#[must_use]` on their function with a message to make the intent clear.\n\n@scottmcm noticed that today, clippy lints on the case where you do this:\n\n```rust\n#[must_use]\nfn foo() -> Result<i32, Uninhabited> { Ok(42) }\n```\n\n```\nwarning: this function has a `#[must_use]` attribute with no message, but returns a type already marked as `#[must_use]`\n --> src/lib.rs:2:1\n  |\n2 | fn foo() -> Result<i32, Uninhabited> {todo!()}\n  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  |\n  = help: either add some descriptive message or remove the attribute\n  = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#double_must_use\n  = note: `#[warn(clippy::double_must_use)]` on by default\n```\n\nHowever, that lint is only if the `#[must_use]` attribute includes no message, and arguably the function should have a message to explain why the return value must be used.\n\nWhile I think we should tweak this clippy lint so it no longer fires on `Result<_, Uninhabited>`, I don't think its existence should be enough to deter us from making this change now, because I don't think it will change anything substantially. This is the way I think we all expect must_use to work, and without changing it there's no way to create pressure for crates that happened to rely on an unintended consequence of its current behavior (which to my knowledge, we haven't actually found any examples of) to add `#[must_use]` to their functions."
+    },
+    {
+      "id": 3638170609,
+      "author": "rust-rfcbot",
+      "created_at": "2025-12-10T17:25:41Z",
+      "updated_at": "2026-04-28T16:34:06Z",
+      "body": "Team member @tmandry has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nConcerns:\n\n* ~~need-to-stop-warning-on-explicit-must_use-on-function-returning-Result-with-uninhabited~~ resolved by https://github.com/rust-lang/rust/pull/148214#issuecomment-4337227383\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3638183667,
+      "author": "traviscross",
+      "created_at": "2025-12-10T17:28:25Z",
+      "updated_at": "2025-12-10T17:28:25Z",
+      "body": "Agree with @tmandry.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 3638219179,
+      "author": "joshtriplett",
+      "created_at": "2025-12-10T17:35:48Z",
+      "updated_at": "2025-12-10T17:35:48Z",
+      "body": "However, one thing I will go ahead and file a concern on: today, if you try to add `#[must_use]` to a function returning `Result<T, !>` because you want to preserve the `#[must_use]` after this change, you'll get a clippy warning. People should not be in the position where old Rust complains about something needed for compatibility with the very next Rust version.\n\n@rfcbot concern need-to-stop-warning-on-explicit-must_use-on-function-returning-Result-with-uninhabited"
+    },
+    {
+      "id": 3720126642,
+      "author": "nikomatsakis",
+      "created_at": "2026-01-07T18:12:31Z",
+      "updated_at": "2026-01-07T18:12:31Z",
+      "body": "@rfcbot reviewed\n\nI am happy to move forward. I consider \"add a reason to your declaration\" to be ok."
+    },
+    {
+      "id": 4337227383,
+      "author": "joshtriplett",
+      "created_at": "2026-04-28T16:33:54Z",
+      "updated_at": "2026-04-28T16:33:54Z",
+      "body": "I'm going to go ahead and resolve the concern, and rely on folks involved to ensure that it nonetheless doesn't ship in rustc until a release *after* the clippy release ships.\n\n@rfcbot resolve need-to-stop-warning-on-explicit-must_use-on-function-returning-Result-with-uninhabited\n@rfcbot reviewed"
+    },
+    {
+      "id": 4337229044,
+      "author": "rust-rfcbot",
+      "created_at": "2026-04-28T16:34:10Z",
+      "updated_at": "2026-04-28T16:34:10Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/148214#issuecomment-3638170609). :bell:"
+    },
+    {
+      "id": 4408064251,
+      "author": "rust-rfcbot",
+      "created_at": "2026-05-08T16:34:22Z",
+      "updated_at": "2026-05-08T16:34:22Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/148214#issuecomment-3638170609), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 66322,
+  "title": "Stabilize Result::map_or_else",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "tesuji",
+  "created_at": "2019-11-12T03:11:43Z",
+  "closed_at": "2019-11-24T10:52:30Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "needs-fcp",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 552839764,
+      "author": "SimonSapin",
+      "created_at": "2019-11-12T10:46:25Z",
+      "updated_at": "2019-11-12T10:46:25Z",
+      "body": "This matches the signature of already-stable `Option::map_or_else` (except that the default callback gets the error value as a parameter)\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 552839771,
+      "author": "rfcbot",
+      "created_at": "2019-11-12T10:46:26Z",
+      "updated_at": "2019-11-12T22:22:14Z",
+      "body": "Team member @SimonSapin has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @Kimundi\n* [x] @KodrAus\n* [x] @SimonSapin\n* [x] @alexcrichton\n* [x] @dtolnay\n* [x] @sfackler\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 553145091,
+      "author": "rfcbot",
+      "created_at": "2019-11-12T22:24:40Z",
+      "updated_at": "2019-11-12T22:24:40Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/66322#issuecomment-552839771). :bell:"
+    },
+    {
+      "id": 557717126,
+      "author": "rfcbot",
+      "created_at": "2019-11-22T22:25:10Z",
+      "updated_at": "2019-11-22T22:25:10Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/66322#issuecomment-552839771), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

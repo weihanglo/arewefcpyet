@@ -1,0 +1,67 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 58183,
+  "title": "Clarify guarantees for `Box` allocation",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "jethrogb",
+  "created_at": "2019-02-05T11:27:48Z",
+  "closed_at": "2019-02-24T09:44:44Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 460606043,
+      "author": "sfackler",
+      "created_at": "2019-02-05T11:36:17Z",
+      "updated_at": "2019-02-05T11:36:17Z",
+      "body": "@rfcbot fcp merge\n\nWe'll probably want to be a bit more specific about what the specified behavior is, but I do think that we want to guarantee this, in similar ways to how we already guarantee that we'll never e.g. do small string optimizations in String."
+    },
+    {
+      "id": 460606044,
+      "author": "rfcbot",
+      "created_at": "2019-02-05T11:36:17Z",
+      "updated_at": "2019-02-13T07:18:10Z",
+      "body": "Team member @sfackler has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Kimundi\n* [x] @SimonSapin\n* [x] @alexcrichton\n* [x] @dtolnay\n* [x] @sfackler\n* [ ] @withoutboats\n\nConcerns:\n\n* ~~global~~ resolved by https://github.com/rust-lang/rust/issues/58183#issuecomment-463086838\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 460609316,
+      "author": "SimonSapin",
+      "created_at": "2019-02-05T11:48:12Z",
+      "updated_at": "2019-02-05T11:48:12Z",
+      "body": "@rfcbot concern global\n\nThe principle sounds good, but the diff is incorrect. `Box` uses the global allocator, which (now) happens to default to `System` but can be overridden by `#[global_allocator]`."
+    },
+    {
+      "id": 463086704,
+      "author": "SimonSapin",
+      "created_at": "2019-02-13T07:17:35Z",
+      "updated_at": "2019-02-13T07:17:35Z",
+      "body": "Yes, thanks.\n\n@rfcbot resolve global.\n\nOne more tweak: what matters is whether the value is zero-size or whether the allocation would be zero-size, rather than the type. This makes a difference for dynamically-sized types: `[u8]` is not zero-size (it’s not `Sized`) but its values can be and `Vec::<u8>::new().into_boxed_slice()` produces a `Box<[u8]>` that doesn’t allocate."
+    },
+    {
+      "id": 463086838,
+      "author": "SimonSapin",
+      "created_at": "2019-02-13T07:18:07Z",
+      "updated_at": "2019-02-13T07:18:07Z",
+      "body": "@rfcbot resolve global"
+    },
+    {
+      "id": 463086856,
+      "author": "rfcbot",
+      "created_at": "2019-02-13T07:18:11Z",
+      "updated_at": "2019-02-13T07:18:11Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/58183#issuecomment-460606044). :bell:"
+    },
+    {
+      "id": 466626013,
+      "author": "rfcbot",
+      "created_at": "2019-02-23T07:39:10Z",
+      "updated_at": "2019-02-23T07:39:10Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/58183#issuecomment-460606044), is now **complete**.\n\nAs the automated representative of the governance process,I would like to thank @sfacklerfor their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

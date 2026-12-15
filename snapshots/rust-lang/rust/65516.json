@@ -1,0 +1,46 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 65516,
+  "title": "[Edition vNext] Consider deprecating weird nesting of items",
+  "kind": "issue",
+  "state": "open",
+  "author": "scottmcm",
+  "created_at": "2019-10-17T19:41:52Z",
+  "closed_at": null,
+  "labels": [
+    "T-lang",
+    "disposition-postpone",
+    "finished-final-comment-period",
+    "maybe-future-edition"
+  ],
+  "comments": [
+    {
+      "id": 794211337,
+      "author": "pnkfelix",
+      "created_at": "2021-03-09T17:37:13Z",
+      "updated_at": "2021-03-09T17:37:13Z",
+      "body": "We discussed this issue at a [recent lang design team meeting](https://youtu.be/Yu23X4bsK1A?t=2683) ([agenda item](https://hackmd.io/py1Ef8uERfe6Uj6Eluglsg?view#%E2%80%9CEdition-vNext-Consider-deprecating-weird-nesting-of-items%E2%80%9D-rust65516)). \n\nHere is my attempt to summarize the discussion as posted on this issue, as well as convey concerns raised during the lang team meeting itself.\n\n * The original proposal in the issue description makes it sound like the goal would be to remove the nesting of these items entirely.\n * There are cases where supporting nesting is valuable. As an example, it is used right now as the basis for generating doc tests in `rustdoc`, where you need in some cases to have item declarations sitting alongside Rust expressions, and that is something that you can only do within an `fn body`.\n * Subsequent comments here have pointed out that completely removing support for nesting is not necessarily the right goal. For example, matklad [points out](https://github.com/rust-lang/rust/issues/65516#issuecomment-614877487) that just restricting the *visibility* of such nested items could have a lot of benefit for lazily-evaluating fragments of Rust programs (which is useful for IDEs).\n\nThe basic consensus of the lang design team was that we are not prepared to address this for the 2021 edition.\n\nWe might be willing to consider a soft-deprecation of the feature in the future, that would not need to be tied to an edition, but that can be a separate proposal (that would presumably be written in a manner that takes the dialogue here into account).\n\n(We didn't actually directly address the more narrow proposal put forth by matklad in the lang team meeting. But I think the same principles hold there: We are not prepared to address that for the 2021 edition. We would be willing to consider strategies for revising/restricting the semantics that are not tied to an edition.)\n\nSo, the lang design team recommends that this issue be closed.\n\n@rfcbot fcp close "
+    },
+    {
+      "id": 794211359,
+      "author": "rfcbot",
+      "created_at": "2021-03-09T17:37:14Z",
+      "updated_at": "2021-03-09T18:55:20Z",
+      "body": "Team member @pnkfelix has proposed to close this. The next step is review by the rest of the tagged team members:\n\n* [x] @cramertj\n* [ ] @joshtriplett\n* [x] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 794253527,
+      "author": "rfcbot",
+      "created_at": "2021-03-09T18:12:03Z",
+      "updated_at": "2021-03-09T18:12:03Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/65516#issuecomment-794211359). :bell:"
+    },
+    {
+      "id": 803020314,
+      "author": "rfcbot",
+      "created_at": "2021-03-19T18:14:40Z",
+      "updated_at": "2021-03-19T18:14:40Z",
+      "body": "The final comment period, with a disposition to **close**, as per the [review above](https://github.com/rust-lang/rust/issues/65516#issuecomment-794211359), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

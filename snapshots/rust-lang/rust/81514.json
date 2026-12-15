@@ -1,0 +1,46 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 81514,
+  "title": "Demote x86_64-rumprun-netbsd target",
+  "kind": "issue",
+  "state": "closed",
+  "author": "nikic",
+  "created_at": "2021-01-29T13:23:16Z",
+  "closed_at": "2021-02-28T06:37:17Z",
+  "labels": [
+    "T-compiler",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 773466355,
+      "author": "nagisa",
+      "created_at": "2021-02-04T17:10:59Z",
+      "updated_at": "2021-02-04T17:10:59Z",
+      "body": "We discussed this during the @rust-lang/compiler meeting today.\n\nThis FCP is for the removal of this target from rustc. We felt that this target is somewhat similar to the Windows XP situation, support for which was removed recently as part of [this MCP](https://github.com/rust-lang/compiler-team/issues/378) in that the target is unmaintained for long enough that removing it is well warranted.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 773466370,
+      "author": "rfcbot",
+      "created_at": "2021-02-04T17:11:00Z",
+      "updated_at": "2021-02-11T15:55:12Z",
+      "body": "Team member @nagisa has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @davidtwco\n* [x] @eddyb\n* [x] @estebank\n* [x] @lcnr\n* [x] @matthewjasper\n* [x] @nagisa\n* [ ] @nikomatsakis\n* [x] @oli-obk\n* [x] @petrochenkov\n* [ ] @pnkfelix\n* [x] @varkor\n* [x] @wesleywiser\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 777598825,
+      "author": "rfcbot",
+      "created_at": "2021-02-11T15:57:21Z",
+      "updated_at": "2021-02-11T15:57:21Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/81514#issuecomment-773466370). :bell:"
+    },
+    {
+      "id": 782880778,
+      "author": "rfcbot",
+      "created_at": "2021-02-21T16:02:10Z",
+      "updated_at": "2021-02-21T16:02:10Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/81514#issuecomment-773466370), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

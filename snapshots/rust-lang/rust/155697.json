@@ -1,0 +1,113 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 155697,
+  "title": "Stabilize c-variadic function definitions",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "folkertdev",
+  "created_at": "2026-04-23T19:21:59Z",
+  "closed_at": "2026-07-22T19:32:51Z",
+  "labels": [
+    "A-run-make",
+    "F-c_variadic",
+    "F-explicit_tail_calls",
+    "I-lang-radar",
+    "PG-exploit-mitigations",
+    "S-waiting-on-bors",
+    "T-compiler",
+    "T-lang",
+    "T-libs",
+    "T-opsem",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "has-reference-pr",
+    "relnotes",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 4348080495,
+      "author": "joshtriplett",
+      "created_at": "2026-04-29T22:48:19Z",
+      "updated_at": "2026-04-29T22:48:19Z",
+      "body": "This is a very thorough stabilization report. It looks like the feature is ready for stabilization at this point.\n\nI think we've now addressed the \"Handling niche tier-3 targets\" unresolved question, and https://github.com/rust-lang/rust/pull/155974 (once merged) will address that.\n\nI think the \"VaArgSafe and function pointers\" unresolved question can safely be deferred, sticking with the current approach of not implementing it.\n\nI think handling of i128/u128 can safely be deferred as well, and we can add support as an additional incremental step.\n\nBased on all of that, I'm going to go ahead and start the FCP for stabilization. Thanks, @folkertdev!\n\n@rfcbot merge lang"
+    },
+    {
+      "id": 4348080655,
+      "author": "rust-rfcbot",
+      "created_at": "2026-04-29T22:48:22Z",
+      "updated_at": "2026-06-23T16:29:21Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @scottmcm\n* [ ] @tmandry\n* [ ] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 4442818800,
+      "author": "nikomatsakis",
+      "created_at": "2026-05-13T15:52:37Z",
+      "updated_at": "2026-05-13T15:52:37Z",
+      "body": "This looks fantastic. looking forward to seeing this closed.\n\n@rfcbot reviewed\n\nI'm assuming @RalfJung based on the \"thanks\" and your comments here that @rust-lang/opsem have given this a good look over and feel comfortable."
+    },
+    {
+      "id": 4533504175,
+      "author": "traviscross",
+      "created_at": "2026-05-25T10:25:05Z",
+      "updated_at": "2026-05-25T10:25:05Z",
+      "body": "@rfcbot cancel"
+    },
+    {
+      "id": 4533504385,
+      "author": "rust-rfcbot",
+      "created_at": "2026-05-25T10:25:07Z",
+      "updated_at": "2026-05-25T10:25:07Z",
+      "body": "@traviscross proposal cancelled."
+    },
+    {
+      "id": 4533510230,
+      "author": "traviscross",
+      "created_at": "2026-05-25T10:26:01Z",
+      "updated_at": "2026-05-25T10:26:01Z",
+      "body": "@rfcbot fcp merge lang,opsem"
+    },
+    {
+      "id": 4533510416,
+      "author": "rust-rfcbot",
+      "created_at": "2026-05-25T10:26:03Z",
+      "updated_at": "2026-06-25T09:07:44Z",
+      "body": "@traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @CAD97\n* [x] @RalfJung\n* [ ] @digama0\n* [ ] @joshlf\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @saethlin\n* [x] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nConcerns:\n\n* ~~tc-review~~ resolved by https://github.com/rust-lang/rust/pull/155697#issuecomment-4797596792\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 4533521473,
+      "author": "traviscross",
+      "created_at": "2026-05-25T10:27:41Z",
+      "updated_at": "2026-05-25T10:27:41Z",
+      "body": "@rfcbot concern tc-review\n\nI restarted the FCP as a ministerial action, which checks my box, but I still need to review.\n"
+    },
+    {
+      "id": 4636713904,
+      "author": "tmandry",
+      "created_at": "2026-06-06T01:01:31Z",
+      "updated_at": "2026-06-06T01:01:31Z",
+      "body": "@rfcbot reviewed\n\nI'm glad to see this move forward. Thanks @folkertdev for driving this work and for the thorough report. Thanks also to you, @RalfJung, and @programmerjake for answering my questions here and in https://github.com/rust-lang/reference/pull/2177#discussion_r3338715793."
+    },
+    {
+      "id": 4797596792,
+      "author": "traviscross",
+      "created_at": "2026-06-25T09:07:38Z",
+      "updated_at": "2026-06-25T09:07:38Z",
+      "body": "Thanks @folkertdev for your work on this, for submitting Reference PR https://github.com/rust-lang/reference/pull/2177, and for the comprehensive stabilization report.\n\nLooks good to me.\n\n(We may have some work left to do on the Reference PR.  We can handle that over there.)\n\n@rfcbot resolve tc-review"
+    },
+    {
+      "id": 4797598009,
+      "author": "rust-rfcbot",
+      "created_at": "2026-06-25T09:07:47Z",
+      "updated_at": "2026-06-25T09:07:47Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/155697#issuecomment-4533510416). :bell:"
+    },
+    {
+      "id": 4885503046,
+      "author": "rust-rfcbot",
+      "created_at": "2026-07-05T09:13:05Z",
+      "updated_at": "2026-07-05T09:13:05Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/155697#issuecomment-4533510416), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

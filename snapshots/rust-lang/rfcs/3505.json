@@ -1,0 +1,88 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 3505,
+  "title": "Move `rustdoc-types` crate to T-Rustdoc ownership.",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "aDotInTheVoid",
+  "created_at": "2023-10-03T10:27:17Z",
+  "closed_at": "2024-10-03T10:12:30Z",
+  "labels": [
+    "T-rustdoc",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 2211816009,
+      "author": "aDotInTheVoid",
+      "created_at": "2024-07-06T16:43:29Z",
+      "updated_at": "2024-07-06T16:43:29Z",
+      "body": "I've written about the versioning and release guarantees we intend to provide. My impression from the meetings is that everyone broadly supports doing this.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 2211816016,
+      "author": "rfcbot",
+      "created_at": "2024-07-06T16:43:31Z",
+      "updated_at": "2024-09-23T00:04:22Z",
+      "body": "Team member @aDotInTheVoid has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @GuillaumeGomez\n* [x] @Manishearth\n* [ ] @Nemo157\n* [x] @aDotInTheVoid\n* [x] @camelid\n* [x] @fmease\n* [ ] @jsha\n* [x] @notriddle\n\nConcerns:\n\n* ~~out-of-tree (see above review)~~ resolved by https://github.com/rust-lang/rfcs/pull/3505#issuecomment--1927939509\n* ~~resolve versioning-strategy-clarity~~ resolved by https://github.com/rust-lang/rfcs/pull/3505#issuecomment--2083148599\n* ~~versioning-strategy-clarity~~ resolved by https://github.com/rust-lang/rfcs/pull/3505#issuecomment--2083148790\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2211816598,
+      "author": "aDotInTheVoid",
+      "created_at": "2024-07-06T16:46:30Z",
+      "updated_at": "2024-07-06T16:46:30Z",
+      "body": "I'd like to make sure that @Manishearth is happy with my resolution to https://github.com/rust-lang/rfcs/pull/3505#discussion_r1443544643 before merging.\n\n@rfcbot concern versioning-strategy-clarity"
+    },
+    {
+      "id": 2211818506,
+      "author": "aDotInTheVoid",
+      "created_at": "2024-07-06T16:56:04Z",
+      "updated_at": "2024-07-06T16:56:04Z",
+      "body": "@rfcbot resolve versioning-strategy-clarity"
+    },
+    {
+      "id": 2211944492,
+      "author": "fmease",
+      "created_at": "2024-07-06T20:06:38Z",
+      "updated_at": "2024-07-06T20:06:38Z",
+      "body": "To make sure I understand the version strategy correctly, in practical terms does this mean we're going to abandon `rustdoc_json_types`'s `FORMAT_VERSION` constant in favor of updating the package version (in `Cargo.toml`)? Essentially migrating from today's `pub const FORMAT_VERSION: u32 = $N;` to `version = \"0.$N\"` before we hit 1.0?\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 2366955853,
+      "author": "camelid",
+      "created_at": "2024-09-22T20:45:49Z",
+      "updated_at": "2024-09-22T20:45:49Z",
+      "body": "@rfcbot concern out-of-tree (see above review)"
+    },
+    {
+      "id": 2366956213,
+      "author": "camelid",
+      "created_at": "2024-09-22T20:46:32Z",
+      "updated_at": "2024-09-22T20:46:41Z",
+      "body": "@rfcbot reviewed\n\nI'm ticking my box because my only concern is about the crate being out-of-tree (meaning outside of rust-lang/rust)."
+    },
+    {
+      "id": 2367027787,
+      "author": "camelid",
+      "created_at": "2024-09-23T00:04:13Z",
+      "updated_at": "2024-09-23T00:04:13Z",
+      "body": "@rfcbot resolve out-of-tree (see above review)"
+    },
+    {
+      "id": 2367027858,
+      "author": "rfcbot",
+      "created_at": "2024-09-23T00:04:23Z",
+      "updated_at": "2024-09-23T00:04:23Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3505#issuecomment--2083151280). :bell:"
+    },
+    {
+      "id": 2390102060,
+      "author": "rfcbot",
+      "created_at": "2024-10-03T00:04:53Z",
+      "updated_at": "2024-10-03T00:04:53Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3505#issuecomment--2083151280), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

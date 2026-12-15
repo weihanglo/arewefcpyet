@@ -1,0 +1,46 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 133392,
+  "title": "Fix ICE when multiple supertrait substitutions need assoc but only one is provided",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "compiler-errors",
+  "created_at": "2024-11-23T18:48:17Z",
+  "closed_at": "2024-12-15T04:43:09Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-types",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 2508780687,
+      "author": "compiler-errors",
+      "created_at": "2024-11-30T01:47:11Z",
+      "updated_at": "2024-11-30T01:47:11Z",
+      "body": "@rfcbot fcp merge\n\nHi @rust-lang/types. Please see the PR description. This fixes what I consider to be a minor issue in the way we validate the associated types that are required to be specified for a `dyn Trait`. While it's a theoretical breakage (and therefore @lcnr asked me to start an FCP), I don't believe this is a major decision."
+    },
+    {
+      "id": 2508780698,
+      "author": "rfcbot",
+      "created_at": "2024-11-30T01:47:13Z",
+      "updated_at": "2024-12-06T14:30:04Z",
+      "body": "Team member @compiler-errors has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @BoxyUwU\n* [x] @compiler-errors\n* [x] @jackh726\n* [x] @lcnr\n* [ ] @nikomatsakis\n* [x] @oli-obk\n* [x] @spastorino\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2517483711,
+      "author": "rfcbot",
+      "created_at": "2024-12-04T13:58:00Z",
+      "updated_at": "2024-12-04T13:58:00Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/133392#issuecomment--1786186598). :bell:"
+    },
+    {
+      "id": 2543120651,
+      "author": "rfcbot",
+      "created_at": "2024-12-14T14:00:45Z",
+      "updated_at": "2024-12-14T14:00:45Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/133392#issuecomment--1786186598), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

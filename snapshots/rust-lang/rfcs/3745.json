@@ -1,0 +1,43 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 3745,
+  "title": "unsized params in traits",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "ionicmc-rs",
+  "created_at": "2024-12-18T21:11:39Z",
+  "closed_at": "2026-01-21T21:12:40Z",
+  "labels": [
+    "T-types"
+  ],
+  "comments": [
+    {
+      "id": 2552814118,
+      "author": "oli-obk",
+      "created_at": "2024-12-19T05:22:18Z",
+      "updated_at": "2024-12-19T07:31:26Z",
+      "body": "Removing T-lang as this is not implementable, so it seems like it's just T-types territory. I agree that the motivation to catch issues exists, but I don't think it's an issue in practice as just writing a test will make you notice, or your use case is simply Sized types, so this is intended.\n\n@rfcbot close"
+    },
+    {
+      "id": 2552814147,
+      "author": "rfcbot",
+      "created_at": "2024-12-19T05:22:20Z",
+      "updated_at": "2024-12-19T07:31:21Z",
+      "body": "Team member @oli-obk has proposed to close this. The next step is review by the rest of the tagged team members:\n\n* [ ] @BoxyUwU\n* [ ] @compiler-errors\n* [ ] @jackh726\n* [ ] @lcnr\n* [ ] @nikomatsakis\n* [x] @oli-obk\n* [ ] @spastorino\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2552968488,
+      "author": "oli-obk",
+      "created_at": "2024-12-19T07:30:57Z",
+      "updated_at": "2024-12-19T07:31:15Z",
+      "body": "@rfcbot fcp cancel\n\nI've been told more discussion is warranted"
+    },
+    {
+      "id": 2552968540,
+      "author": "rfcbot",
+      "created_at": "2024-12-19T07:30:59Z",
+      "updated_at": "2024-12-19T07:31:07Z",
+      "body": "@oli-obk proposal cancelled."
+    }
+  ]
+}

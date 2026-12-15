@@ -1,0 +1,44 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 48502,
+  "title": "Do not accept interpolated types as traits in trait impls",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "petrochenkov",
+  "created_at": "2018-02-24T13:36:25Z",
+  "closed_at": "2018-04-15T22:02:43Z",
+  "labels": [
+    "T-lang",
+    "final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 375441681,
+      "author": "nikomatsakis",
+      "created_at": "2018-03-22T20:12:14Z",
+      "updated_at": "2018-03-22T20:12:14Z",
+      "body": "We discussed this in the @rust-lang/lang meeting today. I believe the consensus (correct me if I am mistaken) was that it generally makes sense to move towards a future where the precise fragment specifier that you used doesn't matter so much: so e.g. writing `$t:ty` doesn't mean you can't use those same tokens later as something else. We probably can't actually make macro rules behave that way entirely -- that would have to wait until Macros 2.0 -- but we don't have to close off cases where it *does* work today.\n\n(Note though: we should not accept `dyn Trait` in these positions. =)\n\n(As a side argument, it strikes me that -- for the same reason that we accept this in the parser -- it's perhaps convenient for macro authors to be able to use `ty` as a \"cover grammar\" for types and traits.)\n\nMoreover, on the other side of the scale, it doesn't seem like this particularly simplifies implementation (more the opposite: we need an extra check), nor enables any future uses.\n\nTherefore I move to close. (But feel free @petrochenkov or others to raise counterarguments.)\n\n@rfcbot fcp close"
+    },
+    {
+      "id": 375441682,
+      "author": "rfcbot",
+      "created_at": "2018-03-22T20:12:14Z",
+      "updated_at": "2018-05-03T11:25:37Z",
+      "body": "Team member @nikomatsakis has proposed to close this. The next step is review by the rest of the tagged teams:\n\n* [x] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @nrc\n* [x] @pnkfelix\n* [x] @scottmcm\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 379087685,
+      "author": "rfcbot",
+      "created_at": "2018-04-05T21:50:23Z",
+      "updated_at": "2018-04-05T21:50:23Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/48502#issuecomment-375441682). :bell:"
+    },
+    {
+      "id": 381440855,
+      "author": "rfcbot",
+      "created_at": "2018-04-15T21:50:31Z",
+      "updated_at": "2018-04-15T21:50:31Z",
+      "body": "The final comment period is now complete."
+    }
+  ]
+}

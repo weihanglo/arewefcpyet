@@ -1,0 +1,49 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 94081,
+  "title": "Lazy type-alias-impl-trait take two",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "oli-obk",
+  "created_at": "2022-02-17T13:56:51Z",
+  "closed_at": "2022-03-30T07:45:48Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "perf-regression",
+    "perf-regression-triaged"
+  ],
+  "comments": [
+    {
+      "id": 1072743571,
+      "author": "nikomatsakis",
+      "created_at": "2022-03-18T19:38:13Z",
+      "updated_at": "2022-03-18T19:38:13Z",
+      "body": "I've touched base with @oli-obk on this. Our conclusion was that we should separate\n\n* What must be decided **now**\n* What has to be decided by the time that TAITs are stabilized\n\nIn terms of what must be decided **now**, the only immediate effect of this PR on stable code is that the \"user visible change 1: RPIT inference from recursive call sites\" takes effect, and recursive call sites start to work. We discussed that particular change in the @rust-lang/lang meeting and nobody seemed concerned. It's a strict improvement from a user's POV.\n\nThe other summary points are all discrepancies between TAITs and RPIT that must be resolved (one way or another) before TAIT is stabilized. There are several other such things, including a few bugs. I've also started work on a [hackmd that describes the new inference algorithm from a User's POV](https://hackmd.io/T4kshpcWRSK5hiymLGAMPA) (the intent was to have something suitable for inclusion in the Rust reference). It would be good to read that document in a lang-team design meeting.\n\nBased on this analysis, I am going to start an FCP. The question we are answering is **Is it ok to have user visible change 1: RPIT inference from recursive call sites** become stable? (and nothing else)\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 1072743650,
+      "author": "rfcbot",
+      "created_at": "2022-03-18T19:38:22Z",
+      "updated_at": "2022-03-22T17:34:12Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @cramertj\n* [ ] @joshtriplett\n* [x] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1072895545,
+      "author": "rfcbot",
+      "created_at": "2022-03-19T00:02:18Z",
+      "updated_at": "2022-03-19T00:02:18Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/94081#issuecomment-1072743650). :bell:"
+    },
+    {
+      "id": 1081275950,
+      "author": "rfcbot",
+      "created_at": "2022-03-29T00:21:11Z",
+      "updated_at": "2022-03-29T00:21:11Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/94081#issuecomment-1072743650), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

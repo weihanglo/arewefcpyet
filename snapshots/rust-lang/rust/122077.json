@@ -1,0 +1,59 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 122077,
+  "title": "Pass list of defineable opaque types into canonical queries",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "oli-obk",
+  "created_at": "2024-03-06T10:26:23Z",
+  "closed_at": "2024-04-09T01:01:27Z",
+  "labels": [
+    "A-testsuite",
+    "S-waiting-on-bors",
+    "T-bootstrap",
+    "T-types",
+    "WG-trait-system-refactor",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "perf-regression",
+    "perf-regression-triaged"
+  ],
+  "comments": [
+    {
+      "id": 2017673358,
+      "author": "oli-obk",
+      "created_at": "2024-03-25T10:25:12Z",
+      "updated_at": "2024-03-25T10:25:12Z",
+      "body": "@rfcbot fcp merge\n\nI propose to merge this change (modulo some minor bugfixes and additional tests). Effectively what changes is that we now perform hidden type registration in queries iff we are actually in a defining scope. Before this PR we opportunistically always assumed any opaque type (from the current crate) could be in its defining scope and returned the hidden types from the query. It was then the caller's obligation to check if these hidden types were actually legal to register and error if not.\n\nThis change thus has 3 effects:\n\n* the implementation of opaque type handling in the old solver becomes more similar to the one in the new solver\n* If you compare an opaque type with another type in a probe (that you then immediately roll back) in a query, you don't just get a successful type equality check, but properly check the defining scope. This means the compiler doesn't see different results depending on whether you do some operation in a query or not. This fixes some long-standing ICEs\n* fewer opaque types (meaning those outside their defining scope) get treated as something that could be equal to anything else by the solver, and thus predicates with the opaque type as the `Self` type immediately error out or succeed, instead of resulting in ambiguity.\n\nAn example for an ICE that is now avoided:\n\n```rust\nfn rpit() -> impl Clone {}\nfn same_output<Out>(_: impl Fn() -> Out, _: impl Fn() -> Out) {}\npub fn foo() -> impl Sized {\n    same_output(rpit, foo);\n    same_output(foo, rpit);\n    //^ This used to ICE because we ended up registering a hidden type for `rpit`'s return type \n    rpit()\n}\n```"
+    },
+    {
+      "id": 2017673404,
+      "author": "rfcbot",
+      "created_at": "2024-03-25T10:25:14Z",
+      "updated_at": "2024-03-30T20:57:33Z",
+      "body": "Team member @oli-obk has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @BoxyUwU\n* [ ] @aliemjay\n* [x] @compiler-errors\n* [x] @jackh726\n* [x] @lcnr\n* [x] @nikomatsakis\n* [x] @oli-obk\n* [x] @spastorino\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2027192148,
+      "author": "nikomatsakis",
+      "created_at": "2024-03-29T12:43:33Z",
+      "updated_at": "2024-03-29T12:43:33Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 2027335647,
+      "author": "rfcbot",
+      "created_at": "2024-03-29T14:42:05Z",
+      "updated_at": "2024-03-29T14:42:05Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/122077#issuecomment-2017673404). :bell:"
+    },
+    {
+      "id": 2042948802,
+      "author": "rfcbot",
+      "created_at": "2024-04-08T14:44:39Z",
+      "updated_at": "2024-04-08T14:44:39Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/122077#issuecomment-2017673404), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

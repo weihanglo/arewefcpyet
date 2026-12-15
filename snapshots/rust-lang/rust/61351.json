@@ -1,0 +1,76 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 61351,
+  "title": "Stabilize cfg(doc)",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "GuillaumeGomez",
+  "created_at": "2019-05-30T11:43:15Z",
+  "closed_at": "2019-11-24T01:39:21Z",
+  "labels": [
+    "S-waiting-on-author",
+    "T-rustdoc",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "needs-fcp",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 506779562,
+      "author": "QuietMisdreavus",
+      "created_at": "2019-06-28T15:39:22Z",
+      "updated_at": "2019-06-28T15:39:22Z",
+      "body": "As far as i'm concerned, this PR is ready to go, barring the one comment i just left, so i'm going to open up the FCP.\n\n@rust-lang/rustdoc This PR is pulling out the `cfg(rustdoc)` feature and stabilizing it by itself. The feature allows users to expose items directly to rustdoc, even if they might not otherwise be available. It used to be tied up in the `#[doc(cfg)]` feature, but we've determined that it has enough utility on its own to stabilize it separately.\n\n@rfcbot fcp merge\n\n@rfcbot concern where-do-the-docs-go"
+    },
+    {
+      "id": 506779567,
+      "author": "rfcbot",
+      "created_at": "2019-06-28T15:39:23Z",
+      "updated_at": "2019-11-13T17:35:21Z",
+      "body": "Team member @QuietMisdreavus has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @GuillaumeGomez\n* [x] @QuietMisdreavus\n* [x] @ollie27\n* [x] @onur\n\nConcerns:\n\n* ~~cfg-doc-or-cfg-rustdoc~~ resolved by https://github.com/rust-lang/rust/pull/61351#issuecomment-553517167\n* ~~cfg-in-doctests~~ resolved by https://github.com/rust-lang/rust/pull/61351#issuecomment-550399253\n* ~~where-do-the-docs-go~~ resolved by https://github.com/rust-lang/rust/pull/61351#issuecomment-550409560\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 538021901,
+      "author": "QuietMisdreavus",
+      "created_at": "2019-10-03T16:31:30Z",
+      "updated_at": "2019-10-03T16:31:30Z",
+      "body": "So i'm trying to catch up on this thread. It looks like we want to make sure of a couple more things before we finalize this...\n\nI agree that we shouldn't be setting `cfg(rustdoc)` inside doctests, so i went ahead and approved https://github.com/rust-lang/rust/pull/64741. I want that to be merged ahead of FCP, though:\n\n@rfcbot concern cfg-in-doctests\n\nNext, we should decide whether we should rename the flag to `cfg(doc)`, and how:\n\n@rfcbot concern cfg-doc-or-cfg-rustdoc\n\nI'm not opposed to renaming the flag to `cfg(doc)`. Is it feasible to make that change as part of the stabilization (i.e. in this PR) or should we land it separately, before the stabilization lands?\n\nFor the existing concern `where-do-the-docs-go`, i agree with @ollie27 here:\n\n> As far as where-do-the-docs-go is concerned I think moving the docs for this feature to a new page would be the right thing to do.\n\nWe should make a new \"Advanced features\" page which contains the existing docs being added by this PR, as well as an additional header paragraph mentioning that the features on that page fall outside the other headings. If you want, i can write it for you."
+    },
+    {
+      "id": 550399253,
+      "author": "QuietMisdreavus",
+      "created_at": "2019-11-06T16:50:31Z",
+      "updated_at": "2019-11-06T16:50:31Z",
+      "body": "Looks like https://github.com/rust-lang/rust/pull/64741 is merged, so that resolves that concern...\n\n@rfcbot resolve cfg-in-doctests\n\nRegarding the change to `cfg(doc)`, would it be better to change that ahead of time (and include some kind of transition warning) or is there enough precedent in changing a thing at the same time as its stabilization? I'm not comfortable doing that kind of change without making sure that we've done something like that before.\n\nAnd the docs [still need to be moved](https://github.com/rust-lang/rust/pull/61351#issuecomment-538021901):\n\n> For the existing concern `where-do-the-docs-go`, i agree with @ollie27 here:\n> \n> > As far as where-do-the-docs-go is concerned I think moving the docs for this feature to a new page would be the right thing to do.\n> \n> We should make a new \"Advanced features\" page which contains the existing docs being added by this PR, as well as an additional header paragraph mentioning that the features on that page fall outside the other headings. If you want, i can write it for you."
+    },
+    {
+      "id": 550409560,
+      "author": "QuietMisdreavus",
+      "created_at": "2019-11-06T17:13:58Z",
+      "updated_at": "2019-11-06T17:13:58Z",
+      "body": "After talking with @GuillaumeGomez on Discord, i've gone ahead and pushed up a commit that moves the docs onto a new page. Therefore...\n\n@rfcbot resolve where-do-the-docs-go"
+    },
+    {
+      "id": 553517167,
+      "author": "QuietMisdreavus",
+      "created_at": "2019-11-13T17:35:17Z",
+      "updated_at": "2019-11-13T17:35:17Z",
+      "body": "Now that https://github.com/rust-lang/rust/pull/66166 is merged, that should give people time to adjust to the new cfg name ahead of its stabilization. Therefore...\n\n@rfcbot resolve cfg-doc-or-cfg-rustdoc\n\nLet's get the FCP started!"
+    },
+    {
+      "id": 553517200,
+      "author": "rfcbot",
+      "created_at": "2019-11-13T17:35:23Z",
+      "updated_at": "2019-11-13T17:35:23Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/61351#issuecomment-506779567). :bell:"
+    },
+    {
+      "id": 557818228,
+      "author": "rfcbot",
+      "created_at": "2019-11-23T17:44:06Z",
+      "updated_at": "2019-11-23T17:44:06Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/61351#issuecomment-506779567), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

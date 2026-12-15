@@ -1,0 +1,47 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 2635,
+  "title": "RFC changing the overflow behavior for usize in release builds to panic",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "alex",
+  "created_at": "2019-02-10T20:29:16Z",
+  "closed_at": "2019-05-04T18:08:12Z",
+  "labels": [
+    "A-arithmetic",
+    "A-primitive",
+    "T-lang",
+    "finished-final-comment-period",
+    "postponed"
+  ],
+  "comments": [
+    {
+      "id": 466728536,
+      "author": "scottmcm",
+      "created_at": "2019-02-24T02:57:04Z",
+      "updated_at": "2019-02-24T02:57:04Z",
+      "body": "While I like this conceptually, it seems like current measurements of experimenting with this are showing about a 2-6% impact to the speed of the compiler.  As such, I propose that we _postpone_ considering changing the release default for now, pending further work.\n\n@rfcbot fcp postpone\n\nProcess notes: I'm only proposing postponing the _T-lang_ change here.  I (personally) would absolutely like to see work here continue, as better optimizations around checked math will help even if we never change a default here (for example, in `Range::nth`).  And if T-compiler decides that this is a useful option to expose for general opt-in use, I would be happy for that too.  But AFAIK those aren't lang decisions."
+    },
+    {
+      "id": 466728537,
+      "author": "rfcbot",
+      "created_at": "2019-02-24T02:53:14Z",
+      "updated_at": "2019-04-24T17:58:03Z",
+      "body": "Team member @scottmcm has proposed to postpone this. The next step is review by the rest of the tagged team members:\n\n* [x] @Centril\n* [ ] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 486362515,
+      "author": "rfcbot",
+      "created_at": "2019-04-24T18:03:31Z",
+      "updated_at": "2019-04-24T18:03:31Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2635#issuecomment-466728537). :bell:"
+    },
+    {
+      "id": 489350756,
+      "author": "rfcbot",
+      "created_at": "2019-05-04T18:08:11Z",
+      "updated_at": "2019-05-04T18:08:11Z",
+      "body": "The final comment period, with a disposition to **postpone**, as per the [review above](https://github.com/rust-lang/rfcs/pull/2635#issuecomment-466728537), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC is now postponed."
+    }
+  ]
+}

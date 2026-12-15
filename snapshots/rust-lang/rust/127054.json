@@ -1,0 +1,76 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 127054,
+  "title": "Reorder trait bound modifiers *after* `for<...>` binder in trait bounds",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "compiler-errors",
+  "created_at": "2024-06-27T18:03:15Z",
+  "closed_at": "2024-07-25T06:39:57Z",
+  "labels": [
+    "A-testsuite",
+    "S-waiting-on-bors",
+    "T-bootstrap",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 2206749144,
+      "author": "traviscross",
+      "created_at": "2024-07-03T16:26:44Z",
+      "updated_at": "2024-07-03T16:26:44Z",
+      "body": "@rfcbot fcp merge\n\nWe discussed this in the triage call today.  The specific proposal on the table here is doing what CE proposed above and tested via crater run: changing this to what we want via a straightforwardly breaking change.  We're comfortable doing this based on the observed lack of fallout and the unlikeliness that anyone would have had a reason to use this.\n"
+    },
+    {
+      "id": 2206749231,
+      "author": "rfcbot",
+      "created_at": "2024-07-03T16:26:47Z",
+      "updated_at": "2024-07-12T03:11:02Z",
+      "body": "Team member @traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @pnkfelix\n* [ ] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nConcerns:\n\n* ~~disallow combining `?` with binders and modifiers~~ resolved by https://github.com/rust-lang/rust/pull/127054#issuecomment--2070626007\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2207207745,
+      "author": "nikomatsakis",
+      "created_at": "2024-07-03T20:31:42Z",
+      "updated_at": "2024-07-03T20:31:42Z",
+      "body": "@rfcbot reviewed\n\nI agree with the \"OP\""
+    },
+    {
+      "id": 2221528581,
+      "author": "traviscross",
+      "created_at": "2024-07-10T21:28:29Z",
+      "updated_at": "2024-07-10T21:28:29Z",
+      "body": "@rfcbot reviewed\n\nThe grammar proposed by Niko [here](https://github.com/rust-lang/rust/pull/127054#issuecomment-2221478061) sounds right to me.  +1 on that.\n\nI'm also +1 on making `?` and `BINDER` mutually exclusive for now to unblock this.\n"
+    },
+    {
+      "id": 2221547387,
+      "author": "tmandry",
+      "created_at": "2024-07-10T21:33:59Z",
+      "updated_at": "2024-07-10T21:33:59Z",
+      "body": "@rfcbot reviewed\n@rfcbot concern disallow combining `?` with binders and modifiers"
+    },
+    {
+      "id": 2224341289,
+      "author": "tmandry",
+      "created_at": "2024-07-12T03:10:43Z",
+      "updated_at": "2024-07-12T03:10:43Z",
+      "body": "@rfcbot resolve disallow combining `?` with binders and modifiers"
+    },
+    {
+      "id": 2224341562,
+      "author": "rfcbot",
+      "created_at": "2024-07-12T03:11:04Z",
+      "updated_at": "2024-07-12T03:11:04Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/127054#issuecomment--2088218065). :bell:"
+    },
+    {
+      "id": 2241969896,
+      "author": "rfcbot",
+      "created_at": "2024-07-22T03:25:08Z",
+      "updated_at": "2024-07-22T03:25:08Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/127054#issuecomment--2088218065), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

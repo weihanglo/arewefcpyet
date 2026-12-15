@@ -1,0 +1,62 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 116988,
+  "title": "document that the null pointer has the 0 address",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "RalfJung",
+  "created_at": "2023-10-20T17:17:36Z",
+  "closed_at": "2023-11-06T16:11:50Z",
+  "labels": [
+    "A-raw-pointers",
+    "S-waiting-on-bors",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors"
+  ],
+  "comments": [
+    {
+      "id": 1773934777,
+      "author": "scottmcm",
+      "created_at": "2023-10-21T22:18:11Z",
+      "updated_at": "2023-10-21T22:18:11Z",
+      "body": "Notably these functions only work on `T: Thin`, so I think this is also an unavoidable consequence of other things that we've previously guaranteed around `Option<NonNull<T>>`.\n\n@rfcbot fcp merge "
+    },
+    {
+      "id": 1773934785,
+      "author": "rfcbot",
+      "created_at": "2023-10-21T22:18:12Z",
+      "updated_at": "2023-10-25T14:54:40Z",
+      "body": "Team member @scottmcm has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n* [x] @tmandry\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1778022457,
+      "author": "nikomatsakis",
+      "created_at": "2023-10-24T20:54:44Z",
+      "updated_at": "2023-10-24T20:54:44Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 1778210634,
+      "author": "tmandry",
+      "created_at": "2023-10-24T23:23:53Z",
+      "updated_at": "2023-10-24T23:23:53Z",
+      "body": "From https://github.com/rust-lang/rust/issues/116895#issuecomment-1772156933 it sounds like you've already considered the implications for provenance. With those aside I think we should go ahead and commit to this.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 1778210771,
+      "author": "rfcbot",
+      "created_at": "2023-10-24T23:23:58Z",
+      "updated_at": "2023-10-24T23:23:58Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/116988#issuecomment-1773934785). :bell:"
+    },
+    {
+      "id": 1793237316,
+      "author": "rfcbot",
+      "created_at": "2023-11-03T23:30:33Z",
+      "updated_at": "2023-11-03T23:30:33Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/116988#issuecomment-1773934785), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

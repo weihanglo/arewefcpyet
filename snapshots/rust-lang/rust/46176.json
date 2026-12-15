@@ -1,0 +1,38 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 46176,
+  "title": "Lint for the reserved ABI of bool",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "est31",
+  "created_at": "2017-11-21T23:31:31Z",
+  "closed_at": "2018-02-02T06:14:24Z",
+  "labels": [
+    "T-compiler",
+    "T-lang",
+    "final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 359593446,
+      "author": "withoutboats",
+      "created_at": "2018-01-22T22:32:46Z",
+      "updated_at": "2018-01-22T22:32:46Z",
+      "body": "@rfcbot fcp close\n\nBased on the survey done over the last few days, I propose to close this PR (which adds a lint based on the fact that `bool` is unspecified) by specifying the representation of bool:\n\n* `bool` has the same representation as the platform's `_Bool` type.\n* We document this, and also document that on every platform we currently support, this means that the size of `bool` is 1."
+    },
+    {
+      "id": 359593449,
+      "author": "rfcbot",
+      "created_at": "2018-01-22T22:32:46Z",
+      "updated_at": "2018-02-01T18:04:51Z",
+      "body": "Team member @withoutboats has proposed to close this. The next step is review by the rest of the tagged teams:\n\n* [x] @Zoxc\n* [x] @arielb1\n* [x] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [x] @estebank\n* [x] @jseyfried\n* [x] @michaelwoerister\n* [x] @nikomatsakis\n* [x] @nrc\n* [x] @petrochenkov\n* [x] @pnkfelix\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/RFCBOT.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 362351652,
+      "author": "rfcbot",
+      "created_at": "2018-02-01T18:05:05Z",
+      "updated_at": "2018-02-01T18:05:05Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/46176#issuecomment-359593449). :bell:"
+    }
+  ]
+}

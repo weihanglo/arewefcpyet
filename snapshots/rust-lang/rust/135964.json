@@ -1,0 +1,53 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 135964,
+  "title": "Make cenum_impl_drop_cast a hard error",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "ehuss",
+  "created_at": "2025-01-24T00:46:01Z",
+  "closed_at": "2025-02-06T00:17:56Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 2611643565,
+      "author": "traviscross",
+      "created_at": "2025-01-24T05:38:28Z",
+      "updated_at": "2025-01-24T05:39:39Z",
+      "body": "@rfcbot fcp merge\n\nWe [decided in 2016](https://github.com/rust-lang/rust/issues/35941#issuecomment-242544717) that...\n\n> We like the idea of making it an error to coerce an enum to an integer if that enum type supports `Drop` -- presuming it doesn't have impact in practice (which seems likely).\n\nSeems maybe time to follow all the way through.\n"
+    },
+    {
+      "id": 2611643600,
+      "author": "rfcbot",
+      "created_at": "2025-01-24T05:38:30Z",
+      "updated_at": "2025-01-24T17:20:28Z",
+      "body": "Team member @traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @scottmcm\n* [ ] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2612311710,
+      "author": "nikomatsakis",
+      "created_at": "2025-01-24T11:35:56Z",
+      "updated_at": "2025-01-24T11:35:56Z",
+      "body": "@rfcbot reviewed "
+    },
+    {
+      "id": 2612312078,
+      "author": "rfcbot",
+      "created_at": "2025-01-24T11:36:08Z",
+      "updated_at": "2025-01-24T11:36:08Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/135964#issuecomment--1683323696). :bell:"
+    },
+    {
+      "id": 2630702061,
+      "author": "rfcbot",
+      "created_at": "2025-02-03T11:37:57Z",
+      "updated_at": "2025-02-03T11:37:57Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/135964#issuecomment--1683323696), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

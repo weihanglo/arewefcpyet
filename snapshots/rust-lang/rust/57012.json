@@ -1,0 +1,121 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 57012,
+  "title": "Stabilize never_type *again*",
+  "kind": "issue",
+  "state": "closed",
+  "author": "cramertj",
+  "created_at": "2018-12-20T17:55:25Z",
+  "closed_at": "2019-11-21T17:52:22Z",
+  "labels": [
+    "T-lang",
+    "T-libs-api"
+  ],
+  "comments": [
+    {
+      "id": 449083555,
+      "author": "cramertj",
+      "created_at": "2018-12-20T17:57:36Z",
+      "updated_at": "2018-12-20T17:57:36Z",
+      "body": "@rfcbot fcp merge\n\nc'mon, rfcbot!"
+    },
+    {
+      "id": 449083559,
+      "author": "rfcbot",
+      "created_at": "2018-12-20T17:57:37Z",
+      "updated_at": "2019-06-26T17:48:06Z",
+      "body": "Team member @cramertj has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Centril\n* [x] @Kimundi\n* [x] @SimonSapin\n* [x] @alexcrichton\n* [x] @aturon\n* [x] @cramertj\n* [x] @dtolnay\n* [x] @eddyb\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @nrc\n* [x] @pnkfelix\n* [x] @scottmcm\n* [x] @sfackler\n* [x] @withoutboats\n\nConcerns:\n\n* ~~49039-needs-decision~~ resolved by https://github.com/rust-lang/rust/issues/57012#issuecomment-450354662\n* fallback (https://github.com/rust-lang/rust/issues/57012#issuecomment-449098855)\n* ~~from-impl~~ resolved by https://github.com/rust-lang/rust/issues/57012#issuecomment-452183165\n* ~~fundamental-and-fn-traits~~ resolved by https://github.com/rust-lang/rust/issues/57012#issuecomment-450026808\n* ~~impls~~ resolved by https://github.com/rust-lang/rust/issues/57012#issuecomment-449865955\n* indirect-coherence-breakage (https://github.com/rust-lang/rust/issues/57012#issuecomment-460740678)\n* ~~more-elaborate-report~~ resolved by https://github.com/rust-lang/rust/issues/57012#issuecomment-452490521\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 449095770,
+      "author": "SimonSapin",
+      "created_at": "2018-12-20T18:40:37Z",
+      "updated_at": "2018-12-20T18:48:24Z",
+      "body": "@rfcbot concern impls\n\nThe remaining unchecked checkbox in the description of https://github.com/rust-lang/rust/issues/35121 is:\n\n> What traits should we implement for `!`? The initial PR #35162 includes `Ord` and a few others. This is probably more of a T-libs issue, so I'm adding that tag to the issue.\n\nStabilizing `!` and then (in a) later (release cycle) adding a new impl of existing traits is not a breaking change, is it? If not, this doesn’t need to be a blocker and let’s mark this as resolved immediately.\n\nIf it is, let’s discuss it in this issue. Currently in https://doc.rust-lang.org/nightly/std/primitive.never.html we have:\n\n```rust\nimpl Hash for !\nimpl Copy for !\nimpl Debug for !\nimpl Clone for !\nimpl PartialOrd<!> for !\nimpl Ord for !\nimpl Eq for !\nimpl PartialEq<!> for !\nimpl Display for !\nimpl Error for !\nimpl Termination for !\n```\n\n@rust-lang/libs, anything to add?"
+    },
+    {
+      "id": 449098855,
+      "author": "SimonSapin",
+      "created_at": "2018-12-20T18:51:34Z",
+      "updated_at": "2018-12-20T18:51:34Z",
+      "body": "@rfcbot concern fallback\n\nIn addition to reverting the stabilization, https://github.com/rust-lang/rust/pull/50121 also reverted “to the previous fallback semantics (i.e. it is once again dependent on whether the crate has opted into `#[feature(never_type)]`”.\n\nAs far as I understand, this is about type inference of a diverging expression like `panic!(…)`, where there is no constraint from surrounding code.\n\nWhen it previously landed in Nightly, we found out https://github.com/rust-lang/rust/issues/35121#issuecomment-380790789 that the fallback change could cause some previously-valid code to not compile anymore: https://github.com/rust-lang/rust/issues/48950#issuecomment-380255783, and some (other) previously-valid `unsafe` code to now have Undefined Behavior https://github.com/rust-lang/rust/issues/48950#issuecomment-380603530 (returning `Result<!, _>::Ok` in reachable/reached code)."
+    },
+    {
+      "id": 449158560,
+      "author": "Centril",
+      "created_at": "2018-12-20T22:38:57Z",
+      "updated_at": "2018-12-20T22:38:57Z",
+      "body": "Noting so I/we remember from this week's T-lang meeting:\n\n@rfcbot concern fundamental-and-fn-traits\n\nWe had some discussion around `Fn*` traits (which are `#[fundamental]`) and `!`. (Are there other fundamental traits?) @cramertj and @withoutboats had some ideas that would be nice to hear more in-depth about.\n\n@rfcbot concern more-elaborate-report\n\nIt would be nice to have all the behavior changes more clearly specified in one place before we stabilize so it's clear what is being stabilized.\n\n@rfcbot concern from-impl\n\nNoting this as a concern temporarily until conversation has resolved itself."
+    },
+    {
+      "id": 449865955,
+      "author": "SimonSapin",
+      "created_at": "2018-12-25T18:03:55Z",
+      "updated_at": "2018-12-25T18:03:55Z",
+      "body": "https://github.com/rust-lang/rust/issues/57012#issuecomment-449096910\n>  it's not a breaking change AFAIK, so we can add them over time.\n\n@rfcbot resolve impls\n\n----\n\n@cramertj How do you feel about making this issue explicitly **not** propose any change to type inference fallback from `()` to `!`, and leave that change to future discussions? This would resolve my \"fallback\" concern: https://github.com/rust-lang/rust/issues/57012#issuecomment-449098855"
+    },
+    {
+      "id": 450026808,
+      "author": "Centril",
+      "created_at": "2018-12-26T21:10:09Z",
+      "updated_at": "2018-12-26T21:10:09Z",
+      "body": "> TL;DR: We shouldn't implement the `Fn` traits for `!`, because they have an associated type and we'd have to choose what it is. One option would be to choose `!`, but there's no real logical / fundamental reason for this. Instead, providing this implementation would actually prevent users from implementing custom traits for `!` where they also wanted to add a blanket impl over all `T: Fn...`. This seems like a potentially useful thing to do, whereas using `!` as a `Fn...<...> -> !` or `Fn...<...> -> ()` seems not particularly useful.\n\n@rfcbot resolve fundamental-and-fn-traits"
+    },
+    {
+      "id": 450283061,
+      "author": "Centril",
+      "created_at": "2018-12-28T03:40:22Z",
+      "updated_at": "2018-12-28T03:46:14Z",
+      "body": "Do we want to reopen https://github.com/rust-lang/rust/pull/49039? cc @scottmcm \n\n@rfcbot concern 49039-needs-decision\n\n---------------\n\n@SimonSapin \n\n> I believe this would be compatible to add later, after the never type is stabilized. And so this doesn’t need to block this FCP. @Centril, does this resolve your `from-impl` concern?\n\nOur rules around coherence are not simple, so extending them needs careful thought. For now, in the absence of stable specialization, I think a better solution would be akin to what @glaebhoerl suggested and which @scottjmaddox [has written about](https://scottjmaddox.github.io/Reserving-trait-impl%27s-in-Rust/). I think this would also be useful on other occasions as well, so we should imo add some `#[rustc_reserved] impl<T> From<!> for T {}`.\n\n> \n> > If we're ever going to make this change (and I think we should), then I think we should do it now and for all editions.\n\nI agree with @cramertj; Having tyvars fallback to `()` does seem like a singularly poor choice as @nikomatsakis put it.\n\n> \n> Ok, then we are left with my concern from [#57012 (comment)](https://github.com/rust-lang/rust/issues/57012#issuecomment-449098855).\n\n> What do we do about code that used to compile but doesn’t anymore with this change?\n\nIt's unfortunate, but I think we should fix what I can only call a bug in the type system. It's also explicitly noted in [RFC 1122](https://github.com/rust-lang/rfcs/blob/master/text/1122-language-semver.md#underspecified-language-semantics) that changes to type inference and fallback are considered acceptable **_(tho certainly we should be mindful of impact)_**. The language team already decided once that it was OK with the change and I see no reason to change our minds.\n\n> About unsafe code that used to be sound but has UB with this change?\n> \n> I spent _days_ in that particular debugging rabbit hole.\n\nFor the UB, it seems to me that we could have a correctness lint akin to https://github.com/rust-lang/rust/issues/39216 in the compiler or in clippy to catch these. Maybe we could limit the lint to `unsafe { .. }` blocks?\n\n---------------------\n\n@cramertj \n\n> That was done [here](https://github.com/rust-lang/rust/issues/48950), and is linked above-- sorry if it was hard to find.\n\nThanks for the link; I did read that one but didn't find it satisfactory. Is that summary issue fully up to date? After reading the entirely of the RFC, tracking issue, and summary issue, ideally I'd still like a report in *this issue* that includes:\n\n- Everything in https://github.com/rust-lang/rust/issues/48950.\n- Divergences from the RFC and why.\n- Locations of all relevant test files (run-pass, compile-pass, compile-fail, ui...). In particular, test files for fallback seems important.\n- A more exactly specified behaviour of what unification variables default to `!`.\n  For example, `None` doesn't fallback to `Option<!>`. A rationale for this would be helpful.\n  Also, after stabilizing, are there any unification variables falling back to `()`?\n  cc @nikomatsakis "
+    },
+    {
+      "id": 450354662,
+      "author": "Centril",
+      "created_at": "2018-12-28T12:51:21Z",
+      "updated_at": "2018-12-28T12:51:21Z",
+      "body": "> The decision to do this was already made, only its execution was delayed. We need to make sure to land it in the same release cycle as stabilization of ! (I’m not sure where to track that exactly) but that happens after FCP, so it shouldn’t be a concern that blocks FCP from starting.\n\n@SimonSapin ah; alright, just wanted to make sure we were aware / it didn't slip. :)\n@rfcbot resolve 49039-needs-decision\n\n> In the [#48950 (comment)](https://github.com/rust-lang/rust/issues/48950#issuecomment-380603530) case, the fallback occurred outside of any `unsafe` block. (The inferred type that changed from `()` to `!` was used as the return type of a generic FFI call: https://docs.rs/objc/0.2.5/objc/macro.msg_send.html. The crate’s documentation suggests using `let _: () = msg_send!(…);` to force the return type, but many users didn’t.)\n\nAlright, seems like we should lint outside of `unsafe` blocks as well then."
+    },
+    {
+      "id": 452183165,
+      "author": "Centril",
+      "created_at": "2019-01-08T05:47:08Z",
+      "updated_at": "2019-01-08T05:47:08Z",
+      "body": "Taking @cramertj's notes in https://github.com/rust-lang/rust/issues/57012#issuecomment-452150775 into account I think I've come to the realization that the future proofing hack doesn't buy much. Either `impl<T> From<!> for T` will become available to us via specialization and the proofing doesn't affect that, or we'll use the coherence \"hack\". A third solution doesn't seem likely and as such:\n\n@rfcbot resolve from-impl\n\nStill, having a `#[rustc_reserve]` mechanism may prove useful in other circumstances but it need not block `never_type`'s stabilization."
+    },
+    {
+      "id": 452490521,
+      "author": "Centril",
+      "created_at": "2019-01-08T23:33:16Z",
+      "updated_at": "2019-01-08T23:33:16Z",
+      "body": "@rfcbot resolve more-elaborate-report\n@rfcbot reviewed"
+    },
+    {
+      "id": 460738555,
+      "author": "arielb1",
+      "created_at": "2019-02-05T17:57:29Z",
+      "updated_at": "2019-02-05T18:03:38Z",
+      "body": "@rfcbot concern indirect-coherence-breakage\n\nIf we stabilize `!` without implementing `From<!> for T`, it will be possible for people to rely on `From<!> for MyLocalType` it not being implemented:\n\n```Rust\n# #![feature(never_type)]\n\nstruct Foo;\ntrait Xyz { type T; }\nimpl Xyz for Foo { type T = (); }\nimpl<T> Xyz for T where T: From<!> { type T = u32; }\n```\n\nTherefore, if we want to keep the ability to implement `From<!> for T`, we need to prevent people from relying on that sort of \"indirect coherence\". I see two feasible ways to do that:\n1. Make a \"compiler magic\" `impl<T> From<!> for T`, using \"magic\" to bypass the coherence problems. This should not have any more complications than the existing `overlapping_marker_trait`, but has the annoying problem of being a non-conservative extension to the language.\n2. Make a \"negative-reasoning only\" impl for `impl<T> From<!> for T`. This also requires some sort of \"compiler magic\", but fairly easy one. This impl wouldn't be usable \"normally\" (even through specialization), but it will make the above set of impls cause a coherence error.\n    In that case, users will still be able to implement `From<!> for MyType` for their own types, keeping the usefulness, and we'll eventually be able to add a `for<T> From<!> for T` impl.\n\n    Actually, in this option, the standard way of implementing lattice specialization would have some problems with this sort of user impl:\n    ```Rust\n    trait Foo {}\n    impl Foo for ! {}\n    impl Foo for OtherType {}\n    impl<T: Foo> From<T> for MyType { /* .. */ }\n    ```\n    This occurs because we can't have the \"lattice\" impl be in libcore. So we could prohibit these sorts of impls as well (allowing only `impl From<!> for MyType<...>`), requiring all \"conflicting\" impls other than the \"diagnoal\" impl to be specializations of \"From<!> for T\"."
+    },
+    {
+      "id": 460740678,
+      "author": "eddyb",
+      "created_at": "2019-02-05T18:03:23Z",
+      "updated_at": "2019-02-05T18:03:23Z",
+      "body": "@rfcbot concern indirect-coherence-breakage\n\n<hr/>\n\n*Originally raised by @arielb1 in https://github.com/rust-lang/rust/issues/57012#issuecomment-460738555 (i.e. I'm doing manual @rfcbot delegation, let me know if there's a better way to do this)*\n\n<hr/>\n\nIf we stabilize `!` without implementing `From<!> for T`, it will be possible for people to rely on `From<!> for MyLocalType` it not being implemented:\n\n```Rust\n# #![feature(never_type)]\n\nstruct Foo;\ntrait Xyz { type T; }\nimpl Xyz for Foo { type T = (); }\nimpl<T> Xyz for T where T: From<!> { type T = u32; }\n```\n\nTherefore, if we want to keep the ability to implement `From<!> for T`, we need to prevent people from relying on that sort of \"indirect coherence\". I see two feasible ways to do that:\n1. Make a \"compiler magic\" `impl<T> From<!> for T`, using \"magic\" to bypass the coherence problems. This should not have any more complications than the existing `overlapping_marker_trait`, but has the annoying problem of being a non-conservative extension to the language.\n2. Make a \"negative-reasoning only\" impl for `impl<T> From<!> for T`. This also requires some sort of \"compiler magic\", but fairly easy one. This impl wouldn't be usable \"normally\" (even through specialization), but it will make the above set of impls cause a coherence error.\n    In that case, users will still be able to implement `From<!> for MyType` for their own types, keeping the usefulness, and we'll eventually be able to add a `for<T> From<!> for T` impl.\n\n    Actually, in this option, the standard way of implementing lattice specialization would have some problems with this sort of user impl:\n    ```Rust\n    trait Foo {}\n    impl Foo for ! {}\n    impl Foo for OtherType {}\n    impl<T: Foo> From<T> for MyType { /* .. */ }\n    ```\n    This occurs because we can't have the \"lattice\" impl be in libcore. So we could prohibit these sorts of impls as well (allowing only `impl From<!> for MyType<...>`), requiring all \"conflicting\" impls other than the \"diagnoal\" impl to be specializations of \"From<!> for T\"."
+    },
+    {
+      "id": 541381519,
+      "author": "Centril",
+      "created_at": "2019-10-13T03:20:22Z",
+      "updated_at": "2019-10-13T03:20:22Z",
+      "body": "Canceling FCP here in favor of the one in https://github.com/rust-lang/rust/pull/65355.\n\n@rfcbot cancel"
+    },
+    {
+      "id": 541381520,
+      "author": "rfcbot",
+      "created_at": "2019-10-13T03:20:23Z",
+      "updated_at": "2019-10-13T03:20:23Z",
+      "body": "@Centril proposal cancelled."
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 68122,
+  "title": "Stabilize `#[repr(transparent)]` on `enum`s in Rust 1.42.0",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "Centril",
+  "created_at": "2020-01-11T07:55:34Z",
+  "closed_at": "2020-01-27T03:02:29Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 573293055,
+      "author": "Centril",
+      "created_at": "2020-01-11T07:56:49Z",
+      "updated_at": "2020-01-11T07:56:49Z",
+      "body": "# Stabilization proposal\n\nDear community & language team,\nI propose that we stabilize `#![feature(transparent_enums)]`.\n\n@rfcbot merge\n\nTracking issue: https://github.com/rust-lang/rust/issues/60405\nVersion target: 1.42 (2020-01-30 => beta, 2020-03-12 => stable).\n\nPlease see the attached report above for details."
+    },
+    {
+      "id": 573293058,
+      "author": "rfcbot",
+      "created_at": "2020-01-11T07:56:50Z",
+      "updated_at": "2020-01-16T20:34:17Z",
+      "body": "Team member @Centril has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Centril\n* [ ] @cramertj\n* [x] @eddyb\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 573669679,
+      "author": "nikomatsakis",
+      "created_at": "2020-01-13T13:44:44Z",
+      "updated_at": "2020-01-13T13:44:44Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 575317484,
+      "author": "joshtriplett",
+      "created_at": "2020-01-16T19:53:08Z",
+      "updated_at": "2020-01-16T19:53:08Z",
+      "body": "We should document the behavior of combining `repr(u32)` and similar with `repr(transparent)`. Right now that's an error, which is reasonable. In the future we might want to define that explicitly.\n\nBut the current behavior seems reasonable, so:\n@rfcbot reviewed"
+    },
+    {
+      "id": 575334477,
+      "author": "Centril",
+      "created_at": "2020-01-16T20:34:55Z",
+      "updated_at": "2020-01-16T20:34:55Z",
+      "body": "Wake up bot :)\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 575334509,
+      "author": "rfcbot",
+      "created_at": "2020-01-16T20:34:59Z",
+      "updated_at": "2020-01-16T20:34:59Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/68122#issuecomment-573293058). :bell:"
+    },
+    {
+      "id": 578541146,
+      "author": "rfcbot",
+      "created_at": "2020-01-26T20:42:28Z",
+      "updated_at": "2020-01-26T20:42:28Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/68122#issuecomment-573293058), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

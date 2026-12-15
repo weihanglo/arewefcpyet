@@ -1,0 +1,53 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 8267,
+  "title": "Support `{prefix}` and `{lowerprefix}` markers in `config.json` `dl` key",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "drmikehenry",
+  "created_at": "2020-05-22T15:29:47Z",
+  "closed_at": "2020-06-08T14:47:39Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-cargo",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 634098522,
+      "author": "alexcrichton",
+      "created_at": "2020-05-26T15:29:27Z",
+      "updated_at": "2020-05-26T15:29:27Z",
+      "body": "Thanks for the PR and seems reasonable to me! I'm not sure that `{prefix}` and `{lowerprefix}` are the best names here but we can always bikeshed. In any case this is some new stable surface area, so I'm going to canvas the team:\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 634121267,
+      "author": "rfcbot",
+      "created_at": "2020-05-26T16:06:56Z",
+      "updated_at": "2020-05-28T16:42:39Z",
+      "body": "Team member @alexcrichton has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Eh2406\n* [x] @alexcrichton\n* [x] @ehuss\n* [x] @joshtriplett\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 634129506,
+      "author": "joshtriplett",
+      "created_at": "2020-05-26T16:21:28Z",
+      "updated_at": "2020-05-26T16:21:28Z",
+      "body": "I've had several discussions with some of the folks involved with creating the original directory structure with these prefix subdirectories, and each time, they've expressed regret at the use of those directories; they're much less relevant on modern filesystems. That shouldn't stop us from supporting the directory structure we have; I'm only mentioning it because anyone creating a *new* registry should seriously evaluate the directory structure and figure out what works best, rather than assuming that \"Rust's upstream registry did it so it's probably a good idea\". :smile:\n\nThat said, having support for this seems reasonable:\n@rfcbot reviewed"
+    },
+    {
+      "id": 634146170,
+      "author": "rfcbot",
+      "created_at": "2020-05-26T16:51:30Z",
+      "updated_at": "2020-05-26T16:51:30Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/cargo/pull/8267#issuecomment-634121267). :bell:"
+    },
+    {
+      "id": 639626439,
+      "author": "rfcbot",
+      "created_at": "2020-06-05T16:51:32Z",
+      "updated_at": "2020-06-05T16:51:32Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/cargo/pull/8267#issuecomment-634121267), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

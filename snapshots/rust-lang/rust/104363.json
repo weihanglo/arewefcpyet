@@ -1,0 +1,47 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 104363,
+  "title": "Make `unused_allocation` lint against `Box::new` too",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "WaffleLapkin",
+  "created_at": "2022-11-13T14:11:26Z",
+  "closed_at": "2023-03-11T21:12:55Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "S-waiting-on-fcp",
+    "T-compiler",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1376858351,
+      "author": "oli-obk",
+      "created_at": "2023-01-10T07:53:08Z",
+      "updated_at": "2023-01-10T07:53:08Z",
+      "body": "The changes of this PR are documented in the main post. TLDR: we're making a lint smarter, which means it will trigger on code it previously did not trigger on.\n\n@rfcbot merge"
+    },
+    {
+      "id": 1376858371,
+      "author": "rfcbot",
+      "created_at": "2023-01-10T07:53:10Z",
+      "updated_at": "2023-02-28T15:55:35Z",
+      "body": "Team member @oli-obk has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Aaron1011\n* [x] @cjgillot\n* [x] @davidtwco\n* [x] @eddyb\n* [x] @estebank\n* [x] @lcnr\n* [x] @matthewjasper\n* [x] @michaelwoerister\n* [x] @nagisa\n* [ ] @nikomatsakis\n* [x] @oli-obk\n* [x] @petrochenkov\n* [x] @pnkfelix\n* [ ] @wesleywiser\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1448434162,
+      "author": "rfcbot",
+      "created_at": "2023-02-28T15:59:03Z",
+      "updated_at": "2023-02-28T15:59:03Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/104363#issuecomment-1376858371). :bell:"
+    },
+    {
+      "id": 1464040976,
+      "author": "rfcbot",
+      "created_at": "2023-03-10T16:15:03Z",
+      "updated_at": "2023-03-10T16:15:03Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/104363#issuecomment-1376858371), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

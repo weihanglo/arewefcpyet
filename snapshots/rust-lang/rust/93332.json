@@ -1,0 +1,56 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 93332,
+  "title": "Tracking Issue for asm_const",
+  "kind": "issue",
+  "state": "closed",
+  "author": "Amanieu",
+  "created_at": "2022-01-26T15:45:41Z",
+  "closed_at": "2024-08-16T13:31:48Z",
+  "labels": [
+    "A-inline-assembly",
+    "B-unstable",
+    "C-tracking-issue",
+    "F-asm",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 2112913834,
+      "author": "joshtriplett",
+      "created_at": "2024-05-15T15:53:06Z",
+      "updated_at": "2024-05-15T15:53:06Z",
+      "body": "@rfcbot merge"
+    },
+    {
+      "id": 2112913896,
+      "author": "rfcbot",
+      "created_at": "2024-05-15T15:53:09Z",
+      "updated_at": "2024-05-15T16:09:51Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n* [x] @tmandry\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2112916500,
+      "author": "rfcbot",
+      "created_at": "2024-05-15T15:54:25Z",
+      "updated_at": "2024-05-15T15:54:25Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/93332#issuecomment-2112913896). :bell:"
+    },
+    {
+      "id": 2112947379,
+      "author": "tmandry",
+      "created_at": "2024-05-15T16:09:21Z",
+      "updated_at": "2024-05-15T16:09:21Z",
+      "body": "We [discussed](https://hackmd.io/FA_eVlT3QlG_a_lr90yx6A?both#Tracking-Issue-for-asm_const-rust93332) this in today's lang meeting and I wanted to document the reasons for allowing `const` without braces here:\n\n* The expression always goes to the next comma; there's no more complex expressions where you would want to have, e.g. `const { FOO / 2 } - bar`.\n* It's consistent with other non-bracy things like `inout`.\n\nAn example:\n\n```rust\n    asm!(\n        \"mov {tmp}, {x}\",\n        \"shl {tmp}, {one}\",\n        \"shl {x}, {two}\",\n        \"add {x}, {tmp}\",\n        x = inout(reg) x,\n        tmp = out(reg) _,\n        one = const 1,\n        two = const 1 + 1,\n        thing = in(reg) 2 * f(), // already valid. \n    );\n```\n\nAllowing arbitrary string substitution (including, e.g., in the middle of a label like `jmp label_{my_const}`) is interesting, but feels consistent since the syntax is shared by format strings, and seems like a natural extension of the substitution we already do for asm!.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 2131317181,
+      "author": "rfcbot",
+      "created_at": "2024-05-25T16:00:54Z",
+      "updated_at": "2024-05-25T16:00:54Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/93332#issuecomment-2112913896), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

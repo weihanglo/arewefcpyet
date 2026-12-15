@@ -1,0 +1,55 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 73265,
+  "title": "mv std libs to library/",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "mark-i-m",
+  "created_at": "2020-06-12T02:34:22Z",
+  "closed_at": "2020-07-28T03:01:26Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-compiler",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors"
+  ],
+  "comments": [
+    {
+      "id": 646080755,
+      "author": "pnkfelix",
+      "created_at": "2020-06-18T15:06:01Z",
+      "updated_at": "2020-06-18T15:06:01Z",
+      "body": "Discussed in [T-compiler meeting](https://zulip-archive.rust-lang.org/238009tcompilermeetings/42541weeklymeeting2020061854818.html#201279161).\n\nDecided that best way to get buy-in on the final proposal (or at least part (1) of it) posed in https://github.com/rust-lang/rust/pull/73265#issuecomment-643416610 via an FCP checkbox list from the team.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 646080779,
+      "author": "rfcbot",
+      "created_at": "2020-06-18T15:06:02Z",
+      "updated_at": "2020-06-28T19:44:20Z",
+      "body": "Team member @pnkfelix has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @SimonSapin\n* [x] @dtolnay\n* [x] @eddyb\n* [x] @estebank\n* [x] @matthewjasper\n* [x] @nagisa\n* [x] @nikomatsakis\n* [x] @oli-obk\n* [x] @petrochenkov\n* [x] @pnkfelix\n* [x] @sfackler\n* [ ] @varkor\n* [x] @wesleywiser\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 646259354,
+      "author": "dtolnay",
+      "created_at": "2020-06-18T19:22:30Z",
+      "updated_at": "2020-06-18T19:22:30Z",
+      "body": "Accepting under the understanding that this PR isn't the intended end state, as per https://github.com/rust-lang/rust/pull/73265#issuecomment-643416610. \"src\" + \"std\" at the top isn't great if you are looking for the source of std. Something like \"compiler\" + \"library\" + \"tools\" + \"ci\" + \"docs\" seems clearest to me.\n<p align=\"center\"><img alt=\"screenshot\" width=\"40%\" src=\"https://user-images.githubusercontent.com/1940490/85062783-f2b14480-b15d-11ea-8cf5-480397c9eedd.png\"></p>\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 650812587,
+      "author": "rfcbot",
+      "created_at": "2020-06-28T19:44:51Z",
+      "updated_at": "2020-06-28T19:44:51Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/73265#issuecomment-646080779). :bell:"
+    },
+    {
+      "id": 655722828,
+      "author": "rfcbot",
+      "created_at": "2020-07-08T19:53:52Z",
+      "updated_at": "2020-07-08T19:53:52Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/73265#issuecomment-646080779), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

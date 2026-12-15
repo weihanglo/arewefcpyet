@@ -1,0 +1,51 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 8441,
+  "title": "Finish implementation of `-Zextra-link-arg`.",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "reitermarkus",
+  "created_at": "2020-07-02T10:59:02Z",
+  "closed_at": "2020-11-18T22:14:27Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-cargo"
+  ],
+  "comments": [
+    {
+      "id": 680184705,
+      "author": "ehuss",
+      "created_at": "2020-08-25T18:05:24Z",
+      "updated_at": "2020-08-25T18:05:24Z",
+      "body": "@davidhewitt  It looks like dependencies that use `rustc-link-arg-bins` should pass those args to the binary.  Can you put together a minimal repro showing that it does not?\n\nSorry again for the delay on this.  I think this seems reasonable to move forward with.\n\n@rust-lang/cargo This is an unstable feature which allows build scripts to specify link args for additional targets. cdylib is already supported on stable, but this adds unstable support for bins, and \"all targets\".  If people need finer-grained target selection, the syntax suggested in https://github.com/rust-lang/cargo/pull/8441#issuecomment-659013313 could be used as needed.  I'm going to FCP this, even though it is unstable, since we've been discussing it off and on.\n\n@rfcbot merge\n"
+    },
+    {
+      "id": 680184733,
+      "author": "rfcbot",
+      "created_at": "2020-08-25T18:05:27Z",
+      "updated_at": "2020-11-09T18:46:48Z",
+      "body": "Team member @ehuss has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Eh2406\n* [x] @alexcrichton\n* [x] @ehuss\n* [x] @joshtriplett\n\nConcerns:\n\n* rustc-link-arg should match all linkable targets (https://github.com/rust-lang/cargo/pull/8441#issuecomment-680205266)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 680205266,
+      "author": "ehuss",
+      "created_at": "2020-08-25T18:45:58Z",
+      "updated_at": "2020-08-25T18:45:58Z",
+      "body": "`rustc-link-arg-bins` is just binary targets, those that are specified with `[[bin]]` or in the bins directory. This mirrors the `--bins` command-line flag.\n\n`rustc-link-arg` is supposed to apply to everything \"linkable\", tests, bins, benchmarks, cdylib, etc.  However, on closer inspection, I see that this PR does not do that.  (Sorry, I thought I had tested that.)\n\n@rfcbot concern rustc-link-arg should match all linkable targets\n\n@reitermarkus do you think you could look at that?\n"
+    },
+    {
+      "id": 724202718,
+      "author": "ehuss",
+      "created_at": "2020-11-09T18:44:36Z",
+      "updated_at": "2020-11-09T18:44:36Z",
+      "body": "Thanks!\n\n@rfcbot resolve rustc-link-arg\n\n@alexcrichton I think the concern was resolved.\n"
+    },
+    {
+      "id": 724204148,
+      "author": "ehuss",
+      "created_at": "2020-11-09T18:46:57Z",
+      "updated_at": "2020-11-09T18:46:57Z",
+      "body": "@rfcbot resolve rustc-link-arg should match all linkable targets"
+    }
+  ]
+}

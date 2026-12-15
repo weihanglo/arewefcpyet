@@ -1,0 +1,85 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 71146,
+  "title": "Tracking Issue for raw slice len() method (slice_ptr_len, const_slice_ptr_len)",
+  "kind": "issue",
+  "state": "closed",
+  "author": "neocturne",
+  "created_at": "2020-04-14T19:31:50Z",
+  "closed_at": "2024-04-13T07:01:57Z",
+  "labels": [
+    "A-raw-pointers",
+    "A-slice-vec",
+    "B-unstable",
+    "C-tracking-issue",
+    "I-libs-radar",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 2007682094,
+      "author": "Amanieu",
+      "created_at": "2024-03-19T16:55:19Z",
+      "updated_at": "2024-03-19T16:55:19Z",
+      "body": "We discussed this in the libs-api meeting and we are happy to stabilize these as-is.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 2007682166,
+      "author": "rfcbot",
+      "created_at": "2024-03-19T16:55:21Z",
+      "updated_at": "2024-03-19T23:04:13Z",
+      "body": "Team member @Amanieu has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [x] @m-ou-se\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2007743565,
+      "author": "rfcbot",
+      "created_at": "2024-03-19T17:23:40Z",
+      "updated_at": "2024-03-19T17:23:40Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/71146#issuecomment-2007682166). :bell:"
+    },
+    {
+      "id": 2014623646,
+      "author": "Amanieu",
+      "created_at": "2024-03-22T08:43:48Z",
+      "updated_at": "2024-03-22T08:43:48Z",
+      "body": "I've added `NonNull::is_empty` to the tracking issue.\n\nI'll restart the FCP to make sure everyone is aware of the change.\n\n@rfcbot fcp cancel"
+    },
+    {
+      "id": 2014623688,
+      "author": "rfcbot",
+      "created_at": "2024-03-22T08:43:49Z",
+      "updated_at": "2024-03-22T08:43:49Z",
+      "body": "@Amanieu proposal cancelled."
+    },
+    {
+      "id": 2014623836,
+      "author": "Amanieu",
+      "created_at": "2024-03-22T08:43:55Z",
+      "updated_at": "2024-03-22T08:43:55Z",
+      "body": "@rfcbot fcp merge"
+    },
+    {
+      "id": 2014623904,
+      "author": "rfcbot",
+      "created_at": "2024-03-22T08:43:58Z",
+      "updated_at": "2024-03-22T13:41:10Z",
+      "body": "Team member @Amanieu has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [x] @m-ou-se\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2014680124,
+      "author": "rfcbot",
+      "created_at": "2024-03-22T09:22:39Z",
+      "updated_at": "2024-03-22T09:22:39Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/71146#issuecomment-2014623904). :bell:"
+    },
+    {
+      "id": 2029474902,
+      "author": "rfcbot",
+      "created_at": "2024-04-01T09:27:58Z",
+      "updated_at": "2024-04-01T09:27:58Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/71146#issuecomment-2014623904), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

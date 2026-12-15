@@ -1,0 +1,60 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 84147,
+  "title": "Cautiously add IntoIterator for arrays by value",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "cuviper",
+  "created_at": "2021-04-13T00:10:09Z",
+  "closed_at": "2021-04-25T09:57:21Z",
+  "labels": [
+    "A-array",
+    "A-iterators",
+    "S-waiting-on-bors",
+    "S-waiting-on-fcp",
+    "T-lang",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "needs-fcp",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 818988909,
+      "author": "scottmcm",
+      "created_at": "2021-04-13T19:14:11Z",
+      "updated_at": "2021-04-13T19:20:06Z",
+      "body": "Being able to finally have this impl would be a huge win, so I'll make the motion that we do this.\n\n@rfcbot fcp merge\n\nSee the first two comments in https://github.com/rust-lang/rust/issues/84133 for more details about it.\n\nIt's my understanding that the name resolution hack:\n- Means that the *impl* is available everywhere, so things like `.chain([1, 2, 3])` will start working.\n- Affects only *method* resolution, so `IntoIterator::into_iter([1, 2, 3])` will work on all editions.\n- Is restricted to only array-typed receivers, so cannot affect any user types or other containers. \\\n   And that's not after `deref`, so this will still give slice iterators for `&[impl Copy; N]`.\n- Could still be removed in future, as the addition is officially \"minor\" under the evolution RFC. \\\n  (just that it's heavily impactful in practice, so we've wanted to be extra careful.)\n\nThis is tagged both libs+lang, which seems appropriate.  Libs clearly needs to sign off on the trait impl, and we discussed in a previous lang meeting that anything with user-visible effects on language semantics for stable APIs should have lang FCPs, even if they're implemented as not-planned-to-ever-stabilize `rustc_*` attributes."
+    },
+    {
+      "id": 818988924,
+      "author": "rfcbot",
+      "created_at": "2021-04-13T19:14:13Z",
+      "updated_at": "2021-04-14T19:20:10Z",
+      "body": "Team member @scottmcm has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @cramertj\n* [x] @dtolnay\n* [x] @joshtriplett\n* [x] @m-ou-se\n* [x] @nikomatsakis\n* [ ] @pnkfelix\n* [x] @scottmcm\n* [ ] @sfackler\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 818990601,
+      "author": "nikomatsakis",
+      "created_at": "2021-04-13T19:17:15Z",
+      "updated_at": "2021-04-13T19:17:15Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 819772752,
+      "author": "rfcbot",
+      "created_at": "2021-04-14T19:24:05Z",
+      "updated_at": "2021-04-14T19:24:05Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/84147#issuecomment-818988924). :bell:"
+    },
+    {
+      "id": 826141808,
+      "author": "rfcbot",
+      "created_at": "2021-04-24T19:26:24Z",
+      "updated_at": "2021-04-24T19:26:24Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/84147#issuecomment-818988924), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

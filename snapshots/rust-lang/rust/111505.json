@@ -1,0 +1,88 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 111505,
+  "title": "Made `INVALID_DOC_ATTRIBUTES` lint deny by default",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "GuillaumeGomez",
+  "created_at": "2023-05-12T12:48:15Z",
+  "closed_at": "2024-03-02T02:33:05Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-rustdoc",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1793304020,
+      "author": "notriddle",
+      "created_at": "2023-11-04T02:09:17Z",
+      "updated_at": "2023-11-04T02:09:17Z",
+      "body": "@rfcbot fcp merge"
+    },
+    {
+      "id": 1793304031,
+      "author": "rfcbot",
+      "created_at": "2023-11-04T02:09:19Z",
+      "updated_at": "2023-11-04T02:10:13Z",
+      "body": "Team member @notriddle has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Aaron1011\n* [ ] @GuillaumeGomez\n* [ ] @Manishearth\n* [ ] @Nemo157\n* [ ] @aDotInTheVoid\n* [ ] @camelid\n* [ ] @cjgillot\n* [ ] @compiler-errors\n* [ ] @davidtwco\n* [ ] @eddyb\n* [ ] @estebank\n* [ ] @jackh726\n* [ ] @jsha\n* [ ] @lcnr\n* [ ] @matthewjasper\n* [ ] @michaelwoerister\n* [ ] @nagisa\n* [x] @notriddle\n* [ ] @oli-obk\n* [ ] @petrochenkov\n* [ ] @pnkfelix\n* [ ] @wesleywiser\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1793304195,
+      "author": "notriddle",
+      "created_at": "2023-11-04T02:09:54Z",
+      "updated_at": "2023-11-04T02:10:48Z",
+      "body": "Why am I having a dumb and not checking these things first?\n\n@rfcbot fcp cancel\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 1793304199,
+      "author": "rfcbot",
+      "created_at": "2023-11-04T02:09:55Z",
+      "updated_at": "2023-11-04T02:09:55Z",
+      "body": "@notriddle proposal cancelled."
+    },
+    {
+      "id": 1793304209,
+      "author": "rfcbot",
+      "created_at": "2023-11-04T02:09:58Z",
+      "updated_at": "2024-02-20T15:39:23Z",
+      "body": "Team member @notriddle has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @GuillaumeGomez\n* [ ] @Manishearth\n* [x] @Nemo157\n* [x] @aDotInTheVoid\n* [x] @camelid\n* [ ] @jsha\n* [x] @notriddle\n\nConcerns:\n\n* ~~multi-version~~ resolved by https://github.com/rust-lang/rust/pull/111505#issuecomment-1954488267\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1793963430,
+      "author": "rfcbot",
+      "created_at": "2023-11-06T01:58:27Z",
+      "updated_at": "2023-11-06T01:58:27Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/111505#issuecomment-1793304209). :bell:"
+    },
+    {
+      "id": 1795407576,
+      "author": "Manishearth",
+      "created_at": "2023-11-06T16:36:25Z",
+      "updated_at": "2023-11-06T16:36:25Z",
+      "body": "@rfcbot concern multi-version\n\n\nI'm actually not sure I agree with this change, or at least this change in isolation.\n\nOne thing this makes happen is that if a crate wishes to try out new doc features they will force their users to be on a newer Rust version. This is how most Rust features work; of course, however doc stuff tends to be secondary to everything else: I'd really hate to have to bump MSRV just to get prettier docs, especially when the error seems to affect the regular rustc build as well.\n\nI wonder if we can still provide an opt-out, like a `#[doc(allow_unknown)]`. Or have this continue to be a lint that is now deny by default (which caps it for dependencies _anyway_)"
+    },
+    {
+      "id": 1954488267,
+      "author": "Manishearth",
+      "created_at": "2024-02-20T15:39:19Z",
+      "updated_at": "2024-02-20T15:39:19Z",
+      "body": "@rfcbot resolve multi-version"
+    },
+    {
+      "id": 1954488471,
+      "author": "rfcbot",
+      "created_at": "2024-02-20T15:39:25Z",
+      "updated_at": "2024-02-20T15:39:25Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/111505#issuecomment-1793304209). :bell:"
+    },
+    {
+      "id": 1973407295,
+      "author": "rfcbot",
+      "created_at": "2024-03-01T15:39:30Z",
+      "updated_at": "2024-03-01T15:39:30Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/111505#issuecomment-1793304209), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

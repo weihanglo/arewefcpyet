@@ -1,0 +1,49 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 49786,
+  "title": "Can't overload indexing for arrays",
+  "kind": "issue",
+  "state": "closed",
+  "author": "tarsa",
+  "created_at": "2018-04-08T14:51:09Z",
+  "closed_at": "2018-12-21T13:33:01Z",
+  "labels": [
+    "A-inference",
+    "C-bug",
+    "P-medium",
+    "T-lang",
+    "disposition-close",
+    "finished-final-comment-period",
+    "regression-from-stable-to-stable"
+  ],
+  "comments": [
+    {
+      "id": 399120912,
+      "author": "nikomatsakis",
+      "created_at": "2018-06-21T14:21:28Z",
+      "updated_at": "2018-06-21T14:21:28Z",
+      "body": "@rfcbot fcp close\n\nI propose that we do **not** take action to fix this -- it does mean that the code above regressed, but arguably it is behaving \"to spec\" now, and I am nervous that changing the behavior here will close doors we might prefer to keep open for now (see [summary here](https://github.com/rust-lang/rust/issues/49786#issuecomment-394798539))."
+    },
+    {
+      "id": 399120924,
+      "author": "rfcbot",
+      "created_at": "2018-06-21T14:21:30Z",
+      "updated_at": "2018-06-22T19:20:27Z",
+      "body": "Team member @nikomatsakis has proposed to close this. The next step is review by the rest of the tagged teams:\n\n* [x] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @nrc\n* [ ] @pnkfelix\n* [ ] @scottmcm\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 399554642,
+      "author": "rfcbot",
+      "created_at": "2018-06-22T19:22:24Z",
+      "updated_at": "2018-06-22T19:22:24Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/49786#issuecomment-399120924). :bell:"
+    },
+    {
+      "id": 401910226,
+      "author": "rfcbot",
+      "created_at": "2018-07-02T19:33:15Z",
+      "updated_at": "2018-07-02T19:33:15Z",
+      "body": "The final comment period, with a disposition to **close**, as per the [review above](https://github.com/rust-lang/rust/issues/49786#issuecomment-399120924), is now **complete**."
+    }
+  ]
+}

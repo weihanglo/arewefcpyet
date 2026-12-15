@@ -1,0 +1,79 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 157857,
+  "title": "Stabilize `#[my_macro] mod foo;` (part of `proc_macro_hygiene`)",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "TimNN",
+  "created_at": "2026-06-13T10:40:30Z",
+  "closed_at": "2026-07-05T23:50:23Z",
+  "labels": [
+    "I-lang-radar",
+    "S-waiting-on-bors",
+    "T-compiler",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "has-reference-pr",
+    "missed-reference-pr",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 4739466502,
+      "author": "joshtriplett",
+      "created_at": "2026-06-18T07:59:59Z",
+      "updated_at": "2026-06-18T07:59:59Z",
+      "body": "@rfcbot merge lang"
+    },
+    {
+      "id": 4739467275,
+      "author": "rust-rfcbot",
+      "created_at": "2026-06-18T08:00:05Z",
+      "updated_at": "2026-06-25T02:12:30Z",
+      "body": "@joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 4790907465,
+      "author": "scottmcm",
+      "created_at": "2026-06-24T15:27:12Z",
+      "updated_at": "2026-06-24T15:30:43Z",
+      "body": "I think sticking to \"you get the tokens, just like everything else with macros\" makes sense.\n\n@rfcbot reviewed\n\n(There's an obvious wish to have some kind of post-nameres feature *too*, but that'd be something different.)\n"
+    },
+    {
+      "id": 4790954602,
+      "author": "nikomatsakis",
+      "created_at": "2026-06-24T15:32:17Z",
+      "updated_at": "2026-06-24T15:32:17Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 4790955071,
+      "author": "tmandry",
+      "created_at": "2026-06-24T15:32:20Z",
+      "updated_at": "2026-06-24T15:32:20Z",
+      "body": "There's some tension here around whether outer and inner attributes should always behave the same. For macros in particular, we can tell a consistent story that macros are always about tokens.\n\nI can imagine _wanting_ the expansion, but I can also imagine a lot of situations where you don't want that. I think we should go ahead and stabilize the simpler one (semantically and implementation-wise) and defer the other one as future work.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 4790956875,
+      "author": "rust-rfcbot",
+      "created_at": "2026-06-24T15:32:30Z",
+      "updated_at": "2026-06-24T15:32:30Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/157857#issuecomment-4739467275). :bell:"
+    },
+    {
+      "id": 4795221706,
+      "author": "traviscross",
+      "created_at": "2026-06-25T02:12:09Z",
+      "updated_at": "2026-06-25T02:12:09Z",
+      "body": "Makes sense to me.  We accept different behavior for inner and outer `cfg` attributes on non-inline modules.  The reasons for that apply here too.\n\n@rfcbot reviewed\n"
+    },
+    {
+      "id": 4882833920,
+      "author": "rust-rfcbot",
+      "created_at": "2026-07-04T15:34:22Z",
+      "updated_at": "2026-07-04T15:34:22Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/157857#issuecomment-4739467275), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

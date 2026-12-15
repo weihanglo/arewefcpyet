@@ -1,0 +1,160 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 120700,
+  "title": "Stabilize associated type position impl Trait (ATPIT)",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "traviscross",
+  "created_at": "2024-02-06T06:42:31Z",
+  "closed_at": "2026-09-02T09:45:08Z",
+  "labels": [
+    "A-impl-trait",
+    "F-impl_trait_in_assoc_type",
+    "S-blocked",
+    "S-waiting-on-concerns",
+    "T-lang",
+    "T-types"
+  ],
+  "comments": [
+    {
+      "id": 1932399191,
+      "author": "nikomatsakis",
+      "created_at": "2024-02-07T16:18:11Z",
+      "updated_at": "2024-02-07T16:18:48Z",
+      "body": "@rfcbot fcp merge\n\nThis is a great step forward! Super excited to see this. I'm happy we included the design axioms. Even if I drafted them initially, I had forgotten them, so it was nice to re-read them."
+    },
+    {
+      "id": 1932399271,
+      "author": "rfcbot",
+      "created_at": "2024-02-07T16:18:13Z",
+      "updated_at": "2024-02-28T17:09:00Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n* [x] @tmandry\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1932409123,
+      "author": "tmandry",
+      "created_at": "2024-02-07T16:23:02Z",
+      "updated_at": "2024-02-07T16:23:02Z",
+      "body": "Thanks for your work on this, @traviscross, and everyone who was mentioned in the stabilization report. I'm excited to see this move forward.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 1944152543,
+      "author": "rfcbot",
+      "created_at": "2024-02-14T16:13:34Z",
+      "updated_at": "2024-02-14T16:13:34Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/120700#issuecomment-1932399271). :bell:"
+    },
+    {
+      "id": 1944184274,
+      "author": "jackh726",
+      "created_at": "2024-02-14T16:30:38Z",
+      "updated_at": "2024-02-14T16:30:38Z",
+      "body": "So, like I said, types should be included in this PR.\n\nI know as a lang advisor I can raise concerns, but can I also cancel and restart?\n\n@rfcbot cancel"
+    },
+    {
+      "id": 1944186500,
+      "author": "jackh726",
+      "created_at": "2024-02-14T16:31:51Z",
+      "updated_at": "2024-02-14T16:31:51Z",
+      "body": "Looks like no.\n\nSo let's instead raise concerns.\n\n@rfcbot concern documentation \n@rfcbot concern types-team-inclusion"
+    },
+    {
+      "id": 1944204754,
+      "author": "nikomatsakis",
+      "created_at": "2024-02-14T16:41:50Z",
+      "updated_at": "2024-02-14T16:41:50Z",
+      "body": "@rfcbot cancel"
+    },
+    {
+      "id": 1944204824,
+      "author": "rfcbot",
+      "created_at": "2024-02-14T16:41:52Z",
+      "updated_at": "2024-02-14T16:41:52Z",
+      "body": "@nikomatsakis proposal cancelled."
+    },
+    {
+      "id": 1944205564,
+      "author": "nikomatsakis",
+      "created_at": "2024-02-14T16:42:16Z",
+      "updated_at": "2024-02-14T16:42:16Z",
+      "body": "@rfcbot fcp merge \n\nDoing this a second time!\n"
+    },
+    {
+      "id": 1944205626,
+      "author": "rfcbot",
+      "created_at": "2024-02-14T16:42:18Z",
+      "updated_at": "2026-06-07T15:04:36Z",
+      "body": "@nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @BoxyUwU\n* [ ] @aliemjay\n* [x] @compiler-errors\n* [x] @jackh726\n* [x] @joshtriplett\n* [ ] @lcnr\n* [x] @nikomatsakis\n* [x] @oli-obk\n* [x] @pnkfelix\n* [x] @scottmcm\n* [x] @spastorino\n* [x] @tmandry\n\nConcerns:\n\n* may-define-implies-must-define (https://github.com/rust-lang/rust/pull/120700#issuecomment-2016781936)\n* must-define-before-use (https://github.com/rust-lang/rust/pull/120700#issuecomment-1944291931)\n* ~~nested-opaques-capture-bound-lifetimes~~ resolved by https://github.com/rust-lang/rust/pull/120700#issuecomment-1988231683\n* no-define-with-different-lifetimes (https://github.com/rust-lang/rust/pull/120700#issuecomment-1976935504)\n* ~~rust-analyzer-support~~ resolved by https://github.com/rust-lang/rust/pull/120700#issuecomment-1957158373\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1944291931,
+      "author": "oli-obk",
+      "created_at": "2024-02-14T17:32:48Z",
+      "updated_at": "2024-02-14T17:32:48Z",
+      "body": "@rfcbot concern must-define-before-use\n\nOpaque types in Rust today, including stable RPIT, allow themselves to be used opaquely in a body before a hidden type is registered for the opaque. There is a proposal to reject this (tracked in https://github.com/rust-lang/rust/issues/117866). This is orthogonal to ATPIT except to the degree that ATPIT would provide new ways for people to write this sort of code. We're exploring this restriction in parallel with this proposed stabilization. Regardless of the FCP completing on this issue, we'll ensure that restriction is first merged or otherwise disposed of before we merge this PR."
+    },
+    {
+      "id": 1946281990,
+      "author": "wesleywiser",
+      "created_at": "2024-02-15T15:06:15Z",
+      "updated_at": "2024-02-15T15:06:15Z",
+      "body": "@rfcbot concern rust-analyzer-support\n\nr-a does not yet support ATPITs which leads to issues like https://github.com/rust-lang/rust-analyzer/issues/15704. I think we need to have support in our primary tooling for this feature before stabilizing it. "
+    },
+    {
+      "id": 1947330171,
+      "author": "tmandry",
+      "created_at": "2024-02-15T20:59:19Z",
+      "updated_at": "2024-02-15T20:59:19Z",
+      "body": "@wesleywiser That's an interesting point, have we established a policy around whether r-a should implement a feature before it's stabilized? I know we've dealt with similar issues, e.g. with rustfmt not implementing let-else.\n\nIn any case it seems like a valid concern, so\n\n@rfcbot concern rust-analyzer-support"
+    },
+    {
+      "id": 1957158373,
+      "author": "tmandry",
+      "created_at": "2024-02-21T16:16:05Z",
+      "updated_at": "2024-02-21T16:16:05Z",
+      "body": "@rfcbot resolve rust-analyzer-support"
+    },
+    {
+      "id": 1976935504,
+      "author": "oli-obk",
+      "created_at": "2024-03-04T16:09:38Z",
+      "updated_at": "2024-03-04T16:09:38Z",
+      "body": "@rfcbot concern no-define-with-different-lifetimes\n\nwe need to land https://github.com/rust-lang/rust/pull/116935 first"
+    },
+    {
+      "id": 1981213868,
+      "author": "aliemjay",
+      "created_at": "2024-03-06T16:04:34Z",
+      "updated_at": "2024-03-06T16:08:21Z",
+      "body": "@rfcbot concern nested-opaques-capture-bound-lifetimes\n\nNested opaque types in ATPIT does not capture the lifetimes of `for<_>` binders.  This (1) violates the new capture rules #117587, (2) silences the error `higher kinded lifetime bounds on nested opaque types are not supported yet`, which is necessary for forward compatibility with the new solver, and (3) is inconsistent with RPITIT\n\nThis is a bug since ATPIT is intended to follow the new lifetime capture rules.\n\n```rust\n#![feature(impl_trait_in_assoc_type)]\n\ntrait Tr<'a> { type Assoc; }\nimpl  Tr<'_> for () { type Assoc = (); }\n\n// Works for ATPIT but it shouldn't\ntrait ATPIT {\n    type Assoc;\n    fn def() -> Self::Assoc;\n}\nimpl ATPIT for u8 {\n    type Assoc = impl for<'a> Tr<'a, Assoc = impl Sized>; // OK!\n    fn def() -> Self::Assoc {}\n}\n\n// Doesn't compile for RPITIT as expected\ntrait RPITIT {\n    fn def() -> impl for<'a> Tr<'a, Assoc = impl Sized>;\n    //~^ ERROR higher kinded lifetime bounds on nested opaque types are not supported yet\n}\nimpl RPITIT for u8 {\n    fn def() -> impl for<'a> Tr<'a, Assoc = impl Sized> {}\n    //~^ ERROR higher kinded lifetime bounds on nested opaque types are not supported yet\n}\n```"
+    },
+    {
+      "id": 1988231683,
+      "author": "aliemjay",
+      "created_at": "2024-03-11T11:32:19Z",
+      "updated_at": "2024-03-11T11:32:19Z",
+      "body": "@rfcbot resolve nested-opaques-capture-bound-lifetimes\n"
+    },
+    {
+      "id": 2016781936,
+      "author": "aliemjay",
+      "created_at": "2024-03-24T11:44:35Z",
+      "updated_at": "2024-03-24T11:44:35Z",
+      "body": "@rfcbot concern may-define-implies-must-define\n\nAccording to the rule \"may define == must define\", this code should be rejected as fn `take` may and *must* define the opaque but it does not.\n```rust\n#![feature(impl_trait_in_assoc_type)]\n\npub trait Trait {\n    type Assoc;\n    fn give() -> Self::Assoc;\n    fn take(_: Self::Assoc);\n}\n\nimpl Trait for () {\n    type Assoc = impl Sized;\n    fn give() -> Self::Assoc {}\n    fn take(_: Self::Assoc) {}\n}\n```"
+    },
+    {
+      "id": 5506876537,
+      "author": "lcnr",
+      "created_at": "2026-09-02T08:41:07Z",
+      "updated_at": "2026-09-02T08:41:07Z",
+      "body": "This FCP has been open for a very long time and there are feature discussions happening since it has been opened. I would like there to be a clean slate with a new Types FCP proposal once this is ready for stabilization again\n\n@rfcbot fcp cancel"
+    },
+    {
+      "id": 5506879383,
+      "author": "rust-rfcbot",
+      "created_at": "2026-09-02T08:41:22Z",
+      "updated_at": "2026-09-02T08:41:22Z",
+      "body": "@lcnr proposal cancelled."
+    }
+  ]
+}

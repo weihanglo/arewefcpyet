@@ -1,0 +1,48 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 90625,
+  "title": "Add `UnwindSafe` to `Once`",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "Milo123459",
+  "created_at": "2021-11-05T18:29:22Z",
+  "closed_at": "2021-12-23T22:34:20Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "S-waiting-on-fcp",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "needs-fcp"
+  ],
+  "comments": [
+    {
+      "id": 990551575,
+      "author": "dtolnay",
+      "created_at": "2021-12-10T02:35:48Z",
+      "updated_at": "2021-12-10T02:35:48Z",
+      "body": "@rust-lang/libs-api:\n@rfcbot fcp merge\n\nAll of the `Once` methods behave atomically and there is no possibility of the `Once` being left in a corrupted state following an unwind. `UnwindSafe` and `RefUnwindSafe` auto trait impls only didn't kick in because of the presence of a `Cell` inside `Waiter`."
+    },
+    {
+      "id": 990551586,
+      "author": "rfcbot",
+      "created_at": "2021-12-10T02:35:49Z",
+      "updated_at": "2021-12-13T12:37:46Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [ ] @m-ou-se\n* [x] @yaahc\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 992444069,
+      "author": "rfcbot",
+      "created_at": "2021-12-13T12:48:01Z",
+      "updated_at": "2021-12-13T12:48:01Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/90625#issuecomment-990551586). :bell:"
+    },
+    {
+      "id": 1000288996,
+      "author": "rfcbot",
+      "created_at": "2021-12-23T13:02:25Z",
+      "updated_at": "2021-12-23T13:02:25Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/90625#issuecomment-990551586), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

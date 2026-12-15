@@ -1,0 +1,74 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 111087,
+  "title": "Implement `Sync` for `mpsc::Sender`",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "ibraheemdev",
+  "created_at": "2023-05-02T02:31:16Z",
+  "closed_at": "2023-06-24T06:32:15Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1583579008,
+      "author": "BurntSushi",
+      "created_at": "2023-06-08T23:15:04Z",
+      "updated_at": "2023-06-08T23:15:04Z",
+      "body": "This PR makes `mpsc::Sender` implement `Sync`.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 1583579024,
+      "author": "rfcbot",
+      "created_at": "2023-06-08T23:15:06Z",
+      "updated_at": "2023-06-13T13:47:04Z",
+      "body": "Team member @BurntSushi has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [x] @m-ou-se\n\nConcerns:\n\n* ~~failing-tests~~ resolved by https://github.com/rust-lang/rust/pull/111087#issuecomment-1586154671\n* ~~why-not-sync~~ resolved by https://github.com/rust-lang/rust/pull/111087#issuecomment-1583608025\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1583579454,
+      "author": "BurntSushi",
+      "created_at": "2023-06-08T23:15:49Z",
+      "updated_at": "2023-06-08T23:15:49Z",
+      "body": "Are we certain that the original reason for a `!Sync` impl was because of an internal optimization? Can we go back and find where the original API was sketched out and see if there were any other reasons for the `!Sync` impl?\n\n@rfcbot concern why-not-sync"
+    },
+    {
+      "id": 1583579668,
+      "author": "BurntSushi",
+      "created_at": "2023-06-08T23:16:12Z",
+      "updated_at": "2023-06-08T23:16:12Z",
+      "body": "Right now there are some failing tests. We should check to make sure those themselves don't raise any other concerns.\n\n@rfcbot concern failing-tests"
+    },
+    {
+      "id": 1583608025,
+      "author": "BurntSushi",
+      "created_at": "2023-06-08T23:41:48Z",
+      "updated_at": "2023-06-08T23:41:48Z",
+      "body": "@goffrie Thanks for digging up #42397. That gives me a lot of confidence that these types weren't `Sync` primarily due to implementation details. So I can at least resolve that concern.\n\n@rfcbot resolve why-not-sync"
+    },
+    {
+      "id": 1586154671,
+      "author": "BurntSushi",
+      "created_at": "2023-06-11T12:54:36Z",
+      "updated_at": "2023-06-11T12:54:36Z",
+      "body": "@rfcbot resolve failing-tests"
+    },
+    {
+      "id": 1589358704,
+      "author": "rfcbot",
+      "created_at": "2023-06-13T13:49:35Z",
+      "updated_at": "2023-06-13T13:49:35Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/111087#issuecomment-1583579024). :bell:"
+    },
+    {
+      "id": 1604314942,
+      "author": "rfcbot",
+      "created_at": "2023-06-23T13:50:43Z",
+      "updated_at": "2023-06-23T13:50:43Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/111087#issuecomment-1583579024), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

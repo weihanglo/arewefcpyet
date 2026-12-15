@@ -1,0 +1,47 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 103695,
+  "title": "fix: Unexpected trait bound not satisfied in HRTB and Associated Type",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "LYF1999",
+  "created_at": "2022-10-28T16:01:23Z",
+  "closed_at": "2023-02-14T13:08:32Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-types",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors"
+  ],
+  "comments": [
+    {
+      "id": 1376885382,
+      "author": "oli-obk",
+      "created_at": "2023-01-10T08:18:12Z",
+      "updated_at": "2023-01-10T08:18:12Z",
+      "body": "The implementation lgtm.\n\nThis change makes the compiler accept more code. An example is given in https://github.com/rust-lang/rust/pull/103695#issuecomment-1295256183. In short: sometimes we have to prove trait bounds on projections, but do not have enough information about the projection to actually prove this bound, but we have enough information to normalize it to a more specific type, and then the bound may hold. This PR changes trait solving to normalize if a trait bound does not hold and there are projections involved.\n\n@rfcbot merge\n\nI'm not sure if this is significant enough to warrant including the lang team, I don't think so, but please do raise a concern if you would feel more comfortable with additional eyes on the language change here."
+    },
+    {
+      "id": 1376885403,
+      "author": "rfcbot",
+      "created_at": "2023-01-10T08:18:13Z",
+      "updated_at": "2023-02-02T13:55:10Z",
+      "body": "Team member @oli-obk has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @compiler-errors\n* [ ] @jackh726\n* [x] @lcnr\n* [ ] @nikomatsakis\n* [x] @oli-obk\n* [x] @spastorino\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1413786826,
+      "author": "rfcbot",
+      "created_at": "2023-02-02T13:56:30Z",
+      "updated_at": "2023-02-02T13:56:30Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/103695#issuecomment-1376885403). :bell:"
+    },
+    {
+      "id": 1427040106,
+      "author": "rfcbot",
+      "created_at": "2023-02-12T13:56:56Z",
+      "updated_at": "2023-02-12T13:56:56Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/103695#issuecomment-1376885403), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 6664,
+  "title": "check subcommand should force rebuild",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "JoshMcguigan",
+  "created_at": "2019-02-14T12:17:43Z",
+  "closed_at": "2019-10-15T14:14:59Z",
+  "labels": [
+    "S-waiting-on-author",
+    "T-cargo"
+  ],
+  "comments": [
+    {
+      "id": 477761226,
+      "author": "ehuss",
+      "created_at": "2019-03-28T20:36:26Z",
+      "updated_at": "2019-03-28T20:36:26Z",
+      "body": "I don't think adding a flag of this nature is ultimately the direction that we want to go.  Caching shouldn't take very long to add once it is ready upstream.  cargo-clippy is in the process of moving into this repo where we will have some more flexibility for the clippy side of things.\n\nI would like to propose the following:  Merge this PR **without any command-line flags** and **immediately stable**.  The intent would be that a caching implementation would remove this change in the near future.  I'm not convinced that \"running rustc again\" is significantly painful.  On cargo's source, for me with a warm cache, takes only a couple seconds.  On servo, it takes about 7s.  Clippy is a bit slower, but still reasonable.\n\n@rfcbot fcp merge\n\nIf this fcp does not pass, I propose closing this PR instead and waiting for aforementioned items.  Adding an unstable flag here will likely have the same timeframe as the caching implementation.\n"
+    },
+    {
+      "id": 477761230,
+      "author": "rfcbot",
+      "created_at": "2019-03-28T20:36:26Z",
+      "updated_at": "2019-06-26T17:48:24Z",
+      "body": "Team member @ehuss has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Eh2406\n* [x] @alexcrichton\n* [x] @dwijnand\n* [x] @ehuss\n* [x] @joshtriplett\n* [ ] @nrc\n* [ ] @withoutboats\n* [ ] @wycats\n\nConcerns:\n\n* habitual-check-performance (https://github.com/rust-lang/cargo/pull/6664#issuecomment-478153736)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 477770735,
+      "author": "joshtriplett",
+      "created_at": "2019-03-28T21:05:31Z",
+      "updated_at": "2019-03-28T21:06:05Z",
+      "body": "@rfcbot reviewed\n\nNote that while I do want to see the *effect* of this, I'd like to see the caching as well (both in the normal and clippy-enabled cases, and in an incremental way). I regularly do clippy/edit/clippy cycles and would like those to go as quickly as possible."
+    },
+    {
+      "id": 478153736,
+      "author": "ehuss",
+      "created_at": "2019-03-29T21:21:48Z",
+      "updated_at": "2019-03-29T21:21:48Z",
+      "body": "Sounds like a reasonable concern.\n@rfcbot concern habitual-check-performance"
+    }
+  ]
+}

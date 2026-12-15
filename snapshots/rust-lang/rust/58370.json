@@ -1,0 +1,62 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 58370,
+  "title": "Relax some Hash bounds on HashMap<K, V, S> and HashSet<T, S>",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "nox",
+  "created_at": "2019-02-11T11:02:11Z",
+  "closed_at": "2019-02-25T06:27:55Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "needs-fcp",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 462473381,
+      "author": "Amanieu",
+      "created_at": "2019-02-11T20:02:35Z",
+      "updated_at": "2019-02-11T20:02:35Z",
+      "body": "Assuming the change for `hasher` is reverted.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 462498052,
+      "author": "sfackler",
+      "created_at": "2019-02-11T21:18:07Z",
+      "updated_at": "2019-02-11T21:18:07Z",
+      "body": "@rfcbot fcp merge"
+    },
+    {
+      "id": 462498056,
+      "author": "rfcbot",
+      "created_at": "2019-02-11T21:18:08Z",
+      "updated_at": "2019-02-14T22:48:52Z",
+      "body": "Team member @sfackler has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Kimundi\n* [x] @SimonSapin\n* [x] @alexcrichton\n* [x] @dtolnay\n* [x] @sfackler\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 463820843,
+      "author": "dtolnay",
+      "created_at": "2019-02-14T22:09:59Z",
+      "updated_at": "2019-02-14T22:12:43Z",
+      "body": "@rfcbot reviewed\n\nunder the understanding that the set of API changes is:\n\n```diff\n  impl<K, V, S> HashMap<K, V, S>\n- where\n-     K: Eq + Hash,\n-     S: BuildHasher,\n  {\n      fn capacity(&self) -> usize;\n      fn keys(&self) -> Keys<K, V>;\n      fn values(&self) -> Values<K, V>;\n      fn values_mut(&mut self) -> ValuesMut<K, V>;\n      fn iter(&self) -> Iter<K, V>;\n      fn iter_mut(&mut self) -> IterMut<K, V>;\n      fn len(&self) -> usize;\n      fn is_empty(&self) -> bool;\n      fn drain(&mut self) -> Drain<K, V>;\n      fn clear(&mut self);\n  }\n\n  impl<'a, K, V, S> IntoIterator for &'a HashMap<K, V, S>\n- where\n-     K: Eq + Hash,\n-     S: BuildHasher;\n\n  impl<'a, K, V, S> IntoIterator for &'a mut HashMap<K, V, S>\n- where\n-     K: Eq + Hash,\n-     S: BuildHasher;\n\n  impl<K, V, S> IntoIterator for HashMap<K, V, S>\n- where\n-     K: Eq + Hash,\n-     S: BuildHasher;\n\n  impl<T, S> HashSet<T, S>\n- where\n-     T: Eq + Hash,\n-     S: BuildHasher,\n  {\n      fn capacity(&self) -> usize;\n      fn iter(&self) -> Iter<T>;\n      fn len(&self) -> usize;\n      fn is_empty(&self) -> bool;\n      fn drain(&mut self) -> Drain<T>;\n      fn clear(&mut self);\n  }\n\n  impl<'a, T, S> IntoIterator for &'a HashSet<T, S>\n- where\n-     T: Eq + Hash,\n-     S: BuildHasher;\n\n  impl<T, S> IntoIterator for HashSet<T, S>\n- where\n-     T: Eq + Hash,\n-     S: BuildHasher;\n```"
+    },
+    {
+      "id": 463835814,
+      "author": "rfcbot",
+      "created_at": "2019-02-14T22:54:29Z",
+      "updated_at": "2019-02-14T22:54:29Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/58370#issuecomment-462498056). :bell:"
+    },
+    {
+      "id": 466826875,
+      "author": "rfcbot",
+      "created_at": "2019-02-24T22:57:43Z",
+      "updated_at": "2019-02-24T22:57:43Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/58370#issuecomment-462498056), is now **complete**.\n\nAs the automated representative of the governance process,I would like to thank @sfacklerfor their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

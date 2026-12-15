@@ -1,0 +1,114 @@
+{
+  "repo": "rust-lang/rust-forge",
+  "number": 1040,
+  "title": "Add an LLM policy for `rust-lang/rust`",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "jyn514",
+  "created_at": "2026-04-17T08:47:28Z",
+  "closed_at": "2026-08-05T05:36:52Z",
+  "labels": [
+    "S-waiting-on-review",
+    "T-bootstrap",
+    "T-compiler",
+    "T-libs",
+    "T-rustdoc",
+    "T-types",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 4438128452,
+      "author": "oli-obk",
+      "created_at": "2026-05-13T06:47:03Z",
+      "updated_at": "2026-05-13T06:47:03Z",
+      "body": "@rfcbot fcp merge compiler,types,libs,rustdoc"
+    },
+    {
+      "id": 4438128685,
+      "author": "rust-rfcbot",
+      "created_at": "2026-05-13T06:47:05Z",
+      "updated_at": "2026-08-02T12:25:03Z",
+      "body": "@oli-obk has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Amanieu\n* [x] @BoxyUwU\n* [x] @GuillaumeGomez\n* [x] @Manishearth\n* [x] @Mark-Simulacrum\n* [x] @SparrowLii\n* [x] @TaKO8Ki\n* [x] @Urgau\n* [x] @aDotInTheVoid\n* [x] @camelid\n* [x] @cjgillot\n* [x] @cuviper\n* [x] @davidtwco\n* [x] @estebank\n* [x] @fmease\n* [x] @jackh726\n* [x] @jieyouxu\n* [x] @joshtriplett\n* [x] @lcnr\n* [x] @lolbinarycat\n* [x] @matthewjasper\n* [x] @nagisa\n* [x] @notriddle\n* [x] @oli-obk\n* [x] @petrochenkov\n* [ ] @spastorino\n* [x] @the8472\n* [x] @thomcc\n* [x] @wesleywiser\n* [x] @yotamofek\n\nConcerns:\n\n* ~~clearly-marked-ai-generated-reports~~ resolved by https://github.com/rust-lang/rust-forge/pull/1040#issuecomment-4444722324\n* ~~require-disclosure-even-for-draft-prs~~ resolved by https://github.com/rust-lang/rust-forge/pull/1040#issuecomment-4736769180\n* ~~restrictive-but-not-time-limited~~ resolved by https://github.com/rust-lang/rust-forge/pull/1040#issuecomment-4461462936\n* ~~unresolved-informal-feedback-on-josh-policy-changes~~ resolved by https://github.com/rust-lang/rust-forge/pull/1040#issuecomment-5044013070\n* ~~wait-time-for-josh-policy-changes~~ resolved by https://github.com/rust-lang/rust-forge/pull/1040#issuecomment-4892034908\n* ~~what-is-going-on-with-llm-committee~~ resolved by https://github.com/rust-lang/rust-forge/pull/1040#issuecomment-5044013070\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 4442651945,
+      "author": "jackh726",
+      "created_at": "2026-05-13T15:33:41Z",
+      "updated_at": "2026-05-13T15:33:41Z",
+      "body": "@rfcbot concern restrictive-but-not-time-limited\n\nMy thoughts in https://github.com/rust-lang/rust-forge/pull/1040#discussion_r3113382144 and https://github.com/rust-lang/rust-forge/pull/1040#discussion_r3113719958 still hold. You can read those for full detail, but in brief:\n\nThis policy as a whole is fairly decent, but I do not want to both 1) not carve out a very precise set of constraints where LLM usage is allowed for rust-lang/rust contributions and 2) not add a time-limit (or some other \"automatic\" criteria) to this in order to ensure that we revisit if the concerns today actually play out in other parts of the Project.\n\nI've given examples of wording I would be comfortable with for both. Addressing either point would be okay for me. I'd love to have both."
+    },
+    {
+      "id": 4444190021,
+      "author": "Manishearth",
+      "created_at": "2026-05-13T18:40:17Z",
+      "updated_at": "2026-05-13T18:40:31Z",
+      "body": "@rust-rfcbot concern clearly-marked-ai-generated-reports\n\nMore details in https://github.com/rust-lang/rust-forge/pull/1040#discussion_r3236633941 . I think explicitly allowing clearly marked, vetted, AI-generated reports be attached to PRs/issues is something we will have to do in order to not impede security work."
+    },
+    {
+      "id": 4444722324,
+      "author": "Manishearth",
+      "created_at": "2026-05-13T19:53:48Z",
+      "updated_at": "2026-05-13T19:53:48Z",
+      "body": "@rust-rfcbot resolve clearly-marked-ai-generated-reports\n\n\nThis is addressed by:\n\n>     - ℹ️ This does not apply if the LLM content is clearly quoted and marked, you can post that.\n>         However, the content of the comment must stand on its own even without the LLM content; it's not a substitute for your own words.\n\n\nAI-generated reports are supplemental material, so that's fine. We still expect issues/PRs to be readable without needing to go through the report.\n\n-----\n\nRegarding the reverted change about T-security-response; overall security-response doesn't write much code. There is a small chance that we will end up in a situation where Mythos/etc file piles and piles of low grade issues and the libs team needs to rely on LLMs to fix them faster, and if that's the case then that exemption can be explicitly requested (it would be a nontrivial conversation; LLM use to fix security issues is a complex topic).\n\nsecurity-response's needs are sufficiently handled by being able to quote reports in issues/PRs.\n\n"
+    },
+    {
+      "id": 4461462936,
+      "author": "jackh726",
+      "created_at": "2026-05-15T16:23:12Z",
+      "updated_at": "2026-05-15T16:26:45Z",
+      "body": "@rust-rfcbot resolve restrictive-but-not-time-limited\n\nThe additional section on experimental LLM usage resolves my concern. Although there is no \"time limit\" or otherwise automatic criteria on this policy expiring, I also think that we're going to be hard-pressed to find a better policy anytime soon. I am fairly confident that the discussion is not over after this policy is merged, and that discussion will only get more refined at we gain experience and evidence.\n\n---\n\nOn some specific points raised since my last comments:\n\nre. \"committing the Project\": yes, I do think it does *in some sense*, but I also think this is well-balanced enough with enough stakeholders that introducing extra process to this (by bringing in the LC) isn't going to help anything. I would encourage the LC to talk about this and give thoughts about any concrete ways to improve the policy - I'm sure jyn would do a great job incorporating them.\n\nre. the policy being long and hard to follow (Niko's comment): Yeah, I understand this. I think it is a bit long, and can be hard to follow. I also think that's just the state of the conversation right now and nuance we have to draw. I would love to find ways to summarize this better, give easier-to-grasp guidelines, etc. *after* this is merged (and I think that's okay).\n\nre. experimental usage: I think we can figure out in practice is the conditions/process here makes sense or not. I personally would love for us to have a better intake system for LLM-generated code than \"you need to find a reviewer first\" - but I practically just don't know how to make that happen right now, both due to limited review capacity and in the technical logistics of it. I think the condition of \"no soundness-critical code\" *is* largely left to the discretion of the reviewer here - but I think the guidelines here are good.  It'll help imo that the changes should be talked about *ahead of time* with the reviewer."
+    },
+    {
+      "id": 4470145826,
+      "author": "joshtriplett",
+      "created_at": "2026-05-17T09:30:10Z",
+      "updated_at": "2026-05-17T09:30:10Z",
+      "body": "Posting at top-level because rfcbot didn't respond and I don't know if rfcbot registers concerns posted in non-top-level comments.\n\nhttps://github.com/rust-lang/rust-forge/pull/1040#discussion_r3254332770\n\n@rfcbot concern require-disclosure-even-for-draft-prs"
+    },
+    {
+      "id": 4736769180,
+      "author": "joshtriplett",
+      "created_at": "2026-06-18T00:38:30Z",
+      "updated_at": "2026-06-18T00:38:30Z",
+      "body": "Extensive thanks to @jyn514 both for a thoughtful policy and for carefully taking feedback into account.\n\nThank you as well to @jackh726 for detailed and nuanced conversations on where to draw boundaries, and for multiple inspired ideas on how to find well-balanced solutions.\n\n@rfcbot resolved require-disclosure-even-for-draft-prs\n(And the several other concerns that I didn't get around to raising because jyn addressed them at the same time as that one.)\n\n@rfcbot reviewed\n\n:ship:"
+    },
+    {
+      "id": 4761390181,
+      "author": "BoxyUwU",
+      "created_at": "2026-06-21T08:30:00Z",
+      "updated_at": "2026-06-21T11:08:24Z",
+      "body": "Given the recent (and non-trivial) changes to the policy after all the boxes had been checked I think it's worth giving this a bit of additional time over the normal FCP period just to make sure everyone is aware and had the time to review those changes.\n\nI realise this is somewhat non-standard (atleast with FCPs im usually on), usually things do get tweaked a bit after FCPs start and it's kind of the point of an FCP to find things that need changing and then change them after the FCP started. However, in this case:\n- The change feels somewhat large\n- These changes happened (as far as I can tell) after all the boxes were ticked already\n- Any kind of LLM policy is really quite controversial and I'd like to avoid anyone feeling burned by this\n- While this isn't a one-way door, the process for changing the added rules in the future is really quite high so it feels somewhat important to me that we don't just bias towards the FCP passing and then changing it \"after the fact\" if there are objections\n\n@rfcbot concern wait-time-for-josh-policy-changes\n\nI don't know how long is good to wait here, maybe a week or two before going into the final comment period again?"
+    },
+    {
+      "id": 4872206406,
+      "author": "nnethercote",
+      "created_at": "2026-07-03T03:03:55Z",
+      "updated_at": "2026-07-03T03:03:55Z",
+      "body": "> Given the recent (and non-trivial) changes to the policy after all the boxes had been checked I think it's worth giving this a bit of additional time over the normal FCP period just to make sure everyone is aware and had the time to review those changes.\n> \n> @rfcbot concern wait-time-for-josh-policy-changes\n> \n> I don't know how long is good to wait here, maybe a week or two before going into the final comment period again?\n\n@BoxyUwU: it's been almost two weeks. Do you think that's enough time? People who have ticked a box have had plenty of time to revisit their decision if they want. Additional waiting doesn't seem like it will achieve anything more here."
+    },
+    {
+      "id": 4892034908,
+      "author": "BoxyUwU",
+      "created_at": "2026-07-06T11:02:30Z",
+      "updated_at": "2026-07-06T11:02:30Z",
+      "body": "@rfcbot resolve wait-time-for-josh-policy-changes\n\nI do think enough time has passed that people have now seen the changes and there's been discussion about it. I do also think that we shouldn't merge this policy while there is ongoing discussion about these changes and there are people with concerns.\n\nI felt hesitant to actually resolve my concern here because no concerns had been *formally* raised about josh's changes even though there is certainly informal pushback. I don't want this policy to just \"go forwards\" past this feedback. I also don't really want register a concern of the form \"some people have feedback\" because that feels too close to proxying other peoples concerns for my own comfort, but I'm not sure how else this is supposed to work\n\n@rfcbot concern unresolved-informal-feedback-on-josh-policy-changes\n\nIt feels fairly clear to me that this policy is getting slightly screwed over by the fact that it can't be a real \"experiment\" because people (myself included) don't think it'll actually be able to be changed. rust-lang/leadership-council#308 seems like a nice way to resolve that and would obviate this PR (and its associated nightmarish billion person FCP).\n\nI don't know how much appetite there really is in the project for delaying a policy by a bunch of time while we propose a committee, form the committee, have the committee actually do the policy, etc. Things feel really delicate and I don't have a good sense of what the right way forward is (I wish we'd done something like the committee idea from the start Tbh).\n\nI think at minimum it doesn't really makes sense for this policy to be moving forward with rust-lang/leadership-council#308 existing? we should be waiting until that either gets accepted or doesn't get accepted :sweat_smile: \n\n@rfcbot concern what-is-going-on-with-llm-committee\n\n"
+    },
+    {
+      "id": 5044013070,
+      "author": "BoxyUwU",
+      "created_at": "2026-07-22T09:11:22Z",
+      "updated_at": "2026-07-22T09:11:22Z",
+      "body": "In retrospect I wish I hadn't filed the concern about the interacts with the LLM committee. While I was unsure what was going on there, it wasn't really the crux of my concern and I certainly wasn't confused enough to warrant blocking the policy. The convo after I raised this concern has also cleared this up for me  :3\n\n@rfcbot resolve what-is-going-on-with-llm-committee\n\nIn general I dislike \"unactionable\" concerns on FCPs that don't really leave a way forwards. My concern about the informal feedback about Josh's changes was very much not actionable. Unforchies!\n\nThe thing I care about isn't \"everyone in the project is in favour of this policy\" as I don't think that's particularly attainable, the project is simply too big and LLMs are simply too controversial :sparkles: Instead, really what I care about is that people feel like their voices were heard and that they can understand why controversial decisions were made.\n\nI think one part of doing this is to make sure that feedback is always \"considered\"/\"acknowledged\". We shouldn't finish FCPs with feedback which the responsible team never explicitly took into account (especially for something as controversial as this policy).\n\nTaking feedback into account could mean resolving the concerns (i.e. the concerned party no longer is concerned), or it could just mean the responsible team writing down why they disagree with the feedback and moving forwards.\n\nWith [jyn's comment] and edits to the PR description I do feel that the feedback about Josh's changes has been considered/acknowledged even if there are still people concerned about the added clause.\n\n@rfcbot resolve unresolved-informal-feedback-on-josh-policy-changes\n\nI expect us to find a way to more easily update this policy in the short/medium term, for example the LLM committee proposal (rust-lang/leadership-council#308). This makes me much more willing to accept this policy even while it contains parts which feel somewhat suboptimal :>\n\n@rfcbot reviewed\n\n[jyn's comment]: https://github.com/rust-lang/rust-forge/pull/1040#discussion_r3613627802\n"
+    },
+    {
+      "id": 5157842010,
+      "author": "rust-rfcbot",
+      "created_at": "2026-08-02T12:25:48Z",
+      "updated_at": "2026-08-02T12:25:48Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust-forge/pull/1040#issuecomment-4438128685). :bell:"
+    }
+  ]
+}

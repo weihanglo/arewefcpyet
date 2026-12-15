@@ -1,0 +1,51 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 99471,
+  "title": "Make `<[T]>::array_*` methods fail to compile on 0 len arrays",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "AngelicosPhosphoros",
+  "created_at": "2022-07-19T14:48:25Z",
+  "closed_at": "2023-05-20T13:16:48Z",
+  "labels": [
+    "S-waiting-on-review",
+    "T-libs-api"
+  ],
+  "comments": [
+    {
+      "id": 1555908118,
+      "author": "BurntSushi",
+      "created_at": "2023-05-20T13:06:11Z",
+      "updated_at": "2023-05-20T13:06:11Z",
+      "body": "Let's FCP this perhaps?\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 1555908126,
+      "author": "rfcbot",
+      "created_at": "2023-05-20T13:06:13Z",
+      "updated_at": "2023-05-20T13:06:39Z",
+      "body": "Team member @BurntSushi has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Amanieu\n* [x] @BurntSushi\n* [ ] @dtolnay\n* [ ] @joshtriplett\n* [ ] @m-ou-se\n\nConcerns:\n\n* monomorphization errors (https://github.com/rust-lang/rust/pull/99471#issuecomment-1555908223)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1555908223,
+      "author": "BurntSushi",
+      "created_at": "2023-05-20T13:06:35Z",
+      "updated_at": "2023-05-20T13:07:02Z",
+      "body": "@rfcbot concern monomorphization errors\n\n> True, but compile error during monomorphization is still better than runtime panic.\n\nI don't agree generally.\n\nI don't think we should be litigating whether we want to start introducing more monomorphization errors in this PR. It should probably be done as a separate decision, albeit I'm not sure by what process and by what team."
+    },
+    {
+      "id": 1555909185,
+      "author": "BurntSushi",
+      "created_at": "2023-05-20T13:11:32Z",
+      "updated_at": "2023-05-20T13:11:32Z",
+      "body": "Given @dtolnay's comment above, the FCP seems unnecessary.\n\n@rfcbot fcp cancel"
+    },
+    {
+      "id": 1555909188,
+      "author": "rfcbot",
+      "created_at": "2023-05-20T13:11:33Z",
+      "updated_at": "2023-05-20T13:11:33Z",
+      "body": "@BurntSushi proposal cancelled."
+    }
+  ]
+}

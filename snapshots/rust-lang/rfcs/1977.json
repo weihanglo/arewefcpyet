@@ -1,0 +1,88 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 1977,
+  "title": "RFC for Public/Private Dependencies",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "mitsuhiko",
+  "created_at": "2017-04-18T07:40:16Z",
+  "closed_at": "2017-09-17T22:54:41Z",
+  "labels": [
+    "A-dependencies",
+    "T-cargo",
+    "T-lang",
+    "final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 312052410,
+      "author": "carols10cents",
+      "created_at": "2017-06-29T18:19:13Z",
+      "updated_at": "2017-06-29T18:19:13Z",
+      "body": "@rfcbot fcp merge"
+    },
+    {
+      "id": 312052414,
+      "author": "rfcbot",
+      "created_at": "2017-06-29T18:19:14Z",
+      "updated_at": "2017-09-07T17:26:40Z",
+      "body": "Team member @carols10cents has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @alexcrichton\n* [x] @aturon\n* [x] @carols10cents\n* [x] @eddyb\n* [x] @matklad\n* [x] @nikomatsakis\n* [x] @nrc\n* [x] @pnkfelix\n* [x] @withoutboats\n* [x] @wycats\n\nConcerns:\n\n* ~~publish-validate-lowest~~ resolved by https://github.com/rust-lang/rfcs/issues/1977#issuecomment-326629663\n* ~~resolution~~ resolved by https://github.com/rust-lang/rfcs/issues/1977#issuecomment-326629755\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/dikaiosune/rust-dashboard/blob/master/RFCBOT.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 312665723,
+      "author": "alexcrichton",
+      "created_at": "2017-07-03T14:50:40Z",
+      "updated_at": "2017-07-03T14:50:40Z",
+      "body": "@rfcbot concern resolution\n\nAs I [mentioned above](https://github.com/rust-lang/rfcs/pull/1977#issuecomment-299236181) there's currently no discussion about crate graph resolution in this RFC. We discussed this quite a bit amongst the Cargo subteam and the conclusion (so far) is that resolution graphs where types of one version of a crate can reach another version will be considered invalid. This will both (a) guide Cargo's crate graph resolution and (b) provide an error message in this situation to give some feedback to the user if it's actually an un-resolvable graph.\n\nWe've also discussed this being a warning but @wycats and @withoutboats made a convincing argument at the recent work week that this should be a hard error instead fo a warning."
+    },
+    {
+      "id": 312667012,
+      "author": "alexcrichton",
+      "created_at": "2017-07-03T14:56:02Z",
+      "updated_at": "2017-07-03T14:56:02Z",
+      "body": "@rfcbot concern publish-validate-lowest\n\nIn our discussions amongst the Cargo subteam we talked a lot about the \"correctness\" of a Cargo.toml. We reflected quite a bit on how today's Cargo.toml are *likely incorrect* specifically with respect to the version ranges depended on. For example it's common that although version ranges say \"semver compatible but at least x.y.z\" the \"x.y.z\" number is likely too low. Over time you may accidentally pull in new features of a crate without bumping \"x.y.z\" in the manifest. \n\nThis in turn has ramifications for public/private dependencies which relies on the correctness of the manifest in that if a public dependency isn't marked public it can lead to unusual compiler errors or not actually help guide Cargo to a successful resolution graph.\n\nWe discussed that a concrete action item here was to change the behavior of `cargo publish` to test against the *lowest* possible resolution graph rather than the highest (what Cargo greedily selects today). This will help verify lower bounds are correct.\n\nI... unfortunately forget how this concretely ties back in to the story for public/private dependencies. @rust-lang/cargo someone else mind filling in the gap here?"
+    },
+    {
+      "id": 312706416,
+      "author": "matklad",
+      "created_at": "2017-07-03T18:08:37Z",
+      "updated_at": "2017-07-03T18:08:37Z",
+      "body": "@rfcbot reviewed\n\nSo far, the bulk of discussion revolved around the Cargo's side of things, but rustc's one seems equally important. Do we understand how compiler checking should work here (second bullet from https://github.com/rust-lang/rfcs/pull/1977#issuecomment-296168834)?\n\n>We've also discussed this being a warning but @wycats and @withoutboats made a convincing argument at the recent work week that this should be a hard error instead fo a warning.\n\n@alexcrichton could you summarize the argument? "
+    },
+    {
+      "id": 326629663,
+      "author": "alexcrichton",
+      "created_at": "2017-09-01T16:47:14Z",
+      "updated_at": "2017-09-01T16:47:14Z",
+      "body": "@rfcbot resolved publish-validate-lowest \n\nChanges look great!"
+    },
+    {
+      "id": 326629709,
+      "author": "alexcrichton",
+      "created_at": "2017-09-01T16:47:25Z",
+      "updated_at": "2017-09-01T16:47:25Z",
+      "body": "@rfcbot resolution\n\nChanges look great!"
+    },
+    {
+      "id": 326629755,
+      "author": "alexcrichton",
+      "created_at": "2017-09-01T16:47:36Z",
+      "updated_at": "2017-09-01T16:47:36Z",
+      "body": "@rfcbot resolved resolution"
+    },
+    {
+      "id": 327869614,
+      "author": "rfcbot",
+      "created_at": "2017-09-07T17:32:19Z",
+      "updated_at": "2017-09-07T17:32:19Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/1977#issuecomment-312052414). :bell:"
+    },
+    {
+      "id": 330066684,
+      "author": "rfcbot",
+      "created_at": "2017-09-17T18:08:49Z",
+      "updated_at": "2017-09-17T18:08:49Z",
+      "body": "The final comment period is now complete."
+    }
+  ]
+}

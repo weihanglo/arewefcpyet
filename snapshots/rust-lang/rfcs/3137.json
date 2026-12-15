@@ -1,0 +1,89 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 3137,
+  "title": "RFC: let-else statements",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "Fishrock123",
+  "created_at": "2021-06-03T19:22:55Z",
+  "closed_at": "2021-07-21T01:52:31Z",
+  "labels": [
+    "T-lang",
+    "disposition-merge",
+    "final-comment-period",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 866188888,
+      "author": "joshtriplett",
+      "created_at": "2021-06-22T17:33:06Z",
+      "updated_at": "2021-06-22T17:33:06Z",
+      "body": "Based on discussion in the @rust-lang/lang meeting today:\n\n@rfcbot merge"
+    },
+    {
+      "id": 866188905,
+      "author": "rfcbot",
+      "created_at": "2021-06-22T17:33:07Z",
+      "updated_at": "2021-07-21T01:49:35Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @cramertj\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @pnkfelix\n* [ ] @scottmcm\n\nConcerns:\n\n* ~~author-requested-for-revisions~~ resolved by https://github.com/rust-lang/rfcs/pull/3137#issuecomment-883822275\n* ~~clarify-grammar~~ resolved by https://github.com/rust-lang/rfcs/pull/3137#issuecomment-870746951\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 867089269,
+      "author": "rfcbot",
+      "created_at": "2021-06-23T19:08:44Z",
+      "updated_at": "2021-06-23T19:08:44Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3137#issuecomment-866188905). :bell:"
+    },
+    {
+      "id": 867518963,
+      "author": "nikomatsakis",
+      "created_at": "2021-06-24T10:17:02Z",
+      "updated_at": "2021-06-24T10:17:02Z",
+      "body": "@rfcbot concern clarify-grammar\n\nI read the RFC and I feel quite good about it, but I do have a question/concern. This wouldn't stop me from approving the RFC, it's more of a \"desired edit\".\n\nThe RFC says that the expression to be parsed will be a \"expression-without-block\", similar to the condition of an `if` statement:\n\n```\nlet Pattern = ExpressionWithoutBlock else { ... }\n```\n\nHowever, it also says that shortcircuit operators like `&&` and `||` are not permitted in this position. \n\nFurther, in terms of implementation, given the style of parser we currently have, we will have to parse a full expression in that position, as we will not yet have encountered the `else` statement. Therefore, how I anticipate this being implemented is that we will parse a full expression E and then check for an `else` statement. If one is found, we'll parse it as an else block, and then check the expression E to ensure it does not contain any disallowed forms.\n\nThus my proposed edits: \n\n(A) I would like is a section in the Detailed Design that clarifies exactly which forms of expressions are disallowed from the expression. I found the current form ambiguous, as it sometimes said `ExpressionWithoutBlock` but then listed additional restrictions.\n\n(B) Can we edit all references elsewhere to say \"a subset of expressions\" and link to the corresponding section in the detailed design?"
+    },
+    {
+      "id": 870746951,
+      "author": "nikomatsakis",
+      "created_at": "2021-06-29T16:32:29Z",
+      "updated_at": "2021-06-29T16:32:29Z",
+      "body": "@rfcbot resolve clarify-grammar"
+    },
+    {
+      "id": 870746979,
+      "author": "rfcbot",
+      "created_at": "2021-06-29T16:32:32Z",
+      "updated_at": "2021-06-29T16:32:32Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3137#issuecomment-866188905). :bell:"
+    },
+    {
+      "id": 877311520,
+      "author": "rfcbot",
+      "created_at": "2021-07-09T16:35:12Z",
+      "updated_at": "2021-07-09T16:35:12Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3137#issuecomment-866188905), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    },
+    {
+      "id": 877320001,
+      "author": "joshtriplett",
+      "created_at": "2021-07-09T16:49:35Z",
+      "updated_at": "2021-07-09T16:49:35Z",
+      "body": "@rfcbot concern author-requested-for-revisions"
+    },
+    {
+      "id": 883822275,
+      "author": "joshtriplett",
+      "created_at": "2021-07-21T01:49:32Z",
+      "updated_at": "2021-07-21T01:49:32Z",
+      "body": "@rfcbot resolved author-requested-for-revisions"
+    },
+    {
+      "id": 883822308,
+      "author": "rfcbot",
+      "created_at": "2021-07-21T01:49:36Z",
+      "updated_at": "2021-07-21T01:49:36Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3137#issuecomment-866188905). :bell:"
+    }
+  ]
+}

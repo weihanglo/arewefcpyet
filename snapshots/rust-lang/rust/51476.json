@@ -1,0 +1,74 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 51476,
+  "title": "Tracking issue for Ref/RefMut::map_split",
+  "kind": "issue",
+  "state": "closed",
+  "author": "joshlf",
+  "created_at": "2018-06-10T17:25:47Z",
+  "closed_at": "2019-03-19T17:59:00Z",
+  "labels": [
+    "C-tracking-issue",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 459666333,
+      "author": "SimonSapin",
+      "created_at": "2019-02-01T09:49:18Z",
+      "updated_at": "2019-02-01T09:49:18Z",
+      "body": "This is a fair point. `split_map` needs to change `RefCell` fundamentally to make it track (reference count) multiple multiple mutable borrows (of disjoint parts of course). Implementing `filter_map` in another crate requires `unsafe` and is tricky to get right, but it is not impossible.\n\nAlright, let’s stabilize `split_map`, we can always reconsider adding `filter_map` later.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 459666337,
+      "author": "rfcbot",
+      "created_at": "2019-02-01T09:49:19Z",
+      "updated_at": "2019-02-05T13:06:08Z",
+      "body": "Team member @SimonSapin has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Centril\n* [ ] @Kimundi\n* [x] @SimonSapin\n* [x] @alexcrichton\n* [ ] @aturon\n* [x] @cramertj\n* [x] @dtolnay\n* [x] @eddyb\n* [ ] @joshtriplett\n* [ ] @nikomatsakis\n* [ ] @pnkfelix\n* [ ] @scottmcm\n* [ ] @sfackler\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 459986831,
+      "author": "SimonSapin",
+      "created_at": "2019-02-02T18:17:27Z",
+      "updated_at": "2019-02-02T18:17:27Z",
+      "body": "Alright.\n\n@rfcbot fcp cancel"
+    },
+    {
+      "id": 459986833,
+      "author": "rfcbot",
+      "created_at": "2019-02-02T18:17:27Z",
+      "updated_at": "2019-02-02T18:17:27Z",
+      "body": "@SimonSapin proposal cancelled."
+    },
+    {
+      "id": 459986859,
+      "author": "SimonSapin",
+      "created_at": "2019-02-02T18:17:42Z",
+      "updated_at": "2019-02-02T18:17:42Z",
+      "body": "@rfcbot fcp merge"
+    },
+    {
+      "id": 459986862,
+      "author": "rfcbot",
+      "created_at": "2019-02-02T18:17:43Z",
+      "updated_at": "2019-03-06T18:46:25Z",
+      "body": "Team member @SimonSapin has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Kimundi\n* [x] @SimonSapin\n* [x] @alexcrichton\n* [x] @dtolnay\n* [ ] @sfackler\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 470227806,
+      "author": "rfcbot",
+      "created_at": "2019-03-06T18:48:05Z",
+      "updated_at": "2019-03-06T18:48:05Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/51476#issuecomment-459986862). :bell:"
+    },
+    {
+      "id": 473575183,
+      "author": "rfcbot",
+      "created_at": "2019-03-16T19:01:40Z",
+      "updated_at": "2019-03-16T19:01:40Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/51476#issuecomment-459986862), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

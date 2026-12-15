@@ -1,0 +1,57 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 121346,
+  "title": "Propagate temporary lifetime extension into if and match.",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "m-ou-se",
+  "created_at": "2024-02-20T14:47:56Z",
+  "closed_at": "2024-04-10T20:55:24Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-compiler",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "needs-fcp",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 1957312715,
+      "author": "joshtriplett",
+      "created_at": "2024-02-21T17:01:09Z",
+      "updated_at": "2024-02-21T17:01:09Z",
+      "body": "Based on discussion in the @rust-lang/lang meeting today:\n\n@rfcbot merge"
+    },
+    {
+      "id": 1957312867,
+      "author": "rfcbot",
+      "created_at": "2024-02-21T17:01:12Z",
+      "updated_at": "2024-06-16T22:05:03Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n* [x] @tmandry\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1971311077,
+      "author": "nikomatsakis",
+      "created_at": "2024-02-29T14:52:29Z",
+      "updated_at": "2024-02-29T14:52:29Z",
+      "body": "@rfcbot reviewed\n\nI thought at first there were backwards compatibility concerns here. But as I dug in, I realized that there isn't. Looking at this example that Mara gave:\n\n```rust\nfn main() {\n    drop(if true {\n        ..;\n        &temp(0) // used to error, but now gets lifetime extended\n    } else {\n        ..;\n        &temp(1) // used to error, but now gets lifetime extended\n    });\n}\n```\n\nThis winds up being a guaranteed error because, when we enter into an `if` expression, we always free the temporaries created within on exiting from the `if`. I remember making this change -- the idea was that wherever we have control flow divergence we will drop temporaries before we come back together -- and I believe the reason was because of the limitations of codegeneration way back then (long before we had MIR, for example). This makes sense because to support this pattern you need dynamic drop -- i.e., there is a temporary slot that will store `temp(0)` but it's only created conditionally -- and we didn't have that at the time. So I think it seemed obvious that we needed this restriction, but we don't anymore.\n\n(Same for `match` etc)"
+    },
+    {
+      "id": 1971311311,
+      "author": "rfcbot",
+      "created_at": "2024-02-29T14:52:37Z",
+      "updated_at": "2024-02-29T14:52:37Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/121346#issuecomment-1957312867). :bell:"
+    },
+    {
+      "id": 1987259252,
+      "author": "rfcbot",
+      "created_at": "2024-03-10T14:53:15Z",
+      "updated_at": "2024-03-10T14:53:15Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/121346#issuecomment-1957312867), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 3633,
+  "title": "`core::marker::NoCell` in bounds (previously known an `Freeze`)",
+  "kind": "pull_request",
+  "state": "open",
+  "author": "p-avital",
+  "created_at": "2024-05-10T17:00:40Z",
+  "closed_at": null,
+  "labels": [
+    "I-lang-radar",
+    "T-lang",
+    "disposition-merge",
+    "proposed-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 2738009515,
+      "author": "traviscross",
+      "created_at": "2025-03-19T20:19:56Z",
+      "updated_at": "2025-03-19T20:19:56Z",
+      "body": "In the lang design meeting today, @p-avital suggested that we do three things:\n\n- Stabilize `core::marker::Freeze` in trait bounds.\n- Provide a `PhantomNotFreeze` marker type to opt out of `Freeze`.\n- Change `PhantomData<T>` to implement `Freeze` only if `T: Freeze`.\n\nThe summary of the RFC has now been updated with exactly these three points.  I propose that we adopt that plan with this RFC.\n\n@rfcbot fcp merge\n"
+    },
+    {
+      "id": 2738009571,
+      "author": "rfcbot",
+      "created_at": "2025-03-19T20:19:58Z",
+      "updated_at": "2025-04-16T16:57:26Z",
+      "body": "Team member @traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @joshtriplett\n* [ ] @nikomatsakis\n* [ ] @scottmcm\n* [ ] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2755989034,
+      "author": "traviscross",
+      "created_at": "2025-03-26T23:23:46Z",
+      "updated_at": "2025-03-26T23:23:46Z",
+      "body": "We talked about this in the lang call today.  We're going to do something slightly different here, so I'm going to cancel and restart with a revised proposed FCP.\n\n@rfcbot cancel"
+    },
+    {
+      "id": 2755989068,
+      "author": "rfcbot",
+      "created_at": "2025-03-26T23:23:48Z",
+      "updated_at": "2025-03-26T23:23:48Z",
+      "body": "@traviscross proposal cancelled."
+    },
+    {
+      "id": 2756000235,
+      "author": "traviscross",
+      "created_at": "2025-03-26T23:34:26Z",
+      "updated_at": "2025-03-26T23:41:00Z",
+      "body": "In the lang meeting today, we agreed to do these three things, which form the basis of this proposed FCP:\n\n- Stabilize `core::marker::NoCell` in trait bounds.\n- Provide a `PhantomCell` marker type to opt out of `NoCell`.\n- Change `PhantomData<T>` to implement `NoCell` only if `T: NoCell`.\n\nThat is, we're renaming `Freeze` to `NoCell` and `PhantomNotFreeze` to `PhantomCell` while keeping other details the same.\n\nShout-out to @joshtriplett for the great naming suggestion here.  When I saw `NoCell`, I immediately thought, \"oh, that's a great name; that's clearly better than everything other than `Freeze` that's been proposed.\"  After reflecting on it a bit and talking it over, we've all now decided that it's better than `Freeze` also.  The decisive factor here is just how \"structural\" or \"physical\" this property feels, and that while it can be framed in terms of a \"freeze\" operation, the connection to that is just a lot less clear than it is with something like `Copy`.  We do like verbs for these traits where we can frame the thing as an operation, but in this case, for this kind of property, we're OK with being descriptive.\n\nIt's pleasing, as well, that in this way we can suggest that \"Cell\" is how we spell \"interior mutability\" in Rust.  We like that model.\n\n@p-avital, if you would, please update the RFC accordingly.\n\n@rfcbot fcp merge\n"
+    },
+    {
+      "id": 2756000272,
+      "author": "rfcbot",
+      "created_at": "2025-03-26T23:34:28Z",
+      "updated_at": "2026-06-07T15:05:35Z",
+      "body": "@traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [x] @scottmcm\n* [ ] @tmandry\n* [x] @traviscross\n\nConcerns:\n\n* propose-solution-for-nostd (https://github.com/rust-lang/rfcs/pull/3633#issuecomment-2773585046)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2758417956,
+      "author": "rfcbot",
+      "created_at": "2025-03-27T15:10:17Z",
+      "updated_at": "2025-03-27T15:10:17Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3633#issuecomment-2756000272). :bell:"
+    },
+    {
+      "id": 2773585046,
+      "author": "traviscross",
+      "created_at": "2025-04-02T19:55:52Z",
+      "updated_at": "2025-04-02T19:57:11Z",
+      "body": "@rfcbot concern propose-solution-for-nostd\n\nIn the lang meeting today, we discussed the thread that starts at https://github.com/rust-lang/rfcs/pull/3633#discussion_r2016367947.\n\nWe had known that adopting the plan here -- to fix `PhantomData<T>` such that it would implement `NoCell` only if `T: NoCell` -- is a breaking change.  And we had said, essentially, \"that's OK, because the breakage is observed to be minimal, and we want people to write `PhantomData<Ptr<T>>` here anyway.\"  As the RFC says:\n\n> Most crates that would observe this change could replace their usage of `core::marker::PhantomData<T>` by `core::marker::PhantomData<Ptr<T>>` where `Ptr<T>` is a pointer-type with the relevant characteristics regarding lifetime, `Send` and `Sync`ness.\n\nWhat we were specifically discussing today were cases where the \"pointer-type with the relevant characteristics regarding lifetime\" would be `Box<T>`.  The problem is that for `no_std` crates, `Box<T>` isn't an option, and so we'd be leaving people with no good options for that.\n\nWe'd like for this RFC to address that as part of the package here.  The ways that come to mind are the following:\n\nOne, plan to stabilize `unsafe impl NoCell for ..`, discuss what the contract would be for that unsafe impl, and discuss the other implications of this.\n\nTwo, plan to stabilize some type in `core` like `ForceNoCell<T>` (discussed in https://github.com/rust-lang/rfcs/pull/3633#discussion_r2023840414), `PhantomBox<T>` (this name just occurred to me and I rather like it), `PhantomOwnedIndirect<T>`, or similar.\n\nThree, plan to not change `PhantomData<T>` and introduce a new `PhantomOwnedEmbedded<T>` or similar with the new behavior.\n\nWhatever direction we take here, the RFC should of course discuss the pros and cons.\n\n---\n\nFor my own part, I'd suggest that the RFC propose option 1, that we stabilize `unsafe impl NoCell for ..`, as the primary solution.\n\nProbably I actually think we should also have both a `PhantomBox<T>` and a `ForceNoCell<T>` in any case.  The former is an obvious thing to want.  The latter gives people a wrapper type with an obvious way to express forcing the impl of this trait without having to guess about (or look up) what `Box` or other types do, and this is a useful pattern we could extend to other places, and have already discussed in cases such as `ForceUnpin<T>`.  I could see the RFC discussing these as well, either unconditionally, or stated as backup options in case there turn out to be complications with option 1.\n"
+    }
+  ]
+}

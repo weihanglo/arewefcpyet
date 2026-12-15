@@ -1,0 +1,47 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 55940,
+  "title": "Tracking issue for `time_checked_add` feature",
+  "kind": "issue",
+  "state": "closed",
+  "author": "sgeisler",
+  "created_at": "2018-11-13T23:41:03Z",
+  "closed_at": "2019-02-13T07:46:39Z",
+  "labels": [
+    "B-unstable",
+    "C-tracking-issue",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 459660351,
+      "author": "SimonSapin",
+      "created_at": "2019-02-01T09:27:54Z",
+      "updated_at": "2019-02-01T09:27:54Z",
+      "body": "Covered by this feature:\n\n```rust\nimpl Instant {\n    pub fn checked_add(&self, duration: Duration) -> Option<Instant> {\n    pub fn checked_sub(&self, duration: Duration) -> Option<Instant> {\n}\nimpl SystemTime {\n    pub fn checked_add(&self, duration: Duration) -> Option<SystemTime> {\n    pub fn checked_sub(&self, duration: Duration) -> Option<SystemTime> {\n}\n```\n\nLooks good to me.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 459660354,
+      "author": "rfcbot",
+      "created_at": "2019-02-01T09:27:55Z",
+      "updated_at": "2019-02-02T02:10:58Z",
+      "body": "Team member @SimonSapin has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Kimundi\n* [x] @SimonSapin\n* [x] @alexcrichton\n* [x] @dtolnay\n* [x] @sfackler\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 459925736,
+      "author": "rfcbot",
+      "created_at": "2019-02-02T02:11:07Z",
+      "updated_at": "2019-02-02T02:11:07Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/55940#issuecomment-459660354). :bell:"
+    },
+    {
+      "id": 462586262,
+      "author": "rfcbot",
+      "created_at": "2019-02-12T02:21:29Z",
+      "updated_at": "2019-02-12T02:21:29Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/55940#issuecomment-459660354), is now **complete**."
+    }
+  ]
+}

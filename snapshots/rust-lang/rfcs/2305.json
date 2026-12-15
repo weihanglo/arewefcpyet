@@ -1,0 +1,45 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 2305,
+  "title": "RFC: Introduce panic_thin, a fmtless alternative to panic_fmt",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "gamozolabs",
+  "created_at": "2018-01-19T00:27:49Z",
+  "closed_at": "2018-08-18T09:30:04Z",
+  "labels": [
+    "T-libs-api",
+    "finished-final-comment-period",
+    "postponed"
+  ],
+  "comments": [
+    {
+      "id": 409669733,
+      "author": "SimonSapin",
+      "created_at": "2018-08-01T18:11:58Z",
+      "updated_at": "2018-08-01T18:11:58Z",
+      "body": "This RFC exactly as proposed is somewhat in contradiction with https://github.com/rust-lang/rfcs/pull/2070 / https://github.com/rust-lang/rust/issues/44489 which is already implemented and about to be stabilized. However I believe that the goal of not including the `core::fmt` code can already be achieved per the previous comment. As to the goal of eliminating panic strings or location strings if they are unused, I don’t know exactly what LLVM’s LTO is capable of today but since `#[panic_implementation]` is an attribute implemented in the compiler, it can be extended in the future to accept multiple different signatures (and possibly generate a wrapper function if needed). So we’re not stuck with `&PanicInfo` forever. However it’s unlikely that we’ll have bandwidth to design and implement this soon.\n\nSo I’d like to propose to close this RFC as postponed:\n\n@rfcbot fcp postpone\n\nWhen https://github.com/rust-lang/rust/issues/44489 is stabilized we can see how far full LTO gets us, and later consider supporting different signatures (including possibly a panic handler that takes no argument at all)."
+    },
+    {
+      "id": 409669736,
+      "author": "rfcbot",
+      "created_at": "2018-08-01T18:11:59Z",
+      "updated_at": "2018-08-08T09:14:00Z",
+      "body": "Team member @SimonSapin has proposed to postpone this. The next step is review by the rest of the tagged teams:\n\n* [x] @Kimundi\n* [x] @SimonSapin\n* [x] @alexcrichton\n* [x] @dtolnay\n* [ ] @sfackler\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 411344758,
+      "author": "rfcbot",
+      "created_at": "2018-08-08T09:26:56Z",
+      "updated_at": "2018-08-08T09:26:56Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2305#issuecomment-409669736). :bell:"
+    },
+    {
+      "id": 414045052,
+      "author": "rfcbot",
+      "created_at": "2018-08-18T09:30:03Z",
+      "updated_at": "2018-08-18T09:30:03Z",
+      "body": "The final comment period, with a disposition to **postpone**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2305#issuecomment-409669736), is now **complete**.\n\nBy the power vested in me by Rust, I hereby postpone this RFC."
+    }
+  ]
+}

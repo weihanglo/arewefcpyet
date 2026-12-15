@@ -1,0 +1,44 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 2173,
+  "title": "RFC: Quick dbg!(expr) macro",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "Centril",
+  "created_at": "2017-10-13T20:39:24Z",
+  "closed_at": "2018-03-23T13:04:30Z",
+  "labels": [
+    "T-libs-api",
+    "final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 372419943,
+      "author": "alexcrichton",
+      "created_at": "2018-03-12T18:42:10Z",
+      "updated_at": "2018-03-12T18:42:10Z",
+      "body": "After rereading this again and discussing briefly at a recent libs triage meeting I'd like to propose that we close this. I think something like this macro as proposed in this RFC is a little too complicated to enter the standard library and instead needs to bake externally a bit first. It's true, however, that pulling in an entire crate just to debug something isn't so great today, but we'd be quite interested in smoothing out that story to encourage such experimentation!\n\n@rfcbot fcp close"
+    },
+    {
+      "id": 372419945,
+      "author": "rfcbot",
+      "created_at": "2018-03-12T18:42:10Z",
+      "updated_at": "2018-03-16T04:30:08Z",
+      "body": "Team member @alexcrichton has proposed to close this. The next step is review by the rest of the tagged teams:\n\n* [x] @Kimundi\n* [x] @alexcrichton\n* [x] @aturon\n* [x] @dtolnay\n* [x] @sfackler\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 372606532,
+      "author": "rfcbot",
+      "created_at": "2018-03-13T09:47:40Z",
+      "updated_at": "2018-03-13T09:47:40Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2173#issuecomment-372419945). :bell:"
+    },
+    {
+      "id": 375599316,
+      "author": "rfcbot",
+      "created_at": "2018-03-23T09:53:22Z",
+      "updated_at": "2018-03-23T09:53:22Z",
+      "body": "The final comment period is now complete."
+    }
+  ]
+}

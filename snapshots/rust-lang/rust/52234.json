@@ -1,0 +1,47 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 52234,
+  "title": "resolve: Modularize crate-local `#[macro_export] macro_rules`",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "petrochenkov",
+  "created_at": "2018-07-10T23:54:47Z",
+  "closed_at": "2018-07-31T23:00:10Z",
+  "labels": [
+    "A-decl-macros-1-2",
+    "S-waiting-on-bors",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 404727811,
+      "author": "cramertj",
+      "created_at": "2018-07-13T05:15:16Z",
+      "updated_at": "2018-07-13T05:15:16Z",
+      "body": "@rfcbot fcp merge\n\nAs @petrochenkov said above, this collects all #[macro_export] macro_rules items from the whole crate and plants them into the root module as items, so the external view of the crate is symmetric with its internal view and something like $crate::my_macro where my_macro is #[macro_export] macro_rules works both locally and from other crates.\n\nThis [creates some ambiguities that didn't exist previously,](https://github.com/rust-lang/rust/pull/52234#issuecomment-404674887) and so is technically a breaking change. However, it's a fairly minor one which has undergone a crater run and showed only three regressions, two of which are test-only and one of which has been fixed on master. In return, it allows us to have a straightforward story for using `#[macro_export]` macros in the crate that defines them."
+    },
+    {
+      "id": 404727814,
+      "author": "rfcbot",
+      "created_at": "2018-07-13T05:15:16Z",
+      "updated_at": "2018-07-17T04:09:20Z",
+      "body": "Team member @cramertj has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [x] @nrc\n* [ ] @pnkfelix\n* [x] @scottmcm\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 405455334,
+      "author": "rfcbot",
+      "created_at": "2018-07-17T04:24:00Z",
+      "updated_at": "2018-07-17T04:24:00Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/52234#issuecomment-404727814). :bell:"
+    },
+    {
+      "id": 408308601,
+      "author": "rfcbot",
+      "created_at": "2018-07-27T04:34:10Z",
+      "updated_at": "2018-07-27T04:34:10Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/52234#issuecomment-404727814), is now **complete**."
+    }
+  ]
+}

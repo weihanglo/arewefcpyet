@@ -1,0 +1,31 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 167622,
+  "title": "check for unsafe block when unwrapping const arg braces",
+  "kind": "pull_request",
+  "state": "open",
+  "author": "khyperia",
+  "created_at": "2026-12-15T11:03:13Z",
+  "closed_at": null,
+  "labels": [
+    "T-types",
+    "disposition-merge",
+    "proposed-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 7733987267,
+      "author": "oli-obk",
+      "created_at": "2026-12-15T11:55:07Z",
+      "updated_at": "2026-12-15T13:24:00Z",
+      "body": "mainly do a crater run to see if someone did sth truly critical to the ecosystem that we should patch before landing, but we should do this change either way, so starting the FCP now, too.\n\nThis is a very trivial change:\n\n```rust\n[(); unsafe { X }] \n```\n\nwas allowed, but we essentially stripped (by turning this into a direct const generic ) the `unsafe` accidentally because unsafe blocks and regular blocks share their HIR repr, just with an extra flag on unsafe blocks. This is not a problem in practice, as `X` can only be a literal or a constant (item or generic param), and is otherwise falling back to not stripping the block. With this PR we keep unsafe blocks as normal expressions. That only affects anything if the `X` is a generic parameter.\n\nThis should be extremely unlikely to exist out in the wild, but with macros and derives, who knows.... so we're also cratering it.\n\n@rfcbot fcp merge types"
+    },
+    {
+      "id": 7733988721,
+      "author": "rust-rfcbot",
+      "created_at": "2026-12-15T11:55:10Z",
+      "updated_at": "2026-12-15T11:55:13Z",
+      "body": "@oli-obk has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @BoxyUwU\n* [ ] @jackh726\n* [ ] @lcnr\n* [x] @oli-obk\n* [ ] @spastorino\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 9283,
+  "title": "Add -Zallow-features to match rustc's -Z",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "jonhoo",
+  "created_at": "2021-03-17T22:27:17Z",
+  "closed_at": "2021-04-02T15:28:46Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-cargo",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 812067936,
+      "author": "ehuss",
+      "created_at": "2021-04-01T17:46:04Z",
+      "updated_at": "2021-04-01T17:46:04Z",
+      "body": "Looks good, thanks!\n\nI just want to double check with the team that they are OK with this change.\n\n@rust-lang/cargo This adds the `-Zallow-features` flag which matches the same in `rustc`.  [The docs](https://github.com/rust-lang/cargo/blob/8d79a75b319250137ac3101ca7cfb4591426adc7/src/doc/src/reference/unstable.md#allow-features) should explain exactly how it works.\n\n@rfcbot fcp merge\n"
+    },
+    {
+      "id": 812067949,
+      "author": "rfcbot",
+      "created_at": "2021-04-01T17:46:05Z",
+      "updated_at": "2021-04-02T09:11:48Z",
+      "body": "Team member @ehuss has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Eh2406\n* [ ] @alexcrichton\n* [x] @ehuss\n* [x] @joshtriplett\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 812445360,
+      "author": "rfcbot",
+      "created_at": "2021-04-02T09:12:49Z",
+      "updated_at": "2021-04-02T09:12:49Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/cargo/pull/9283#issuecomment-812067949). :bell:"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 62514,
+  "title": "Clarify `Box<T>` representation and its use in FFI",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "stephaneyfx",
+  "created_at": "2019-07-09T05:14:38Z",
+  "closed_at": "2019-12-12T05:31:48Z",
+  "labels": [
+    "S-waiting-on-author",
+    "T-lang",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 515179143,
+      "author": "joshtriplett",
+      "created_at": "2019-07-25T19:19:23Z",
+      "updated_at": "2019-07-25T19:19:23Z",
+      "body": "@rfcbot merge\n\nBased on discussion in the lang team meeting, we're confident that this will work, and does indeed represent ownership transfer of a heap object across an FFI boundary."
+    },
+    {
+      "id": 515179150,
+      "author": "rfcbot",
+      "created_at": "2019-07-25T19:19:24Z",
+      "updated_at": "2019-08-28T12:05:51Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @Centril\n* [x] @Kimundi\n* [ ] @SimonSapin\n* [x] @alexcrichton\n* [x] @cramertj\n* [x] @dtolnay\n* [x] @eddyb\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n* [x] @sfackler\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 520909449,
+      "author": "Centril",
+      "created_at": "2019-08-13T16:32:32Z",
+      "updated_at": "2019-08-13T16:32:32Z",
+      "body": "Odd... I thought I had reviewed this...\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 520909464,
+      "author": "rfcbot",
+      "created_at": "2019-08-13T16:32:35Z",
+      "updated_at": "2019-08-13T16:32:35Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/62514#issuecomment-515179150). :bell:"
+    },
+    {
+      "id": 524381053,
+      "author": "rfcbot",
+      "created_at": "2019-08-23T16:34:54Z",
+      "updated_at": "2019-08-23T16:34:54Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/62514#issuecomment-515179150), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

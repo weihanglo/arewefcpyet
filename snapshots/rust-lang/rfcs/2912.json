@@ -1,0 +1,46 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 2912,
+  "title": "Transition to rust-analyzer as our official LSP (Language Server Protocol) implementation",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "nikomatsakis",
+  "created_at": "2020-04-20T21:45:41Z",
+  "closed_at": "2020-05-29T17:58:13Z",
+  "labels": [
+    "A-language-server",
+    "T-core",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 620606227,
+      "author": "nikomatsakis",
+      "created_at": "2020-04-28T13:25:24Z",
+      "updated_at": "2020-04-28T13:25:24Z",
+      "body": "I move that we merge this RFC:\n\n@rfcbot fcp merge\n\nThe discussion thus far has raised a number of interesting points -- [summarized here] -- and the RFC has been updated accordingly. I think it's safe to say that there is general approval for the core premises of this RFC: namely, that we should adopt (gradually, over time) rust-analyzer as our official LSP implementation, and that we should pursue a strategy to unify the rustc and rust-analyzer codebases to diminish the overall code maintenance burden.\n\n[summarized here]: https://github.com/rust-lang/rfcs/pull/2912#issuecomment-620600150\n\nSome of the key points:\n\n* we will be moving distribution over to official rust-lang channels and mechanisms\n* we will work out how to reconcile the plugins (@Xanewok has been doing interesting work there)\n* we won't require strict feature parity between rust-analyzer and RLS, but we do plan to have a feedback period in which we encourage people to use rust-analyzer and try to fix the problems that are surfaced as a result"
+    },
+    {
+      "id": 620606234,
+      "author": "rfcbot",
+      "created_at": "2020-04-28T13:25:25Z",
+      "updated_at": "2020-05-13T14:07:52Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Manishearth\n* [x] @Mark-Simulacrum\n* [x] @aidanhs\n* [ ] @ashleygwilliams\n* [ ] @carols10cents\n* [x] @nikomatsakis\n* [x] @nrc\n* [x] @pietroalbini\n* [x] @steveklabnik\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 628013908,
+      "author": "rfcbot",
+      "created_at": "2020-05-13T14:08:28Z",
+      "updated_at": "2020-05-13T14:08:28Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/2912#issuecomment-620606234). :bell:"
+    },
+    {
+      "id": 633060883,
+      "author": "rfcbot",
+      "created_at": "2020-05-23T14:08:33Z",
+      "updated_at": "2020-05-23T14:08:33Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/pull/2912#issuecomment-620606234), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

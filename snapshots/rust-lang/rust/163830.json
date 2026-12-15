@@ -1,0 +1,63 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 163830,
+  "title": "1.100-beta regression: `box` patterns have been removed (feature `box_patterns`)",
+  "kind": "issue",
+  "state": "closed",
+  "author": "mejrs",
+  "created_at": "2026-10-05T17:37:11Z",
+  "closed_at": "2026-10-17T20:47:35Z",
+  "labels": [
+    "C-bug",
+    "I-lang-radar",
+    "S-waiting-on-review",
+    "T-lang",
+    "disposition-close",
+    "finished-final-comment-period",
+    "regression-from-stable-to-beta"
+  ],
+  "comments": [
+    {
+      "id": 6041042614,
+      "author": "scottmcm",
+      "created_at": "2026-10-07T15:25:20Z",
+      "updated_at": "2026-10-07T15:25:20Z",
+      "body": "@rfcbot fcp close lang\n\nThe impact looks minimal, let's let this go through.\n\n(This is the kind of problem we don't have with newer unstable syntax where we do a better job of gating it.  If there was a ton of these then we might want something different, but it sounds like the crater found only a handful at most.)"
+    },
+    {
+      "id": 6041043862,
+      "author": "rust-rfcbot",
+      "created_at": "2026-10-07T15:25:23Z",
+      "updated_at": "2026-10-07T20:45:28Z",
+      "body": "@scottmcm has proposed to close this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [x] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 6041275214,
+      "author": "tmandry",
+      "created_at": "2026-10-07T15:37:49Z",
+      "updated_at": "2026-10-07T15:37:49Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 6041278405,
+      "author": "rust-rfcbot",
+      "created_at": "2026-10-07T15:38:00Z",
+      "updated_at": "2026-10-07T15:38:00Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/163830#issuecomment-6041043862). :bell:"
+    },
+    {
+      "id": 6046518527,
+      "author": "traviscross",
+      "created_at": "2026-10-07T20:45:21Z",
+      "updated_at": "2026-10-07T20:45:21Z",
+      "body": "Thanks @mejrs.\n\n@rfcbot reviewed\n"
+    },
+    {
+      "id": 6236001705,
+      "author": "rust-rfcbot",
+      "created_at": "2026-10-17T15:45:19Z",
+      "updated_at": "2026-10-17T15:45:19Z",
+      "body": "The final comment period, with a disposition to **close**, as per the [review above](https://github.com/rust-lang/rust/issues/163830#issuecomment-6041043862), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

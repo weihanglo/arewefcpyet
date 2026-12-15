@@ -1,0 +1,50 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 78305,
+  "title": "Stabilize alloc::Layout const functions",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "ChrisDenton",
+  "created_at": "2020-10-23T20:40:08Z",
+  "closed_at": "2020-11-23T02:25:13Z",
+  "labels": [
+    "A-allocators",
+    "A-const-eval",
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "needs-fcp",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 722992332,
+      "author": "KodrAus",
+      "created_at": "2020-11-06T10:02:52Z",
+      "updated_at": "2020-11-06T10:02:52Z",
+      "body": "cc @rust-lang/wg-const-eval \n\nThese seem reasonable to me! But let's make sure the const eval group is on board too. This stabilizes a few accessors on `Layout` as const.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 722992339,
+      "author": "rfcbot",
+      "created_at": "2020-11-06T10:02:53Z",
+      "updated_at": "2020-11-13T00:03:55Z",
+      "body": "Team member @KodrAus has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @KodrAus\n* [x] @dtolnay\n* [x] @sfackler\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 726193928,
+      "author": "rfcbot",
+      "created_at": "2020-11-12T16:40:25Z",
+      "updated_at": "2020-11-12T16:40:25Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/78305#issuecomment-722992339). :bell:"
+    },
+    {
+      "id": 731775163,
+      "author": "rfcbot",
+      "created_at": "2020-11-22T16:44:22Z",
+      "updated_at": "2020-11-22T16:44:22Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/78305#issuecomment-722992339), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

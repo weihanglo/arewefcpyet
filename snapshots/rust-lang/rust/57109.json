@@ -1,0 +1,31 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 57109,
+  "title": "Add impl From<Result> for Option",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "nagisa",
+  "created_at": "2018-12-24T23:37:08Z",
+  "closed_at": "2019-01-02T16:37:03Z",
+  "labels": [
+    "S-waiting-on-review",
+    "T-libs-api",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 450903010,
+      "author": "alexcrichton",
+      "created_at": "2019-01-02T16:01:57Z",
+      "updated_at": "2019-01-02T16:01:57Z",
+      "body": "@rfcbot fcp close\n\nConversions between Result/Option are historically very finnicky and specially crafted to help guide conventions. I feel, like it seems others here do, that this shouldn't go into the standard library as it starts to blur the lines in our conversions between these types. I would prefer that the error payload were explicitly thrown away with `ok()` or something similar rather than an innocuous `into()` (or transitively via a trait bound), because that can make it quite difficult to figure out where an error was dropped on the floor by accident."
+    },
+    {
+      "id": 450903032,
+      "author": "rfcbot",
+      "created_at": "2019-01-02T16:02:00Z",
+      "updated_at": "2019-01-02T16:53:43Z",
+      "body": "Team member @alexcrichton has proposed to close this. The next step is review by the rest of the tagged teams:\n\n* [ ] @Kimundi\n* [x] @SimonSapin\n* [x] @alexcrichton\n* [x] @dtolnay\n* [ ] @sfackler\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    }
+  ]
+}

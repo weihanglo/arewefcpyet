@@ -1,0 +1,208 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 3624,
+  "title": "Supertrait item shadowing v2",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "Amanieu",
+  "created_at": "2024-05-03T23:39:09Z",
+  "closed_at": "2025-01-16T07:34:31Z",
+  "labels": [
+    "T-lang",
+    "T-types",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 2138263041,
+      "author": "joshtriplett",
+      "created_at": "2024-05-29T21:05:11Z",
+      "updated_at": "2024-05-29T21:05:11Z",
+      "body": "@rfcbot merge"
+    },
+    {
+      "id": 2138263089,
+      "author": "rfcbot",
+      "created_at": "2024-05-29T21:05:12Z",
+      "updated_at": "2025-01-03T20:32:37Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @pnkfelix\n* [ ] @scottmcm\n* [x] @tmandry\n\nConcerns:\n\n* ~~consider-feedback-on-lint~~ resolved by https://github.com/rust-lang/rfcs/pull/3624#issuecomment--1725186575\n* ~~discuss-ambiguity-and-inference~~ resolved by https://github.com/rust-lang/rfcs/pull/3624#issuecomment--1934057963\n* ~~lint~~ resolved by https://github.com/rust-lang/rfcs/pull/3624#issuecomment--1934057618\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2223801468,
+      "author": "nikomatsakis",
+      "created_at": "2024-07-11T19:55:06Z",
+      "updated_at": "2024-07-11T19:55:06Z",
+      "body": "@rfcbot fcp merge\n\nI'm going to go ahead and propose a merge here. I believe that @adetaylor's RFC (and this one) makes a clear case for why \"prefer the subtrait\" is the better choice -- and regardless, I think it's kind of obvious behavior. \n"
+    },
+    {
+      "id": 2223803798,
+      "author": "nikomatsakis",
+      "created_at": "2024-07-11T19:55:43Z",
+      "updated_at": "2024-07-11T19:55:43Z",
+      "body": "@rfcbot concern discuss-ambiguity-and-inference\n\nMy main hesitation is that there will be some amount of complexity around \"maybe applicable\" cases (e.g., if the subtrait only applies when `T: Clone` and we don't know yet if that holds). I think we can simply continue to report ambiguity in cases like that, however. \n\nI'm adding a concern just to add a note to the RFC, @Amanieu, that includes an example like this and specifies that we will continue to get an error for ambiguity:\n\n```rust\ntrait Foo { fn method(&self) {} }\ntrait Bar: Foo { fn method(&self) {} }\nimpl<T> Foo for Vec<T> { }\nimpl<T: Copy> Bar for Vec<T> { }\n\nfn main() {\n    let x = vec![];\n    x.method(); // which to call?\n    x.push(Box::new(22)); // oh, looks like `Foo`\n}\n```"
+    },
+    {
+      "id": 2223818754,
+      "author": "nikomatsakis",
+      "created_at": "2024-07-11T19:59:26Z",
+      "updated_at": "2024-07-11T19:59:26Z",
+      "body": "@rfcbot concern lint\n\nThe other question is whether to have a \"warn by default\" (or perhaps \"deny by default\") lint for this kind of shadowing. I think we should. We can always make it allow later if we decide, but I am convinced by this comment from @burdges as well as the concerns by @senekor [here](https://github.com/rust-lang/rfcs/pull/3624#discussion_r1589989540):\n\n> It risks supply chain attacks, which shall only worsen in future\n\nBasically it seems clear that this feature will create more room for confusion and isn't a pattern we want to exactly *encourage*. We are looking to address the \"migrate code upstream\" pattern specifically, in which case I expect a warning is appropriate (though I also expect downstream may come to deprecate the method in question).\n\nI do want to say though that we already have room for quite some clever hacks when it comes to method dispatch, though, so I'm not overly worried."
+    },
+    {
+      "id": 2223820313,
+      "author": "nikomatsakis",
+      "created_at": "2024-07-11T20:00:03Z",
+      "updated_at": "2024-07-11T20:00:03Z",
+      "body": "Oh, I see a disposition merge had already begun! In that case,\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 2359513866,
+      "author": "tmandry",
+      "created_at": "2024-09-18T22:23:34Z",
+      "updated_at": "2024-09-18T22:31:06Z",
+      "body": "We'll be creating a slightly bad experience for users of itertools with the lint, and that will only be resolved by the crate releasing a new semver-incompatible version or a new trait (or perhaps doing rustc version hacks, if the signatures are compatible). That said, disambiguating with UFCS isn't so bad. On a related note: I'd like to see `iter.Itertools::intersperse(a)`, which would be a nicer way of disambiguating, work in the future.\n\nAnyway, it clearly seems worth it to stabilize `intersperse` in std and to mitigate supply chain attacks. I do see a future where we mitigate supply chain attacks in some other way and move the lint to the definition site of the subtrait. Or, less likely, decide silent shadowing isn't so bad after all and remove it entirely.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 2359566624,
+      "author": "traviscross",
+      "created_at": "2024-09-18T22:35:58Z",
+      "updated_at": "2024-09-18T22:35:58Z",
+      "body": "// @rfcbot reviewed (no-op here)\n\nI agree with everything @tmandry said.\n"
+    },
+    {
+      "id": 2360909333,
+      "author": "nikomatsakis",
+      "created_at": "2024-09-19T12:53:50Z",
+      "updated_at": "2024-09-19T13:27:04Z",
+      "body": "@rfcbot resolve discuss-ambiguity-and-inference\n\nNotes: The RFC does not do the behavior I proposed and, as described and implemented by @compiler-errors, can prematurely commit to using a subtrait that winds up being inapplicable. I'm not crazy about this, but it's already true of method probing, and it seems potentially to be erring on the side of \"caution\", since we believe that subtrait methods are the ones that users are more likely to want (that is indeed the whole premise of this RFC). Also, @compiler-errors convinced me that ambiguity could arise very frequently in practice due to `T: Sized` bounds in particular.\n\nTo be quite honest, this kind of fine-grained interactions with inference are not (to me) things that RFC should specify. I consider that more the purview of the types team and something to be resolved at implementation-specification-and-stabilization time."
+    },
+    {
+      "id": 2360909678,
+      "author": "nikomatsakis",
+      "created_at": "2024-09-19T12:54:00Z",
+      "updated_at": "2024-09-19T12:54:00Z",
+      "body": "@rfcbot resolve lint"
+    },
+    {
+      "id": 2360910322,
+      "author": "rfcbot",
+      "created_at": "2024-09-19T12:54:18Z",
+      "updated_at": "2024-09-19T12:54:18Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3624#issuecomment-2138263089). :bell:"
+    },
+    {
+      "id": 2374532956,
+      "author": "traviscross",
+      "created_at": "2024-09-25T16:14:59Z",
+      "updated_at": "2024-09-25T16:14:59Z",
+      "body": "@rfcbot concern consider-feedback-on-lint\n\nThis RFC normatively specifies that a warning lint be emitted.  It suggests that we might relax this, but only if we find there are use cases other than backward compatibility.\n\nAbove, @jswrenn is suggesting a use case that is about backward compatibility but that still calls for reconsideration of this.\n\nWe weren't quite able to get to this in the meeting today, so let's file a concern to leave space for discussing that.\n"
+    },
+    {
+      "id": 2569780721,
+      "author": "traviscross",
+      "created_at": "2025-01-03T20:32:28Z",
+      "updated_at": "2025-01-03T20:32:28Z",
+      "body": "Thanks to @zachs18 for the suggested language for incorporating the feedback from the 2024-10-30 lang meeting.  I've applied that with some tweaks and made some other minor editorial adjustments.  This RFC is now, I think, ready to go forward.\n\nI'm going to resolve the concern.  Then, since it'll be cleaner in this case, I'm going to fully restart FCP and recheck the boxes of those who had already checked off.\n\n@rfcbot resolve consider-feedback-on-lint\n"
+    },
+    {
+      "id": 2569780916,
+      "author": "rfcbot",
+      "created_at": "2025-01-03T20:32:39Z",
+      "updated_at": "2025-01-03T20:32:39Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3624#issuecomment-2138263089). :bell:"
+    },
+    {
+      "id": 2569781167,
+      "author": "traviscross",
+      "created_at": "2025-01-03T20:32:52Z",
+      "updated_at": "2025-01-03T20:32:52Z",
+      "body": "@rfcbot cancel"
+    },
+    {
+      "id": 2569781485,
+      "author": "rfcbot",
+      "created_at": "2025-01-03T20:33:10Z",
+      "updated_at": "2025-01-03T20:33:10Z",
+      "body": "@traviscross proposal cancelled."
+    },
+    {
+      "id": 2569781723,
+      "author": "traviscross",
+      "created_at": "2025-01-03T20:33:22Z",
+      "updated_at": "2025-01-03T20:33:22Z",
+      "body": "@rfcbot fcp merge"
+    },
+    {
+      "id": 2569782172,
+      "author": "rfcbot",
+      "created_at": "2025-01-03T20:33:49Z",
+      "updated_at": "2025-01-03T20:34:01Z",
+      "body": "Team member @traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2569782434,
+      "author": "rfcbot",
+      "created_at": "2025-01-03T20:34:03Z",
+      "updated_at": "2025-01-03T20:34:03Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3624#issuecomment--1725185124). :bell:"
+    },
+    {
+      "id": 2571357768,
+      "author": "traviscross",
+      "created_at": "2025-01-04T17:08:06Z",
+      "updated_at": "2025-01-04T17:08:06Z",
+      "body": "@rfcbot cancel\n@rustbot labels +T-types"
+    },
+    {
+      "id": 2571357773,
+      "author": "rfcbot",
+      "created_at": "2025-01-04T17:08:08Z",
+      "updated_at": "2025-01-04T17:08:08Z",
+      "body": "@traviscross proposal cancelled."
+    },
+    {
+      "id": 2571360458,
+      "author": "traviscross",
+      "created_at": "2025-01-04T17:20:05Z",
+      "updated_at": "2025-01-04T17:29:57Z",
+      "body": "@rfcbot fcp merge\n\nFor this one, let's just go ahead and include types on the FCP then.\n\nLet's not treat this as precedent, though.  I'm inclined toward what Niko said:\n\n> To be quite honest, this kind of fine-grained interactions with inference are not (to me) things that RFC should specify. I consider that more the purview of the types team and something to be resolved at implementation-specification-and-stabilization time.\n\nThat is, if we were to require full types team sign-off on RFCs like this so as to check implementation feasibility, then I'm not sure why we wouldn't also want to require full compiler team sign-off on essentially all lang RFCs for the same reason.  We do of course want to consider implementation feasibility, but perhaps there are other ways to achieve that.  That's an interesting policy question that we can take up sometime later for discussion.\n"
+    },
+    {
+      "id": 2571360474,
+      "author": "rfcbot",
+      "created_at": "2025-01-04T17:20:07Z",
+      "updated_at": "2025-01-06T07:23:25Z",
+      "body": "Team member @traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @BoxyUwU\n* [x] @compiler-errors\n* [x] @jackh726\n* [x] @joshtriplett\n* [x] @lcnr\n* [x] @nikomatsakis\n* [x] @oli-obk\n* [ ] @scottmcm\n* [ ] @spastorino\n* [x] @tmandry\n* [x] @traviscross\n\nConcerns:\n\n* ~~discuss-ambiguity-and-inference~~ resolved by https://github.com/rust-lang/rfcs/pull/3624#issuecomment--1723580539\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2571384636,
+      "author": "traviscross",
+      "created_at": "2025-01-04T19:03:38Z",
+      "updated_at": "2025-01-04T19:14:31Z",
+      "body": "@rfcbot concern discuss-ambiguity-and-inference\n\nLooking through the thread, I see that the section I've now deleted (due to concerns about its correctness and whether we should be specifying these details in this RFC) was added in response to a concern from @nikomatsakis:\n\n- https://github.com/rust-lang/rfcs/pull/3624#issuecomment-2223803798\n\nSo I'm going to refile that concern.\n\nPerhaps someone here could propose better verbiage.  In the alternate, I'll check with @nikomatsakis to see whether he still would like this included.\n"
+    },
+    {
+      "id": 2571386757,
+      "author": "traviscross",
+      "created_at": "2025-01-04T19:13:48Z",
+      "updated_at": "2025-01-04T19:16:29Z",
+      "body": "@rfcbot resolve discuss-ambiguity-and-inference\n\nActually, never mind.  Looking closer, though that section was added before Niko resolved his concern, he did not resolve that concern on the basis of the added section.  So we can resolve it here as well.\n\nFrom [here](https://github.com/rust-lang/rfcs/pull/3624#issuecomment-2360909333):\n\n> @rfcbot resolve discuss-ambiguity-and-inference\n> \n> Notes: The RFC does not do the behavior I proposed and, as described and implemented by @compiler-errors, can prematurely commit to using a subtrait that winds up being inapplicable. I'm not crazy about this, but it's already true of method probing, and it seems potentially to be erring on the side of \"caution\", since we believe that subtrait methods are the ones that users are more likely to want (that is indeed the whole premise of this RFC). Also, @compiler-errors convinced me that ambiguity could arise very frequently in practice due to `T: Sized` bounds in particular.\n> \n> To be quite honest, this kind of fine-grained interactions with inference are not (to me) things that RFC should specify. I consider that more the purview of the types team and something to be resolved at implementation-specification-and-stabilization time.\n"
+    },
+    {
+      "id": 2572452928,
+      "author": "rfcbot",
+      "created_at": "2025-01-06T07:23:50Z",
+      "updated_at": "2025-01-06T07:23:50Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3624#issuecomment--1723606822). :bell:"
+    },
+    {
+      "id": 2594714643,
+      "author": "rfcbot",
+      "created_at": "2025-01-16T07:27:29Z",
+      "updated_at": "2025-01-16T07:27:29Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3624#issuecomment--1723606822), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

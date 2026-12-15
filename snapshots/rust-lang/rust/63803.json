@@ -1,0 +1,77 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 63803,
+  "title": "[rustdoc] stabilize cfg(doctest)",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "GuillaumeGomez",
+  "created_at": "2019-08-22T09:29:04Z",
+  "closed_at": "2019-10-31T15:16:32Z",
+  "labels": [
+    "A-doctests",
+    "S-waiting-on-bors",
+    "T-rustdoc",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 528054758,
+      "author": "Mark-Simulacrum",
+      "created_at": "2019-09-04T19:42:11Z",
+      "updated_at": "2019-09-04T19:42:11Z",
+      "body": "@GuillaumeGomez Let's also initiate FCP (should be `@rfcbot fcp merge`), since this is a stabilization.\n\nI think modulo FCP this PR is good to go from a stabilization/documentation standpoint; I would like to think some more about it but I can do that async with FCP and such."
+    },
+    {
+      "id": 528079129,
+      "author": "GuillaumeGomez",
+      "created_at": "2019-09-04T20:44:50Z",
+      "updated_at": "2019-09-04T20:44:50Z",
+      "body": "I made the suggested changes. Thanks for reviewing!\n\n> @GuillaumeGomez Let's also initiate FCP (should be `@rfcbot fcp merge`), since this is a stabilization.\n>\n> I think modulo FCP this PR is good to go from a stabilization/documentation standpoint; I would like to think some more about it but I can do that async with FCP and such.\n\nCompletely fine by me. Let's go for it!\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 528079135,
+      "author": "rfcbot",
+      "created_at": "2019-09-04T20:44:50Z",
+      "updated_at": "2019-10-21T00:44:59Z",
+      "body": "Team member @GuillaumeGomez has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @GuillaumeGomez\n* [x] @QuietMisdreavus\n* [x] @ollie27\n* [ ] @onur\n\nConcerns:\n\n* ~~cfg-in-doctests~~ resolved by https://github.com/rust-lang/rust/pull/63803#issuecomment-544310674\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 538762782,
+      "author": "QuietMisdreavus",
+      "created_at": "2019-10-06T16:19:34Z",
+      "updated_at": "2019-10-06T16:19:34Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 538769964,
+      "author": "ollie27",
+      "created_at": "2019-10-06T17:41:33Z",
+      "updated_at": "2019-10-06T17:41:33Z",
+      "body": "> Do we actually want to support parsing documentation on things that aren't displayed in documentation, though? I'm of the opinion that we only want rustdoc to handle `#[doc]` attributes (and thus doc comments) on things that it actually displays in public documentation.\n\n@QuietMisdreavus What `cfg(doctest)` does is add another way to do exactly that.\n\nAre there plans to depreciate running doctests on private items? It's not clear to me why using `cfg(doctest)` is any better than continuing to support the current behavior.\n\nI'm not really against this feature it just doesn't appear to be adding anything new.\n\n@rfcbot concern cfg-in-doctests\n\nWe still need to avoid setting `cfg(doctest)` inside doctests themselves like #64741 did for `cfg(rustdoc)`."
+    },
+    {
+      "id": 544310674,
+      "author": "ollie27",
+      "created_at": "2019-10-21T00:44:56Z",
+      "updated_at": "2019-10-21T00:44:56Z",
+      "body": "> Now that i think about it, i wonder if we should introduce some kind of syntax for regular doc comments to signal that \"this line should only exist for doctests\", so that we could attach these \"hidden doctests\" to their actual item instead of making some \"fake item\" for them to attach to.\n\nWith `cfg(doctest)` you'll be able to do things like\n\n````rust\n/// We have a struct here. Remember it doesn't accept negative numbers!\n#[cfg_attr(doctest, doc = \"\n```compile_fail\nlet x = my_crate::MyStruct(-5);\n```\n\")]\npub struct MyStruct(usize);\n````\n\nwhich feels like it's less of a hack than attaching doctests to random unrelated items.\n\n@rfcbot resolve cfg-in-doctests"
+    },
+    {
+      "id": 544310683,
+      "author": "rfcbot",
+      "created_at": "2019-10-21T00:45:00Z",
+      "updated_at": "2019-10-21T00:45:00Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/63803#issuecomment-528079135). :bell:"
+    },
+    {
+      "id": 548171781,
+      "author": "rfcbot",
+      "created_at": "2019-10-31T00:50:54Z",
+      "updated_at": "2019-10-31T00:50:54Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/63803#issuecomment-528079135), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

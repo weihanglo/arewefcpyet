@@ -1,0 +1,48 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 101834,
+  "title": "Elaborate supertrait obligations when deducing closure signatures",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "compiler-errors",
+  "created_at": "2022-09-15T00:45:41Z",
+  "closed_at": "2022-11-04T03:32:26Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-types",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "needs-fcp"
+  ],
+  "comments": [
+    {
+      "id": 1288958907,
+      "author": "lcnr",
+      "created_at": "2022-10-24T12:27:02Z",
+      "updated_at": "2022-10-24T12:27:56Z",
+      "body": "This PR looks at super traits of trait obligations when trying to infer the closure signature and kind, allowing the following example to compile[^1]:\n\n```rust\ntrait Indirect: FnMut(i32) -> String {}\n\nimpl<T: FnMut(i32) -> String> Indirect for T {}\n\nfn takes_closure<T: Indirect>(mut f: T, i: i32) -> String {\n    f(i)\n}\n\nfn main() {\n    println!(\"{}\", takes_closure(|i| i.to_string(), 3));\n}\n```\nUsing elaboration for this feels like the correct approach to me.\n\n[^1]: @compiler-errors it might be nice to add this minimal example as an additional test\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 1288958933,
+      "author": "rfcbot",
+      "created_at": "2022-10-24T12:27:03Z",
+      "updated_at": "2022-10-24T14:22:47Z",
+      "body": "Team member @lcnr has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @compiler-errors\n* [x] @jackh726\n* [x] @lcnr\n* [ ] @nikomatsakis\n* [x] @oli-obk\n* [x] @spastorino\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1289062787,
+      "author": "rfcbot",
+      "created_at": "2022-10-24T13:46:53Z",
+      "updated_at": "2022-10-24T13:46:53Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/101834#issuecomment-1288958933). :bell:"
+    },
+    {
+      "id": 1302144508,
+      "author": "rfcbot",
+      "created_at": "2022-11-03T13:49:55Z",
+      "updated_at": "2022-11-03T13:49:55Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/101834#issuecomment-1288958933), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

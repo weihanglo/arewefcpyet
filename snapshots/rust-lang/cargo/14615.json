@@ -1,0 +1,93 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 14615,
+  "title": "Add terminal integration via ANSI OSC 9;4 sequences",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "Gordon01",
+  "created_at": "2024-09-29T20:23:37Z",
+  "closed_at": "2025-03-10T15:21:29Z",
+  "labels": [
+    "A-build-execution",
+    "A-configuration",
+    "A-console-output",
+    "A-documenting-cargo-itself",
+    "S-waiting-on-review",
+    "T-cargo",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 2546346489,
+      "author": "epage",
+      "created_at": "2024-12-16T18:27:52Z",
+      "updated_at": "2024-12-16T18:47:48Z",
+      "body": "@rfcbot fcp merge\n\nIn terms of stability, this adds a new config field\n```toml\n[term]\nprogress.taskbar = true # whether cargo reports progress to terminal emulator\n```\n\nLike with `hyperlinks` and `unicode`, it is auto-detect by default and can be explicitly turned on/off.\n\nFor rendering, this ANSI escape code is supported by at least\n- ConEmu\n- Windows Terminal\n- GNOME vte / Ptyxis (not added to cargo's auto-detection yet)\n\nFor emitting, this ANSI escape code is supported by at least\n- systemd \n\nIn the current implementation, if the user hits `ctrl-c`, then nothing will remove the taskbar status.  We could add a ctrl-c handler but I'm always hesitant about those and would prefer to see if we can get away without it.  It also sounds like other existing programs don't add a ctrl-c handler for this."
+    },
+    {
+      "id": 2546346563,
+      "author": "rfcbot",
+      "created_at": "2024-12-16T18:27:54Z",
+      "updated_at": "2025-03-10T14:42:56Z",
+      "body": "Team member @epage has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Eh2406\n* [x] @Muscraft\n* [x] @Rustin170506\n* [x] @arlosi\n* [x] @ehuss\n* [x] @epage\n* [x] @joshtriplett\n* [x] @weihanglo\n\nConcerns:\n\n* ~~config-name~~ resolved by https://github.com/rust-lang/cargo/pull/14615#issuecomment-2679650746\n* ~~config-name-part-2~~ resolved by https://github.com/rust-lang/cargo/pull/14615#issuecomment-2710839334\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2549617044,
+      "author": "rfcbot",
+      "created_at": "2024-12-17T20:59:14Z",
+      "updated_at": "2024-12-17T20:59:14Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/cargo/pull/14615#issuecomment--1748620733). :bell:"
+    },
+    {
+      "id": 2550119278,
+      "author": "joshtriplett",
+      "created_at": "2024-12-18T01:59:22Z",
+      "updated_at": "2024-12-18T01:59:41Z",
+      "body": "@rfcbot reviewed\n@rfcbot concern config-name\n\n*Temporary* concern until https://github.com/rust-lang/cargo/pull/14615#discussion_r1888730634 gets resolved, because folks may be about to go on holiday soon and I don't want this to get lost. I am *not* at this time attempting to actually block the FCP if this isn't changed, and I'm happy to defer to consensus; I just want to make sure that this doesn't accidentally FCP without resolving the discussion and reaching some consensus."
+    },
+    {
+      "id": 2679650746,
+      "author": "joshtriplett",
+      "created_at": "2025-02-24T21:07:32Z",
+      "updated_at": "2025-02-24T21:07:32Z",
+      "body": "@rfcbot resolved config-name"
+    },
+    {
+      "id": 2679651470,
+      "author": "rfcbot",
+      "created_at": "2025-02-24T21:07:57Z",
+      "updated_at": "2025-02-24T21:07:57Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/cargo/pull/14615#issuecomment-2546346563). :bell:"
+    },
+    {
+      "id": 2679677593,
+      "author": "epage",
+      "created_at": "2025-02-24T21:21:30Z",
+      "updated_at": "2025-02-24T21:21:30Z",
+      "body": "@rfcbot concern config-name\n\nI don't feel the name is resolved yet :)\n\n(and the PR should make sure to update all references to the final name)"
+    },
+    {
+      "id": 2679732071,
+      "author": "epage",
+      "created_at": "2025-02-24T21:49:57Z",
+      "updated_at": "2025-02-24T21:49:57Z",
+      "body": "Hmm, either a delay or it doesn't like me reusing the name\n\n@rfcbot concern config-name-part-2"
+    },
+    {
+      "id": 2710839334,
+      "author": "epage",
+      "created_at": "2025-03-10T14:42:51Z",
+      "updated_at": "2025-03-10T14:42:51Z",
+      "body": "@rfcbot resolved config-name-part-2"
+    },
+    {
+      "id": 2710839737,
+      "author": "rfcbot",
+      "created_at": "2025-03-10T14:42:58Z",
+      "updated_at": "2025-03-10T14:42:58Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/cargo/pull/14615#issuecomment-2546346563). :bell:"
+    }
+  ]
+}

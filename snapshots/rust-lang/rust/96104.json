@@ -1,0 +1,44 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 96104,
+  "title": "Implement From for FromBytesWithNulError",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "SUPERCILEX",
+  "created_at": "2022-04-16T03:02:53Z",
+  "closed_at": "2022-04-20T04:22:46Z",
+  "labels": [
+    "S-waiting-on-review",
+    "T-libs-api"
+  ],
+  "comments": [
+    {
+      "id": 1102123214,
+      "author": "joshtriplett",
+      "created_at": "2022-04-19T05:58:21Z",
+      "updated_at": "2022-04-19T05:58:21Z",
+      "body": "@rfcbot merge"
+    },
+    {
+      "id": 1102123228,
+      "author": "rfcbot",
+      "created_at": "2022-04-19T05:58:22Z",
+      "updated_at": "2022-04-19T12:23:39Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Amanieu\n* [x] @BurntSushi\n* [ ] @dtolnay\n* [x] @joshtriplett\n* [ ] @m-ou-se\n* [ ] @yaahc\n\nConcerns:\n\n* Which ErrorKind? (https://github.com/rust-lang/rust/pull/96104#issuecomment-1102579701)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1102579701,
+      "author": "m-ou-se",
+      "created_at": "2022-04-19T12:23:36Z",
+      "updated_at": "2022-04-19T12:23:36Z",
+      "body": "@rfcbot concern Which ErrorKind?\n\nI'm not sure if `InvalidInput` is always the correct error kind for FromBytsWithNulError. I can imagine situations where `InvalidData` or `UnexpectedEof` or `InvalidFilename` would make more sense."
+    },
+    {
+      "id": 1103225058,
+      "author": "SUPERCILEX",
+      "created_at": "2022-04-19T22:22:45Z",
+      "updated_at": "2022-04-19T22:22:45Z",
+      "body": "> @rfcbot concern Which ErrorKind?\n> \n> I'm not sure if `InvalidInput` is always the correct error kind for FromBytsWithNulError. I can imagine situations where `InvalidData` or `UnexpectedEof` or `InvalidFilename` would make more sense.\n\nAh, so are you suggesting that From shouldn't be implemented at all and you should instead always choose the ErrorKind and message? If so that makes sense and I'll close this PR."
+    }
+  ]
+}

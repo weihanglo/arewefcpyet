@@ -1,0 +1,124 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 156882,
+  "title": "alloc: stabilise `Allocator`",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "nia-e",
+  "created_at": "2026-05-24T16:57:31Z",
+  "closed_at": "2026-09-23T07:13:04Z",
+  "labels": [
+    "A-allocators",
+    "A-box",
+    "A-run-make",
+    "I-lang-radar",
+    "S-waiting-on-bors",
+    "T-clippy",
+    "T-lang",
+    "T-libs",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "relnotes",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 4533008428,
+      "author": "joshtriplett",
+      "created_at": "2026-05-25T09:01:17Z",
+      "updated_at": "2026-05-30T16:04:34Z",
+      "body": "@rfcbot merge libs-api\n\n@rfcbot concern safety-theemathas\n@rfcbot concern global-bad-suggestion"
+    },
+    {
+      "id": 4533008580,
+      "author": "rust-rfcbot",
+      "created_at": "2026-05-25T09:01:19Z",
+      "updated_at": "2026-05-30T16:04:26Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Amanieu\n* [ ] @BurntSushi\n* [ ] @dtolnay\n* [x] @joshtriplett\n* [ ] @the8472\n\nConcerns:\n\n* global-bad-suggestion (https://github.com/rust-lang/rust/pull/156882#issuecomment-4533008428)\n* safety-theemathas (https://github.com/rust-lang/rust/pull/156882#issuecomment-4533008428)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 4535534399,
+      "author": "theemathas",
+      "created_at": "2026-05-25T15:53:35Z",
+      "updated_at": "2026-05-25T15:59:07Z",
+      "body": " @rfcbot concern box-semver\n\nSee https://github.com/rust-lang/rust/pull/156882#issuecomment-4534776517\n\nEdit: That didn't seem to work. Why?"
+    },
+    {
+      "id": 4535897946,
+      "author": "nia-e",
+      "created_at": "2026-05-25T17:03:39Z",
+      "updated_at": "2026-05-25T17:03:48Z",
+      "body": "@theemathas\n>  @rfcbot concern box-semver\n> \n> See https://github.com/rust-lang/rust/pull/156882#issuecomment-4534776517\n> \n> Edit: That didn't seem to work. Why?\n\n(only those with checkboxes on the RFC can raise blocking concerns)"
+    },
+    {
+      "id": 4575923772,
+      "author": "joshtriplett",
+      "created_at": "2026-05-29T13:47:36Z",
+      "updated_at": "2026-05-29T13:47:36Z",
+      "body": "Given the several issues that arose here, which need some further investigation, I'm going to cancel the FCP for now. We can start it again when we have an assessment of the current state, ideally in the form of a new stabilization report that takes the various uncovered issues into account.\n\n(Note that that stabilization report may still defer some issues to the future if needed, such as by marking the trait as not dyn compatible. But our current state, of \"stabilization report plus a bunch of notes and iterations on things that came up after the stabilization report\", is sufficiently confusing that I think it's worth slowing down a bit.)\n\n@rfcbot cancel"
+    },
+    {
+      "id": 4575928773,
+      "author": "rust-rfcbot",
+      "created_at": "2026-05-29T13:48:03Z",
+      "updated_at": "2026-05-29T13:48:03Z",
+      "body": "@joshtriplett proposal cancelled."
+    },
+    {
+      "id": 5350668678,
+      "author": "Amanieu",
+      "created_at": "2026-08-20T02:56:22Z",
+      "updated_at": "2026-08-20T02:58:03Z",
+      "body": "> I believe FCP is ready to be opened; the proposed-for-stabilisation bits are listed in [the report](https://hackmd.io/nNHdKkp1TTK7jat0I-ABqA#API-amp-considerations). In brief:\n> \n> * `Allocator` trait;\n> \n> * `Box<T, A>` & `Vec<T, A>` + a couple methods on these;\n> \n> * `System` & `Global` allocators.\n> \n> \n> The libs+libs-api ask is \"are these indeed the APIs we want?\" and the vibe seems to be positive. The lang ask is \"can we commit to `Box` never being fundamental in `A`, given that changing this would be breaking later?\" ([context](https://github.com/rust-lang/rust/pull/160162#issuecomment-5146237501), [context](https://rust-lang.zulipchat.com/#narrow/channel/213817-t-lang/topic/.60.23.5Bfundamental.5D.60.20and.20.60Box.3CT.2C.20A.3E.60/near/613050014)) and again the vibe appeared positive last time this was brought up ^^\n\nThanks @nia-e for pushing this through!\n\n@rfcbot merge lang,libs-api"
+    },
+    {
+      "id": 5350668934,
+      "author": "rust-rfcbot",
+      "created_at": "2026-08-20T02:56:25Z",
+      "updated_at": "2026-09-09T18:50:48Z",
+      "body": "@Amanieu has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @scottmcm\n* [ ] @the8472\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 5422399013,
+      "author": "traviscross",
+      "created_at": "2026-08-26T08:04:56Z",
+      "updated_at": "2026-08-26T08:04:56Z",
+      "body": "Thanks @nia-e.\n\nAs I understand it, on lang, we're signing off on two things:\n\nOne, we're agreeing that `Box<T, A>` will not be fundamental in `A`.  Why does this make sense?  We can ask, why is it fundamental in `T`?  The answer is that we think of `Box<…>` as an *ownership mode* over a value, and the *trait behavior* of that value is (fundamentally) determined by `T`.  This doesn't apply to `A`.  Further, we *want* `Box<…>` to [*cover*](https://doc.rust-lang.org/nightly/reference/items/implementations.html#r-items.impl.trait.orphan-rule.def) `A` so that authors can write certain impls that should be universally quantified over `A`, such as:\n\n```rust\nimpl<A: Allocator> PartialEq<LocalTy> for Box<u8, A> {\n  fn eq(&self, _: &LocalTy) -> bool { true }\n}\n```\n\nTwo, we're agreeing that `Box<T, A>` will not be `noalias` and will not carry the corresponding language-level uniqueness requirements when `A ≠ Global` (except, possibly, when `A` is some `NativeAllocator<…>` wrapper we might add in the future).  This makes sense because, unlike the global allocator, which is *magic*, custom allocators are normal Rust code, and certain allocators want to offset from the data pointer to the allocator state during deallocation.\n\nSee:\n\n- https://github.com/rust-lang/rust/pull/160162\n- https://github.com/rust-lang/miri/issues/3341\n- https://github.com/rust-lang/rust/pull/122018\n- https://github.com/rust-lang/wg-allocators/issues/122\n- https://github.com/rust-lang/miri/pull/5067\n\n@rfcbot reviewed\n"
+    },
+    {
+      "id": 5513846761,
+      "author": "nikomatsakis",
+      "created_at": "2026-09-02T17:44:14Z",
+      "updated_at": "2026-09-02T17:44:14Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 5513864121,
+      "author": "tmandry",
+      "created_at": "2026-09-02T17:45:36Z",
+      "updated_at": "2026-09-02T17:45:36Z",
+      "body": "The two asks make sense to me:\n\n1. I don't think Box should be fundamental in `A` for the reasons in https://github.com/rust-lang/rust/pull/156882#issuecomment-5422399013.\n2. It's not possible for many allocators to satisfy the `noalias` requirements (the global one is special, and we may expose that special-ness as an LLVM intrinsic at some point).\n\nThanks to wg-allocators and @nia-e for driving this forward and providing context.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 5607053316,
+      "author": "scottmcm",
+      "created_at": "2026-09-09T18:50:42Z",
+      "updated_at": "2026-09-09T18:50:42Z",
+      "body": "I agree with the proposed `#[fundamental]` change.  I might go further and remove `noalias` from box entirely, since I think that the current `Vec<T>` vs `Box<[T]>` differences in that can be a footgun, but the narrower (and necessary) change to not apply it to non-`Global` sounds good.\n\n@rfcbot reviewed \n"
+    },
+    {
+      "id": 5607055084,
+      "author": "rust-rfcbot",
+      "created_at": "2026-09-09T18:50:51Z",
+      "updated_at": "2026-09-09T18:50:51Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/156882#issuecomment-5350668934). :bell:"
+    },
+    {
+      "id": 5744498941,
+      "author": "rust-rfcbot",
+      "created_at": "2026-09-19T18:53:01Z",
+      "updated_at": "2026-09-19T18:53:01Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/156882#issuecomment-5350668934), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

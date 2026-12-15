@@ -1,0 +1,49 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 96078,
+  "title": "Implement str to [u8] conversion for refcounted containers",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "udoprog",
+  "created_at": "2022-04-15T13:07:26Z",
+  "closed_at": "2022-05-01T09:22:48Z",
+  "labels": [
+    "A-rc",
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "needs-fcp"
+  ],
+  "comments": [
+    {
+      "id": 1100303463,
+      "author": "dtolnay",
+      "created_at": "2022-04-15T19:17:28Z",
+      "updated_at": "2022-04-15T19:17:28Z",
+      "body": "@rust-lang/libs-api:\n\n```rust\nimpl From<Rc<str>> for Rc<[u8]> {…}\nimpl From<Arc<str>> for Arc<[u8]> {…}\n```\n\nThis is the `Rc` and `Arc` version of what already exists for `Box`:\n\nhttps://github.com/rust-lang/rust/blob/1e6fe5855a115ef7f17f3e17205fab7340775701/library/alloc/src/boxed.rs#L1508-L1509\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 1100303475,
+      "author": "rfcbot",
+      "created_at": "2022-04-15T19:17:29Z",
+      "updated_at": "2022-04-21T05:58:29Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [ ] @m-ou-se\n* [x] @yaahc\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1104751029,
+      "author": "rfcbot",
+      "created_at": "2022-04-21T06:03:47Z",
+      "updated_at": "2022-04-21T06:03:47Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/96078#issuecomment-1100303475). :bell:"
+    },
+    {
+      "id": 1114147847,
+      "author": "rfcbot",
+      "created_at": "2022-05-01T06:34:25Z",
+      "updated_at": "2022-05-01T06:34:25Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/96078#issuecomment-1100303475), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

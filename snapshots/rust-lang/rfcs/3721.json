@@ -1,0 +1,62 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 3721,
+  "title": "Add `homogeneous_try_blocks` RFC",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "scottmcm",
+  "created_at": "2024-10-30T07:15:07Z",
+  "closed_at": "2026-03-25T23:58:16Z",
+  "labels": [
+    "I-lang-radar",
+    "T-lang",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 4041282676,
+      "author": "joshtriplett",
+      "created_at": "2026-03-11T18:33:29Z",
+      "updated_at": "2026-03-11T18:33:29Z",
+      "body": "We talked about this *at length* in the @rust-lang/lang meeting.\n\nWe were enthusiastic about shipping homogeneous try, and spelling it `try {`. We're eager to have this, people are eager to use it, and homogeneous try is a great solution for avoiding type inference failures (e.g. due to double `Into`). Thank you, @scottmcm, for the extensive work on this and the effort pushing this forwards.\n\nWe were also interested in inviting a subsequent quick follow-up RFC for a heterogeneous try syntax. There was some support for `try -> Result<...> { ... }`, but we emphatically *don't* want to bikeshed this right now, which is why we're FCPing this as-is rather than asking for heterogeneous try to be folded into the same RFC.\n\n@rfcbot merge lang"
+    },
+    {
+      "id": 4041282901,
+      "author": "rust-rfcbot",
+      "created_at": "2026-03-11T18:33:31Z",
+      "updated_at": "2026-03-13T00:31:29Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [x] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 4047976189,
+      "author": "tmandry",
+      "created_at": "2026-03-12T16:06:39Z",
+      "updated_at": "2026-03-12T16:06:39Z",
+      "body": "Thanks @scottmcm for this RFC. I think this is a good approach and I'm very happy to resolve this open question for `try` blocks.\n\nAnother point was made in the lang meeting: If we later find a better way than homogeneous try blocks (say, by making inference more powerful), we can easily migrate to that way over an edition. All that edition migration would need is an explicit form that states the type, and we want such a form anyway for heterogeneous try blocks.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 4048197011,
+      "author": "rust-rfcbot",
+      "created_at": "2026-03-12T16:35:47Z",
+      "updated_at": "2026-03-12T16:35:47Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3721#issuecomment-4041282901). :bell:"
+    },
+    {
+      "id": 4051328441,
+      "author": "traviscross",
+      "created_at": "2026-03-13T00:31:20Z",
+      "updated_at": "2026-03-13T00:31:20Z",
+      "body": "@rfcbot reviewed\n\nAgreed this is the right move overall.  Thanks to @scottmcm for a carefully-written RFC, as usual.\n\nAs we discussed in a recent lang meeting, probably we'll want to see heterogeneous `try` blocks as well with a type ascription syntax (e.g., `try -> .. { .. }`).  But then using underscore in the ascription (i.e. `try -> _ { .. }`) would mean something different than `try { .. }` (since the principled behavior for `_` would be heterogeneous type inference).  That's a bit odd, but probably still OK.  Overall, still a win.\n"
+    },
+    {
+      "id": 4106561606,
+      "author": "rust-rfcbot",
+      "created_at": "2026-03-22T16:37:09Z",
+      "updated_at": "2026-03-22T16:37:09Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3721#issuecomment-4041282901), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

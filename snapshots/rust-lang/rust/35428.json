@@ -1,0 +1,54 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 35428,
+  "title": "Add `is_empty` function to `ExactSizeIterator`",
+  "kind": "issue",
+  "state": "open",
+  "author": "frewsxcv",
+  "created_at": "2016-08-06T19:16:03Z",
+  "closed_at": null,
+  "labels": [
+    "A-iterators",
+    "B-unstable",
+    "C-tracking-issue",
+    "S-tracking-design-concerns",
+    "T-libs"
+  ],
+  "comments": [
+    {
+      "id": 257727533,
+      "author": "alexcrichton",
+      "created_at": "2016-11-01T23:16:17Z",
+      "updated_at": "2016-11-01T23:16:17Z",
+      "body": "@rfcbot fcp merge\n\nSeems good to have consistency!\n"
+    },
+    {
+      "id": 257733213,
+      "author": "rfcbot",
+      "created_at": "2016-11-01T23:48:55Z",
+      "updated_at": "2016-11-12T01:11:25Z",
+      "body": "Team member @alexcrichton has proposed to merge this. The next step is review by the rest of the tagged teams:\n- [x] @BurntSushi\n- [x] @Kimundi\n- [x] @alexcrichton\n- [x] @aturon\n- [x] @brson\n- [x] @sfackler\n\nNo concerns currently listed.\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/dikaiosune/rust-dashboard/blob/master/RFCBOT.md) for info about what commands tagged team members can give me.\n"
+    },
+    {
+      "id": 260090722,
+      "author": "rfcbot",
+      "created_at": "2016-11-12T01:11:25Z",
+      "updated_at": "2016-11-12T01:11:25Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/35428#issuecomment-257733213). :bell:\n\n_psst @alexcrichton, I wasn't able to add the `final-comment-period` label, please do so._\n"
+    },
+    {
+      "id": 262122683,
+      "author": "rfcbot",
+      "created_at": "2016-11-22T01:38:49Z",
+      "updated_at": "2016-11-22T01:38:49Z",
+      "body": "The final comment period is now complete."
+    },
+    {
+      "id": 376867133,
+      "author": "SimonSapin",
+      "created_at": "2018-03-28T12:22:41Z",
+      "updated_at": "2018-03-28T12:22:41Z",
+      "body": "The libs team discussed this and the consensus was to **stabilize** `ExactSizeIterator` as-is.\n\nIterator types that are not `ExactSizeIterator` but are still able to implement a meaningful `is_empty` method can do so in an inherent method. Code that needs to be generic over such types can define a non-standard-library trait.\n\n@rfcbot fcp merge"
+    }
+  ]
+}

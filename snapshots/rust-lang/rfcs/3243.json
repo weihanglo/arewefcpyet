@@ -1,0 +1,46 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 3243,
+  "title": "RFC: Packages as (optional) namespaces",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "Manishearth",
+  "created_at": "2022-03-09T22:17:18Z",
+  "closed_at": "2024-03-11T22:31:00Z",
+  "labels": [
+    "T-crates-io",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 1879610031,
+      "author": "Turbo87",
+      "created_at": "2024-01-06T09:33:42Z",
+      "updated_at": "2024-01-06T09:33:42Z",
+      "body": "We occasionally talked about this RFC in the past couple of crates.io team meetings and yesterday decided to move forward with this:\n\n@rfcbot fcp merge\n\nWe are aware that a couple of tradeoffs exist with this RFC. This is not a full namespacing solution and is primarily aimed at situations where a parent package has a bunch of official subpackages, like `serde` and `serde-json`. While a full namespacing solution might be nice, it seems that no proposal so far has found agreement across the teams over the past years. This RFC, despite or maybe because of its limited scope, appears to be the only one yet with enough buy-in from all of the relevant teams. Since it at least solves a subset of the problem space the crates.io team decided to support this. This should not discourage anyone from coming up with a different solution for full namespacing in the future, but since nothing like that seems to be on the horizon we feel that an incremental step towards that future might be valuable."
+    },
+    {
+      "id": 1879610048,
+      "author": "rfcbot",
+      "created_at": "2024-01-06T09:33:44Z",
+      "updated_at": "2024-03-01T15:01:10Z",
+      "body": "Team member @Turbo87 has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @JohnTitor\n* [ ] @LawnGnome\n* [x] @Turbo87\n* [x] @carols10cents\n* [x] @hi-rustin\n* [x] @jtgeibel\n* [x] @mdtro\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1973353390,
+      "author": "rfcbot",
+      "created_at": "2024-03-01T15:03:56Z",
+      "updated_at": "2024-03-01T15:03:56Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3243#issuecomment-1879610048). :bell:"
+    },
+    {
+      "id": 1988674797,
+      "author": "rfcbot",
+      "created_at": "2024-03-11T15:11:41Z",
+      "updated_at": "2024-03-11T15:11:41Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3243#issuecomment-1879610048), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

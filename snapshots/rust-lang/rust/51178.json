@@ -1,0 +1,46 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 51178,
+  "title": "Implement PartialEq between &str and OsString",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "GabrielMajeri",
+  "created_at": "2018-05-29T16:18:36Z",
+  "closed_at": "2018-06-30T06:03:13Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 394770157,
+      "author": "dtolnay",
+      "created_at": "2018-06-05T16:15:10Z",
+      "updated_at": "2018-06-05T16:17:54Z",
+      "body": "We have all of the following:\n\n```rust\n// & <-> Owned are comparable\nimpl<'a> PartialEq<&'a str> for String\nimpl<'a> PartialEq<String> for &'a str\n\n// utf8 <-> OS are comparable\nimpl PartialEq<str> for OsString\nimpl PartialEq<OsString> for str\n```\n\nSo I believe it makes sense to provide these as well.\n\n```rust\nimpl<'a> PartialEq<&'a str> for OsString\nimpl<'a> PartialEq<OsString> for &'a str\n```\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 394770165,
+      "author": "rfcbot",
+      "created_at": "2018-06-05T16:15:11Z",
+      "updated_at": "2018-06-19T10:59:46Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @Kimundi\n* [x] @SimonSapin\n* [ ] @alexcrichton\n* [x] @dtolnay\n* [x] @sfackler\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 398363988,
+      "author": "rfcbot",
+      "created_at": "2018-06-19T11:18:09Z",
+      "updated_at": "2018-06-19T11:18:09Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/51178#issuecomment-394770165). :bell:"
+    },
+    {
+      "id": 401326457,
+      "author": "rfcbot",
+      "created_at": "2018-06-29T11:24:37Z",
+      "updated_at": "2018-06-29T11:24:37Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/51178#issuecomment-394770165), is now **complete**."
+    }
+  ]
+}

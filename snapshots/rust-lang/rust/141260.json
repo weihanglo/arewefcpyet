@@ -1,0 +1,76 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 141260,
+  "title": "Allow volatile access to non-Rust memory, including address 0",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "LuigiPiucco",
+  "created_at": "2025-05-19T17:17:29Z",
+  "closed_at": "2025-07-20T13:07:13Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-lang",
+    "T-opsem",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 2905446625,
+      "author": "RalfJung",
+      "created_at": "2025-05-23T18:38:00Z",
+      "updated_at": "2025-05-23T18:38:00Z",
+      "body": "This sounds good to me apart from minor nits, thanks. :)\nSince I wrote parts of it, someone else should do the final review.\nr? @JakobDegen maybe?\n\nAlso, let's get the process started of formally approving this:\n@rfcbot merge"
+    },
+    {
+      "id": 2905446717,
+      "author": "rfcbot",
+      "created_at": "2025-05-23T18:38:02Z",
+      "updated_at": "2025-06-04T15:42:07Z",
+      "body": "Team member @RalfJung has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @CAD97\n* [x] @JakobDegen\n* [x] @RalfJung\n* [ ] @digama0\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @saethlin\n* [x] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2940503767,
+      "author": "nikomatsakis",
+      "created_at": "2025-06-04T15:37:20Z",
+      "updated_at": "2025-06-04T15:37:20Z",
+      "body": "@rfcbot reviewed\n\nWe need to allow Rust code to do anything that is needed to target esoteric systems. "
+    },
+    {
+      "id": 2940508114,
+      "author": "traviscross",
+      "created_at": "2025-06-04T15:38:37Z",
+      "updated_at": "2025-06-04T15:38:37Z",
+      "body": "@rfcbot reviewed\n\nMakes sense and seems necessary."
+    },
+    {
+      "id": 2940514537,
+      "author": "scottmcm",
+      "created_at": "2025-06-04T15:40:29Z",
+      "updated_at": "2025-06-04T15:40:29Z",
+      "body": "I'm always sad when I see `volatile`, so being kinda sad about this is consistent with that, I guess.  If types folks are confident it's fine, then :shrug: I guess.\n\n@rfcbot reviewed "
+    },
+    {
+      "id": 2940520676,
+      "author": "tmandry",
+      "created_at": "2025-06-04T15:42:04Z",
+      "updated_at": "2025-06-04T15:42:04Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 2940520954,
+      "author": "rfcbot",
+      "created_at": "2025-06-04T15:42:09Z",
+      "updated_at": "2025-06-04T15:42:09Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/141260#issuecomment-2905446717). :bell:"
+    },
+    {
+      "id": 2972842766,
+      "author": "rfcbot",
+      "created_at": "2025-06-14T15:49:41Z",
+      "updated_at": "2025-06-14T15:49:41Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/141260#issuecomment-2905446717), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

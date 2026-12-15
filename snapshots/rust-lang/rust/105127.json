@@ -1,0 +1,43 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 105127,
+  "title": "Make `VecDeque::new` const",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "Sp00ph",
+  "created_at": "2022-12-01T11:31:57Z",
+  "closed_at": "2022-12-20T23:13:44Z",
+  "labels": [
+    "A-collections",
+    "A-vecdeque",
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 1334142412,
+      "author": "dtolnay",
+      "created_at": "2022-12-01T17:58:08Z",
+      "updated_at": "2022-12-01T17:58:08Z",
+      "body": "@rust-lang/libs-api:\n@rfcbot fcp merge\n\nThis PR changes the stable `VecDeque::new` constructor to be callable in `const`, and immediately stabilizes that. I don't feel there is a need to land this `const` as unstable first. The closely related `Vec::new` has been callable in const on stable for a long time.\n\nhttps://doc.rust-lang.org/nightly/std/collections/struct.VecDeque.html#method.new"
+    },
+    {
+      "id": 1334142431,
+      "author": "rfcbot",
+      "created_at": "2022-12-01T17:58:10Z",
+      "updated_at": "2022-12-20T20:03:03Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [ ] @m-ou-se\n* [x] @yaahc\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1360088753,
+      "author": "rfcbot",
+      "created_at": "2022-12-20T20:03:33Z",
+      "updated_at": "2022-12-20T20:03:33Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/105127#issuecomment-1334142431). :bell:"
+    }
+  ]
+}

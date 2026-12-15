@@ -1,0 +1,45 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 3712,
+  "title": "RFC: No (opsem) Magic Boxes",
+  "kind": "pull_request",
+  "state": "open",
+  "author": "chorman0773",
+  "created_at": "2024-10-15T20:33:39Z",
+  "closed_at": null,
+  "labels": [
+    "I-lang-radar",
+    "T-lang",
+    "T-opsem"
+  ],
+  "comments": [
+    {
+      "id": 2508649293,
+      "author": "scottmcm",
+      "created_at": "2024-11-29T20:42:53Z",
+      "updated_at": "2024-11-29T20:42:53Z",
+      "body": "I think we should just do this, and make `Box` like `Vec` and `Rc` and friends in this way.\n\nI agree with Niko's post above that ideally we'd have made `Box` and `Vec` the super-strict ones from 1.0 -- I imagine things like `Vec::pop` writing `uninitialized` over the memory, so you can't use it later even in `unsafe` -- but that ship has long since sailed.\n\nThus I think it's better that we not have a big footgun of code that's sound with `Vec<T>` being unsound with `Box<[T]>`, even if that will potentially cost us some optimizations.  After all, one already should write functions over `&[T]` and `&mut [T]` instead of `&Vec<T>` and `&mut Vec<T>`, so this would just make that true for `Box` as well -- if you really need the `noalias` rules, delegate to something taking references.\n\n@rfcbot fcp merge \n"
+    },
+    {
+      "id": 2508649312,
+      "author": "rfcbot",
+      "created_at": "2024-11-29T20:42:55Z",
+      "updated_at": "2026-06-07T15:05:28Z",
+      "body": "@scottmcm has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @CAD97\n* [ ] @JakobDegen\n* [ ] @RalfJung\n* [ ] @digama0\n* [ ] @joshtriplett\n* [ ] @nikomatsakis\n* [ ] @pnkfelix\n* [x] @saethlin\n* [x] @scottmcm\n* [ ] @tmandry\n* [ ] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 5032324043,
+      "author": "RalfJung",
+      "created_at": "2026-07-21T09:27:38Z",
+      "updated_at": "2026-07-21T09:27:38Z",
+      "body": "FCP has been proposed more than 1.5 years ago and seems to not be going anywhere. There are no concerns officially listed but some have been raised during the discussion. The main one that gives me pause is: at least for code that is generic, if it is unsound for `Box` then it is likely also unsound for `&mut`, so removing the footgun for `Box` doesn't really fix the soundness issue.\n\n`Vec` can be implemented using `Box<[_]>` via `MaybeDangling` so this RFC is also not a fundamental blocker for that libs refactor I think.\n\nSo given that this doesn't seem to be moving, we probably need more motivation, and an RFC updated for `MaybeDangling`.\n@rfcbot fcp cancel"
+    },
+    {
+      "id": 5032325139,
+      "author": "rust-rfcbot",
+      "created_at": "2026-07-21T09:27:45Z",
+      "updated_at": "2026-07-21T09:27:45Z",
+      "body": "@RalfJung proposal cancelled."
+    }
+  ]
+}

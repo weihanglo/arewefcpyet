@@ -1,0 +1,140 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 145924,
+  "title": "Uplift and extend `clippy::needless-maybe-sized` into rustc",
+  "kind": "pull_request",
+  "state": "open",
+  "author": "CrooseGit",
+  "created_at": "2025-08-27T11:13:11Z",
+  "closed_at": null,
+  "labels": [
+    "I-lang-nominated",
+    "I-lang-radar",
+    "P-lang-drag-3",
+    "S-waiting-on-t-lang",
+    "T-clippy",
+    "T-lang",
+    "needs-fcp"
+  ],
+  "comments": [
+    {
+      "id": 3329541274,
+      "author": "tmandry",
+      "created_at": "2025-09-24T15:43:25Z",
+      "updated_at": "2025-09-24T15:43:25Z",
+      "body": "@rfcbot fcp merge"
+    },
+    {
+      "id": 3329541425,
+      "author": "rust-rfcbot",
+      "created_at": "2025-09-24T15:43:27Z",
+      "updated_at": "2025-09-25T20:51:12Z",
+      "body": "Team member @tmandry has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nConcerns:\n\n* plural-name (https://github.com/rust-lang/rust/pull/145924#issuecomment-3335902735)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3329545817,
+      "author": "nikomatsakis",
+      "created_at": "2025-09-24T15:44:09Z",
+      "updated_at": "2025-09-24T15:44:09Z",
+      "body": "@rfcbot triaged"
+    },
+    {
+      "id": 3329548559,
+      "author": "nikomatsakis",
+      "created_at": "2025-09-24T15:44:29Z",
+      "updated_at": "2025-09-24T15:44:29Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 3329555840,
+      "author": "traviscross",
+      "created_at": "2025-09-24T15:45:33Z",
+      "updated_at": "2025-09-24T15:45:33Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 3329557105,
+      "author": "rust-rfcbot",
+      "created_at": "2025-09-24T15:45:40Z",
+      "updated_at": "2025-09-24T15:45:40Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/145924#issuecomment-3329541425). :bell:"
+    },
+    {
+      "id": 3335902735,
+      "author": "traviscross",
+      "created_at": "2025-09-25T20:51:05Z",
+      "updated_at": "2025-09-25T20:51:05Z",
+      "body": "Our lints are generally named in the plural, and probably this one should be as well.\n\n@rfcbot concern plural-name\n\nI notice that we actually give an error today for duplicate relaxed `Sized` bounds (`E0203`).  But the plural here isn't about multiple `?Sized` in the same bound, it's just that `#![allow(redundant_sizedness_bounds)]` allows all of them anywhere.\n"
+    },
+    {
+      "id": 3339115311,
+      "author": "traviscross",
+      "created_at": "2025-09-26T15:13:09Z",
+      "updated_at": "2025-09-26T15:13:09Z",
+      "body": "Thanks.  Since the proposal changed (if only just slightly), I'll restart FCP.\n\n@rfcbot cancel"
+    },
+    {
+      "id": 3339115417,
+      "author": "rust-rfcbot",
+      "created_at": "2025-09-26T15:13:12Z",
+      "updated_at": "2025-09-26T15:13:12Z",
+      "body": "@traviscross proposal cancelled."
+    },
+    {
+      "id": 3339123215,
+      "author": "traviscross",
+      "created_at": "2025-09-26T15:15:36Z",
+      "updated_at": "2025-09-26T15:16:16Z",
+      "body": "@rfcbot fcp merge\n\nThis adds the lint `redundant_sizedness_bounds` (note the plural).  Note also that this lints against redundant `Sized` bounds also, which make sense here and is right for this name, but I'm not sure we noticed before the last FCP proposal.\n\n```rust\nfn g<T: Clone + Sized>() {}\n```\n"
+    },
+    {
+      "id": 3339123377,
+      "author": "rust-rfcbot",
+      "created_at": "2025-09-26T15:15:39Z",
+      "updated_at": "2025-09-30T19:39:45Z",
+      "body": "Team member @traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3352333708,
+      "author": "nikomatsakis",
+      "created_at": "2025-09-30T14:01:00Z",
+      "updated_at": "2025-09-30T14:01:00Z",
+      "body": "@rfcbot reviewed\n\nnew name lgtm"
+    },
+    {
+      "id": 3353546820,
+      "author": "tmandry",
+      "created_at": "2025-09-30T19:39:40Z",
+      "updated_at": "2025-09-30T19:39:40Z",
+      "body": "@rfcbot reviewed\n\n"
+    },
+    {
+      "id": 3353547134,
+      "author": "rust-rfcbot",
+      "created_at": "2025-09-30T19:39:47Z",
+      "updated_at": "2025-09-30T19:39:47Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/145924#issuecomment-3339123377). :bell:"
+    },
+    {
+      "id": 3392081687,
+      "author": "rust-rfcbot",
+      "created_at": "2025-10-10T19:41:53Z",
+      "updated_at": "2025-10-10T19:41:53Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/145924#issuecomment-3339123377), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    },
+    {
+      "id": 3407411189,
+      "author": "traviscross",
+      "created_at": "2025-10-15T16:53:54Z",
+      "updated_at": "2025-10-15T16:53:54Z",
+      "body": "Those are good points.  And it seems we may have been unclear on what's included in this PR.  Let's cancel the FCP for the moment.  We'll then think about what we want here and repropose FCP.\n\n@rfcbot fcp cancel"
+    },
+    {
+      "id": 3407411293,
+      "author": "rust-rfcbot",
+      "created_at": "2025-10-15T16:53:56Z",
+      "updated_at": "2025-10-15T16:53:56Z",
+      "body": "@traviscross proposal cancelled."
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 112879,
+  "title": "Report monomorphization time errors in dead code, too",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "oli-obk",
+  "created_at": "2023-06-21T07:40:26Z",
+  "closed_at": "2024-03-18T12:28:13Z",
+  "labels": [
+    "S-waiting-on-review",
+    "T-lang",
+    "perf-regression"
+  ],
+  "comments": [
+    {
+      "id": 1677698927,
+      "author": "tmandry",
+      "created_at": "2023-08-14T16:51:47Z",
+      "updated_at": "2023-08-14T16:51:47Z",
+      "body": "@rfcbot fcp merge\n\nWe agreed in last week's lang team meeting to FCP this. My understanding is that this removes all(?) errors that are dependent on optimization flags (e.g. debug vs release), but does not tackle the difference between `check` and `build`.\n\nMy [above comment](https://github.com/rust-lang/rust/pull/112879#issuecomment-1641214618) still applies to what's being FCP'd: This FCP does not itself establish a policy that we will commit to this kind of behavior going forward. A crater run would be informative in terms of both build failure regressions and performance (if we are set up to collect performance data).\n\n---\n\nI'm still trying to understand why there were regressions on debug builds too. I'm guessing it's because we optimized dead code out even in debug mode? That would suggest that there are going to be ecosystem crates which used to build but do not build anymore, in either debug or release."
+    },
+    {
+      "id": 1677698959,
+      "author": "rfcbot",
+      "created_at": "2023-08-14T16:51:49Z",
+      "updated_at": "2023-08-22T18:33:24Z",
+      "body": "Team member @tmandry has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n* [x] @tmandry\n\nConcerns:\n\n* incremental (https://github.com/rust-lang/rust/pull/112879#issuecomment-1683368091)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1678557181,
+      "author": "rfcbot",
+      "created_at": "2023-08-15T07:59:52Z",
+      "updated_at": "2023-08-15T07:59:52Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/112879#issuecomment-1677698959). :bell:"
+    },
+    {
+      "id": 1683368091,
+      "author": "joshtriplett",
+      "created_at": "2023-08-18T05:21:24Z",
+      "updated_at": "2023-08-18T05:21:24Z",
+      "body": "@rfcbot concern incremental\n\nFiling a concern until the incremental cases @RalfJung is identifying get root-caused."
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 2377,
+  "title": "Item-level blocks (was: Item-level *scopes*)",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "vext01",
+  "created_at": "2018-03-29T23:05:06Z",
+  "closed_at": "2019-01-23T17:34:29Z",
+  "labels": [
+    "A-cfg",
+    "A-syntax",
+    "T-lang",
+    "closed",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 449129738,
+      "author": "joshtriplett",
+      "created_at": "2018-12-20T20:44:06Z",
+      "updated_at": "2018-12-20T20:44:06Z",
+      "body": "Based on discussions among the language team, we mostly agreed that we'd like a way to reduce repetition of the same `cfg` attributes, or for that matter other attributes. However, the use of braces (with or without mod) produce confusion about what scope the items appear in.\n\nFor that reason:\n@rfcbot close\n\nHowever, we'd love to see a proposal that does *not* use braces, and still eliminates repetition, such as an attribute alias system, or some other syntax."
+    },
+    {
+      "id": 449129739,
+      "author": "rfcbot",
+      "created_at": "2018-12-20T20:44:07Z",
+      "updated_at": "2019-01-13T17:23:36Z",
+      "body": "Team member @joshtriplett has proposed to close this. The next step is review by the rest of the tagged teams:\n\n* [x] @Centril\n* [ ] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @nrc\n* [ ] @pnkfelix\n* [x] @scottmcm\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 453849413,
+      "author": "rfcbot",
+      "created_at": "2019-01-13T17:33:23Z",
+      "updated_at": "2019-01-13T17:33:23Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2377#issuecomment-449129739). :bell:"
+    },
+    {
+      "id": 456894794,
+      "author": "rfcbot",
+      "created_at": "2019-01-23T17:34:28Z",
+      "updated_at": "2019-01-23T17:34:28Z",
+      "body": "The final comment period, with a disposition to **close**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2377#issuecomment-449129739), is now **complete**.\n\nBy the power vested in me by Rust, I hereby close this RFC."
+    }
+  ]
+}

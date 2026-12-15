@@ -1,0 +1,125 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 118247,
+  "title": "change equate for binders to not rely on subtyping",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "spastorino",
+  "created_at": "2023-11-24T15:03:55Z",
+  "closed_at": "2024-02-29T21:46:55Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-types",
+    "WG-trait-system-refactor",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors"
+  ],
+  "comments": [
+    {
+      "id": 1854597242,
+      "author": "spastorino",
+      "created_at": "2023-12-13T19:42:21Z",
+      "updated_at": "2023-12-13T19:42:21Z",
+      "body": "Given that this changes types relationship semantics and after hearing also opinions from @compiler-errors this needs an FCP at least for t-types and maybe even for t-lang?.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 1854597278,
+      "author": "rfcbot",
+      "created_at": "2023-12-13T19:42:23Z",
+      "updated_at": "2023-12-13T20:10:28Z",
+      "body": "Team member @spastorino has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Aaron1011\n* [ ] @BoxyUwU\n* [ ] @aliemjay\n* [ ] @cjgillot\n* [ ] @compiler-errors\n* [ ] @davidtwco\n* [ ] @eddyb\n* [ ] @estebank\n* [ ] @jackh726\n* [ ] @lcnr\n* [ ] @matthewjasper\n* [ ] @michaelwoerister\n* [ ] @nagisa\n* [ ] @nikomatsakis\n* [ ] @oli-obk\n* [ ] @petrochenkov\n* [ ] @pnkfelix\n* [x] @spastorino\n* [ ] @wesleywiser\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1854600261,
+      "author": "spastorino",
+      "created_at": "2023-12-13T19:44:39Z",
+      "updated_at": "2023-12-13T19:44:39Z",
+      "body": "This meant to be only t-types\n\n@rfcbot cancel"
+    },
+    {
+      "id": 1854600321,
+      "author": "rfcbot",
+      "created_at": "2023-12-13T19:44:41Z",
+      "updated_at": "2023-12-13T19:44:41Z",
+      "body": "@spastorino proposal cancelled."
+    },
+    {
+      "id": 1854601353,
+      "author": "spastorino",
+      "created_at": "2023-12-13T19:45:27Z",
+      "updated_at": "2023-12-22T21:41:06Z",
+      "body": "Firing it again with the right team ...\n\nGiven that this changes types relationship semantics and after hearing also opinions from @compiler-errors this needs an FCP at least for t-types and maybe even for t-lang?.\n\n@rfcbot fcp merge\n\nEdit: Added a short description in the OP."
+    },
+    {
+      "id": 1854601391,
+      "author": "rfcbot",
+      "created_at": "2023-12-13T19:45:29Z",
+      "updated_at": "2023-12-23T21:57:57Z",
+      "body": "Team member @spastorino has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @BoxyUwU\n* [ ] @aliemjay\n* [ ] @compiler-errors\n* [ ] @jackh726\n* [ ] @lcnr\n* [ ] @nikomatsakis\n* [ ] @oli-obk\n* [x] @spastorino\n\nConcerns:\n\n* coherence-leak-check-is-still-needed (https://github.com/rust-lang/rust/pull/118247#issuecomment-1868376898)\n* this needs documentation or a \"write-up\" (https://github.com/rust-lang/rust/pull/118247#issuecomment-1854615885)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1854615885,
+      "author": "compiler-errors",
+      "created_at": "2023-12-13T19:56:53Z",
+      "updated_at": "2023-12-13T19:56:53Z",
+      "body": "@rfcbot concern this needs documentation or a \"write-up\"\n\nThis PR doesn't really have any information about what it does, why it does that, and what it fixes. I think most of us on the types team know this, but it should be encoded for historical purposes. This at least needs to be written in the PR description or a comment (other FCPs usually have a write-up that explains what exactly is being FCP'd), but also I think the dev guide should record this subtlety as well."
+    },
+    {
+      "id": 1868376898,
+      "author": "aliemjay",
+      "created_at": "2023-12-23T21:57:51Z",
+      "updated_at": "2023-12-23T22:03:04Z",
+      "body": "@rfcbot concern coherence-leak-check-is-still-needed\n\nThe `coherence_leak_check` lint is still relevant even when the impls have no higher ranked types:\n```rust\ntrait Trait<'a> {}\n\nimpl Trait<'static> for u8 {}\n\nimpl    Trait<'_> for (u8,) {}\nimpl<T> Trait<'_> for (T,) where T: for<'a> Trait<'a>, {}\n//~^ WARN conflicting implementations of trait `Trait<'_>` for type `(u8,)`\n```\n\nIt would be nice if you add the above as a test."
+    },
+    {
+      "id": 1883770426,
+      "author": "lcnr",
+      "created_at": "2024-01-09T20:48:55Z",
+      "updated_at": "2024-01-09T20:49:02Z",
+      "body": "going to cancel the FCP until I changed the `coherence_leak_check` lint in a separate PR\n\n@rfcbot fcp cancel"
+    },
+    {
+      "id": 1883770487,
+      "author": "rfcbot",
+      "created_at": "2024-01-09T20:48:57Z",
+      "updated_at": "2024-01-09T20:48:57Z",
+      "body": "@lcnr proposal cancelled."
+    },
+    {
+      "id": 1901106122,
+      "author": "spastorino",
+      "created_at": "2024-01-19T20:59:16Z",
+      "updated_at": "2024-01-19T20:59:16Z",
+      "body": "> going to cancel the FCP until I changed the `coherence_leak_check` lint in a separate PR\n> \n> @rfcbot fcp cancel\n\nActually ... do we need to do this? or can't we just remove the coherence_leak_check part of changes out of this PR and move this FCP forward without them?"
+    },
+    {
+      "id": 1929987474,
+      "author": "lcnr",
+      "created_at": "2024-02-06T15:06:07Z",
+      "updated_at": "2024-02-06T15:06:07Z",
+      "body": "see the PR description for the FCP proposal. This PR now does not touch the `coherence_leak_check` lint\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 1929987556,
+      "author": "rfcbot",
+      "created_at": "2024-02-06T15:06:09Z",
+      "updated_at": "2024-02-16T15:06:44Z",
+      "body": "Team member @lcnr has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @BoxyUwU\n* [ ] @aliemjay\n* [x] @compiler-errors\n* [x] @jackh726\n* [x] @lcnr\n* [ ] @nikomatsakis\n* [x] @oli-obk\n* [x] @spastorino\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1948554125,
+      "author": "rfcbot",
+      "created_at": "2024-02-16T15:07:21Z",
+      "updated_at": "2024-02-16T15:07:21Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/118247#issuecomment-1929987556). :bell:"
+    },
+    {
+      "id": 1964369791,
+      "author": "rfcbot",
+      "created_at": "2024-02-26T15:08:44Z",
+      "updated_at": "2024-02-26T15:08:44Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/118247#issuecomment-1929987556), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

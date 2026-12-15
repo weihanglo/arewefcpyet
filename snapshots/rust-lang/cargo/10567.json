@@ -1,0 +1,30 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 10567,
+  "title": "Support specify timings in .cargo/config",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "0xPoe",
+  "created_at": "2022-04-14T15:17:17Z",
+  "closed_at": "2022-08-23T07:17:16Z",
+  "labels": [
+    "S-waiting-on-review",
+    "T-cargo"
+  ],
+  "comments": [
+    {
+      "id": 1108744289,
+      "author": "ehuss",
+      "created_at": "2022-04-25T15:46:56Z",
+      "updated_at": "2022-04-25T15:46:56Z",
+      "body": "Thanks!  Can you squash the commits?\n\n@rust-lang/cargo This is a proposal to add and stabilize the `build.timings` config setting which provides a way to enable the timings report via config. This can be easier to use in a complex build system, or just to avoid passing the CLI option frequently.\n\n```toml\n[build]\ntimings = [\"html\"]\n```\n\nor `CARGO_BUILD_TIMINGS=html` environment variable.\n\nThe config uses an array. \"html\" is the only stable option. \"json\" is unstable.  There could be other considerations for the type of the value (like a boolean or a string), but I feel like an array is the simplest, and is flexible. If more complex options are needed in the future, then the type can be overloaded.\n\nI don't feel there is too much to consider, so I don't feel like it needs to be unstable. \n\n@rfcbot fcp merge\n"
+    },
+    {
+      "id": 1108744323,
+      "author": "rfcbot",
+      "created_at": "2022-04-25T15:46:57Z",
+      "updated_at": "2022-04-25T15:50:30Z",
+      "body": "Team member @ehuss has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Eh2406\n* [x] @ehuss\n* [ ] @epage\n* [ ] @joshtriplett\n* [x] @weihanglo\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    }
+  ]
+}

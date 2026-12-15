@@ -1,0 +1,109 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 59725,
+  "title": "[Stabilization] Future APIs",
+  "kind": "issue",
+  "state": "closed",
+  "author": "withoutboats",
+  "created_at": "2019-04-05T14:26:51Z",
+  "closed_at": "2019-05-03T06:21:34Z",
+  "labels": [
+    "T-lang",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 480303664,
+      "author": "withoutboats",
+      "created_at": "2019-04-05T14:48:30Z",
+      "updated_at": "2019-04-05T14:48:30Z",
+      "body": "@rfcbot fcp merge"
+    },
+    {
+      "id": 480303668,
+      "author": "rfcbot",
+      "created_at": "2019-04-05T14:48:31Z",
+      "updated_at": "2019-04-23T01:01:07Z",
+      "body": "Team member @withoutboats has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @Centril\n* [ ] @Kimundi\n* [x] @KodrAus\n* [x] @SimonSapin\n* [x] @alexcrichton\n* [x] @aturon\n* [x] @cramertj\n* [x] @dtolnay\n* [x] @eddyb\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n* [x] @sfackler\n* [x] @withoutboats\n\nConcerns:\n\n* ~~async-fn-should-not-be-allowed~~ resolved by https://github.com/rust-lang/rust/issues/59725#issuecomment-485603368\n* ~~RawWakerVTable-if-generic-would-be-better-even-if-only-for-niche-uses~~ resolved by https://github.com/rust-lang/rust/issues/59725#issuecomment-482339607\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 480345963,
+      "author": "Centril",
+      "created_at": "2019-04-05T16:50:51Z",
+      "updated_at": "2019-04-05T16:50:51Z",
+      "body": "Another thing to note is that we need a `#[rustc_const_allow_fn_pointer_only_for_raw_wakers]` mechanism specifically for some of the APIs that are being stabilized to make it all work. See discussion in https://github.com/rust-lang/rust/pull/59119#discussion_r264841751 for an elaboration.\n\nBasically we need a way on stable Rust to pass values of `fn` pointer types into `const fn`s. The aforementioned attribute hack will be used to allow this for `RawWakerVTable::new`. However, this does not stabilize the ability to define such functions on stable Rust. This is not necessary for the purposes of the futures API.\n\nThis has not been implemented yet but will be done so adjacent to merging the stabilization PR (hopefully before, and ideally it should not need beta backporting since we have some days to get it merged before master=>beta promotion).\n\n@oli-obk @cramertj Can one of you do the impl / review? (also cc me on that PR)\n\n--------------------\n\nThe change to add `wake_by_ref` seems great to me.\n\n--------------------\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 480886013,
+      "author": "Centril",
+      "created_at": "2019-04-08T15:41:38Z",
+      "updated_at": "2019-04-08T15:41:38Z",
+      "body": "@rfcbot concern RawWakerVTable-if-generic-would-be-better-even-if-only-for-niche-uses"
+    },
+    {
+      "id": 482138800,
+      "author": "withoutboats",
+      "created_at": "2019-04-11T14:31:03Z",
+      "updated_at": "2019-04-11T14:31:03Z",
+      "body": "@rfcbot poll T-libs Should we move forward on stabilization without spending more time investigating the change to make the rawwaker vtable type generic?\n\nSince the blocking concern is a libs API change, I thought it would be a good idea to ask other members of the libs team explicitly about their opinions.\n\n**Libs team:** there's a proposal to change the API of the RawWaker to make it generic, potentially providing some additional type safety to people implementing a waker through the raw waker interface. Others (myself included) think this is not worth pursuing at this stage of the design process, because it doesn't have enough clear motivation to delay stabilization or devote further engineering resources to. I want to get your opinion.\n\nI would interpret a checked box in response to this poll as saying you do not think we should block stabilizing futures on investigating this proposed API change. If you think we *should*, please leave a comment expanding on that opinion."
+    },
+    {
+      "id": 482138812,
+      "author": "rfcbot",
+      "created_at": "2019-04-11T14:31:06Z",
+      "updated_at": "2019-04-12T21:08:43Z",
+      "body": "Team member @withoutboats has asked teams: T-libs, for consensus on: \n > Should we move forward on stabilization without spending more time investigating the change to make the rawwaker vtable type generic?\n\n* [ ] @Amanieu\n* [x] @Kimundi\n* [x] @SimonSapin\n* [x] @alexcrichton\n* [x] @dtolnay\n* [x] @sfackler\n* [x] @withoutboats\n"
+    },
+    {
+      "id": 482339607,
+      "author": "Centril",
+      "created_at": "2019-04-11T22:05:37Z",
+      "updated_at": "2019-04-11T22:05:37Z",
+      "body": "Based on ^---\n\n@rfcbot resolved RawWakerVTable-if-generic-would-be-better-even-if-only-for-niche-uses"
+    },
+    {
+      "id": 482648798,
+      "author": "rfcbot",
+      "created_at": "2019-04-12T17:01:07Z",
+      "updated_at": "2019-04-12T17:01:07Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/59725#issuecomment-480303668). :bell:"
+    },
+    {
+      "id": 484545146,
+      "author": "pnkfelix",
+      "created_at": "2019-04-18T14:57:53Z",
+      "updated_at": "2019-04-18T14:57:53Z",
+      "body": "@rfcbot concern async-fn-should-not-be-allowed\n\nmake sure that whatever you do to stabilize these APIs, it does not let #60069 leak out of nightly."
+    },
+    {
+      "id": 485603368,
+      "author": "pnkfelix",
+      "created_at": "2019-04-23T01:01:01Z",
+      "updated_at": "2019-04-23T01:01:01Z",
+      "body": "@rfcbot resolve async-fn-should-not-be-allowed"
+    },
+    {
+      "id": 485603386,
+      "author": "rfcbot",
+      "created_at": "2019-04-23T01:01:08Z",
+      "updated_at": "2019-04-23T01:01:08Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/59725#issuecomment-480303668). :bell:"
+    },
+    {
+      "id": 485609465,
+      "author": "shengsheng",
+      "created_at": "2019-04-23T01:37:07Z",
+      "updated_at": "2019-04-23T01:37:07Z",
+      "body": "@rfcbot another ten days?"
+    },
+    {
+      "id": 488884314,
+      "author": "rfcbot",
+      "created_at": "2019-05-03T01:09:27Z",
+      "updated_at": "2019-05-03T01:09:27Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/59725#issuecomment-480303668), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 160780,
+  "title": "Disallow accesses through an Index projection when a sibling ConstantIndex projection has been moved out of",
+  "kind": "pull_request",
+  "state": "open",
+  "author": "beepster4096",
+  "created_at": "2026-08-08T22:21:13Z",
+  "closed_at": null,
+  "labels": [
+    "S-waiting-on-author",
+    "T-types",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 5633173635,
+      "author": "oli-obk",
+      "created_at": "2026-09-11T10:35:13Z",
+      "updated_at": "2026-09-11T10:35:13Z",
+      "body": "Ah darn it. Could have started the FCP while crater was running. oh well.\n\n@rfcbot fcp merge types\n\nThis PR fixes an unsoundness in borrowck where we didn't realize index operations can overlap with slice patterns under certain circumstances (they both need to be within a single expression, otherwise we notice the local is uninit).\n\nThe other projections are mutually exclusive (e.g. can't have a field projection and a deref projection on the same type/local), so they don't run into this situation."
+    },
+    {
+      "id": 5633174188,
+      "author": "rust-rfcbot",
+      "created_at": "2026-09-11T10:35:16Z",
+      "updated_at": "2026-09-14T19:56:31Z",
+      "body": "@oli-obk has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @BoxyUwU\n* [x] @jackh726\n* [x] @lcnr\n* [x] @oli-obk\n* [ ] @spastorino\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 5660850702,
+      "author": "lcnr",
+      "created_at": "2026-09-14T08:00:21Z",
+      "updated_at": "2026-09-14T08:00:21Z",
+      "body": "without looking at the code changes. preventing overlapping borrows sure seems good\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 5669956702,
+      "author": "rust-rfcbot",
+      "created_at": "2026-09-14T19:56:38Z",
+      "updated_at": "2026-09-14T19:56:38Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/160780#issuecomment-5633174188). :bell:"
+    },
+    {
+      "id": 5821233966,
+      "author": "rust-rfcbot",
+      "created_at": "2026-09-24T19:56:59Z",
+      "updated_at": "2026-09-24T19:56:59Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/160780#issuecomment-5633174188), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

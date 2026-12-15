@@ -1,0 +1,41 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 165669,
+  "title": "warn when a command line flag lowers a `-F` forbid",
+  "kind": "pull_request",
+  "state": "open",
+  "author": "Albab-Hasan",
+  "created_at": "2026-11-09T02:04:10Z",
+  "closed_at": null,
+  "labels": [
+    "A-CLI",
+    "A-lint-levels",
+    "S-waiting-on-fcp",
+    "T-compiler",
+    "disposition-merge",
+    "proposed-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 6915000625,
+      "author": "JonathanBrouwer",
+      "created_at": "2026-11-16T11:21:25Z",
+      "updated_at": "2026-11-16T11:21:25Z",
+      "body": "\n\nThis PR changes the behaviour of passing `-F lint -A lint`, `-F lint_group -A lint`, and `-F lint_group -A lint_group`.\n* Currently the `-A` is silently ignored, after this PR this produces an error: \n  ```\n  $ rustc -F unused_variables -A unused_variables ./src/main.rs\n  error[E0453]: allow(unused) incompatible with previous forbid\n     |\n     = note: `allow` lint level was set on command line (`-A unused_variables`)\n     = note: `forbid` lint level was set on command line (`-F unused_variables`)\n  ```\n\n* This matches the behaviour of `-F lint` with a crate-level `#![allow(lint)]`, which is also an error.\n    ```rust\n    #![allow(unused_variables)]\n    ```\n    ```\n  $ rustc -F unused_variables ./src/main.rs\n  error[E0453]: allow(unused_variables) incompatible with previous forbid\n   --> ./src/main.rs:1:10\n    |\n  1 | #![allow(unused_variables)]\n    |          ^^^^^^^^^^^^^^^^ overruled by previous forbid\n    |\n    = note: `forbid` lint level was set on command line (`-F unused_variables`)\n    ```\n* This does not match the behaviour of `-F lint_group` with a crate-level `#![allow(lint)]` or `#![allow(lint_group)]`, which are both a FCW.\n    ```rust\n    #![allow(unused_variables)]\n    ```\n    ```\n    $ rustc -F unused ./src/main.rs\n    warning: allow(unused_variables) incompatible with previous forbid\n     --> ./src/main.rs:1:10\n      |\n    1 | #![allow(unused_variables)]\n      |          ^^^^^^^^^^^^^^^^ overruled by previous forbid\n      |\n      = note: `forbid` lint level was set on command line (`-F unused`)\n      = warning: this was previously accepted by the compiler but is being phased out; it will become a hard error in a future release!\n      = note: for more information, see issue #81670 <https://github.com/rust-lang/rust/issues/81670>\n      = note: `#[warn(forbidden_lint_groups)]` (part of `#[warn(future_incompatible)]`) on by default\n    ```\n* This does not match the behaviour of `#![forbid(lint_group)]` with a crate-level `#![allow(lint)]` or `#![allow(lint_group)]`, which are both a FCW.\n    ```rust\n    #![forbid(unused)]\n    #![allow(unused_variables)]\n    ```\n    ```\n    $ rustc ./src/main.rs\n    \n    warning: allow(unused_variables) incompatible with previous forbid\n     --> ./src/main.rs:2:10\n      |\n    1 | #![forbid(unused)]\n      |           ------ `forbid` level set here\n    2 | #![allow(unused_variables)]\n      |          ^^^^^^^^^^^^^^^^ overruled by previous forbid\n      |\n      = warning: this was previously accepted by the compiler but is being phased out; it will become a hard error in a future release!\n      = note: for more information, see issue #81670 <https://github.com/rust-lang/rust/issues/81670>\n      = note: `#[warn(forbidden_lint_groups)]` (part of `#[warn(future_incompatible)]`) on by default\n    \n    warning: 1 warning emitted\n    ```\n\n@rfcbot fcp merge compiler\n"
+    },
+    {
+      "id": 6915001737,
+      "author": "rust-rfcbot",
+      "created_at": "2026-11-16T11:21:28Z",
+      "updated_at": "2026-12-14T09:40:24Z",
+      "body": "@JonathanBrouwer has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Mark-Simulacrum\n* [ ] @TaKO8Ki\n* [x] @davidtwco\n* [x] @estebank\n* [x] @jdonszelmann\n* [ ] @jieyouxu\n* [x] @nnethercote\n* [x] @oli-obk\n* [x] @petrochenkov\n* [ ] @spastorino\n* [ ] @wesleywiser\n\nConcerns:\n\n* why-hard-error-vs-fcw (https://github.com/rust-lang/rust/pull/165669#issuecomment-7694152634)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 7694152634,
+      "author": "jieyouxu",
+      "created_at": "2026-12-14T09:40:18Z",
+      "updated_at": "2026-12-14T09:40:18Z",
+      "body": "See review comment chain https://github.com/rust-lang/rust/pull/165669#discussion_r4910879136\n\n@rust-rfcbot concern why-hard-error-vs-fcw"
+    }
+  ]
+}

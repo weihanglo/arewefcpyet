@@ -1,0 +1,60 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 2722,
+  "title": "Allow Overloading || and &&",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "Nokel81",
+  "created_at": "2019-07-11T22:23:07Z",
+  "closed_at": "2021-05-22T21:32:51Z",
+  "labels": [
+    "A-control-flow",
+    "A-expressions",
+    "A-impls-libstd",
+    "A-operator",
+    "A-traits-libstd",
+    "Libs-Tracked",
+    "T-lang",
+    "T-libs-api",
+    "finished-final-comment-period",
+    "postponed",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 832934891,
+      "author": "scottmcm",
+      "created_at": "2021-05-05T19:01:56Z",
+      "updated_at": "2021-05-05T19:01:56Z",
+      "body": "Now, regardless of my previous post, I do think this point from @PoignardAzur is important:\n\n> Besides, I think most of the use cases for logical operators are covered by try blocks.\n\nI agree that we don't yet know how a stable `try {}` would impact desires, design, or usefulness of these things.  I agree that `try { (a?, b?) }` might be surprisingly nice, and conveniently avoids a bunch of the design questions here -- for example, `try { a? & b? }` would also work -- so I think we need to learn more about that before we decide anything here.\n\nAs such, let's postpone considering this for now:\n\n@rfcbot fcp postpone\n\nAnd, for clarity, I'm not saying that this exact RFC should necessarily come back.  Maybe `try` will cover everything and nothing will be needed.  Maybe something very similar to this (perhaps updated to [`ControlFlow` instead of `ShortCircuit`](https://github.com/rust-lang/rfcs/pull/2722#issuecomment-832198425)) will end up being a good choice.  Maybe it'll be a proposal for a different operator/macro/something.\n\n*(I don't know if that strictly means postpone or close, but whatever.)*"
+    },
+    {
+      "id": 832934904,
+      "author": "rfcbot",
+      "created_at": "2021-05-05T19:01:57Z",
+      "updated_at": "2021-05-12T21:29:17Z",
+      "body": "Team member @scottmcm has proposed to postpone this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @cramertj\n* [x] @dtolnay\n* [x] @joshtriplett\n* [x] @m-ou-se\n* [x] @nikomatsakis\n* [ ] @pnkfelix\n* [x] @scottmcm\n* [ ] @sfackler\n* [x] @yaahc\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 833407776,
+      "author": "nikomatsakis",
+      "created_at": "2021-05-06T10:12:53Z",
+      "updated_at": "2021-05-06T10:12:53Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 840109468,
+      "author": "rfcbot",
+      "created_at": "2021-05-12T21:29:24Z",
+      "updated_at": "2021-05-12T21:29:24Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/2722#issuecomment-832934904). :bell:"
+    },
+    {
+      "id": 846466069,
+      "author": "rfcbot",
+      "created_at": "2021-05-22T21:32:49Z",
+      "updated_at": "2021-05-22T21:32:49Z",
+      "body": "The final comment period, with a disposition to **postpone**, as per the [review above](https://github.com/rust-lang/rfcs/pull/2722#issuecomment-832934904), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC is now postponed."
+    }
+  ]
+}

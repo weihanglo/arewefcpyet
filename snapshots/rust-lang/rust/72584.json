@@ -1,0 +1,47 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 72584,
+  "title": "Stabilize vec::Drain::as_slice",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "CAD97",
+  "created_at": "2020-05-25T19:40:41Z",
+  "closed_at": "2020-06-15T11:40:16Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 635117853,
+      "author": "dtolnay",
+      "created_at": "2020-05-28T05:45:58Z",
+      "updated_at": "2020-05-28T05:45:58Z",
+      "body": "@rust-lang/libs: this stabilizes https://doc.rust-lang.org/std/vec/struct.Drain.html#method.as_slice and adds an equivalent AsRef impl.\n\n```rust\nimpl<'a, T> vec::Drain<'a, T> {\n    pub fn as_slice(&self) -> &[T];\n}\n\nimpl<'a, T> AsRef<[T]> for vec::Drain<'a, T> {...}\n```\n\nStabilizing these commits us to the constraint that Drain keeps the remaining elements to drain contiguous in memory i.e. [Vec::drain](https://doc.rust-lang.org/std/vec/struct.Vec.html#method.drain) does not eagerly shuffle the elements or move parts of the range to different places (though it may eagerly move the entire range all together). Not that we would want to do those things so that seems fine.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 635117860,
+      "author": "rfcbot",
+      "created_at": "2020-05-28T05:45:59Z",
+      "updated_at": "2020-11-18T20:38:00Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @SimonSapin\n* [x] @dtolnay\n* [ ] @sfackler\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 639218611,
+      "author": "rfcbot",
+      "created_at": "2020-06-05T02:20:52Z",
+      "updated_at": "2020-06-05T02:20:52Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/72584#issuecomment-635117860). :bell:"
+    },
+    {
+      "id": 643867654,
+      "author": "rfcbot",
+      "created_at": "2020-06-15T02:22:11Z",
+      "updated_at": "2020-06-15T02:22:11Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/72584#issuecomment-635117860), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

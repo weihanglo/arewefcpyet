@@ -1,0 +1,47 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 117039,
+  "title": "Clarify UB in `get_unchecked(_mut)`",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "scottmcm",
+  "created_at": "2023-10-22T04:41:34Z",
+  "closed_at": "2023-11-10T04:16:09Z",
+  "labels": [
+    "A-slice-vec",
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1777579317,
+      "author": "Amanieu",
+      "created_at": "2023-10-24T16:16:49Z",
+      "updated_at": "2023-10-24T16:16:49Z",
+      "body": "We discussed this in the libs-api meeting: abusing `get_unchecked_mut` to get a pointer to the end of a slice is clearly UB since it involves creating an out-of-bounds reference.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 1777579376,
+      "author": "rfcbot",
+      "created_at": "2023-10-24T16:16:51Z",
+      "updated_at": "2023-10-25T13:23:49Z",
+      "body": "Team member @Amanieu has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [ ] @m-ou-se\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1779273202,
+      "author": "rfcbot",
+      "created_at": "2023-10-25T13:25:49Z",
+      "updated_at": "2023-10-25T13:25:49Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/117039#issuecomment-1777579376). :bell:"
+    },
+    {
+      "id": 1793444784,
+      "author": "rfcbot",
+      "created_at": "2023-11-04T13:31:35Z",
+      "updated_at": "2023-11-04T13:31:35Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/117039#issuecomment-1777579376), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

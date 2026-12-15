@@ -1,0 +1,53 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 3493,
+  "title": "RFC: Precise Pre-release `cargo update`",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "eopb",
+  "created_at": "2023-09-20T08:09:57Z",
+  "closed_at": "2024-01-13T21:33:48Z",
+  "labels": [
+    "T-cargo",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 1875549938,
+      "author": "epage",
+      "created_at": "2024-01-03T15:27:38Z",
+      "updated_at": "2024-01-03T15:27:38Z",
+      "body": "@rfcbot fcp merge\n\nInternally, this treats pre-release like yanked, which is a strong foundation for us to build on.  This also aligns with other decisions (breaking changes, yanked) for \"trusting the user\" when it comes to `--precise`."
+    },
+    {
+      "id": 1875549994,
+      "author": "rfcbot",
+      "created_at": "2024-01-03T15:27:40Z",
+      "updated_at": "2024-01-06T16:16:41Z",
+      "body": "Team member @epage has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Eh2406\n* [x] @Muscraft\n* [x] @arlosi\n* [x] @ehuss\n* [x] @epage\n* [ ] @joshtriplett\n* [x] @weihanglo\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1875927555,
+      "author": "weihanglo",
+      "created_at": "2024-01-03T20:25:43Z",
+      "updated_at": "2024-01-03T20:25:43Z",
+      "body": "@rfcbot reviewed\n\nShould we give maintainers of [`semver`](https://crates.io/crates/semver) a head up of this?"
+    },
+    {
+      "id": 1875927667,
+      "author": "rfcbot",
+      "created_at": "2024-01-03T20:25:48Z",
+      "updated_at": "2024-01-03T20:25:48Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3493#issuecomment-1875549994). :bell:"
+    },
+    {
+      "id": 1890760070,
+      "author": "rfcbot",
+      "created_at": "2024-01-13T20:25:59Z",
+      "updated_at": "2024-01-13T20:25:59Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3493#issuecomment-1875549994), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "repo": "rust-lang/reference",
+  "number": 1168,
+  "title": "Add supported Directives list",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "chorman0773",
+  "created_at": "2022-02-14T15:51:52Z",
+  "closed_at": "2022-02-22T21:02:46Z",
+  "labels": [
+    "T-lang",
+    "final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1047274739,
+      "author": "joshtriplett",
+      "created_at": "2022-02-21T22:39:02Z",
+      "updated_at": "2022-02-21T23:59:12Z",
+      "body": "Context for @rust-lang/lang:\n\n- Inline assembly (`asm!` and `global_asm!`) is stabilizing soon. :tada:\n- In principle, and as defined in the inline assembly RFC, we want to limit the supported directives to the subset supported by both LLVM and GNU AS, not least of which so that people can use either as an external assembler.\n- There are also a few complex directives that we don't want to force the integrated assemblers of future backends to have to support, most notably the macro directives.\n- As stated in the original RFC, we aren't proposing to actually filter directives.\n- However, we should at least *document* the set of supported directives, to discourage people from using some of the more obscure ones.\n- We may, in the future, consider some best-effort linting, such that people *could* work around those lints but they'd be more likely to know they're doing something unsupported.\n\nThis reference PR adds documentation of the set of assembler directives we intend to support. We can always expand this list in the future.\n\nI think if we're going to merge this, we should do so before inline assembly ships. Given that we can always expand the list later, I think if we get consensus on this we should go ahead and merge it rather than waiting for 10 days.\n\n@rfcbot merge"
+    },
+    {
+      "id": 1047275489,
+      "author": "joshtriplett",
+      "created_at": "2022-02-21T22:40:54Z",
+      "updated_at": "2022-02-21T22:40:54Z",
+      "body": "@rfcbot concern unify-asm-and-global-asm-supported-directives"
+    },
+    {
+      "id": 1047291521,
+      "author": "rfcbot",
+      "created_at": "2022-02-21T23:17:21Z",
+      "updated_at": "2022-02-22T18:13:32Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @cramertj\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @pnkfelix\n* [ ] @scottmcm\n\nConcerns:\n\n* ~~unify-asm-and-global-asm-supported-directives~~ resolved by https://github.com/rust-lang/reference/pull/1168#issuecomment-1047305796\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1047305796,
+      "author": "joshtriplett",
+      "created_at": "2022-02-21T23:57:10Z",
+      "updated_at": "2022-02-21T23:57:10Z",
+      "body": "@rfcbot resolved unify-asm-and-global-asm-supported-directives"
+    },
+    {
+      "id": 1048059323,
+      "author": "nikomatsakis",
+      "created_at": "2022-02-22T17:52:16Z",
+      "updated_at": "2022-02-22T17:52:16Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 1048097197,
+      "author": "rfcbot",
+      "created_at": "2022-02-22T18:37:37Z",
+      "updated_at": "2022-02-22T18:37:37Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/reference/pull/1168#issuecomment-1047291521). :bell:\n\n*psst @joshtriplett, I wasn't able to add the `final-comment-period` label, please do so.*"
+    }
+  ]
+}

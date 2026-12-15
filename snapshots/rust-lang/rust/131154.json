@@ -1,0 +1,67 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 131154,
+  "title": "Proposal: stabilize `if_let_rescope` for Edition 2024",
+  "kind": "issue",
+  "state": "closed",
+  "author": "dingxiangfei2009",
+  "created_at": "2024-10-02T13:52:14Z",
+  "closed_at": "2024-10-30T19:19:44Z",
+  "labels": [
+    "A-edition-2024",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 2388959386,
+      "author": "joshtriplett",
+      "created_at": "2024-10-02T15:21:46Z",
+      "updated_at": "2024-10-02T15:21:46Z",
+      "body": "FCP for stabilization:\n\n@rfcbot merge"
+    },
+    {
+      "id": 2388959464,
+      "author": "rfcbot",
+      "created_at": "2024-10-02T15:21:48Z",
+      "updated_at": "2024-10-02T15:39:01Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @pnkfelix\n* [x] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2388965533,
+      "author": "traviscross",
+      "created_at": "2024-10-02T15:24:28Z",
+      "updated_at": "2024-10-02T15:24:28Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 2388967788,
+      "author": "nikomatsakis",
+      "created_at": "2024-10-02T15:25:27Z",
+      "updated_at": "2024-10-02T15:27:19Z",
+      "body": "@rfcbot reviewed\n\nCopying my reasoning from the meeting notes for posterity:\n\nThis introduces a disparity between match and if-let, which I don't like, *but* it moves towards earlier drop, which I *do* like, and it also means that `if` and `if let` work consistently:\n\n```rust\nstruct DropOrder;\n\nimpl DropOrder {\n    fn test(&self) -> bool {\n        false\n    }\n}\n\nimpl Drop for DropOrder {\n    fn drop(&mut self) {\n        eprintln!(\"drop\");\n    }\n}\n\nfn main() {\n    if DropOrder.test() {\n    // ^^^^^^^^^ dropped before entering else\n        eprintln!(\"this body\");\n    } else {\n        eprintln!(\"else body\");\n    }\n}\n```\n\n[You can see the behavior here](https://play.rust-lang.org/?version=stable&mode=debug&edition=2021&gist=dd2becb87ac37388eb75324523143ca9), it prints \"drop\" first.\n\nIn short, this is moving us closer to the world I want, which is one in which match is able to drop more eagerly. "
+    },
+    {
+      "id": 2388977597,
+      "author": "tmandry",
+      "created_at": "2024-10-02T15:29:50Z",
+      "updated_at": "2024-10-02T15:31:13Z",
+      "body": "@rfcbot reviewed\n\nI'm confident in the semantics proposed, given the above reasoning, and that we can make the edition experience good enough for our users, though it might require some dialing in before we ship."
+    },
+    {
+      "id": 2388978179,
+      "author": "rfcbot",
+      "created_at": "2024-10-02T15:30:06Z",
+      "updated_at": "2024-10-02T15:30:06Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/131154#issuecomment--1906007832). :bell:"
+    },
+    {
+      "id": 2408604613,
+      "author": "rfcbot",
+      "created_at": "2024-10-12T15:39:22Z",
+      "updated_at": "2024-10-12T15:39:22Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/131154#issuecomment--1906007832), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

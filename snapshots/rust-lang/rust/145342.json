@@ -1,0 +1,57 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 145342,
+  "title": "fix drop scope for `super let` bindings within `if let`",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "dianne",
+  "created_at": "2025-08-13T08:40:59Z",
+  "closed_at": "2025-09-04T05:36:42Z",
+  "labels": [
+    "I-lang-radar",
+    "S-waiting-on-bors",
+    "T-compiler",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "relnotes",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 3187288362,
+      "author": "traviscross",
+      "created_at": "2025-08-14T07:34:10Z",
+      "updated_at": "2025-08-14T07:34:10Z",
+      "body": "We talked about this in the lang call today.  For our notes, here's how I'd demonstrate the issue:\n\n```rust\nfn main() {\n    assert_drop_order(1..=4, |e| {\n        (\n            if let _x = e.log(3)\n                && let _x = &e.log(2)\n            {\n                drop(e.log(1))\n            },\n            { drop(e.log(4)) },\n        );\n    });\n    assert_drop_order(1..=4, |e| {\n        (\n            if let _x = e.log(2)\n                && let _x = { super let x = &e.log(4); x }\n            {\n                drop(e.log(1))\n            },\n            { drop(e.log(3)) },\n        );\n    });\n}\n```\n\n[Playground link](https://play.rust-lang.org/?version=nightly&mode=debug&edition=2024&code=%2F%2F+This+demonstrates+an+error+in+drop+order+identified+by+theemathas%0A%2F%2F+related+to+%60super+let%60+and+therefore+%60pin%21%60+and+%60write%21%60.%0A%2F%2F%0A%2F%2F+See%3A%0A%2F%2F%0A%2F%2F+-+https%3A%2F%2Fgithub.com%2Frust-lang%2Frust%2Fpull%2F145342%0A%2F%2F+-+https%3A%2F%2Fgithub.com%2Frust-lang%2Frust%2Fissues%2F145328%0A%2F%2F%0A%2F%2F+Author%3A+TC%0A%2F%2F+Date%3A+2025-08-13%0A%0A%23%21%5Bfeature%28super_let%29%5D%0A%23%21%5Ballow%28irrefutable_let_patterns%29%5D%0A%0Ause+core%3A%3Acell%3A%3ARefCell%3B%0A%0Afn+main%28%29+%7B%0A++++assert_drop_order%281..%3D4%2C+%7Ce%7C+%7B%0A++++++++%28%0A++++++++++++if+let+_x+%3D+e.log%283%29%0A++++++++++++++++%26%26+let+_x+%3D+%26e.log%282%29%0A++++++++++++%7B%0A++++++++++++++++drop%28e.log%281%29%29%0A++++++++++++%7D%2C%0A++++++++++++%7B+drop%28e.log%284%29%29+%7D%2C%0A++++++++%29%3B%0A++++%7D%29%3B%0A++++assert_drop_order%281..%3D4%2C+%7Ce%7C+%7B%0A++++++++%28%0A++++++++++++if+let+_x+%3D+e.log%282%29%0A++++++++++++++++%26%26+let+_x+%3D+%7B+super+let+x+%3D+%26e.log%284%29%3B+x+%7D%0A++++++++++++%7B%0A++++++++++++++++drop%28e.log%281%29%29%0A++++++++++++%7D%2C%0A++++++++++++%7B+drop%28e.log%283%29%29+%7D%2C%0A++++++++%29%3B%0A++++%7D%29%3B%0A%7D%0A%0A%2F%2F+%23+Test+scaffolding...%0A%0Astruct+DropOrder%28RefCell%3CVec%3Cu64%3E%3E%29%3B%0Astruct+LogDrop%3C%27o%3E%28%26%27o+DropOrder%2C+u64%29%3B%0A%0Aimpl+DropOrder+%7B%0A++++fn+log%28%26self%2C+n%3A+u64%29+-%3E+LogDrop%3C%27_%3E+%7B%0A++++++++LogDrop%28self%2C+n%29%0A++++%7D%0A%7D%0A%0Aimpl%3C%27o%3E+Drop+for+LogDrop%3C%27o%3E+%7B%0A++++fn+drop%28%26mut+self%29+%7B%0A++++++++self.0.0.borrow_mut%28%29.push%28self.1%29%3B%0A++++%7D%0A%7D%0A%0A%23%5Btrack_caller%5D%0Afn+assert_drop_order%28%0A++++ex%3A+impl+IntoIterator%3CItem+%3D+u64%3E%2C%0A++++f%3A+impl+Fn%28%26DropOrder%29%2C%0A%29+%7B%0A++++let+order+%3D+DropOrder%28RefCell%3A%3Anew%28Vec%3A%3Anew%28%29%29%29%3B%0A++++f%28%26order%29%3B%0A++++let+order+%3D+order.0.into_inner%28%29%3B%0A++++let+expected%3A+Vec%3Cu64%3E+%3D+ex.into_iter%28%29.collect%28%29%3B%0A++++assert_eq%21%28order%2C+expected%29%3B%0A%7D%0A)\n\nIn the call, we discussed what we'd expect the behavior to be for `super let`.  Recalling the basic equivalence underlying this work, we expect that `&EXPR === { super let x = &EXPR; x }`.  Given that, the discrepancy in drop order above is clearly not justifiable.\n\nEveryone on the call agreed with that analysis, so let's agree via FCP 1) to accept this and 2) to waive our 10-day FCP period so we can hopefully get this into the point release that we need to cut anyway due to https://github.com/rust-lang/rust/pull/145262.\n\n@rfcbot fcp merge\n\nNote that the crater results aren't back yet.  We can file a concern if anything surprises us enough to change the plan here.  That however seems unlikely.\n"
+    },
+    {
+      "id": 3187288487,
+      "author": "rfcbot",
+      "created_at": "2025-08-14T07:34:12Z",
+      "updated_at": "2025-08-20T15:36:45Z",
+      "body": "Team member @traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [x] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3189927812,
+      "author": "tmandry",
+      "created_at": "2025-08-14T21:32:33Z",
+      "updated_at": "2025-08-15T00:06:05Z",
+      "body": "@rfcbot reviewed\n\nI would defer to T-compiler on the stable backport risk. I would encourage a beta backport however.\n\n~~I do not think we are likely to see much impact in the wild since this can only be observed via `pin!()` and `format_args!()` macros inside of `if let`, and neither of those macros produce something you would match on. The most likely scenario by far would be `if let Pat = pin!(expr).method()` where part of `expr` is sensitive to drop order. Those are both pretty rare.~~ see https://github.com/rust-lang/rust/pull/145342#issuecomment-3190079195\n\nHowever, the consequences of any impact that does exist can be large (especially if the change doesn't cause any compilation errors and leads to runtime bugs), and changing this kind of subtle behavior is ungreat, so it would be good to minimize the window this bug exists in.\n\nMany thanks to @theemathas for finding this bug and to @dianne for the fix."
+    },
+    {
+      "id": 3201143068,
+      "author": "rfcbot",
+      "created_at": "2025-08-19T15:06:36Z",
+      "updated_at": "2025-08-19T15:06:36Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/145342#issuecomment-3187288487). :bell:"
+    },
+    {
+      "id": 3237369786,
+      "author": "rust-rfcbot",
+      "created_at": "2025-08-29T15:09:14Z",
+      "updated_at": "2025-08-29T15:09:14Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/145342#issuecomment-3187288487), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

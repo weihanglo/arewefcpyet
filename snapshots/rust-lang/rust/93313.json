@@ -1,0 +1,60 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 93313,
+  "title": "Check if call return type is visibly uninhabited when building MIR",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "tmiasko",
+  "created_at": "2022-01-25T23:53:50Z",
+  "closed_at": "2022-04-20T21:06:16Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1076418075,
+      "author": "nikomatsakis",
+      "created_at": "2022-03-23T14:07:25Z",
+      "updated_at": "2022-03-23T14:07:25Z",
+      "body": "Here is my summary of what is going on (@tmiasko please correct me if I am missing details!). On the basis of this write-up, I believe we should merge this PR, so...\n\n@rfcbot fcp merge\n\n### The context\n\nIn Rust today, you can have functions that are guaranteed never to return by writing `-> !`:\n\n```rust\nfn never_returns() -> ! { panic!() }\n```\n\nwe take this into account in various ways, including the dead-code lint but also in MIR borrow check ([playground](https://play.rust-lang.org/?version=stable&mode=debug&edition=2021&gist=8bbce8b3a089eea0b658331262d02513) -- thanks to @tmiasko for the example):\n\n```rust\nfn main() {\n    let a: u32;\n    never_returns();\n    &a; // No error, even though `a` is not initialized, because this code never run\n}\n```\n\n**At the moment,** when you return an uninhabited type like `enum Unimplemented { }`, we don't recognize this type as uninhabited for the purposes of borrow check and other checks that are performed on MIR ([playground](https://play.rust-lang.org/?version=stable&mode=debug&edition=2021&gist=ef934da52445016ebb8768036df4fcfc)):\n\n```rust\nenum Uninhabited { }\nfn never_returns() -> Uninhabited { panic!() }\nfn main() {\n    let a: u32;\n    never_returns();\n    &a; // ERROR borrow of possibly-uninitialized variable: `a`\n}\n```\n\nThis is true *even though* we warn that the code is unreachable:\n\n```\nwarning: unreachable expression\n [--> src/main.rs:6:6\n](https://play.rust-lang.org/#)  |\n5 |     never_returns();\n  |     --------------- any code following this expression is unreachable\n6 |     &a; // ERROR\n  |      ^ unreachable expression\n  |\n  = note: `#[warn(unreachable_code)]` on by default\n```\n\n### Historical note\n\nAccording to @tmiasko, this [was not always the case](https://github.com/rust-lang/rust/pull/93313#issuecomment-1075608856):\n\n> In https://github.com/rust-lang/rust/pull/54125, a control flow was made more precise by considering a call\nexpressions with visibly uninhabited type to never returned normally.\n\n### Proposed change\n\nWe will consider any function that returns a type `Foo` which is \"visibly uninhabited\" to never return. *Visibly uninhabited* means that some public field has an uninhabited type. This means that the previous example compiles, but this one doesn't:\n\n```rust\nmod secret {\n    enum Uninhabited { }\n    pub struct Wrapper { u: Uninhabited }\n    pub fn never_returns() -> Wrapper { panic!() }\n}\nfn main() {\n    let a: u32;\n    secret::never_returns();\n    &a; // ERROR\n}\n```\n\nNotably, it *also* does not give a dead-code warning so it is consistent. If the field `Wrapper::u` is made `pub`, then the code does compile (and gets a warning).\n\n### Implications\n\n* I believe the *borrow check* is the primary flow-sensitive analysis that is affected.\n* The Unsafe Check used to be flow-sensitive, but [we changed that](https://play.rust-lang.org/?version=stable&mode=debug&edition=2021&gist=32febf137e5855f1c8998600926909b0), so I wouldn't expect it to change behavior here (@tmiasko -- this would be a nice test).\n* Apparently this impacts the optimization of generators as well. =)\n\nAnybody have further suggestions of things that change behavior?"
+    },
+    {
+      "id": 1076418098,
+      "author": "rfcbot",
+      "created_at": "2022-03-23T14:07:27Z",
+      "updated_at": "2022-04-09T18:42:44Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @cramertj\n* [ ] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @pnkfelix\n* [x] @scottmcm\n\nConcerns:\n\n* ~~confirm-non-exhaustive~~ resolved by https://github.com/rust-lang/rust/pull/93313#issuecomment-1094104619\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1093441918,
+      "author": "scottmcm",
+      "created_at": "2022-04-08T22:52:31Z",
+      "updated_at": "2022-04-08T22:52:31Z",
+      "body": "I went through a bunch of thoughts here.  It's not obvious to me that the `mut` check should be affected, but it looks like this is [already fine](https://play.rust-lang.org/?version=stable&mode=debug&edition=2021&gist=96cb3a22ce72d478542e1c9355c7bf9b):\n```rust\n    let x = 4;\n    panic!();\n    x *= 4;\n```\nSo I think it's fine to have it be impacted here.\n\nThe visibly uninhabited distinction is great.  One thing that's plausibly already accounted for, but I didn't see a test for (and I forget how to look at query details) is `non_exhaustive`.  Can you please add a test that something like `#[non_exhaustive] pub enum NeverButLaterSometimes {}` is handled correctly?\n\n@rfcbot concern confirm-non-exhaustive\n\nBut overall, I'm glad to see this.  The more we can make `!` not special compared to other uninhabited types, the better.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 1094104619,
+      "author": "scottmcm",
+      "created_at": "2022-04-09T18:42:38Z",
+      "updated_at": "2022-04-09T18:42:38Z",
+      "body": "Oh, doh, I guess I only Ctrl-F'd in the diff, not the chat.\n\nI think that's probably fine, especially since making tests for non-exhaustive is a pain.\n\n@rfcbot resolve confirm-non-exhaustive"
+    },
+    {
+      "id": 1094104638,
+      "author": "rfcbot",
+      "created_at": "2022-04-09T18:42:45Z",
+      "updated_at": "2022-04-09T18:42:45Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/93313#issuecomment-1076418098). :bell:"
+    },
+    {
+      "id": 1102973933,
+      "author": "rfcbot",
+      "created_at": "2022-04-19T18:47:21Z",
+      "updated_at": "2022-04-19T18:47:21Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/93313#issuecomment-1076418098), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

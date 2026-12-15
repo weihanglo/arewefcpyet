@@ -1,0 +1,51 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 16430,
+  "title": "docs(report): enhance man pages for `cargo report *`",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "weihanglo",
+  "created_at": "2025-12-23T23:16:41Z",
+  "closed_at": "2026-01-30T16:46:25Z",
+  "labels": [
+    "A-cli",
+    "A-cli-help",
+    "A-documenting-cargo-itself",
+    "A-future-incompat",
+    "Command-report",
+    "T-cargo",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 3697735252,
+      "author": "weihanglo",
+      "created_at": "2025-12-29T22:59:50Z",
+      "updated_at": "2025-12-29T22:59:50Z",
+      "body": "@rfcbot fcp merge T-cargo\n\nThis proposes to generate man pages of `cargo report future-incompatibilities` sub-subcommand.\n\nAffected UI:\n\n* The Cargo Book will have a new chapter for the `cargo report future-incompatibilities` command.\n* Rust distribution tarball will contain `./share/man/man1/cargo-report-future-incompatibilities.1` man page file. \n  * This will be displayed via `rustup man cargo-report-future-incompatibilities`\n  * Some operating system will install Cargo's man pages by default.\n* `cargo help` will need to support a way to retrieve the man-page, though the exact support format will need a separate FCP after this one (see <https://github.com/rust-lang/cargo/pull/16432>).\n\n\nDepending on our compatibility guarantee around man pages, this can be seen as one-way door or two-way door decision:\n\n* If man pages are for human only, it is less an concern. If later we don't want to expose sub-subcommand, we can redirect them to their parent command.\n* If man pages are also for programmable use cases, then we need to ensure what the compatibility we guarantee here."
+    },
+    {
+      "id": 3697735409,
+      "author": "rust-rfcbot",
+      "created_at": "2025-12-29T22:59:52Z",
+      "updated_at": "2026-01-20T15:42:31Z",
+      "body": "Team member @weihanglo has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @0xPoe\n* [x] @Eh2406\n* [ ] @Muscraft\n* [x] @arlosi\n* [x] @ehuss\n* [x] @epage\n* [ ] @joshtriplett\n* [x] @weihanglo\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3773547875,
+      "author": "rust-rfcbot",
+      "created_at": "2026-01-20T15:42:43Z",
+      "updated_at": "2026-01-20T15:42:43Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/cargo/pull/16430#issuecomment-3697735409). :bell:"
+    },
+    {
+      "id": 3824379432,
+      "author": "rust-rfcbot",
+      "created_at": "2026-01-30T15:42:44Z",
+      "updated_at": "2026-01-30T15:42:44Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/cargo/pull/16430#issuecomment-3697735409), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

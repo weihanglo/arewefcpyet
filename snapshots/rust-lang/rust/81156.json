@@ -1,0 +1,57 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 81156,
+  "title": "Implement most of RFC 2930, providing the ReadBuf abstraction",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "beepster4096",
+  "created_at": "2021-01-18T05:48:25Z",
+  "closed_at": "2021-12-09T12:57:34Z",
+  "labels": [
+    "A-filesystem",
+    "A-io",
+    "A-networking",
+    "A-process",
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "merged-by-bors"
+  ],
+  "comments": [
+    {
+      "id": 988298256,
+      "author": "joshtriplett",
+      "created_at": "2021-12-07T22:11:13Z",
+      "updated_at": "2021-12-07T22:11:13Z",
+      "body": "I just read through this again in detail. There's one outstanding comment regarding a method name in the public API (`assume_init` vs something like `add_init` or similar that makes it clear that it's adding to the initialized region rather than replacing it).\n\nThat issue aside, however, I think this implementation is ready for a T-libs-api FCP to confirm. (As far as I can tell, parts of this are insta-stable, and thus need an FCP.)\n\n@rfcbot merge"
+    },
+    {
+      "id": 988298265,
+      "author": "rfcbot",
+      "created_at": "2021-12-07T22:11:13Z",
+      "updated_at": "2021-12-07T22:11:44Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Amanieu\n* [ ] @BurntSushi\n* [ ] @dtolnay\n* [x] @joshtriplett\n* [ ] @m-ou-se\n* [ ] @yaahc\n\nConcerns:\n\n* Confirm API naming for assume_init (https://github.com/rust-lang/rust/pull/81156#issuecomment-988298527)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 988298527,
+      "author": "joshtriplett",
+      "created_at": "2021-12-07T22:11:42Z",
+      "updated_at": "2021-12-07T22:11:42Z",
+      "body": "@rfcbot concern Confirm API naming for assume_init"
+    },
+    {
+      "id": 989192555,
+      "author": "joshtriplett",
+      "created_at": "2021-12-08T21:02:21Z",
+      "updated_at": "2021-12-08T21:02:21Z",
+      "body": "We reviewed this in today's @rust-lang/libs-api meeting, and confirmed that there are no insta-stable bits of this. We *do* see two potential issues with this that should be covered and addressed in the tracking issue:\n\n- [`assume_init` naming](https://github.com/rust-lang/rust/pull/81156#issuecomment-988536835)\n- `&mut ReadBuf` allows replacing the whole ReadBuf, which would allow pointing it to a different buffer of memory. Some callers may not expect that, and that may be error-prone for some high-performance use cases. We should consider having an opaque type wrapping a `&mut ReadBuf` (name subject to bikeshedding), adding a method to `ReadBuf` to return one, and then using that as the argument to `read_buf`.\n\nHowever, since this isn't insta-stable, we can address both of those through further development on nightly.\n\n@rfcbot cancel\n\n@bors r+"
+    },
+    {
+      "id": 989192573,
+      "author": "rfcbot",
+      "created_at": "2021-12-08T21:02:22Z",
+      "updated_at": "2021-12-08T21:02:22Z",
+      "body": "@joshtriplett proposal cancelled."
+    }
+  ]
+}

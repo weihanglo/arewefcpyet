@@ -1,0 +1,44 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 79245,
+  "title": "BTree: remove Ord bound where it is absent elsewhere",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "ssomers",
+  "created_at": "2020-11-20T20:43:33Z",
+  "closed_at": "2021-02-08T10:46:12Z",
+  "labels": [
+    "A-btree",
+    "A-collections",
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "needs-fcp",
+    "proposed-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 744117484,
+      "author": "dtolnay",
+      "created_at": "2020-12-14T01:49:41Z",
+      "updated_at": "2020-12-14T01:49:41Z",
+      "body": "@rust-lang/libs:\n@rfcbot fcp merge\n\nThis affects the following individual stable APIs. There are four kinds:\n\n- Functions in which no comparison can ever take place because no elements exist to compare. `new()`, `default()`\n- Functions that have no need to do comparisons. `map.clear()`, `entry.key()`\n- Functions where all comparison takes place not in terms of `K`, but some other type `Q` for which `K: Borrow<Q>`. We only ever compare by borrowing from `K` and comparing using `Q: Ord`.\n- Functions that just construct an iterator without doing work, but there remains an `Ord` bound on the `Iterator` impl. `symmetric_difference`, `union`\n\n```diff\n  impl<K, V> BTreeMap<K, V> {\n      pub const fn new() -> BTreeMap<K, V>\n-     where\n-         K: Ord;\n\n      pub fn clear(&mut self)\n-     where\n-         K: Ord;\n\n      pub fn get<Q>(&self, key: &Q) -> Option<&V>\n      where\n-         K: Ord + Borrow<Q>,\n+         K: Borrow<Q>,\n          Q: ?Sized + Ord;\n\n      pub fn get_key_value<Q>(&self, k: &Q) -> Option<(&K, &V)>\n      where\n-         K: Ord + Borrow<Q>,\n+         K: Borrow<Q>,\n          Q: ?Sized + Ord;\n\n      pub fn contains_key<Q>(&self, key: &Q) -> bool\n      where\n-         K: Ord + Borrow<Q>,\n+         K: Borrow<Q>,\n          Q: ?Sized + Ord;\n\n      pub fn get_mut<Q>(&mut self, key: &Q) -> Option<&mut V>\n      where\n-         K: Ord + Borrow<Q>,\n+         K: Borrow<Q>,\n          Q: ?Sized + Ord;\n\n      pub fn remove<Q>(&mut self, key: &Q) -> Option<V>\n      where\n-         K: Ord + Borrow<Q>,\n+         K: Borrow<Q>,\n          Q: ?Sized + Ord;\n\n      pub fn remove_entry<Q>(&mut self, key: &Q) -> Option<(K, V)>\n      where\n-         K: Ord + Borrow<Q>,\n+         K: Borrow<Q>,\n          Q: ?Sized + Ord;\n\n      pub fn range<T, R>(&self, range: R) -> Range<'_, K, V>\n      where\n-         K: Ord + Borrow<T>,\n+         K: Borrow<T>,\n          T: ?Sized + Ord,\n          R: RangeBounds<T>;\n\n      pub fn range_mut<T, R>(&mut self, range: R) -> RangeMut<'_, K, V>\n      where\n-         K: Ord + Borrow<T>,\n+         K: Borrow<T>,\n          T: ?Sized + Ord,\n          R: RangeBounds<T>;\n\n      pub fn split_off<Q>(&mut self, key: &Q) -> Self\n      where\n-         K: Ord + Borrow<Q>,\n+         K: Borrow<Q>,\n          Q: ?Sized + Ord;\n}\n\n  impl<K, V> Default for BTreeMap<K, V>\n- where\n-     K: Ord;\n\n  impl<K, V> Debug for Entry<'_, K, V>\n  where\n-     K: Ord + Debug,\n+     K: Debug,\n      V: Debug;\n\n  impl<K, V> Debug for VacantEntry<'_, K, V>\n  where\n-     K: Ord + Debug,\n+     K: Debug;\n\n  impl<K, V> Debug for OccupiedEntry<'_, K, V>\n  where\n-     K: Ord + Debug,\n+     K: Debug,\n      V: Debug;\n\n  impl<'a, K, V> Entry<'a, K, V> {\n      pub fn or_insert(self, default: V) -> &'a mut V\n-     where\n-         K: Ord;\n\n      pub fn or_insert_with<F>(self, default: F) -> &'a mut V\n      where\n-         K: Ord,\n          F: FnOnce() -> V;\n\n      pub fn key(&self) -> &K\n-     where\n-         K: Ord;\n\n      pub fn and_modify<F>(self, f: F) -> Self\n      where\n-         K: Ord,\n          F: FnOnce(&mut V);\n\n      pub fn or_default(self) -> &'a mut V\n      where\n-         K: Ord,\n          V: Default;\n  }\n\n  impl<'a, K, V> VacantEntry<'a, K, V> {\n      pub fn key(&self) -> &K\n-     where\n-         K: Ord;\n\n      pub fn into_key(self) -> K\n-     where\n-         K: Ord;\n\n      pub fn insert(self, value: V) -> &'a mut V\n-     where\n-         K: Ord;\n  }\n\n  impl<'a, K, V> OccupiedEntry<'a, K, V> {\n      pub fn key(&self) -> &K\n-     where\n-         K: Ord;\n\n      pub fn remove_entry(self) -> (K, V)\n-     where\n-         K: Ord;\n\n      pub fn get(&self) -> &V\n-     where\n-         K: Ord;\n\n      pub fn get_mut(&mut self) -> &mut V\n-     where\n-         K: Ord;\n\n      pub fn into_mut(self) -> &'a mut V\n-     where\n-         K: Ord;\n\n      pub fn insert(&mut self, value: V) -> V\n-     where\n-         K: Ord;\n\n      pub fn remove(self) -> V\n-     where\n-         K: Ord;\n  }\n\n  impl<T> BTreeSet<T> {\n      pub const fn new() -> BTreeSet<T>\n-     where\n-         T: Ord;\n\n      pub fn range<K, R>(&self, range: R) -> Range<'_, T>\n      where\n-         T: Ord + Borrow<K>,\n+         T: Borrow<K>,\n          K: ?Sized + Ord,\n          R: RangeBounds<K>;\n\n      pub fn symmetric_difference<'a>(&'a self, other: &'a BTreeSet<T>) -> SymmetricDifference<'a, T>\n-     where\n-         T: Ord;\n\n      pub fn union<'a>(&'a self, other: &'a BTreeSet<T>) -> Union<'a, T>\n-     where\n-         T: Ord;\n\n      pub fn clear(&mut self)\n-     where\n-         T: Ord;\n\n      pub fn contains<Q>(&self, value: &Q) -> bool\n      where\n+         T: Ord + Borrow<Q>,\n-         T: Borrow<Q>,\n          Q: ?Sized + Ord;\n\n      pub fn remove<Q>(&mut self, value: &Q) -> bool\n      where\n-         T: Ord + Borrow<Q>,\n+         T: Borrow<Q>,\n          Q: ?Sized + Ord;\n\n      pub fn split_off<Q>(&mut self, key: &Q) -> Self\n      where\n-         T: Ord + Borrow<Q>,\n+         T: Borrow<Q>,\n          Q: ?Sized + Ord;\n  }\n\n  impl<T> Default for BTreeSet<T>\n- where\n-     T: Ord;\n```"
+    },
+    {
+      "id": 744117493,
+      "author": "rfcbot",
+      "created_at": "2020-12-14T01:49:42Z",
+      "updated_at": "2020-12-16T06:50:14Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @BurntSushi\n* [x] @KodrAus\n* [x] @dtolnay\n* [x] @m-ou-se\n* [x] @sfackler\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 751333734,
+      "author": "rfcbot",
+      "created_at": "2020-12-26T08:09:38Z",
+      "updated_at": "2020-12-26T08:09:38Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/79245#issuecomment-744117493), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

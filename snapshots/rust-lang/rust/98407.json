@@ -1,0 +1,74 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 98407,
+  "title": "Tracking Issue for `SyncView`",
+  "kind": "issue",
+  "state": "closed",
+  "author": "guswynn",
+  "created_at": "2022-06-22T20:43:31Z",
+  "closed_at": "2026-09-26T23:15:22Z",
+  "labels": [
+    "C-tracking-issue",
+    "T-libs",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 3428255589,
+      "author": "the8472",
+      "created_at": "2025-10-21T17:45:29Z",
+      "updated_at": "2025-10-21T17:45:29Z",
+      "body": "We discussed this again during today's libs-api meeting. Since there is demand for this API, the two open suggestions have been rejected and we don't need to block on AsMut - it can be added later - this is ready for FCP. \n\n@rfcbot merge"
+    },
+    {
+      "id": 3428256024,
+      "author": "rust-rfcbot",
+      "created_at": "2025-10-21T17:45:31Z",
+      "updated_at": "2026-09-20T23:29:28Z",
+      "body": "@the8472 has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [x] @the8472\n\nConcerns:\n\n* improve-example (https://github.com/rust-lang/rust/issues/98407#issuecomment-4609027262)\n* ~~naming~~ resolved by https://github.com/rust-lang/rust/issues/98407#issuecomment-4609027262\n* ~~naming-as-pin-ref~~ resolved by https://github.com/rust-lang/rust/issues/98407#issuecomment-4642050337\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/libs-ping: FCP proposed for libs, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3432583254,
+      "author": "BurntSushi",
+      "created_at": "2025-10-22T14:14:51Z",
+      "updated_at": "2025-10-22T14:16:03Z",
+      "body": "[Given that a `read(&self) -> &T` method seems important for using this type in a generic context](https://docs.rs/bevy/latest/bevy/platform/cell/struct.SyncCell.html#method.read), I want to make sure we are solid on the naming here. As of right now, the first sentence of the docs for `Exclusive` says:\n\n> Exclusive provides only mutable access, also referred to as exclusive access to the underlying value. It provides no immutable, or shared access to the underlying value.\n\nThis would become not true with a `Exclusive::read` method.\n\nI do really like the name `Exclusive`. And even with a `read` method, it does still feel like a good name. But its essence, to me, boils down to its relationship with the `Sync` trait more so than the fact that it's actually exclusive.\n\nI saw `UniqueSync` proposed above, which while an aesthetically worse name, is perhaps more precise. Even more precise might be `UnconditionalSync` or `AlwaysSync`. Although I don't really like either of those.\n\nMy main concern with `Exclusive` is that, assuming we add a `read` method (and I think we should), it will become pretty misleading.\n\n@rfcbot concern naming"
+    },
+    {
+      "id": 4609027262,
+      "author": "BurntSushi",
+      "created_at": "2026-06-03T04:19:03Z",
+      "updated_at": "2026-06-03T04:19:03Z",
+      "body": "* It seems like we should go with `as_pin_ref` since [`Option::as_pin_ref`](https://doc.rust-lang.org/nightly/std/option/enum.Option.html#method.as_pin_ref) exists.\n* Getting a better example seems wise. Maybe @alice-i-cecile has one in her back-pocket?\n* I think the existing `impl Debug` is probably our only choice here right? It's unfortunate it won't include the value, but constraining the `Debug` impl to `T: Sync` seems like a worse outcome.\n\n@rfcbot resolve naming\n\n@rfcbot concern naming-as-pin-ref\n\n@rfcbot concern improve-example"
+    },
+    {
+      "id": 4642050337,
+      "author": "BurntSushi",
+      "created_at": "2026-06-07T09:18:38Z",
+      "updated_at": "2026-06-07T09:18:38Z",
+      "body": "@rfcbot resolve naming-as-pin-ref\n\nRef https://github.com/rust-lang/rust/pull/157521\n\nIf someone wants to submit a PR with a good example here, then I think that should unblock the FCP!"
+    },
+    {
+      "id": 5698180101,
+      "author": "BurntSushi",
+      "created_at": "2026-09-16T13:23:18Z",
+      "updated_at": "2026-09-16T13:23:18Z",
+      "body": "@rfcbot resolve improve-example"
+    },
+    {
+      "id": 5744613870,
+      "author": "BurntSushi",
+      "created_at": "2026-09-19T19:13:07Z",
+      "updated_at": "2026-09-19T19:13:07Z",
+      "body": "@rfcbot resolved improve-example"
+    },
+    {
+      "id": 5745585237,
+      "author": "ChrisDenton",
+      "created_at": "2026-09-19T21:56:03Z",
+      "updated_at": "2026-09-19T22:04:25Z",
+      "body": "@rfcbot fcp resolve improve-example"
+    }
+  ]
+}

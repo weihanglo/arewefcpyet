@@ -1,0 +1,80 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 138961,
+  "title": "Make closure capturing have consistent and correct behaviour around patterns",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "meithecatte",
+  "created_at": "2025-03-26T02:59:42Z",
+  "closed_at": "2025-12-18T07:05:31Z",
+  "labels": [
+    "I-lang-radar",
+    "S-waiting-on-bors",
+    "T-clippy",
+    "T-lang",
+    "T-rust-analyzer",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "needs-crater",
+    "needs-fcp"
+  ],
+  "comments": [
+    {
+      "id": 2765276386,
+      "author": "traviscross",
+      "created_at": "2025-03-31T06:41:28Z",
+      "updated_at": "2025-03-31T06:41:28Z",
+      "body": "> This is consistent with the interpretation that `feature(never_patterns)` is going for: that matching against a `Result<!, (u32, u32)>` like this is syntax sugar for a match with an `Ok(!)` pattern, which would semantically read the discriminant, and a field of type `!` in one of the branches, only at which point does the uninhabited branch evaporate in a puff of smoke.\n\nOK, I buy that.  Looks good to me then.  I propose we take the breakage and the new behavior as described.\n\n@rfcbot fcp merge\n"
+    },
+    {
+      "id": 2765276443,
+      "author": "rfcbot",
+      "created_at": "2025-03-31T06:41:31Z",
+      "updated_at": "2025-11-24T09:11:05Z",
+      "body": "Team member @traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @joshtriplett\n* [ ] @nikomatsakis\n* [x] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nConcerns:\n\n* ~~todos~~ resolved by https://github.com/rust-lang/rust/pull/138961#issuecomment-3569665102\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2790128623,
+      "author": "tmandry",
+      "created_at": "2025-04-09T15:32:05Z",
+      "updated_at": "2025-04-09T15:32:05Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 2790394842,
+      "author": "rfcbot",
+      "created_at": "2025-04-09T16:59:07Z",
+      "updated_at": "2025-04-09T16:59:07Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/138961#issuecomment-2765276443). :bell:"
+    },
+    {
+      "id": 2816784514,
+      "author": "rfcbot",
+      "created_at": "2025-04-19T17:04:10Z",
+      "updated_at": "2025-04-19T17:04:10Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/138961#issuecomment-2765276443), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    },
+    {
+      "id": 3411655620,
+      "author": "traviscross",
+      "created_at": "2025-10-16T16:17:22Z",
+      "updated_at": "2025-10-16T16:17:22Z",
+      "body": "I'm going to go ahead and file a concern here, not because I'm particularly concerned, but just as a reminder of the state that we're in here so we don't lose it as GH starts collapsing comments.  We should 1) answer the question in https://github.com/rust-lang/rust/pull/138961#issuecomment-3404157238 and 2) run this back through crater.\n\n@rfcbot concern todos\n"
+    },
+    {
+      "id": 3569665102,
+      "author": "traviscross",
+      "created_at": "2025-11-24T09:11:00Z",
+      "updated_at": "2025-11-24T09:11:00Z",
+      "body": "Based on those crater results...\n\n@rfcbot resolve todos"
+    },
+    {
+      "id": 3569665585,
+      "author": "rust-rfcbot",
+      "created_at": "2025-11-24T09:11:08Z",
+      "updated_at": "2025-11-24T09:11:08Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/138961#issuecomment-2765276443). :bell:"
+    }
+  ]
+}

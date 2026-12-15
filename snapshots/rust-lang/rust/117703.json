@@ -1,0 +1,69 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 117703,
+  "title": "Support async recursive calls (as long as they have indirection)",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "compiler-errors",
+  "created_at": "2023-11-08T07:56:06Z",
+  "closed_at": "2024-01-09T09:19:31Z",
+  "labels": [
+    "A-async-await",
+    "A-query-system",
+    "AsyncAwait-Triaged",
+    "S-waiting-on-bors",
+    "T-lang",
+    "T-types",
+    "WG-async",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "perf-regression",
+    "perf-regression-triaged",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 1826393878,
+      "author": "compiler-errors",
+      "created_at": "2023-11-25T18:32:14Z",
+      "updated_at": "2023-11-25T18:33:09Z",
+      "body": "I'll kick off the fcp now. See PR description for detail.\n\nFor T-lang: Do you agree that these semantics (helpfully demonstrated by yosh in https://github.com/rust-lang/rust/pull/117703#issuecomment-1826352494) are desirable to commit to?\n\nFor T-types: Do we feel comfortable with relying on the design of `GeneratorWitness` (formerly `GeneratorWitnessMIR`) to allow us to represent coroutines that contain themselves (with the normal pointer-based indirection that is needed to avoid infinitely sized structs, for example)?\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 1826393881,
+      "author": "rfcbot",
+      "created_at": "2023-11-25T18:32:16Z",
+      "updated_at": "2023-12-13T16:39:30Z",
+      "body": "Team member @compiler-errors has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @BoxyUwU\n* [x] @aliemjay\n* [x] @compiler-errors\n* [x] @jackh726\n* [x] @joshtriplett\n* [x] @lcnr\n* [ ] @nikomatsakis\n* [x] @oli-obk\n* [ ] @pnkfelix\n* [x] @scottmcm\n* [x] @spastorino\n* [x] @tmandry\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1851157894,
+      "author": "tmandry",
+      "created_at": "2023-12-12T01:27:10Z",
+      "updated_at": "2023-12-12T01:27:10Z",
+      "body": "I'm really happy for this change!\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 1852604965,
+      "author": "aliemjay",
+      "created_at": "2023-12-12T18:39:35Z",
+      "updated_at": "2023-12-12T18:39:35Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 1854312775,
+      "author": "rfcbot",
+      "created_at": "2023-12-13T16:45:32Z",
+      "updated_at": "2023-12-13T16:45:32Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/117703#issuecomment-1826393881). :bell:"
+    },
+    {
+      "id": 1868329463,
+      "author": "rfcbot",
+      "created_at": "2023-12-23T16:47:33Z",
+      "updated_at": "2023-12-23T16:47:33Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/117703#issuecomment-1826393881), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

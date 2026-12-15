@@ -1,0 +1,60 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 85200,
+  "title": "Ignore derived Clone and Debug implementations during dead code analysis",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "FabianWolff",
+  "created_at": "2021-05-11T22:28:55Z",
+  "closed_at": "2021-09-11T06:30:47Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 847215540,
+      "author": "nikomatsakis",
+      "created_at": "2021-05-24T17:35:48Z",
+      "updated_at": "2021-05-24T17:35:48Z",
+      "body": "This is looking quite good to me. I'm going to go ahead and start an FCP merge.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 847215550,
+      "author": "rfcbot",
+      "created_at": "2021-05-24T17:35:49Z",
+      "updated_at": "2021-06-07T18:18:34Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @cramertj\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @pnkfelix\n* [x] @scottmcm\n\nConcerns:\n\n* ~~taylor-isnt-sure-what-they-are-checking-a-box-for~~ resolved by https://github.com/rust-lang/rust/pull/85200#issuecomment-856158374\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 852317691,
+      "author": "cramertj",
+      "created_at": "2021-06-01T17:35:15Z",
+      "updated_at": "2021-06-01T17:35:15Z",
+      "body": "@rfcbot concern taylor-isnt-sure-what-they-are-checking-a-box-for"
+    },
+    {
+      "id": 856158374,
+      "author": "cramertj",
+      "created_at": "2021-06-07T18:18:32Z",
+      "updated_at": "2021-06-07T18:18:32Z",
+      "body": "@nikomatsakis I think so-- the plan is to start linting on fields that are unused except in `Clone` or `Debug` derives, but not other derives. I'm curious if there's a general principle we plan to apply here, or if we're thinking of this as a one-off \"Clone and Debug are especially uninteresting\". For example, I could also imagine wanting a lint on a `StructOpt` field that was never used, as that could indicate that the commandline option was not respected or should be removed. That said, I think I'm fine signing off on this, so..\n\n@rfcbot resolve taylor-isnt-sure-what-they-are-checking-a-box-for"
+    },
+    {
+      "id": 856158415,
+      "author": "rfcbot",
+      "created_at": "2021-06-07T18:18:36Z",
+      "updated_at": "2021-06-07T18:18:36Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/85200#issuecomment-847215550). :bell:"
+    },
+    {
+      "id": 863466618,
+      "author": "rfcbot",
+      "created_at": "2021-06-17T18:27:57Z",
+      "updated_at": "2021-06-17T18:27:57Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/85200#issuecomment-847215550), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

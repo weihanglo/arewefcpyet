@@ -1,0 +1,53 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 3307,
+  "title": "De-RFC: Remove type ascription",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "Manishearth",
+  "created_at": "2022-08-28T21:51:27Z",
+  "closed_at": "2022-09-12T17:03:06Z",
+  "labels": [
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 1232043389,
+      "author": "joshtriplett",
+      "created_at": "2022-08-30T18:56:28Z",
+      "updated_at": "2022-08-30T18:56:28Z",
+      "body": "We discussed this in today's @rust-lang/lang meeting.\n\nSeveral of us want type ascription in *some* form, but not in *this* form, and there seemed to be general consensus that we should remove this syntax and require a new RFC.\n\n@rfcbot merge"
+    },
+    {
+      "id": 1232043400,
+      "author": "rfcbot",
+      "created_at": "2022-08-30T18:56:29Z",
+      "updated_at": "2022-09-06T18:48:54Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @cramertj\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @pnkfelix\n* [x] @scottmcm\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1232061862,
+      "author": "scottmcm",
+      "created_at": "2022-08-30T19:13:02Z",
+      "updated_at": "2022-08-30T19:14:03Z",
+      "body": "Given that Rust sacrificed \"colon introduces a type\" to keep struct initializers and struct definitions the same, I think that `:` is really the obvious syntax here in expressions for the same symmetry reasons.  (I really wish struct initializers had used `=` like `let` does, but churn means it's probably too late to ever do that.)\n\nThat said, I can't refute that this has been around for a long time and hasn't been making progress, so\n@rfcbot reviewed\n\n---\n\n> Probably the latter: we typically do not edit RFCs after the fact. But I wouldn't be opposed.\n\nI think putting a note at the top of the other RFC makes sense.  We did that in https://rust-lang.github.io/rfcs/2203-const-repeat-expr.html, as an example.\n\nWe generally don't edit the _body_, but adding a kind of \"historical note\" is reasonable.\n\n---\n\n> for example, `:` syntax does make a lot of sense in patterns, and perhaps pattern ascription can use that whilst expression ascription ends up with something new\n\nI'd love to see ascription on bindings in patterns.  Here's an old Zulip thread about it, if anyone gets inspired: https://rust-lang.zulipchat.com/#narrow/stream/213817-t-lang/topic/type.20ascription.20*in.20patterns*/near/213985025\n\nOf course, that does hit the \"colon used for a value\" mistake again, since a `Color { red: u8, .. }` pattern already exists today and doesn't at all do what it *looks* like it should do or what the person who wrote that clearly wanted to happen.\n"
+    },
+    {
+      "id": 1233207434,
+      "author": "rfcbot",
+      "created_at": "2022-08-31T17:15:22Z",
+      "updated_at": "2022-08-31T17:15:22Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3307#issuecomment-1232043400). :bell:"
+    },
+    {
+      "id": 1242770521,
+      "author": "rfcbot",
+      "created_at": "2022-09-10T17:16:33Z",
+      "updated_at": "2022-09-10T17:16:33Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3307#issuecomment-1232043400), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

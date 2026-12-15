@@ -1,0 +1,48 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 116016,
+  "title": "Soft-destabilize `RustcEncodable` & `RustcDecodable`, remove from prelude in next edition",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "jhpratt",
+  "created_at": "2023-09-21T01:39:12Z",
+  "closed_at": "2024-03-27T09:31:40Z",
+  "labels": [
+    "A-edition-2024",
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors"
+  ],
+  "comments": [
+    {
+      "id": 1937145109,
+      "author": "dtolnay",
+      "created_at": "2024-02-10T21:06:28Z",
+      "updated_at": "2024-02-10T21:06:28Z",
+      "body": "@rust-lang/libs-api:\n@rfcbot fcp merge\n\nIn 2015&ndash;2021 edition code, `derive(RustcEncodable)` and `derive(RustcDecodable)` will fail with a deny-by-default lint which can be suppressed with `#![allow(soft_unstable)]`. The deny-by-default does not break dependencies pulled from crates.io and built by Cargo, because Cargo uses `--cap-lints=allow` for those. A future incompat warning would be shown in that case instead, with `cargo report future-incompatibilities` to examine the situation.\n\nIn 2024 edition code, `derive(RustcEncodable)` and `derive(RustcDecodable)` fail as these derive macros are no longer in the 2024 edition prelude. You can import them e.g. with `use core::prelude::rust_2021::RustcEncodable;` to get the soft unstable lint behavior."
+    },
+    {
+      "id": 1937145162,
+      "author": "rfcbot",
+      "created_at": "2024-02-10T21:06:29Z",
+      "updated_at": "2024-04-10T11:50:22Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [x] @m-ou-se\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1969403511,
+      "author": "rfcbot",
+      "created_at": "2024-02-28T16:45:38Z",
+      "updated_at": "2024-02-28T16:45:38Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/116016#issuecomment-1937145162). :bell:"
+    },
+    {
+      "id": 1986914381,
+      "author": "rfcbot",
+      "created_at": "2024-03-09T16:46:43Z",
+      "updated_at": "2024-03-09T16:46:43Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/116016#issuecomment-1937145162), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

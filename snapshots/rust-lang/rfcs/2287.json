@@ -1,0 +1,65 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 2287,
+  "title": "Benchmarking / cargo bench",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "Manishearth",
+  "created_at": "2018-01-11T07:32:19Z",
+  "closed_at": "2018-03-05T22:02:35Z",
+  "labels": [
+    "T-cargo",
+    "T-dev-tools"
+  ],
+  "comments": [
+    {
+      "id": 362431922,
+      "author": "nrc",
+      "created_at": "2018-02-01T23:05:31Z",
+      "updated_at": "2018-02-01T23:05:31Z",
+      "body": "We discussed this at the dev-tools meeting today. The consensus was that we prefer #2318 as an alternative - to be clear, that we would not stabilise `bench` in any form and remove support from the compiler, providing a 'custom test framework' which does what `bench` does today. There are probably some improvements that could be made too (and discussed in this thread), but they should probably be iterated on rather than an RFC now. The only piece that may need some RFC work now-ish is on `black_box`. My inutition is that we'll need to nail down what #2318 looks like and what the `bench` framework looks like, before we can do that. But it might be worth opening an issue or discuss thread now to collect any thoughts.\n\n@rfcbot fcp close"
+    },
+    {
+      "id": 362431926,
+      "author": "rfcbot",
+      "created_at": "2018-02-01T23:05:31Z",
+      "updated_at": "2018-03-05T21:46:04Z",
+      "body": "Team member @nrc has proposed to close this. The next step is review by the rest of the tagged teams:\n\n* [x] @alexcrichton\n* [ ] @aturon\n* [x] @carols10cents\n* [x] @fitzgen\n* [x] @japaric\n* [ ] @jonathandturner\n* [ ] @joshtriplett\n* [x] @killercup\n* [x] @matklad\n* [x] @michaelwoerister\n* [x] @nrc\n* [x] @withoutboats\n* [x] @wycats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 362663792,
+      "author": "fitzgen",
+      "created_at": "2018-02-02T18:20:06Z",
+      "updated_at": "2018-02-02T18:20:06Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 362795095,
+      "author": "japaric",
+      "created_at": "2018-02-03T10:02:07Z",
+      "updated_at": "2018-02-03T10:02:07Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 362984338,
+      "author": "wycats",
+      "created_at": "2018-02-05T05:19:37Z",
+      "updated_at": "2018-02-05T05:19:37Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 364917697,
+      "author": "michaelwoerister",
+      "created_at": "2018-02-12T13:08:44Z",
+      "updated_at": "2018-02-12T13:08:44Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 370577523,
+      "author": "killercup",
+      "created_at": "2018-03-05T21:45:26Z",
+      "updated_at": "2018-03-05T21:45:26Z",
+      "body": "@rfcbot reviewed"
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 155750,
+  "title": "Document that `ManuallyDrop`'s `Box` interaction has been fixed",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "WaffleLapkin",
+  "created_at": "2026-04-24T18:23:06Z",
+  "closed_at": "2026-06-15T23:59:58Z",
+  "labels": [
+    "I-lang-radar",
+    "S-waiting-on-bors",
+    "T-lang",
+    "T-libs",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "missed-reference-pr",
+    "needs-reference-pr",
+    "relnotes",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 4345307898,
+      "author": "traviscross",
+      "created_at": "2026-04-29T15:48:14Z",
+      "updated_at": "2026-04-29T15:48:14Z",
+      "body": "Thanks @WaffleLapkin.  Sounds right to me.  This is a kind of partial stabilization of RFC 3336.\n\n@rfcbot fcp merge libs-api\n"
+    },
+    {
+      "id": 4345308250,
+      "author": "rust-rfcbot",
+      "created_at": "2026-04-29T15:48:17Z",
+      "updated_at": "2026-04-29T15:51:34Z",
+      "body": "Team member @traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Amanieu\n* [ ] @BurntSushi\n* [ ] @dtolnay\n* [ ] @joshtriplett\n* [ ] @the8472\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 4345309612,
+      "author": "traviscross",
+      "created_at": "2026-04-29T15:48:28Z",
+      "updated_at": "2026-04-29T15:51:42Z",
+      "body": "@rfcbot fcp cancel"
+    },
+    {
+      "id": 4345310645,
+      "author": "rust-rfcbot",
+      "created_at": "2026-04-29T15:48:37Z",
+      "updated_at": "2026-04-29T15:51:48Z",
+      "body": "@traviscross proposal cancelled."
+    },
+    {
+      "id": 4345312004,
+      "author": "traviscross",
+      "created_at": "2026-04-29T15:48:49Z",
+      "updated_at": "2026-04-29T15:48:49Z",
+      "body": "@rfcbot fcp merge lang,libs-api"
+    },
+    {
+      "id": 4345314617,
+      "author": "rust-rfcbot",
+      "created_at": "2026-04-29T15:49:12Z",
+      "updated_at": "2026-06-03T15:45:55Z",
+      "body": "Team member @traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @scottmcm\n* [ ] @the8472\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 4345433725,
+      "author": "tmandry",
+      "created_at": "2026-04-29T16:05:29Z",
+      "updated_at": "2026-04-29T16:05:29Z",
+      "body": "Hypothetically, someone might want `ManuallyDrop` without `MaybeDangling` for optimization purposes, but that is less important than making more uses of `ManuallyDrop` sound. We can expose a more fundamental feature in the future that one could use to implement `ManuallyDrop`; see e.g. the proposals in https://rust-lang.github.io/rust-project-goals/2026/manually-drop-attr.html.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 4442716160,
+      "author": "nikomatsakis",
+      "created_at": "2026-05-13T15:40:27Z",
+      "updated_at": "2026-05-13T15:40:27Z",
+      "body": "@rfcbot reviewed\n\n"
+    },
+    {
+      "id": 4614200456,
+      "author": "scottmcm",
+      "created_at": "2026-06-03T15:45:50Z",
+      "updated_at": "2026-06-03T15:45:50Z",
+      "body": "With Ralf happy with what we're promising here, I'm excited to have it 👍 \n\n@rfcbot reviewed "
+    },
+    {
+      "id": 4614201741,
+      "author": "rust-rfcbot",
+      "created_at": "2026-06-03T15:45:59Z",
+      "updated_at": "2026-06-03T15:45:59Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/155750#issuecomment-4345314617). :bell:"
+    },
+    {
+      "id": 4699032240,
+      "author": "rust-rfcbot",
+      "created_at": "2026-06-13T16:00:45Z",
+      "updated_at": "2026-06-13T16:00:45Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/155750#issuecomment-4345314617), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

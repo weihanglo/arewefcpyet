@@ -1,0 +1,68 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 116412,
+  "title": "Remove support for compiler plugins.",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "nnethercote",
+  "created_at": "2023-10-04T06:57:50Z",
+  "closed_at": "2023-11-04T00:29:01Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-compiler",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors"
+  ],
+  "comments": [
+    {
+      "id": 1747965583,
+      "author": "compiler-errors",
+      "created_at": "2023-10-05T03:05:06Z",
+      "updated_at": "2023-10-05T03:05:06Z",
+      "body": "I think the PR description justifies the removal, but also see [this zulip thread](https://rust-lang.zulipchat.com/#narrow/stream/131828-t-compiler/topic/Plugin.20support.20removal.3F) for justification.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 1747965596,
+      "author": "rfcbot",
+      "created_at": "2023-10-05T03:05:07Z",
+      "updated_at": "2023-11-06T21:57:05Z",
+      "body": "Team member @compiler-errors has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Aaron1011\n* [x] @cjgillot\n* [x] @compiler-errors\n* [x] @davidtwco\n* [x] @eddyb\n* [x] @estebank\n* [x] @jackh726\n* [x] @lcnr\n* [x] @matthewjasper\n* [x] @michaelwoerister\n* [x] @nagisa\n* [x] @oli-obk\n* [x] @petrochenkov\n* [x] @pnkfelix\n* [x] @wesleywiser\n\nConcerns:\n\n* ~~servo-buy-in~~ resolved by https://github.com/rust-lang/rust/pull/116412#issuecomment-1775327905\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1748316301,
+      "author": "petrochenkov",
+      "created_at": "2023-10-05T07:56:24Z",
+      "updated_at": "2023-10-05T07:56:45Z",
+      "body": "@rfcbot concern servo-buy-in\n\nThe main (and only?) reason why this feature wasn't removed several years ago is its servo use case.\nIt needs to be explicitly confirmed that either servo can migrate to something else, or can remove its lints, or is no longer important enough to care about."
+    },
+    {
+      "id": 1748317430,
+      "author": "petrochenkov",
+      "created_at": "2023-10-05T07:57:05Z",
+      "updated_at": "2023-10-05T07:57:05Z",
+      "body": "@rfcbot concern servo-buy-in"
+    },
+    {
+      "id": 1775327905,
+      "author": "petrochenkov",
+      "created_at": "2023-10-23T14:26:44Z",
+      "updated_at": "2023-10-23T14:26:44Z",
+      "body": "@rfcbot resolve servo-buy-in"
+    },
+    {
+      "id": 1775328134,
+      "author": "rfcbot",
+      "created_at": "2023-10-23T14:26:51Z",
+      "updated_at": "2023-10-23T14:26:51Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/116412#issuecomment-1747965596). :bell:"
+    },
+    {
+      "id": 1790844224,
+      "author": "rfcbot",
+      "created_at": "2023-11-02T14:28:57Z",
+      "updated_at": "2023-11-02T14:28:57Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/116412#issuecomment-1747965596), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

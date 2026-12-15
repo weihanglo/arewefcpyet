@@ -1,0 +1,163 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 104087,
+  "title": "Stabilise inline_const",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "nbdd0121",
+  "created_at": "2022-11-07T05:23:02Z",
+  "closed_at": "2024-04-24T19:25:53Z",
+  "labels": [
+    "F-inline_const",
+    "PG-exploit-mitigations",
+    "S-waiting-on-author",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "needs-fcp",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 1315944563,
+      "author": "scottmcm",
+      "created_at": "2022-11-15T22:23:52Z",
+      "updated_at": "2022-11-15T22:25:29Z",
+      "body": "Thanks for the report!  It looks like the current state is enough to allow [this to work](https://play.rust-lang.org/?version=nightly&mode=debug&edition=2021&gist=4c95f0a9ec92f4b1084f4f4021d87393):\n```rust\npub fn create_none_array<T, const N: usize>() -> [Option<T>; N] {\n    [const { None }; N]\n}\n```\nwhich is the use that [keeps coming up](https://users.rust-lang.org/t/is-it-possible-to-imply-copy-for-option-none/78892/3?u=scottmcm) on URLO.  And this *also* keeps coming up ([1](https://internals.rust-lang.org/t/do-const-fn-s-always-be-inlined/17732/5?u=scottmcm) [2](https://internals.rust-lang.org/t/simple-dependent-types-in-const-contexts/17593/3?u=scottmcm)) on IRLO as needed (or at least wanted) for various things.\n\nSo let's do it!\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 1315944594,
+      "author": "rfcbot",
+      "created_at": "2022-11-15T22:23:54Z",
+      "updated_at": "2022-11-15T22:25:20Z",
+      "body": "Team member @scottmcm has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Aaron1011\n* [ ] @cjgillot\n* [ ] @cramertj\n* [ ] @davidtwco\n* [ ] @eddyb\n* [ ] @estebank\n* [ ] @joshtriplett\n* [ ] @lcnr\n* [ ] @matthewjasper\n* [ ] @michaelwoerister\n* [ ] @nagisa\n* [ ] @nikomatsakis\n* [ ] @oli-obk\n* [ ] @petrochenkov\n* [ ] @pnkfelix\n* [x] @scottmcm\n* [ ] @wesleywiser\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1315945106,
+      "author": "scottmcm",
+      "created_at": "2022-11-15T22:24:12Z",
+      "updated_at": "2022-11-15T22:25:15Z",
+      "body": "@rfcbot fcp cancel\n"
+    },
+    {
+      "id": 1315945139,
+      "author": "rfcbot",
+      "created_at": "2022-11-15T22:24:14Z",
+      "updated_at": "2022-11-15T22:25:06Z",
+      "body": "@scottmcm proposal cancelled."
+    },
+    {
+      "id": 1315946122,
+      "author": "scottmcm",
+      "created_at": "2022-11-15T22:24:50Z",
+      "updated_at": "2022-11-15T22:27:34Z",
+      "body": "Thanks for the report!  It looks like the current state is enough to allow [this to work](https://play.rust-lang.org/?version=nightly&mode=debug&edition=2021&gist=4c95f0a9ec92f4b1084f4f4021d87393):\n```rust\npub fn create_none_array<T, const N: usize>() -> [Option<T>; N] {\n    [const { None }; N]\n}\n```\nwhich is the use that [keeps coming up](https://users.rust-lang.org/t/is-it-possible-to-imply-copy-for-option-none/78892/3?u=scottmcm) on URLO.  And this *also* keeps coming up ([1](https://internals.rust-lang.org/t/do-const-fn-s-always-be-inlined/17732/5?u=scottmcm) [2](https://internals.rust-lang.org/t/simple-dependent-types-in-const-contexts/17593/3?u=scottmcm)) on IRLO as needed (or at least wanted) for various things.\n\nSo let's do it!\n\n@rfcbot fcp merge\n\ncc Tracking Issue https://github.com/rust-lang/rust/issues/76001, which also covers patterns so isn't closed by this PR."
+    },
+    {
+      "id": 1315946147,
+      "author": "rfcbot",
+      "created_at": "2022-11-15T22:24:51Z",
+      "updated_at": "2023-02-28T23:04:01Z",
+      "body": "Team member @scottmcm has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @cramertj\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [ ] @pnkfelix\n* [x] @scottmcm\n\nConcerns:\n\n* propagate-unsafe (https://github.com/rust-lang/rust/pull/104087#issuecomment-1324173328)\n* should-be-ExpressionWithBlock (https://github.com/rust-lang/rust/pull/104087#issuecomment-1324190817)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1324173328,
+      "author": "joshtriplett",
+      "created_at": "2022-11-22T19:56:57Z",
+      "updated_at": "2022-11-22T19:56:57Z",
+      "body": "@rfcbot concern propagate-unsafe\n\nCurrently, this doesn't work: `unsafe { const { function_requiring_unsafe() } }`. We discussed this in today's @rust-lang/lang meeting, and we'd like to see that propagated.\n\nNote that the same issue currently applies to `unsafe { [0; function_requiring_unsafe()] }`."
+    },
+    {
+      "id": 1324190817,
+      "author": "scottmcm",
+      "created_at": "2022-11-22T20:15:02Z",
+      "updated_at": "2022-11-22T20:15:02Z",
+      "body": "@rfcbot concern should-be-ExpressionWithBlock\n\nWe discussed this in the lang meeting today, and it came up that changing this later would technically be a breaking change, because of (admittedly silly) examples like\n```rust\nconst { 1 }\n-const { 2 };\n```\nThat would compile when parsed as `ExpressionWithoutBlock` but not as `ExpressionWithBlock`.\n\nThe lang members in the meeting agreed that this should be changed to work as `ExpressionWithBlock` (like `unsafe { }`), particularly for inside `match` arms but also for \"static assertion\" style code like\n```rust\nconst {\n    assert!(N < 10);\n    assert!(M > 10);\n}\n\n… rest of the function …\n```\n\n(Other @rust-lang/lang members or anyone in the community with strong opinions, please shout promptly if you feel otherwise!)\n"
+    },
+    {
+      "id": 1350231871,
+      "author": "scottmcm",
+      "created_at": "2022-12-14T01:49:14Z",
+      "updated_at": "2022-12-14T01:49:14Z",
+      "body": "Restarting the FCP from https://github.com/rust-lang/rust/pull/104087#issuecomment-1315946122\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 1350231887,
+      "author": "rfcbot",
+      "created_at": "2022-12-14T01:49:16Z",
+      "updated_at": "2024-04-04T01:04:33Z",
+      "body": "Team member @scottmcm has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @cramertj\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @pnkfelix\n* [x] @scottmcm\n\nConcerns:\n\n* ~~expectations-around-panics-in-inline-const~~ resolved by https://github.com/rust-lang/rust/pull/104087#issuecomment-1449080210\n* ~~optimization-dependent-errors~~ resolved by https://github.com/rust-lang/rust/pull/104087#issuecomment-2035895695\n* ~~post-monomorphization-errors~~ resolved by https://github.com/rust-lang/rust/pull/104087#issuecomment-1448730779\n* ~~should-unused-code-cause-errors~~ resolved by https://github.com/rust-lang/rust/pull/104087#issuecomment-2035895695\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1370138281,
+      "author": "rfcbot",
+      "created_at": "2023-01-03T19:20:08Z",
+      "updated_at": "2023-01-03T19:20:08Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/104087#issuecomment-1350231887). :bell:"
+    },
+    {
+      "id": 1370143157,
+      "author": "nikomatsakis",
+      "created_at": "2023-01-03T19:25:47Z",
+      "updated_at": "2023-01-09T04:18:26Z",
+      "body": "@rfcbot fcp reviewed\n\n[EDIT by scottmcm: I ticked your box, niko, since the bot didn't pick up this command]"
+    },
+    {
+      "id": 1379582240,
+      "author": "tmandry",
+      "created_at": "2023-01-11T22:49:21Z",
+      "updated_at": "2023-01-11T22:51:51Z",
+      "body": "@rfcbot concern expectations-around-panics-in-inline-const\n\nJust getting back from vacation so sorry to swoop in late. While the conversation has circled around this topic, there are a number of specific points I haven't seen raised yet, so I'm raising a concern to make sure we have a chance to consider them.\n\n### Are there times when erroring at compile time due to inline consts is _not_ desirable?\n\nFor example, the use case `const` making compiled code more efficient (e.g. https://github.com/rust-lang/rust/pull/104087#issuecomment-1376610816) might want to apply `const { ... }` in a way that is utterly transparent. In other words, as a way of sort of \"forcing const promotion.\" They might _prefer_ that the panic should only occur if control flow reaches the const expression itself. Especially if they know a branch that panics under certain circumstances at compile time will never be taken at runtime.\n\nAnd if there _are_ users that want this kind of transparent behavior, are we missing a chance to expose it to them with this feature?\n\nThe current behavior could be surprising in that a user could expect const exprs to be fully transparent, but they lead to undesirable effects, like errors that depend on monomorphization and whether or not a function is transitively used (or [whether `-C link-dead-code` is passed on the command line](https://github.com/rust-lang/rust/issues/106617#issuecomment-1379006867), yikes). In fact, I personally find this a little surprising – maybe not that surprising on reflection, but coming at this feature naively I didn't find those consequences obvious or intuitive.\n\n(I too have run into the notion of \"no post-monomorphization errors in Rust\" and I've internalized it a bit, even though part of me knows it isn't always true. I agree that the ship has sailed on preventing them in Rust, but this question demonstrates that this feature can be making them _more prominent_ in a meaningful way. It's possible to trigger this behavior today, but it takes effort, since associated consts are both rare and annoying to write. I could envision a scenario where these invoker-dependent errors are both undesirable and created accidentally with this feature.)\n\n### Inline const behaving as an expression\n\nMy naive intuition on seeing this syntax that inline const is an expression, and that there's a fundamental difference between items and expressions here. Items are \"global\" and therefore it seems logical that they would be evaluated at compile time, whereas expressions are sensitive to control flow. I therefore found it a bit surprising that\n\n```rust\nfn main() {\n    if false {\n        const { unreachable!() }\n    }\n}\n```\n\nfails to compile.\n\nI don't find the mental model of _desugaring to an item_ to be particularly compelling here (especially since inline const expr support things that const items don't, but also because I just don't think it's a model someone will initially have).\n\nThat being said, after my initial surprise, I **have** found it relatively easy to internalize that \"const means always evaluate at compile time or fail to compile\".\n\n**I don't consider the fact that I personally was surprised by this a blocker.** I'm noting it because I want to point out that it's a possible expectation a user would come in with, and one that points to other possible behaviors.\n\n### Static assertions\n\nWe _do_ need to get this right because it is a one way door: As soon as we stabilize the current behavior, people will use it to prevent UB in their unsafe code, so we cannot remove it. (This is sort of true no matter what we decide: We can't make it from a lint into a hard error without a new edition either.) So while I think we do have to pick something, we should consider whether we are prioritizing one use case or set of user expectations over another here.\n\nIn particular, I'm not _entirely_ convinced by the notion that \"static assertions are a feature of inline const\". I agree static assertions are a desirable and necessary feature, and that we probably need to expose a way to name generics from them! At the same time, I'm not 100% sure that _inline const_ is the best way for Rust to surface that feature. We could easily surface a dedicated feature for static assertions if we wanted to.\n\nMy hesitation comes down to this: **When I think of inline const expressions, the first thing that comes to mind is _not_ \"an easier way to introduce errors at compile time\"**. (Should it be? Do other people see it that way?) So if we are indeed surprising some users by prioritizing this use case over other legitimate use cases, we should be really careful about that.\n\nWith that said, I want to stress that I'm open to being convinced here."
+    },
+    {
+      "id": 1409927203,
+      "author": "joshtriplett",
+      "created_at": "2023-01-31T08:04:00Z",
+      "updated_at": "2023-01-31T08:09:56Z",
+      "body": "@rfcbot concern post-monomorphization-errors\n\n@CAD97 It's not fear-mongering if you're right.\n\nThe specific issue I'm especially concerned about is having programs fail to compile if we change details of compiler optimizations. That's not a world I want to be in.\n\nThank you for the example in #107503.\n\n(I don't think I'm necessarily fundamentally opposed to post-monomorphization errors, but I'm definitely opposed to optimization-dependent errors, and the only way I would ever consider the latter acceptable in *any* context would be if we define a specific optimization as mandatory as part of the language, as we do with the null pointer optimization for example. Adding a new one of those would be a substantial step.)\n\nI very much like the idea of making this well-defined as eager."
+    },
+    {
+      "id": 1410921524,
+      "author": "tmandry",
+      "created_at": "2023-01-31T19:09:12Z",
+      "updated_at": "2023-01-31T19:09:12Z",
+      "body": "I'd like to peel away one concern that I think can be dealt with quickly, and I'm working to structure a larger conversation with the lang team about post-monomorphization errors.\n\n@rfcbot concern should-unused-code-cause-errors\n\n## Interaction with unused code and `-C link-dead-code` ([#106617](https://github.com/rust-lang/rust/issues/106617))\n\nMy starting point is that we should be eager to trigger compile-time errors for code that does *not* require monomorphization, even if it is not transitively used. The problem is that we don't do that today, even for associated consts. This [compiles](https://play.rust-lang.org/?version=nightly&mode=debug&edition=2021&gist=2e4fc31865285c452a5f894a67b12ee8) unless one or both of the lines in `main` are uncommented:\n\n```rust\nstruct Foo;\nimpl Foo {\n    const FOO: () = { panic!() };\n}\n\nfn run() {\n    const { assert!(false); }\n}\n\nfn main() {\n    // let _ = Foo::FOO;\n    // run();\n}\n```\n\n### To be decided\n\n* Should we stop allowing these errors silently?\n* Does the answer block stabilizing inline const?\n\nI think it's generally okay to ship without, but if we decide to turn these into errors, they would increase its priority because we would presumably see an increase in the use of compile-time panics. We may therefore want to tie stabilization to the implementation of this lint, at least to be turned on for inline consts when they ship.\n\n### Against the status quo\n\nIn the case of post-monomorphization errors, we at least have generics syntax to signal to us that something like this might happen. Conditioning errors on whether something is transitively *used* does not come with any such signal. Granted, there should be an `#[allow(dead_code)]` somewhere in the same crate, but it might not be *near* the offending code that broke. The fact that `-C link-dead-code` can trigger these errors points to another difference from errors in generics.\n\n### In favor of the status quo\n\nThe biggest argument in favor of the status quo is that it speeds up compilation to skip evaluating unused const expressions. That may be, but unless the practical difference is substantial and widespread I don't think it's worth the cost of reducing surprises down the road for users -- this hinges on an assumption that eager evaluation can reduce nasty surprises, which I think is probably the case.\n\nThe second argument in favor of the status quo is that eager evaluation somehow reinforces the idea that post-monomorphization errors do not exist in Rust. But these functions don't require monomorphization.\n\n### Recommendation\n\nI think we should move to eager evaluation and error reporting by starting with a lint, then making it a hard error for items defined in the next edition.\n\nIf the lang team agrees, whether to block inline const stabilization on having such a lint is a judgment call I'd leave to the other team members. If no one feels strongly in either direction I think we should *default* to not blocking."
+    },
+    {
+      "id": 1448730779,
+      "author": "joshtriplett",
+      "created_at": "2023-02-28T19:19:54Z",
+      "updated_at": "2023-02-28T19:20:31Z",
+      "body": "@rfcbot resolve post-monomorphization-errors\n\n(On the basis of last week's lang design meeting on post-monomorphization errors, and the fact that we *currently* allow such errors and this change doesn't make that *worse*.)"
+    },
+    {
+      "id": 1449080210,
+      "author": "tmandry",
+      "created_at": "2023-02-28T23:24:52Z",
+      "updated_at": "2023-02-28T23:24:52Z",
+      "body": "The lang team discussed this today in our triage meeting ([notes](https://hackmd.io/M1YyLkH7T7W1j6UA244iYA?view#%E2%80%9CStabilise-inline_const%E2%80%9D-rust104087)). From last week's design meeting we seemed to have consensus that these kinds of errors would always exist, and _generally_ speaking, making them harder to type wasn't doing much good.\n\n@rfcbot resolve expectations-around-panics-in-inline-const\n\nHowever, there were a couple of specific concerns that remain.\n\n### Optimization-dependent errors\n\nWe consider the existence of optimization-dependent errors in the rustc frontend to be a bug and would like to see this fixed, conditional on @rust-lang/compiler's agreement that this is feasible. Given that inline_const could increase the breakage from fixing this bug, we would like to hold off on stabilizing until we at least see the current impact on crater.\n\n@rfcbot concern optimization-dependent-errors\n\n### Errors in unused code\n\nWe didn't have full consensus on whether to monomorphize _all_ unused code to eagerly report errors. We think we might be comfortable with deferring this question to after stabilization of this feature, especially since it's pre-existing. However, we would like to see the impact of doing this eager evaluation (#107510) on crater and perf, if possible.\n\n(leaving existing concern over unused code)\n\n@nikomatsakis Notes that they would be open to discussion of future changes where we exclude dependencies from rules to monomorphize unneeded code (including optimization-dependent code), so we could have a compiler and build system that build only the code you need in the final artifact. But there might also be better ways to get these kinds of build speed improvements.\n\n\n"
+    },
+    {
+      "id": 2035895695,
+      "author": "tmandry",
+      "created_at": "2024-04-04T01:04:30Z",
+      "updated_at": "2024-04-04T01:06:35Z",
+      "body": "Given @scottmcm's reasoning in https://github.com/rust-lang/rust/pull/104087#issuecomment-2035070170, I think we can resolve my original concern around optimization-dependent errors _as it relates to inline const_. I see reason to treat the remaining \"status quo\" issues as bugs, but not bugs that specifically need to block stabilization.\n\n@rfcbot resolve optimization-dependent-errors\n\nThen there's the related question of whether truly-unused code should cause errors, from https://github.com/rust-lang/rust/pull/104087#issuecomment-1410921524. This is something we should discuss further, but again I don't see a reason why they need to block inline_const specifically (and neither did anyone in the lang team meeting today).\n\n@rfcbot resolve should-unused-code-cause-errors\n\n---\n\nSide note: Given the clear compile time tradeoff here, there were some ideas raised during the lang team meeting (I think by @joshtriplett) of having \"fast\" vs \"slow\" compilation modes. The slow mode would do more exhaustive checking of your code, similar to how we use `--cap-lints` on dependencies. This mode could be tied to building unit tests, for example, while the fast mode could go as far as trimming compilation down to only the parts of the crate you actually use.\n\nGiven the tension between (a) Rust's values of reliability and composition and (b) the fact that compile times are still a major and widely cited issue, I think this would be a great direction to go."
+    },
+    {
+      "id": 2035895784,
+      "author": "rfcbot",
+      "created_at": "2024-04-04T01:04:35Z",
+      "updated_at": "2024-04-04T01:04:35Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/104087#issuecomment-1350231887). :bell:"
+    },
+    {
+      "id": 2053843718,
+      "author": "rfcbot",
+      "created_at": "2024-04-14T01:44:06Z",
+      "updated_at": "2024-04-14T01:44:06Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/104087#issuecomment-1350231887), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

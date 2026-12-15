@@ -1,0 +1,96 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 4013,
+  "title": "RFC: Add `required-targets` for workspace package selection",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "Sakib25800",
+  "created_at": "2026-10-05T09:30:28Z",
+  "closed_at": "2026-11-01T14:10:28Z",
+  "labels": [
+    "S-waiting-on-review",
+    "T-cargo",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 6149199155,
+      "author": "epage",
+      "created_at": "2026-10-13T15:34:39Z",
+      "updated_at": "2026-10-13T15:34:39Z",
+      "body": "While there will be some iterating, in today's Cargo meeting, we felt this was well enough along to start an FCP\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 6149199994,
+      "author": "rust-rfcbot",
+      "created_at": "2026-10-13T15:34:41Z",
+      "updated_at": "2026-10-22T07:52:46Z",
+      "body": "@epage has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @0xPoe\n* [ ] @Eh2406\n* [x] @Muscraft\n* [ ] @arlosi\n* [x] @epage\n* [x] @joshtriplett\n* [x] @ranger-ross\n* [x] @weihanglo\n\nConcerns:\n\n* ~~dependency~~ resolved by https://github.com/rust-lang/rfcs/pull/4013#issuecomment-6179262937\n* ~~no-resolver-rationale~~ resolved by https://github.com/rust-lang/rfcs/pull/4013#issuecomment-6179262937\n* ~~publish~~ resolved by https://github.com/rust-lang/rfcs/pull/4013#issuecomment-6217066656\n* ~~strip-on-publish~~ resolved by https://github.com/rust-lang/rfcs/pull/4013#issuecomment-6179262937\n* ~~supported-cfgs~~ resolved by https://github.com/rust-lang/rfcs/pull/4013#issuecomment-6179262937\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 6149222772,
+      "author": "epage",
+      "created_at": "2026-10-13T15:35:51Z",
+      "updated_at": "2026-10-13T15:35:51Z",
+      "body": "@rfcbot fcp concern dependency\n\nSee https://github.com/rust-lang/rfcs/pull/4013#discussion_r4260578987"
+    },
+    {
+      "id": 6149261447,
+      "author": "epage",
+      "created_at": "2026-10-13T15:37:50Z",
+      "updated_at": "2026-10-13T15:37:50Z",
+      "body": "@rfcbot concern strip-on-publish\n\nSee https://github.com/rust-lang/rfcs/pull/4013#discussion_r4252289278"
+    },
+    {
+      "id": 6149288658,
+      "author": "epage",
+      "created_at": "2026-10-13T15:39:17Z",
+      "updated_at": "2026-10-13T15:39:17Z",
+      "body": "@rfcbot concern no-resolver-rationale\n\nSee https://github.com/rust-lang/rfcs/pull/4013#discussion_r4197985979"
+    },
+    {
+      "id": 6167570290,
+      "author": "epage",
+      "created_at": "2026-10-14T11:45:06Z",
+      "updated_at": "2026-10-14T11:45:06Z",
+      "body": "@rfcbot concern supported-cfgs\n\nSee https://github.com/rust-lang/rfcs/pull/4013#discussion_r4259373203"
+    },
+    {
+      "id": 6179214204,
+      "author": "epage",
+      "created_at": "2026-10-14T21:47:16Z",
+      "updated_at": "2026-10-14T21:47:16Z",
+      "body": "@rfcbot concern publish\n\nSee https://github.com/rust-lang/rfcs/pull/4013/changes#r4276615204"
+    },
+    {
+      "id": 6179262937,
+      "author": "epage",
+      "created_at": "2026-10-14T21:50:11Z",
+      "updated_at": "2026-10-14T21:50:11Z",
+      "body": "@rfcbot resolve  dependency\n@rfcbot resolve no-resolver-rationale\n@rfcbot resolve strip-on-publish\n@rfcbot resolve supported-cfgs"
+    },
+    {
+      "id": 6217066656,
+      "author": "epage",
+      "created_at": "2026-10-16T13:55:55Z",
+      "updated_at": "2026-10-16T13:55:55Z",
+      "body": "@rfcbot resolve publish"
+    },
+    {
+      "id": 6335814737,
+      "author": "rust-rfcbot",
+      "created_at": "2026-10-22T08:00:53Z",
+      "updated_at": "2026-10-22T08:00:53Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/4013#issuecomment-6149199994). :bell:"
+    },
+    {
+      "id": 6555273577,
+      "author": "rust-rfcbot",
+      "created_at": "2026-11-01T09:01:12Z",
+      "updated_at": "2026-11-01T09:01:12Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/pull/4013#issuecomment-6149199994), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

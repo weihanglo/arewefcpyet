@@ -1,0 +1,61 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 56303,
+  "title": "Stabilize `underscore_imports`",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "petrochenkov",
+  "created_at": "2018-11-28T00:00:30Z",
+  "closed_at": "2018-12-18T00:39:46Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 442279600,
+      "author": "Centril",
+      "created_at": "2018-11-28T01:09:09Z",
+      "updated_at": "2018-11-28T01:40:01Z",
+      "body": "Thanks for the thoroughly detailed report <3. \n\nI propose that we stabilize `#![feature(underscore_imports)]` with a version target of 1.32 (or later if necessary...) for all editions (2015 and 2018).\n\nAs for the open questions re. macros, I propose that we create unique identifiers during name resolution and after macro expansion such that (https://github.com/rust-lang/rust/pull/56303#issuecomment-442279664):\n\n```rust\n#[my_macro]\nuse path::to::Trait as _;\n\n// expands to\n\nuse path::to::Trait1 as _;\nuse path::to::Trait2 as _; // the same underscore token\n```\nis not an error (same for the declarative macro case in https://github.com/rust-lang/rust/pull/56303#issuecomment-442281975).\n\n@rfcbot merge"
+    },
+    {
+      "id": 442279605,
+      "author": "rfcbot",
+      "created_at": "2018-11-28T01:09:10Z",
+      "updated_at": "2018-12-19T13:27:02Z",
+      "body": "Team member @Centril has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @Centril\n* [x] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @nrc\n* [x] @pnkfelix\n* [x] @scottmcm\n* [ ] @withoutboats\n\nConcerns:\n\n* ~~waiting-on-56392-fix~~ resolved by https://github.com/rust-lang/rust/issues/56303#issuecomment-445081820\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 443372821,
+      "author": "scottmcm",
+      "created_at": "2018-11-30T23:40:10Z",
+      "updated_at": "2018-11-30T23:40:10Z",
+      "body": "@rfcbot concern waiting-on-56392-fix\n\nIt looks like there's currently one test in https://github.com/rust-lang/rust/tree/master/src/test/ui/rfc-2166-underscore-imports.  Is that sufficient?  Are there success stories of people trying this out and it working, so people wanting it stabilized to be able to check in?  (I didn't see any in https://github.com/rust-lang/rust/issues/48216, and only a failure story here.)"
+    },
+    {
+      "id": 445081820,
+      "author": "scottmcm",
+      "created_at": "2018-12-07T00:38:03Z",
+      "updated_at": "2018-12-07T00:38:03Z",
+      "body": "@rfcbot resolved waiting-on-56392-fix"
+    },
+    {
+      "id": 445082620,
+      "author": "rfcbot",
+      "created_at": "2018-12-07T00:42:38Z",
+      "updated_at": "2018-12-07T00:42:38Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/56303#issuecomment-442279605). :bell:"
+    },
+    {
+      "id": 447692665,
+      "author": "rfcbot",
+      "created_at": "2018-12-17T00:51:12Z",
+      "updated_at": "2018-12-17T00:51:12Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/56303#issuecomment-442279605), is now **complete**."
+    }
+  ]
+}

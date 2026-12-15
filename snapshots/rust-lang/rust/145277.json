@@ -1,0 +1,63 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 145277,
+  "title": "Do not materialise X in [X; 0] when X is unsizing a const",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "dingxiangfei2009",
+  "created_at": "2025-08-11T22:45:54Z",
+  "closed_at": "2025-09-25T17:18:25Z",
+  "labels": [
+    "I-lang-radar",
+    "S-waiting-on-bors",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "needs-fcp",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 3177196595,
+      "author": "traviscross",
+      "created_at": "2025-08-11T23:33:34Z",
+      "updated_at": "2025-08-11T23:33:34Z",
+      "body": "> A question to @traviscross ...\n> \n> Should we also need to run this through `t-lang` as well? It is hard to imagine that anything would rely on destructor called in this way, but I am not sure.\n\nWell, let's see.  It looks like this issue does affect the user-visible stable behavior of the language:\n\n```rust\nuse core::{mem, ptr, sync::atomic::{AtomicU64, Ordering}};\n\nstatic COUNT: AtomicU64 = AtomicU64::new(0);\n\nstruct S;\nimpl Drop for S {\n    fn drop(&mut self) {\n        COUNT.fetch_add(1, Ordering::Relaxed);\n    }\n}\ntrait Tr {}\nimpl Tr for S {}\n\nconst X: Box<dyn Tr> = unsafe {\n    mem::transmute::<_, Box<S>>(ptr::dangling_mut::<S>())\n};\n\nfn main() {\n    assert_eq!(0, COUNT.load(Ordering::Relaxed));\n    let _a: &'static [Box<dyn Tr>; 0] = &[X; 0];\n    assert_eq!(1, COUNT.load(Ordering::Relaxed));\n    //~^ Drop was run.\n    let _b = [X; 0];\n    assert_eq!(1, COUNT.load(Ordering::Relaxed));\n    //~^ Drop wasn't run.\n}\n```\n\nSo, yes, it's ours to fix via FCP.\n\nAnyone think we need a crater run?  For my part, I could go either way on that, and I do want us to fix this, so let's:\n\n@rfcbot fcp merge\n\n@rustbot labels +I-lang-nominated +needs-fcp\n\ncc @rust-lang/lang @rust-lang/lang-advisors"
+    },
+    {
+      "id": 3177196667,
+      "author": "rfcbot",
+      "created_at": "2025-08-11T23:33:36Z",
+      "updated_at": "2025-08-27T16:54:56Z",
+      "body": "Team member @traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3228796841,
+      "author": "nikomatsakis",
+      "created_at": "2025-08-27T15:59:18Z",
+      "updated_at": "2025-08-27T15:59:18Z",
+      "body": "@rfcbot reviewed\n\nMy understanding of what is happening here is that, before, we had some special-case code to avoid dropping `X` in the case of `[X; 0]` if `X` is a constant. But we are not *recognizing* this as a constant because of the unsizing that is occurring -- from what I can tell, this unsizing is a sorta silly case where the compiler inserts an \"unsize\" to convert from `dyn Unsize` to `dyn Unsize` (we do that to allow for upcasts; not needed here).\n\nI don't 100% understand why why `[X; 0]` would drop `X` *ever* -- I kind of expect that `X` would be unevaluated much like an `if false { X }` -- but... that's orthogonal."
+    },
+    {
+      "id": 3228797247,
+      "author": "rust-rfcbot",
+      "created_at": "2025-08-27T15:59:25Z",
+      "updated_at": "2025-08-27T15:59:25Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/145277#issuecomment-3177196667). :bell:"
+    },
+    {
+      "id": 3228798359,
+      "author": "tmandry",
+      "created_at": "2025-08-27T15:59:42Z",
+      "updated_at": "2025-08-27T15:59:42Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 3262499158,
+      "author": "rust-rfcbot",
+      "created_at": "2025-09-06T16:05:34Z",
+      "updated_at": "2025-09-06T16:05:34Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/145277#issuecomment-3177196667), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

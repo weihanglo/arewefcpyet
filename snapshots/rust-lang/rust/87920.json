@@ -1,0 +1,102 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 87920,
+  "title": "Tracking Issue for `Saturating` type",
+  "kind": "issue",
+  "state": "closed",
+  "author": "kellerkindt",
+  "created_at": "2021-08-10T17:21:17Z",
+  "closed_at": "2023-09-17T15:20:34Z",
+  "labels": [
+    "C-tracking-issue",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 912943834,
+      "author": "joshtriplett",
+      "created_at": "2021-09-04T09:44:22Z",
+      "updated_at": "2021-09-04T09:44:22Z",
+      "body": "FCP for stabilizing `saturating_div`:\n@rfcbot merge"
+    },
+    {
+      "id": 912943836,
+      "author": "rfcbot",
+      "created_at": "2021-09-04T09:44:22Z",
+      "updated_at": "2021-09-15T04:02:56Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [ ] @m-ou-se\n* [ ] @yaahc\n\nConcerns:\n\n* ~~saturating shifts~~ resolved by https://github.com/rust-lang/rust/issues/87920#issuecomment-913445494\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 913015985,
+      "author": "Amanieu",
+      "created_at": "2021-09-04T18:09:32Z",
+      "updated_at": "2021-09-04T18:09:32Z",
+      "body": "I would like to see the situation with saturating shift clarified first before we stabilize this. There is an [unsubmited RFC](https://github.com/avitex/rfcs/blob/master/text/0000-saturating-bit-shifts.md) about this (cc @avitex) which has been discussed a bit in Zulip ([1](https://rust-lang.zulipchat.com/#narrow/stream/219381-t-libs/topic/Pre-RFC.3A.20saturating_shl.2Fshr.20on.20integer.20types) [2](https://rust-lang.zulipchat.com/#narrow/stream/219381-t-libs/topic/Adding.20saturated.20shift.20operations.20to.20libcore.3F)) but without coming to a conclusion.\n\n@rfcbot concern saturating shifts"
+    },
+    {
+      "id": 913025201,
+      "author": "Amanieu",
+      "created_at": "2021-09-04T19:14:30Z",
+      "updated_at": "2021-09-04T19:14:30Z",
+      "body": "Oh right, I missed that message. TBF it's a bit confusing to have two very different features sharing the same tracking issue.\n\n@rfcbot resove saturating shift"
+    },
+    {
+      "id": 913445494,
+      "author": "Amanieu",
+      "created_at": "2021-09-06T08:16:58Z",
+      "updated_at": "2021-09-06T08:16:58Z",
+      "body": "@rfcbot resolve saturating shifts"
+    },
+    {
+      "id": 930435673,
+      "author": "yaahc",
+      "created_at": "2021-09-29T18:27:29Z",
+      "updated_at": "2021-09-29T18:27:29Z",
+      "body": "> Oh right, I missed that message. TBF it's a bit confusing to have two very different features sharing the same tracking issue.\n> \n> @rfcbot resove saturating shift\n\nShould we go ahead and split this tracking issue?"
+    },
+    {
+      "id": 930624788,
+      "author": "yaahc",
+      "created_at": "2021-09-29T23:41:57Z",
+      "updated_at": "2021-09-29T23:41:57Z",
+      "body": "@rfcbot cancel"
+    },
+    {
+      "id": 930624798,
+      "author": "rfcbot",
+      "created_at": "2021-09-29T23:41:58Z",
+      "updated_at": "2021-09-29T23:41:58Z",
+      "body": "@yaahc proposal cancelled."
+    },
+    {
+      "id": 1676438880,
+      "author": "Amanieu",
+      "created_at": "2023-08-13T19:07:48Z",
+      "updated_at": "2023-08-13T19:07:48Z",
+      "body": "The only contentious part of `Saturating` was the shifts, which are explicitly excluded. The most likely future plan for those is to expose them as methods with informative names.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 1676438885,
+      "author": "rfcbot",
+      "created_at": "2023-08-13T19:07:49Z",
+      "updated_at": "2023-08-29T15:24:16Z",
+      "body": "Team member @Amanieu has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [x] @m-ou-se\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1688191928,
+      "author": "rfcbot",
+      "created_at": "2023-08-22T13:29:23Z",
+      "updated_at": "2023-08-22T13:29:23Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/87920#issuecomment-1676438885). :bell:"
+    },
+    {
+      "id": 1702753023,
+      "author": "rfcbot",
+      "created_at": "2023-09-01T13:29:29Z",
+      "updated_at": "2023-09-01T13:29:29Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/87920#issuecomment-1676438885), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

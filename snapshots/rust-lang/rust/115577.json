@@ -1,0 +1,62 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 115577,
+  "title": "document when atomic loads are guaranteed read-only",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "RalfJung",
+  "created_at": "2023-09-05T17:54:03Z",
+  "closed_at": "2023-10-17T16:30:23Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "T-opsem",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors"
+  ],
+  "comments": [
+    {
+      "id": 1710786587,
+      "author": "dtolnay",
+      "created_at": "2023-09-07T21:22:36Z",
+      "updated_at": "2023-09-07T21:22:36Z",
+      "body": "> I'm going to put this in the API domain, since it's making guarantees.\n\n@rust-lang/libs-api:\n\nThis is module-level documentation for `core::sync::atomic`. https://doc.rust-lang.org/1.72.0/core/sync/atomic/index.html\n\nAs I understand it, the new guarantee introduced here would make the following sound: we want a value that can be atomically loaded but the backing data might either be the read-write memory where interior mutable values ordinarily go, or could be readonly memory on certain architectures that have this new guarantee.\n\n```rust\n#[repr(transparent)]\npub struct AtomicallyLoadableU64(AtomicU64);\n\nimpl AtomicallyLoadableU64 {\n    #[cfg(any(target_arch = \"x86_64\", target_arch = \"aarch64\", target_arch = \"riscv64\"))]\n    pub fn from_readonly(readonly: &u64) -> &Self {\n        unsafe { ... }\n    }\n\n    pub fn from_interior_mutable(interior_mutable: &AtomicU64) -> &Self {\n        unsafe { ... }\n    }\n\n    pub fn load(&self, ordering: Ordering) -> u64 {\n        self.0.load(ordering)\n    }\n}\n```\n\nPerhaps we'd be happy to delegate this to a T-opsem FCP? I'm not sure that I would have any relevant API insight on this. It seems fine to guarantee, if this is a stable property these architectures and our compiler backends can guarantee.\n\n@rfcbot poll libs-api -- opsem makes the call\n"
+    },
+    {
+      "id": 1710786618,
+      "author": "rfcbot",
+      "created_at": "2023-09-07T21:22:38Z",
+      "updated_at": "2023-09-22T14:33:24Z",
+      "body": "Team member @dtolnay has asked teams: T-libs-api, for consensus on: \n > -- opsem makes the call\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [x] @m-ou-se\n"
+    },
+    {
+      "id": 1731284113,
+      "author": "RalfJung",
+      "created_at": "2023-09-22T11:48:10Z",
+      "updated_at": "2023-09-22T11:48:10Z",
+      "body": "The [t-libs-api rfcbot poll](https://github.com/rust-lang/rust/pull/115577#issuecomment-1710786618) has now reached the usual threshold for team consensus (a strict majority of approvals with at most two votes still open). So I assume we can hand this over to t-opsem.\n\n@rfcbot merge"
+    },
+    {
+      "id": 1731284137,
+      "author": "rfcbot",
+      "created_at": "2023-09-22T11:48:11Z",
+      "updated_at": "2023-10-04T08:18:25Z",
+      "body": "Team member @RalfJung has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @CAD97\n* [ ] @JakobDegen\n* [x] @RalfJung\n* [x] @digama0\n* [x] @saethlin\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1745514192,
+      "author": "rfcbot",
+      "created_at": "2023-10-03T18:34:05Z",
+      "updated_at": "2023-10-03T18:34:05Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/115577#issuecomment-1731284137). :bell:"
+    },
+    {
+      "id": 1762010605,
+      "author": "rfcbot",
+      "created_at": "2023-10-13T18:34:14Z",
+      "updated_at": "2023-10-13T18:34:14Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/115577#issuecomment-1731284137), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

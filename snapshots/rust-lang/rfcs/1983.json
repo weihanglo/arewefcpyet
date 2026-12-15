@@ -1,0 +1,108 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 1983,
+  "title": "Amend RFC 1242 to require an RFC for deprecation of crates from the nursery",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "jethrogb",
+  "created_at": "2017-04-27T05:01:49Z",
+  "closed_at": "2017-08-23T00:36:31Z",
+  "labels": [
+    "A-nursery",
+    "T-libs-api",
+    "final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 298144805,
+      "author": "aturon",
+      "created_at": "2017-04-29T03:47:43Z",
+      "updated_at": "2017-04-29T03:47:43Z",
+      "body": "cc @rust-lang/libs: TL;DR, require an RFC to deprecate nursery crates. I agree with the rationale here; since the whole point of rust-lang crates is to put these libraries under full community governance, that should certainly apply to deprecation too.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 298145402,
+      "author": "rfcbot",
+      "created_at": "2017-04-29T04:03:30Z",
+      "updated_at": "2017-05-09T19:59:34Z",
+      "body": "Team member @aturon has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @BurntSushi\n* [x] @Kimundi\n* [x] @alexcrichton\n* [x] @aturon\n* [ ] @brson\n* [ ] @sfackler\n\nNo concerns currently listed.\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/dikaiosune/rust-dashboard/blob/master/RFCBOT.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 300295429,
+      "author": "aturon",
+      "created_at": "2017-05-09T20:43:33Z",
+      "updated_at": "2017-05-09T20:43:33Z",
+      "body": "@rfcbot fcp cancel\n\nWe discussed this RFC in libs team triage, and it has led us to want to re-think the rust-lang-* orgs altogether (in light of the [Blitz](https://blog.rust-lang.org/2017/05/05/libz-blitz.html)). @sfackler and I are going to work together to write up our thoughts as a counter-proposal."
+    },
+    {
+      "id": 300295434,
+      "author": "rfcbot",
+      "created_at": "2017-05-09T20:43:34Z",
+      "updated_at": "2017-05-09T20:43:34Z",
+      "body": "@aturon proposal cancelled."
+    },
+    {
+      "id": 316237860,
+      "author": "aturon",
+      "created_at": "2017-07-19T00:33:49Z",
+      "updated_at": "2017-07-19T00:33:49Z",
+      "body": "I'm going to propose to close this RFC, for two reasons:\n\n- Almost all of the crates listed are undergoing work toward 1.0 as part of the libz blitz or other efforts this year.\n\n- The libs team no longer plans to introduce new crates through the nursery process, instead focusing on supporting the decentralized ecosystem.\n\nIn any case, any move to deprecate any of the existing crates will certainly involve public discussion.\n\n@rfcbot fcp close"
+    },
+    {
+      "id": 316237861,
+      "author": "rfcbot",
+      "created_at": "2017-07-19T00:33:49Z",
+      "updated_at": "2017-08-01T20:13:52Z",
+      "body": "Team member @aturon has proposed to close this. The next step is review by the rest of the tagged teams:\n\n* [x] @BurntSushi\n* [x] @Kimundi\n* [x] @alexcrichton\n* [x] @aturon\n* [ ] @brson\n* [ ] @dtolnay\n* [x] @sfackler\n\nConcerns:\n\n* let's do it (https://github.com/rust-lang/rfcs/issues/1983#issuecomment-318872659)\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/dikaiosune/rust-dashboard/blob/master/RFCBOT.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 318872659,
+      "author": "dtolnay",
+      "created_at": "2017-07-30T02:11:53Z",
+      "updated_at": "2017-07-30T02:11:53Z",
+      "body": "Is there a counter-proposal (https://github.com/rust-lang/rfcs/pull/1983#issuecomment-300295429) yet?\n\nI would be inclined to accept the RFC. So far the main argument against sounds like \"we will never again deprecate anything from the nursery\" which I don't find compelling.\n\n> So the only real change here is adding a ~month to the time it takes from our decision to do this to actually making the move?\n\nI don't expect a practical difference between how people treat a deprecation announcement without this RFC, vs a deprecation RFC per this RFC. People who care will take either as an indication to look for an alternative library—or raise concerns that a suitable alternative does not exist, which the RFC provides a place to do.\n\n@rfcbot concern let's do it"
+    },
+    {
+      "id": 321146126,
+      "author": "aturon",
+      "created_at": "2017-08-09T03:58:12Z",
+      "updated_at": "2017-08-09T03:58:12Z",
+      "body": "@rfcbot fcp cancel"
+    },
+    {
+      "id": 321146129,
+      "author": "rfcbot",
+      "created_at": "2017-08-09T03:58:12Z",
+      "updated_at": "2017-08-09T03:58:12Z",
+      "body": "@aturon proposal cancelled."
+    },
+    {
+      "id": 321146535,
+      "author": "aturon",
+      "created_at": "2017-08-09T04:01:55Z",
+      "updated_at": "2017-08-09T04:01:55Z",
+      "body": "Alright, after talking last week in the libs team, we're just gonna go forward with this.\n\nSeveral of the nursery crates are being tackled as part of the Blitz, and are expected to head toward rust-lang proper. The others, we'll probably propose deprecation for in a single RFC.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 321146537,
+      "author": "rfcbot",
+      "created_at": "2017-08-09T04:01:55Z",
+      "updated_at": "2017-08-09T04:02:21Z",
+      "body": "Team member @aturon has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @BurntSushi\n* [x] @Kimundi\n* [x] @alexcrichton\n* [x] @aturon\n* [x] @brson\n* [x] @dtolnay\n* [x] @sfackler\n\nNo concerns currently listed.\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/dikaiosune/rust-dashboard/blob/master/RFCBOT.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 321146715,
+      "author": "rfcbot",
+      "created_at": "2017-08-09T04:03:22Z",
+      "updated_at": "2017-08-09T04:03:22Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/1983#issuecomment-321146537). :bell:"
+    },
+    {
+      "id": 323498728,
+      "author": "rfcbot",
+      "created_at": "2017-08-19T04:08:55Z",
+      "updated_at": "2017-08-19T04:08:55Z",
+      "body": "The final comment period is now complete."
+    }
+  ]
+}

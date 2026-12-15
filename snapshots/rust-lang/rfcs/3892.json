@@ -1,0 +1,69 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 3892,
+  "title": "Complex numbers",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "scimind2460",
+  "created_at": "2025-12-02T10:51:56Z",
+  "closed_at": "2026-03-18T00:03:51Z",
+  "labels": [
+    "I-lang-radar",
+    "T-lang",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 3745292628,
+      "author": "joshtriplett",
+      "created_at": "2026-01-13T16:34:03Z",
+      "updated_at": "2026-01-13T16:34:03Z",
+      "body": "The current state of the RFC looks good, thank you!\n\nThis continues to be a lang/libs-api RFC, lang because of the FFI interoperability with C `_Complex`, and libs-api for everything else about the type.\n\n@rfcbot merge libs-api,lang"
+    },
+    {
+      "id": 3745292867,
+      "author": "rust-rfcbot",
+      "created_at": "2026-01-13T16:34:05Z",
+      "updated_at": "2026-03-06T18:27:23Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @scottmcm\n* [ ] @the8472\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3826680178,
+      "author": "scottmcm",
+      "created_at": "2026-01-31T00:22:28Z",
+      "updated_at": "2026-01-31T00:22:28Z",
+      "body": "Having something to match C99 `_Complex` seems entirely lang-reasonable to me.  I'm happy to see this *not* proposing a new `repr`; if things outside `core` want something with that layout/ABI they can `repr(transparent)` the canonical one.\n\n@rfcbot reviewed\n\n(I didn't pay much attention to the API.  I trust libs-api will handle that appropriately.)"
+    },
+    {
+      "id": 4011609683,
+      "author": "nikomatsakis",
+      "created_at": "2026-03-06T12:58:15Z",
+      "updated_at": "2026-03-06T12:58:15Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 4011868972,
+      "author": "rust-rfcbot",
+      "created_at": "2026-03-06T13:51:06Z",
+      "updated_at": "2026-03-06T13:51:06Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3892#issuecomment-3745292867). :bell:"
+    },
+    {
+      "id": 4013311870,
+      "author": "traviscross",
+      "created_at": "2026-03-06T18:26:57Z",
+      "updated_at": "2026-03-06T18:26:57Z",
+      "body": "@rfcbot reviewed\n\nThanks @scimind2460 for putting in the work on this.\n"
+    },
+    {
+      "id": 4067817009,
+      "author": "rust-rfcbot",
+      "created_at": "2026-03-16T13:51:35Z",
+      "updated_at": "2026-03-16T13:51:35Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3892#issuecomment-3745292867), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

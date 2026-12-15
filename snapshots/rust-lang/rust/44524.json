@@ -1,0 +1,107 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 44524,
+  "title": "Tracking issue for RFC 2115: In-band lifetime bindings",
+  "kind": "issue",
+  "state": "closed",
+  "author": "aturon",
+  "created_at": "2017-09-12T18:51:46Z",
+  "closed_at": "2022-02-25T16:09:55Z",
+  "labels": [
+    "A-lifetimes",
+    "B-RFC-approved",
+    "C-tracking-issue",
+    "E-medium",
+    "S-tracking-design-concerns",
+    "T-compiler",
+    "T-lang",
+    "disposition-close",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 405763630,
+      "author": "aturon",
+      "created_at": "2018-07-17T23:50:25Z",
+      "updated_at": "2018-07-17T23:50:25Z",
+      "body": "In the interest of generating more feedback and discussion, I'm going to propose moving to FCP for stabilization of:\n\n- The in-band lifetimes feature ([Edition guide docs](https://rust-lang-nursery.github.io/edition-guide/2018/transitioning/ownership-and-lifetimes/in-band-lifetimes.html))\n- Lifetime elision in `impl`s ([Edition guide docs](https://rust-lang-nursery.github.io/edition-guide/2018/transitioning/ownership-and-lifetimes/lifetime-elision-in-impl.html))\n\nWe've gotten some amount of feedback (on this thread and elsewhere) about people trying these features out on medium to large codebases to good effect, but would really like to get more. :bell: **If you haven't tried out this feature and left feedback, now is the time to do so** :bell: (it will take some time for the team members to review the motion to FCP, and then there will be some time for the comment period to complete). You can use the Edition guide links above to help you get started. I will also be advertising this widely, elsewhere, as part of a push toward Preview 2.\n\nAs far as I know, the implementation of both features proposed here for stabilization is solid. The style/convention lints, on the other hand, remain up in the air, pending clear style choices emerging from practical use. This is the case for several other so-called \"idiom\" lints for Rust 2018, which we intend to continue tweaking after the Edition ships.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 405763632,
+      "author": "rfcbot",
+      "created_at": "2018-07-17T23:50:25Z",
+      "updated_at": "2018-07-27T17:14:36Z",
+      "body": "Team member @aturon has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [ ] @Zoxc\n* [x] @aturon\n* [ ] @cramertj\n* [x] @eddyb\n* [x] @estebank\n* [ ] @joshtriplett\n* [ ] @michaelwoerister\n* [x] @nagisa\n* [ ] @nikomatsakis\n* [x] @nrc\n* [ ] @oli-obk\n* [ ] @petrochenkov\n* [ ] @pnkfelix\n* [ ] @scottmcm\n* [ ] @varkor\n* [ ] @withoutboats\n\nConcerns:\n\n* in-band ambiguity (https://github.com/rust-lang/rust/issues/44524#issuecomment-408482637)\n* lint (https://github.com/rust-lang/rust/issues/44524#issuecomment-406377343)\n* no lint suggesting underscore lifetimes (when in-band is off) (https://github.com/rust-lang/rust/issues/44524#issuecomment-408466368)\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 406377343,
+      "author": "joshtriplett",
+      "created_at": "2018-07-19T18:47:57Z",
+      "updated_at": "2018-07-19T18:47:57Z",
+      "body": "@rfcbot concern lint\n\nThis should not be stabilized until we have the lint that ensures a simple typo doesn't become an undeclared single-use lifetime."
+    },
+    {
+      "id": 408466368,
+      "author": "scottmcm",
+      "created_at": "2018-07-27T16:11:57Z",
+      "updated_at": "2018-07-27T16:17:14Z",
+      "body": "Thanks, @Mark-Simulacrum!  Definitely nice to see more examples with pervasive lifetimes.\n\n@rfcbot concern no lint suggesting underscore lifetimes (when in-band is off)\n\nThis is very similar to https://github.com/rust-lang/rust/issues/44524#issuecomment-406377343, but I think my feeling is slightly different.  Most of the migrations I see have a bunch of changes that are actually about `'_`, making me think that we need more experience with only having that before taking the next step.\n\nAs [an example](https://github.com/rust-lang/rust/pull/52736/files#diff-410902b6bc4793a607596e6f87110ef3L187), \n\n```diff\n- impl<'cx, 'cg, 'gcx, 'tcx> ConstraintGeneration<'cx, 'cg, 'gcx, 'tcx> {\n+ impl ConstraintGeneration<'cx, 'cg, 'gcx, 'tcx> {\n```\n\nBut it certainly looks like the first, and more valuable, step there would be to\n\n```diff\n- impl<'cx, 'cg, 'gcx, 'tcx> ConstraintGeneration<'cx, 'cg, 'gcx, 'tcx> {\n+ impl<'tcx> ConstraintGeneration<'_, '_, '_, 'tcx> {\n```\n\nAs I see no uses of any of those lifetimes in the one inherent method.\n\nSimilarly, questions like https://github.com/rust-lang/rust/pull/52736/files#r205508957"
+    },
+    {
+      "id": 408482637,
+      "author": "varkor",
+      "created_at": "2018-07-27T17:14:32Z",
+      "updated_at": "2018-07-27T17:14:32Z",
+      "body": "@rfcbot concern in-band ambiguity\n\nFrom the discussion so far, it doesn't seem like anyone's made a strong case (practical evidence, or reasoned argument) addressing the numerous concerns both here and in the original RFC for the inability to identity in-band lifetimes versus parent lifetimes, and the learnability issues that poses.\n\nThe current attitude seems to be: \"let's add some lints to try to avoid common mistakes\", but I think an important question to ask might be: \"If we need to add these lints in order to avoid common foot-guns, then is this really the right solution?\"\n\nThe feeling I've got from reading people's experiences with in-band lifetimes is that they don't offer significant benefit compared to other lifetime convenience features, while opening up potential for confusing mistakes, especially for beginners.\n\nThis also seems quite early to be pushing for stabilisation. The 2018 preview was announced [a month ago](https://internals.rust-lang.org/t/rust-2018-an-early-preview/7776) and while the features have been available for longer, there wasn't a big push to get feedback until then. Since the RFC was implemented to see [what the user experience was](https://github.com/rust-lang/rfcs/pull/2115#issuecomment-328221243), it seems overly-eager to be saying that we have enough information now (at least, I've only seen a handful of more detailed feedback about the feature so far).\n\n---\n\nThe _lifetime elision in impls_ feature seems less dangerous, as the declaration of a lifetime is less ambiguous there, though it potentially has the same problem as in-band lifetimes if modules can ever be parameterised by lifetimes."
+    },
+    {
+      "id": 422197268,
+      "author": "aturon",
+      "created_at": "2018-09-17T22:51:30Z",
+      "updated_at": "2018-09-17T22:51:30Z",
+      "body": "@rfcbot fcp cancel"
+    },
+    {
+      "id": 422197275,
+      "author": "rfcbot",
+      "created_at": "2018-09-17T22:51:30Z",
+      "updated_at": "2018-09-17T22:51:30Z",
+      "body": "@aturon proposal cancelled."
+    },
+    {
+      "id": 988260463,
+      "author": "scottmcm",
+      "created_at": "2021-12-07T21:01:11Z",
+      "updated_at": "2021-12-07T21:03:09Z",
+      "body": "Lots of great stuff came out of this RFC.  While they were split out from this tracking issue, this lead to pervasive `'_`, expanding elision to `impl`s, and more.  Those parts were so successful, however, that they seem to have weakened the case for the rest of it.\n\nAs was discussed in the lang meeting today, I agree with @petrochenkov (https://github.com/rust-lang/rust/issues/44524#issuecomment-986396571) that we should retire the remaining \"separate declarations are not required for lifetime parameters\" part of this RFC.  This has not really had momentum since the 2018 edition shipped, and many of the [worries](https://github.com/rust-lang/rust/issues/44524#issuecomment-408456816) raised in the original p-FCP (https://github.com/rust-lang/rust/issues/44524#issuecomment-405763630) do not appear to have been addressed.\n\n@rfcbot fcp close\n\nNote that there are many split-out parts of this that I do *not* propose to close with this.  For example, I'd still like to see movement on things like\n- https://github.com/rust-lang/rust/issues/44752\n- https://github.com/rust-lang/rust/issues/45667\n- https://github.com/rust-lang/rust/issues/91639\n\nThis is heavily used in the compiler, so as case studies to see how it was used, here's two PRs I made removing its use:\n- A relatively simple one (summary in https://github.com/rust-lang/rust/issues/44524#issuecomment-986431222), https://github.com/rust-lang/rust/pull/91580\n- One for a crate with pervasive `'tcx` usage, https://github.com/rust-lang/rust/pull/91638\n\nThis is also not a \"we never want anything like this\" decision.  There is absolutely space and interest for better lifetime ergonomics.  It just doesn't seem like it's exactly this right now."
+    },
+    {
+      "id": 988260475,
+      "author": "rfcbot",
+      "created_at": "2021-12-07T21:01:12Z",
+      "updated_at": "2021-12-17T23:15:54Z",
+      "body": "Team member @scottmcm has proposed to close this. The next step is review by the rest of the tagged team members:\n\n* [x] @Aaron1011\n* [x] @cramertj\n* [x] @davidtwco\n* [x] @eddyb\n* [x] @estebank\n* [x] @joshtriplett\n* [x] @lcnr\n* [x] @matthewjasper\n* [x] @michaelwoerister\n* [ ] @nagisa\n* [x] @nikomatsakis\n* [x] @oli-obk\n* [x] @petrochenkov\n* [x] @pnkfelix\n* [x] @scottmcm\n* [x] @wesleywiser\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 993850907,
+      "author": "nikomatsakis",
+      "created_at": "2021-12-14T18:16:25Z",
+      "updated_at": "2021-12-14T18:16:25Z",
+      "body": "@rfcbot fcp reviewed\n\nI agree with what @scottmcm wrote. I am definitely still interested in us spending time to address some of the ergonomic pain around using lifetimes, but I'd want to step back and do an initiative, and in particular to spend some time identifying precisely which problems are most pressing now. "
+    },
+    {
+      "id": 994074901,
+      "author": "rfcbot",
+      "created_at": "2021-12-14T21:54:53Z",
+      "updated_at": "2021-12-14T21:54:53Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/44524#issuecomment-988260475). :bell:"
+    },
+    {
+      "id": 1000938242,
+      "author": "rfcbot",
+      "created_at": "2021-12-24T22:01:21Z",
+      "updated_at": "2021-12-24T22:01:21Z",
+      "body": "The final comment period, with a disposition to **close**, as per the [review above](https://github.com/rust-lang/rust/issues/44524#issuecomment-988260475), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

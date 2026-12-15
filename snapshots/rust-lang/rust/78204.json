@@ -1,0 +1,54 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 78204,
+  "title": "impl<A, B> IntoIterator for (A, B) as Zip",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "cuviper",
+  "created_at": "2020-10-21T20:36:07Z",
+  "closed_at": "2021-03-22T17:57:09Z",
+  "labels": [
+    "S-waiting-on-author",
+    "T-libs-api",
+    "disposition-close",
+    "finished-final-comment-period",
+    "needs-fcp"
+  ],
+  "comments": [
+    {
+      "id": 715610194,
+      "author": "estebank",
+      "created_at": "2020-10-23T22:03:44Z",
+      "updated_at": "2020-10-23T22:03:44Z",
+      "body": "I _really_ like this change, but am slightly concerned about the insta-stabilization. r=me on the code, but defer to @rust-lang/libs\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 792532554,
+      "author": "m-ou-se",
+      "created_at": "2021-03-08T07:19:50Z",
+      "updated_at": "2021-03-08T07:19:50Z",
+      "body": "> if you can resolve the conflicts, we can push this for a review after that. Thanks\n\nWe already discussed this in november and concluded that we probably don't want to merge this trait implementation: https://github.com/rust-lang/rust/pull/78204#issuecomment-731079088\n\n@rfcbot close"
+    },
+    {
+      "id": 792532562,
+      "author": "rfcbot",
+      "created_at": "2021-03-08T07:19:51Z",
+      "updated_at": "2021-03-12T13:45:18Z",
+      "body": "Team member @m-ou-se has proposed to close this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [ ] @KodrAus\n* [x] @dtolnay\n* [x] @joshtriplett\n* [x] @m-ou-se\n* [ ] @sfackler\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 797500592,
+      "author": "rfcbot",
+      "created_at": "2021-03-12T13:47:39Z",
+      "updated_at": "2021-03-12T13:47:39Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/78204#issuecomment-792532562). :bell:"
+    },
+    {
+      "id": 804084293,
+      "author": "rfcbot",
+      "created_at": "2021-03-22T13:59:06Z",
+      "updated_at": "2021-03-22T13:59:06Z",
+      "body": "The final comment period, with a disposition to **close**, as per the [review above](https://github.com/rust-lang/rust/pull/78204#issuecomment-792532562), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

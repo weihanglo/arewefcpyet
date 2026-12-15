@@ -1,0 +1,52 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 58619,
+  "title": "Cosmetic changes to compiler comments and docs",
+  "kind": "issue",
+  "state": "closed",
+  "author": "oli-obk",
+  "created_at": "2019-02-21T15:57:11Z",
+  "closed_at": "2019-03-08T09:46:02Z",
+  "labels": [
+    "C-cleanup",
+    "T-compiler",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 466054019,
+      "author": "oli-obk",
+      "created_at": "2019-02-21T15:57:36Z",
+      "updated_at": "2019-02-21T15:57:36Z",
+      "body": "@rfcbot merge\n\nDo we want to close existing and future cosmetic PRs without reviewing them and actively discourage them from being created in the first place?"
+    },
+    {
+      "id": 466054027,
+      "author": "rfcbot",
+      "created_at": "2019-02-21T15:57:37Z",
+      "updated_at": "2019-03-07T21:29:23Z",
+      "body": "Team member @oli-obk has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Zoxc\n* [x] @cramertj\n* [x] @eddyb\n* [x] @estebank\n* [x] @michaelwoerister\n* [x] @nagisa\n* [x] @nikomatsakis\n* [x] @oli-obk\n* [x] @petrochenkov\n* [x] @pnkfelix\n* [x] @varkor\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 467186548,
+      "author": "nikomatsakis",
+      "created_at": "2019-02-25T21:16:45Z",
+      "updated_at": "2019-02-25T21:16:45Z",
+      "body": "@rfcbot fcp reviewed\n\nMy feeling on the matter:\n\nFirst, I feel bad that @alexreg feels bad. =) I think this is a tricky matter. @alexreg, I think I would say that -- for my part, and I'm sure I speak for many others -- I appreciate the work you've been putting into the improving the codebase, and I know your intentions are good. That's not really in question.\n\nThat said, I also think that @oli-obk and @petrochenkov etc have a point that, in practice, reviewing \"style change\" PRs seems to generate more trouble than it's worth. Even looking past the bad feelings, large PRs with lots of small diffs spread across the codebase are rather difficult to land, and generate a lot of merge conflicts. Given what a pain the bors queue can be, that alone might be mildly disqualifying.\n\nI do agree with @alexreg that some recommendations are very close to \"objective\". The example of enclosing local variable names in backticks is an interesting one, as it is both something that I try to do (and indeed find mildly helpful) and something that would be very difficult or impossible to automate via a tidy-like tool. I think it's a good example for showing why the idea of writing an automated tool isn't so great.\n\n**Putting it all together, I think I still lean towards the team consensus that it would generally be better to avoid \"sweeping changes\" that touch a lot of files just to apply some style guideline.** I think updating comments \"in place\" when you're doing other things that touch the surrounding code seems good. \n\nI think in the future I might be open to revisiting this question, but I think that, when it comes to consistency in the codebase, I would prefer to work towards (a) rustfmt and (b) getting good rustdoc coverage.\n\n---\n\nAs a side note, I could see trying to include some kind of \"style suggestions\" section in the rustc-guide with a few lightweight suggestions (though I'd probably phrase them as \"suggestions\" and not \"rules\"). Looking at the [style guide](https://internals.rust-lang.org/t/style-guide-for-comments/8995) that @alexreg posted to internals, I spotted these two which I think are particularly useful (especially the first one):\n\n- Prefer `///` doc-comments when applicable, since they can appear in rustdoc\n- Prefer to use `x` for local variables and other references to \"code\" things\n\nIn contrast, though, I'd probably not be inclined to make rules about `eg` vs `e.g.`, or whether to require full sentences, and so forth. (I was intrigued, I admit, by the number of linters and other suggestions in there.)\n"
+    },
+    {
+      "id": 467186564,
+      "author": "rfcbot",
+      "created_at": "2019-02-25T21:16:48Z",
+      "updated_at": "2019-02-25T21:16:48Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/58619#issuecomment-466054027). :bell:"
+    },
+    {
+      "id": 470699522,
+      "author": "rfcbot",
+      "created_at": "2019-03-07T21:22:23Z",
+      "updated_at": "2019-03-07T21:22:23Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/58619#issuecomment-466054027), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

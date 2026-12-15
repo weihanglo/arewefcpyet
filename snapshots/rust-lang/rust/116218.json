@@ -1,0 +1,65 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 116218,
+  "title": "Stabilize `const_maybe_uninit_zeroed` and `const_mem_zeroed`",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "tgross35",
+  "created_at": "2023-09-28T06:04:22Z",
+  "closed_at": "2023-11-05T07:53:12Z",
+  "labels": [
+    "A-const-eval",
+    "S-waiting-on-bors",
+    "S-waiting-on-fcp",
+    "T-lang",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "needs-fcp"
+  ],
+  "comments": [
+    {
+      "id": 1738634470,
+      "author": "dtolnay",
+      "created_at": "2023-09-28T07:37:35Z",
+      "updated_at": "2023-09-28T07:37:35Z",
+      "body": "@rfcbot fcp merge"
+    },
+    {
+      "id": 1738634500,
+      "author": "rfcbot",
+      "created_at": "2023-09-28T07:37:37Z",
+      "updated_at": "2023-10-25T14:37:23Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [ ] @m-ou-se\n* [x] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n* [x] @tmandry\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1740322088,
+      "author": "scottmcm",
+      "created_at": "2023-09-29T05:08:29Z",
+      "updated_at": "2023-09-29T05:09:54Z",
+      "body": "Should we make <https://doc.rust-lang.org/std/mem/fn.zeroed.html> `const` at the same time, since it's a simple wrapper?\n\nBut either way, no concerns from me about doing this.  Letting people have a `zeroinitializer` easily makes sense.\n\n@rfcbot reviewed \n\n(And we could easily add an intrinsic to get a zeroed value if for some reason we had to stop using `&mut` in the implementation of this for a while.)"
+    },
+    {
+      "id": 1779427804,
+      "author": "nikomatsakis",
+      "created_at": "2023-10-25T14:37:18Z",
+      "updated_at": "2023-10-25T14:37:18Z",
+      "body": "@rfcbot reviewed\n\nI don't 100% understand the rules that are preventing leakage here, and would like to better, but I see no reason to block stabilization. I am quite confident we will always want to support `&mut` usage encapsulated wihtin const fn bodies."
+    },
+    {
+      "id": 1779428053,
+      "author": "rfcbot",
+      "created_at": "2023-10-25T14:37:25Z",
+      "updated_at": "2023-10-25T14:37:25Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/116218#issuecomment-1738634500). :bell:"
+    },
+    {
+      "id": 1793462483,
+      "author": "rfcbot",
+      "created_at": "2023-11-04T14:38:41Z",
+      "updated_at": "2023-11-04T14:38:41Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/116218#issuecomment-1738634500), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

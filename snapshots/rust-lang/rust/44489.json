@@ -1,0 +1,92 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 44489,
+  "title": "Tracking issue for RFC 2070: stable mechanism to specify the behavior of panic! in no-std applications ",
+  "kind": "issue",
+  "state": "closed",
+  "author": "aturon",
+  "created_at": "2017-09-11T15:46:38Z",
+  "closed_at": "2018-09-08T11:53:18Z",
+  "labels": [
+    "B-RFC-approved",
+    "C-tracking-issue",
+    "E-mentor",
+    "T-compiler",
+    "T-libs-api",
+    "WG-embedded",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 398965878,
+      "author": "nagisa",
+      "created_at": "2018-06-21T03:36:00Z",
+      "updated_at": "2018-06-21T03:36:00Z",
+      "body": "@rfcbot fcp merge\n\nThis feature is one of the last few that we need(ed) to have `#[no_std]`/embedded be *really* feasible on stable versions of the compiler.\n\nThere are still implementation issues to solve before this can really be stabilised, however since these issues are \"just\" implementation bugs rather than inherent design flaws, they do not preclude running an FCP early.\n\nNote, that for this feature we have punted on figuring out the issue of compiler retaining too much information about panics when a trivial `#[panic_implementation]` is used – implementing this essentially requires some sort of link-time codegen, which we aren’t getting before at least MIR-only-RLIBs."
+    },
+    {
+      "id": 398965881,
+      "author": "rfcbot",
+      "created_at": "2018-06-21T03:36:00Z",
+      "updated_at": "2018-08-29T07:40:12Z",
+      "body": "Team member @nagisa has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @Kimundi\n* [x] @SimonSapin\n* [x] @Zoxc\n* [x] @alexcrichton\n* [x] @cramertj\n* [x] @dtolnay\n* [x] @eddyb\n* [x] @estebank\n* [x] @michaelwoerister\n* [x] @nagisa\n* [x] @nikomatsakis\n* [x] @oli-obk\n* [x] @petrochenkov\n* [ ] @pnkfelix\n* [x] @sfackler\n* [x] @varkor\n* [x] @withoutboats\n\nConcerns:\n\n* ~~attribute name~~ resolved by https://github.com/rust-lang/rust/issues/44489#issuecomment-415140224\n* ~~panic_thin~~ resolved by https://github.com/rust-lang/rust/issues/44489#issuecomment-410073560\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 399191553,
+      "author": "petrochenkov",
+      "created_at": "2018-06-21T17:59:08Z",
+      "updated_at": "2018-06-21T17:59:08Z",
+      "body": "@rfcbot concern panic_thin\n\nThere's a competing RFC in flight - https://github.com/rust-lang/rfcs/pull/2305.\nSupposedly there should be an explanation why the stabilized version is preferable and then https://github.com/rust-lang/rfcs/pull/2305 should be closed."
+    },
+    {
+      "id": 409670331,
+      "author": "SimonSapin",
+      "created_at": "2018-08-01T18:13:46Z",
+      "updated_at": "2018-08-01T18:13:46Z",
+      "body": "It was just pointed out to me that the attribute, since it is implemented as compiler code, can look at the function’s signature and eventually accept multiple signatures (possibly generating a wrapper function if needed). So we’re not necessarily stuck `&PanicInfo` forever, which solves my concern.\n\nI’ve formally proposed FCP to postpone https://github.com/rust-lang/rfcs/pull/2305. @petrochenkov, I think this solves your concern.\n\nI’ll file another one for https://github.com/rust-lang/rust/issues/44489#issuecomment-409392812 but it should be easy: let’s pick one of `#[panic_implementation]` or `#[panic_handler]`:\n\n@rfcbot concern attribute name"
+    },
+    {
+      "id": 410073560,
+      "author": "petrochenkov",
+      "created_at": "2018-08-02T21:28:48Z",
+      "updated_at": "2018-08-02T21:28:48Z",
+      "body": "@rfcbot resolve panic_thin"
+    },
+    {
+      "id": 414757046,
+      "author": "Centril",
+      "created_at": "2018-08-21T17:31:46Z",
+      "updated_at": "2018-08-21T17:31:46Z",
+      "body": "@rfcbot poll libs compiler Can we find consensus around the name `#[panic_handler]`?"
+    },
+    {
+      "id": 415140224,
+      "author": "SimonSapin",
+      "created_at": "2018-08-22T18:52:03Z",
+      "updated_at": "2018-08-22T18:52:03Z",
+      "body": "The libs team discussed this during today’s triage meeting. We’re happy with renaming to `panic_handler`, which is consistent with `alloc_error_handler`.\n\n@rfcbot resolve attribute name\n\nAnyone feels up to making a PR to rename? If that’s easy enough to implement, let’s also keep the old name for a while and make it emit a deprecation warning."
+    },
+    {
+      "id": 416585311,
+      "author": "nikomatsakis",
+      "created_at": "2018-08-28T13:32:53Z",
+      "updated_at": "2018-08-28T13:32:53Z",
+      "body": "@rfcbot fcp reviewed\n\nI'm going to mark this as reviewed because it's been a while and I missed the initial FCP request (sorry about that), but for the record I'd generally prefer to see:\n\n- a summary of the semantics to be stabilized\n    - in particular any cases where things diverged from the RFC\n        - it sounds like at minimum there has been some renaming\n- links to test cases showing that we are testing those semantics\n- a listing of bugs that remain to be fixed etc\n\nI believe we also would like a commitment from the @rust-lang/docs team that there is enough information for them to be **able** to write docs on this feature (hopefully the RFC suffices here).\n\n(We should formalize this process, though.)"
+    },
+    {
+      "id": 416672941,
+      "author": "rfcbot",
+      "created_at": "2018-08-28T17:29:37Z",
+      "updated_at": "2018-08-28T17:29:37Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/44489#issuecomment-398965881). :bell:"
+    },
+    {
+      "id": 419510940,
+      "author": "rfcbot",
+      "created_at": "2018-09-07T17:29:56Z",
+      "updated_at": "2018-09-07T17:29:56Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/44489#issuecomment-398965881), is now **complete**."
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 7722,
+  "title": "Tracking issue for config-cli",
+  "kind": "issue",
+  "state": "closed",
+  "author": "ehuss",
+  "created_at": "2019-12-19T19:26:35Z",
+  "closed_at": "2022-06-22T20:51:25Z",
+  "labels": [
+    "A-config-cli",
+    "C-tracking-issue",
+    "T-cargo",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1098612205,
+      "author": "ehuss",
+      "created_at": "2022-04-14T01:04:54Z",
+      "updated_at": "2022-04-14T01:04:54Z",
+      "body": "Ah, sorry for the confusion. I was expecting you or someone to post a stabilization PR. Perhaps you were expecting an FCP first. I'll go ahead and kick that off.\n\n@rfcbot fcp merge\n\n@rust-lang/cargo This is a proposal to stabilize the `--config` CLI option. This option allows one to pass a configuration setting using TOML syntax. The documentation is [here](https://doc.rust-lang.org/nightly/cargo/reference/unstable.html#config-cli). \n\nI'll also propose that this also include the ability to pass `--config PATH` to specify the path of a config file to load. That is technically part of the config-include unstable option, which I'm not proposing to stabilize right now. I think supporting `--config PATH` is potentially useful, and I don't have any design concerns about it. config-include on the other hand has questionable utility, and may perhaps need more consideration.\n\n@jonhoo or whoever wants to stabilize this, the general steps for stabilizing something is outlined in https://doc.crates.io/contrib/process/unstable.html#stabilization. To support `--config PATH`, it will require a small change in the code. I think this cane be done by changing [these two lines](https://github.com/rust-lang/cargo/blob/dba5baf4345858c591517b24801902a062c399f8/src/cargo/util/config/mod.rs#L1173-L1174) to instead call `self.load_file(…)`.\n"
+    },
+    {
+      "id": 1098612208,
+      "author": "rfcbot",
+      "created_at": "2022-04-14T01:04:55Z",
+      "updated_at": "2022-04-21T23:42:12Z",
+      "body": "Team member @ehuss has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Eh2406\n* [x] @ehuss\n* [x] @epage\n* [ ] @joshtriplett\n* [x] @weihanglo\n\nConcerns:\n\n* ~~restricted-values~~ resolved by https://github.com/rust-lang/cargo/issues/7722#issuecomment-1105859726\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1098652997,
+      "author": "rfcbot",
+      "created_at": "2022-04-14T02:39:43Z",
+      "updated_at": "2022-04-14T02:39:43Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/cargo/issues/7722#issuecomment-1098612208). :bell:"
+    },
+    {
+      "id": 1101784647,
+      "author": "ehuss",
+      "created_at": "2022-04-18T21:30:56Z",
+      "updated_at": "2022-04-18T21:31:51Z",
+      "body": "@rfcbot concern restricted-values\n\nMistypes galore."
+    },
+    {
+      "id": 1101785145,
+      "author": "ehuss",
+      "created_at": "2022-04-18T21:31:41Z",
+      "updated_at": "2022-04-18T21:31:41Z",
+      "body": "@rfcbot concern restricted-values\n\nSorry, mistypes galore."
+    },
+    {
+      "id": 1105859726,
+      "author": "ehuss",
+      "created_at": "2022-04-21T23:42:09Z",
+      "updated_at": "2022-04-21T23:42:09Z",
+      "body": "@rfcbot resolve restricted-values\n\nThanks @jonhoo!\n"
+    },
+    {
+      "id": 1105859755,
+      "author": "rfcbot",
+      "created_at": "2022-04-21T23:42:13Z",
+      "updated_at": "2022-04-21T23:42:13Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/cargo/issues/7722#issuecomment-1098612208). :bell:"
+    },
+    {
+      "id": 1114369809,
+      "author": "rfcbot",
+      "created_at": "2022-05-01T23:47:25Z",
+      "updated_at": "2022-05-01T23:47:25Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/cargo/issues/7722#issuecomment-1098612208), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 15673,
+  "title": "Add `[hints]` table in `Cargo.toml`, and a `hints.mostly-unused` hint",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "joshtriplett",
+  "created_at": "2025-06-16T21:51:23Z",
+  "closed_at": "2025-07-13T02:55:52Z",
+  "labels": [
+    "A-build-execution",
+    "A-documenting-cargo-itself",
+    "A-manifest",
+    "A-profiles",
+    "A-registries",
+    "A-unstable",
+    "T-cargo",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 2985401826,
+      "author": "epage",
+      "created_at": "2025-06-18T19:05:51Z",
+      "updated_at": "2025-06-18T19:06:27Z",
+      "body": "@rfcbot fcp merge\n\nThis insta-stabilizes a new `[hints]` table to `Cargo.toml` that affects building this as a dependency.  As these are just hints, there are no guarantees about what will actually be done, including us removing the table completely.  As such, unstable fields do not error and wrongly-shaped fields do not error.\n\nWhile this is blocked on rustc, I figured we could run our FCP in parallel."
+    },
+    {
+      "id": 2985401879,
+      "author": "rfcbot",
+      "created_at": "2025-06-18T19:05:53Z",
+      "updated_at": "2025-07-03T18:37:37Z",
+      "body": "Team member @epage has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @0xPoe\n* [x] @Eh2406\n* [x] @Muscraft\n* [x] @arlosi\n* [x] @ehuss\n* [x] @epage\n* [x] @joshtriplett\n* [x] @weihanglo\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3024850880,
+      "author": "rfcbot",
+      "created_at": "2025-07-01T17:01:51Z",
+      "updated_at": "2025-07-01T17:01:51Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/cargo/pull/15673#issuecomment-2985401879). :bell:"
+    },
+    {
+      "id": 3063070286,
+      "author": "rfcbot",
+      "created_at": "2025-07-11T17:04:26Z",
+      "updated_at": "2025-07-11T17:04:26Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/cargo/pull/15673#issuecomment-2985401879), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

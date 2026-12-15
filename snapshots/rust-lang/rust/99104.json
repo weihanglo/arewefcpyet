@@ -1,0 +1,60 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 99104,
+  "title": "Holding a non-Send Copy type across a yield should be allowed",
+  "kind": "issue",
+  "state": "closed",
+  "author": "jyn514",
+  "created_at": "2022-07-10T03:37:12Z",
+  "closed_at": "2022-09-13T18:25:32Z",
+  "labels": [
+    "A-async-await",
+    "AsyncAwait-Triaged",
+    "T-lang",
+    "WG-async"
+  ],
+  "comments": [
+    {
+      "id": 1201982136,
+      "author": "joshtriplett",
+      "created_at": "2022-08-02T03:46:36Z",
+      "updated_at": "2022-08-02T03:46:36Z",
+      "body": "@rfcbot merge"
+    },
+    {
+      "id": 1201982157,
+      "author": "rfcbot",
+      "created_at": "2022-08-02T03:46:38Z",
+      "updated_at": "2022-09-08T17:36:02Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @cramertj\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [ ] @pnkfelix\n* [ ] @scottmcm\n\nConcerns:\n\n* early-storage-dead-of-stack-value (https://github.com/rust-lang/rust/issues/99104#issuecomment-1241026856)\n* needs-exact-proposed-rule (https://github.com/rust-lang/rust/issues/99104#issuecomment-1209723811)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1209723811,
+      "author": "scottmcm",
+      "created_at": "2022-08-09T18:24:31Z",
+      "updated_at": "2022-08-09T18:24:31Z",
+      "body": "@rfcbot concern needs-exact-proposed-rule\n\nI think this needs a precise statement of when something is \"held\" across things, how that's detected, why it'll be reliably consistent across changes in rustc, etc."
+    },
+    {
+      "id": 1241026856,
+      "author": "cramertj",
+      "created_at": "2022-09-08T17:35:59Z",
+      "updated_at": "2022-09-08T17:35:59Z",
+      "body": "@rfcbot concern early-storage-dead-of-stack-value\n\nAfter some further thought, I think that allowing this is not any easier than solving the more general problem of early stack re-use / StorageDead marking. In fact, it is somewhat more challenging in that the resulting rule would be directly observable from *safe* Rust code. Consider this example:\n\n```rust\nasync fn foo() {\n    let x = CreateMyNonSendCopyType();\n    let y = &x as *const _;\n    leak_ptr_to_somewhere(y);\n    some_future.await();\n    ... // some other code that doesn't reference `x` or `y`\n}\n```\n\nIn this case, I believe we *have* to continue storing `x` after the `await`, since its location on the stack may be referenced by other (`unsafe`, but plausibly sound) code outside the body of `foo`. In cases where `x` never has its address observed or leaked, this may not be necessary, but we I don't believe we yet have a working definition for when this kind of early-release of a value is possible."
+    },
+    {
+      "id": 1245786143,
+      "author": "nikomatsakis",
+      "created_at": "2022-09-13T18:16:01Z",
+      "updated_at": "2022-09-13T18:16:01Z",
+      "body": "@rfcbot fcp cancel\n\nGiven that this RFC has been pending since August and there is still a need for more details, I'm going to cancel it for now, we can re-start when there's a concrete proposal we want to move forward.\n\n"
+    },
+    {
+      "id": 1245786163,
+      "author": "rfcbot",
+      "created_at": "2022-09-13T18:16:02Z",
+      "updated_at": "2022-09-13T18:16:02Z",
+      "body": "@nikomatsakis proposal cancelled."
+    }
+  ]
+}

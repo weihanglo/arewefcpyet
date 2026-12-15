@@ -1,0 +1,30 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 62989,
+  "title": "Implement Div and DivAssign for PathBuf",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "1011X",
+  "created_at": "2019-07-25T21:04:38Z",
+  "closed_at": "2019-07-27T16:42:10Z",
+  "labels": [
+    "S-waiting-on-review",
+    "T-libs-api"
+  ],
+  "comments": [
+    {
+      "id": 515219565,
+      "author": "dtolnay",
+      "created_at": "2019-07-25T21:22:47Z",
+      "updated_at": "2019-07-25T21:22:47Z",
+      "body": "@rfcbot fcp close\n\nI am not a fan of these. :(\n\nDoes someone else from @rust-lang/libs want to make a case that we should have division operator on paths?\n\n```rust\nlet home = PathBuf::from(\"/home\");\nlet user = Path::new(\"user\");\nassert_eq!(Path::new(\"/home/user/documents\"), home / user / \"documents\");\n```"
+    },
+    {
+      "id": 515219568,
+      "author": "rfcbot",
+      "created_at": "2019-07-25T21:22:48Z",
+      "updated_at": "2019-07-26T14:48:11Z",
+      "body": "Team member @dtolnay has proposed to close this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Amanieu\n* [ ] @Kimundi\n* [ ] @SimonSapin\n* [x] @alexcrichton\n* [x] @dtolnay\n* [x] @sfackler\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    }
+  ]
+}

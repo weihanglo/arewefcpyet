@@ -1,0 +1,50 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 119989,
+  "title": "remove `sub_relations` from the `InferCtxt`",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "lcnr",
+  "created_at": "2024-01-15T10:50:47Z",
+  "closed_at": "2024-02-22T22:43:48Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-types",
+    "WG-trait-system-refactor",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "needs-fcp",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 1912103911,
+      "author": "lcnr",
+      "created_at": "2024-01-26T13:53:05Z",
+      "updated_at": "2024-02-02T13:13:03Z",
+      "body": "This PR removes the `sub_relations` from the `InferCtxt`. `sub_relations` was used to more eagerly detect cyclic types of infinite size which are caused indirectly due to subtyping.\n\nTo summarize: when instantiating an inference variable `?0` with `Rigid<Arg1, Arg2>` we first *generalize* `Rigid` and then store the generalized type it in the type variable table for `?0`. While generalizing, we check whether `?0` would end up resolving to a type containing itself, e.g. `?0 == Vec<?0>`. If so, we fail to relate and return an error.\n\nRight now, we use the `sub_relations` to remember type inference variables which are related via subtyping, even if they are not equal. If we relate `?a` with `Vec<?b>` where `?a` and `?b` are subtypes of another, we also eagerly fail. This is correct as subtyping does not impact rigid types. This makes it both a bit easier to emit useful error messages and the earlier relate failures can impact coercions, auto-deref, or any other kind of candidate selection.\n\n## Why I want to remove them\n\nThere are multiple reasons to remove the `sub_relations`. They add unnecessary complexity to our core type system and are currently not handled correctly by the cache (rematch can happen in a probe in which case this `span_delayed_bug` could cause an ICE)\n\nhttps://github.com/rust-lang/rust/blob/1fc46f3a8f12622c077f533da9e6dc3c227bbbb2/compiler/rustc_trait_selection/src/traits/select/mod.rs#L2411-L2426\n\nIt also adds an issue for canonicalization. Tracking `sub_relations` during canonicalization adds complexity and a significant perf cost. Not tracking `sub_relations` means that just because we were able to unify types inside of a canonical query, we still don't know whether we can do so in the callers scope. This causes issues for the new solver:\n\nThe fix for case 3 of https://github.com/rust-lang/trait-system-refactor-initiative/issues/8 relies on us being able to differentiate between rigid and non-rigid aliases when instantiating inference variables. This is possible inside of `AliasRelate`, but we are unable to access this information if we have to use a type relation on the returned inference contraints from canonical queries. Not using equate when instantiating canonical queries - skipping over some subtleties here - also greatly simplifies the code https://github.com/rust-lang/rust/commit/c9a2563a1ff3a5897f0e6502318fa957fba52177. Will explain this in more detail after fully implementing that new approach in the new solver. This has been partially implemented in #119106.\n\n## Impact of removing them\n\nIt slightly worsens some error messages, though we can get pretty close to the original quality by improving the overflow mesages. It also breaks 2 crates, see the above comments. I consider this breakage to be acceptable and would like to go ahead with this PR. I will open PRs fixing the affected crates before merging this.\n\n@rfcbot fcp merge\n\n"
+    },
+    {
+      "id": 1912103959,
+      "author": "rfcbot",
+      "created_at": "2024-01-26T13:53:07Z",
+      "updated_at": "2024-02-05T15:37:49Z",
+      "body": "Team member @lcnr has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @BoxyUwU\n* [ ] @aliemjay\n* [x] @compiler-errors\n* [x] @jackh726\n* [x] @lcnr\n* [ ] @nikomatsakis\n* [x] @oli-obk\n* [x] @spastorino\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1927282042,
+      "author": "rfcbot",
+      "created_at": "2024-02-05T15:39:29Z",
+      "updated_at": "2024-02-05T15:39:29Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/119989#issuecomment-1912103959). :bell:"
+    },
+    {
+      "id": 1946347986,
+      "author": "rfcbot",
+      "created_at": "2024-02-15T15:39:33Z",
+      "updated_at": "2024-02-15T15:39:33Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/119989#issuecomment-1912103959), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

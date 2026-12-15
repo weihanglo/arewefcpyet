@@ -1,0 +1,63 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 79805,
+  "title": "Rename Iterator::fold_first to reduce and stabilize it",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "m-ou-se",
+  "created_at": "2020-12-07T20:29:07Z",
+  "closed_at": "2021-02-05T02:09:00Z",
+  "labels": [
+    "A-iterators",
+    "S-waiting-on-bors",
+    "S-waiting-on-fcp",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "needs-fcp"
+  ],
+  "comments": [
+    {
+      "id": 740167812,
+      "author": "m-ou-se",
+      "created_at": "2020-12-07T20:40:50Z",
+      "updated_at": "2020-12-07T20:40:50Z",
+      "body": "@rfcbot merge"
+    },
+    {
+      "id": 740167822,
+      "author": "rfcbot",
+      "created_at": "2020-12-07T20:40:51Z",
+      "updated_at": "2021-01-24T18:38:48Z",
+      "body": "Team member @m-ou-se has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @KodrAus\n* [x] @dtolnay\n* [x] @m-ou-se\n* [x] @sfackler\n* [ ] @withoutboats\n\nConcerns:\n\n* ~~naming~~ resolved by https://github.com/rust-lang/rust/pull/79805#issuecomment-766410066\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 741905042,
+      "author": "BurntSushi",
+      "created_at": "2020-12-09T16:57:41Z",
+      "updated_at": "2020-12-09T16:57:41Z",
+      "body": "@rfcbot concern naming\n\nThe more I think about this personally, the more I think `reduce` isn't the right name for this. The [wikipedia link](https://en.wikipedia.org/wiki/Fold_(higher-order_function)#In_various_languages) above seems like pretty compelling evidence to me that `reduce` and `fold` are used interchangeably in a lot of languages. So I feel like providing two different routines with the names that folks would previously presume to be synonymous is more confusing than something like `fold_first`."
+    },
+    {
+      "id": 766410066,
+      "author": "BurntSushi",
+      "created_at": "2021-01-24T18:38:46Z",
+      "updated_at": "2021-01-24T18:38:46Z",
+      "body": "@rfcbot resolve naming\n\nI've thought about this more, and to be honest, I'm still not a fan of the `reduce` name. And I am only _weakly_ convinced that we should even add this routine in the first place. But I do find @m-ou-se's readability argument to be compelling enough to prefer `reduce` over `fold_first`."
+    },
+    {
+      "id": 766410070,
+      "author": "rfcbot",
+      "created_at": "2021-01-24T18:38:50Z",
+      "updated_at": "2021-01-24T18:38:50Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/79805#issuecomment-740167822). :bell:"
+    },
+    {
+      "id": 772733463,
+      "author": "rfcbot",
+      "created_at": "2021-02-03T18:44:49Z",
+      "updated_at": "2021-02-03T18:44:49Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/79805#issuecomment-740167822), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

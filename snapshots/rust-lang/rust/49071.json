@@ -1,0 +1,37 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 49071,
+  "title": "add BestEffortDebug<T>, an always-Debug wrapper over T irrespective of T: Debug / T: !Debug",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "Centril",
+  "created_at": "2018-03-16T04:29:04Z",
+  "closed_at": "2018-05-18T17:37:06Z",
+  "labels": [
+    "C-enhancement",
+    "T-libs-api"
+  ],
+  "comments": [
+    {
+      "id": 385143696,
+      "author": "aturon",
+      "created_at": "2018-04-28T06:00:56Z",
+      "updated_at": "2018-04-28T06:00:56Z",
+      "body": "@Kimundi I think you meant:\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 385143697,
+      "author": "rfcbot",
+      "created_at": "2018-04-28T06:00:56Z",
+      "updated_at": "2018-05-09T20:48:03Z",
+      "body": "Team member @aturon has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @Kimundi\n* [ ] @SimonSapin\n* [ ] @alexcrichton\n* [x] @aturon\n* [x] @dtolnay\n* [ ] @sfackler\n* [ ] @withoutboats\n\nConcerns:\n\n* not-useful-if-specialization-does-not-work (https://github.com/rust-lang/rust/issues/49071#issuecomment-385416484)\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 385416484,
+      "author": "alexcrichton",
+      "created_at": "2018-04-30T14:33:45Z",
+      "updated_at": "2018-04-30T14:33:45Z",
+      "body": "@rfcbot concern not-useful-if-specialization-does-not-work\n\nSpecialization is still very much in flux AFAIK and it seems like it's still not 100% clear that there's a path to stability for functionality like this. @aturon's recent blog post is indeed one possible path but I don't think we're sure that it's sound and working, right?\n\nAdditionally I do not think that functionality like this is useful in libstd if specialization is removed. That's \"basically a breaking change\" as the *whole point* of this type would be specialization. Otherwise it's not offering much utility over a crates.io crate that just calls `type_name` or exposing that intrinsic in a stable fashion.\n\nThis to me seems like something that should live on crates.io until we know specialization works, then it can move into libstd."
+    }
+  ]
+}

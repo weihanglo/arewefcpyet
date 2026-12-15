@@ -1,0 +1,52 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 45594,
+  "title": "Tracking issue for Iterator::try_fold and try_rfold (feature iterator_try_fold)",
+  "kind": "issue",
+  "state": "closed",
+  "author": "scottmcm",
+  "created_at": "2017-10-28T15:06:09Z",
+  "closed_at": "2018-04-05T00:19:51Z",
+  "labels": [
+    "C-tracking-issue",
+    "T-libs-api",
+    "final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 373932187,
+      "author": "SimonSapin",
+      "created_at": "2018-03-17T16:15:27Z",
+      "updated_at": "2018-03-17T16:15:40Z",
+      "body": "> Are these the best type parameters? #45462\n\nIn a perfect world the two signatures would be equivalent, but the code that landed already uses the formulation that works better with inference so I think it’s better to keep it that way.\n\n> Stabilize rfold before try_rfold?\n> Stabilize try_fold before the others?\n\nLet’s stabilize them all together? :)\n\n@rfcbot fcp merge\n\nAs of today `try_for_each` has only been in Nightly for 21 days, but at the soonest it will reach the Stable channel in 1.26 on May 11 after almost three months. More likely in 1.27 after over 4 months."
+    },
+    {
+      "id": 375203764,
+      "author": "SimonSapin",
+      "created_at": "2018-03-22T07:28:30Z",
+      "updated_at": "2018-03-22T07:28:30Z",
+      "body": "Let’s try again:\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 375203766,
+      "author": "rfcbot",
+      "created_at": "2018-03-22T07:28:30Z",
+      "updated_at": "2018-03-22T17:24:40Z",
+      "body": "Team member @SimonSapin has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @Kimundi\n* [x] @SimonSapin\n* [x] @alexcrichton\n* [x] @aturon\n* [x] @dtolnay\n* [ ] @sfackler\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 375389818,
+      "author": "rfcbot",
+      "created_at": "2018-03-22T17:25:02Z",
+      "updated_at": "2018-03-22T17:25:02Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/45594#issuecomment-375203766). :bell:"
+    },
+    {
+      "id": 377802381,
+      "author": "rfcbot",
+      "created_at": "2018-04-01T17:25:44Z",
+      "updated_at": "2018-04-01T17:25:44Z",
+      "body": "The final comment period is now complete."
+    }
+  ]
+}

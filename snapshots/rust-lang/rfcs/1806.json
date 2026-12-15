@@ -1,0 +1,81 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 1806,
+  "title": "Default Struct Field Values",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "KodrAus",
+  "created_at": "2016-12-02T23:04:24Z",
+  "closed_at": "2017-09-28T19:37:01Z",
+  "labels": [
+    "Ergonomics Initiative",
+    "T-lang",
+    "final-comment-period",
+    "postponed"
+  ],
+  "comments": [
+    {
+      "id": 327368212,
+      "author": "aturon",
+      "created_at": "2017-09-06T04:02:24Z",
+      "updated_at": "2017-09-06T04:02:24Z",
+      "body": "Given that the impl period is coming quickly, I'm going to go ahead and put this up for lang team review (to determine whether we want to consider this for the impl period or punt until next year).\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 327368213,
+      "author": "rfcbot",
+      "created_at": "2017-09-06T04:02:24Z",
+      "updated_at": "2017-09-06T06:10:19Z",
+      "body": "Team member @aturon has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @aturon\n* [ ] @cramertj\n* [x] @eddyb\n* [ ] @nikomatsakis\n* [ ] @nrc\n* [ ] @pnkfelix\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/dikaiosune/rust-dashboard/blob/master/RFCBOT.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 327921338,
+      "author": "aturon",
+      "created_at": "2017-09-07T20:39:40Z",
+      "updated_at": "2017-09-07T20:39:40Z",
+      "body": "@rfcbot fcp cancel"
+    },
+    {
+      "id": 327921340,
+      "author": "rfcbot",
+      "created_at": "2017-09-07T20:39:40Z",
+      "updated_at": "2017-09-07T20:39:40Z",
+      "body": "@aturon proposal cancelled."
+    },
+    {
+      "id": 327922562,
+      "author": "aturon",
+      "created_at": "2017-09-07T20:44:59Z",
+      "updated_at": "2017-09-07T20:44:59Z",
+      "body": "We discussed this RFC in the lang team meeting today, and while there was broad agreement that there's work to be done in this area, there remains significant disagreement about the route forward. For example:\n\n- Arguably this RFC introduces a \"parallel\" system of defaults, alongside `Default`\n- As proposed earlier in the thread, a similar goal could be accomplished by using FRU and `Default`, though at a loss of some expressiveness (since that would force you to provide a default value for *all* fields, which may not even be possible).\n\nIt seems unclear how to weigh these tradeoffs, or whether there might be a path to a fully expressive, but fully unified approach to default values. Thus, we don't feel confident enough about the direction to approve this for the impl period, and would like to consider this topic again later on.\n\nThanks, @KodrAus for the RFC, and sorry if I raised false hopes earlier!\n\n@rfcbot fcp postpone"
+    },
+    {
+      "id": 327922563,
+      "author": "rfcbot",
+      "created_at": "2017-09-07T20:44:59Z",
+      "updated_at": "2017-09-18T06:45:16Z",
+      "body": "Team member @aturon has proposed to postpone this. The next step is review by the rest of the tagged teams:\n\n* [x] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [x] @nikomatsakis\n* [x] @nrc\n* [x] @pnkfelix\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/dikaiosune/rust-dashboard/blob/master/RFCBOT.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 330143738,
+      "author": "rfcbot",
+      "created_at": "2017-09-18T07:13:41Z",
+      "updated_at": "2017-09-18T07:13:41Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/1806#issuecomment-327922563). :bell:"
+    },
+    {
+      "id": 330143741,
+      "author": "rfcbot",
+      "created_at": "2017-09-18T07:13:41Z",
+      "updated_at": "2017-09-18T07:13:41Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/1806#issuecomment-327922563). :bell:"
+    },
+    {
+      "id": 332756448,
+      "author": "rfcbot",
+      "created_at": "2017-09-28T07:47:34Z",
+      "updated_at": "2017-09-28T07:47:34Z",
+      "body": "The final comment period is now complete."
+    }
+  ]
+}

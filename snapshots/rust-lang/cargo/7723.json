@@ -1,0 +1,67 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 7723,
+  "title": "Tracking issue for config-include",
+  "kind": "issue",
+  "state": "closed",
+  "author": "ehuss",
+  "created_at": "2019-12-19T19:27:12Z",
+  "closed_at": "2025-12-14T02:28:04Z",
+  "labels": [
+    "A-config-include",
+    "C-tracking-issue",
+    "S-waiting-on-feedback",
+    "T-cargo"
+  ],
+  "comments": [
+    {
+      "id": 1602641026,
+      "author": "weihanglo",
+      "created_at": "2023-06-22T13:28:37Z",
+      "updated_at": "2023-06-22T13:28:37Z",
+      "body": "The Cargo team discussed this on Tuesday. We are going to stabilize the feature as is.\n\nWe notice that there are some possible extensions, however, we believe they could be added later after the stabilization. The only last minute stuff added was #12298, which puts a restriction on config include path to allow only `.toml` extensions, reserving some spaces for Cargo to add its own directories.\n\nLet's do a final check before the stabilization PR\n\n@rfcbot fcp merge\n\n"
+    },
+    {
+      "id": 1602641051,
+      "author": "rfcbot",
+      "created_at": "2023-06-22T13:28:38Z",
+      "updated_at": "2025-02-15T02:29:31Z",
+      "body": "Team member @weihanglo has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Eh2406\n* [x] @Muscraft\n* [x] @arlosi\n* [x] @ehuss\n* [ ] @epage\n* [x] @joshtriplett\n* [x] @weihanglo\n\nConcerns:\n\n* syntax (https://github.com/rust-lang/cargo/issues/7723#issuecomment-2386278512)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2386199000,
+      "author": "rfcbot",
+      "created_at": "2024-10-01T14:44:15Z",
+      "updated_at": "2024-10-01T14:44:15Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/cargo/issues/7723#issuecomment-1602641051). :bell:"
+    },
+    {
+      "id": 2386278512,
+      "author": "ehuss",
+      "created_at": "2024-10-01T15:11:41Z",
+      "updated_at": "2024-10-01T15:11:41Z",
+      "body": "@rfcbot concern syntax\n\nI would like to consider changing the syntax before stabilizing to make it easier to possibly extend in the future. Currently we have:\n\n```toml\ninclude = \"path/to/file.toml\"\n# or\ninclude = [\"array/of/files.toml\", \"two.toml\"]\n```\n\nHowever, if we intend to add other properties like `optional`, then we have to change the type which is a bit difficult with TOML and how our config processing works (particularly with backwards compatibility). We could always introduce new top-level keys, but this seems like a relatively easy change to make now.\n\nI don't know exactly what syntax we should use. Above it was suggested to use a table, like:\n\n```toml\ninclude = { path = \"some.toml\", optional = true }\n# or\ninclude = { paths = [\"a.toml\", \"b.toml\"], optional = true }\n```\n\nAnother option is to make it an array of tables, which would allow specifying settings for each file:\n\n```toml\n[[include]]\npath = \"a.toml\"\noptional = true\n[[include]]\npath = \"b.toml\"\noptional = false\n```\n\nI also don't know exactly what it would look like if we want to add conditions (or even what conditions we might have). This feature was originally modeled after gitconfig, which uses a conditional syntax like:\n\n```\n[includeIf \"hasconfig:remote.*.url:https://example.com/**\"]\n\tpath = foo.inc\n```\n\nAlso note that git silently ignores missing includes, whereas cargo will error. I'm not sure which default is the right one.\n"
+    },
+    {
+      "id": 2386326834,
+      "author": "ehuss",
+      "created_at": "2024-10-01T15:27:05Z",
+      "updated_at": "2024-10-01T15:27:05Z",
+      "body": "@rfcbot concern syntax"
+    },
+    {
+      "id": 3563630849,
+      "author": "weihanglo",
+      "created_at": "2025-11-21T15:54:51Z",
+      "updated_at": "2025-11-21T15:54:51Z",
+      "body": "@rfcbot fcp cancel\n\nSuperseded by https://github.com/rust-lang/cargo/pull/16284"
+    },
+    {
+      "id": 3563631181,
+      "author": "rust-rfcbot",
+      "created_at": "2025-11-21T15:54:53Z",
+      "updated_at": "2025-11-21T15:54:53Z",
+      "body": "@weihanglo proposal cancelled."
+    }
+  ]
+}

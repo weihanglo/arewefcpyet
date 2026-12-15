@@ -1,0 +1,38 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 70094,
+  "title": "impl FromIterator<char> for Box<str>",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "andersk",
+  "created_at": "2020-03-18T03:57:14Z",
+  "closed_at": "2020-04-03T03:18:41Z",
+  "labels": [
+    "S-waiting-on-review",
+    "T-libs-api",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 600687903,
+      "author": "Amanieu",
+      "created_at": "2020-03-18T15:26:37Z",
+      "updated_at": "2020-03-18T15:26:37Z",
+      "body": "@rfcbot fcp merge"
+    },
+    {
+      "id": 600687912,
+      "author": "rfcbot",
+      "created_at": "2020-03-18T15:26:38Z",
+      "updated_at": "2020-03-18T18:07:56Z",
+      "body": "Team member @Amanieu has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @KodrAus\n* [x] @SimonSapin\n* [ ] @dtolnay\n* [ ] @sfackler\n* [ ] @withoutboats\n\nConcerns:\n\n* is Box\\<str\\> a string or a niche string representation (https://github.com/rust-lang/rust/pull/70094#issuecomment-600782436)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 600782436,
+      "author": "dtolnay",
+      "created_at": "2020-03-18T18:07:47Z",
+      "updated_at": "2020-03-18T18:08:23Z",
+      "body": "I am not enthusiastic about this addition. I would prefer not to go any more in the direction of making Box\\<str\\> a fully fledged string type. I see it as a niche alternative representation for owned strings for use cases in which 2 words of size instead of 3 words matters for memory usage, such as a big intern table. In general I'd like users to reach for String when operating with owned strings, and use into_boxed_str if their use case demands the representation of a boxed str.\n\nI'm fine with the necessary APIs for Box\\<str\\> as a niche string representation, including things like From\\<String\\> and Default. I'm less fine with growing more string-related surface area around Box\\<str\\> than that, like FromIterator, Extend, Add, etc. If someone wants to collect into an owned string and use Box\\<str\\> as the representation, I think it's fine to have them write `collect::<String>().into_boxed_str()` instead of `collect::<Box<str>>()`.\n\n@rfcbot concern is Box\\<str\\> a string or a niche string representation"
+    }
+  ]
+}

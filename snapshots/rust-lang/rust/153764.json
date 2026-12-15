@@ -1,0 +1,100 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 153764,
+  "title": "1.95 beta regression: \"malformed `feature` attribute input\"",
+  "kind": "issue",
+  "state": "closed",
+  "author": "theemathas",
+  "created_at": "2026-03-12T09:34:11Z",
+  "closed_at": "2026-03-30T05:14:54Z",
+  "labels": [
+    "A-attributes",
+    "C-bug",
+    "P-medium",
+    "T-compiler",
+    "T-lang",
+    "disposition-close",
+    "finished-final-comment-period",
+    "regression-from-stable-to-beta",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 4072668809,
+      "author": "scottmcm",
+      "created_at": "2026-03-17T06:22:38Z",
+      "updated_at": "2026-03-17T06:24:38Z",
+      "body": "We've accepted lots of cleanups like this -- `[inline]` on fields, for example -- over the years, so doing that here sounds good to me.  I'm especially ok with that for *`[feature]`* since if you're using that on stable I have no idea what was expected.\n\nSo I'll kick off an \n@rfcbot fcp close lang\nwhere accepting the FCP means closing this issue and saying \"by design\" as recommended [above](https://github.com/rust-lang/rust/issues/153764#issuecomment-4046206708)."
+    },
+    {
+      "id": 4072668968,
+      "author": "rust-rfcbot",
+      "created_at": "2026-03-17T06:22:41Z",
+      "updated_at": "2026-03-17T06:24:42Z",
+      "body": "Team member @scottmcm has proposed to close this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Mark-Simulacrum\n* [ ] @SparrowLii\n* [ ] @TaKO8Ki\n* [ ] @cjgillot\n* [ ] @davidtwco\n* [ ] @estebank\n* [ ] @jieyouxu\n* [ ] @joshtriplett\n* [ ] @matthewjasper\n* [ ] @nagisa\n* [ ] @nikomatsakis\n* [ ] @oli-obk\n* [ ] @petrochenkov\n* [x] @scottmcm\n* [ ] @spastorino\n* [ ] @tmandry\n* [ ] @traviscross\n* [ ] @wesleywiser\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 4072672857,
+      "author": "scottmcm",
+      "created_at": "2026-03-17T06:23:23Z",
+      "updated_at": "2026-03-17T06:24:46Z",
+      "body": "Doh, sorry, seems that close still uses the labels 🤦 \n\n@rfcbot cancel "
+    },
+    {
+      "id": 4072673072,
+      "author": "rust-rfcbot",
+      "created_at": "2026-03-17T06:23:26Z",
+      "updated_at": "2026-03-17T06:24:55Z",
+      "body": "@scottmcm proposal cancelled."
+    },
+    {
+      "id": 4072675940,
+      "author": "scottmcm",
+      "created_at": "2026-03-17T06:23:55Z",
+      "updated_at": "2026-03-17T06:23:55Z",
+      "body": "We've accepted lots of cleanups like this -- `[inline]` on fields, for example -- over the years, so doing that here sounds good to me.  I'm especially ok with that for *`[feature]`* since if you're using that on stable I have no idea what was expected.\n\nSo I'll kick off an \n@rfcbot fcp close\nwhere accepting the FCP means closing this issue and saying \"by design\" as recommended [above](https://github.com/rust-lang/rust/issues/153764#issuecomment-4046206708)."
+    },
+    {
+      "id": 4072676081,
+      "author": "rust-rfcbot",
+      "created_at": "2026-03-17T06:23:58Z",
+      "updated_at": "2026-03-18T15:08:25Z",
+      "body": "Team member @scottmcm has proposed to close this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 4072850280,
+      "author": "traviscross",
+      "created_at": "2026-03-17T07:07:46Z",
+      "updated_at": "2026-03-17T07:07:46Z",
+      "body": "Agreed.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 4083283469,
+      "author": "tmandry",
+      "created_at": "2026-03-18T15:07:03Z",
+      "updated_at": "2026-03-18T15:07:03Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 4083291941,
+      "author": "nikomatsakis",
+      "created_at": "2026-03-18T15:08:12Z",
+      "updated_at": "2026-03-18T15:08:12Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 4083293787,
+      "author": "rust-rfcbot",
+      "created_at": "2026-03-18T15:08:28Z",
+      "updated_at": "2026-03-18T15:08:28Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/153764#issuecomment-4072676081). :bell:"
+    },
+    {
+      "id": 4148233750,
+      "author": "rust-rfcbot",
+      "created_at": "2026-03-28T15:08:51Z",
+      "updated_at": "2026-03-28T15:08:51Z",
+      "body": "The final comment period, with a disposition to **close**, as per the [review above](https://github.com/rust-lang/rust/issues/153764#issuecomment-4072676081), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

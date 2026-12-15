@@ -1,0 +1,61 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 131558,
+  "title": "Lint on combining `#[no_mangle]` and `#[export_name]`",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "sassman",
+  "created_at": "2024-10-11T16:27:01Z",
+  "closed_at": "2024-12-10T13:15:05Z",
+  "labels": [
+    "L-unused_attributes",
+    "S-waiting-on-bors",
+    "T-compiler",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 2413788392,
+      "author": "davidtwco",
+      "created_at": "2024-10-15T12:32:58Z",
+      "updated_at": "2024-10-15T12:32:58Z",
+      "body": "@Urgau is happy with the state of this PR so triggering an FCP since that's what there is precedent for when adding a new lint.\n\ncc @rust-lang/lang for visibility, this seems within t-compiler's remit but just in case you disagree\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 2413788471,
+      "author": "rfcbot",
+      "created_at": "2024-10-15T12:33:00Z",
+      "updated_at": "2024-11-27T16:54:24Z",
+      "body": "Team member @davidtwco has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Aaron1011\n* [x] @cjgillot\n* [x] @compiler-errors\n* [x] @davidtwco\n* [x] @eddyb\n* [x] @estebank\n* [x] @jackh726\n* [x] @lcnr\n* [x] @matthewjasper\n* [x] @nagisa\n* [x] @oli-obk\n* [x] @petrochenkov\n* [x] @pnkfelix\n* [ ] @wesleywiser\n\nConcerns:\n\n* ~~unjustified-new-lint~~ resolved by https://github.com/rust-lang/rust/pull/131558#issuecomment--1846995236\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2420097066,
+      "author": "petrochenkov",
+      "created_at": "2024-10-17T17:23:05Z",
+      "updated_at": "2024-10-17T17:23:05Z",
+      "body": "This already fits into the existing `UNUSED_ATTRIBUTES` lint because `#[no_mangle]` is unused in this situation.\nI don't think every tiny possible niche issue needs a separate lint.\n\n@rfcbot concern unjustified-new-lint"
+    },
+    {
+      "id": 2447972060,
+      "author": "petrochenkov",
+      "created_at": "2024-10-30T18:09:49Z",
+      "updated_at": "2024-10-30T18:09:49Z",
+      "body": "@rfcbot resolve unjustified-new-lint"
+    },
+    {
+      "id": 2504361636,
+      "author": "rfcbot",
+      "created_at": "2024-11-27T16:56:04Z",
+      "updated_at": "2024-11-27T16:56:04Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/131558#issuecomment--1881178825). :bell:"
+    },
+    {
+      "id": 2525246752,
+      "author": "rfcbot",
+      "created_at": "2024-12-07T17:03:48Z",
+      "updated_at": "2024-12-07T17:03:48Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/131558#issuecomment--1881178825), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 77547,
+  "title": "stabilize union with 'ManuallyDrop' fields and 'impl Drop for Union'",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "RalfJung",
+  "created_at": "2020-10-04T20:56:54Z",
+  "closed_at": "2020-10-16T22:54:28Z",
+  "labels": [
+    "F-untagged_unions",
+    "S-waiting-on-bors",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 703338335,
+      "author": "scottmcm",
+      "created_at": "2020-10-05T00:24:53Z",
+      "updated_at": "2020-10-05T07:35:28Z",
+      "body": "We've had ~~enums~~unions of `Copy` types stable for a while, but non-`Copy` was an open question largely about the potential non-obviousness about drop glue not happening.  This proposes to sidestep that question by allowing `ManuallyDrop<T>` in unions for all `T`s, since that way people visibly opt-in to the leaking behaviour.  And that's also safe, so creating a union remains safe, even if that union has a non-drop type in it (via `ManuallyDrop`).\n\nThis also proposes allowing `Drop` implementations on union types, which seems hard to me to actually use, but I don't really have a problem with allowing if someone can find a way that they'd care.\n\nSee [the OP here](https://github.com/rust-lang/rust/pull/77547#issue-497497720) for more details.\n\n@rfcbot fcp merge\n\n--\n\n@RalfJung Would this also be enough to remove `#![feature(untagged_unions)]` from at least `core` and `std`?  I did a quick rg and everything looked like it's either using Copy types or is already doing `ManuallyDrop`."
+    },
+    {
+      "id": 703338337,
+      "author": "rfcbot",
+      "created_at": "2020-10-05T00:24:54Z",
+      "updated_at": "2020-10-16T11:22:31Z",
+      "body": "Team member @scottmcm has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @cramertj\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 703857390,
+      "author": "rfcbot",
+      "created_at": "2020-10-05T20:01:57Z",
+      "updated_at": "2020-10-05T20:01:57Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/77547#issuecomment-703338337). :bell:"
+    },
+    {
+      "id": 709560181,
+      "author": "rfcbot",
+      "created_at": "2020-10-15T20:02:38Z",
+      "updated_at": "2020-10-15T20:02:38Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/77547#issuecomment-703338337), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

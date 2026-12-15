@@ -1,0 +1,57 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 3288,
+  "title": "Don't allow unwinding from Drop impls",
+  "kind": "pull_request",
+  "state": "open",
+  "author": "Amanieu",
+  "created_at": "2022-07-05T01:02:04Z",
+  "closed_at": null,
+  "labels": [
+    "T-lang"
+  ],
+  "comments": [
+    {
+      "id": 2028021984,
+      "author": "nikomatsakis",
+      "created_at": "2024-03-30T11:35:32Z",
+      "updated_at": "2024-03-30T11:36:41Z",
+      "body": "@rfcbot fcp merge\n\nThis discussion has been ongoing for a long time and, personally, I believe it's time to move forward. I'm not sure the best *tactical* steps for rolling this out -- for example, maybe we want to begin with a lint for some time, or even issue a warning on stderr for programs that seem to be relying on this behavior. But I think strategically we should commit to this direction.\n\nTo me, the absolute strongest reason to merge this is that it helps to ensure Rust's core value of **reliability**. Unwinding is very tricky to reason about, and unwinding from *drops* -- which are not visible in the source code -- is trickier still. @m-ou-se was making the case to me just recently that there are many, many bugs from this, and it is exceedingly difficult to get right. I know from personal experience that I tend to just create a \"abort bomb\" in cases where unsafe code owns values with unknown drop. I am sure I have mixed some cases. I am also quite confident that the subtleties of the current rule (\"panic is allowed in drop but only if the drop is known not to execute during unwinding\") are not well understood (we've seen it on this thread).\n\nAnother reason is that the vast majority of production users I have spoken with either (a) run with `panic=abort`, in which case this does not affect them; or (b) eventually abort the process anyway, in which case this likely does not affect them and in any case is not a major change; or (c) have bugs. ;) OK, (c) is editorializing. \n\nI definitely see some cost here. It's a backwards incompatible change. There are times where panic in a drop is undeniably *handy*. I think we should pursue those independently as they arise (for example, there's been some recent discussion around adding a defer-like construct, which raises interesting questions about whether it should be able to panic as well)."
+    },
+    {
+      "id": 2028021992,
+      "author": "rfcbot",
+      "created_at": "2024-03-30T11:35:34Z",
+      "updated_at": "2024-05-09T14:43:25Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @pnkfelix\n* [ ] @scottmcm\n* [ ] @tmandry\n\nConcerns:\n\n* describe alternatives (https://github.com/rust-lang/rfcs/pull/3288#issuecomment-2102803393)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2093295955,
+      "author": "RalfJung",
+      "created_at": "2024-05-03T15:58:53Z",
+      "updated_at": "2024-05-03T16:00:10Z",
+      "body": "> The Alternatives section ought to explain, for each rejected alternative, why that option has been rejected.\n\nFWIW, I agree. I don't have a strong opinion either way for this RFC: from an unsafe code perspective, it'd be very nice to have to worry about fewer unwinding points -- but it's not clear that by \"just\" removing drops from the picture, we are making a significant enough dent here; there's still an unwinding point at each function call after all. But there are some interesting alternatives -- not just a lint; thanks to all the C-unwind work (that happened after this PR was initiated), the `#[rustc_nounwind]` attribute is now a safe attribute that turns all unwinding out of a function into aborts. So another possibility would be to let unsafe code opt-in not worry about unwinding by stabilizing some form of this attribute. The attribute could even work on a scope smaller than an entire function (that should be fairly easy to implement with the same approach that backs rustc_nounwind): we could have `#[no_unwind] { ... }` blocks.\n\nAs a t-lang advisor, I'd like to register this as a formal concern: to better describe the possible alternatives and explain why they are worse than the proposed solution.\n@rfcbot concern alternatives\n(AFAIK rfcbot doesn't understand the t-lang advisor role, so could a t-lang team member please tell the bot about this?)"
+    },
+    {
+      "id": 2102803393,
+      "author": "nikomatsakis",
+      "created_at": "2024-05-09T14:43:21Z",
+      "updated_at": "2024-05-09T14:43:29Z",
+      "body": "@rfcbot concern describe alternatives\n\nRalf writes:\n\n> As a t-lang advisor, I'd like to register this as a formal concern: to better describe the possible alternatives and explain why they are worse than the proposed solution.\n>\n> (AFAIK rfcbot doesn't understand the t-lang advisor role, so could a t-lang team member please tell the bot about this?)"
+    },
+    {
+      "id": 2614707306,
+      "author": "traviscross",
+      "created_at": "2025-01-27T01:41:42Z",
+      "updated_at": "2025-01-27T01:41:42Z",
+      "body": "@rfcbot fcp cancel\n\nThis FCP has stalled out, so let's cancel it.  If it's to be proposed again, we should ensure that the concern noted in https://github.com/rust-lang/rfcs/pull/3288#issuecomment-2093295955 is first addressed in the text.\n"
+    },
+    {
+      "id": 2614707347,
+      "author": "rfcbot",
+      "created_at": "2025-01-27T01:41:45Z",
+      "updated_at": "2025-01-27T01:41:45Z",
+      "body": "@traviscross proposal cancelled."
+    }
+  ]
+}

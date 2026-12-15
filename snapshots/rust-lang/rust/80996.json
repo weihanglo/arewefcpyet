@@ -1,0 +1,37 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 80996,
+  "title": "Tracking Issue for bound_as_ref",
+  "kind": "issue",
+  "state": "open",
+  "author": "glittershark",
+  "created_at": "2021-01-14T02:15:58Z",
+  "closed_at": null,
+  "labels": [
+    "C-tracking-issue",
+    "T-libs"
+  ],
+  "comments": [
+    {
+      "id": 870150662,
+      "author": "dtolnay",
+      "created_at": "2021-06-29T01:07:10Z",
+      "updated_at": "2021-06-29T01:10:01Z",
+      "body": "@rfcbot poll libs-api Delete `core::ops::Bound::as_mut` because it is useless as far as any of us can tell\n@rfcbot poll libs-api Keep `core::ops::Bound::as_mut` because wherever a `as_ref` exists, so must `as_mut`, even if useless"
+    },
+    {
+      "id": 870150668,
+      "author": "rfcbot",
+      "created_at": "2021-06-29T01:07:10Z",
+      "updated_at": "2026-06-07T15:06:19Z",
+      "body": "@dtolnay has asked teams: T-libs-api, for consensus on: \n > Delete `core::ops::Bound::as_mut` because it is useless as far as any of us can tell\n\n* [ ] @Amanieu\n* [ ] @BurntSushi\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [ ] @m-ou-se\n* [x] @yaahc\n"
+    },
+    {
+      "id": 870150679,
+      "author": "rfcbot",
+      "created_at": "2021-06-29T01:07:11Z",
+      "updated_at": "2022-07-25T20:12:22Z",
+      "body": "Team member @dtolnay has asked teams: T-libs-api, for consensus on: \n > Keep `core::ops::Bound::as_mut` because wherever a `as_ref` exists, so must `as_mut`, even if useless\n\n* [ ] @Amanieu\n* [ ] @BurntSushi\n* [ ] @dtolnay\n* [ ] @joshtriplett\n* [x] @m-ou-se\n* [ ] @yaahc\n"
+    }
+  ]
+}

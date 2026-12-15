@@ -1,0 +1,50 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 126877,
+  "title": "CloneToUninit impls",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "GrigorenkoPV",
+  "created_at": "2024-06-23T20:11:54Z",
+  "closed_at": "2024-08-17T14:06:59Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "perf-regression",
+    "perf-regression-triaged",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 2218864264,
+      "author": "dtolnay",
+      "created_at": "2024-07-09T22:49:40Z",
+      "updated_at": "2024-07-09T22:49:40Z",
+      "body": "@rust-lang/libs-api:\n@rfcbot fcp merge\n\nThis PR has the immediate, stable consequence that [`Rc::make_mut`](https://doc.rust-lang.org/nightly/std/rc/struct.Rc.html#method.make_mut) and [`Arc::make_mut`](https://doc.rust-lang.org/nightly/std/sync/struct.Arc.html#method.make_mut) become usable with `Rc<str>`, `Rc<CStr>`, `Rc<OsStr>`, `Rc<Path>` and `Arc<_>` of the same 4 dynamically sized types.\n\nAll of these types are real types that are constructible via a variety of `From` and `Default` impls.\n\n```rust\nimpl Default for Rc<str>;\nimpl From<String> for Rc<str>;\nimpl From<&str> for Rc<str>;\n\nimpl Default for Rc<CStr>;\nimpl From<CString> for Rc<CStr>;\nimpl From<&CStr> for Rc<CStr>;\n\nimpl From<OsString> for Rc<OsStr>;\nimpl From<&OsStr> for Rc<OsStr>;\n\nimpl From<PathBuf> for Rc<Path>;\nimpl From<&Path> for Rc<Path>;\n\n// and all the same for Arc\n```\n\nAfter using `make_mut` to obtain a `&mut T`, the caller can go on to use APIs such as [`Path::as_mut_os_str`](https://doc.rust-lang.org/1.79.0/std/path/struct.Path.html#method.as_mut_os_str), [`OsStr::make_ascii_lowercase`](https://doc.rust-lang.org/1.79.0/std/ffi/struct.OsStr.html#method.make_ascii_lowercase), [`str::as_mut_bytes`](https://doc.rust-lang.org/1.79.0/std/primitive.str.html#method.as_bytes_mut), [`str::split_at_mut`](https://doc.rust-lang.org/1.79.0/std/primitive.str.html#method.split_at_mut).\n\nSeparately, this PR unblocks an upcoming change to reconcile the set of types usable with `Box::clone` and `Rc::make_mut` and `Arc::make_mut`. It makes sense having all those 3 methods support the same set of types, and shouldn't require 3 separate trait impls for each of our dynamically sized types. All 3 do basically the same thing with their generic inner type: create an allocation of the right size and clone the existing dynamically sized value into it."
+    },
+    {
+      "id": 2218864771,
+      "author": "rfcbot",
+      "created_at": "2024-07-09T22:50:13Z",
+      "updated_at": "2024-08-06T16:46:06Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [ ] @m-ou-se\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2271720843,
+      "author": "rfcbot",
+      "created_at": "2024-08-06T16:47:55Z",
+      "updated_at": "2024-08-06T16:47:55Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/126877#issuecomment--2076102525). :bell:"
+    },
+    {
+      "id": 2293839255,
+      "author": "rfcbot",
+      "created_at": "2024-08-16T16:52:07Z",
+      "updated_at": "2024-08-16T16:52:07Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/126877#issuecomment--2076102525), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 91946,
+  "title": "Tracking Issue for `io::Error::other`",
+  "kind": "issue",
+  "state": "closed",
+  "author": "ibraheemdev",
+  "created_at": "2021-12-15T00:56:15Z",
+  "closed_at": "2024-01-24T19:21:24Z",
+  "labels": [
+    "C-tracking-issue",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1159353255,
+      "author": "joshtriplett",
+      "created_at": "2022-06-18T03:39:39Z",
+      "updated_at": "2022-06-18T03:39:39Z",
+      "body": "I'm not aware of any blockers on this one, and I know it'd be useful in real code.\n\n@rust-lang/libs-api, shall we stabilize `io::Error::other`?\n\n@rfcbot merge"
+    },
+    {
+      "id": 1159353256,
+      "author": "rfcbot",
+      "created_at": "2022-06-18T03:39:40Z",
+      "updated_at": "2023-08-22T13:19:23Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [ ] @m-ou-se\n* [ ] @yaahc\n\nConcerns:\n\n* ~~into-box~~ resolved by https://github.com/rust-lang/rust/issues/91946#issuecomment-1577988533\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1170457420,
+      "author": "joshtriplett",
+      "created_at": "2022-06-29T20:22:21Z",
+      "updated_at": "2022-06-29T20:22:21Z",
+      "body": "@rfcbot concern into-box"
+    },
+    {
+      "id": 1577988533,
+      "author": "joshtriplett",
+      "created_at": "2023-06-06T06:26:06Z",
+      "updated_at": "2023-06-06T06:26:06Z",
+      "body": "> I believe this is exactly what @joshtriplett wanted to avoid with his proposal: to make sure it's only used for `other(some_underlying_error)` and not for `other(\"some literal message\")`.\n\nI do think it's perfectly fine to support a string or similar; that's not my concern here at all. I wanted to raise the question, before we commit to this API, of whether this API makes it harder for us to optimize `io::Error` further in the future.\n\nI don't feel strongly about this. If folks feel either that this doesn't preclude such future optimizations or that other aspects of `io::Error` already preclude those optimizations, I don't want to block this on that basis.\n\n@rfcbot resolved into-box"
+    },
+    {
+      "id": 1688178837,
+      "author": "rfcbot",
+      "created_at": "2023-08-22T13:21:34Z",
+      "updated_at": "2023-08-22T13:21:34Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/91946#issuecomment-1159353256). :bell:"
+    },
+    {
+      "id": 1702743080,
+      "author": "rfcbot",
+      "created_at": "2023-09-01T13:22:48Z",
+      "updated_at": "2023-09-01T13:22:48Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/91946#issuecomment-1159353256), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

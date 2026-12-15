@@ -1,0 +1,47 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 141043,
+  "title": "Permit duplicate imports",
+  "kind": "pull_request",
+  "state": "open",
+  "author": "jswrenn",
+  "created_at": "2025-05-15T17:01:33Z",
+  "closed_at": null,
+  "labels": [
+    "I-lang-radar",
+    "S-waiting-on-documentation",
+    "S-waiting-on-t-lang",
+    "T-lang",
+    "needs-fcp"
+  ],
+  "comments": [
+    {
+      "id": 2888412695,
+      "author": "traviscross",
+      "created_at": "2025-05-17T14:00:31Z",
+      "updated_at": "2025-05-17T14:00:31Z",
+      "body": "> However, the warn-by-default `unusued_import` lint already effectively nudges against duplicate imports. I think we could permit duplicate imports of the the same item — for all kinds of items — without issue.\n\nI agree.  And working to specify our language has me in the mood to prefer being consistent where possible rather than adding little carve-outs here and there.  So I propose that we allow duplicate imports of the same item for all namespaces.\n\n@rfcbot fcp merge\n"
+    },
+    {
+      "id": 2888412700,
+      "author": "rfcbot",
+      "created_at": "2025-05-17T14:00:32Z",
+      "updated_at": "2025-07-02T15:32:30Z",
+      "body": "Team member @traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @joshtriplett\n* [ ] @nikomatsakis\n* [ ] @scottmcm\n* [ ] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3028328692,
+      "author": "traviscross",
+      "created_at": "2025-07-02T15:35:41Z",
+      "updated_at": "2025-07-02T15:35:41Z",
+      "body": "We talked about this in triage today and decided to cancel to the FCP.\n\n@rfcbot fcp cancel"
+    },
+    {
+      "id": 3028328799,
+      "author": "rfcbot",
+      "created_at": "2025-07-02T15:35:43Z",
+      "updated_at": "2025-07-02T15:35:43Z",
+      "body": "@traviscross proposal cancelled."
+    }
+  ]
+}

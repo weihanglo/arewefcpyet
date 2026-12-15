@@ -1,0 +1,50 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 116113,
+  "title": " Generalize `{Rc,Arc}::make_mut()` to unsized types.",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "kpreid",
+  "created_at": "2023-09-23T23:45:23Z",
+  "closed_at": "2024-06-22T18:47:06Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "S-waiting-on-fcp",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "perf-regression",
+    "perf-regression-triaged"
+  ],
+  "comments": [
+    {
+      "id": 1732804985,
+      "author": "dtolnay",
+      "created_at": "2023-09-25T02:22:02Z",
+      "updated_at": "2023-09-25T19:17:57Z",
+      "body": "@rust-lang/libs-api:\n@rfcbot fcp merge\n\nThis PR generalizes `Rc::make_mut` and `Arc::make_mut`. Previous signature:\n\n```rust\nimpl<T, A> A/Rc<T, A>\nwhere\n    T: Clone,\n    A: Allocator + Clone,\n{\n    pub fn make_mut(this: &mut Self) -> &mut T;\n}\n```\n\nNew signature: same thing but with `T: core::clone::CloneToUninit`, which is a new trait that is implemented for `T: Clone` and separately for `[T] where T: Clone`. The `CloneToUninit` trait is **not** being stabilized in this PR. However `make_mut` becomes insta-stable callable on `A/Rc<[T]>`, so this FCP commits to _some_ kind of trait that backs that behavior.\n\nThe details of the trait are free to be arbitrarily redesigned even after the generalized `make_mut` is stable. In the worst case, we're free to switch to one that is completely specific to `make_mut` (a hypothetical `CanMakeMut` trait) with 2 impls for the Sized behavior and the slice behavior.\n\nIn my opinion, having a single `make_mut` associated function is better than having separate `make_mut` and `make_mut_slice` and `make_mut_str` etc.\n\nAs a followup after this PR, I'd like to replace some of the bespoke `Box::clone` impls with new `CloneToUninit` impls: see https://github.com/rust-lang/rust/pull/116113#discussion_r1335305435. Then `Box::clone` and `A/Rc::make_mut` will support the same set of types, which makes sense.\n\nI don't think `CloneToUninit` is perma-unstable. There are some details to figure out that are not part of this FCP (see https://github.com/rust-lang/rust/pull/116113#discussion_r1335303908). There will be a tracking issue for the trait and I am optimistic we'll have something that can be stabilized."
+    },
+    {
+      "id": 1732804997,
+      "author": "rfcbot",
+      "created_at": "2023-09-25T02:22:03Z",
+      "updated_at": "2024-06-11T15:29:22Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @BurntSushi\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [x] @m-ou-se\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2161058046,
+      "author": "rfcbot",
+      "created_at": "2024-06-11T15:31:44Z",
+      "updated_at": "2024-06-11T15:31:44Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/116113#issuecomment-1732804997). :bell:"
+    },
+    {
+      "id": 2182990050,
+      "author": "rfcbot",
+      "created_at": "2024-06-21T15:39:53Z",
+      "updated_at": "2024-06-21T15:39:53Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/116113#issuecomment-1732804997), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

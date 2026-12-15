@@ -1,0 +1,48 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 107200,
+  "title": "io: soften ‘at most one write attempt’ requirement in io::Write::write",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "mina86",
+  "created_at": "2023-01-22T16:18:15Z",
+  "closed_at": "2023-06-18T12:45:55Z",
+  "labels": [
+    "A-io",
+    "S-waiting-on-bors",
+    "T-bootstrap",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1411456661,
+      "author": "joshtriplett",
+      "created_at": "2023-02-01T04:45:03Z",
+      "updated_at": "2023-02-01T04:45:03Z",
+      "body": "We talked about this in the @rust-lang/libs-api meeting today.\n\n`BufWriter` already behaves like this, and we don't probably want to change that (because doing so would add extra copying into the buffer), so we should document the expectation. Given that:\n\n@rfcbot merge"
+    },
+    {
+      "id": 1411456681,
+      "author": "rfcbot",
+      "created_at": "2023-02-01T04:45:04Z",
+      "updated_at": "2023-02-28T18:47:39Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [ ] @m-ou-se\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1448523174,
+      "author": "rfcbot",
+      "created_at": "2023-02-28T16:56:20Z",
+      "updated_at": "2023-02-28T16:56:20Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/107200#issuecomment-1411456681). :bell:"
+    },
+    {
+      "id": 1464102807,
+      "author": "rfcbot",
+      "created_at": "2023-03-10T17:03:07Z",
+      "updated_at": "2023-03-10T17:03:07Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/107200#issuecomment-1411456681), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

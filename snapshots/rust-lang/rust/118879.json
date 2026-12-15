@@ -1,0 +1,57 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 118879,
+  "title": "Lint singleton gaps after exclusive ranges",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "Nadrieril",
+  "created_at": "2023-12-12T16:05:02Z",
+  "closed_at": "2024-03-09T06:22:17Z",
+  "labels": [
+    "A-diagnostics",
+    "A-exhaustiveness-checking",
+    "F-exclusive_range_pattern",
+    "S-waiting-on-bors",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors"
+  ],
+  "comments": [
+    {
+      "id": 1964976762,
+      "author": "scottmcm",
+      "created_at": "2024-02-26T19:07:03Z",
+      "updated_at": "2024-02-26T19:07:03Z",
+      "body": "I think it makes sense to have a lint to help people who may have accidentally used `..` out of habit from somewhere else when they meant `..=`.  I'm happy saying \"no, don't have `1..10` and `11..20` arms next to each other; if you want to skip something do `1..=9` and `11..=19` instead\" -- aka there's a way to resolve this that's not just allowing the lint.\n\n@rfcbot fcp merge\n\nI personally would recommend `1..N` + `N..20` for non-overlapping arms because the \"split without ±1\" forms are better ([EWD831](https://www.cs.utexas.edu/users/EWD/transcriptions/EWD08xx/EWD831.html)) in general for numbers.  But I'm happy to leave it up to the diagnostics experts exactly what we should recommend here.  (And if the suggestion changes after we stabilize more things, that's good too.)\n"
+    },
+    {
+      "id": 1964976990,
+      "author": "rfcbot",
+      "created_at": "2024-02-26T19:07:07Z",
+      "updated_at": "2024-02-28T18:01:11Z",
+      "body": "Team member @scottmcm has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n* [x] @tmandry\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1965645188,
+      "author": "tmandry",
+      "created_at": "2024-02-27T01:49:09Z",
+      "updated_at": "2024-02-27T01:49:09Z",
+      "body": "Thanks for following through on implementing this lint, @Nadrieril!\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 1966015698,
+      "author": "rfcbot",
+      "created_at": "2024-02-27T08:23:21Z",
+      "updated_at": "2024-02-27T08:23:21Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/118879#issuecomment-1964976990). :bell:"
+    },
+    {
+      "id": 1985260151,
+      "author": "rfcbot",
+      "created_at": "2024-03-08T08:30:00Z",
+      "updated_at": "2024-03-08T08:30:00Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/118879#issuecomment-1964976990), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

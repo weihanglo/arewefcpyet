@@ -1,0 +1,55 @@
+{
+  "repo": "rust-lang/unsafe-code-guidelines",
+  "number": 176,
+  "title": "Remove size != stride distinction for array layout",
+  "kind": "issue",
+  "state": "closed",
+  "author": "gnzlbg",
+  "created_at": "2019-07-25T16:02:19Z",
+  "closed_at": "2023-08-23T10:01:27Z",
+  "labels": [
+    "A-layout",
+    "C-editorial",
+    "T-opsem",
+    "disposition-close",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 1676159963,
+      "author": "JakobDegen",
+      "created_at": "2023-08-13T00:27:05Z",
+      "updated_at": "2023-08-13T00:27:35Z",
+      "body": "I thought about this a bit and decided that it's worth having an FCP on the procedural component of this.\n\nThe Rust language, as it exists today, does not distinguish between size and stride. This FCP proposes that we close this issue and that T-opsem write its spec and other documents without support for such a distinction.\n\nThis FCP does not exclude a future change to the language to support size != stride. However, if any proposal for such a change were made, that proposal would be responsible for exaplaining how the opsem and layouts change to accommodate such a distinction.\n\n@rfcbot close"
+    },
+    {
+      "id": 1676160052,
+      "author": "JakobDegen",
+      "created_at": "2023-08-13T00:27:43Z",
+      "updated_at": "2023-08-13T00:27:43Z",
+      "body": "I thought about this a bit and decided that it's worth having an FCP on the procedural component of this.\n\nThe Rust language, as it exists today, does not distinguish between size and stride. This FCP proposes that we close this issue and that T-opsem write its spec and other documents without support for such a distinction.\n\nThis FCP does not exclude a future change to the language to support size != stride. However, if any proposal for such a change were made, that proposal would be responsible for exaplaining how the opsem and layouts change to accommodate such a distinction.\n\n@rfcbot close"
+    },
+    {
+      "id": 1676168154,
+      "author": "rfcbot",
+      "created_at": "2023-08-13T00:58:27Z",
+      "updated_at": "2023-08-13T11:15:34Z",
+      "body": "Team member @JakobDegen has proposed to close this. The next step is review by the rest of the tagged team members:\n\n* [x] @CAD97\n* [x] @JakobDegen\n* [x] @RalfJung\n* [x] @digama0\n* [x] @saethlin\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1676202361,
+      "author": "rfcbot",
+      "created_at": "2023-08-13T03:10:59Z",
+      "updated_at": "2023-08-13T03:10:59Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/unsafe-code-guidelines/issues/176#issuecomment-1676168154). :bell:"
+    },
+    {
+      "id": 1689213121,
+      "author": "rfcbot",
+      "created_at": "2023-08-23T03:17:19Z",
+      "updated_at": "2023-08-23T03:17:19Z",
+      "body": "The final comment period, with a disposition to **close**, as per the [review above](https://github.com/rust-lang/unsafe-code-guidelines/issues/176#issuecomment-1676168154), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

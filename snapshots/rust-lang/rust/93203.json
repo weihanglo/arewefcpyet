@@ -1,0 +1,91 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 93203,
+  "title": "Tracking Issue for scoped threads",
+  "kind": "issue",
+  "state": "closed",
+  "author": "m-ou-se",
+  "created_at": "2022-01-22T14:52:22Z",
+  "closed_at": "2022-06-17T02:32:24Z",
+  "labels": [
+    "A-runtime",
+    "C-tracking-issue",
+    "E-needs-test",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 1075284785,
+      "author": "m-ou-se",
+      "created_at": "2022-03-22T14:54:09Z",
+      "updated_at": "2022-03-22T14:54:09Z",
+      "body": "@rfcbot merge\n\nWhile the implementation is pretty new, the design of this API has been around for a while. There was just one open question of whether it was possible to remove the (unnecessary) scope argument to the thread closures. As it turns out, that was possible, and was done in https://github.com/rust-lang/rust/pull/94559\n\nOther than that, there are no more open design questions and I feel the design space has been properly explored.\n\nThe top comment on this thread contains the up-to-date overview and history, including links to the documentation: https://github.com/rust-lang/rust/issues/93203#issue-1111587794"
+    },
+    {
+      "id": 1075284811,
+      "author": "rfcbot",
+      "created_at": "2022-03-22T14:54:10Z",
+      "updated_at": "2022-05-31T11:11:35Z",
+      "body": "Team member @m-ou-se has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [x] @m-ou-se\n* [ ] @yaahc\n\nConcerns:\n\n* ~~borrow function arg ref example~~ resolved by https://github.com/rust-lang/rust/issues/93203#issuecomment-1141995810\n* ~~stabilization speed~~ resolved by https://github.com/rust-lang/rust/issues/93203#issuecomment-1129414990\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1075300978,
+      "author": "joshtriplett",
+      "created_at": "2022-03-22T15:08:11Z",
+      "updated_at": "2022-03-22T15:08:11Z",
+      "body": "@m-ou-se Thanks for the clarification!\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 1080034503,
+      "author": "rfcbot",
+      "created_at": "2022-03-27T22:41:28Z",
+      "updated_at": "2022-03-27T22:41:28Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/93203#issuecomment-1075284811). :bell:"
+    },
+    {
+      "id": 1083150206,
+      "author": "yaahc",
+      "created_at": "2022-03-30T13:36:10Z",
+      "updated_at": "2022-03-30T13:40:46Z",
+      "body": "@rfcbot concern stabilization speed\n\nShould have made this explicit before with my earlier comments.  Im concerned with how quickly we're moving forward with this stabilization and what it means for how we view nightly as a tool for testing our APIs and gathering feedback. "
+    },
+    {
+      "id": 1084726123,
+      "author": "m-ou-se",
+      "created_at": "2022-03-31T15:09:22Z",
+      "updated_at": "2022-03-31T15:09:22Z",
+      "body": "Interesting, that definitely needs investigation.\n\n@rfcbot concern borrow function arg ref example"
+    },
+    {
+      "id": 1129414990,
+      "author": "yaahc",
+      "created_at": "2022-05-17T23:26:40Z",
+      "updated_at": "2022-05-17T23:26:40Z",
+      "body": "> * Regarding the lack-of-`feature(nll)` borrow checker error, it's a rough edge due to a borrow checker bug that one may rarely run into (easily solved with more type annotations / helping inference, by the way!), but not only would it be rare, we also know that once `feature(nll)` becomes the default we won't hit that issue anymore, which guarantees we won't have to change the API. I thus second @tyler274: making the API fully unusable just so that users don't run into the API being unusable in a few cases seems counterproductive.\n\nAre we certain this issue will be rare? The original repro in https://github.com/rust-lang/rust/issues/93203#issuecomment-1084630290 is just from using a non `'static` reference in a scoped thread, right? That seems like a primary use case to me. The only source I can find saying this is a rare issue is in https://github.com/rust-lang/rust/issues/93203#issuecomment-1095946502 but there doesn't seem to be an explanation as to why they think it is uncommon.\n\n> @yaahc has an open concern (with rfcbot) about stabilizing this too quickly without the opportunity for the community to give feedback. It's been some time since then, so that might be resolved now, but that's not up to me to decide.\n> \n> I've opened [a PR](https://github.com/rust-lang/this-week-in-rust/pull/3261) to add scoped threads to the new TWiR 'call for testing' section, which might help with getting some feedback.\n\nWith the TWiR post I think I'm relatively reassured that we will get enough eyes on this before it has a chance to stabilize, so I'll go ahead and resolve my issue for now, but if we get feedback that people are running into the NLL issue often I think we should just tie the stabilization to NLL.\n\n@rfcbot resolve stabilization speed"
+    },
+    {
+      "id": 1141995810,
+      "author": "m-ou-se",
+      "created_at": "2022-05-31T11:11:33Z",
+      "updated_at": "2022-05-31T11:11:33Z",
+      "body": "NLL is about to be stabilized: https://github.com/rust-lang/rust/pull/95565#issuecomment-1141228104\n\n@rfcbot resolve borrow function arg ref example"
+    },
+    {
+      "id": 1141995862,
+      "author": "rfcbot",
+      "created_at": "2022-05-31T11:11:37Z",
+      "updated_at": "2022-05-31T11:11:37Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/93203#issuecomment-1075284811). :bell:"
+    },
+    {
+      "id": 1152249466,
+      "author": "rfcbot",
+      "created_at": "2022-06-10T11:11:50Z",
+      "updated_at": "2022-06-10T11:11:50Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/93203#issuecomment-1075284811), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

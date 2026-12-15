@@ -1,0 +1,51 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 101947,
+  "title": "Don't normalize in AstConv",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "aliemjay",
+  "created_at": "2022-09-17T18:43:26Z",
+  "closed_at": "2023-01-09T18:20:15Z",
+  "labels": [
+    "A-borrow-checker",
+    "S-waiting-on-bors",
+    "T-bootstrap",
+    "T-types",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "perf-regression",
+    "perf-regression-triaged"
+  ],
+  "comments": [
+    {
+      "id": 1324947481,
+      "author": "lcnr",
+      "created_at": "2022-11-23T11:57:46Z",
+      "updated_at": "2022-11-23T12:00:22Z",
+      "body": "While this PR unblocks future work, its only user-facing impact is that we now check the constraints **used to normalize** projections in user-types during borrowck. We do not yet check that the types used in projections themselves are well-formed.\n\nThat is implemented #104746 which needs a separate crater run. We found a single regression on crater as stated in https://github.com/rust-lang/rust/pull/101947#issuecomment-1321915979.\n\n```rust\ntrait Trait {\n    type Ty;\n}\n\nimpl Trait for &'static () {\n    type Ty = ();\n}\nimpl<'a, 'b> Trait for &'a &'b () {\n    type Ty = ();\n}\n\nfn ok_to_err<'a>() {\n    None::<<&'a () as Trait>::Ty>;\n    //~^ ERROR lifetime may not live long enough\n}\n\nfn still_accepted<'a>() {\n    None::<<&'static &'a () as Trait>::Ty>;\n    // The `'a: 'static` bound is part of the WF requirements\n    // of `&'static &'a ()`, not a bound on the impl.\n}\n```\n\n@rfcbot fcp merge\n"
+    },
+    {
+      "id": 1324947512,
+      "author": "rfcbot",
+      "created_at": "2022-11-23T11:57:47Z",
+      "updated_at": "2022-12-11T01:58:05Z",
+      "body": "Team member @lcnr has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @compiler-errors\n* [x] @jackh726\n* [x] @lcnr\n* [ ] @nikomatsakis\n* [x] @oli-obk\n* [ ] @spastorino\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1345432969,
+      "author": "rfcbot",
+      "created_at": "2022-12-11T01:59:38Z",
+      "updated_at": "2022-12-11T01:59:38Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/101947#issuecomment-1324947512). :bell:"
+    },
+    {
+      "id": 1360730132,
+      "author": "rfcbot",
+      "created_at": "2022-12-21T02:30:44Z",
+      "updated_at": "2022-12-21T02:30:44Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/101947#issuecomment-1324947512), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

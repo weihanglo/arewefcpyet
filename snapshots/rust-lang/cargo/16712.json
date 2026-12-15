@@ -1,0 +1,76 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 16712,
+  "title": "cargo clean: Add target directory validation",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "TanmayArya-1p",
+  "created_at": "2026-03-05T23:20:32Z",
+  "closed_at": "2026-04-12T20:45:24Z",
+  "labels": [
+    "A-cli",
+    "Command-clean",
+    "T-cargo",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 4035489777,
+      "author": "weihanglo",
+      "created_at": "2026-03-11T01:09:47Z",
+      "updated_at": "2026-03-11T01:10:38Z",
+      "body": "I knew we discussed this during [a meeting](https://github.com/rust-lang/cargo-team/blob/main/meetings/sync-meeting/2025-11-11.md) last year, but for a behavior change it is still better to have a formal record and give members time to think about it offline. Hence\n\n@rfcbot fcp merge cargo\n\nThis implements the target-dir validation described in <https://github.com/rust-lang/cargo/issues/9192#issuecomment-3517689516>. \n\n* If `--target-dir` is passed, `cargo clean` now hard-errors unless the directory contains a valid `CACHEDIR.TAG`.\n* Otherwise, if the explicit target-dir comes from config, `cargo clean` emits a future-incompat warning if it doesn't contain a valid `CACHEDIR.TAG`\n\nThis also adds an extra validation that if target-dir points to a file, errors out.\n\n"
+    },
+    {
+      "id": 4035491505,
+      "author": "weihanglo",
+      "created_at": "2026-03-11T01:10:20Z",
+      "updated_at": "2026-03-26T21:16:29Z",
+      "body": "I knew we discussed this during [a meeting](https://github.com/rust-lang/cargo-team/blob/main/meetings/sync-meeting/2025-11-11.md) last year, but for a behavior change it is still better to have a formal record and give members time to think about it offline. Hence\n\n@rfcbot fcp merge cargo\n\nThis implements the target-dir validation described in <https://github.com/rust-lang/cargo/issues/9192#issuecomment-3517689516>. \n\n* If `--target-dir` is passed, `cargo clean` now hard-errors unless the directory contains a valid `CACHEDIR.TAG`.\n* ~~Otherwise, if the explicit target-dir comes from config, `cargo clean` emits a future-incompat warning if it doesn't contain a valid `CACHEDIR.TAG`~~ See <https://github.com/rust-lang/cargo/pull/16712#issuecomment-4137329386>\n\n~~This also adds an extra validation that if target-dir points to a file, errors out.~~ We decided to split this out to its own PR rust-lang/cargo#16765 as it is less controversial.\n\n"
+    },
+    {
+      "id": 4035491586,
+      "author": "rust-rfcbot",
+      "created_at": "2026-03-11T01:10:22Z",
+      "updated_at": "2026-04-02T20:09:17Z",
+      "body": "Team member @weihanglo has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @0xPoe\n* [x] @Eh2406\n* [ ] @Muscraft\n* [x] @arlosi\n* [x] @ehuss\n* [x] @epage\n* [x] @joshtriplett\n* [x] @weihanglo\n\nConcerns:\n\n* ~~future-incompat~~ resolved by https://github.com/rust-lang/cargo/pull/16712#issuecomment-4180213164\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 4132327897,
+      "author": "rust-rfcbot",
+      "created_at": "2026-03-26T07:31:15Z",
+      "updated_at": "2026-03-26T07:31:15Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/cargo/pull/16712#issuecomment-4035491586). :bell:"
+    },
+    {
+      "id": 4136686331,
+      "author": "epage",
+      "created_at": "2026-03-26T17:07:49Z",
+      "updated_at": "2026-03-26T17:07:49Z",
+      "body": "@rfcbot fcp concern future-incompat\n\nSee thread starting at https://github.com/rust-lang/cargo/pull/16712#issuecomment-4118590982"
+    },
+    {
+      "id": 4180213164,
+      "author": "epage",
+      "created_at": "2026-04-02T20:09:02Z",
+      "updated_at": "2026-04-02T20:09:02Z",
+      "body": "@rfcbot fcp resolved future-incompat"
+    },
+    {
+      "id": 4180214448,
+      "author": "rust-rfcbot",
+      "created_at": "2026-04-02T20:09:15Z",
+      "updated_at": "2026-04-02T20:09:15Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/cargo/pull/16712#issuecomment-4035491586). :bell:"
+    },
+    {
+      "id": 4232653871,
+      "author": "rust-rfcbot",
+      "created_at": "2026-04-12T20:10:30Z",
+      "updated_at": "2026-04-12T20:10:30Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/cargo/pull/16712#issuecomment-4035491586), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 40062,
+  "title": "Tracking issue for Vec::remove_item",
+  "kind": "issue",
+  "state": "closed",
+  "author": "madseagames",
+  "created_at": "2017-02-23T16:17:14Z",
+  "closed_at": "2021-01-14T23:07:33Z",
+  "labels": [
+    "A-slice-vec",
+    "B-unstable",
+    "C-tracking-issue",
+    "I-libs-radar",
+    "T-libs-api",
+    "disposition-close",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 373913140,
+      "author": "SimonSapin",
+      "created_at": "2018-03-17T11:29:36Z",
+      "updated_at": "2018-03-17T11:29:36Z",
+      "body": "This has been in nightly for a year with no issue reported on the method itself. There are proposals for additional methods, but that shouldn’t block this one. Please submit separate PRs or RFCs.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 373913141,
+      "author": "rfcbot",
+      "created_at": "2018-03-17T11:29:36Z",
+      "updated_at": "2019-02-20T18:16:30Z",
+      "body": "Team member @SimonSapin has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Kimundi\n* [x] @SimonSapin\n* [ ] @alexcrichton\n* [x] @aturon\n* [x] @dtolnay\n* [x] @sfackler\n* [x] @withoutboats\n\nConcerns:\n\n* ~~rationale-and-vecdeque~~ resolved by https://github.com/rust-lang/rust/issues/40062#issuecomment-465694305\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 374223786,
+      "author": "alexcrichton",
+      "created_at": "2018-03-19T14:07:27Z",
+      "updated_at": "2018-03-19T14:07:27Z",
+      "body": "@rfcbot concern rationale-and-vecdeque\n\nJust gonna formally register @gnzlbg's concern above"
+    },
+    {
+      "id": 465694305,
+      "author": "alexcrichton",
+      "created_at": "2019-02-20T18:16:29Z",
+      "updated_at": "2019-02-20T18:16:29Z",
+      "body": "@rfcbot resolve rationale-and-vecdeque\n\nI don't want to personally be on the hook for blocking this any more"
+    },
+    {
+      "id": 465694315,
+      "author": "rfcbot",
+      "created_at": "2019-02-20T18:16:31Z",
+      "updated_at": "2019-02-20T18:16:31Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/40062#issuecomment-373913141). :bell:"
+    },
+    {
+      "id": 468946403,
+      "author": "rfcbot",
+      "created_at": "2019-03-02T18:23:13Z",
+      "updated_at": "2019-03-02T18:23:13Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/40062#issuecomment-373913141), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    },
+    {
+      "id": 572977127,
+      "author": "Pauan",
+      "created_at": "2020-01-10T10:23:26Z",
+      "updated_at": "2020-01-10T10:23:26Z",
+      "body": "Unless a concern is made with `@rfcbot concern` by a relevant team member, then it won't stop FCP. And it won't go into FCP unless the majority of team members have voted for it (and there aren't any formal concerns listed).\n\nSo the fact it passed FCP means that all relevant team members [explicitly and intentionally marked](https://github.com/rust-lang/rust/issues/40062#issuecomment-373913141) that they were okay with the current design and did not have any outstanding concerns at the time. Things do not go into FCP simply because it's been \"sitting around too long\".\n\nOf course if any team members *do* have any concerns, now would be the best time to make them."
+    },
+    {
+      "id": 590186866,
+      "author": "dtolnay",
+      "created_at": "2020-02-24T06:46:32Z",
+      "updated_at": "2020-02-24T19:44:33Z",
+      "body": "Per https://github.com/rust-lang/rust/issues/40062#issuecomment-583911228, I think we should go ahead and remove [`Vec::remove_item`](https://doc.rust-lang.org/nightly/std/vec/struct.Vec.html#method.remove_item).\n\n@rfcbot fcp close"
+    },
+    {
+      "id": 590513960,
+      "author": "dtolnay",
+      "created_at": "2020-02-24T19:43:47Z",
+      "updated_at": "2020-02-24T19:44:39Z",
+      "body": "@rfcbot fcp cancel"
+    },
+    {
+      "id": 590513965,
+      "author": "rfcbot",
+      "created_at": "2020-02-24T19:43:48Z",
+      "updated_at": "2020-02-24T19:44:44Z",
+      "body": "@dtolnay proposal cancelled."
+    },
+    {
+      "id": 590514169,
+      "author": "dtolnay",
+      "created_at": "2020-02-24T19:44:17Z",
+      "updated_at": "2020-02-24T19:44:17Z",
+      "body": "@rust-lang/libs: Per https://github.com/rust-lang/rust/issues/40062#issuecomment-583911228, I think we should go ahead and remove [`Vec::remove_item`](https://doc.rust-lang.org/nightly/std/vec/struct.Vec.html#method.remove_item).\n\n@rfcbot fcp close"
+    },
+    {
+      "id": 590514180,
+      "author": "rfcbot",
+      "created_at": "2020-02-24T19:44:18Z",
+      "updated_at": "2020-08-29T20:37:33Z",
+      "body": "Team member @dtolnay has proposed to close this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @KodrAus\n* [x] @SimonSapin\n* [x] @dtolnay\n* [ ] @sfackler\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 614001099,
+      "author": "rfcbot",
+      "created_at": "2020-04-15T12:14:23Z",
+      "updated_at": "2020-04-15T12:14:23Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/40062#issuecomment-590514180). :bell:"
+    },
+    {
+      "id": 619370458,
+      "author": "rfcbot",
+      "created_at": "2020-04-25T12:14:54Z",
+      "updated_at": "2020-04-25T12:14:54Z",
+      "body": "The final comment period, with a disposition to **close**, as per the [review above](https://github.com/rust-lang/rust/issues/40062#issuecomment-590514180), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

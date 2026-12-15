@@ -1,0 +1,77 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 140717,
+  "title": "Split up the `unknown_or_malformed_diagnostic_attributes` lint",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "mejrs",
+  "created_at": "2025-05-06T21:06:03Z",
+  "closed_at": "2025-07-13T04:19:03Z",
+  "labels": [
+    "A-attributes",
+    "I-lang-radar",
+    "S-waiting-on-bors",
+    "T-compiler",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors"
+  ],
+  "comments": [
+    {
+      "id": 2859370172,
+      "author": "joshtriplett",
+      "created_at": "2025-05-07T17:02:34Z",
+      "updated_at": "2025-05-07T17:02:34Z",
+      "body": "This seems consistent with how `diagnostic` attributes are intended to be used, and useful for ensuring that when you `allow` one of them because you know what you're doing, you still benefit from the other warnings.\n\n@rfcbot merge"
+    },
+    {
+      "id": 2859370270,
+      "author": "rfcbot",
+      "created_at": "2025-05-07T17:02:37Z",
+      "updated_at": "2025-05-28T16:51:25Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [ ] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2859371232,
+      "author": "traviscross",
+      "created_at": "2025-05-07T17:02:55Z",
+      "updated_at": "2025-05-07T17:02:55Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 2898794940,
+      "author": "tmandry",
+      "created_at": "2025-05-21T18:00:07Z",
+      "updated_at": "2025-05-21T18:00:07Z",
+      "body": "@rfcbot reviewed\n\nI think we definitely want to split out the \"unknown\" case for the reason given in the description. I feel less strongly about the other cases, but I can imagine wanting to allow those because of version skew, e.g. when a lint doesn't apply to certain item kinds in older versions of the compiler but does in newer versions."
+    },
+    {
+      "id": 2916997535,
+      "author": "tmandry",
+      "created_at": "2025-05-28T16:50:21Z",
+      "updated_at": "2025-05-28T16:50:21Z",
+      "body": "@rfcbot reviewed\n\nTrying again."
+    },
+    {
+      "id": 2917000457,
+      "author": "traviscross",
+      "created_at": "2025-05-28T16:51:37Z",
+      "updated_at": "2025-05-28T16:51:37Z",
+      "body": "@rfcbot ping"
+    },
+    {
+      "id": 2917000677,
+      "author": "rfcbot",
+      "created_at": "2025-05-28T16:51:42Z",
+      "updated_at": "2025-05-28T16:51:42Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/140717#issuecomment-2859370270). :bell:"
+    },
+    {
+      "id": 2952749768,
+      "author": "rfcbot",
+      "created_at": "2025-06-07T16:54:21Z",
+      "updated_at": "2025-06-07T16:54:21Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/140717#issuecomment-2859370270), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

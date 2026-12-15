@@ -1,0 +1,44 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 153438,
+  "title": "pin!() is unsound due to coercions",
+  "kind": "issue",
+  "state": "closed",
+  "author": "theemathas",
+  "created_at": "2026-03-05T11:47:55Z",
+  "closed_at": "2026-07-20T23:01:37Z",
+  "labels": [
+    "A-coercions",
+    "A-macros",
+    "A-pin",
+    "C-bug",
+    "F-super_let",
+    "I-unsound",
+    "P-high",
+    "T-types",
+    "regression-from-stable-to-stable"
+  ],
+  "comments": [
+    {
+      "id": 4324076699,
+      "author": "theemathas",
+      "created_at": "2026-04-27T04:18:46Z",
+      "updated_at": "2026-04-27T04:18:46Z",
+      "body": "As per https://github.com/rust-lang/rust/pull/153457#issuecomment-4307571971\n\n@rust-rfcbot fcp merge types"
+    },
+    {
+      "id": 4516471981,
+      "author": "jackh726",
+      "created_at": "2026-05-22T07:37:03Z",
+      "updated_at": "2026-05-22T07:37:03Z",
+      "body": "@rust-lang/types:\n\n#153457 has been merged, which *likely* fixes this issue. We didn't close this issue, because there was some question on whether even that isn't sufficient. Effectively, there's a specific set of conditions that *if they could occur*, could lead to unsoundness: https://github.com/rust-lang/rust/pull/153457#issuecomment-4010823904\n\nAfter playing with this and thinking about it quite a bit, I couldn't convince myself that it is actually possible to meet these. If you have something in mind that you think could break this, please share. Otherwise, this should be a simple check.\n\n@rfcbot fcp close"
+    },
+    {
+      "id": 4516472319,
+      "author": "rust-rfcbot",
+      "created_at": "2026-05-22T07:37:05Z",
+      "updated_at": "2026-06-07T15:05:00Z",
+      "body": "@jackh726 has proposed to close this. The next step is review by the rest of the tagged team members:\n\n* [ ] @BoxyUwU\n* [x] @jackh726\n* [ ] @lcnr\n* [ ] @oli-obk\n* [ ] @spastorino\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    }
+  ]
+}

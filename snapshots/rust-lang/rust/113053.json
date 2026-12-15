@@ -1,0 +1,53 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 113053,
+  "title": "add notes about non-compliant FP behavior on 32bit x86 targets",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "RalfJung",
+  "created_at": "2023-06-26T11:10:10Z",
+  "closed_at": "2023-10-03T08:53:02Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1613366705,
+      "author": "pnkfelix",
+      "created_at": "2023-06-29T15:17:06Z",
+      "updated_at": "2023-06-29T15:17:06Z",
+      "body": "@rfcbot fcp merge\n\nHere's what I [wrote in zulip](https://rust-lang.zulipchat.com/#narrow/stream/213817-t-lang/topic/Document.20.28lack.20of.29.20floating.20point.20conformance.20on.20x86-32/near/370819815) about why T-lang should merge this:\n\n> my current take is: Its better for the docs to be updated to reflect reality, especially if its to point out a place where we are not conforming to an assumed specification. We can always change the docs later if we improve our conformance in some manner.\n>\n> At this point I'm not sure if we should force all such doc improvements to go through lang-team FCP, but its also safer to just do the FCP (and then let the team debate later if we want to follow less strict policy)"
+    },
+    {
+      "id": 1613366741,
+      "author": "rfcbot",
+      "created_at": "2023-06-29T15:17:08Z",
+      "updated_at": "2023-08-01T18:12:55Z",
+      "body": "Team member @pnkfelix has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n* [x] @tmandry\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1613982392,
+      "author": "tmandry",
+      "created_at": "2023-06-30T01:15:19Z",
+      "updated_at": "2023-06-30T01:15:19Z",
+      "body": "I agree we should document this, but is there any situation in which documenting it makes it harder to change in the future?\n\n(In any case I think that could be fixed by adding \"This may changed in the future\" to the docs, but not sure if it's necessary, and I don't care to block on it.)\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 1650334850,
+      "author": "rfcbot",
+      "created_at": "2023-07-25T18:30:15Z",
+      "updated_at": "2023-07-25T18:30:15Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/113053#issuecomment-1613366741). :bell:"
+    },
+    {
+      "id": 1666023781,
+      "author": "rfcbot",
+      "created_at": "2023-08-04T18:31:29Z",
+      "updated_at": "2023-08-04T18:31:29Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/113053#issuecomment-1613366741), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

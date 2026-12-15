@@ -1,0 +1,122 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 120808,
+  "title": "Split elided_lifetime_in_paths into finer-grained lints",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "shepmaster",
+  "created_at": "2024-02-08T19:40:38Z",
+  "closed_at": "2026-08-09T23:23:14Z",
+  "labels": [
+    "A-tidy",
+    "A-translation",
+    "I-lang-radar",
+    "L-elided_lifetimes_in_paths",
+    "S-inactive",
+    "T-bootstrap",
+    "T-clippy",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 2655043948,
+      "author": "traviscross",
+      "created_at": "2025-02-12T23:11:23Z",
+      "updated_at": "2025-03-05T17:29:56Z",
+      "body": "Calling these hidden seems right to me.  Let's check for consensus on this variation:\n\n- The lint group is `hidden-lifetimes-in-paths`.\n- *Case 1*: The `fn(W) -> W` and the `fn(W) -> W<'_>` cases are `hidden-lifetimes-in-output-paths`.\n- *Case 2*: The `fn(W)` case is `hidden-lifetimes-in-input-paths-only`.\n- *Case 3*: The `f::<W>` / `<W>::f()` / `<T<W>>::f()` case is `hidden-lifetimes-in-type-paths`.\n\nThis adds \"only\" to the second case, as otherwise it would seem logically odd for that one to not fire for:\n\n```rust\nstruct W<'a>(&'a ());\nfn f(x: W) -> W { x }\n```\n\nThe third case covers:\n\n```rust\nstruct W<'a>(&'a ());\nfn f<T>() {}\nfn main() {\n    _ = f::<W>();\n}\n```\n\nAnd this:\n\n```rust\ntrait Tr { fn m() {}}\nimpl<T> Tr for T {}\nstruct W<'a>(&'a ());\nstruct U<T>(T);\nfn main() {\n    _ = <W as Tr>::m();\n    _ = <U<W> as Tr>::m();\n}\n```\n\nAnd this:\n\n```rust\nstruct W<'a>(&'a ());\nstatic S: W  = W(&());\n```\n\n@rfcbot fcp merge\n"
+    },
+    {
+      "id": 2655043979,
+      "author": "rfcbot",
+      "created_at": "2025-02-12T23:11:24Z",
+      "updated_at": "2025-03-05T16:54:51Z",
+      "body": "Team member @traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [ ] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nConcerns:\n\n* ~~other-instead-of-input~~ resolved by https://github.com/rust-lang/rust/pull/120808#issuecomment-2655116720\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2655056216,
+      "author": "traviscross",
+      "created_at": "2025-02-12T23:19:20Z",
+      "updated_at": "2025-02-13T00:01:13Z",
+      "body": "@rfcbot concern other-instead-of-input\n\nActually, how would people feel about this edit?:\n\n- `hidden-lifetimes-in-input-paths` -> `hidden-lifetimes-in-other-paths`\n\nThe word \"other\" is kind of nicely ambiguous.  Alternatively, we could add \"only\" in there:\n\n- `hidden-lifetimes-in-input-paths` -> `hidden-lifetimes-in-input-paths-only`\n"
+    },
+    {
+      "id": 2655116720,
+      "author": "traviscross",
+      "created_at": "2025-02-13T00:01:01Z",
+      "updated_at": "2025-02-13T00:01:23Z",
+      "body": "@rfcbot resolve other-instead-of-input\n\nActually, let's just change the proposal to check for consensus on:\n\n- The lint group is `hidden-lifetimes-in-paths`.\n- The `fn(W) -> W` case is `hidden-lifetimes-in-output-paths`.\n- The `fn(W)` case is `hidden-lifetimes-in-input-paths-only`.\n\nI've edited the proposed FCP above to match.\n\n"
+    },
+    {
+      "id": 2701526429,
+      "author": "tmandry",
+      "created_at": "2025-03-05T16:54:43Z",
+      "updated_at": "2025-03-05T16:54:43Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 2701526930,
+      "author": "rfcbot",
+      "created_at": "2025-03-05T16:54:53Z",
+      "updated_at": "2025-03-05T16:54:53Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/120808#issuecomment-2655043979). :bell:"
+    },
+    {
+      "id": 2701527369,
+      "author": "scottmcm",
+      "created_at": "2025-03-05T16:55:03Z",
+      "updated_at": "2025-03-05T16:55:03Z",
+      "body": "Ok, with the updated definition this sounds good -- assuming we'll have tests for it (if we don't already).\n\nThen I can explain `hidden-lifetimes-in-output-paths` as \"there's a hidden lifetime, and that lifetime appears in the output\" rather than \"it's hidden *specifically in* the output path.\n\n@rfcbot reviewed "
+    },
+    {
+      "id": 2702161667,
+      "author": "traviscross",
+      "created_at": "2025-03-05T21:51:03Z",
+      "updated_at": "2025-03-05T21:51:29Z",
+      "body": "We've moved off of what was originally proposed, so we should restart.\n\n@rfcbot cancel"
+    },
+    {
+      "id": 2702161724,
+      "author": "rfcbot",
+      "created_at": "2025-03-05T21:51:06Z",
+      "updated_at": "2025-03-05T21:51:06Z",
+      "body": "@traviscross proposal cancelled."
+    },
+    {
+      "id": 2741166247,
+      "author": "traviscross",
+      "created_at": "2025-03-20T17:18:38Z",
+      "updated_at": "2025-03-21T02:50:41Z",
+      "body": "OK.  Up for proposed FCP is the following.\n\nWe have three categories of lifetime syntaxes: named, elided, and hidden.\n\n- Named means that an explicitly-bound generic lifetime parameter or `'static` was used, e.g. `W<'a>`, `&'a ()`.\n- Elided means that an anonymous lifetime was used with syntactic indication, e.g. `W<'_>`, `&'_ ()`, `&()`.\n- Hidden means that an anonymous lifetime was used without syntactic indication, e.g. `W`.\n\nWe correspondingly add four lints.\n\n- `mismatched_lifetime_syntaxes` fires when more than one of the lifetime syntaxes are used in a signature to refer to the same generic lifetime parameter.\n- `hidden_lifetimes_in_input_paths` fires when a function input parameter type uses the hidden lifetime syntax.\n- `hidden_lifetimes_in_output_paths` fires when a function return type uses the hidden lifetime syntax.\n- `hidden_lifetimes_in_type_paths` fires when a type elsewhere is a path that uses the hidden lifetime syntax.\n\nThe first of these we will make immediately warn-by-default.\n\nExamples of all of these cases are here:\n\n[Playground link](https://play.rust-lang.org/?version=stable&mode=debug&edition=2024&code=%2F%2F+This+demonstrates+the+intended+behavior+of+the+lints+for+mismatched%0A%2F%2F+lifetime+syntaxes+and+for+the+hidden+lifetime+syntax.%0A%2F%2F%0A%2F%2F+See%3A%0A%2F%2F%0A%2F%2F+-+https%3A%2F%2Fgithub.com%2Frust-lang%2Frust%2Fpull%2F120808%0A%2F%2F%0A%2F%2F+Author%3A+TC%0A%2F%2F+Date%3A+2025-03-20%0A%0A%23%21%5Ballow%28elided_named_lifetimes%29%5D%0A%0A%23%5Ballow%28dead_code%29%5D%0Apub+struct+W%3C%27a%3E%28%26%27a+%28%29%29%3B%0Apub+struct+X%3CT%3E%28T%29%3B%0Apub+const+fn+g%3CT%3E%28%29+%7B%7D%0Apub+trait+Tr+%7B+type+Ty%3B%7D%0Aimpl%3CT%3E+Tr+for+T+%7B+type+Ty+%3D+%28%29%3B+%7D%0A%0A%2F%2F+Named+lifetime+syntax.%0Aconst+_%3A+%28%29+%3D+%7B+pub+fn+f%3C%27a%3E%28_%3A+W%3C%27a%3E%29+%7B%7D+%7D%3B%0Aconst+_%3A+%28%29+%3D+%7B+pub+fn+f%3C%27a%3E%28_%3A+%26%27a+%28%29%29+%7B%7D+%7D%3B%0Aconst+_%3A+%28%29+%3D+%7B+pub+fn+f%28_%3A+W%3C%27static%3E%29+%7B%7D+%7D%3B%0Aconst+_%3A+%28%29+%3D+%7B+pub+fn+f%28_%3A+%26%27static+%28%29%29+%7B%7D+%7D%3B%0A%0A%2F%2F+Elided+lifetime+syntax.%0Aconst+_%3A+%28%29+%3D+%7B+pub+fn+f%28_%3A+W%3C%27_%3E%29+%7B%7D+%7D%3B%0Aconst+_%3A+%28%29+%3D+%7B+pub+fn+f%28_%3A+%26%27_+%28%29%29+%7B%7D+%7D%3B%0Aconst+_%3A+%28%29+%3D+%7B+pub+fn+f%28_%3A+%26%28%29%29+%7B%7D+%7D%3B%0A%0A%2F%2F+Hidden+lifetime+syntax.%0Aconst+_%3A+%28%29+%3D+%7B+pub+fn+f%28_%3A+W%29+%7B%7D+%7D%3B+%2F%2F~+WARN+hidden_lifetimes_in_input_paths%0A%0A%2F%2F+%60mismatched_lifetime_syntaxes%60+lint.%0Aconst+_%3A+%28%29+%3D+%7B+pub+fn+f%28x%3A+W%29+-%3E+W%3C%27_%3E+%7B+x+%7D+%7D%3B+%2F%2F~+WARN+mismatched_lifetime_syntaxes%0Aconst+_%3A+%28%29+%3D+%7B+pub+fn+f%28x%3A+W%29+-%3E+%26%27_+%28%29+%7B+x.0+%7D+%7D%3B+%2F%2F~+WARN+mismatched_lifetime_syntaxes%0Aconst+_%3A+%28%29+%3D+%7B+pub+fn+f%28x%3A+W%29+-%3E+%26%28%29+%7B+x.0+%7D+%7D%3B+%2F%2F~+WARN+mismatched_lifetime_syntaxes%0Aconst+_%3A+%28%29+%3D+%7B+pub+fn+f%28x%3A+W%3C%27_%3E%29+-%3E+W+%7B+x+%7D+%7D%3B+%2F%2F~+WARN+mismatched_lifetime_syntaxes%0Aconst+_%3A+%28%29+%3D+%7B+pub+fn+f%28x%3A+%26%27_+%28%29%29+-%3E+W+%7B+W%28x%29+%7D+%7D%3B+%2F%2F~+WARN+mismatched_lifetime_syntaxes%0Aconst+_%3A+%28%29+%3D+%7B+pub+fn+f%28x%3A+%26%28%29%29+-%3E+W+%7B+W%28x%29+%7D+%7D%3B+%2F%2F~+WARN+mismatched_lifetime_syntaxes%0Aconst+_%3A+%28%29+%3D+%7B+pub+fn+f%3C%27a%3E%28x%3A+%26%27a+%28%29%29+-%3E+W+%7B+W%28x%29+%7D+%7D%3B+%2F%2F~+WARN+mismatched_lifetime_syntaxes%0Aconst+_%3A+%28%29+%3D+%7B+pub+fn+f%3C%27a%3E%28x%3A+%26%27a+%28%29%29+-%3E+W%3C%27_%3E+%7B+W%28x%29+%7D+%7D%3B+%2F%2F~+WARN+mismatched_lifetime_syntaxes%0Aconst+_%3A+%28%29+%3D+%7B+pub+fn+f%3C%27a%3E%28x%3A+%26%27a+%28%29%29+-%3E+%26%27_+%28%29+%7B+x+%7D+%7D%3B+%2F%2F~+WARN+mismatched_lifetime_syntaxes%0Aconst+_%3A+%28%29+%3D+%7B+pub+fn+f%3C%27a%3E%28x%3A+%26%27a+%28%29%29+-%3E+%26%28%29+%7B+x+%7D+%7D%3B+%2F%2F~+WARN+mismatched_lifetime_syntaxes%0Aconst+_%3A+%28%29+%3D+%7B+pub+fn+f%28x%3A+%26%27static+%28%29%29+-%3E+W+%7B+W%28x%29+%7D+%7D%3B+%2F%2F~+WARN+mismatched_lifetime_syntaxes%0Aconst+_%3A+%28%29+%3D+%7B+pub+fn+f%28x%3A+%26%27static+%28%29%29+-%3E+W%3C%27_%3E+%7B+W%28x%29+%7D+%7D%3B+%2F%2F~+WARN+mismatched_lifetime_syntaxes%0Aconst+_%3A+%28%29+%3D+%7B+pub+fn+f%28x%3A+%26%27static+%28%29%29+-%3E+%26%27_+%28%29+%7B+x+%7D+%7D%3B+%2F%2F~+WARN+mismatched_lifetime_syntaxes%0Aconst+_%3A+%28%29+%3D+%7B+pub+fn+f%28x%3A+%26%27static+%28%29%29+-%3E+%26%28%29+%7B+x+%7D+%7D%3B+%2F%2F~+WARN+mismatched_lifetime_syntaxes%0A%0A%2F%2F+%60hidden_lifetimes_in_input_paths%60+lint.%0Aconst+_%3A+%28%29+%3D+%7B+pub+fn+f%28x%3A+W%29+-%3E+W%3C%27_%3E+%7B+x+%7D+%7D%3B+%2F%2F~+WARN+hidden_lifetimes_in_input_paths%0Aconst+_%3A+%28%29+%3D+%7B+pub+fn+f%28x%3A+W%29+-%3E+%26%27_+%28%29+%7B+x.0+%7D+%7D%3B+%2F%2F~+WARN+hidden_lifetimes_in_input_paths%0Aconst+_%3A+%28%29+%3D+%7B+pub+fn+f%28x%3A+W%29+-%3E+%26%28%29+%7B+x.0+%7D+%7D%3B+%2F%2F~+WARN+hidden_lifetimes_in_input_paths%0Aconst+_%3A+%28%29+%3D+%7B+pub+fn+f%28_%3A+W%29+%7B%7D+%7D%3B+%2F%2F~+WARN+hidden_lifetimes_in_input_paths%0A%0A%2F%2F+%60hidden_lifetimes_in_output_paths%60+lint.%0Aconst+_%3A+%28%29+%3D+%7B+pub+fn+f%28x%3A+W%3C%27_%3E%29+-%3E+W+%7B+x+%7D+%7D%3B+%2F%2F~+WARN+hidden_lifetimes_in_output_paths%0Aconst+_%3A+%28%29+%3D+%7B+pub+fn+f%28x%3A+%26%27_+%28%29%29+-%3E+W+%7B+W%28x%29+%7D+%7D%3B+%2F%2F~+WARN+hidden_lifetimes_in_output_paths%0Aconst+_%3A+%28%29+%3D+%7B+pub+fn+f%28x%3A+%26%28%29%29+-%3E+W+%7B+W%28x%29+%7D+%7D%3B+%2F%2F~+WARN+hidden_lifetimes_in_output_paths%0Aconst+_%3A+%28%29+%3D+%7B+pub+fn+f%3C%27a%3E%28x%3A+%26%27a+%28%29%29+-%3E+W+%7B+W%28x%29+%7D+%7D%3B+%2F%2F~+WARN+hidden_lifetimes_in_output_paths%0Aconst+_%3A+%28%29+%3D+%7B+pub+fn+f%28x%3A+%26%27static+%28%29%29+-%3E+W+%7B+W%28x%29+%7D+%7D%3B+%2F%2F~+WARN+hidden_lifetimes_in_output_paths%0A%0A%2F%2F+%60hidden_lifetimes_in_type_paths%60+lint.%0Aconst+_%3A+%28%29+%3D+%7B+pub+static+S%3A+W+%3D+W%28%26%28%29%29%3B+%7D%3B+%2F%2F~+WARN+hidden_lifetimes_in_type_paths%0Aconst+_%3A+%28%29+%3D+%7B+_+%3D+g%3A%3A%3CW%3E%28%29%3B+%7D%3B+%2F%2F~+WARN+hidden_lifetimes_in_type_paths%0Aconst+_%3A+%28%29+%3D+%7B+let+_%3A+%3CW+as+Tr%3E%3A%3ATy+%3D+%28%29%3B+%7D%3B+%2F%2F~+WARN+hidden_lifetimes_in_type_paths%0Aconst+_%3A+%28%29+%3D+%7B+let+_%3A+%3CX%3CW%3E+as+Tr%3E%3A%3ATy+%3D+%28%29%3B+%7D%3B+%2F%2F~+WARN+hidden_lifetimes_in_type_paths%0A%0A%2F%2F+Specifically+not+mismatched.%0Aconst+_%3A+%28%29+%3D+%7B+pub+fn+f%28x%3A+W%3C%27_%3E%29+-%3E+W%3C%27_%3E+%7B+x+%7D+%7D%3B+%2F%2F~+OK%0Aconst+_%3A+%28%29+%3D+%7B+pub+fn+f%28x%3A+W%3C%27_%3E%29+-%3E+%26%27_+%28%29+%7B+x.0+%7D+%7D%3B+%2F%2F~+OK%0Aconst+_%3A+%28%29+%3D+%7B+pub+fn+f%28x%3A+W%3C%27_%3E%29+-%3E+%26%28%29+%7B+x.0+%7D+%7D%3B+%2F%2F~+OK%0Aconst+_%3A+%28%29+%3D+%7B+pub+fn+f%28x%3A+%26%27_+%28%29%29+-%3E+W%3C%27_%3E+%7B+W%28x%29+%7D+%7D%3B+%2F%2F~+OK%0Aconst+_%3A+%28%29+%3D+%7B+pub+fn+f%28x%3A+%26%27_+%28%29%29+-%3E+%26%27_+%28%29+%7B+x+%7D+%7D%3B+%2F%2F~+OK%0Aconst+_%3A+%28%29+%3D+%7B+pub+fn+f%28x%3A+%26%27_+%28%29%29+-%3E+%26%28%29+%7B+x+%7D+%7D%3B+%2F%2F~+OK%0Aconst+_%3A+%28%29+%3D+%7B+pub+fn+f%28x%3A+%26%28%29%29+-%3E+W%3C%27_%3E+%7B+W%28x%29+%7D+%7D%3B+%2F%2F~+OK%0Aconst+_%3A+%28%29+%3D+%7B+pub+fn+f%28x%3A+%26%28%29%29+-%3E+%26%27_+%28%29+%7B+x+%7D+%7D%3B+%2F%2F~+OK%0Aconst+_%3A+%28%29+%3D+%7B+pub+fn+f%28x%3A+%26%28%29%29+-%3E+%26%28%29+%7B+x+%7D+%7D%3B+%2F%2F~+OK%0A%0Afn+main%28%29+%7B%7D%0A)\n\nAs before, there is some mapping of old to new lint names and groups:\n\n> * `elided_lifetime_in_path` maps to the `hidden_lifetimes_in_paths` group\n> * `elided_lifetimes_in_paths` maps to the `hidden_lifetimes_in_paths` group\n> * the `hidden_lifetimes_in_paths` group expands to `hidden_lifetimes_in_input_paths`, `hidden_lifetimes_in_output_paths`, and `hidden_lifetimes_in_type_paths`\n> \n> All three `hidden_lifetimes_*` lints will still be a part of the `rust_2018_idioms` group.\n\nI notice also that in the PR, the `elided_named_lifetimes` lint is superseded by the `mismatched_lifetime_syntaxes` one, and that sounds right to me as well.\n\n@rfcbot fcp merge\n"
+    },
+    {
+      "id": 2741166344,
+      "author": "rfcbot",
+      "created_at": "2025-03-20T17:18:41Z",
+      "updated_at": "2025-04-12T02:26:33Z",
+      "body": "Team member @traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @joshtriplett\n* [ ] @nikomatsakis\n* [x] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2742087970,
+      "author": "tmandry",
+      "created_at": "2025-03-21T02:21:28Z",
+      "updated_at": "2025-03-21T02:21:28Z",
+      "body": "Overall the naming sounds good. I think \"syntaxes\" is awkward and I don't think we need to force ourselves into pluralizing everything, so I would be happier with \"syntax\". As before though I care more about getting this in than I care about naming minutiae. \n\n@rfcbot reviewed \n\nAre these all still allow by default? Eventually I would like mixed syntax, output paths, and possibly type paths to become warn by default. Mixed syntax I would do immediately because I think it's uncontroversial. The others can be upgraded in a separate FCP. "
+    },
+    {
+      "id": 2798396375,
+      "author": "rfcbot",
+      "created_at": "2025-04-12T02:30:40Z",
+      "updated_at": "2025-04-12T02:30:40Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/120808#issuecomment-2741166344). :bell:"
+    },
+    {
+      "id": 2819902480,
+      "author": "rfcbot",
+      "created_at": "2025-04-22T02:32:12Z",
+      "updated_at": "2025-04-22T02:32:12Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/120808#issuecomment-2741166344), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

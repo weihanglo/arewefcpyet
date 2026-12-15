@@ -1,0 +1,52 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 2111,
+  "title": "Autoreferencing `Copy` Types",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "cramertj",
+  "created_at": "2017-08-16T07:22:58Z",
+  "closed_at": "2017-09-15T23:17:11Z",
+  "labels": [
+    "Ergonomics Initiative",
+    "T-lang",
+    "final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 326156976,
+      "author": "nikomatsakis",
+      "created_at": "2017-08-31T00:40:39Z",
+      "updated_at": "2017-08-31T00:40:39Z",
+      "body": "@rfcbot fcp merge\n\nI propose that we MERGE this RFC, with the proviso that it will be altered to the [intersection semantics that I proposed here](https://github.com/rust-lang/rfcs/pull/2111#issuecomment-325810751). @cramertj assures me that he is working on this. =) \n\n(If we were going to do a more general auto-ref, versus one restricted to `Copy`, then I think getting the rule regarding `UnsafeCell` correct would be perhaps a bit trickier -- but for `Copy` it's pretty easy.)"
+    },
+    {
+      "id": 326156977,
+      "author": "rfcbot",
+      "created_at": "2017-08-31T00:40:40Z",
+      "updated_at": "2017-08-31T20:59:58Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @aturon\n* [x] @eddyb\n* [x] @nikomatsakis\n* [x] @nrc\n* [x] @pnkfelix\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/dikaiosune/rust-dashboard/blob/master/RFCBOT.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 326421567,
+      "author": "rfcbot",
+      "created_at": "2017-08-31T21:10:24Z",
+      "updated_at": "2017-08-31T21:10:24Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2111#issuecomment-326156977). :bell:"
+    },
+    {
+      "id": 328372307,
+      "author": "rfcbot",
+      "created_at": "2017-09-10T21:11:48Z",
+      "updated_at": "2017-09-10T21:11:48Z",
+      "body": "The final comment period is now complete."
+    },
+    {
+      "id": 329879612,
+      "author": "nikomatsakis",
+      "created_at": "2017-09-15T19:37:05Z",
+      "updated_at": "2017-09-15T19:37:05Z",
+      "body": "@rfcbot fcp postpone\n\nOK, having thought more on this, I feel better and better about moving towards an **experimentation** model here, [as I described earlier](https://github.com/rust-lang/rfcs/pull/2111#issuecomment-329522487). Therefore -- although FCP completed, I am going to make an alternate proposal, and move to **postpone** this RFC, with the intention of immediate experimentation. \n\nIn other words, the intention is to do the following:\n\n- Close this RFC for now; to preserve its contents, we can move the current draft into a gist.\n- Open a tracking issue for the experimentation phase on the compiler website\n    - Link this RFC along with others that describe potential experiments (e.g., operator autoref)\n- Let people implement those under a feature-gate (or multiple feature-gates)\n- Gain experience and in particular seek out troublesome code examples where we fear it may be too easy to produce inefficient or broken code"
+    }
+  ]
+}

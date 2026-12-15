@@ -1,0 +1,56 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 117164,
+  "title": "Lazily normalize inside trait ref during orphan check & consider ty params in rigid alias types to be uncovered",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "fmease",
+  "created_at": "2023-10-25T13:40:16Z",
+  "closed_at": "2024-04-30T22:54:27Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-compiler",
+    "T-types",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 1970903449,
+      "author": "lcnr",
+      "created_at": "2024-02-29T11:07:33Z",
+      "updated_at": "2024-03-04T15:43:45Z",
+      "body": "Actually proposing to land this as a future compat error for now, rerunning the orphan check with the old behavior in case it fails when considering projections as uncovered params. Still needs some impl cleanup probably and we have to figure out why `solana_data_structs` fails, but anyways, the approach and impact won't change meaningfully here, so lets start the FCP.\n\n---\n\nThe orphan check is necessary to detect whether a given impl may overlap with *unknown impls*, i.e. impls from either a downstream or sibling crate or a backwards compatible impl from an upstream crate.\n\nThe rules to achieve this are described in https://github.com/rust-lang/rfcs/blob/master/text/2451-re-rebalancing-coherence.md.\n> Given `impl<P1..=Pn> Trait<T1..=Tn> for T0`, an impl is valid only if at\nleast one of the following is true:\n> \n> - `Trait` is a local trait\n> - All of\n>   - At least one of the types `T0..=Tn` must be a local type. Let `Ti` be the\n    first such type.\n>   - No uncovered type parameters `P1..=Pn` may appear in `T0..Ti` (excluding\n    `Ti`)\n\nHowever, these rules are not enough as they accept aliases which *may normalize* to an uncovered type parameter, e.g. `<T as Mirror>::This`. We therefore have to adjust the rules to the following\n\n---\n\nGiven `impl<P1..=Pn> Trait<T1..=Tn> for T0`, an impl is valid only if at\nleast one of the following is true:\n\n- `Trait` is a local trait\n- All of\n  - At least one of the types `T0..=Tn` must be a local type. Let `Ti` be the\n    first such type.\n  - No uncovered type parameters `P1..=Pn`**, or aliases which may normalize to one,** may appear in `T0..Ti` (excluding `Ti`)\n \n---\n\nTo reduce the impact of this restriction, we have to minimize the amount of aliases which we consider as potentially normalizing to a type parameter. We use the following approach for this:\n- an alias is only considered to potentially normalize to a type parameter if it references a type parameter, i.e. `<Vec<i32> as Trait>::Assoc` is still considered \"non-local\", not \"uncovered\".\n- if the aliases normalizes to a type which is known to not be uncovered, it is also accepted.\n\nWe normalize in intercrate mode after instantiating all generic parameters with inference variables as we must not incorrectly constrain the normalized-to type. An impl must fail the orphan check if there (may) exist some instantiation for which the alias normalizes to an uncovered parameter.\n\nI believe these rules to be as permissive as possible, at least until we're able to support `ParamEnv`s containing inference variables.\n\n## Impact\n\nThis fixes two unsound issues - #114061 and #99554 - and allows more code to compile, see the added tests.\n\nThis still results in regressions found via crater: \n\n#### `generic-simd` https://crates.io/crates/generic-simd/0.1.0\n\nhttps://github.com/calebzulawski/generic-simd/blob/49ffde0b9cb3663a76920111ff1458eb0ca67e62/generic-simd/src/shim/width.rs#L209\n\nMultiple implementations for `<Shim2<Underlying, Scalar> as Vector>::Scalar` where `Underlying` and `Scalar` are type parameters. This normalizes to `Scalar`, which is unconvered. Intended breakage.\n\n\n#### `remediate` https://crates.io/crates/remediate/0.2.1\n\nhttps://github.com/rowanclarke/rs-remediate/blob/f4ef98bbbe73871f239291eea42e62785098bfef/src/archive/impls/reverse.rs#L60\n\n```rust\nimpl<D: Fallible + ?Sized, T: Archive> Deserialize<Reverse<T>, D> for Archived<T>\nwhere\n    Archived<T>: Deserialize<T, D>,\n{\n    fn deserialize(&self, deserializer: &mut D) -> Result<Reverse<T>, <D as Fallible>::Error> {\n        Ok(Reverse(cmp::Reverse(self.deserialize(deserializer)?)))\n    }\n}\n```\nwhere `rkyv::Archived` is defined as `type Archived<T> = <T as Archive>::Archived`. We cannot normalize this assoicated type, so this is also intended.\n\n#### `rsfbclient-diesel` https://crates.io/crates/rsfbclient-diesel/0.23.2\n\nhttps://github.com/fernandobatels/rsfbclient/blob/4148075e1040c4efd50a03a1659be0dc71ff3328/rsfbclient-diesel/src/fb/query_builder.rs#L138-L139\n\n```rust\nimpl<Col, Expr> InsertValues<Col::Table, Fb>\n    for DefaultableColumnInsertValue<ColumnInsertValue<Col, Expr>>\nwhere\n    Col: Column,\n    Expr: Expression<SqlType = Col::SqlType> + AppearsOnTable<NoFromClause>,\n    Self: QueryFragment<Fb>,\n{\n    fn column_names(&self, mut out: AstPass<'_, '_, Fb>) -> QueryResult<()> {\n        if let Self::Expression(..) = *self {\n            out.push_identifier(Col::NAME)?;\n        }\n        Ok(())\n    }\n}\n\n// ~~> minimized \nimpl<Col> diesel::Trait<<Col as Column::Table, LocalTy>\n    for diesel::ForeignTy\n{}\n```\nIntended breakage.\n\n#### `solana_data_structs` https://crates.io/crates/solana_data_structs/0.2.0\n\n`rkyv::Archive/Derive` results in `impl<__D: Fallible + ?Sized> Deserialize<Foo, __D> for Archived<Foo>` I am a bit confused why we fail to normalize this rn. Feels like a bug in the impl.\n\n#### `frost-core` https://crates.io/crates/frost-core\n\n- https://crates.io/crates/frost-ed448/1.0.0-rc.0\n- https://crates.io/crates/frost-p256/1.0.0-rc.0\n- https://crates.io/crates/frost-rerandomized/1.0.0-rc.0\n- https://crates.io/crates/frost-secp256k1/1.0.0-rc.0\n- https://crates.io/crates/reddsa/0.5.1\n\nSee https://github.com/ZcashFoundation/frost/issues/625, intended breakage.\n\n## Next steps\n\nGiven this breakage and the fact that it's annoyingly hard to figure out how best to fix this I would rerun the orphan check with the old rules if it fails and emit a future compatability lint for a few versions. The most likely fix for all the affected crates is to remove the offending impls. \n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 1970906473,
+      "author": "lcnr",
+      "created_at": "2024-02-29T11:09:30Z",
+      "updated_at": "2024-02-29T11:09:30Z",
+      "body": "@rfcbot fcp merge"
+    },
+    {
+      "id": 1970908128,
+      "author": "rfcbot",
+      "created_at": "2024-02-29T11:10:25Z",
+      "updated_at": "2024-03-12T16:51:00Z",
+      "body": "Team member @lcnr has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @BoxyUwU\n* [ ] @aliemjay\n* [x] @compiler-errors\n* [x] @jackh726\n* [x] @lcnr\n* [ ] @nikomatsakis\n* [x] @oli-obk\n* [x] @spastorino\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1992119437,
+      "author": "rfcbot",
+      "created_at": "2024-03-12T16:51:40Z",
+      "updated_at": "2024-03-12T16:51:40Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/117164#issuecomment-1970908128). :bell:"
+    },
+    {
+      "id": 2015506832,
+      "author": "rfcbot",
+      "created_at": "2024-03-22T16:54:01Z",
+      "updated_at": "2024-03-22T16:54:01Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/117164#issuecomment-1970908128), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 89259,
+  "title": "Tracking issue for const char conversions",
+  "kind": "issue",
+  "state": "closed",
+  "author": "est31",
+  "created_at": "2021-09-25T22:09:46Z",
+  "closed_at": "2024-07-13T21:02:13Z",
+  "labels": [
+    "C-tracking-issue",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 2189649188,
+      "author": "dtolnay",
+      "created_at": "2024-06-25T18:09:51Z",
+      "updated_at": "2024-06-25T18:09:51Z",
+      "body": "@rust-lang/libs-api:\n@rfcbot fcp merge\n\nI propose stabilizing `const` for the existing `core::char::from_u32_unchecked` function (stable since Rust 1.5) and `<char>::from_u32_unchecked` associated function (stable since Rust 1.52).\n\nThese functions were left out of the initial set of `feature(const_char_convert)` stabilizations in https://github.com/rust-lang/rust/pull/102470, but have since been unblocked by https://github.com/rust-lang/rust/pull/118979.\n\nIf `unsafe { from_u32_unchecked(u) }` is called in const with a value for which `from_u32(u)` returns None, we get the following compile error.\n\n```rust\nfn main() {\n    let _ = const { unsafe { char::from_u32_unchecked(0xd800) } };\n}\n```\n\n```console\nerror[E0080]: it is undefined behavior to use this value\n --> src/main.rs:2:19\n  |\n2 |     let _ = const { unsafe { char::from_u32_unchecked(0xd800) } };\n  |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ constructing invalid value: encountered 0x0000d800, but expected a valid unicode scalar value (in `0..=0x10FFFF` but not in `0xD800..=0xDFFF`)\n  |\n  = note: The rules on what exactly is undefined behavior aren't clear, so this check might be overzealous. Please open an issue on the rustc repository if you believe it should not be considered undefined behavior.\n  = note: the raw bytes of the constant (size: 4, align: 4) {\n              00 d8 00 00                                     │ ....\n          }\n\nnote: erroneous constant encountered\n --> src/main.rs:2:13\n  |\n2 |     let _ = const { unsafe { char::from_u32_unchecked(0xd800) } };\n  |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n```"
+    },
+    {
+      "id": 2189650948,
+      "author": "rfcbot",
+      "created_at": "2024-06-25T18:10:27Z",
+      "updated_at": "2024-07-02T09:28:12Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [ ] @m-ou-se\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2202547802,
+      "author": "rfcbot",
+      "created_at": "2024-07-02T09:28:59Z",
+      "updated_at": "2024-07-02T09:28:59Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/89259#issuecomment--2105316348). :bell:"
+    },
+    {
+      "id": 2225188421,
+      "author": "rfcbot",
+      "created_at": "2024-07-12T09:29:34Z",
+      "updated_at": "2024-07-12T09:29:34Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/89259#issuecomment--2105316348), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 82633,
+  "title": "`fn() -> Out` is a valid type for unsized types `Out`, and it implements `FnOnce<(), Output = Out>`",
+  "kind": "issue",
+  "state": "closed",
+  "author": "steffahn",
+  "created_at": "2021-02-28T16:35:50Z",
+  "closed_at": "2022-10-06T08:58:25Z",
+  "labels": [
+    "A-associated-items",
+    "A-closures",
+    "A-trait-system",
+    "A-type-system",
+    "C-bug",
+    "E-easy",
+    "E-needs-test",
+    "F-unboxed_closures",
+    "I-unsound",
+    "P-high",
+    "T-lang",
+    "T-types"
+  ],
+  "comments": [
+    {
+      "id": 810416066,
+      "author": "joshtriplett",
+      "created_at": "2021-03-30T16:47:42Z",
+      "updated_at": "2021-03-30T16:47:42Z",
+      "body": "Starting a poll to check lang-team consensus:\n\n@rfcbot poll T-lang Should we prohibit types like `fn(...) -> Out` if `Out` is not `Sized`?"
+    },
+    {
+      "id": 810416081,
+      "author": "rfcbot",
+      "created_at": "2021-03-30T16:47:43Z",
+      "updated_at": "2021-03-30T17:13:29Z",
+      "body": "Team member @joshtriplett has asked teams: T-lang, for consensus on: \n > Should we prohibit types like `fn(...) -> Out` if `Out` is not `Sized`?\n\n* [x] @cramertj\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n"
+    }
+  ]
+}

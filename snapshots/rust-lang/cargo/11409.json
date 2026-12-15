@@ -1,0 +1,46 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 11409,
+  "title": "fix(toml): Add `default-features` to `TomlWorkspaceDependency`",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "Muscraft",
+  "created_at": "2022-11-22T21:24:19Z",
+  "closed_at": "2023-01-20T19:00:31Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-cargo",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1374225756,
+      "author": "ehuss",
+      "created_at": "2023-01-06T22:45:29Z",
+      "updated_at": "2023-01-06T22:45:29Z",
+      "body": "@rust-lang/cargo This makes some changes to the way `default-features=…` is handled with workspace inheritance. Since this is a small change in behavior, and a small deviation from the RFC, I'm going to go ahead and do an FCP to run it by everyone. The table below should summarize the behavior.\n\n| Workspace | Member | Old Default | New Default | Reasoning |\n|-----------|--------|--------------|--------------|-----------|\n| *nothing* | df=false | Enabled | Enabled, warning that it is ignored. | Should have been an error in the past since the field is ignored. May change to an error in the future. |\n| df=true | df=false | Enabled | Enabled, warning | ^Same |\n| *nothing* | df=true  | Enabled | Enabled | There is no conflict about default being enabled. |\n| df=true | df=true  | Enabled | Enabled | ^Same |\n| *nothing* | *nothing*  | Enabled | Enabled | No ambiguity. |\n| df=true | *nothing*  | Enabled | Enabled | ^Same |\n| df=false | df=false  | Disabled | Disabled | No ambiguity. |\n| df=false | df=true  | Disabled | 💥Enabled | This allows members to decide whether or not they want default features. The workaround of `features=[\"default\"]` seems unnecessary. |\n| df=false | *nothing*  | Disabled | Disabled | Natural way to write \"give me whatever was written in workspace\".\n\n@rfcbot fcp merge\n"
+    },
+    {
+      "id": 1374225769,
+      "author": "rfcbot",
+      "created_at": "2023-01-06T22:45:30Z",
+      "updated_at": "2023-01-10T18:10:29Z",
+      "body": "Team member @ehuss has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Eh2406\n* [x] @ehuss\n* [x] @epage\n* [x] @joshtriplett\n* [x] @weihanglo\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1377652968,
+      "author": "rfcbot",
+      "created_at": "2023-01-10T18:06:22Z",
+      "updated_at": "2023-01-10T18:06:22Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/cargo/pull/11409#issuecomment-1374225769). :bell:"
+    },
+    {
+      "id": 1398758348,
+      "author": "rfcbot",
+      "created_at": "2023-01-20T18:08:59Z",
+      "updated_at": "2023-01-20T18:08:59Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/cargo/pull/11409#issuecomment-1374225769), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 103413,
+  "title": "PhantomData: fix documentation wrt interaction with dropck",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "RalfJung",
+  "created_at": "2022-10-22T20:07:14Z",
+  "closed_at": "2023-05-13T03:09:16Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-types",
+    "merged-by-bors"
+  ],
+  "comments": [
+    {
+      "id": 1507046932,
+      "author": "lcnr",
+      "created_at": "2023-04-13T14:13:56Z",
+      "updated_at": "2023-04-13T14:24:42Z",
+      "body": "finally, I guess r=me on the PR after the nits, but lets go through an FCP\n\nI believe this to correctly document the status quo. While the status quo is confusing, I don't believe that we're able to improve it. Because of that I propose merging this documentation even if this slightly locks us into the current behavior.\n\nOne exception are the outlives requirements for `[T; 0]` which I would like to change, opening a separate issue for that.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 1507046974,
+      "author": "rfcbot",
+      "created_at": "2023-04-13T14:13:57Z",
+      "updated_at": "2023-04-14T13:37:35Z",
+      "body": "Team member @lcnr has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @aliemjay\n* [x] @compiler-errors\n* [ ] @jackh726\n* [x] @lcnr\n* [ ] @nikomatsakis\n* [x] @oli-obk\n* [ ] @spastorino\n\nConcerns:\n\n* resolve how we handle `[T; 0]` wrt to dropck (https://github.com/rust-lang/rust/pull/103413#issuecomment-1507051102)\n* ~~want to take another look at https://github.com/rust-lang/rfcs/pull/3390 whether it changes anything about my reasoning here~~ resolved by https://github.com/rust-lang/rust/pull/103413#issuecomment-1508517947\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1507051102,
+      "author": "lcnr",
+      "created_at": "2023-04-13T14:16:29Z",
+      "updated_at": "2023-04-13T14:16:29Z",
+      "body": "@rfcbot concern resolve how we handle `[T; 0]` wrt to dropck\n\n@rfcbot concern want to take another look at https://github.com/rust-lang/rfcs/pull/3390 whether it changes anything about my reasoning here"
+    },
+    {
+      "id": 1507151313,
+      "author": "lcnr",
+      "created_at": "2023-04-13T15:13:56Z",
+      "updated_at": "2023-04-13T15:14:22Z",
+      "body": "@rfcbot resolved want to take another look at https://github.com/rust-lang/rfcs/pull/3390 whether it changes anything about my reasoning here\n\nhttps://github.com/rust-lang/rfcs/pull/3390#issuecomment-1479295634 still summarizes my feelings about this PR even after feeling like I now have a good understanding of dropck: \"Spooky-dropck-at-a-distance\" does not feel spooky anymore. It just feels unfortunate. Even if accepted, to my knowledge the RFC is not able to resolve the `PhantomData` behavior of having  outlives constraints but not requiring drop itself :thinking:\n\n\"having outlives constraints\" is necessary for the sound usage of `PhantomData`.\n\nWe could change `PhantomData` back to requiring noop drop glue but that will also be inconsistent as it is `Copy` so it would lose the \"needs to be live at drop\" when used in generic functions. I don't think we want `PhantomData` to be `Copy` while having a liveness requirement when going out of scope is something we want.\n\nI guess a potential alternative is to make `PhantomData` even less impactful wrt to drop and actually only adding outlives requirements when used as a field of a type with a manual drop impl, i.e. `PhantomData` actually only impacts manual `Drop` impls when they have `#[may_dangle]`. I would like to explore that route more.\n\n@SoniEx2, would you be available for a sync meeting about this topic in general?\n\n@rustbot concern potential way to remove \"Spooky-dropck-at-a-distance\"\n\n----\n\n@rustbot resolve resolve how we handle [T; 0] wrt to dropck\n\nopened https://github.com/rust-lang/rust/issues/110288"
+    },
+    {
+      "id": 1508517947,
+      "author": "lcnr",
+      "created_at": "2023-04-14T13:37:31Z",
+      "updated_at": "2023-04-14T13:37:52Z",
+      "body": "@rfcbot resolved want to take another look at https://github.com/rust-lang/rfcs/pull/3390 whether it changes anything about my reasoning here"
+    }
+  ]
+}

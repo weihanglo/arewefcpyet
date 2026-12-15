@@ -1,0 +1,46 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 95629,
+  "title": "Tracking Issue for `slice_flatten`",
+  "kind": "issue",
+  "state": "closed",
+  "author": "Cyborus04",
+  "created_at": "2022-04-04T00:34:42Z",
+  "closed_at": "2025-02-19T23:28:31Z",
+  "labels": [
+    "C-tracking-issue",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 2111018049,
+      "author": "Amanieu",
+      "created_at": "2024-05-14T19:44:54Z",
+      "updated_at": "2024-05-14T19:44:54Z",
+      "body": "We discussed this in the libs-api meeting and we are mostly happy with these functions, except that we would like an `as_` prefix on the slice methods since these return a \"view\" over the slice contents that is a reborrow of the original slice.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 2111018086,
+      "author": "rfcbot",
+      "created_at": "2024-05-14T19:44:56Z",
+      "updated_at": "2024-05-15T17:38:15Z",
+      "body": "Team member @Amanieu has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [ ] @m-ou-se\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2113099440,
+      "author": "rfcbot",
+      "created_at": "2024-05-15T17:38:19Z",
+      "updated_at": "2024-05-15T17:38:19Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/95629#issuecomment-2111018086). :bell:"
+    },
+    {
+      "id": 2131371103,
+      "author": "rfcbot",
+      "created_at": "2024-05-25T17:39:10Z",
+      "updated_at": "2024-05-25T17:39:10Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/95629#issuecomment-2111018086), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

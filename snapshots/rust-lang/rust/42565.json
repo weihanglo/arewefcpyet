@@ -1,0 +1,30 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 42565,
+  "title": "Implement From<&[T]> and others for Arc/Rc (RFC 1845)",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "murarth",
+  "created_at": "2017-06-09T17:29:54Z",
+  "closed_at": "2017-08-24T02:32:28Z",
+  "labels": [
+    "S-waiting-on-review",
+    "T-libs-api"
+  ],
+  "comments": [
+    {
+      "id": 310403882,
+      "author": "alexcrichton",
+      "created_at": "2017-06-22T14:51:16Z",
+      "updated_at": "2017-06-22T14:51:16Z",
+      "body": "Argh we unfortunately didn't get a chance to talk about this during triage, but in lieu of that I'd like to do...\n\n@rfcbot fcp merge\n\nThe point that I'm specifically curious about is that this feature is *enabled* by the fact that the `alloc` and `collections` crates were merged, so we won't be able to undo that once we add these impls. That being said, I don't know why we would undo it."
+    },
+    {
+      "id": 310405036,
+      "author": "rfcbot",
+      "created_at": "2017-06-22T14:55:04Z",
+      "updated_at": "2017-07-06T23:30:28Z",
+      "body": "Team member @alexcrichton has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @BurntSushi\n* [x] @Kimundi\n* [x] @alexcrichton\n* [x] @aturon\n* [ ] @brson\n* [x] @dtolnay\n* [x] @sfackler\n\nNo concerns currently listed.\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/dikaiosune/rust-dashboard/blob/master/RFCBOT.md) for info about what commands tagged team members can give me."
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 77872,
+  "title": "Stabilize clamp",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "Xaeroxe",
+  "created_at": "2020-10-12T21:11:52Z",
+  "closed_at": "2020-11-22T13:10:18Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "needs-fcp",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 722982523,
+      "author": "KodrAus",
+      "created_at": "2020-11-06T09:42:07Z",
+      "updated_at": "2020-11-06T09:42:07Z",
+      "body": "This seems reasonable to me!\n\nThis stabilizes the following methods on `Ord`, as well as `f32` and `f64`:\n\n```rust\npub trait Ord {\n    fn clamp(self, min: Self, max: Self) -> Self { .. }\n}\n\nimpl f32 {\n    pub fn clamp(self, min: f32, max: f32) -> f32;\n}\n\nimpl f64 {\n    pub fn clamp(self, min: f64, max: f64) -> f64;\n}\n```\n\nWe need to provide inherent methods on `f32` and `f64` because they don't implement the `Ord` trait. I don't _think_ we have any plans to implement `Ord` for floating points _directly_, but do have [some total ordering methods](https://github.com/rust-lang/rust/pull/72568) that showed up recently.\n\nThe methods were originally RFC'd [here](https://github.com/rust-lang/rfcs/pull/1961).\n\nThere was also an FCP open [here](https://github.com/rust-lang/rust/issues/44095#issuecomment-544393395) previously that went stale some time ago. It was suggested we just kick off a new one since the shape of Libs has changed a fair bit in the intervening years.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 722982535,
+      "author": "rfcbot",
+      "created_at": "2020-11-06T09:42:09Z",
+      "updated_at": "2020-11-08T21:25:26Z",
+      "body": "Team member @KodrAus has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Amanieu\n* [ ] @BurntSushi\n* [x] @KodrAus\n* [x] @dtolnay\n* [x] @sfackler\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 723668444,
+      "author": "rfcbot",
+      "created_at": "2020-11-08T21:28:32Z",
+      "updated_at": "2020-11-08T21:28:32Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/77872#issuecomment-722982535). :bell:"
+    },
+    {
+      "id": 729969496,
+      "author": "rfcbot",
+      "created_at": "2020-11-18T21:32:45Z",
+      "updated_at": "2020-11-18T21:32:45Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/77872#issuecomment-722982535), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 146832,
+  "title": "Not linting irrefutable_let_patterns on let chains",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "HeguiDai",
+  "created_at": "2025-09-21T06:47:26Z",
+  "closed_at": "2026-02-21T06:43:53Z",
+  "labels": [
+    "I-lang-radar",
+    "S-waiting-on-bors",
+    "T-compiler",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 3476974246,
+      "author": "joshtriplett",
+      "created_at": "2025-11-01T23:53:19Z",
+      "updated_at": "2025-11-01T23:53:19Z",
+      "body": "@rfcbot merge"
+    },
+    {
+      "id": 3476974269,
+      "author": "rust-rfcbot",
+      "created_at": "2025-11-01T23:53:21Z",
+      "updated_at": "2025-11-26T19:30:52Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [ ] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3477012475,
+      "author": "traviscross",
+      "created_at": "2025-11-02T00:48:49Z",
+      "updated_at": "2025-11-02T00:48:49Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 3582920180,
+      "author": "tmandry",
+      "created_at": "2025-11-26T19:30:48Z",
+      "updated_at": "2025-11-26T19:36:54Z",
+      "body": "I'm in favor of this change. I would prefer being slightly more aggressive and linting on this case:\n\n```rust\nif let x = op_one()\n  && let y = op_two()\n{\n    // ...\n}\n```\n\nBut the cases where this prevents potential confusion are much more rare. The one I have in mind is a user expecting this to work like Swift's `guard let x = op_one()` (which means the same as `if let Some(x) = op_one()` in Rust), except they would need multiple clauses and have their code somehow still compile, probably because the bindings are unrelated. I'm somewhat persuaded that the likelihood of catching problems like this isn't worth the discontinuity of linting on long chains with 0 conditions vs long chains with 1 condition.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 3582921006,
+      "author": "rust-rfcbot",
+      "created_at": "2025-11-26T19:30:55Z",
+      "updated_at": "2025-11-26T19:30:55Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/146832#issuecomment-3476974269). :bell:"
+    },
+    {
+      "id": 3621012757,
+      "author": "rust-rfcbot",
+      "created_at": "2025-12-06T19:33:03Z",
+      "updated_at": "2025-12-06T19:33:03Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/146832#issuecomment-3476974269), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

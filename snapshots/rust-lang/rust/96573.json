@@ -1,0 +1,116 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 96573,
+  "title": "add `no_compile` doctest attribute",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "CAD97",
+  "created_at": "2022-04-30T04:34:29Z",
+  "closed_at": "2023-09-17T17:06:43Z",
+  "labels": [
+    "S-waiting-on-author",
+    "T-rustdoc",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1238299335,
+      "author": "notriddle",
+      "created_at": "2022-09-06T15:20:24Z",
+      "updated_at": "2022-09-06T15:20:24Z",
+      "body": "I'm in favor of this new feature, and since there's no change to any existing features, it can be merged as-is, in my book.\n\nBut just to make sure everybody else is okay with it.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 1238299390,
+      "author": "rfcbot",
+      "created_at": "2022-09-06T15:20:27Z",
+      "updated_at": "2022-09-27T16:23:55Z",
+      "body": "Team member @notriddle has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @CraftSpider\n* [x] @GuillaumeGomez\n* [x] @Manishearth\n* [x] @Nemo157\n* [x] @camelid\n* [ ] @jsha\n* [x] @notriddle\n\nConcerns:\n\n* ~~feature-gate We should have a feature gate for this attribute~~ resolved by https://github.com/rust-lang/rust/pull/96573#issuecomment-1259748985\n* ~~stablization-report~~ resolved by https://github.com/rust-lang/rust/pull/96573#issuecomment-1247026684\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1238353676,
+      "author": "Manishearth",
+      "created_at": "2022-09-06T16:04:41Z",
+      "updated_at": "2022-09-06T16:12:55Z",
+      "body": "@rfcbot concern feature-gate We should have a feature gate for this attribute\n\n(I'm not 100% convinced we should, but we should at least _discuss_ it before merging this)"
+    },
+    {
+      "id": 1238355541,
+      "author": "notriddle",
+      "created_at": "2022-09-06T16:06:15Z",
+      "updated_at": "2022-09-06T16:06:15Z",
+      "body": "@rfcbot concern stablization-report\n\n## Brief summary\n\nThis pull request adds a new docblock tag `no_compile`, used like this:\n\n````markdown\nIn pseudocode, quicksort essentially works like this. The implementation of `partition` is left as an exercise for the reader:\n\n```no_compile\nfn quicksort(x: &mut [T]) {\n    if x.len() <= 1 { return };\n    let (lo, hi) = partition(x);\n    quicksort(lo);\n    quicksort(hi);\n}\n```\n````\n\nThe contents of a `no_compile` docblock are syntax-highlighted as Rust code, but not compiled or run. They are not doctests, just plain Markdown code blocks.\n\nThough this PR discussion mentions the possibility of changing the behavior of existing docblock tags, **I am not proposing to change the behavior of any existing docblock tags at this time**.\n\n## Documentation\n\nCopied from https://github.com/rust-lang/rust/pull/96573#issuecomment-1117758284:\n\n`no_compile` tells rustdoc that this example is not a test and should not be compiled. If the example isn't Rust code, it should be marked as text instead. However, `no_compile` is useful when the example should still be highlighted as Rust code, such as expository pseudo-Rust which can be syntax highlighted but shouldn't be treated as a test.\n\n````rust\n/// The syntax of a function declaration is\n///\n/// ```no_compile\n/// $vis $(unsafe)? $(extern $($literal)?)? fn $ident( $( $pat : $ty ),* $(,)? ) $(-> $ty)? {\n///     $($stmt)*\n///     $($expr)?\n/// }\n/// ```\n````\n\n## Tests and edge cases\n\nSince rustdoc uses the lexer to perform syntax highlighting, it's important to test this feature with invalid Rust code that causes the lexer to bail out. It's probably okay if the syntax doesn't get highlighted in that case, but it's not okay for rustdoc to crash or to produce busted HTML."
+    },
+    {
+      "id": 1238364771,
+      "author": "Manishearth",
+      "created_at": "2022-09-06T16:14:54Z",
+      "updated_at": "2022-09-06T16:14:54Z",
+      "body": "@rfcbot resolved feature-gate\n\nYeah that's reasonable."
+    },
+    {
+      "id": 1246966937,
+      "author": "camelid",
+      "created_at": "2022-09-14T15:48:06Z",
+      "updated_at": "2022-09-14T15:48:06Z",
+      "body": "@rfcbot reviewed\n\nThis addition seems good to me. I hadn't realized that `ignore` was so strange in rustdoc, so it seems good to have an option with clearer semantics.\n\n@Manishearth it looks like rfcbot didn't recognize `resolved` as a command."
+    },
+    {
+      "id": 1247026684,
+      "author": "notriddle",
+      "created_at": "2022-09-14T16:35:24Z",
+      "updated_at": "2022-09-14T16:35:24Z",
+      "body": "@rfcbot resolved stablization-report"
+    },
+    {
+      "id": 1247046606,
+      "author": "Manishearth",
+      "created_at": "2022-09-14T16:52:41Z",
+      "updated_at": "2022-09-14T16:52:41Z",
+      "body": "@rfcbot resolved feature-gate"
+    },
+    {
+      "id": 1247255546,
+      "author": "notriddle",
+      "created_at": "2022-09-14T20:15:27Z",
+      "updated_at": "2022-09-14T20:15:27Z",
+      "body": "@rfcbot resolved feature-gate"
+    },
+    {
+      "id": 1253188381,
+      "author": "notriddle",
+      "created_at": "2022-09-21T04:26:15Z",
+      "updated_at": "2022-09-21T04:26:15Z",
+      "body": "@rfcbot resolved feature-gate We should have a feature gate for this attribute"
+    },
+    {
+      "id": 1259748985,
+      "author": "Manishearth",
+      "created_at": "2022-09-27T16:23:53Z",
+      "updated_at": "2022-09-27T16:23:53Z",
+      "body": "\n@rfcbot resolved feature-gate We should have a feature gate for this attribute\n\n"
+    },
+    {
+      "id": 1259749103,
+      "author": "rfcbot",
+      "created_at": "2022-09-27T16:23:57Z",
+      "updated_at": "2022-09-27T16:23:57Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/96573#issuecomment-1238299390). :bell:"
+    },
+    {
+      "id": 1271083183,
+      "author": "CAD97",
+      "created_at": "2022-10-07T04:00:39Z",
+      "updated_at": "2022-10-07T04:00:39Z",
+      "body": "<details><summary>less important details</summary>\n\nFWIW: the reason for `ignore` behaving this way is that it's already the documented and expected behavior of `#[ignore]` to allow running the tests with `--include-ignored` (run ignored and not ignored tests) and `--ignored` (run only ignored tests). Where this becomes very surprising is that the rustdoc test runner only compiles doctests once the libtest test runner has decided to run it; effectively `#[test] #[ignore] fn doctest() { compile(include_str!())?.run()? }`.\n\nI don't have any idea the best way to handle this -- it might be just to disable `-[-include]-ignored` when rustdoc is the test runner. Fundamentally, there's a conflict of interest here aiui -- rustdoc wants to list the ```` ```ignore```` as a present-but-ignored example-test, the developer has written something that's likely not going to compile, and the libtest runner wants you to be able to opt-in to running `#[test] #[ignore]` tests.\n\nThe important thing imho is that `cargo test -- --ignored` should work to run `#[test] #[ignored]` tests. On 1.64.0 and 1.65.0-beta.2, though, for basically any project using doctests this will fail due to ```` ```ignore```` \"doctests\" which don't compile (#87586).\n</details>\n\nHOWEVER, something apparently has changed between 1.65.0-beta.2 and 1.66.0-nightly-2022-10-03: nightly `cargo test -- --ignored` now no longer runs doctests:\n\n```\n> cargo +beta -V \ncargo 1.65.0-beta.2 (082503982 2022-09-13)\n\n> cargo +beta test -- --ignored > $null\n    Finished test [unoptimized + debuginfo] target(s) in 0.01s\n     Running unittests src\\lib.rs (D:\\.rust\\target\\debug\\deps\\dynty-5fe814ab794244b1.exe)\n     Running unittests src\\lib.rs (D:\\.rust\\target\\debug\\deps\\dynty_macros-1aaf157df7fac3ba.exe)\n     Running unittests src\\lib.rs (D:\\.rust\\target\\debug\\deps\\dynty_macros_impl-6f94d6f3dc68c979.exe)\n   Doc-tests dynty\n   Doc-tests dynty-macros\n   Doc-tests dynty-macros-impl\n\n> cargo +nightly -V\ncargo 1.66.0-nightly (0b84a35c2 2022-10-03)\n\n> cargo +nightly test -- --ignored > $null\n   Compiling dynty v0.1.0 (D:\\git\\cad97\\dynty\\lib)\n    Finished test [unoptimized + debuginfo] target(s) in 0.33s\n     Running unittests src\\lib.rs (D:\\.rust\\target\\debug\\deps\\dynty-e50eb211e71fe749.exe)\n     Running unittests src\\lib.rs (D:\\.rust\\target\\debug\\deps\\dynty_macros-ce1215d5d07a1208.exe)\n     Running unittests src\\lib.rs (D:\\.rust\\target\\debug\\deps\\dynty_macros_impl-d6d1d0e03e3d048f.exe)\n```\n\nInvestigating a bit, it looks like this is probably a bugfix, as `cargo test filter` has always suppressed doctests, but `cargo test -- filter` hasn't. If this change is kept, then that fixes #87586 and makes this change imho no longer necessary.\n\n#63193 is asking for ```` ```no_compile```` (or to make the change to ```` ```ignore````); to completely skip the code block rather than including it in the `cargo test` output as `#[ignore]`d. I honestly do not have any opinion here; my motive is just to make `cargo test -- --ignored` not include deliberately noncompiling documentation \"tests\".\n\n(That said, what makes ```` ```ignore```` special that it should be listed in `cargo test` output but e.g. ```` ```text```` isn't listed? In practice, people use ```` ```ignore```` to mark a block as *not a test*, so #63193 has a point in saying that rustdoc shouldn't be reporting them as tests.)\n\n@rfcbot concern does-the-cargo-behavior-change-make-this-unnecessary"
+    },
+    {
+      "id": 1271800950,
+      "author": "rfcbot",
+      "created_at": "2022-10-07T16:26:09Z",
+      "updated_at": "2022-10-07T16:26:09Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/96573#issuecomment-1238299390), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

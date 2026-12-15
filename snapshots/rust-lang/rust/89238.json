@@ -1,0 +1,46 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 89238,
+  "title": "deprecate f{32,64}::DIGITS",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "workingjubilee",
+  "created_at": "2021-09-25T00:09:00Z",
+  "closed_at": "2023-03-06T10:45:37Z",
+  "labels": [
+    "A-floating-point",
+    "S-inactive",
+    "T-libs-api",
+    "needs-fcp"
+  ],
+  "comments": [
+    {
+      "id": 927177702,
+      "author": "m-ou-se",
+      "created_at": "2021-09-25T20:17:22Z",
+      "updated_at": "2021-09-25T20:17:22Z",
+      "body": "@rfcbot merge"
+    },
+    {
+      "id": 927177703,
+      "author": "rfcbot",
+      "created_at": "2021-09-25T20:17:22Z",
+      "updated_at": "2022-01-19T20:35:25Z",
+      "body": "Team member @m-ou-se has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [x] @m-ou-se\n* [x] @yaahc\n\nConcerns:\n\n* detailed explanation (https://github.com/rust-lang/rust/pull/89238#issuecomment-929701400)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 929701400,
+      "author": "yaahc",
+      "created_at": "2021-09-28T23:40:36Z",
+      "updated_at": "2021-09-28T23:44:08Z",
+      "body": "@rfcbot concern detailed explanation\n\n+1 from me on this change but I'd also like to see more detail added to the deprecation message and documentation as mentioned by @BurntSushi.\n\nRegarding the options you presented at the end of your last comment @workingjubilee I'd probably lean towards (c) or (d) through (a) as an initial step. IMO deprecate the constants now and then base any more resilient impl we add in the future on concrete usecases."
+    },
+    {
+      "id": 1022570359,
+      "author": "yaahc",
+      "created_at": "2022-01-26T20:21:47Z",
+      "updated_at": "2022-01-26T20:21:56Z",
+      "body": "Since this is only waiting on a small update to the docs we're going to let the fcp move forward and use the github UI to track that changes still need to be made prior to merging.\n\n@rfcbot resolve detailed-explanation"
+    }
+  ]
+}

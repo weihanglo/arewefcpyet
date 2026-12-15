@@ -1,0 +1,37 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 129471,
+  "title": "[rustdoc] Sort impl associated items by kinds and then by appearance",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "GuillaumeGomez",
+  "created_at": "2024-08-23T14:27:49Z",
+  "closed_at": "2024-09-05T23:29:12Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-rustdoc-frontend"
+  ],
+  "comments": [
+    {
+      "id": 2308520758,
+      "author": "notriddle",
+      "created_at": "2024-08-24T19:56:48Z",
+      "updated_at": "2024-08-24T19:56:48Z",
+      "body": "Seems okay.\n\n@rfcbot poll"
+    },
+    {
+      "id": 2308520763,
+      "author": "rfcbot",
+      "created_at": "2024-08-24T19:56:51Z",
+      "updated_at": "2024-09-03T19:46:31Z",
+      "body": "Team member @notriddle has asked teams: T-rustdoc-frontend, for consensus on: \n > \n\n* [x] @GuillaumeGomez\n* [x] @camelid\n* [x] @jsha\n* [x] @notriddle\n"
+    },
+    {
+      "id": 2308962962,
+      "author": "notriddle",
+      "created_at": "2024-08-25T19:17:10Z",
+      "updated_at": "2024-08-25T19:17:10Z",
+      "body": "@rfcbot concern is-this-the-right-order\n\n> I understand the principle of putting types first, but I feel like the more common style is constants, then types, then functions. It's also probably more common to use constants in types, mostly array lengths.\n\nThat's fine, as long as [the sidebar](https://github.com/rust-lang/rust/blob/1a94d839be8b248b972b9e022cb940d56de72fa1/src/librustdoc/html/render/sidebar.rs#L225-L233) also gets fixed to use the same order."
+    }
+  ]
+}

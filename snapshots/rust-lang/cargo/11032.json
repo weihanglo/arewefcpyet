@@ -1,0 +1,39 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 11032,
+  "title": "Take priority into account within the pending queue",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "lqd",
+  "created_at": "2022-08-30T19:03:00Z",
+  "closed_at": "2022-09-13T18:28:34Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-cargo",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1235974067,
+      "author": "weihanglo",
+      "created_at": "2022-09-02T23:23:55Z",
+      "updated_at": "2022-09-02T23:23:55Z",
+      "body": "@rfcbot merge\n\nThis keeps the `pending_queue` of unit jobs sorted, in order to make sure cargo always schedules a pending item with the highest priority first. More complete benchmarks are in this [zulip discussion](https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/pending.20queue.20scheduling.20experiments). A benchmark for the latest commit 4ffe98ae3aa86783b909bc1697f1fbd9050c00ff is [tracked here](https://github.com/rust-lang/cargo/pull/11032#issuecomment-1235923532).\n\nI feel like this PR just respects the existing priority scheduling mechanism. It doesn't invent anything new, so it might be safe to merge (at least the benchmark result looks generally good).\n\nOne other thing to enhance is using some data structure other than `Vec` for `pending_queue`. We can try it out within this PR, but I doubg it affects perf much more that this PR so far.\n\n"
+    },
+    {
+      "id": 1235974074,
+      "author": "rfcbot",
+      "created_at": "2022-09-02T23:23:56Z",
+      "updated_at": "2022-09-12T23:49:52Z",
+      "body": "Team member @weihanglo has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Eh2406\n* [x] @ehuss\n* [x] @epage\n* [x] @joshtriplett\n* [x] @weihanglo\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1238421255,
+      "author": "rfcbot",
+      "created_at": "2022-09-06T17:00:28Z",
+      "updated_at": "2022-09-06T17:00:28Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/cargo/pull/11032#issuecomment-1235974074). :bell:"
+    }
+  ]
+}

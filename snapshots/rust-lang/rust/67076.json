@@ -1,0 +1,63 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 67076,
+  "title": "Stabilize Condvar::wait_while and wait_timeout_while (previously wait_until, wait_timeout_until)",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "mbrubeck",
+  "created_at": "2019-12-06T02:59:48Z",
+  "closed_at": "2020-01-14T13:49:36Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "needs-fcp",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 564681683,
+      "author": "dtolnay",
+      "created_at": "2019-12-11T18:51:34Z",
+      "updated_at": "2019-12-11T19:07:42Z",
+      "body": "I am on board with these APIs.\n\nThese are practically always what you want -- there are few use cases for directly using `wait` or `wait_timeout` that isn't an exact reimplementation of `wait_until` or `wait_timeout_until`. The main exception would when you need a condition that is fallible. Based on @mbrubeck's comment in https://github.com/rust-lang/rust/issues/47960#issuecomment-562361039 asking for these to be stabilized, I expect their codebase consists of conditions that are all or almost all infallible where these APIs are a good fit.\n\n```rust\nimpl Condvar {\n    fn wait_until<'a, T, F>(\n        &self,\n        guard: MutexGuard<'a, T>,\n        condition: F,\n    ) -> LockResult<MutexGuard<'a, T>>\n    where\n        F: FnMut(&mut T) -> bool;\n\n    fn wait_timeout_until<'a, T, F>(\n        &self,\n        guard: MutexGuard<'a, T>,\n        dur: Duration,\n        condition: F,\n    ) -> LockResult<(MutexGuard<'a, T>, WaitTimeoutResult)>\n    where\n        F: FnMut(&mut T) -> bool;\n}\n```\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 564681690,
+      "author": "rfcbot",
+      "created_at": "2019-12-11T18:51:36Z",
+      "updated_at": "2020-01-03T05:47:43Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @Kimundi\n* [x] @KodrAus\n* [x] @SimonSapin\n* [x] @alexcrichton\n* [x] @dtolnay\n* [x] @sfackler\n* [ ] @withoutboats\n\nConcerns:\n\n* ~~_until naming~~ resolved by https://github.com/rust-lang/rust/pull/67076#issuecomment-570470326\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 564686530,
+      "author": "Amanieu",
+      "created_at": "2019-12-11T19:04:08Z",
+      "updated_at": "2019-12-11T19:04:08Z",
+      "body": "@rfcbot concern _until naming\n\nUsing the name `_until` might cause confusion if in the future we add a different way of specifying an timeout using an `Instant` instead of a `Duration`.\n\nSee [parking_lot's `Condvar::wait_until`](https://docs.rs/parking_lot/0.10.0/parking_lot/struct.Condvar.html#method.wait_until)."
+    },
+    {
+      "id": 570470326,
+      "author": "Amanieu",
+      "created_at": "2020-01-03T05:47:40Z",
+      "updated_at": "2020-01-03T05:47:40Z",
+      "body": "@rfcbot resolved _until naming"
+    },
+    {
+      "id": 570470338,
+      "author": "rfcbot",
+      "created_at": "2020-01-03T05:47:45Z",
+      "updated_at": "2020-01-03T05:47:45Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/67076#issuecomment-564681690). :bell:"
+    },
+    {
+      "id": 573526355,
+      "author": "rfcbot",
+      "created_at": "2020-01-13T06:32:40Z",
+      "updated_at": "2020-01-13T06:32:40Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/67076#issuecomment-564681690), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

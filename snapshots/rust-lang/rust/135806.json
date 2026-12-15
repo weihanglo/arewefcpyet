@@ -1,0 +1,44 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 135806,
+  "title": "Tracking Issue for `#![feature(phantom_variance_markers)]`",
+  "kind": "issue",
+  "state": "open",
+  "author": "jhpratt",
+  "created_at": "2025-01-21T08:44:04Z",
+  "closed_at": null,
+  "labels": [
+    "C-tracking-issue",
+    "T-libs"
+  ],
+  "comments": [
+    {
+      "id": 5948022483,
+      "author": "jhpratt",
+      "created_at": "2026-10-02T08:17:00Z",
+      "updated_at": "2026-10-02T08:17:00Z",
+      "body": "Given that the idiomatic way to construct it will likely be via the `variance` method, my suggestion (and what I'm proposing to FCP here) is stabilizing as-is. The alternative is adding six new lang items, which would permit treating them all as a unit struct.\n\n@rfcbot fcp merge libs"
+    },
+    {
+      "id": 5948024226,
+      "author": "rust-rfcbot",
+      "created_at": "2026-10-02T08:17:06Z",
+      "updated_at": "2026-10-02T08:17:09Z",
+      "body": "@jhpratt has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @ChrisDenton\n* [ ] @Mark-Simulacrum\n* [ ] @cuviper\n* [ ] @dtolnay\n* [ ] @joshtriplett\n* [ ] @nia-e\n* [ ] @the8472\n* [ ] @thomcc\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/libs-ping: FCP proposed for libs, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 5956481292,
+      "author": "cuviper",
+      "created_at": "2026-10-02T16:17:05Z",
+      "updated_at": "2026-10-02T16:17:05Z",
+      "body": "@rfcbot fcp cancel"
+    },
+    {
+      "id": 5956481960,
+      "author": "rust-rfcbot",
+      "created_at": "2026-10-02T16:17:08Z",
+      "updated_at": "2026-10-02T16:17:08Z",
+      "body": "@cuviper proposal cancelled."
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 122808,
+  "title": "Stabilize `count`, `ignore`, `index`, and `len` (`macro_metavar_expr`)",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "c410-f3r",
+  "created_at": "2024-03-21T02:32:54Z",
+  "closed_at": "2025-03-04T12:47:17Z",
+  "labels": [
+    "A-testsuite",
+    "F-macro_metavar_expr",
+    "I-lang-radar",
+    "S-tracking-design-concerns",
+    "T-lang"
+  ],
+  "comments": [
+    {
+      "id": 2011116263,
+      "author": "joshtriplett",
+      "created_at": "2024-03-21T03:11:26Z",
+      "updated_at": "2024-03-21T03:12:38Z",
+      "body": "@rfcbot merge\n\n@rfcbot concern document-in-reference"
+    },
+    {
+      "id": 2011116457,
+      "author": "rfcbot",
+      "created_at": "2024-03-21T03:11:28Z",
+      "updated_at": "2024-03-21T03:12:46Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Aaron1011\n* [ ] @Amanieu\n* [ ] @cjgillot\n* [ ] @compiler-errors\n* [ ] @cuviper\n* [ ] @davidtwco\n* [ ] @eddyb\n* [ ] @estebank\n* [ ] @jackh726\n* [x] @joshtriplett\n* [ ] @lcnr\n* [ ] @m-ou-se\n* [ ] @matthewjasper\n* [ ] @michaelwoerister\n* [ ] @nagisa\n* [ ] @oli-obk\n* [ ] @petrochenkov\n* [ ] @pnkfelix\n* [ ] @the8472\n* [ ] @thomcc\n* [ ] @wesleywiser\n\nConcerns:\n\n* document-in-reference (https://github.com/rust-lang/rust/pull/122808#issuecomment-2011116263)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2011120440,
+      "author": "joshtriplett",
+      "created_at": "2024-03-21T03:12:22Z",
+      "updated_at": "2024-03-21T03:12:54Z",
+      "body": "@rfcbot cancel"
+    },
+    {
+      "id": 2011120598,
+      "author": "rfcbot",
+      "created_at": "2024-03-21T03:12:24Z",
+      "updated_at": "2024-03-21T03:13:01Z",
+      "body": "@joshtriplett proposal cancelled."
+    },
+    {
+      "id": 2011123489,
+      "author": "joshtriplett",
+      "created_at": "2024-03-21T03:13:06Z",
+      "updated_at": "2024-03-21T03:13:06Z",
+      "body": "@rfcbot merge\n\n@rfcbot concern document-in-reference"
+    },
+    {
+      "id": 2011123613,
+      "author": "rfcbot",
+      "created_at": "2024-03-21T03:13:08Z",
+      "updated_at": "2025-02-15T02:29:37Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @pnkfelix\n* [ ] @scottmcm\n* [ ] @tmandry\n\nConcerns:\n\n* depth levels are confusing (https://github.com/rust-lang/rust/pull/122808#issuecomment-2179583625)\n* ~~document-in-reference~~ resolved by https://github.com/rust-lang/rust/pull/122808#issuecomment-2112911807\n* ~~hygiene-handled?~~ resolved by https://github.com/rust-lang/rust/pull/122808#issuecomment-2011458864\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2011432943,
+      "author": "joshtriplett",
+      "created_at": "2024-03-21T07:55:41Z",
+      "updated_at": "2024-03-21T07:55:41Z",
+      "body": "@rfcbot concern hygiene-handled?"
+    },
+    {
+      "id": 2011458864,
+      "author": "joshtriplett",
+      "created_at": "2024-03-21T07:58:22Z",
+      "updated_at": "2024-03-21T07:58:22Z",
+      "body": "@rfcbot resolved hygiene-handled?"
+    },
+    {
+      "id": 2047030506,
+      "author": "nikomatsakis",
+      "created_at": "2024-04-10T09:34:55Z",
+      "updated_at": "2024-04-10T09:35:16Z",
+      "body": "@rfcbot reviewed -- this would definitely be handy!"
+    },
+    {
+      "id": 2112911807,
+      "author": "joshtriplett",
+      "created_at": "2024-05-15T15:52:10Z",
+      "updated_at": "2024-05-15T15:52:10Z",
+      "body": "@rfcbot resolve document-in-reference"
+    },
+    {
+      "id": 2179583625,
+      "author": "tmandry",
+      "created_at": "2024-06-19T23:49:11Z",
+      "updated_at": "2024-06-20T21:13:49Z",
+      "body": "@rfcbot concern depth levels are confusing\n\nBefore reading this thread I had a strong reaction to the RFC exactly in line with @RalfJung's, and I had thoughts along the lines of what @tgross35 is proposing. So I think there's something worth paying attention to here. I see it as a major downside, quite possibly a failure, of the lang team process that we got this far without such syntax concerns being surfaced. With that said, even though the concern is a late breaking one, it feels significant enough to me that I don't think it should be minimized.\n\nRust's declarative macro syntax can already be quite intimidating to the uninitiated, and we should be careful in how we spend our \"readability budget\" here. This emphasis on _readability_ is the reason I'm not that swayed by the argument of future compatibility: Even if we add named expansions later, the syntax for unnamed depth levels will always exist if we stabilize it now, and people who read Rust macro code will have to know about it.\n\nTo make my concern more concrete: I think adding recursion depths is a significant step up in both _capability_ and _complexity_, but I would want that to be equally matched with stronger _usability_ as well as _motivation_ for the feature. The usability piece is quite lacking, in my opinion, in that the recursion depths are unlabeled integers without an obvious meaning. I certainly think they are non-obvious to the reader, and in some cases even to the writer who already knows about this feature (I speculate that many users might forget how `count` works with nested metavars and depths, even after using it a few times, because it doesn't seem to work like anything else in the language). I also don't see a motivation for these specific capabilities laid out in the RFC or the stabilization report.\n\n---\n\nIn the interest of making forward progress, I'll put forward a proposal that I frame as a question. The implied question in each of these is how much the proposal limits the use cases enabled by these features. If the answer is \"not that much\" I think we should go forward with stabilizing this subset for now; otherwise, I hope it's a useful starting point for getting things moving.\n\n* Can the stabilization proposal be subsetted not to support depth levels on any of these operators?\n* Can `count` specifically be limited to supporting only metavars with a single recursion level?\n    * ~If that's too limiting: What is the motivation for counting _all_ nested expansions instead of only counting the outermost level (the one that would be expanded in the next use of `$()*`)? If hypothetically we switched it to instead only count the outermost level (without supporting explicit depths but holding open the possibility to support them in the future), would that enable significantly more use cases?~ edit: Nevermind, see https://github.com/rust-lang/rust/pull/122808#issuecomment-2181569717"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 2756,
+  "title": "New RFC: Collection Transmute",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "llogiq",
+  "created_at": "2019-09-03T06:48:41Z",
+  "closed_at": "2021-07-03T17:27:08Z",
+  "labels": [
+    "A-collections",
+    "A-impls-libstd",
+    "A-unsafe",
+    "Libs-Tracked",
+    "T-libs-api",
+    "closed",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 866489007,
+      "author": "dtolnay",
+      "created_at": "2021-06-23T03:14:18Z",
+      "updated_at": "2021-06-23T03:14:18Z",
+      "body": "We discussed this RFC in the most recent @rust-lang/libs-api meeting.\n\nIt was concerning that the code examples of \"doing it correctly\" in the RFC are all UB due to the alignment issue raised in the thread. You can't transmute by value to a vector with a different element alignment (like Vec\\<i32\\> to Vec\\<\\[u8; 4\\]\\>) since when dropping the resulting vector's heap allocation the Layout provided to the allocator is required to match the Layout it was allocated with.\n\nWe are interested in collection transmute APIs in general (both safe and unsafe) but would prefer to consider them only once there are trait bounds from https://github.com/rust-lang/rfcs/pull/2981 to incorporate into the design.\n\nFor now, as noted in https://github.com/rust-lang/rfcs/pull/2756#issuecomment-546407458, `into_raw_parts` + `from_raw_parts` is the recommended idiom for performing such transmute.\n\n@rfcbot fcp close"
+    },
+    {
+      "id": 866489015,
+      "author": "rfcbot",
+      "created_at": "2021-06-23T03:14:19Z",
+      "updated_at": "2021-06-23T17:14:24Z",
+      "body": "Team member @dtolnay has proposed to close this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [x] @m-ou-se\n* [ ] @sfackler\n* [x] @yaahc\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 867016833,
+      "author": "rfcbot",
+      "created_at": "2021-06-23T17:14:58Z",
+      "updated_at": "2021-06-23T17:14:58Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/2756#issuecomment-866489015). :bell:"
+    },
+    {
+      "id": 873441183,
+      "author": "rfcbot",
+      "created_at": "2021-07-03T17:27:07Z",
+      "updated_at": "2021-07-03T17:27:07Z",
+      "body": "The final comment period, with a disposition to **close**, as per the [review above](https://github.com/rust-lang/rfcs/pull/2756#issuecomment-866489015), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC is now closed."
+    }
+  ]
+}

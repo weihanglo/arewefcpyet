@@ -1,0 +1,49 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 99969,
+  "title": "alloc: implement FromIterator for Box<str>",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "calebsander",
+  "created_at": "2022-07-30T23:31:24Z",
+  "closed_at": "2024-05-19T04:17:54Z",
+  "labels": [
+    "A-str",
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 1911406863,
+      "author": "dtolnay",
+      "created_at": "2024-01-26T03:35:07Z",
+      "updated_at": "2024-01-26T03:35:07Z",
+      "body": "@rust-lang/libs-api:\n@rfcbot fcp merge\n\n```diff\n+ impl FromIterator<char> for Box<str>\n+ impl FromIterator<&char> for Box<str>\n+ impl FromIterator<&str> for Box<str>\n+ impl FromIterator<String> for Box<str>\n+ impl<A: Allocator> FromIterator<Box<str, A>> for Box<str>\n+ impl FromIterator<Cow<'_, str>> for Box<str>\n\n- impl FromIterator<Box<str>> for String\n+ impl<A: Allocator> FromIterator<Box<str, A>> for String\n\n- impl Extend<Box<str>> for String\n+ impl<A: Allocator> Extend<Box<str, A>> for String\n```"
+    },
+    {
+      "id": 1911406898,
+      "author": "rfcbot",
+      "created_at": "2024-01-26T03:35:09Z",
+      "updated_at": "2024-03-05T17:38:43Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [ ] @m-ou-se\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1979299477,
+      "author": "rfcbot",
+      "created_at": "2024-03-05T17:38:31Z",
+      "updated_at": "2024-03-05T17:38:31Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/99969#issuecomment-1911406898). :bell:"
+    },
+    {
+      "id": 2000147737,
+      "author": "rfcbot",
+      "created_at": "2024-03-15T17:44:04Z",
+      "updated_at": "2024-03-15T17:44:04Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/99969#issuecomment-1911406898), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

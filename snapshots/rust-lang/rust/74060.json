@@ -1,0 +1,58 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 74060,
+  "title": "Remove trait LengthAtMost32",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "kpp",
+  "created_at": "2020-07-05T13:08:43Z",
+  "closed_at": "2020-07-26T07:38:42Z",
+  "labels": [
+    "A-const-generics",
+    "F-const_generics",
+    "S-waiting-on-bors",
+    "T-lang",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 653897370,
+      "author": "withoutboats",
+      "created_at": "2020-07-05T14:43:05Z",
+      "updated_at": "2020-07-05T14:43:05Z",
+      "body": "@rfcbot fcp merge\n\nI propose we merge this, making it so that all traits in std implemented for arrays except `Default` be implemented for every length of array.\n\n* These traits have been implemented on top of const generics for over a year, demonstrating that the implementation is solid and reliable.\n* We have universal consensus that we want a form of const generics that could support at least all of these impls. There is no concern that we are committing ourselves to a feature we would not be able to support in the long term.\n* Since we know the implementation is solid and that we are going to stabilize this functionality at some point, we should provide this functionality to users sooner, rather than later.\n\nI also think we should have a discussion about an MVP of const generics which is solid enough that we could stabilize it in the near term, but that's a separate discussion."
+    },
+    {
+      "id": 653897372,
+      "author": "rfcbot",
+      "created_at": "2020-07-05T14:43:06Z",
+      "updated_at": "2020-07-16T18:48:38Z",
+      "body": "Team member @withoutboats has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @SimonSapin\n* [x] @cramertj\n* [x] @dtolnay\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @pnkfelix\n* [x] @scottmcm\n* [x] @sfackler\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 654427271,
+      "author": "nikomatsakis",
+      "created_at": "2020-07-06T19:37:40Z",
+      "updated_at": "2020-07-06T19:37:40Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 654427295,
+      "author": "rfcbot",
+      "created_at": "2020-07-06T19:37:43Z",
+      "updated_at": "2020-07-06T19:37:43Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/74060#issuecomment-653897372). :bell:"
+    },
+    {
+      "id": 659627669,
+      "author": "rfcbot",
+      "created_at": "2020-07-16T19:39:43Z",
+      "updated_at": "2020-07-16T19:39:43Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/74060#issuecomment-653897372), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

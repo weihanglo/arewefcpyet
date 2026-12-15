@@ -1,0 +1,75 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 53128,
+  "title": "(Modules) Tracking issue for `(use) crate_name::` paths without `extern crate`",
+  "kind": "issue",
+  "state": "closed",
+  "author": "Centril",
+  "created_at": "2018-08-06T20:24:11Z",
+  "closed_at": "2019-01-02T19:33:12Z",
+  "labels": [
+    "B-RFC-approved",
+    "C-tracking-issue",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 410844601,
+      "author": "joshtriplett",
+      "created_at": "2018-08-06T20:35:26Z",
+      "updated_at": "2018-08-06T20:35:26Z",
+      "body": "I feel that the deprecation of `extern crate` and the automatic inclusion of external crates in the prelude has gotten enough exposure and positive feedback that it's ready for us to commit to as the path we're going down. We shouldn't stabilize it until we stabilize the macro system changes, but we can handle that via a blocking concern; in the meantime, let's confirm that we have consensus.\n\nNote that while we're still talking about the final system for paths in `use` statements, both of the proposals currently under consideration incorporate this deprecation of `extern crate` and automatic inclusion of external crates in the prelude.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 410844606,
+      "author": "rfcbot",
+      "created_at": "2018-08-06T20:35:26Z",
+      "updated_at": "2018-09-06T23:30:36Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @nrc\n* [x] @pnkfelix\n* [x] @scottmcm\n* [ ] @withoutboats\n\nConcerns:\n\n* ~~macros~~ resolved by https://github.com/rust-lang/rust/issues/53128#issuecomment-419210498\n* ~~no_std-std~~ resolved by https://github.com/rust-lang/rust/issues/53128#issuecomment-419273870\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 410844839,
+      "author": "joshtriplett",
+      "created_at": "2018-08-06T20:36:18Z",
+      "updated_at": "2018-08-06T20:36:18Z",
+      "body": "@rfcbot concern macros\n\nWe shouldn't stabilize this until we first stabilize the macro system changes needed to deprecate `#[macro_use] extern crate` as well."
+    },
+    {
+      "id": 411143208,
+      "author": "cramertj",
+      "created_at": "2018-08-07T17:47:54Z",
+      "updated_at": "2018-08-07T17:47:54Z",
+      "body": "@rfcbot concern no_std-std\n\nI just opened https://github.com/rust-lang/rust/issues/53166. It's not a huge deal (it's a fairly odd corner case), but I'd like to get some amount of resolution on it before starting FCP."
+    },
+    {
+      "id": 419210498,
+      "author": "joshtriplett",
+      "created_at": "2018-09-06T19:17:36Z",
+      "updated_at": "2018-09-06T19:17:36Z",
+      "body": "@rfcbot resolved macros\n\nThe features needed for this are on track."
+    },
+    {
+      "id": 419273870,
+      "author": "cramertj",
+      "created_at": "2018-09-06T23:30:33Z",
+      "updated_at": "2018-09-06T23:30:33Z",
+      "body": "@rfcbot resolve no_std-std\n\nI'm happy with the proposed solution of a deny-by-default warning when `#![no_std]` is used, which crate authors can `allow` based on their own optional `std` feature."
+    },
+    {
+      "id": 419273881,
+      "author": "rfcbot",
+      "created_at": "2018-09-06T23:30:36Z",
+      "updated_at": "2018-09-06T23:30:36Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/53128#issuecomment-410844606). :bell:"
+    },
+    {
+      "id": 421853108,
+      "author": "rfcbot",
+      "created_at": "2018-09-16T23:33:26Z",
+      "updated_at": "2018-09-16T23:33:26Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/53128#issuecomment-410844606), is now **complete**."
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 163328,
+  "title": "Stabilize `iter_advance_by`",
+  "kind": "pull_request",
+  "state": "open",
+  "author": "theemathas",
+  "created_at": "2026-09-25T12:41:31Z",
+  "closed_at": null,
+  "labels": [
+    "S-waiting-on-fcp",
+    "T-compiler",
+    "T-libs",
+    "disposition-merge",
+    "proposed-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 5833060486,
+      "author": "ChrisDenton",
+      "created_at": "2026-09-25T13:18:52Z",
+      "updated_at": "2026-09-25T13:18:52Z",
+      "body": "@rfcbot merge libs"
+    },
+    {
+      "id": 5833061292,
+      "author": "rust-rfcbot",
+      "created_at": "2026-09-25T13:18:55Z",
+      "updated_at": "2026-10-24T20:30:30Z",
+      "body": "@ChrisDenton has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @ChrisDenton\n* [x] @Mark-Simulacrum\n* [x] @cuviper\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [x] @nia-e\n* [ ] @the8472\n* [x] @thomcc\n\nConcerns:\n\n* nonzero-arg (https://github.com/rust-lang/rust/pull/163328#issuecomment-6389176132)\n* ~~nth-advance-by~~ resolved by https://github.com/rust-lang/rust/pull/163328#issuecomment-6389044373\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/libs-ping: FCP proposed for libs, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 5880235659,
+      "author": "Mark-Simulacrum",
+      "created_at": "2026-09-28T22:57:49Z",
+      "updated_at": "2026-09-28T22:58:10Z",
+      "body": "> Should code using generic iterators call nth or advance_by for the best performance?\n\nIt looks like currently advance_by doesn't attempt to forward to nth to allow migrating here. Is there some discussion of why that isn't feasible? The tracking issue says this can't be be done because \"advance_by returns the number of items you can't implement in terms of .nth() which was the previous recommended way to skip elements.\" -- do we think the Err variant of advance_by is useful enough that we should keep it? What is the intended purpose of the skipped length?\n\nI think this isn't blocking necessarily, but I think the stabilization report should include more thought on this than (\"There doesn't seem to be an ideal solution, but I don't think we should let that block stabilization.\"). What (else) did we consider?\n\n@rfcbot concern nth-advance-by"
+    },
+    {
+      "id": 6389044373,
+      "author": "Mark-Simulacrum",
+      "created_at": "2026-10-24T20:17:01Z",
+      "updated_at": "2026-10-24T20:17:01Z",
+      "body": "> > -- do we think the Err variant of advance_by is useful enough that we should keep it?\n> \n> The `Err` variant is necessary to implement it efficiently for composite iterators like `Chain`.\n\nOk, that's good motivation. Thanks for providing it.\n\n@rfcbot resolve nth-advance-by\n\nIt's not obvious to me what the right thing for downstream crates is, but I think our guidance sort of has to be implementing both. I guess that's always true for new iterator methods.\n\n"
+    },
+    {
+      "id": 6389088576,
+      "author": "rust-rfcbot",
+      "created_at": "2026-10-24T20:21:25Z",
+      "updated_at": "2026-10-24T20:21:25Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/163328#issuecomment-5833061292). :bell:"
+    },
+    {
+      "id": 6389176132,
+      "author": "the8472",
+      "created_at": "2026-10-24T20:30:20Z",
+      "updated_at": "2026-10-24T20:30:20Z",
+      "body": "@rfcbot concern nonzero-arg\n\n#164480 indicates that `advance_by(0)` has undesirable edge-cases and the very little utility it has may not be worth it. So I think it makes sense to try changing it to `NonZeroUsize` and see how that affects implementations."
+    }
+  ]
+}

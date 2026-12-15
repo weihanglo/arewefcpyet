@@ -1,0 +1,67 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 112811,
+  "title": "Tracking Issue for `slice_split_once`",
+  "kind": "issue",
+  "state": "closed",
+  "author": "olivia-fl",
+  "created_at": "2023-06-19T20:34:30Z",
+  "closed_at": "2026-10-21T07:31:57Z",
+  "labels": [
+    "C-tracking-issue",
+    "T-libs",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 4774720383,
+      "author": "BurntSushi",
+      "created_at": "2026-06-23T01:23:40Z",
+      "updated_at": "2026-06-23T01:23:40Z",
+      "body": "@rfcbot fcp merge"
+    },
+    {
+      "id": 4774720632,
+      "author": "rust-rfcbot",
+      "created_at": "2026-06-23T01:23:42Z",
+      "updated_at": "2026-07-07T22:10:18Z",
+      "body": "@BurntSushi has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [ ] @the8472\n\nConcerns:\n\n* ~~delimiter~~ resolved by https://github.com/rust-lang/rust/issues/112811#issuecomment-4861367154\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 4780599316,
+      "author": "rust-rfcbot",
+      "created_at": "2026-06-23T15:08:47Z",
+      "updated_at": "2026-06-23T15:08:47Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/112811#issuecomment-4774720632). :bell:"
+    },
+    {
+      "id": 4780835573,
+      "author": "the8472",
+      "created_at": "2026-06-23T15:36:37Z",
+      "updated_at": "2026-06-23T18:42:02Z",
+      "body": "@rfcbot concern delimiter\n\nFor arbitrary T the matched delimiter can contain much more information than a single byte or character. So we might want to return the matched delimiter too, i.e. `Option<(&[T], T, &[T])>` or `Option<(&[T], &[T], &[T])>`\n\nThen we wouldn't have to introduce an `_inclusive` or similar variant of this.\n\nHow would people usually use this? Do they want to look at the matched element or not?"
+    },
+    {
+      "id": 4861367154,
+      "author": "the8472",
+      "created_at": "2026-07-02T01:24:03Z",
+      "updated_at": "2026-07-02T01:24:03Z",
+      "body": "@rfcbot resolve delimiter\n\nWe went over this in a meeting again. The amount of API we'd have to duplicate if we start returning the matched delimiter too wouldn't be that big. And making this more general would require more design work (`SlicePattern`, matching functions, matching more than 1 item?). So I won't hold this one up on that happening."
+    },
+    {
+      "id": 4861367543,
+      "author": "rust-rfcbot",
+      "created_at": "2026-07-02T01:24:09Z",
+      "updated_at": "2026-07-02T01:24:09Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/112811#issuecomment-4774720632). :bell:"
+    },
+    {
+      "id": 4949473930,
+      "author": "rust-rfcbot",
+      "created_at": "2026-07-12T01:28:20Z",
+      "updated_at": "2026-07-12T01:28:20Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/112811#issuecomment-4774720632), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

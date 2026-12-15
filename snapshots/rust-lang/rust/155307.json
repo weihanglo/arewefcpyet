@@ -1,0 +1,116 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 155307,
+  "title": "Stabilize `--remap-path-prefix` in rustdoc",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "Urgau",
+  "created_at": "2026-04-14T19:21:26Z",
+  "closed_at": "2026-05-22T02:20:16Z",
+  "labels": [
+    "A-run-make",
+    "F-trim-paths",
+    "T-rustdoc",
+    "T-rustdoc-frontend",
+    "T-rustdoc-internals",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "perf-regression",
+    "perf-regression-triaged",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 4246617447,
+      "author": "GuillaumeGomez",
+      "created_at": "2026-04-14T19:35:04Z",
+      "updated_at": "2026-04-14T20:20:58Z",
+      "body": "Looks good to me. Let's start the FCP for stabilization.\n\n@rfcbot fcp merge "
+    },
+    {
+      "id": 4246649397,
+      "author": "Urgau",
+      "created_at": "2026-04-14T19:40:57Z",
+      "updated_at": "2026-04-14T19:45:29Z",
+      "body": "@rfcbot fcp merge rustdoc"
+    },
+    {
+      "id": 4246649892,
+      "author": "rust-rfcbot",
+      "created_at": "2026-04-14T19:41:01Z",
+      "updated_at": "2026-04-14T19:45:38Z",
+      "body": "Team member @Urgau has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @GuillaumeGomez\n* [ ] @Manishearth\n* [x] @Urgau\n* [ ] @aDotInTheVoid\n* [ ] @camelid\n* [ ] @fmease\n* [ ] @lolbinarycat\n* [ ] @notriddle\n* [ ] @yotamofek\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 4246656874,
+      "author": "GuillaumeGomez",
+      "created_at": "2026-04-14T19:42:24Z",
+      "updated_at": "2026-04-14T20:20:31Z",
+      "body": "Oh I see. Thanks for the tip. That's actually better. :)\n\n@rfcbot fcp cancel"
+    },
+    {
+      "id": 4246663247,
+      "author": "rust-rfcbot",
+      "created_at": "2026-04-14T19:43:38Z",
+      "updated_at": "2026-04-14T20:20:27Z",
+      "body": "@GuillaumeGomez proposal cancelled."
+    },
+    {
+      "id": 4246663750,
+      "author": "GuillaumeGomez",
+      "created_at": "2026-04-14T19:43:44Z",
+      "updated_at": "2026-04-14T19:45:52Z",
+      "body": "@rfcbot fcp cancel rustdoc"
+    },
+    {
+      "id": 4246665751,
+      "author": "GuillaumeGomez",
+      "created_at": "2026-04-14T19:44:01Z",
+      "updated_at": "2026-04-14T19:44:01Z",
+      "body": "@rfcbot fcp merge rustdoc-internals"
+    },
+    {
+      "id": 4246668563,
+      "author": "rust-rfcbot",
+      "created_at": "2026-04-14T19:44:32Z",
+      "updated_at": "2026-05-11T19:14:24Z",
+      "body": "Team member @GuillaumeGomez has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @GuillaumeGomez\n* [x] @Manishearth\n* [x] @Urgau\n* [x] @camelid\n* [ ] @fmease\n* [x] @lolbinarycat\n* [x] @notriddle\n* [x] @yotamofek\n\nConcerns:\n\n* ~~parity~~ resolved by https://github.com/rust-lang/rust/pull/155307#issuecomment-4423702591\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 4246815199,
+      "author": "rust-rfcbot",
+      "created_at": "2026-04-14T20:11:29Z",
+      "updated_at": "2026-04-14T20:20:42Z",
+      "body": "Error encountered:\nProvided team `` is invalid"
+    },
+    {
+      "id": 4270904667,
+      "author": "lolbinarycat",
+      "created_at": "2026-04-17T20:03:15Z",
+      "updated_at": "2026-04-17T20:03:15Z",
+      "body": "@rfcbot concern parity\n\nOne important thing to consider is maintaining parity with the rustc option, both in terms of behavior, tests, and documentation.  Looking at the initial implementation PR, it looks like parity shouldn't be an issue, but it would nice to at least have regression tests for the documented edge cases, so it stays that way.\n\n> It takes a value of the form FROM=TO where a path prefix equal to FROM is rewritten to the value TO. FROM may itself contain an = symbol, but TO value may not.\n> The replacement is purely textual, with no consideration of the current system’s path separator.\n> When multiple remappings are given and several of them match, the last matching one is applied.\n\n- [ ] `=` sign in FROM path\n- [ ] multiple path remappings\n- [ ] multiple conflicting path remappings\n\nI'm not even sure if rustc has regression tests for all of these, but it probably should."
+    },
+    {
+      "id": 4423702591,
+      "author": "lolbinarycat",
+      "created_at": "2026-05-11T18:39:03Z",
+      "updated_at": "2026-05-11T18:39:03Z",
+      "body": "@rfcbot resolved parity\n\nresolved in #155485"
+    },
+    {
+      "id": 4424019353,
+      "author": "rust-rfcbot",
+      "created_at": "2026-05-11T19:12:25Z",
+      "updated_at": "2026-05-11T19:12:25Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/155307#issuecomment-4246668563). :bell:"
+    },
+    {
+      "id": 4512056917,
+      "author": "rust-rfcbot",
+      "created_at": "2026-05-21T19:25:33Z",
+      "updated_at": "2026-05-21T19:25:33Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/155307#issuecomment-4246668563), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

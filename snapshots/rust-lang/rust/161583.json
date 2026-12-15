@@ -1,0 +1,57 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 161583,
+  "title": "x86: on targets that requires SSE, use those registers for ABI",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "RalfJung",
+  "created_at": "2026-08-23T10:27:39Z",
+  "closed_at": "2026-09-18T08:20:14Z",
+  "labels": [
+    "I-lang-radar",
+    "T-compiler",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "relnotes",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 5513580388,
+      "author": "tmandry",
+      "created_at": "2026-09-02T17:24:43Z",
+      "updated_at": "2026-09-02T17:25:28Z",
+      "body": "I think we should make this change, including the breaking change and turning the non-silenceable warning for disabling SSE on i686 targets into a hard error.\n\n@rfcbot fcp merge lang "
+    },
+    {
+      "id": 5513580820,
+      "author": "rust-rfcbot",
+      "created_at": "2026-09-02T17:24:46Z",
+      "updated_at": "2026-09-02T17:27:05Z",
+      "body": "@tmandry has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 5513592224,
+      "author": "traviscross",
+      "created_at": "2026-09-02T17:25:38Z",
+      "updated_at": "2026-09-02T17:25:38Z",
+      "body": "Thanks @RalfJung.\n\n@rfcbot reviewed\n\n> If you do think that this needs FCP...\n\nIt has been our practice to FCP restabilizations (see, e.g., https://github.com/rust-lang/rust/pull/145954#issuecomment-3462781163).\n"
+    },
+    {
+      "id": 5513619954,
+      "author": "rust-rfcbot",
+      "created_at": "2026-09-02T17:27:30Z",
+      "updated_at": "2026-09-02T17:27:30Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/161583#issuecomment-5513580820). :bell:"
+    },
+    {
+      "id": 5647526619,
+      "author": "rust-rfcbot",
+      "created_at": "2026-09-12T17:31:43Z",
+      "updated_at": "2026-09-12T17:31:43Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/161583#issuecomment-5513580820), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

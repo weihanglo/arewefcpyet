@@ -1,0 +1,60 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 139163,
+  "title": "indirect-const-stabilize the `exact_div` intrinsic",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "scottmcm",
+  "created_at": "2025-03-31T06:05:08Z",
+  "closed_at": "2025-04-13T07:09:39Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 2765243825,
+      "author": "scottmcm",
+      "created_at": "2025-03-31T06:17:43Z",
+      "updated_at": "2025-03-31T06:17:43Z",
+      "body": "Hello lang folks!\n\nI propose we const-stabilize the `exact_div` intrinsic for *indirect* use.\n\nThis is the equivalent of [`udiv exact`](https://llvm.org/docs/LangRef.html#udiv-instruction) or `sdiv exact` in LLVM: a division that, in addition to needing to not wrap or divide by zero, is UB if the numerator is not an exact multiple of the denominator.  (Well, in LLVM it's poison, but to Rust the intrinsic is UB.)\n\nIt was originally added in #61885 for use converting the *byte* instance between pointers in the slice iterator to *item* differences, since an iterator over `i32`s can never have pointers 6 bytes apart, for example.  That's no longer done in *library* code, though, as instead it uses the `ptr_offset_from_unsigned` intrinsic that uses the same mechanism internally.\n\nIt's coming up now because `as_chunks` uses it internally, so we'd need to allow this to stabilize that with its current implementation.  (Technically `as_chunks` doesn't need it, but `as_chunks_unchecked` uses it.)\n\nI think we should just stabilize it, even if libs decides to change that implementation, because it's not a big deal to allow in const.  Everything it can do could be done with `hint::assert_unchecked(a % b == 0)`, so we're not enabling any complicated new things.  Abstracted a bit, this is just the simple case of *value*-based UB on integers that doesn't open any of the complicated doors, because it just cares about the values, not about state (in the machine or shadowy state).  \n\nAnd it would be legal to implement it as just `/`, so it's not forcing us to have some complicated implementation going forward.  (Not that the implementation today is hard, and most of the pieces in the compiler to deal with it we'd need anyway for `offset_from_unsigned`.)\n\n@rfcbot fcp merge \n"
+    },
+    {
+      "id": 2765243875,
+      "author": "rfcbot",
+      "created_at": "2025-03-31T06:17:45Z",
+      "updated_at": "2025-04-02T16:35:45Z",
+      "body": "Team member @scottmcm has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [x] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2765294601,
+      "author": "traviscross",
+      "created_at": "2025-03-31T06:53:51Z",
+      "updated_at": "2025-03-31T06:53:51Z",
+      "body": "All sounds right.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 2773136011,
+      "author": "tmandry",
+      "created_at": "2025-04-02T16:34:35Z",
+      "updated_at": "2025-04-02T16:34:35Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 2773136237,
+      "author": "rfcbot",
+      "created_at": "2025-04-02T16:34:41Z",
+      "updated_at": "2025-04-02T16:34:41Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/139163#issuecomment-2765243875). :bell:"
+    },
+    {
+      "id": 2798901323,
+      "author": "rfcbot",
+      "created_at": "2025-04-12T16:43:57Z",
+      "updated_at": "2025-04-12T16:43:57Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/139163#issuecomment-2765243875), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

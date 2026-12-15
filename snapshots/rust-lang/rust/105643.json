@@ -1,0 +1,38 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 105643,
+  "title": "std::io::copy should take Read and Write traits by value",
+  "kind": "issue",
+  "state": "closed",
+  "author": "est31",
+  "created_at": "2022-12-13T00:00:29Z",
+  "closed_at": "2023-06-07T18:39:03Z",
+  "labels": [
+    "T-libs-api",
+    "disposition-close",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1568884022,
+      "author": "dtolnay",
+      "created_at": "2023-05-30T18:28:40Z",
+      "updated_at": "2023-05-30T18:28:40Z",
+      "body": "The proposed change breaks reborrows. For example in the following code:\n\n- https://github.com/Byron/gitoxide/blob/24dcba44abbea979aec609274d4327ab61f18048/gix-config/src/file/includes/mod.rs#L88-L102\n\nthe error is:\n\n- https://github.com/rust-lang/rust/pull/111063#issuecomment-1530534617\n\nbecause against the current `copy` signature, the following is a **reborrow** of `buf`:\n\n```rust\nlet buf: &mut Vec<u8> = ...;\nio::copy(..., buf)?;  // IMPLICIT REBORROW equivalent to `&mut *buf`\n\n// buf remains usable here\n```\n\nwhereas in the proposed new `copy` signature it is a **move** of `buf`.\n\nAs far as I know, there is no inherent reason it has to be this way. If you have `fn old_copy<W: ?Sized + Write>(w: &mut W)` and `fn new_copy<W: Write>(w: W)`, then `old_copy::<Vec<u8>>` and `new_copy::<&mut Vec<u8>>` have the same signature. Both of them take an argument of type `&mut Vec<u8>`. One could imagine wanting Rust's reborrow behavior to be identical between these two identical signatures. I don't currently know any reason that it would be a breaking change to perform reborrowing for both.\n\nFor now the crater breakages are beyond where I think we can push this change through. But if a future smarter borrow checker is able to do reborrows for an argument of type `&mut T` even when the formal parameter's type is a generic type, then I would love to reconsider this change at that point.\n\n@rfcbot fcp close"
+    },
+    {
+      "id": 1568884099,
+      "author": "rfcbot",
+      "created_at": "2023-05-30T18:28:41Z",
+      "updated_at": "2023-06-06T13:43:38Z",
+      "body": "Team member @dtolnay has proposed to close this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @BurntSushi\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [x] @m-ou-se\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1578799449,
+      "author": "rfcbot",
+      "created_at": "2023-06-06T13:44:42Z",
+      "updated_at": "2023-06-06T13:44:42Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/105643#issuecomment-1568884099). :bell:"
+    }
+  ]
+}

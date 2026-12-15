@@ -1,0 +1,107 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 2136,
+  "title": "eRFC: Cargo build system integration",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "aturon",
+  "created_at": "2017-09-01T23:17:43Z",
+  "closed_at": "2018-02-01T20:49:05Z",
+  "labels": [
+    "T-cargo",
+    "final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 329048522,
+      "author": "aturon",
+      "created_at": "2017-09-13T03:28:59Z",
+      "updated_at": "2017-09-13T03:28:59Z",
+      "body": "I've pushed some updates to the RFC to try to further clarify the plugin story and its relation to both kinds of \"customers\". Note, however, that what a \"plugin\" is is still very nebulous at this point, as is the needed factoring for Cargo to enable plugins. This is precisely the point that we want to start iterating on in an experimental phase.\n\n@sid0, I think I've addressed all of your concerns with the text. With regard to timing: we plan to work very actively on implementation for both customer classes, immediately -- in fact, work is already partly under way. It would be great, however, to try to firm up some kind of initial \"spike\" to shoot for for the homogeneous case in particular; maybe we could hash that out separately.\n\nIn the meantime, I'm going to request formal team review:\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 329048524,
+      "author": "rfcbot",
+      "created_at": "2017-09-13T03:29:00Z",
+      "updated_at": "2017-09-20T05:29:43Z",
+      "body": "Team member @aturon has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @alexcrichton\n* [x] @aturon\n* [x] @carols10cents\n* [x] @matklad\n* [x] @withoutboats\n* [x] @wycats\n\nConcerns:\n\n* ~~bazel_workflows~~ resolved by https://github.com/rust-lang/rfcs/issues/2136#issuecomment-330748913\n* ~~cargo_for_internal_crates~~ resolved by https://github.com/rust-lang/rfcs/issues/2136#issuecomment-330748807\n* ~~rls_support~~ resolved by https://github.com/rust-lang/rfcs/issues/2136#issuecomment-329991186\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/dikaiosune/rust-dashboard/blob/master/RFCBOT.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 329323908,
+      "author": "matklad",
+      "created_at": "2017-09-13T23:19:14Z",
+      "updated_at": "2017-09-14T09:53:22Z",
+      "body": "OK, here I my thoughts and concerns about the RFC :) \n\nI love the plan for mixed-build systems, which intends to tackle outstanding problems one-by-one, including network access, native dependencies and cross-workspace dependencies. However, I am not so sure about uniform build system part and plugins story.\n\n\n@rfcbot concern bazel_workflows\n\nOne of our goals is to preserve familiar cargo workflows like `cargo test` and `cargo doc`. However, I expect that users of uniform build systems have their own familiar workflows, like `bazel test`. The RFC should probably say if we want to preserve these uniform build systems workflows, and, if we do, how they should work, and what would be the difference between `cargo test` and `bazel test`.\n\nEDIT: moved other concerns to separate comments."
+    },
+    {
+      "id": 329406031,
+      "author": "glaebhoerl",
+      "created_at": "2017-09-14T08:04:11Z",
+      "updated_at": "2017-09-14T08:04:11Z",
+      "body": "@matklad it seems like @rfcbot is only capable of picking up one concern per comment"
+    },
+    {
+      "id": 329433046,
+      "author": "matklad",
+      "created_at": "2017-09-14T09:52:35Z",
+      "updated_at": "2017-09-14T09:52:35Z",
+      "body": "Ok, repeating concerns for rfcbot\n\n@rfcbot concern rls_support\n\nRFC talks a lot about support for tools like RLS, but currently it lacks concrete details about the things the tools need to work. I think there are relatively few core tools which must work with uniform build system: RLS, clippy, rustfmt, rustdoct. You probably don't need custom sub commands like cargo tree or cargo outdated in monorepo. Moreover, it looks to me that all these core tools should actually be implemented as a separate frontends to the same underlying code undestander/daemon. So this brings me to a question:\n\n    In the long run, what support from a build system does RLS need to do all stuff?\n\nI would like to ask @nrc and @jonathandturner about it: it's a core question which explains what the third hard requirement actually means, and the answer to this question should probably be specified before we suggest solutions like plugins or build plans."
+    },
+    {
+      "id": 329433124,
+      "author": "matklad",
+      "created_at": "2017-09-14T09:52:55Z",
+      "updated_at": "2017-09-14T09:52:55Z",
+      "body": "@rfcbot concern cargo_for_internal_crates\n\nFor uniform build systems, there's a strong sentiment that \"Cargo should not be used for internal crates at all\". I think this alternative/question should be more explicitly addressed by the RFC: currently it assumes that Cargo is used. I don't fully agree with @withoutboats that using rustc directly is completely out of scope of this RFC: it's Cargo team's job to decide on both responsibilities and non-responsibilities of Cargo :)\n\nI personally was strongly in the \"use, or at least pretend to use, Cargo for internal crates\" camp from the start, but now I think that bypassing Cargo completely may be a better solution in some cases. My opinion changed after thinking about RLS/IntelliJ support, and especially after reading that 300 lines of Bazel support in Dart.\n\nThe current plan for tools interoperability via plugins seems shaky to me: in IntelliJ Rust, I would feel more confident to write 300 sloc to support Bazel specifically by reading some information from the file system, than to write 300 sloc to invoke Cargo process which would invoke plugin which would call into Bazel. The first approach is not that much work actually, and is easy to test by just creating some mock file system. The second approach seems more fragile because of all interprocess communication, and would be difficult to test without all three tools. That's why I want to dig into what \"tools support\" actually means and try to imagine how in principle we can achieve it.\n\nAn alternative proposal to \"cargo as the gateway\" is, for example, to standardize some .rust-workspace.json file, which is expected to be found in the root of the Cargo project in development, and which specifies bare minimum of Rust project structure, without any Cargo-specific things like packages and targets. The expectation is that this file should be updated after build configuration changes. Then tools can use this file as an inteoperability gateway, and it would work even without Cargo binary."
+    },
+    {
+      "id": 329991186,
+      "author": "matklad",
+      "created_at": "2017-09-16T19:54:39Z",
+      "updated_at": "2017-09-16T19:54:39Z",
+      "body": ">How would you feel about an update to the RFC saying that we will proceed by first working with dev-tools stakeholders to get clarity on the needs from dev-tools, and explore the lightest-weight avenue to addressing tool interop that we can (which may or may not involve Cargo)?\n\nSounds great to me, and I am happy that @nrc is happy with this RFC!\n\n@rfcbot resolved rls_support \n\n"
+    },
+    {
+      "id": 330748807,
+      "author": "matklad",
+      "created_at": "2017-09-20T05:26:27Z",
+      "updated_at": "2017-09-20T05:26:27Z",
+      "body": "Thanks @aturon !\n\n@rfcbot resolved cargo_for_internal_crates"
+    },
+    {
+      "id": 330748913,
+      "author": "matklad",
+      "created_at": "2017-09-20T05:27:14Z",
+      "updated_at": "2017-09-20T05:27:14Z",
+      "body": "@rfcbot resolved bazel_workflows"
+    },
+    {
+      "id": 330749085,
+      "author": "matklad",
+      "created_at": "2017-09-20T05:28:17Z",
+      "updated_at": "2017-09-20T05:28:17Z",
+      "body": "@rfcbot reviewd"
+    },
+    {
+      "id": 330749248,
+      "author": "matklad",
+      "created_at": "2017-09-20T05:29:42Z",
+      "updated_at": "2017-09-20T05:29:42Z",
+      "body": "@rfcbot reviewed\n\n:)"
+    },
+    {
+      "id": 330749253,
+      "author": "rfcbot",
+      "created_at": "2017-09-20T05:29:43Z",
+      "updated_at": "2017-09-20T05:29:43Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2136#issuecomment-329048524). :bell:"
+    },
+    {
+      "id": 333286643,
+      "author": "rfcbot",
+      "created_at": "2017-09-30T06:04:34Z",
+      "updated_at": "2017-09-30T06:04:34Z",
+      "body": "The final comment period is now complete."
+    }
+  ]
+}

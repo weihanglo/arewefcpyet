@@ -1,0 +1,39 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 8712,
+  "title": "--workspace flag for locate-project to find the workspace root",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "dtolnay",
+  "created_at": "2020-09-18T04:31:39Z",
+  "closed_at": "2020-09-23T23:34:21Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-cargo",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 696858587,
+      "author": "alexcrichton",
+      "created_at": "2020-09-22T17:14:06Z",
+      "updated_at": "2020-09-22T17:14:06Z",
+      "body": "Seems reasonable to me!\n\nFWIW `cargo locate-project` was probably one of the very first commands added to Cargo (I didn't even add it, it was already there when I started!) and has basically been untouched ever since then, so there's a huge amount of room for improvement I would imagine.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 696858601,
+      "author": "rfcbot",
+      "created_at": "2020-09-22T17:14:07Z",
+      "updated_at": "2020-09-22T17:45:26Z",
+      "body": "Team member @alexcrichton has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Eh2406\n* [x] @alexcrichton\n* [x] @ehuss\n* [ ] @joshtriplett\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 696877724,
+      "author": "rfcbot",
+      "created_at": "2020-09-22T17:48:08Z",
+      "updated_at": "2020-09-22T17:48:08Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/cargo/pull/8712#issuecomment-696858601). :bell:"
+    }
+  ]
+}

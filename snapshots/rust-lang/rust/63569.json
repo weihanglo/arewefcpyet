@@ -1,0 +1,72 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 63569,
+  "title": " Tracking issue for `#![feature(maybe_uninit_slice)]`",
+  "kind": "issue",
+  "state": "closed",
+  "author": "Centril",
+  "created_at": "2019-08-14T18:01:32Z",
+  "closed_at": "2025-12-01T20:28:27Z",
+  "labels": [
+    "A-raw-pointers",
+    "A-slice-vec",
+    "B-unstable",
+    "C-tracking-issue",
+    "I-libs-radar",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "requires-nightly"
+  ],
+  "comments": [
+    {
+      "id": 3104096459,
+      "author": "Amanieu",
+      "created_at": "2025-07-22T17:51:57Z",
+      "updated_at": "2025-07-22T17:51:57Z",
+      "body": "We discussed this in the @rust-lang/libs-api meeting. We would like to stabilize the following methods since they match the corresponding methods on `MaybeUninit`.\n\n```rust\nimpl<T> [MaybeUninit<T>] {\n    pub unsafe fn assume_init_drop(&mut self);\n    pub const unsafe fn assume_init_ref(&self) -> &[T];\n    pub const unsafe fn assume_init_mut(&mut self) -> &mut [T];\n}\n``` \n\nSeparately, we would also like to *remove* the following pointer methods. We don't think the current API is useful, and alternatives such as `cast_init` should be explored separately (not in this tracking issue).\n\n```rust\nimpl<T> [MaybeUninit<T>] {\n    pub const fn slice_as_ptr(this: &[MaybeUninit<T>]) -> *const T;\n    pub const fn slice_as_mut_ptr(this: &mut [MaybeUninit<T>]) -> *mut T;\n}\n``` \n\n@rfcbot merge"
+    },
+    {
+      "id": 3104096525,
+      "author": "rfcbot",
+      "created_at": "2025-07-22T17:51:59Z",
+      "updated_at": "2025-10-23T06:49:37Z",
+      "body": "Team member @Amanieu has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [ ] @m-ou-se\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3368370996,
+      "author": "Amanieu",
+      "created_at": "2025-10-04T15:49:45Z",
+      "updated_at": "2025-10-04T15:49:45Z",
+      "body": "Restarting FCP to reflect updated team membership.\n\n@rfcbot cancel\n@rfcbot merge"
+    },
+    {
+      "id": 3368371026,
+      "author": "rust-rfcbot",
+      "created_at": "2025-10-04T15:49:47Z",
+      "updated_at": "2025-10-04T15:49:47Z",
+      "body": "@Amanieu proposal cancelled."
+    },
+    {
+      "id": 3368371048,
+      "author": "rust-rfcbot",
+      "created_at": "2025-10-04T15:49:49Z",
+      "updated_at": "2025-10-23T06:49:46Z",
+      "body": "Team member @Amanieu has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [ ] @the8472\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3435427178,
+      "author": "rust-rfcbot",
+      "created_at": "2025-10-23T06:53:43Z",
+      "updated_at": "2025-10-23T06:53:43Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/63569#issuecomment-3368371048). :bell:"
+    },
+    {
+      "id": 3477510504,
+      "author": "rust-rfcbot",
+      "created_at": "2025-11-02T06:58:50Z",
+      "updated_at": "2025-11-02T06:58:50Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/63569#issuecomment-3368371048), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

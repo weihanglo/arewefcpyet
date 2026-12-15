@@ -1,0 +1,69 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 139493,
+  "title": "Explicitly export core and std macros",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "Voultapher",
+  "created_at": "2025-04-07T18:01:08Z",
+  "closed_at": "2026-01-13T17:36:17Z",
+  "labels": [
+    "A-rustdoc-search",
+    "I-lang-radar",
+    "T-compiler",
+    "T-lang",
+    "T-libs",
+    "T-libs-api",
+    "T-rustdoc-frontend",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "perf-regression",
+    "perf-regression-triaged",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 3659193117,
+      "author": "traviscross",
+      "created_at": "2025-12-16T07:29:55Z",
+      "updated_at": "2025-12-16T07:29:55Z",
+      "body": "OK.  Given all that, I propose we do this.\n\n@rfcbot fcp merge lang,libs-api\n\nThanks to @Voultapher for pushing this forward.  Thanks to @yaahc for working to precisely describe the behavior here.  Thanks to @petrochenkov for his continued work supporting @yaahc in documenting name resolution and for his ongoing work to simplify it and remove technical debt from it.\n"
+    },
+    {
+      "id": 3659193246,
+      "author": "rust-rfcbot",
+      "created_at": "2025-12-16T07:29:57Z",
+      "updated_at": "2025-12-17T16:39:49Z",
+      "body": "Team member @traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @BurntSushi\n* [ ] @dtolnay\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @scottmcm\n* [x] @the8472\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3666180768,
+      "author": "nikomatsakis",
+      "created_at": "2025-12-17T16:35:16Z",
+      "updated_at": "2025-12-17T16:35:16Z",
+      "body": "@rfcbot reviewed \n\n"
+    },
+    {
+      "id": 3666197089,
+      "author": "tmandry",
+      "created_at": "2025-12-17T16:39:43Z",
+      "updated_at": "2025-12-17T16:39:43Z",
+      "body": "I'm convinced that this is a positive change overall. I agree with the point @traviscross made: the fact that it expands `panic!()` and `unreachable!()` into `no_implicit_prelude` crates is unfortunate, but not a big deal in the absolute sense since it's rarely used, and we have to deal with the existing issue at some point anyway.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 3666197630,
+      "author": "rust-rfcbot",
+      "created_at": "2025-12-17T16:39:53Z",
+      "updated_at": "2025-12-17T16:39:53Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/139493#issuecomment-3659193246). :bell:"
+    },
+    {
+      "id": 3694086294,
+      "author": "rust-rfcbot",
+      "created_at": "2025-12-27T16:44:04Z",
+      "updated_at": "2025-12-27T16:44:04Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/139493#issuecomment-3659193246), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

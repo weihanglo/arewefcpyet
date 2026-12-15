@@ -1,0 +1,48 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 2375,
+  "title": "RFC: inherent trait implementation",
+  "kind": "pull_request",
+  "state": "open",
+  "author": "newpavlov",
+  "created_at": "2018-03-27T14:01:59Z",
+  "closed_at": null,
+  "labels": [
+    "A-attributes",
+    "A-ergonomics",
+    "A-resolve",
+    "A-traits",
+    "I-lang-radar",
+    "T-lang"
+  ],
+  "comments": [
+    {
+      "id": 1718141286,
+      "author": "joshtriplett",
+      "created_at": "2023-09-13T18:44:45Z",
+      "updated_at": "2023-09-13T18:44:45Z",
+      "body": "We reviewed this in a @rust-lang/lang meeting today, and would like to move ahead with it.\n\nRegarding the concern of `#[inherent] impl LocalTrait for RemoteType`, the proposed desugaring in the RFC would make that an error, and we do think that should be an error.\n\nRegarding the concern of `#[inherent] impl RemoteTrait for LocalType` causing addition of defaulted methods to `RemoteTrait` being a breaking change, there *is* a way (albeit annoying) that the crate with that inherent impl can fix such breakage if it arises without changing their API: they could do the desugar manually and only include the methods they want. We could also (as suggested in this thread) add syntax to mark individual methods in a trait impl as `#[inherent]` rather than the whole impl, which would make that workaround easier. Proposal: we should add that to future work and make it an unresolved question whether we need that syntax before stabilizing.\n\nAnother option would be to augment the desugaring to say that \"`#[inherent]` does not add an inherent forwarding method if the type has explicitly defined inherent method of the same name.\". You could still get breakage that way if you had *multiple* `#[inherent]` blocks and one added a defaulted method conflicting with the other, but that's more far-fetched.\n\n@programmerjake also made the observation that we might want the ability to have a blanket impl for a variety of types and then have a way to make that impl inherent for a specific type. Proposal: let's similarly add that as potential future work.\n\n@rfcbot merge\n\n@rfcbot concern decide-on-handling-for-breakage-with-new-trait-methods"
+    },
+    {
+      "id": 1718141313,
+      "author": "rfcbot",
+      "created_at": "2023-09-13T18:44:46Z",
+      "updated_at": "2023-09-13T18:44:53Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [ ] @pnkfelix\n* [ ] @scottmcm\n* [ ] @tmandry\n\nConcerns:\n\n* decide-on-handling-for-breakage-with-new-trait-methods (https://github.com/rust-lang/rfcs/pull/2375#issuecomment-1718141286)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2248192827,
+      "author": "traviscross",
+      "created_at": "2024-07-24T14:40:43Z",
+      "updated_at": "2024-07-24T14:40:43Z",
+      "body": "@rfcbot cancel\n\nThis FCP has been outstanding so long that let's just cancel it.  My sense is that we do want something like this, but that we probably want some revisions to the RFC, perhaps along the lines of the `use` syntax that I [proposed](https://hackmd.io/-UXw35J3RVCnccgWnlYxig#Alternate-syntax-proposal) in the design meeting on 2023-09-12 and that Niko seconded (and raised an interesting question regarding) [above](https://github.com/rust-lang/rfcs/pull/2375#issuecomment-1722647937).\n\nWhen making these updates and before restarting pFCP, let's be sure that the concern that Josh raised [here](https://github.com/rust-lang/rfcs/pull/2375#issuecomment-1718141286) is addressed (resolving this point was one of the motivations of the `use` syntax)."
+    },
+    {
+      "id": 2248193565,
+      "author": "rfcbot",
+      "created_at": "2024-07-24T14:41:04Z",
+      "updated_at": "2024-07-24T14:41:04Z",
+      "body": "@traviscross proposal cancelled."
+    }
+  ]
+}

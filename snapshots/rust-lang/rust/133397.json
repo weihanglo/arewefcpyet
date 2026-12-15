@@ -1,0 +1,48 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 133397,
+  "title": "Fix dyn incompleteness with multiple supertraits with different substitutions",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "compiler-errors",
+  "created_at": "2024-11-23T19:44:59Z",
+  "closed_at": "2025-02-03T20:22:02Z",
+  "labels": [
+    "A-testsuite",
+    "A-tidy",
+    "S-waiting-on-review",
+    "T-types",
+    "WG-trait-system-refactor",
+    "needs-fcp"
+  ],
+  "comments": [
+    {
+      "id": 2627383710,
+      "author": "lcnr",
+      "created_at": "2025-01-31T13:42:13Z",
+      "updated_at": "2025-01-31T13:42:13Z",
+      "body": "While in theory we could alternative change type equality of trait objects to no longer be structural and simply make sure that there's a match for all existential predicates. This seems both bad for perf, additional complexity, and doesn't really feel worth it.\n\nThe long-term goal of \"trait objects must not have explicit bounds for already constrained associated types\" seems quite clean and desirable to me.\n\nThanks @compiler-errors for your impl and the writeup.\n\ncc @rust-lang/lang for info, I consider this to be purely owned by t-types.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 2627383841,
+      "author": "rfcbot",
+      "created_at": "2025-01-31T13:42:15Z",
+      "updated_at": "2025-01-31T14:00:08Z",
+      "body": "Team member @lcnr has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @BoxyUwU\n* [x] @compiler-errors\n* [ ] @jackh726\n* [x] @lcnr\n* [ ] @nikomatsakis\n* [x] @oli-obk\n* [ ] @spastorino\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2631696723,
+      "author": "compiler-errors",
+      "created_at": "2025-02-03T18:00:28Z",
+      "updated_at": "2025-02-03T18:00:28Z",
+      "body": "Actually, I've boiled down the fix here to a much smaller set of changes around how we produce the list of existential projections. \n\nIt much more closely mirrors how we handle projections today rather than having to rework trait solving and WF checking too, and it obviates the need to introduce new lints, and should also break no code (I hope). I'll close this FCP and rewrite/restart one over on https://github.com/rust-lang/rust/pull/136458. Worst case if that solution doesn't pan out, I'll start a new FCP over here.\n\n@rfcbot fcp cancel"
+    },
+    {
+      "id": 2631697062,
+      "author": "rfcbot",
+      "created_at": "2025-02-03T18:00:37Z",
+      "updated_at": "2025-02-03T18:00:37Z",
+      "body": "@compiler-errors proposal cancelled."
+    }
+  ]
+}

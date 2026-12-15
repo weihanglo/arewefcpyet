@@ -1,0 +1,70 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 116821,
+  "title": "Exhaustiveness: reveal opaque types properly",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "Nadrieril",
+  "created_at": "2023-10-16T22:22:31Z",
+  "closed_at": "2023-12-22T14:16:07Z",
+  "labels": [
+    "A-exhaustiveness-checking",
+    "S-waiting-on-bors",
+    "T-lang",
+    "T-types",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors"
+  ],
+  "comments": [
+    {
+      "id": 1802221879,
+      "author": "scottmcm",
+      "created_at": "2023-11-08T16:16:58Z",
+      "updated_at": "2023-11-08T16:16:58Z",
+      "body": "We briefly discussed this in the lang triage meeting today.  There was general agreement that allowing the body of the function defining the RPIT to know uninhabitedness and such made sense, so\n\n@rfcbot fcp merge\n\nTAITs might be less obvious, since the \"defining scope\" question is still less clear than for RPITs, but that oughtn't need to block *this* issue."
+    },
+    {
+      "id": 1802221946,
+      "author": "rfcbot",
+      "created_at": "2023-11-08T16:17:01Z",
+      "updated_at": "2023-12-04T15:44:05Z",
+      "body": "Team member @scottmcm has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @BoxyUwU\n* [x] @aliemjay\n* [x] @compiler-errors\n* [x] @jackh726\n* [ ] @joshtriplett\n* [x] @lcnr\n* [x] @nikomatsakis\n* [x] @oli-obk\n* [ ] @pnkfelix\n* [x] @scottmcm\n* [x] @spastorino\n* [x] @tmandry\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1812968202,
+      "author": "tmandry",
+      "created_at": "2023-11-15T17:31:57Z",
+      "updated_at": "2023-11-15T17:31:57Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 1835818855,
+      "author": "aliemjay",
+      "created_at": "2023-12-01T10:09:14Z",
+      "updated_at": "2023-12-01T10:09:14Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 1835820775,
+      "author": "nikomatsakis",
+      "created_at": "2023-12-01T10:10:38Z",
+      "updated_at": "2023-12-01T10:10:38Z",
+      "body": "@rfcbot reviewed\n\n(Also, @Nadrieril, pinging on Zulip is just fine)"
+    },
+    {
+      "id": 1838919739,
+      "author": "rfcbot",
+      "created_at": "2023-12-04T15:45:14Z",
+      "updated_at": "2023-12-04T15:45:14Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/116821#issuecomment-1802221946). :bell:"
+    },
+    {
+      "id": 1856090859,
+      "author": "rfcbot",
+      "created_at": "2023-12-14T15:46:50Z",
+      "updated_at": "2023-12-14T15:46:50Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/116821#issuecomment-1802221946), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

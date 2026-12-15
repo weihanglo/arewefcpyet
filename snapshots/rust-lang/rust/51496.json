@@ -1,0 +1,88 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 51496,
+  "title": "Implement `#[macro_export(local_inner_macros)]` (a solution for the macro helper import problem)",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "petrochenkov",
+  "created_at": "2018-06-11T13:30:24Z",
+  "closed_at": "2018-06-27T13:26:14Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 398662630,
+      "author": "petrochenkov",
+      "created_at": "2018-06-20T08:09:54Z",
+      "updated_at": "2018-06-20T08:16:54Z",
+      "body": "Let's notify people formally, there's a number of other things that should ideally get into 1.29 and are blocked on this PR.\nAlso marking as nominated to increase visibility.\n\n@rfcbot fcp merge\n\nThis PR implements a solution for the macro helper issue described by dtolnay in https://github.com/rust-lang/rust/issues/35896#issuecomment-390381120.\n\nMacros exported from libraries can be marked with `#[macro_export(local_inner_macros)]` and this annotation changes how nested macros in them are resolved.\n\nIf we have a fn-like macro call `ident!(...)` and `ident` comes from a `macro_rules!` macro marked with  `#[macro_export(local_inner_macros)]` then it's replaced with `$crate::ident!(...)` and resolved as such (`$crate` gets the same context as `ident`).\n\n"
+    },
+    {
+      "id": 398663057,
+      "author": "petrochenkov",
+      "created_at": "2018-06-20T08:11:29Z",
+      "updated_at": "2018-06-20T08:11:29Z",
+      "body": "@rfcbot still doesn't listen to me"
+    },
+    {
+      "id": 398831107,
+      "author": "cramertj",
+      "created_at": "2018-06-20T17:26:17Z",
+      "updated_at": "2018-06-20T17:26:17Z",
+      "body": "@petrochenkov This issue is tagged T-lang, so only lang team members can start FCP. I'll do it for you.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 398831111,
+      "author": "rfcbot",
+      "created_at": "2018-06-20T17:26:18Z",
+      "updated_at": "2018-06-26T22:01:40Z",
+      "body": "Team member @cramertj has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @nrc\n* [ ] @pnkfelix\n* [x] @scottmcm\n* [ ] @withoutboats\n\nConcerns:\n\n* ~~testing-that-it-works~~ resolved by https://github.com/rust-lang/rust/issues/51496#issuecomment-400095251\n* ~~what-are-we-fcping~~ resolved by https://github.com/rust-lang/rust/issues/51496#issuecomment-400477237\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 398864386,
+      "author": "withoutboats",
+      "created_at": "2018-06-20T19:14:01Z",
+      "updated_at": "2018-06-20T19:14:01Z",
+      "body": "@rfcbot concern testing-that-it-works\n\nThis PR clearly works for some macros (in particular, @dtolnay's), but its not clear to me if it will work for making all macro_rules macros importable, or if it doesn't, how many macros fall into the space where they'd have to bump their minimum version instead of using this feature. And I don't know an easy way to get a sense of that, either. Its not like we can do a crater run."
+    },
+    {
+      "id": 400095251,
+      "author": "withoutboats",
+      "created_at": "2018-06-25T21:05:15Z",
+      "updated_at": "2018-06-25T21:05:15Z",
+      "body": "@rfcbot resolve testing-that-it-works"
+    },
+    {
+      "id": 400095578,
+      "author": "nikomatsakis",
+      "created_at": "2018-06-25T21:06:20Z",
+      "updated_at": "2018-06-25T21:06:20Z",
+      "body": "@rfcbot concern what-are-we-fcping\n\nIt's not very clear to me, to be honest, just what we are \"FCPing\" here. My assumption was that we were FCP'ing a new, unstable attribute (presumably feature-gated). We would then separately have a stabilization discussion of `use_extern_macros` in conjunction with this feature. Is that accurate?"
+    },
+    {
+      "id": 400145222,
+      "author": "scottmcm",
+      "created_at": "2018-06-26T01:16:59Z",
+      "updated_at": "2018-06-26T01:16:59Z",
+      "body": "I'm still confused by what problem was actually agreed as needing solving in all this, but\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 400477237,
+      "author": "nikomatsakis",
+      "created_at": "2018-06-26T22:01:38Z",
+      "updated_at": "2018-06-26T22:01:38Z",
+      "body": "@rfcbot resolved what-are-we-fcping\n\nThanks @dtolnay and @petrochenkov for the clarifications!"
+    },
+    {
+      "id": 400477245,
+      "author": "rfcbot",
+      "created_at": "2018-06-26T22:01:41Z",
+      "updated_at": "2018-06-26T22:01:41Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/51496#issuecomment-398831111). :bell:"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 86722,
+  "title": "Tracking Issue for const_maybe_uninit_assume_init",
+  "kind": "issue",
+  "state": "closed",
+  "author": "usbalbin",
+  "created_at": "2021-06-29T18:28:35Z",
+  "closed_at": "2024-10-14T15:01:23Z",
+  "labels": [
+    "C-tracking-issue",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 2359781812,
+      "author": "dtolnay",
+      "created_at": "2024-09-19T01:41:20Z",
+      "updated_at": "2024-09-19T01:41:20Z",
+      "body": "@rfcbot fcp merge\n\n`assume_init` and `assume_init_ref` were const-stabilized already by https://github.com/rust-lang/rust/pull/90896.\n\nThis FCP proposes const-stabilizing [`assume_init_mut`](https://doc.rust-lang.org/nightly/std/mem/union.MaybeUninit.html#method.assume_init_mut), which has been unblocked by https://github.com/rust-lang/rust/pull/129195.\n\nFurther, it proposes moving the const-stability of `slice_assume_init_ref` and `slice_assume_init_mut`, which are still unstable, out of this tracking issue over to those functions' main tracking issue, and this one can be closed. When or if these functions get stabilized in the future, they can be const-stabilized at the same time."
+    },
+    {
+      "id": 2359782152,
+      "author": "rfcbot",
+      "created_at": "2024-09-19T01:41:22Z",
+      "updated_at": "2024-09-24T14:58:56Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [ ] @m-ou-se\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2371601053,
+      "author": "rfcbot",
+      "created_at": "2024-09-24T15:15:18Z",
+      "updated_at": "2024-09-24T15:15:18Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/86722#issuecomment--1935185144). :bell:"
+    },
+    {
+      "id": 2393954459,
+      "author": "rfcbot",
+      "created_at": "2024-10-04T15:24:09Z",
+      "updated_at": "2024-10-04T15:24:09Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/86722#issuecomment--1935185144), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

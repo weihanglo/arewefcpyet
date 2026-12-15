@@ -1,0 +1,53 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 91789,
+  "title": "Tracking Issue for try_reserve method on more containers",
+  "kind": "issue",
+  "state": "closed",
+  "author": "TennyZhuang",
+  "created_at": "2021-12-11T14:40:29Z",
+  "closed_at": "2022-06-17T15:09:57Z",
+  "labels": [
+    "C-tracking-issue",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1026130074,
+      "author": "yaahc",
+      "created_at": "2022-01-31T19:28:07Z",
+      "updated_at": "2022-01-31T19:28:07Z",
+      "body": "Absolutely!\n\n@rfcbot merge"
+    },
+    {
+      "id": 1026130086,
+      "author": "rfcbot",
+      "created_at": "2022-01-31T19:28:08Z",
+      "updated_at": "2022-06-15T18:27:01Z",
+      "body": "Team member @yaahc has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [ ] @dtolnay\n* [x] @joshtriplett\n* [x] @m-ou-se\n* [x] @yaahc\n\nConcerns:\n\n* ~~do we need better docs about what the argument value means (not bytes)~~ resolved by https://github.com/rust-lang/rust/issues/91789#issuecomment-1156793703\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1027257918,
+      "author": "dtolnay",
+      "created_at": "2022-02-01T20:28:43Z",
+      "updated_at": "2022-02-01T20:31:38Z",
+      "body": "It's worth being aware that the `OsString` version of these methods is extremely weird, and probably not adequately documented about how weird it is. In particular the following \"obvious\" code is not correct, but it seems likely that almost every caller would fall into this trap unless there is very clear guidance on how to use the method correctly.\n\n```rust\nfn os_string_push_str(buf: &mut OsString, data: &str) -> Result<(), TryReserveError> {\n    buf.try_reserve(data.len())?;\n    buf.push(data);\n    Ok(())\n}\n```\n\nThe units in which string length is measured, and the units in which OsString capacity is measured, are in general totally different units.\n\nQuoting from elsewhere in the OsString docs:\n\n> As discussed in the `OsString` introduction, `OsString` and `OsStr` store strings in a **form best suited for cheap inter-conversion between native-platform and Rust string forms, which may differ significantly from both of them, including in storage size and encoding**.\n\nThis is saying that the **\"storage size\"** of an OS string (which is the size that `len` returns, and the same units as the `additional` arg of `try_reserve`) **\"may differ significantly\"** from the storage size of the **\"Rust string form\"** of the same data, i.e. that `os_str.len()` and `os_str.to_str().unwrap().len()` may differ significantly.\n\n@rfcbot concern do we need better docs about what the argument value means (not bytes)"
+    },
+    {
+      "id": 1156793703,
+      "author": "dtolnay",
+      "created_at": "2022-06-15T18:26:59Z",
+      "updated_at": "2022-06-15T18:26:59Z",
+      "body": "@rfcbot resolve do we need better docs about what the argument value means (not bytes)"
+    },
+    {
+      "id": 1156793745,
+      "author": "rfcbot",
+      "created_at": "2022-06-15T18:27:02Z",
+      "updated_at": "2022-06-15T18:27:02Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/91789#issuecomment-1026130086). :bell:"
+    }
+  ]
+}

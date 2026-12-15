@@ -1,0 +1,62 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 16569,
+  "title": "Stabilize cargo script",
+  "kind": "pull_request",
+  "state": "open",
+  "author": "epage",
+  "created_at": "2026-01-30T14:32:38Z",
+  "closed_at": null,
+  "labels": [
+    "A-build-execution",
+    "A-cli",
+    "A-cli-help",
+    "A-documenting-cargo-itself",
+    "A-manifest",
+    "A-unstable",
+    "Command-run",
+    "S-waiting-on-review",
+    "T-cargo",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "proposed-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 3824367099,
+      "author": "epage",
+      "created_at": "2026-01-30T15:39:45Z",
+      "updated_at": "2026-01-30T15:39:45Z",
+      "body": "@rfcbot fcp merge T-cargo\n\nFor me, my biggest concerns are the first two Risks listed."
+    },
+    {
+      "id": 3824367234,
+      "author": "rust-rfcbot",
+      "created_at": "2026-01-30T15:39:46Z",
+      "updated_at": "2026-06-07T15:06:17Z",
+      "body": "@epage has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @0xPoe\n* [x] @Eh2406\n* [x] @Muscraft\n* [x] @arlosi\n* [ ] @ehuss\n* [x] @epage\n* [ ] @joshtriplett\n* [x] @weihanglo\n\nConcerns:\n\n* edition-behavior (https://github.com/rust-lang/cargo/pull/16569#issuecomment-4211204699)\n* security (https://github.com/rust-lang/cargo/pull/16569#issuecomment-4211204699)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3878957345,
+      "author": "rust-rfcbot",
+      "created_at": "2026-02-10T16:10:04Z",
+      "updated_at": "2026-02-10T16:10:04Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/cargo/pull/16569#issuecomment-3824367234). :bell:"
+    },
+    {
+      "id": 3935796788,
+      "author": "rust-rfcbot",
+      "created_at": "2026-02-20T16:11:17Z",
+      "updated_at": "2026-02-20T16:11:17Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/cargo/pull/16569#issuecomment-3824367234), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    },
+    {
+      "id": 4211204699,
+      "author": "ehuss",
+      "created_at": "2026-04-09T03:17:36Z",
+      "updated_at": "2026-04-09T03:17:36Z",
+      "body": "I should have done this earlier. I think there are some concerns that are worth addressing before merging.\n\nThe concern about edition behavior is described in https://github.com/rust-lang/rust/issues/152254.\n\n@rfcbot concern edition-behavior\n\nAdditionally, I think there is a security concern that we should take very seriously. The interaction of cargo-script with [RFC#3279](https://github.com/rust-lang/rfcs/pull/3279) could make it very easy to expose a user to dangerous behavior. This is also described somewhat in https://github.com/rust-lang/rust/issues/152254.\n\n@rfcbot concern security\n"
+    }
+  ]
+}

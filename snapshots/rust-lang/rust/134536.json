@@ -1,0 +1,61 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 134536,
+  "title": "Lint on fn pointers comparisons in external macros",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "Urgau",
+  "created_at": "2024-12-19T21:38:06Z",
+  "closed_at": "2025-06-13T02:04:58Z",
+  "labels": [
+    "I-lang-radar",
+    "S-waiting-on-bors",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 2898745252,
+      "author": "traviscross",
+      "created_at": "2025-05-21T17:39:55Z",
+      "updated_at": "2025-05-21T17:39:55Z",
+      "body": "@rfcbot fcp merge\n\nWe talked about this in lang triage today.  Personally, I've warmed to the idea that if we've decided to lint against these comparisons then, yes, we should lint against them everywhere, and people can add the `allow` if needed on the `derive`.  So I propose that we do this."
+    },
+    {
+      "id": 2898745325,
+      "author": "rfcbot",
+      "created_at": "2025-05-21T17:39:57Z",
+      "updated_at": "2025-05-28T16:49:04Z",
+      "body": "Team member @traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [ ] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nConcerns:\n\n* ~~explain to the user where to put the allow attribute on derives~~ resolved by https://github.com/rust-lang/rust/pull/134536#issuecomment-2916994344\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2898754460,
+      "author": "tmandry",
+      "created_at": "2025-05-21T17:43:36Z",
+      "updated_at": "2025-05-21T17:43:36Z",
+      "body": "@rfcbot reviewed\n\n@rfcbot concern explain to the user where to put the allow attribute on derives\n\nFrom the test, it looks like you have to place the `#[allow()]` _below_ the derive attribute, which makes sense from an implementation perspective, but is surprising. I would like to support the allow going above the derive (or even in front of the `PartialEq` word, though that probably requires an RFC).\n\nIf we can't do either of those, can we guide the user by telling them where to put the allow attribute they aren't confused?\n\nOtherwise I'm in favor of this change."
+    },
+    {
+      "id": 2916994344,
+      "author": "tmandry",
+      "created_at": "2025-05-28T16:48:58Z",
+      "updated_at": "2025-05-28T16:48:58Z",
+      "body": "Okay, thanks for adding the test @Urgau!\n\n@rfcbot resolve explain to the user where to put the allow attribute on derives"
+    },
+    {
+      "id": 2916994679,
+      "author": "rfcbot",
+      "created_at": "2025-05-28T16:49:06Z",
+      "updated_at": "2025-05-28T16:49:06Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/134536#issuecomment-2898745325). :bell:"
+    },
+    {
+      "id": 2952747010,
+      "author": "rfcbot",
+      "created_at": "2025-06-07T16:51:10Z",
+      "updated_at": "2025-06-07T16:51:10Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/134536#issuecomment-2898745325), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 103418,
+  "title": "Add `SEMICOLON_IN_EXPRESSIONS_FROM_MACROS` to future-incompat report",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "Aaron1011",
+  "created_at": "2022-10-22T22:29:45Z",
+  "closed_at": "2023-01-22T10:09:48Z",
+  "labels": [
+    "C-future-incompatibility",
+    "S-waiting-on-bors",
+    "T-compiler",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1347262220,
+      "author": "pnkfelix",
+      "created_at": "2022-12-12T20:30:55Z",
+      "updated_at": "2022-12-12T20:30:55Z",
+      "body": "I honestly cannot remember the protocol for deciding when a lint should be added to the future-incompat report.\n\nThe template says: \n> At the beginning of each 6-week release cycle, the Rust compiler team\n> will review the set of outstanding future compatibility warnings and\n> nominate some of them for **Final Comment Period**.\n\nThe lang team already approved work being done here under https://github.com/rust-lang/lang-team/issues/70\n\nbut that approval did include the caveat that the authors \"should I-nominate the actual implementation PR once it's ready for final approval by lang team.\"\n\nbut then subsequently, https://github.com/rust-lang/rust/pull/87385#issuecomment-887719443 shows that the lang team *did* approve upgrading the lint to warn-by-default.\n\n@Aaron1011 , just to be clear: You haven't yet made the lint active for a macro defined in a different crate from where it is used, right?\n\nIn any case, I think we are in a good place to nominate for compiler team FCP, as described in the future-incompat template.\n\n(I'm also tagging this with I-lang-nominated to make sure lang team has chance to put eyes on it. But I'm not treating lang team discussion as a blocker for the compiler team to move forward with an FCP here, because I think the lang teams prior approval should suffice here.)\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 1347262246,
+      "author": "rfcbot",
+      "created_at": "2022-12-12T20:30:56Z",
+      "updated_at": "2023-01-10T14:04:13Z",
+      "body": "Team member @pnkfelix has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Aaron1011\n* [x] @cjgillot\n* [x] @davidtwco\n* [x] @eddyb\n* [x] @estebank\n* [x] @lcnr\n* [x] @matthewjasper\n* [x] @michaelwoerister\n* [x] @nagisa\n* [ ] @nikomatsakis\n* [x] @oli-obk\n* [x] @petrochenkov\n* [x] @pnkfelix\n* [x] @wesleywiser\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1377280701,
+      "author": "rfcbot",
+      "created_at": "2023-01-10T13:30:45Z",
+      "updated_at": "2023-01-10T13:30:45Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/103418#issuecomment-1347262246). :bell:"
+    },
+    {
+      "id": 1398394763,
+      "author": "rfcbot",
+      "created_at": "2023-01-20T13:30:48Z",
+      "updated_at": "2023-01-20T13:30:48Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/103418#issuecomment-1347262246), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

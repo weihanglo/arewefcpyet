@@ -1,0 +1,58 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 107378,
+  "title": "Stabilize `anonymous_lifetime_in_impl_trait`",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "c410-f3r",
+  "created_at": "2023-01-27T16:46:39Z",
+  "closed_at": "2025-02-24T19:00:00Z",
+  "labels": [
+    "T-lang",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 1430287177,
+      "author": "joshtriplett",
+      "created_at": "2023-02-14T19:45:35Z",
+      "updated_at": "2023-02-14T19:45:35Z",
+      "body": "We discussed this in today's @rust-lang/lang meeting, and we think this is ready for an FCP to merge:\n\n@rfcbot merge\n\nWe'd also like to make sure that future work on type-alias impl Trait (TAIT) doesn't automatically assume anonymous lifetimes will work there, and thinks carefully about how or if that should work."
+    },
+    {
+      "id": 1430287200,
+      "author": "rfcbot",
+      "created_at": "2023-02-14T19:45:36Z",
+      "updated_at": "2023-10-25T16:19:13Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [ ] @pnkfelix\n* [ ] @scottmcm\n* [x] @tmandry\n\nConcerns:\n\n* ~~elaborate-cases-and-future-directions~~ resolved by https://github.com/rust-lang/rust/pull/107378#issuecomment-1767453390\n* gat-consistency (https://github.com/rust-lang/rust/pull/107378#issuecomment-1779629217)\n* ~~why-not-higher-rank~~ resolved by https://github.com/rust-lang/rust/pull/107378#issuecomment-1767453390\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1431262981,
+      "author": "c410-f3r",
+      "created_at": "2023-02-15T12:04:07Z",
+      "updated_at": "2023-02-15T14:10:19Z",
+      "body": "> We discussed this in today's @rust-lang/lang meeting, and we think this is ready for an FCP to merge:\n> \n> @rfcbot merge\n> \n> We'd also like to make sure that future work on type-alias impl Trait (TAIT) doesn't automatically assume anonymous lifetimes will work there, and thinks carefully about how or if that should work.\n\nJust to confirm, the following snippet that is currently allowed will be denied due to possible future compatibility issues.\n\n```rust\n#![feature(anonymous_lifetime_in_impl_trait, type_alias_impl_trait)]\n\ntype Foo<'a> = impl IntoIterator<Item = &'a i32>;\n\n// TAIT won't work without this function\npub fn type_resolution<'a>(slice: &'a [i32]) -> Foo<'a> {\n    slice\n}\n\npub fn bar<'a>(slice: &'a [i32]) {\n    foo([type_resolution(slice)]);\n}\n\n// Implies foo<'a>(_: impl IntoIterator<Item = Foo<'a>) {}\npub fn foo(_: impl IntoIterator<Item = Foo>) {}\n```\n\nIf that is really the case, then I will create a PR to address such concern."
+    },
+    {
+      "id": 1480280524,
+      "author": "tmandry",
+      "created_at": "2023-03-22T21:24:51Z",
+      "updated_at": "2023-03-22T21:24:51Z",
+      "body": "This was discussed in the lang team meeting yesterday ([notes](https://hackmd.io/a2EsfS0XQHaoIh3qdjmZ5w?both#%E2%80%9CStabilize-anonymous_lifetime_in_impl_trait%E2%80%9D-rust107378)). We felt that the PR description needed more detail before we can decide on stabilizing this.\n\nAs in the Zulip discussion, it seems there are multiple ways of interpreting this elision.\n\n```rust\nfn _example(_: impl Iterator<Item = &()>) {}\n```\n\n1. Adding a lifetime parameter to the function: `fn _example<'a>(_: impl Iterator<Item = &'a ()>) {}`\n2. Higher-ranked bound: `fn _example(_: for<'a> impl Iterator<Item = &'a ()>) {}`\n\nThere needs to be an argument why (1) is the correct behavior to stabilize, if we go with that.\n\n@rfcbot concern why-not-higher-rank\n\nWe'd also like the PR to lay out how anonymous lifetimes will behave in the following cases (and other interesting cases if we didn't think of them):\n\n* `impl Fn(&u32)`\n* `impl PartialEq<&u32>`\n* `impl Iterator<Item = &u32>`\n* `impl Foo<'_>` (does `'_` behave the same as elision in every case)\n\nas well as whether/how we might extend this behavior to where clauses.\n\n@rfcbot concern elaborate-cases-and-future-directions"
+    },
+    {
+      "id": 1767453390,
+      "author": "tmandry",
+      "created_at": "2023-10-18T01:26:17Z",
+      "updated_at": "2023-10-18T01:26:52Z",
+      "body": "@rfcbot reviewed\n\nBased on my comment above,\n\n@rfcbot resolve why-not-higher-rank\n\nI also think the remaining use cases we listed were elaborated in the code samples in https://github.com/rust-lang/rust/pull/107378#issuecomment-1745683181, so\n\n@rfcbot resolve elaborate-cases-and-future-directions"
+    },
+    {
+      "id": 1779629217,
+      "author": "nikomatsakis",
+      "created_at": "2023-10-25T16:19:10Z",
+      "updated_at": "2023-10-25T16:19:10Z",
+      "body": "We discussed this in the @rust-lang/lang meeting. I had a few concerns/observations and conclusion was that I should summarize them here.\n\n### On associated type position (without GATs)\n\nFor a case like `impl Foo<Bar = &u32>`, I agree with @tmandry's conclusion that the only sensible binding site is the function. If you desugared that to `impl for<'a> Foo<Bar = &'a u32>`, it would literally be impossible to implement that trait, since the two options both fail...\n\n```rust\n// OPTION A: true for all `'a`, but not legal, since `'a` cannot appear unconstrained\nimpl<'a> Foo for SomeType {\n    type Item = &'a u32; // ERROR: 'a is not constrained by the impl header\n}\n\n// OPTION B: not true \"for all\" `'a`\nimpl<'a> Foo for &'a SomeType {\n    type Item = &'a u32; // OK\n}\n```\n\nOn the other hand, if you have GATs (as @joshtriplett pointed out), then this is not true. Something like `impl LendingIterator<Item<'_> = &u32>` desugaring to `impl for<'a> LendingIterator<Item<'a> = &'a u32>` could well make sense. My experience with GATs is that you *almost almost always* want them to be higher-ranked over their inputs. \n\n### Inputs vs outputs\n\nIn general our elision rules are oriented around \"inputs\" (contravariant, roughly) and \"outputs\" (covariant, roughly). Roughly speaking, elision in return position is an \"output\" and elision in input position is an \"input\". Usually for inputs we create a fresh parameter and for outputs we match against something from the input.\n\nThe value of an associated type is (to my mind) clearly an output, so I kind of expect it to match against something in the input, but in the case of `impl Iterator<Item = &u32>`, the \"input\" is going to be some lifetime that appears in the `impl` type, and so effectively matching against *that* is like matching against some lifetime from the input parameter type, which is like matching against a fresh lifetime parameter on the fn. This is kind of why @tmandry's proposal here makes good sense to me.\n\nBut it is less clear once GATs come into play, because now there are more choices of where the \"input\" might come from.\n\n### On GATs\n\nI think one of the main usability hits from GATs is that you always wind up using `for<'a>` syntax and it sucks. You want to be able to write `impl LendingIterator<Item<'_> = &u32>`\n\n### As trait inputs\n\nThe other examples were lifetimes elided in \"trait input\" position. Here I was wishing to see more examples. I am not convinced that the `Fn` traits are so special, though it may be the case. \n\nI have for a long time thought that `'_` in *where clauses*, at least, would be a nice way to write HRTB. The Serde `Deserialize` is actually a great example, in that I almost always write `T: for<'de> Deserialize<'de>` and would prefer to write\n\n```rust\nfn foo<T>()\nwhere\n    T: Deserialize<'_>\n```\n\nor something like it (indeed the [DeserializeOwned](https://rust-lang.github.io/hashbrown/serde/de/trait.DeserializeOwned.html) trait alias exists for this reason, which I admit I only recently learned).\n\n### The root of our problems... references vs declarations\n\nI think the root of our problems is the fact that we pun \"declaration of a new generic type\" from \"reference to other types\" syntactically, relying on the position to disambiguate. e.g. `<T>` in a struct declaration is a declaration: `struct Foo<T>`, but in a reference type a type,it's a reference `impl Foo for Foo<T>`. This is a regular source of confusion for people. Sometimes I wish we had used a keyword for declarations, so that `struct Foo<type T>` and `impl Foo for Foo<type T>` would both be declaring new generic parameters (one on the struct, and one on the impl).\n\nAnyway, the reason this is relevant is that these HRTB bounds are places where both references and declarations make sense. \n\n### So what to do about it?\n\nI'm not exactly sure, but I'm a bit reluctant to go forward here until we have talked through the GAT implications. One thing I think would be helpful is elaborating the examples where e.g. `Visitor` and `Deserialize` are used in the way @tmandry described. I guess I can see that one *normally* wants a `Visitor` that can visit *some specific `tcx`* that you have, so you are unlikely to want `impl for<'tcx> Visitor<'tcx>`, but I'm not sure the same holds for `Deserialize`.\n\nAll that said, this issue is sufficiently \"murky\" that I am wondering if what we need for GATs is some new syntax. We've tossed around a lot of ideas in this space before. Back in Ye Olde Days (and proposed again in [RFC 2115](https://rust-lang.github.io/rfcs/2115-argument-lifetimes.html), and then [retracted](https://github.com/rust-lang/rust/issues/44524#issuecomment-988260463)), in-band lifetimes were targeting this general space. But I don't think they solve the problem and indeed just raise the same questions:\n\n```rust\nfn foo(\n    x: impl LendingIterator<Item<'a> = &'a u32>, \n    y: impl LendingIterator<Item<'a> = &'a u32>,  // are these the *same* `'a`, or not?\n)\n```\n\nMaybe we want a way to say \"forall\" explicitly, like `'*`, so that `impl Deserialize<'*>` means 'forall'. But what then does one write for lending iterator? `impl LendingIterator<Item<'*> = &'* u32>`?\n\nAnother option is to use `for`, as in `impl LendingIterator<Item<for 'a> = &'a u32>`, or `T: Deserialize<for '_>`. That's pretty wacky. \n\nI don't really know! I'm going to raise a concern about GAT-consistency though, as I think this deep dive has highlighted GATs as a key consideration.\n\nI think it would be really helpful to create a hackmd and start collecting concrete code examples and the desired desugaring for each.\n\n@rfcbot concern gat-consistency"
+    }
+  ]
+}

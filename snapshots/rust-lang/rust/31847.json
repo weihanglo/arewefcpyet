@@ -1,0 +1,44 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 31847,
+  "title": "Tracking issue for accepting unstable flags in stable compilers",
+  "kind": "issue",
+  "state": "closed",
+  "author": "alexcrichton",
+  "created_at": "2016-02-23T19:30:25Z",
+  "closed_at": "2017-05-05T03:56:42Z",
+  "labels": [
+    "B-unstable",
+    "T-compiler"
+  ],
+  "comments": [
+    {
+      "id": 277090026,
+      "author": "alexcrichton",
+      "created_at": "2017-02-02T21:29:51Z",
+      "updated_at": "2017-02-02T21:29:51Z",
+      "body": "This has sat here for quite awhile now, so I'd like to propose that we \"stabilize\" this in the sense that we fully gate the `-Z` compiler flag on the stable/beta channels. This means that today what is a warning will turn into a hard error when implementing this.\n\nThe major flag here used, `-Z no-trans`, is now implemented as `--emit metadata`.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 277090029,
+      "author": "rfcbot",
+      "created_at": "2017-02-02T21:29:52Z",
+      "updated_at": "2017-05-04T15:13:22Z",
+      "body": "Team member @alexcrichton has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @Aatch\n* [x] @alexcrichton\n* [x] @arielb1\n* [x] @bkoropoff\n* [x] @brson\n* [x] @dotdash\n* [x] @eddyb\n* [x] @japaric\n* [x] @michaelwoerister\n* [x] @nikomatsakis\n* [x] @nrc\n* [x] @pnkfelix\n* [x] @vadimcn\n* [x] @wycats\n\nConcerns:\n\n* with the change being planned here, will the `-Z` and `--pretty`/`--unpretty` flags continue to be available with the bootstrap `rustc` builds? (https://github.com/rust-lang/rust/issues/31847#issuecomment-280659039)\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/dikaiosune/rust-dashboard/blob/master/RFCBOT.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 280659039,
+      "author": "pnkfelix",
+      "created_at": "2017-02-17T14:09:25Z",
+      "updated_at": "2017-02-17T14:09:52Z",
+      "body": "@rfcbot concern bootstrap-rustc-builds\n\nwith the change being planned here, will the `-Z` and `--pretty`/`--unpretty` flags continue to be available with the bootstrap `rustc` builds?\n\nThere are occasional times where I need to resort to looking at expanded output annotated with node-ids in order to make sense of ICE's that occur from a bootstrap compiler that I am in the process of constructing."
+    },
+    {
+      "id": 280666952,
+      "author": "pnkfelix",
+      "created_at": "2017-02-17T14:39:09Z",
+      "updated_at": "2017-02-17T14:39:09Z",
+      "body": "@rfcbot resolved bootstrap-rustc-builds\n\n(I'm assuming that whatever else is happening based on the change proposed here,  `RUSTC_BOOTSTRAP=1` will remain as a way to bypass the stability checks and allow one to again use `-Z whatever`.)"
+    }
+  ]
+}

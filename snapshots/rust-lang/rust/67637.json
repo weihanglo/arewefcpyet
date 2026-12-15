@@ -1,0 +1,47 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 67637,
+  "title": "Add primitive module to libcore",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "Mark-Simulacrum",
+  "created_at": "2019-12-26T17:59:11Z",
+  "closed_at": "2020-02-26T04:57:24Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 583782606,
+      "author": "dtolnay",
+      "created_at": "2020-02-08T22:22:47Z",
+      "updated_at": "2020-02-08T22:22:47Z",
+      "body": "@rfcbot fcp merge\n\nThis PR adds **stable** re-exports of the primitive types under core::primitive and std::primitive, e.g. `core::primitive::i32`. The new module includes bool, char, str, i*N*, u*N*, f*N*. These are types that have so far not had a way to import by absolute path from the standard library, which has been problematic in macro DSLs where these names might refer to something other than the primitive types."
+    },
+    {
+      "id": 583782610,
+      "author": "rfcbot",
+      "created_at": "2020-02-08T22:22:48Z",
+      "updated_at": "2020-02-12T16:43:39Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @KodrAus\n* [x] @SimonSapin\n* [x] @dtolnay\n* [x] @sfackler\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 585296149,
+      "author": "rfcbot",
+      "created_at": "2020-02-12T16:38:21Z",
+      "updated_at": "2020-02-12T16:38:21Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/67637#issuecomment-583782610). :bell:"
+    },
+    {
+      "id": 589974356,
+      "author": "rfcbot",
+      "created_at": "2020-02-22T16:46:42Z",
+      "updated_at": "2020-02-22T16:46:42Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/67637#issuecomment-583782610), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

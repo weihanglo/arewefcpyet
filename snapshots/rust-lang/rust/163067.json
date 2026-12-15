@@ -1,0 +1,55 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 163067,
+  "title": "Stabilize `std::os::unix::process::CommandExt::chroot` (`process_chroot`)",
+  "kind": "pull_request",
+  "state": "open",
+  "author": "joshtriplett",
+  "created_at": "2026-09-20T12:17:18Z",
+  "closed_at": null,
+  "labels": [
+    "O-unix",
+    "S-waiting-on-fcp",
+    "T-libs",
+    "disposition-merge",
+    "proposed-final-comment-period",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 5749754878,
+      "author": "joshtriplett",
+      "created_at": "2026-09-20T12:19:46Z",
+      "updated_at": "2026-09-20T12:19:46Z",
+      "body": "This has been around since May 2025, without issue. I think it's more than ready to stabilize. Shall we stabilize it?\n\n@rfcbot merge libs"
+    },
+    {
+      "id": 5749755058,
+      "author": "rust-rfcbot",
+      "created_at": "2026-09-20T12:19:48Z",
+      "updated_at": "2026-10-28T06:00:07Z",
+      "body": "@joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @ChrisDenton\n* [x] @Mark-Simulacrum\n* [ ] @cuviper\n* [x] @dtolnay\n* [x] @joshtriplett\n* [x] @nia-e\n* [ ] @the8472\n* [x] @thomcc\n\nConcerns:\n\n* fork-chroot-exec-safety (https://github.com/rust-lang/rust/pull/163067#issuecomment-6461931193)\n* ~~tests, examples and improved documentation~~ resolved by https://github.com/rust-lang/rust/pull/163067#issuecomment-6461931193\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/libs-ping: FCP proposed for libs, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 5780593197,
+      "author": "rust-rfcbot",
+      "created_at": "2026-09-22T17:00:00Z",
+      "updated_at": "2026-09-22T17:00:00Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/163067#issuecomment-5749755058). :bell:"
+    },
+    {
+      "id": 5783213629,
+      "author": "ChrisDenton",
+      "created_at": "2026-09-22T20:01:48Z",
+      "updated_at": "2026-09-22T20:01:48Z",
+      "body": "@rfcbot concern tests, examples and improved documentation"
+    },
+    {
+      "id": 6461931193,
+      "author": "ChrisDenton",
+      "created_at": "2026-10-28T06:00:01Z",
+      "updated_at": "2026-10-28T06:00:01Z",
+      "body": "@rfcbot resolve tests, examples and improved documentation\n@rfcbot concern fork-chroot-exec-safety"
+    }
+  ]
+}

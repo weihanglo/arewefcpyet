@@ -1,0 +1,61 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 48169,
+  "title": "Tracking issue for std::iter::repeat_with",
+  "kind": "issue",
+  "state": "closed",
+  "author": "Centril",
+  "created_at": "2018-02-12T20:44:43Z",
+  "closed_at": "2018-06-10T17:54:34Z",
+  "labels": [
+    "B-unstable",
+    "C-tracking-issue",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 386456382,
+      "author": "SimonSapin",
+      "created_at": "2018-05-03T22:30:11Z",
+      "updated_at": "2018-05-03T22:30:11Z",
+      "body": "The `iterator_repeat_with` feature covers these APIs in `std::iter`:\n\n```rust\npub fn repeat_with<A, F: FnMut() -> A>(repeater: F) -> RepeatWith<F> { /*…*/ }\npub struct RepeatWith<F> { /*…*/ }\nimpl<A, F: FnMut() -> A> Iterator for RepeatWith<F> { type Item = A; /* … */ }\nimpl<A, F: FnMut() -> A> DoubleEndedIterator for RepeatWith<F> { /*…*/ }\nimpl<A, F: FnMut() -> A> FusedIterator for RepeatWith<F> {}\nunsafe impl<A, F: FnMut() -> A> TrustedLen for RepeatWith<F> {}\n```\n\nThey’ve been in Nightly since February 15 and seem fine to me to stabilize.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 386456389,
+      "author": "rfcbot",
+      "created_at": "2018-05-03T22:30:12Z",
+      "updated_at": "2018-05-16T18:02:16Z",
+      "body": "Team member @SimonSapin has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @Kimundi\n* [x] @SimonSapin\n* [x] @alexcrichton\n* [ ] @aturon\n* [x] @dtolnay\n* [x] @sfackler\n* [ ] @withoutboats\n\nConcerns:\n\n* ~~DEI~~ resolved by https://github.com/rust-lang/rust/issues/48169#issuecomment-386893199\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 386500139,
+      "author": "dtolnay",
+      "created_at": "2018-05-04T03:56:41Z",
+      "updated_at": "2018-05-04T03:56:41Z",
+      "body": "@rfcbot concern DEI\n\nThe DoubleEndedIterator impl is somewhat surprising. I see this was brought up in https://github.com/rust-lang/rust/pull/48156#pullrequestreview-95740952 as well. While this has been in nightly has anyone observed use cases that benefit from having the DoubleEndedIterator impl?"
+    },
+    {
+      "id": 386893199,
+      "author": "dtolnay",
+      "created_at": "2018-05-06T16:55:17Z",
+      "updated_at": "2018-05-06T16:55:17Z",
+      "body": "@rfcbot resolved DEI"
+    },
+    {
+      "id": 389611785,
+      "author": "rfcbot",
+      "created_at": "2018-05-16T18:02:51Z",
+      "updated_at": "2018-05-16T18:02:51Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/48169#issuecomment-386456389). :bell:"
+    },
+    {
+      "id": 392281017,
+      "author": "rfcbot",
+      "created_at": "2018-05-26T18:50:56Z",
+      "updated_at": "2018-05-26T18:50:56Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/48169#issuecomment-386456389), is now **complete**."
+    }
+  ]
+}

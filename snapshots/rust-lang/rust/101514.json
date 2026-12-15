@@ -1,0 +1,48 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 101514,
+  "title": "Stabilize `nonzero_bits`",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "nvzqz",
+  "created_at": "2022-09-07T03:21:35Z",
+  "closed_at": "2022-12-04T11:34:36Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "needs-fcp"
+  ],
+  "comments": [
+    {
+      "id": 1265339563,
+      "author": "joshtriplett",
+      "created_at": "2022-10-03T12:02:48Z",
+      "updated_at": "2022-10-03T12:02:48Z",
+      "body": "This seems low-risk. These match the corresponding values on the non-nonzero integer types, and don't have any special considerations for nonzero-ness.\n\n@rfcbot merge"
+    },
+    {
+      "id": 1265339586,
+      "author": "rfcbot",
+      "created_at": "2022-10-03T12:02:49Z",
+      "updated_at": "2022-10-04T11:29:22Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [ ] @m-ou-se\n* [ ] @yaahc\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1266821277,
+      "author": "rfcbot",
+      "created_at": "2022-10-04T11:30:06Z",
+      "updated_at": "2022-10-04T11:30:06Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/101514#issuecomment-1265339586). :bell:"
+    },
+    {
+      "id": 1278883799,
+      "author": "rfcbot",
+      "created_at": "2022-10-14T11:32:09Z",
+      "updated_at": "2022-10-14T11:32:09Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/101514#issuecomment-1265339586), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

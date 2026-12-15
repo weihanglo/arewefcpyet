@@ -1,0 +1,45 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 2291,
+  "title": "RFC: Add std::mem::zero",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "nvzqz",
+  "created_at": "2018-01-14T23:03:58Z",
+  "closed_at": "2018-08-19T01:05:47Z",
+  "labels": [
+    "T-libs-api",
+    "closed",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 411505869,
+      "author": "SimonSapin",
+      "created_at": "2018-08-08T18:28:11Z",
+      "updated_at": "2018-08-08T18:28:11Z",
+      "body": "The libs team discussed this today and we felt that this is too niche to be part of the standard library:\n\n@rfcbot fcp close\n\nEspecially given that:\n\n* This is literally a three-line function that can be defined outside of the standard library (`std::ptr::write_bytes` is stable, and now also as a `<*mut T>::write_bytes` method)\n* That function is still an `unsafe fn`, so it doesn’t remove much safety hazard from callers\n\nWith manual inlining, the example in the RFC simplifies to one line:\n\n```rust\nfn clear_bytes(slice: &mut [u8]) {\n    unsafe { slice.as_mut_ptr().write_bytes(0, slice.len()) }\n}\n```"
+    },
+    {
+      "id": 411505876,
+      "author": "rfcbot",
+      "created_at": "2018-08-08T18:28:12Z",
+      "updated_at": "2018-08-09T00:56:43Z",
+      "body": "Team member @SimonSapin has proposed to close this. The next step is review by the rest of the tagged teams:\n\n* [x] @Kimundi\n* [x] @SimonSapin\n* [x] @alexcrichton\n* [x] @dtolnay\n* [ ] @sfackler\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 411603257,
+      "author": "rfcbot",
+      "created_at": "2018-08-09T01:00:42Z",
+      "updated_at": "2018-08-09T01:00:42Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2291#issuecomment-411505876). :bell:"
+    },
+    {
+      "id": 414095873,
+      "author": "rfcbot",
+      "created_at": "2018-08-19T01:05:47Z",
+      "updated_at": "2018-08-19T01:05:47Z",
+      "body": "The final comment period, with a disposition to **close**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2291#issuecomment-411505876), is now **complete**.\n\nBy the power vested in me by Rust, I hereby close this RFC."
+    }
+  ]
+}

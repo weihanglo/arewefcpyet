@@ -1,0 +1,63 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 88601,
+  "title": "Implement `Termination` for `Result<Infallible, E>`",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "ibraheemdev",
+  "created_at": "2021-09-02T20:02:57Z",
+  "closed_at": "2021-11-16T05:19:07Z",
+  "labels": [
+    "A-process",
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "needs-fcp",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 934910792,
+      "author": "yaahc",
+      "created_at": "2021-10-05T22:00:38Z",
+      "updated_at": "2021-10-05T22:00:38Z",
+      "body": "@rfcbot merge"
+    },
+    {
+      "id": 935402051,
+      "author": "rfcbot",
+      "created_at": "2021-10-06T04:10:51Z",
+      "updated_at": "2021-10-20T19:19:22Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [ ] @m-ou-se\n* [x] @yaahc\n\nConcerns:\n\n* ~~not-an-error~~ resolved by https://github.com/rust-lang/rust/pull/88601#issuecomment-947964949\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 937742785,
+      "author": "Amanieu",
+      "created_at": "2021-10-07T12:25:54Z",
+      "updated_at": "2021-10-07T12:25:54Z",
+      "body": "My understanding of `Infallible` is that it is a temporary workaround for the lack of `!` for use as errors. In this case the `Infallible` is used in the `Ok` position, which is not really what it was meant for. I feel that we should push for the stabilization of `!` instead of adding hacky workarounds like this.\n\n@rfcbot concern not-an-error"
+    },
+    {
+      "id": 947964949,
+      "author": "Amanieu",
+      "created_at": "2021-10-20T19:19:16Z",
+      "updated_at": "2021-10-20T19:19:16Z",
+      "body": "I suppose that there is no downside to stabilizing this, so I'll remove my concern.\n\n@rfcbot resolve not-an-error"
+    },
+    {
+      "id": 947965038,
+      "author": "rfcbot",
+      "created_at": "2021-10-20T19:19:23Z",
+      "updated_at": "2021-10-20T19:19:23Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/88601#issuecomment-935402051). :bell:"
+    },
+    {
+      "id": 955581376,
+      "author": "rfcbot",
+      "created_at": "2021-10-30T19:31:46Z",
+      "updated_at": "2021-10-30T19:31:46Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/88601#issuecomment-935402051), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

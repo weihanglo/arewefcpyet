@@ -1,0 +1,53 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 158447,
+  "title": "Shallow resolve ty and const vars to their root vars, attempt 2",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "jdonszelmann",
+  "created_at": "2026-06-26T13:22:05Z",
+  "closed_at": "2026-08-10T12:35:00Z",
+  "labels": [
+    "T-compiler",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors"
+  ],
+  "comments": [
+    {
+      "id": 4990805693,
+      "author": "jdonszelmann",
+      "created_at": "2026-07-16T10:28:15Z",
+      "updated_at": "2026-07-16T10:31:20Z",
+      "body": "Let's do it. This PR is a [2nd attempt](https://github.com/rust-lang/rust/pull/151380) at making eager resolving the default. \n\n<details>\n<summary>\n\n## Context about resolving and root variables\n\n</summary>\n\nResolving a type variable (roughly) means that if a variable has been equated with a concrete type, we return the concrete type. We currently have two flavors of resolving: `shallow_resolve` and eager resolving (`try_resolve_ty_var`). They differ in what they do when a type variable has *not* been equated with a concrete type yet. \n\nType variables are part of a union find data structure, and each variable has a single \"root\" variable that represents the set of equated variables. Eager resolving makes sure that when resolving a type variable, the root variable is returned\n`shallow_resolve` instead does a bit of logic to ensure that TyVar and Int/float vars play nice together, but otherwise doesn't look up the root of a type variable.\n\nIt turns out that resolving to the root is quite nice for caching reasons: if we more often get the exact same type variable show up, as opposed to various type variables that happen to be equated in the union find, we get more cache hits. This matters more for the old solver than the new, since the new solver already often resolves to the root variable.\n</details>\n<details>\n<summary>\n\n## Context about fudging\n\n</summary>\n\nFudging is a process (though might be better described as a hack) that makes code that looks like it should be type inferred correctly, actually type infer correctly. An example I've seen often that relies on fudging is  the following:\n\n```rust\nfn main() {\n    let y: Box<dyn Fn(&str) -> usize> = Box::new(|x| x.len());\n}\n```\n\nTo know what `x.len()` means, we have to use the expected type from the `let` binding. However, if we were to propagate this expected through the Box, we'd infer that `Box::new()`'s input parameter type is `dyn Fn ...` which doesn't implement `Sized`, despite that being a requirement on `Box::new()`.\n\nFudging fixes this by, unifying the expected type with the actual return type, ignoring the `Sized` bound completely. Then we roll back most inference progress we made (because this all runs in a probe), and replace any type variable remaining in the new (fudged) expected type with fresh ones.\n\n In essence, we do want to keep the fact that `x: &str`, but any constraints on type variables that aren't concrete types should be discarded. For more details, see `fudge_inference_if_ok`.\n\nNote that even without fudging there was already a way to write the above code. You could simply give a type hint of `x: &str` on the right hand side for example.\n\n</details>\n\n\n## This PR\n\nThis PR changes `shallow_resolving` to also return root type variables. In the near future, we can likely remove the difference between shallow and eager resolving altogether, having only one `resolve` function. \n\n<details>\n<summary>\nWe previously landed and reverted this change because there were regressions.\n</summary>\n\nFudging relies on shallow resolving working the way it does when replacing type variables with fresh ones (see https://github.com/rust-lang/rust/issues/153849 and https://github.com/rust-lang/rust/issues/153816). An [earlier attempt at mitigating these regressions](https://github.com/rust-lang/rust/pull/153869) was to use eager resolving everywhere *except* in fudging. We reverted this.\n\n</details>\n\nThis PR's last commit tries a different approach to mitigate the regressions: Sometimes, fudging changes the expected type very minimally. No inference progress is made, though despite that we still replace all type variables with new fresh ones at the end of fudging. This loses information when the original unfudged expected type contained type variables with some existing constraints on them. So, we check this! If the only change between the unfudged and fudged expected type is changes in type variables, i.e. no structural changes, we keep the original unfudged expected type.\n\nThis fixes both crater failures, and likely makes more code compile in general. But it's not perfect. It's a band-aid that happens to address exactly these crater failures. We still switch to eager resolving in fudging, which means there is possibly still code out there that used to compile and doesn't anymore. Just nothing that's visible to crater.\n\n## FCP\n\nThis fcp proposes to accept this (likely extremely rare) breakage. Eager resolving breaking fudging is already quite rare, and with the band aid of this PR, seems very unlikely to exist at all in real codebases.\n\nNotably, this gains us quite a bit of performance, and consistency in the code base, allowing us to remove the shallow resolving API.\n\n@rfcbot fcp merge types"
+    },
+    {
+      "id": 4990806022,
+      "author": "rust-rfcbot",
+      "created_at": "2026-07-16T10:28:17Z",
+      "updated_at": "2026-07-29T20:02:44Z",
+      "body": "@jdonszelmann has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @BoxyUwU\n* [ ] @jackh726\n* [x] @lcnr\n* [x] @oli-obk\n* [x] @spastorino\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 4991094935,
+      "author": "lcnr",
+      "created_at": "2026-07-16T11:04:39Z",
+      "updated_at": "2026-07-16T11:04:39Z",
+      "body": "A bit more detail about the regressions caused by resolving to root vars during fudging:\n```rust\npub struct Server<T>(*mut T);\nimpl<T> Server<T> {\n    fn new(_: T) -> Self\n    where\n        // Must be higher-ranked\n        T: Fn(&mut i32),\n    {\n        todo!()\n    }\n}\n\nfn main() {\n    // Must have a type annotation\n    let _: Server<_> = Server::new(|_| ());\n}\n```\nhere we equate the return type `Server<?t>` with the expectation `Server<?exp>`. This unifies `?t` with `?exp`. If we now resolve the type of the function argument to its root var, we resolve the argument to `?exp`. While `?exp` is equal to `?t` in the fudging scope, they won't be equal anymore after leaving the probe.\n\nWe need the `?expected_closure_ty: Fn(&mut i32)` where-bound to correctly infer the closure signature. We only have this where-bound on `?t`, but not on `?exp`. This means that resolving `?t` to `?exp` inside of the fudging scope (where they are equal and it shouldn't matter) does matter because outside of the fudging scope, these two infer vars are equal.\n\nI think fudging is cursed enough for me to not really care too much about any remaining theoretical breakage here. I think the approach by @jdonszelmann in the last commit is good enough and after chatting about this issue for a while, we haven't been able to come up with a more principled solution here. Fudging is definitely something we do in rustc\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 5120138633,
+      "author": "rust-rfcbot",
+      "created_at": "2026-07-29T15:42:30Z",
+      "updated_at": "2026-07-29T15:42:30Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/158447#issuecomment-4990806022). :bell:"
+    },
+    {
+      "id": 5226826304,
+      "author": "rust-rfcbot",
+      "created_at": "2026-08-08T15:42:59Z",
+      "updated_at": "2026-08-08T15:42:59Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/158447#issuecomment-4990806022), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 117055,
+  "title": "regression: parameter type may not live long enough",
+  "kind": "issue",
+  "state": "closed",
+  "author": "Mark-Simulacrum",
+  "created_at": "2023-10-22T15:07:23Z",
+  "closed_at": "2023-11-02T16:18:58Z",
+  "labels": [
+    "P-high",
+    "T-types",
+    "disposition-close",
+    "finished-final-comment-period",
+    "regression-from-stable-to-beta"
+  ],
+  "comments": [
+    {
+      "id": 1775391986,
+      "author": "jackh726",
+      "created_at": "2023-10-23T14:55:03Z",
+      "updated_at": "2023-10-23T14:55:03Z",
+      "body": "We talked about this in the [types team meeting](https://rust-lang.zulipchat.com/#narrow/stream/326132-t-types.2Fmeetings/topic/2023-10-23.20weekly.20meeting/near/398099209) today.\n\nWe agreed that there is a missing (or extra, depending how you look at it) `'static` bound, and this regression is really a bug fix. We're going to try to put up a fix PR to the regressed crate, though.\n\n@rfcbot fcp close"
+    },
+    {
+      "id": 1775392044,
+      "author": "rfcbot",
+      "created_at": "2023-10-23T14:55:04Z",
+      "updated_at": "2023-10-23T15:10:44Z",
+      "body": "Team member @jackh726 has proposed to close this. The next step is review by the rest of the tagged team members:\n\n* [ ] @BoxyUwU\n* [x] @aliemjay\n* [x] @compiler-errors\n* [x] @jackh726\n* [x] @lcnr\n* [x] @nikomatsakis\n* [x] @oli-obk\n* [x] @spastorino\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1775396395,
+      "author": "nikomatsakis",
+      "created_at": "2023-10-23T14:57:03Z",
+      "updated_at": "2023-10-23T14:57:03Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 1775397753,
+      "author": "rfcbot",
+      "created_at": "2023-10-23T14:57:40Z",
+      "updated_at": "2023-10-23T14:57:40Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/117055#issuecomment-1775392044). :bell:"
+    },
+    {
+      "id": 1790907827,
+      "author": "rfcbot",
+      "created_at": "2023-11-02T15:03:27Z",
+      "updated_at": "2023-11-02T15:03:27Z",
+      "body": "The final comment period, with a disposition to **close**, as per the [review above](https://github.com/rust-lang/rust/issues/117055#issuecomment-1775392044), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

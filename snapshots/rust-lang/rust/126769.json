@@ -1,0 +1,95 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 126769,
+  "title": "Tracking Issue for `substr_range` and related methods",
+  "kind": "issue",
+  "state": "closed",
+  "author": "wr7",
+  "created_at": "2024-06-21T00:17:38Z",
+  "closed_at": "2026-06-19T13:51:56Z",
+  "labels": [
+    "C-tracking-issue",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 3299696097,
+      "author": "Amanieu",
+      "created_at": "2025-09-16T17:26:51Z",
+      "updated_at": "2025-09-16T17:26:51Z",
+      "body": "I personally think that the API is fine as it is. I don't think changing between `offset` and `range` adds any more clarity, both could potentially be interpreted to mean a search rather than pointer arithmetic. In the end users will need to read the actual documentation for these methods.\n\n@rfcbot merge"
+    },
+    {
+      "id": 3299696184,
+      "author": "rust-rfcbot",
+      "created_at": "2025-09-16T17:26:53Z",
+      "updated_at": "2025-10-28T20:44:39Z",
+      "body": "Team member @Amanieu has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [x] @m-ou-se\n* [ ] @the8472\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3418757954,
+      "author": "rust-rfcbot",
+      "created_at": "2025-10-18T19:27:43Z",
+      "updated_at": "2025-10-18T19:27:43Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/126769#issuecomment-3299696184). :bell:"
+    },
+    {
+      "id": 3458159941,
+      "author": "rust-rfcbot",
+      "created_at": "2025-10-28T19:31:30Z",
+      "updated_at": "2025-10-28T19:31:30Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/126769#issuecomment-3299696184), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    },
+    {
+      "id": 4200196380,
+      "author": "Amanieu",
+      "created_at": "2026-04-07T15:30:17Z",
+      "updated_at": "2026-04-07T15:30:17Z",
+      "body": "This was discussed in the @rust-lang/libs-api meeting and we were all in favor of using the new range types here. Restarting the FCP since this is a major change to the API.\n\n@rfcbot cancel"
+    },
+    {
+      "id": 4200198218,
+      "author": "rust-rfcbot",
+      "created_at": "2026-04-07T15:30:25Z",
+      "updated_at": "2026-04-07T15:30:25Z",
+      "body": "@Amanieu proposal cancelled."
+    },
+    {
+      "id": 4200202359,
+      "author": "Amanieu",
+      "created_at": "2026-04-07T15:30:46Z",
+      "updated_at": "2026-04-07T15:30:46Z",
+      "body": "@rfcbot merge libs-api"
+    },
+    {
+      "id": 4200208377,
+      "author": "rust-rfcbot",
+      "created_at": "2026-04-07T15:31:14Z",
+      "updated_at": "2026-04-07T15:31:14Z",
+      "body": "Error encountered:\nProvided team `` is invalid"
+    },
+    {
+      "id": 4200211505,
+      "author": "rust-rfcbot",
+      "created_at": "2026-04-07T15:31:28Z",
+      "updated_at": "2026-06-09T01:17:18Z",
+      "body": "@Amanieu has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [ ] @the8472\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 4655086218,
+      "author": "rust-rfcbot",
+      "created_at": "2026-06-09T01:19:17Z",
+      "updated_at": "2026-06-09T01:19:17Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/126769#issuecomment-4200211505). :bell:"
+    },
+    {
+      "id": 4747456514,
+      "author": "rust-rfcbot",
+      "created_at": "2026-06-19T01:20:07Z",
+      "updated_at": "2026-06-19T01:20:07Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/126769#issuecomment-4200211505), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

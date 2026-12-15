@@ -1,0 +1,36 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 43464,
+  "title": "IPs from tuples",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "zackmdavis",
+  "created_at": "2017-07-25T02:09:14Z",
+  "closed_at": "2017-08-01T22:05:02Z",
+  "labels": [
+    "T-libs-api"
+  ],
+  "comments": [
+    {
+      "id": 318512408,
+      "author": "alexcrichton",
+      "created_at": "2017-07-27T23:13:55Z",
+      "updated_at": "2017-07-27T23:13:55Z",
+      "body": "This looks great to me, thanks @zackmdavis!\n\nLet's see what the rest of @rust-lang/libs thinks...\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 318519262,
+      "author": "rfcbot",
+      "created_at": "2017-07-28T00:01:00Z",
+      "updated_at": "2017-08-01T20:10:22Z",
+      "body": "Team member @alexcrichton has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [ ] @BurntSushi\n* [ ] @Kimundi\n* [x] @alexcrichton\n* [ ] @aturon\n* [ ] @brson\n* [ ] @dtolnay\n* [x] @sfackler\n\nNo concerns currently listed.\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/dikaiosune/rust-dashboard/blob/master/RFCBOT.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 318870291,
+      "author": "dtolnay",
+      "created_at": "2017-07-30T01:07:52Z",
+      "updated_at": "2017-07-30T01:52:09Z",
+      "body": "I agree with @scottmcm. The existing impls exist because [`octets()`](https://doc.rust-lang.org/std/net/struct.Ipv6Addr.html#method.octets) and [`segments()`](https://doc.rust-lang.org/std/net/struct.Ipv6Addr.html#method.segments) deal with those types.\n\nTuples seem strictly worse than arrays here. In particular, at least you can iterate over an array. Are there any cases where these new impls would be an improvement over what can already be expressed?\n\n@rfcbot concern let's not"
+    }
+  ]
+}

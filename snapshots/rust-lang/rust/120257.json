@@ -1,0 +1,74 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 120257,
+  "title": "Tracking Issue for generic `NonZero`",
+  "kind": "issue",
+  "state": "closed",
+  "author": "reitermarkus",
+  "created_at": "2024-01-23T02:24:43Z",
+  "closed_at": "2024-04-23T02:09:02Z",
+  "labels": [
+    "C-tracking-issue",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1950827642,
+      "author": "dtolnay",
+      "created_at": "2024-02-18T02:40:46Z",
+      "updated_at": "2024-02-18T02:44:16Z",
+      "body": "@rust-lang/libs-api:\n@rfcbot fcp merge\n\nProviding NonZeroT types as 12 separate structs ([`NonZeroI32`](https://doc.rust-lang.org/1.76.0/std/num/struct.NonZeroI32.html) and friends) as opposed to a single generic `NonZero<T>` type is _\"[the gravest API mistake Rust has ever made](https://github.com/rust-lang/rust/issues/82363#issuecomment-921513910)\"_, by some accounts.\n\nIn https://github.com/rust-lang/rust/issues/82363 we agreed to pursue generic `NonZero<T>`, and in doing so, it would straightforwardly become usable with C integers as `NonZero<core::ffi::c_int>` rather than us needing to stabilize a family of awkwardly named `NonZero_c_int` type aliases.\n\nThat work has come to fruition and I propose that we are ready to stabilize `NonZero<T>`.\n\nAs of Rust 1.77, the NonZeroT types have been redefined like this:\n\n```rust\npub type NonZeroI32 = NonZero<T>;\n...\n```\n\nwhere `NonZeroI32` is already stable but `NonZero` is not; it is only usable through the set of 12 stable type aliases. The API of the type aliases is identical to the API of the original 12 NonZeroT structs. All code written against NonZeroT when they were structs continues to work with NonZeroT being aliases to NonZero\\<T\\>.\n\nThe **new** surface area being proposed for stabilization is:\n\n1. The ability to spell `core::num::NonZeroI32` as `core::num::NonZero<i32>`.\n2. A straightforward way to write `NonZero<c_int>`. Previously, expressing this in stable Rust was possible only by defining your own trait associated type as follows, and using `<c_int as MyZeroablePrimitive>::NonZero`:\n    ```rust\n    trait MyZeroablePrimitive { type NonZero; }\n    impl MyZeroablePrimitive for i16 { type NonZero = NonZeroI16; }\n    impl MyZeroablePrimitive for i32 { type NonZero = NonZeroI32; }\n    impl MyZeroablePrimitive for i64 { type NonZero = NonZeroI64; }\n    ```\n3. A subset of the types' associated functions (currently limited to `new` and `new_unchecked` and `get`) becoming associated with NonZero, for example as `NonZero::new(1i32)` for what previously had to be written as `NonZeroI32::new(1)`. The latter will continue to work.\n4. A subset of the types' trait functions becoming associated with NonZero: this applies to trait functions from the `Debug`, `Display`, `Binary`, `Octal`, `LowerHex`, `UpperHex`, `Clone`, `PartialEq`, `PartialOrd`, `Ord`, `Hash`, `From`, `BitOr`, and `BitOrAssign` traits. For example one could in principle write `NonZero::fmt(&nonzero_i32, f)` if they wanted, instead of `NonZeroI32::fmt(&nonzero_i32, f)` or `nonzero_i32.fmt(f)`.\n\nOther surface area not being proposed for stabilization right now is:\n\n5. The ability to write code that refers to `NonZero<T>` in which `T` is a generic type parameter, as opposed to a concrete type, with any less effort than it required before. For example, being able to write the following is not included in this FCP.\n    ```rust\n    fn generic<T>(nonzero: NonZero<T>) -> T\n    where\n        T: From<NonZero<T>>,\n    {\n        T::from(nonzero)\n    }\n    ```\n    You would instead perhaps write:\n    ```rust\n    trait NonZeroPrimitive: Sized { type Primitive: From<Self>; }\n    impl NonZeroPrimitive for NonZero<i32> { type Primitive = i32; }\n\n    fn generic<NZ: NonZeroPrimitive>(nonzero: NZ) -> NZ::Primitive {\n        NZ::Primitive::from(nonzero)\n    }\n    ```\n    which of course you can already write on stable today without `NonZero`.\n6. The rest of items 3 and 4, i.e. other associated functions which remain associated with NonZeroT only. For example you cannot write `NonZero::ilog2(nonzero_i32)`, only `NonZeroI32::ilog2(nonzero)` as before.\n\nLimitation 5 pertains to stabilization of the sealed [`ZeroablePrimitive`](https://doc.rust-lang.org/beta/std/num/trait.ZeroablePrimitive.html) trait for use as a trait bound, which is under a different feature than `NonZero` and is not proposed for stabilization in this FCP. We may or may not want to pursue making it stable in the future, although it may need to look substantially different than its current form for that.\n\nLimitation 6 exists to ensure `NonZero<T>`'s API is not reliant on any `T: const Trait` bounds. The implementation looks like this:\n\n```rust\n#[repr(transparent)]\n#[rustc_layout_scalar_valid_range_start(1)]\n#[rustc_nonnull_optimization_guaranteed]\npub struct NonZero<T: ZeroablePrimitive>(T);\n\n// some functions which are generically defined, and associated with NonZero\nimpl<T: ZeroablePrimitive> NonZero<T> {\n    pub const fn new(n: T) -> Option<Self> {...}\n    ...\n}\n\n// some functions which are separately defined for each concrete instantiation\nimpl NonZero<i32> {\n    pub const fn ilog2(self) -> u32 {...}\n    ...\n}\n```\n\nCurrently we are holding off on anything that would commit to making `ZeroablePrimitive` not just a marker trait, such as:\n\n```rust\nimpl<T> NonZero<T> {\n    pub const fn ilog2(self) -> u32\n    where\n        T: const ZeroablePrimitive, // ???\n    {\n        <T as ZeroablePrimitive>::do_ilog2(self) // ???\n    }\n}\n```\n\n### Timeline\n\nI am interested in recommending a more accelerated stabilization for `NonZero<T>` than the average \"leisurely\" library feature.\n\nAs of Rust 1.77, **stable** NonZeroT are type aliases for **unstable** NonZero\\<T\\> which is an unusual and disorienting state. The standard library's rustdoc when 1.77 is released will be rendering `NonZero<T>` in various stable APIs where that type cannot be named by a user of stable Rust. I recommend that we attempt to avoid leaving things in this state for too long.\n\n`NonZero<T>` is being used in rustc and miri since https://github.com/rust-lang/rust/pull/120486, and works as intended. Any breakage from the refactor (NonZeroT going from struct to type alias) would almost certainly have surfaced over the last 3 weeks it's been in nightly. It is in beta now and will be covered by the 1.77-beta crater runs. We can act now to approve a stabilization for 1.78 or 1.79, and in the almost inconceivable case that we become aware of a deal-breaker upon the release of 1.77-stable, there would still be time to bail out of the stabilization then.\n\n### Acknowledgements\n\n- @reitermarkus **for driving nearly all of the implementation work for NonZero\\<T\\> over a period of 1.5 years.**\n- @Nilstrieb for making it one of their first actions upon being granted library reviewer permission to unstick the work on NonZero\\<T\\>, which had been stalled on code review.\n- @kennytm for first suggesting that NonZero\\<T\\> be implemented as a struct, and rejecting a less good suggestion by yours truly. (https://github.com/rust-lang/rust/issues/82363#issuecomment-906658138)\n- @AngelicosPhosphoros for writing codegen tests for NonZeroT, which we made sure do not regress with NonZero\\<T\\>.\n- @scottmcm for pinpointing compiler performance impact from NonZero\\<T\\>, guidance solving it, and verifying the fix (making generic `new` generate less MIR)."
+    },
+    {
+      "id": 1950827710,
+      "author": "rfcbot",
+      "created_at": "2024-02-18T02:40:48Z",
+      "updated_at": "2024-04-01T16:52:50Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @BurntSushi\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [x] @m-ou-se\n\nConcerns:\n\n* ~~generic-layout-computation~~ resolved by https://github.com/rust-lang/rust/issues/120257#issuecomment-2030148484\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1954856457,
+      "author": "rfcbot",
+      "created_at": "2024-02-20T18:47:59Z",
+      "updated_at": "2024-02-20T18:47:59Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/120257#issuecomment-1950827710). :bell:"
+    },
+    {
+      "id": 1973720515,
+      "author": "Noratrieb",
+      "created_at": "2024-03-01T18:31:24Z",
+      "updated_at": "2024-03-01T18:32:20Z",
+      "body": "I think this concern can be resolved by making `NonZero` a `repr(transparent)` wrapper over an associated type on `NonZeroablePrimitive` which uses the repr attributes (or pattern types). This needs to be done before stabilization of course.\nLet's see whether I have permissions to register concerns...\n@rfcbot concern generic-layout-computation\nApparently not."
+    },
+    {
+      "id": 1973742775,
+      "author": "m-ou-se",
+      "created_at": "2024-03-01T18:48:44Z",
+      "updated_at": "2024-03-01T18:48:44Z",
+      "body": "Registering the concern from the comment above:\n\n@rfcbot concern generic-layout-computation"
+    },
+    {
+      "id": 2030148484,
+      "author": "m-ou-se",
+      "created_at": "2024-04-01T16:52:46Z",
+      "updated_at": "2024-04-01T16:52:46Z",
+      "body": "@rfcbot resolve generic-layout-computation"
+    },
+    {
+      "id": 2030148652,
+      "author": "rfcbot",
+      "created_at": "2024-04-01T16:52:52Z",
+      "updated_at": "2024-04-01T16:52:52Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/120257#issuecomment-1950827710). :bell:"
+    },
+    {
+      "id": 2050113969,
+      "author": "rfcbot",
+      "created_at": "2024-04-11T16:53:13Z",
+      "updated_at": "2024-04-11T16:53:13Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/120257#issuecomment-1950827710), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

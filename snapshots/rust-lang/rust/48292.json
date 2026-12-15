@@ -1,0 +1,53 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 48292,
+  "title": "Implement FromStr for PathBuf",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "topecongiro",
+  "created_at": "2018-02-17T07:36:46Z",
+  "closed_at": "2018-03-09T00:59:06Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "final-comment-period",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 370491760,
+      "author": "alexcrichton",
+      "created_at": "2018-03-05T17:12:06Z",
+      "updated_at": "2018-03-05T17:12:06Z",
+      "body": "@rfcbot fcp merge"
+    },
+    {
+      "id": 370491765,
+      "author": "rfcbot",
+      "created_at": "2018-03-05T17:12:07Z",
+      "updated_at": "2018-03-08T06:04:25Z",
+      "body": "Team member @alexcrichton has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @Kimundi\n* [x] @alexcrichton\n* [ ] @dtolnay\n* [x] @sfackler\n* [ ] @withoutboats\n\nConcerns:\n\n* ~~error name~~ resolved by https://github.com/rust-lang/rust/issues/48292#issuecomment-371389026\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 371386195,
+      "author": "dtolnay",
+      "created_at": "2018-03-08T05:45:45Z",
+      "updated_at": "2018-03-08T05:45:45Z",
+      "body": "#### `std::path::ParsePathError`\n\nIf we aren't going to be parsing any other things in `std::path`, we should do like [`std::string::ParseError`](https://doc.rust-lang.org/std/string/enum.ParseError.html) and leave out the repetitive bit. If we **are** going to be parsing other things in `std::path` in the future, perhaps `ParsePathError` is not the best name for parsing not a `Path` but a `PathBuf`.\n\n@rfcbot concern error name"
+    },
+    {
+      "id": 371389026,
+      "author": "dtolnay",
+      "created_at": "2018-03-08T06:04:23Z",
+      "updated_at": "2018-03-08T06:04:23Z",
+      "body": "Even as a typedef for `!` there will still be a thing called `std::path::ParsePathError`.\n\n```rust\nfn f() -> std::path::ParsePathError {\n    loop {}\n}\n```\n\nMaybe it makes sense to call that thing `std::path::ParseError` to be consistent with `std::string::ParseError` (which is not called `std::string::ParseStringError`)?\n\nBut now I notice we have a [`std::char::ParseCharError`](https://doc.rust-lang.org/std/char/struct.ParseCharError.html) so that means `ParsePathError` matches one of the many FromStr error naming conventions in the standard library. :+1:\n\n@rfcbot resolved error name"
+    },
+    {
+      "id": 371389030,
+      "author": "rfcbot",
+      "created_at": "2018-03-08T06:04:26Z",
+      "updated_at": "2018-03-08T06:04:26Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/48292#issuecomment-370491765). :bell:"
+    }
+  ]
+}

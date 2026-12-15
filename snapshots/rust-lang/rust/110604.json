@@ -1,0 +1,48 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 110604,
+  "title": "Implement `BufRead` for `VecDeque<u8>`",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "a1phyr",
+  "created_at": "2023-04-20T14:05:30Z",
+  "closed_at": "2023-10-15T21:09:53Z",
+  "labels": [
+    "A-io",
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors"
+  ],
+  "comments": [
+    {
+      "id": 1710753071,
+      "author": "dtolnay",
+      "created_at": "2023-09-07T20:48:34Z",
+      "updated_at": "2023-09-07T20:48:34Z",
+      "body": "\n@rust-lang/libs-api:\n@rfcbot fcp merge\n\nNote that there is no `impl BufRead for Vec<u8>`. It wouldn't make sense -- `.consume(n)` could not be implemented efficiently. But for `VecDeque<u8>` it can!\n\nFor `Vec<u8>`, one must use a `Cursor` instead. That impl looks like this:\n\n```rust\nimpl<T> BufRead for Cursor<T>\nwhere\n    T: AsRef<[u8]>\n```\n\nWith or without the impl proposed by this PR, a Cursor does not work for `VecDeque<u8>` because it cannot be viewed as a single contiguous `&[u8]`.\n\nAn alternative worth considering instead of this PR would be how to generalize that `Cursor` impl so that it works regardless of whether the `&[u8]` covers the whole buffer, or only a prefix of it.\n\n```rust\npub trait PrefixBytes {\n    fn prefix_bytes(&self) -> &[u8];\n}\n\nimpl PrefixBytes for VecDeque<u8> {\n    fn prefix_bytes(&self) -> &[u8] {\n        let (front, _) = self.as_slices();\n        front\n    }\n}\n\nimpl<T> PrefixBytes for T\nwhere\n    T: AsRef<[u8]>,\n{\n    fn prefix_bytes(&self) -> &[u8] {\n        self.as_ref()\n    }\n}\n\nimpl<T> BufRead for Cursor<T>\nwhere\n    T: PrefixBytes  // instead of AsRef<[u8]>\n...\n```"
+    },
+    {
+      "id": 1710753102,
+      "author": "rfcbot",
+      "created_at": "2023-09-07T20:48:35Z",
+      "updated_at": "2023-10-05T17:13:43Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [x] @m-ou-se\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1749348857,
+      "author": "rfcbot",
+      "created_at": "2023-10-05T17:24:26Z",
+      "updated_at": "2023-10-05T17:24:26Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/110604#issuecomment-1710753102). :bell:"
+    },
+    {
+      "id": 1763456065,
+      "author": "rfcbot",
+      "created_at": "2023-10-15T17:35:17Z",
+      "updated_at": "2023-10-15T17:35:17Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/110604#issuecomment-1710753102), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

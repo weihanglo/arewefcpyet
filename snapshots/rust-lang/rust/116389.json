@@ -1,0 +1,53 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 116389,
+  "title": "Fix `non_camel_case_types` for screaming single-words",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "sjwang05",
+  "created_at": "2023-10-03T16:44:28Z",
+  "closed_at": "2024-01-21T10:37:41Z",
+  "labels": [
+    "A-query-system",
+    "T-lang",
+    "disposition-close",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1813197040,
+      "author": "tmandry",
+      "created_at": "2023-11-15T20:14:42Z",
+      "updated_at": "2023-11-15T20:14:42Z",
+      "body": "On the basis of the above comment,\n\n@rfcbot fcp close"
+    },
+    {
+      "id": 1813197077,
+      "author": "rfcbot",
+      "created_at": "2023-11-15T20:14:44Z",
+      "updated_at": "2024-01-10T18:21:03Z",
+      "body": "Team member @tmandry has proposed to close this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n* [x] @tmandry\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1885253112,
+      "author": "scottmcm",
+      "created_at": "2024-01-10T17:06:35Z",
+      "updated_at": "2024-01-10T17:06:35Z",
+      "body": "@rfcbot reviewed\n\nBut as I said earlier (https://github.com/rust-lang/rust/pull/116389#issuecomment-1802325107), I might still be interested in different tweaks at different points in the \"how confident can we be\" spectrum.  I don't have enough data to know where that would be, but at some point I think the odds that `IOMGWTFBBQWidget` is actually legitimate camel case are low enough that I'd be fine linting against it, even if *technically* it could have false positives.  (That said, the odds of that catching anything meaningful might also be low enough that doing work for it wouldn't be worth bothering either.  I don't know.)"
+    },
+    {
+      "id": 1885253285,
+      "author": "rfcbot",
+      "created_at": "2024-01-10T17:06:41Z",
+      "updated_at": "2024-01-10T17:06:41Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/116389#issuecomment-1813197077). :bell:"
+    },
+    {
+      "id": 1902180710,
+      "author": "rfcbot",
+      "created_at": "2024-01-20T17:17:54Z",
+      "updated_at": "2024-01-20T17:17:54Z",
+      "body": "The final comment period, with a disposition to **close**, as per the [review above](https://github.com/rust-lang/rust/pull/116389#issuecomment-1813197077), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

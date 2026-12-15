@@ -1,0 +1,76 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 2397,
+  "title": "Introduce `#[do_not_recommend]` to control errors for trait impls",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "sgrif",
+  "created_at": "2018-04-07T21:59:33Z",
+  "closed_at": "2018-07-02T17:10:50Z",
+  "labels": [
+    "A-attributes",
+    "A-diagnostics",
+    "T-compiler",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 384725319,
+      "author": "aturon",
+      "created_at": "2018-04-26T17:34:51Z",
+      "updated_at": "2018-04-26T17:34:51Z",
+      "body": "This is an absolutely beautiful RFC; thank you @sgrif for the care you put into it! I'm very enthusiastic about this avenue for improving our errors, and of course this is a relatively low-risk/commitment feature to add.\n\nThe lang team also briefly discussed this RFC in our last meeting and in general the response was positive. So I'm going to go ahead and kick off full review:\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 384725324,
+      "author": "rfcbot",
+      "created_at": "2018-04-26T17:34:51Z",
+      "updated_at": "2018-06-21T21:39:59Z",
+      "body": "Team member @aturon has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [ ] @Zoxc\n* [x] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [x] @estebank\n* [x] @joshtriplett\n* [x] @michaelwoerister\n* [ ] @nagisa\n* [x] @nikomatsakis\n* [x] @nrc\n* [x] @oli-obk\n* [x] @petrochenkov\n* [x] @pnkfelix\n* [x] @scottmcm\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 390145810,
+      "author": "oli-obk",
+      "created_at": "2018-05-18T09:09:33Z",
+      "updated_at": "2018-05-18T09:09:33Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 399252411,
+      "author": "rfcbot",
+      "created_at": "2018-06-21T21:40:35Z",
+      "updated_at": "2018-06-21T21:40:35Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2397#issuecomment-384725324). :bell:"
+    },
+    {
+      "id": 399252432,
+      "author": "cramertj",
+      "created_at": "2018-06-21T21:40:42Z",
+      "updated_at": "2018-06-21T21:40:42Z",
+      "body": "@estebank Done! For future reference, you can use \"@rfcbot reviewed\" to check boxes in repos where you don't have permissions."
+    },
+    {
+      "id": 399325415,
+      "author": "Zoxc",
+      "created_at": "2018-06-22T05:32:39Z",
+      "updated_at": "2018-06-22T05:32:39Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 399425311,
+      "author": "nagisa",
+      "created_at": "2018-06-22T12:25:45Z",
+      "updated_at": "2018-06-22T12:25:45Z",
+      "body": "> Having it on the bounds doesn't really help at all in this case, since every single place that someone writes T: IntoIterator<Item = Foo> they'd need to annotate it or get the confusing error.\n\nFeels like I was misunderstood, but I haven’t energy to elaborate.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 401635320,
+      "author": "rfcbot",
+      "created_at": "2018-07-01T21:43:39Z",
+      "updated_at": "2018-07-01T21:43:39Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2397#issuecomment-384725324), is now **complete**."
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 114855,
+  "title": "rustdoc: show inner enum and struct in type definition for concrete type",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "Urgau",
+  "created_at": "2023-08-15T13:45:01Z",
+  "closed_at": "2023-09-07T18:07:35Z",
+  "labels": [
+    "A-rustdoc-json",
+    "A-rustdoc-ui",
+    "S-waiting-on-bors",
+    "T-rustdoc",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors"
+  ],
+  "comments": [
+    {
+      "id": 1685296959,
+      "author": "GuillaumeGomez",
+      "created_at": "2023-08-20T14:17:37Z",
+      "updated_at": "2023-08-20T14:17:37Z",
+      "body": "@rfcbot fcp merge"
+    },
+    {
+      "id": 1685296962,
+      "author": "rfcbot",
+      "created_at": "2023-08-20T14:17:39Z",
+      "updated_at": "2023-08-28T15:56:08Z",
+      "body": "Team member @GuillaumeGomez has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @GuillaumeGomez\n* [x] @Manishearth\n* [x] @Nemo157\n* [x] @aDotInTheVoid\n* [x] @camelid\n* [x] @jsha\n* [x] @notriddle\n\nConcerns:\n\n* ~~consistency~~ resolved by https://github.com/rust-lang/rust/pull/114855#issuecomment-1694922705\n* ~~documentation~~ resolved by https://github.com/rust-lang/rust/pull/114855#issuecomment-1695941002\n* ~~section-heading~~ resolved by https://github.com/rust-lang/rust/pull/114855#issuecomment-1694922705\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1687206794,
+      "author": "rfcbot",
+      "created_at": "2023-08-21T23:45:28Z",
+      "updated_at": "2023-08-21T23:45:28Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/114855#issuecomment-1685296962). :bell:"
+    },
+    {
+      "id": 1693662355,
+      "author": "jsha",
+      "created_at": "2023-08-25T16:50:46Z",
+      "updated_at": "2023-08-25T16:50:46Z",
+      "body": "This is a great idea. It took me a minute to understand it, so I'm paraphrasing to make sure I got it right.\n\nIt's often the case that the types of a struct's fields depend on a type parameter of that struct. For instance:\n\n```rust\nstruct Foo<T> {\n  bar: T\n}\n```\n\nWith larger structs this can get quite complicated. Crate authors will sometimes use a type alias to simplify usage of a common set of type parameters. For instance:\n\n```rust\ntype FooU8 = Foo<u8>;\n```\n\nRight now, the doc page for `FooU8` doesn't show very much. It only shows the type alias as it is written in the code. However, it would be useful for doc readers to see a \"fully expanded\" version of the target type, with all type parameters assigned:\n\n```rust\ntype FooU8 = Foo<u8>;\n\n// Equivalent to:\nstruct FooU8 {\n  bar: u8\n};\n```\n\nIn this PR, the relevant code is triggered only when all type parameters (other than lifetimes) are assigned. Or in other words, when there are no \"free variables\" among the type parameters. Can you add a little explanation of why? Is it implementation challenges or UX concerns?\n\nThe other change in this PR is that such type aliases \"hoist\" documentation from their target's fields or variants. That is, documentation that appears on the target's fields or variants now also appears on the documentation page for the type alias, with their type parameters fully resolved. For consistency it seems like \"hoisting\" should happen even when the target type has no type parameters. Is there something I'm missing?\n\n@rfcbot concern consistency\n\nThere are two main things I'd like tweaked. We should avoid using the `<details>` interaction for this. We already rely on that interaction too much, and it creates layout problems and also allows us to dodge questions about the relative importance of different sections. When we show it, the pseudo-declaration is important. Therefore it should get its own h2-level heading, and appear right below the main documentation block. If users want to skip past it to the next section heading, that's what the sidebar links are for.\n\n@rfcbot concern section-heading\n\nThe other tweak I'd like to request: this behavior should be documented in the rustdoc book. In particular we should explain the rules for when it's triggered (and add a comment in the implementation saying where to update the rustdoc book if the implementation changes).\n\n@rfcbot concern documentation\n\nThanks again for working on this. I think it has the potential to untangle complicated types in a lot of cases. Oh, speaking of which: The motivation for this PR is discussed mainly around internal compiler types, but I think it will also be useful in public crates. Would you mind grabbing a couple of examples of popular crates that use type aliases and showing before/after screenshots?"
+    },
+    {
+      "id": 1694922705,
+      "author": "jsha",
+      "created_at": "2023-08-28T02:45:26Z",
+      "updated_at": "2023-08-28T02:45:26Z",
+      "body": "@urgau Reviewing the screenshots, the current version looks good to me.\n\nI think https://doc.rust-lang.org/nightly/rustdoc/how-to-read-rustdoc.html is the right page to describe the \"Aliased Type\" section heading on. I propose that we add a new section of that page (or perhaps a new page nested under it), called \"Sections\", which can document information about various sections that show up in rustdoc output (e.g. \"Implementations\", \"Trait Implementations\", \"Implementors\", \"Auto Trait Implementations\", etc). We don't need to fill it with all possible sections to start - describing just the new \"Aliased Type\" section is fine.\n\nI'll take a stab at writing what I think should go in the rustdoc book documentation:\n\n\"A type alias is expanded at compile time to its [aliased type](https://doc.rust-lang.org/reference/items/type-aliases.html). That may involve substituting some or all of the type parameters in the target type with types provided by the type alias definition. The Aliased Type section shows the result of this expansion, including the types of public fields or variants, which may depend on those substitutions.\"\n\nWe should also update https://doc.rust-lang.org/reference/items/type-aliases.html so that it mentions (and preferably defines) the term \"aliased type.\"\n\n@rfcbot resolve section-heading\n@rfcbot resolve consistency\n\nIt's possible to define a public type alias to a private target type. Currently, the target type isn't rendered in rustdoc at all. With this change, I think we would be rendering some information about that private target type. However, \"[private type in public interface](https://github.com/rust-lang/rust/issues/34537)\" is a warning and eventually to be an error, so I'm okay with this.\n\nAlso, in reading https://doc.rust-lang.org/reference/items/type-aliases.html I learned something - in addition to substituting types, a type alias can impose new trait bounds. Below is some sample code including trait bounds and a couple of other cases that I think would be useful in unittests.\n\n```rust\n#![feature(lazy_type_alias)]\n#![allow(incomplete_features)]\n#![allow(dead_code)]\n\npub struct Pair<A, B> {\n  first: A,\n  second: B,\n}\n\npub type ReversedTypesPair<Q, R> = Pair<R, Q>;\n\npub type ReadWrite<R, W> = Pair<R, W> where R: std::io::Read, W: std::io::Write;\n\npub type VecPair<U, V> = Pair<Vec<U>, Vec<V>>;\n\nfn main() {}\n```"
+    },
+    {
+      "id": 1695941002,
+      "author": "jsha",
+      "created_at": "2023-08-28T15:55:22Z",
+      "updated_at": "2023-08-28T15:55:22Z",
+      "body": "Excellent, thanks.\n\n@rfcbot resolve documentation\n\nI'm approving for the UX aspects; I haven't reviewed the implementation."
+    },
+    {
+      "id": 1695941183,
+      "author": "rfcbot",
+      "created_at": "2023-08-28T15:55:29Z",
+      "updated_at": "2023-08-28T15:55:29Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/114855#issuecomment-1685296962). :bell:"
+    },
+    {
+      "id": 1710405241,
+      "author": "rfcbot",
+      "created_at": "2023-09-07T15:55:51Z",
+      "updated_at": "2023-09-07T15:55:51Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/114855#issuecomment-1685296962), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

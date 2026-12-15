@@ -1,0 +1,59 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 153692,
+  "title": "fix(resolve): Warn on Self-Type Lifetime Elision for Non-`Self` Types",
+  "kind": "pull_request",
+  "state": "open",
+  "author": "TKanX",
+  "created_at": "2026-03-11T05:27:05Z",
+  "closed_at": null,
+  "labels": [
+    "A-attributes",
+    "I-lang-radar",
+    "P-lang-drag-1",
+    "S-waiting-on-author",
+    "T-compiler",
+    "T-lang",
+    "T-types",
+    "disposition-merge",
+    "needs-fcp",
+    "proposed-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 4207516924,
+      "author": "traviscross",
+      "created_at": "2026-04-08T15:41:21Z",
+      "updated_at": "2026-04-08T15:43:54Z",
+      "body": "This makes sense to me.  Thanks @TKanX for putting this forward.  I'll file a concern for what @scottmcm mentioned:\n\n> This should exempt those cases without lifetimes in the return type.\n\nAs a clarification that we discussed in the meeting, our intended direction here is not to remove these cases from the language, but simply to move people off of them so that we can later change the behavior to be the one we believe to be correct (of course, we may first bump this lint to `deny-by-default` in order to get there).\n\n@rfcbot fcp merge lang\n"
+    },
+    {
+      "id": 4207518206,
+      "author": "rust-rfcbot",
+      "created_at": "2026-04-08T15:41:30Z",
+      "updated_at": "2026-06-07T15:06:15Z",
+      "body": "@traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @scottmcm\n* [ ] @tmandry\n* [x] @traviscross\n\nConcerns:\n\n* should-example-cases-without-lifetimes (https://github.com/rust-lang/rust/pull/153692#issuecomment-4207522428)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 4207522428,
+      "author": "traviscross",
+      "created_at": "2026-04-08T15:42:04Z",
+      "updated_at": "2026-04-08T15:42:04Z",
+      "body": "@rfcbot fcp concern should-example-cases-without-lifetimes"
+    },
+    {
+      "id": 4207549389,
+      "author": "nikomatsakis",
+      "created_at": "2026-04-08T15:46:01Z",
+      "updated_at": "2026-04-08T15:46:01Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 4488974984,
+      "author": "TKanX",
+      "created_at": "2026-05-19T14:50:15Z",
+      "updated_at": "2026-05-19T14:51:00Z",
+      "body": "> @rfcbot fcp concern should-example-cases-without-lifetimes\n\nhttps://github.com/rust-lang/rust/pull/153692/changes/d1ab06e223a55b96a85657cf637467177b00d877\n\n@traviscross @scottmcm"
+    }
+  ]
+}

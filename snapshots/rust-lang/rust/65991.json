@@ -1,0 +1,108 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 65991,
+  "title": "Tracking issue for dyn upcasting coercion",
+  "kind": "issue",
+  "state": "closed",
+  "author": "alexreg",
+  "created_at": "2019-10-31T02:41:44Z",
+  "closed_at": "2025-02-07T20:42:26Z",
+  "labels": [
+    "A-trait-system",
+    "C-tracking-issue",
+    "F-trait_upcasting",
+    "S-tracking-ready-to-stabilize",
+    "T-compiler",
+    "T-lang",
+    "T-types",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 1579247890,
+      "author": "nikomatsakis",
+      "created_at": "2023-06-06T18:20:11Z",
+      "updated_at": "2023-06-06T18:20:11Z",
+      "body": "@rfcbot concern gathering data \n\nI opened this issue https://github.com/rust-lang/rust/issues/112355 to track @WaffleLapkin's work on gathering data."
+    },
+    {
+      "id": 1665430192,
+      "author": "nikomatsakis",
+      "created_at": "2023-08-04T11:02:43Z",
+      "updated_at": "2023-08-04T11:02:43Z",
+      "body": "@rfcbot resolve gathering data\n\nBased on what we see in #112355,  I feel comfortable moving forward now (and potentially doing follow up work later)."
+    },
+    {
+      "id": 1670127881,
+      "author": "pnkfelix",
+      "created_at": "2023-08-08T18:51:33Z",
+      "updated_at": "2023-08-08T18:53:25Z",
+      "body": "Following up on: https://github.com/rust-lang/rust/issues/65991#issuecomment-1640732308\n\nAfter a few consecutive weeks discussing of the data presented in https://github.com/rust-lang/rust/issues/112355, T-lang believes this is ready to stabilize.\n\n[2023-08-01 hackmd](https://hackmd.io/eEpxNWhQTauw9LzsrZqBkQ#%E2%80%9CTracking-issue-for-dyn-upcasting-coercion%E2%80%9D-rust65991)\n\n[2023-08-08 hackmd](https://hackmd.io/VY0E31zbTMCRXx-BZRluxA#%E2%80%9CTracking-issue-for-dyn-upcasting-coercion%E2%80%9D-rust65991)\n\nThe basic conclusion is that we think the cost of this will be limited. Namely, sufficiently limited that we can, if necessary, invest in an opt-out mechanism *at some future date*; we do not need to block stabilization today on the addition of a hypothetical opt-in mechanism, because we think migrating to an opt-in mechanism will be overly disruptive to Rust developers.\n\n@rfcbot fcp merge\n"
+    },
+    {
+      "id": 1670127912,
+      "author": "rfcbot",
+      "created_at": "2023-08-08T18:51:34Z",
+      "updated_at": "2023-11-08T16:29:34Z",
+      "body": "Team member @pnkfelix has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @joshtriplett\n* [x] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n* [x] @tmandry\n\nConcerns:\n\n* ~~ensure-we-discuss-lcnr's-thoughts-in-triage~~ resolved by https://github.com/rust-lang/rust/issues/65991#issuecomment-1688682808\n* ~~types-team-sign-off~~ resolved by https://github.com/rust-lang/rust/issues/65991#issuecomment-1795277678\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1678581352,
+      "author": "scottmcm",
+      "created_at": "2023-08-15T08:23:10Z",
+      "updated_at": "2023-08-15T08:23:10Z",
+      "body": "@rfcbot concern ensure-we-discuss-lcnr's-thoughts-in-triage"
+    },
+    {
+      "id": 1688682808,
+      "author": "scottmcm",
+      "created_at": "2023-08-22T18:10:27Z",
+      "updated_at": "2023-08-22T18:10:27Z",
+      "body": "This was discussed in triage, so I'll remove the concern\n@rfcbot resolve ensure-we-discuss-lcnr's-thoughts-in-triage"
+    },
+    {
+      "id": 1795168945,
+      "author": "nikomatsakis",
+      "created_at": "2023-11-06T15:42:46Z",
+      "updated_at": "2023-11-06T15:42:46Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 1795188361,
+      "author": "nikomatsakis",
+      "created_at": "2023-11-06T15:48:25Z",
+      "updated_at": "2023-11-06T15:48:25Z",
+      "body": "@rfcbot concern types-team-sign-off\n\nI am adding a concern that @rust-lang/types wants to be happy with the impl details (and especially @lcnr) -- @compiler-errors covered the details of type system interactions in rust-lang/rustc-dev-guide#1817 though."
+    },
+    {
+      "id": 1795277678,
+      "author": "nikomatsakis",
+      "created_at": "2023-11-06T16:06:06Z",
+      "updated_at": "2023-11-06T16:06:06Z",
+      "body": "@rfcbot resolve  types-team-sign-off\n\n[see add'l discussion here](https://rust-lang.zulipchat.com/#narrow/stream/326132-t-types.2Fmeetings/topic/2023-11-06.20planning.20meeting/near/400563434)"
+    },
+    {
+      "id": 1802244342,
+      "author": "tmandry",
+      "created_at": "2023-11-08T16:29:30Z",
+      "updated_at": "2023-11-08T16:29:30Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 1802244563,
+      "author": "rfcbot",
+      "created_at": "2023-11-08T16:29:37Z",
+      "updated_at": "2023-11-08T16:29:37Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/65991#issuecomment-1670127912). :bell:"
+    },
+    {
+      "id": 1817552398,
+      "author": "rfcbot",
+      "created_at": "2023-11-18T16:29:40Z",
+      "updated_at": "2023-11-18T16:29:40Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/65991#issuecomment-1670127912), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

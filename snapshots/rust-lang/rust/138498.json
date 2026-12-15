@@ -1,0 +1,37 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 138498,
+  "title": "Implement Deref<Target=ByteStr> for CStr",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "tamird",
+  "created_at": "2025-03-14T14:12:25Z",
+  "closed_at": "2025-05-24T12:04:48Z",
+  "labels": [
+    "S-waiting-on-review",
+    "T-libs-api"
+  ],
+  "comments": [
+    {
+      "id": 2740909057,
+      "author": "joshtriplett",
+      "created_at": "2025-03-20T15:46:05Z",
+      "updated_at": "2025-03-20T15:46:05Z",
+      "body": "Looks reasonable. Since trait impls are insta-stable, starting an FCP on this:\n\n@rfcbot merge"
+    },
+    {
+      "id": 2740909162,
+      "author": "rfcbot",
+      "created_at": "2025-03-20T15:46:08Z",
+      "updated_at": "2025-03-20T18:54:40Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Amanieu\n* [ ] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [ ] @m-ou-se\n\nConcerns:\n\n* &cstr as thin ptr (https://github.com/rust-lang/rust/pull/138498#issuecomment-2740951115)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2740951115,
+      "author": "m-ou-se",
+      "created_at": "2025-03-20T15:58:47Z",
+      "updated_at": "2025-03-20T15:58:47Z",
+      "body": "@rfcbot concern &cstr as thin ptr\n\nAfaik, there is still a plan to make &CStr a thin pointer in the future. If we do that, then a deref to [u8] would mean counting the length (strlen) every time."
+    }
+  ]
+}

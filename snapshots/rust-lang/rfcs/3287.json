@@ -1,0 +1,46 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 3287,
+  "title": "RFC: Add native code coverage support in Cargo",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "ridwanabdillahi",
+  "created_at": "2022-07-01T20:03:29Z",
+  "closed_at": "2024-03-09T22:07:31Z",
+  "labels": [
+    "T-cargo",
+    "finished-final-comment-period",
+    "postponed",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 1850479603,
+      "author": "ehuss",
+      "created_at": "2023-12-11T16:55:32Z",
+      "updated_at": "2023-12-11T16:55:32Z",
+      "body": "I'm going to propose to postpone this RFC. The Cargo team agrees that we would like to see first-party support for coverage support and recognizes that the current options are not great. However, we have concerns about how this ties directly into the llvm tools, and the uncertainty on how that works with various scenarios (different LLVM versions, different codegen backends, different approaches of coverage instrumentation, etc.). Primarily, there isn't anyone on the team who has the capacity at this time to champion this feature.\n\nAs a compromise, we may be interested in possibly seeing some unstable experimentation done in Cargo, where we can explore options for the solution. This would be with the intent that an RFC would follow up before stabilization. If anyone is interested in working on that, feel free to reach out to the Cargo team on [#t-cargo](https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo) on Zulip, or on the issue https://github.com/rust-lang/cargo/issues/13040, or come to [Office hours](https://github.com/rust-lang/cargo/wiki/Office-Hours). We would probably like to see it broken into smaller pieces, such as adding an option to have Cargo pass the `-Cinstrument-coverage` flag, but not do anything else. Or maybe more investigation into better RUSTFLAGS support (like https://github.com/rust-lang/rfcs/pull/3310). \n\n@rfcbot fcp postpone\n"
+    },
+    {
+      "id": 1850479653,
+      "author": "rfcbot",
+      "created_at": "2023-12-11T16:55:34Z",
+      "updated_at": "2024-02-28T21:54:44Z",
+      "body": "Team member @ehuss has proposed to postpone this. The next step is review by the rest of the tagged team members:\n\n* [x] @Eh2406\n* [ ] @Muscraft\n* [x] @arlosi\n* [x] @ehuss\n* [x] @epage\n* [ ] @joshtriplett\n* [x] @weihanglo\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1969985523,
+      "author": "rfcbot",
+      "created_at": "2024-02-28T21:55:11Z",
+      "updated_at": "2024-02-28T21:55:11Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3287#issuecomment-1850479653). :bell:"
+    },
+    {
+      "id": 1986993178,
+      "author": "rfcbot",
+      "created_at": "2024-03-09T22:07:30Z",
+      "updated_at": "2024-03-09T22:07:30Z",
+      "body": "The final comment period, with a disposition to **postpone**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3287#issuecomment-1850479653), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis is now postponed."
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 96455,
+  "title": "Make write/print macros eagerly drop temporaries",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "dtolnay",
+  "created_at": "2022-04-26T22:55:40Z",
+  "closed_at": "2022-05-23T05:31:41Z",
+  "labels": [
+    "A-fmt",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "perf-regression",
+    "perf-regression-triaged",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 1110522350,
+      "author": "dtolnay",
+      "created_at": "2022-04-27T04:20:54Z",
+      "updated_at": "2022-04-27T04:20:54Z",
+      "body": "@rust-lang/libs-api:\n@rfcbot fcp merge\n\nIn the table above, I think everything other than the 1st and 3rd rows are an obvious improvement. These are all equivalent to #64856.\n\nThe 1st and 3rd row (how to treat the \"writer\" argument of `write!` and `writeln!`) are not as obvious. In particular I don't see a way to simultaneously support both of the following situations:\n\n```rust\nuse std::fmt;\n\nfn needs_late_drop() {\n    struct Mutex;\n    struct MutexGuard<'a>(&'a Mutex);\n\n    impl<'a> MutexGuard<'a> {\n        fn write_fmt(&self, _args: fmt::Arguments) -> &Self {\n            self\n        }\n\n        fn lol(&self) {}\n    }\n\n    // NEEDS LATE DROP. Needs the MutexGuard temporary to drop at the nearest\n    // semicolon _outside_ the write macro.\n    let mutex = Mutex;\n    write!(MutexGuard(&mutex), \"\").lol();\n}\n\nfn needs_early_drop() -> fmt::Result {\n    struct Mutex;\n    struct MutexGuard<'a>(&'a Mutex);\n\n    impl<'a> Drop for MutexGuard<'a> {\n        fn drop(&mut self) {}\n    }\n\n    impl<'a> MutexGuard<'a> {\n        fn write_fmt(&self, _args: fmt::Arguments) -> fmt::Result {\n            Ok(())\n        }\n    }\n\n    // NEEDS EARLY DROP. Needs the MutexGuard temporary to drop at a semicolon\n    // _inside_ of the write macro.\n    let mutex = Mutex;\n    write!(MutexGuard(&mutex), \"\") /* no semicolon */\n}\n```\n\nIf `write!` drops the writer inside of the macro, then `needs_late_drop` fails with:\n\n```console\nerror[E0716]: temporary value dropped while borrowed\n  --> src/main.rs:18:12\n   |\n18 |     write!(MutexGuard(&mutex), \"\").lol();\n   |     -------^^^^^^^^^^^^^^^^^^-----\n   |     |      |\n   |     |      creates a temporary which is freed while still in use\n   |     temporary value is freed at the end of this statement\n   |     borrow later used here\n   |\n   = note: consider using a `let` binding to create a longer lived value\n```\n\nIf `write!` does not drop the writer inside of the macro, then `needs_early_drop` fails with:\n\n```console\nerror[E0597]: `mutex` does not live long enough\n  --> src/main.rs:38:23\n   |\n38 |     write!(MutexGuard(&mutex), \"\") /* no semicolon */\n   |            -----------^^^^^^-\n   |            |          |\n   |            |          borrowed value does not live long enough\n   |            a temporary with access to the borrow is created here ...\n39 | }\n   | -\n   | |\n   | `mutex` dropped here while still borrowed\n   | ... and the borrow might be used here, when that temporary is dropped and runs the `Drop` code for type `needs_early_drop::MutexGuard`\n```\n\nIn either case the fix required by the programmer is the same: just make a `let` for the writer.\n\n```diff\n-    write!(MutexGuard(&mutex), \"\").lol();\n+    let writer = MutexGuard(&mutex);\n+    write!(writer, \"\").lol();\n```\n\n```diff\n-    write!(MutexGuard(&mutex), \"\") /* no semicolon */\n+    let writer = MutexGuard(&mutex);\n+    write!(writer, \"\") /* no semicolon */\n```\n\nMy opinion is that in the two functions above, `needs_early_drop` is the one that should compile successfully and `needs_late_drop` is the one that should not. My rationale is that `needs_early_drop` is a situation that can happen with the ordinary io::Write and fmt::Write signatures (`fn write_fmt(&mut self, Arguments) -> io::Result<()>` and `fn write_fmt(&mut self, Arguments) -> fmt::Result`) while `needs_late_drop` is a situation that occurs only in contrived code with a highly unusual custom signature for `write_fmt`."
+    },
+    {
+      "id": 1110522365,
+      "author": "rfcbot",
+      "created_at": "2022-04-27T04:20:55Z",
+      "updated_at": "2022-04-27T19:24:23Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [x] @m-ou-se\n* [x] @yaahc\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1111398621,
+      "author": "rfcbot",
+      "created_at": "2022-04-27T19:29:35Z",
+      "updated_at": "2022-04-27T19:29:35Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/96455#issuecomment-1110522365). :bell:"
+    },
+    {
+      "id": 1120272568,
+      "author": "rfcbot",
+      "created_at": "2022-05-07T19:32:50Z",
+      "updated_at": "2022-05-07T19:32:50Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/96455#issuecomment-1110522365), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

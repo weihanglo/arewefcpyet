@@ -1,0 +1,145 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 2457,
+  "title": "Allow non-ASCII identifiers",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "pyfisch",
+  "created_at": "2018-06-03T17:25:38Z",
+  "closed_at": "2018-10-29T10:29:56Z",
+  "labels": [
+    "A-non-ascii-idents",
+    "A-syntax",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 408110469,
+      "author": "withoutboats",
+      "created_at": "2018-07-26T14:09:59Z",
+      "updated_at": "2018-07-26T14:09:59Z",
+      "body": "@rfcbot fcp merge\n\nIn my read of the thread, I don't see any unresolved questions which are not documented in the RFC. All of the unresolved questions are of the highly technical nature we very normally leave to implementation to resolve. Discussion has been silent for several weeks. In my opinion, the RFC has reached the phase at which FCP is appropriate.\n\nSince 1.0, Rust has had an unstable `non_ascii_idents` feature, which has been left in limbo. This RFC proposes to specify the behavior of that feature. It defines the character set allowed in idents in accordance with Unicode, defines how normalization on Rust source code should work, and proposes two additional lints: an allow-by-default lint against non-ASCII characters in idents, and a deny-by-default lint against confusable identifiers (as defined by Unicode's confusables spec). In my view, this is a very responsible and well-thought-out solution to the problem of supporting non-ASCII identifiers, building on the hard work and experience of the Unicode Consortium.\n\nI also want to emphasize in this comment that Rust nightly *already implements* the `non_ascii_idents` feature, but in a manner which is underspecified and clearly unready to stabilize. This RFC makes progress toward stabilization by specifying the behavior of that feature, but the feature itself has long existed and a separate RFC would be necessary for us to remove it.\n\nOne thing that has become clear on this thread is that there are many users who would prefer that Rust *never* stabilize the `non_ascii_idents` feature. Their objections are, in my opinion, well enumerated in the Drawbacks section of the RFC. However, I have personally found these arguments uncompelling in the face of the fundamental motivation of this feature: supporting users who prefer to communicate in languages with non-ASCII characters.\n\nSo in that light, I am inclined to merge the RFC, so I've proposed we enter FCP with a disposition to merge."
+    },
+    {
+      "id": 408110475,
+      "author": "rfcbot",
+      "created_at": "2018-07-26T14:10:00Z",
+      "updated_at": "2018-10-19T09:40:05Z",
+      "body": "Team member @withoutboats has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [ ] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [x] @nrc\n* [x] @pnkfelix\n* [x] @scottmcm\n* [x] @withoutboats\n\nConcerns:\n\n* ~~how-badly-does-this-exacerbate-const-pattern-brokenness~~ resolved by https://github.com/rust-lang/rfcs/issues/2457#issuecomment-431306404\n* ~~lints~~ resolved by https://github.com/rust-lang/rfcs/issues/2457#issuecomment-431172675\n* ~~tooling~~ resolved by https://github.com/rust-lang/rfcs/issues/2457#issuecomment-430314148\n* ~~warn-by-default~~ resolved by https://github.com/rust-lang/rfcs/issues/2457#issuecomment-408166345\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 408154500,
+      "author": "cramertj",
+      "created_at": "2018-07-26T16:23:32Z",
+      "updated_at": "2018-07-26T16:23:32Z",
+      "body": "@red75prime \n> This RFC requires you to learn thousands characters to be able to read any code easily.\n\nThis RFC doesn't specify that *any* code should use these characters-- only that they are allowed. I think it unlikely that all, or even a majority of codebases, would choose to use non-ASCII identifiers, so most developers could continue on as if nothing changed. I do agree, however, that there is a possibility to introduce confusion and fragmentation in particular pieces of code, especially through pull requests to existing libraries that may or may not want to support non-ASCII identifiers. Would making the lint against non-ASCII characters in idents warn-by-default rather than allow-by-default help resolve this concern? That would allow projects which deny warnings in their CI to prevent non-ASCII characters by default, with the option to opt-in.\n\n@rfcbot concern warn-by-default"
+    },
+    {
+      "id": 408166345,
+      "author": "cramertj",
+      "created_at": "2018-07-26T17:04:39Z",
+      "updated_at": "2018-07-26T17:04:39Z",
+      "body": "Thanks @Manishearth for the links! I appreciate you digging those up-- my CTRL-F for \"warn by default\" failed me due to the 347 hidden comments :smile: \n\n@rfcbot resolve warn-by-default\n\nI discussed this with @withoutboats for a while and ultimately I agree that allow-by-default is the right choice here. My primary concern with allow-by-default was that non-English characters could be introduced into a project by accident, potentially causing a minor annoyance for the maintainers. However, I think the annoyance of such a maintainer would be easily eclipsed by the frustration of non-English speaking users of having to #![allow] their native language in every project. Not only would non-English speakers saying \"allow my language\" in every project have to expend a lot more effort, but their task would be more politically/emotionally taxing than that of the English-speaking maintainer who just needs to replace (at most) one or two unfamiliar identifiers. Warn-by-default would add frustration to the lives of the whole non-English-speaking Rust community and seems like clearly the wrong choice to me."
+    },
+    {
+      "id": 408188576,
+      "author": "joshtriplett",
+      "created_at": "2018-07-26T18:18:40Z",
+      "updated_at": "2018-07-26T18:34:05Z",
+      "body": "@rfcbot concern warn-by-default\n\nI have the same concern, and since @cramertj no longer holds that position then I'll take responsibility for it.\n\nI do not believe that allow-by-default is reasonable, for the same reasons documented in https://github.com/rust-lang/rfcs/pull/2457#issuecomment-396730410 (minus the item about stylistic conventions which has been addressed). Having to add an `#[allow(...)]` at the top of a file, or ideally a crate-wide allow in `Cargo.toml`, does *not* seem like an unreasonable imposition, compared to the pain of having unexpected non-ASCII characters slip into an existing codebase. (This is not a theoretical concern; I have personally had extensive direct and indirect experience with issues of this variety, and such issues tend to be the kind that lead to multi-hour frustrating debugging adventures.)\n\nIf the ecosystem evolves to the point that support and tooling for this becomes much more widely available and usable, we could always change this default. But we can't easily change it in the *other* direction once allowed by default.\n\nI want to state, for the record, that I *do* understand how this feature relates to making Rust more welcoming, inclusive, and accessible. And I *do* think it's worth some amount of effort and pain by English-speaking users/developers in order to bring Rust to a broader audience. I'm not trying to argue that we should never under any circumstances do this. I *am* suggesting that we shouldn't choose to stabilize *first* and work out these issues *later*. That's a reasonable approach for nightly features (let's experiment and see what we come up with), but not for bringing features from nightly to stable."
+    },
+    {
+      "id": 408189711,
+      "author": "joshtriplett",
+      "created_at": "2018-07-26T18:22:16Z",
+      "updated_at": "2018-07-26T18:29:41Z",
+      "body": "@rfcbot concern tooling\n\nAs mentioned in this thread, this feature is already implemented in nightly as an unstable feature. We've discussed extensive tooling that *could* be implemented to make this feature safer and less likely to lead to issues. However, that tooling has not been implemented.\n\nIf we were discussing whether to have this feature at all, it'd be reasonable to say \"let's start with the feature, and the tooling can come later before we stabilize\"; I wouldn't suggest blocking *implementation* of the feature on the availability of tooling, or even on knowing exactly what tooling we *should* have. But it's \"later\" now, and that tooling isn't there yet.\n\nWe need to have that tooling implemented in nightly, tested and well-explored, before we consider stabilizing this. We shouldn't vote to stabilize this conditional on additions that aren't implemented yet; we should wait for those additions and then evaluate at that time.\n\n(Note that I'm not just talking about the confusable identifier detection here. I'm also talking about ways to catch copy/paste issues, for instance. Consider the common problem where people copy/paste code from some location that substitutes Unicode symbols for some characters, or puts in non-breaking characters for formatting reasons, or similar. For that matter, there are keyboard layouts where accidentally holding a modifier key while hitting a character or space could result in inserting an unexpected Unicode character.)"
+    },
+    {
+      "id": 430313029,
+      "author": "joshtriplett",
+      "created_at": "2018-10-16T16:52:24Z",
+      "updated_at": "2018-10-16T16:53:28Z",
+      "body": "Based on the changes @Manishearth made to the RFC, as well as his review on Unicode characters in XID_Start and XID_Continue, I feel that the proposed set of lints fully address all of my concerns around potential issues. I greatly appreciate the time and care taken in this RFC to build the right solution, and I feel like through this we've shown that we *can* find the right balance. I feel that Rust can serve as a flagship example of how best to support Unicode in code.\n\n@rfcbot resolved warn-by-default\n@rfcbot resolved tooling\n\nWhen we go to create the tracking issue, please track the implementation of the various lints as checkboxes in the top summary."
+    },
+    {
+      "id": 430314148,
+      "author": "joshtriplett",
+      "created_at": "2018-10-16T16:55:41Z",
+      "updated_at": "2018-10-16T16:55:58Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 430314165,
+      "author": "rfcbot",
+      "created_at": "2018-10-16T16:55:43Z",
+      "updated_at": "2018-10-16T16:55:43Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2457#issuecomment-408110475). :bell:"
+    },
+    {
+      "id": 430726871,
+      "author": "Manishearth",
+      "created_at": "2018-10-17T17:56:36Z",
+      "updated_at": "2018-10-17T18:18:32Z",
+      "body": "Well, the discussion to deal with those concerns was between you and me. I didn't speak for @withoutboats or @Centril then, and one of the reasons I agreed with that lint in the first place was that I had made incorrect assumptions about the threat models Rust considers important, which I later brought up in Discord. That was my mistake, my bad.\n\nHowever, there never was a chance for the larger community and lang team to discuss the new global lint or bring up concerns about it. (There was a chance for them to bring up concerns about the local mixed_script lint, but the RFC had kind of stalled for months there so I presume they never took a close look at it).\n\nProcedurally, this does mean that @withoutboats should probably `@rfcbot concern foobar` this RFC and somehow bring it back to the checkboxes phase (idk how this works).\n\nThe process problem had already occurred -- the checkboxes phase allows for edits to the RFC, but does not give lang team members a chance to bring up concerns about edits to the RFC. This current situation is a symptom of that.\n\n\nIn other words: It is also not okay if two community members can have effectively a closed-room discussion about an RFC, come up with a conclusion, and last-minute add that to the RFC, resolving concerns and triggering FCP. I don't say this in an accusing sense -- if anything it's my mistake I pushed the changes without giving lang team members to have a closer look at your comment that summed up our discussion. But that's the core problem here."
+    },
+    {
+      "id": 430728796,
+      "author": "Centril",
+      "created_at": "2018-10-17T18:01:51Z",
+      "updated_at": "2018-10-17T18:01:51Z",
+      "body": "So to clarify; if having the lints is the way we reach consensus here, then lets have the lints even tho I personally think it is not particularly warranted. I'd much rather have the lints than to block this RFC pending consensus (because it has waited enough per @graydon's notes...).\n\n@Manishearth \n\n> Procedurally, this does mean that @withoutboats should probably @rfcbot concern foobar this RFC and somehow bring it back to the checkboxes phase (idk how this works).\n\nIt just works ;) Doing `@rfcbot concern foobar` takes an RFC immediately back to P-FCP."
+    },
+    {
+      "id": 430972948,
+      "author": "withoutboats",
+      "created_at": "2018-10-18T11:26:57Z",
+      "updated_at": "2018-10-18T11:26:57Z",
+      "body": "@rfcbot fcp concern lints\n\nBringing this out of FCP to reflect the current dissensus. My current preference would be for both the `mixed_script_idents` and \"global\" lint (this one doesnt seem to have its own name in the RFC) to be removed from the main RFC and listed as alternatives. I've outlined my reasons above, but to reiterate, the main points:\n\n* I think they would be likely result in many false positives for people using certain non-Latin character sets that have confusables with Latin, because those people have to integrate with Latin codebases (given the Latin character set's existing hegemony). I think these excessive false positives would result in a second class experience for these users.\n* I think we as a community do not have a sufficiently global perspective to understand how anyone might want to use non-ASCII identifiers and are overpivoting on our own experience as Latin character set users.\n* I think the cases these are trying to catch are exceedingly rare to the point of being unrealistic, and even if it weren't for the negative consequences for other users, they would not be worth the implementation burden *or* the compiler performance cost."
+    },
+    {
+      "id": 431156361,
+      "author": "pnkfelix",
+      "created_at": "2018-10-18T20:45:31Z",
+      "updated_at": "2018-10-18T20:45:31Z",
+      "body": "@rfcbot concern how-badly-does-this-exacerbate-const-pattern-brokenness\n\nSee https://github.com/rust-lang/rfcs/pull/2457#issuecomment-431149206 and https://github.com/rust-lang/rfcs/pull/2457#issuecomment-431152439 ; basically, do we need to figure out a new solution to the (very old) problem of rust-lang/rust#7526"
+    },
+    {
+      "id": 431172675,
+      "author": "withoutboats",
+      "created_at": "2018-10-18T21:37:28Z",
+      "updated_at": "2018-10-18T21:37:28Z",
+      "body": "@rfcbot resolve lints"
+    },
+    {
+      "id": 431225537,
+      "author": "pnkfelix",
+      "created_at": "2018-10-19T02:32:11Z",
+      "updated_at": "2018-10-19T09:27:03Z",
+      "body": "@rfcbot fcp concern how-badly-does-this-exacerbate-const-pattern-brokenness\n\n\nSee https://github.com/rust-lang/rfcs/pull/2457#issuecomment-431149206 and https://github.com/rust-lang/rfcs/pull/2457#issuecomment-431152439 ; basically, do we need to figure out a new solution to the (very old) problem of rust-lang/rust#7526"
+    },
+    {
+      "id": 431306404,
+      "author": "pnkfelix",
+      "created_at": "2018-10-19T09:40:00Z",
+      "updated_at": "2018-10-19T09:40:00Z",
+      "body": "@rfcbot fcp resolve how-badly-does-this-exacerbate-const-pattern-brokenness\n\n(added the unresolved Q i had requested.)"
+    },
+    {
+      "id": 431306430,
+      "author": "rfcbot",
+      "created_at": "2018-10-19T09:40:06Z",
+      "updated_at": "2018-10-19T09:40:06Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2457#issuecomment-408110475). :bell:"
+    },
+    {
+      "id": 433846734,
+      "author": "rfcbot",
+      "created_at": "2018-10-29T09:44:11Z",
+      "updated_at": "2018-10-29T09:44:11Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2457#issuecomment-408110475), is now **complete**."
+    }
+  ]
+}

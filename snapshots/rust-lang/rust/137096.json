@@ -1,0 +1,63 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 137096,
+  "title": "Stabilize flags for doctest cross compilation",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "ehuss",
+  "created_at": "2025-02-15T19:58:09Z",
+  "closed_at": "2025-04-25T12:26:13Z",
+  "labels": [
+    "A-run-make",
+    "S-waiting-on-bors",
+    "T-rustdoc",
+    "T-rustdoc-frontend",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "needs-fcp"
+  ],
+  "comments": [
+    {
+      "id": 2746512365,
+      "author": "GuillaumeGomez",
+      "created_at": "2025-03-23T22:24:15Z",
+      "updated_at": "2025-03-23T22:24:15Z",
+      "body": "I think they've been around for enough time. Let's start an FCP then.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 2746512377,
+      "author": "rfcbot",
+      "created_at": "2025-03-23T22:24:17Z",
+      "updated_at": "2025-04-14T21:27:11Z",
+      "body": "Team member @GuillaumeGomez has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @GuillaumeGomez\n* [x] @Manishearth\n* [x] @Nemo157\n* [x] @aDotInTheVoid\n* [ ] @camelid\n* [x] @fmease\n* [ ] @jsha\n* [x] @notriddle\n\nConcerns:\n\n* ~~forwarding-multi-args-mechanism~~ resolved by https://github.com/rust-lang/rust/pull/137096#issuecomment-2803066131\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2772519362,
+      "author": "fmease",
+      "created_at": "2025-04-02T13:10:32Z",
+      "updated_at": "2025-04-02T13:12:41Z",
+      "body": "\n@rfcbot concern forwarding-multi-args-mechanism\n\nI'd like to block this FCP on a concern I have. Together with the unstable `--doctest-compilation-args` flag, rustdoc now has (at least) three flags used for forwarding program arguments each of which uses a different mechanism:\n\n1. `--test-args` (stable): Splits its argument by Unicode whitespace\n2. `--test-runtool-arg` (still unstable): Forwards its argument as is\n3. `--doctest-compilation-args` (unstable): Splits its argument \"shell-style\"\n\n(All of them can be passed multiple times)\n\n---\n\nI'd like to see this rectified."
+    },
+    {
+      "id": 2803066131,
+      "author": "fmease",
+      "created_at": "2025-04-14T21:27:07Z",
+      "updated_at": "2025-04-14T21:27:07Z",
+      "body": "@rfcbot resolve forwarding-multi-args-mechanism\n\nI'll be creating a separate PR for these flags."
+    },
+    {
+      "id": 2803066309,
+      "author": "rfcbot",
+      "created_at": "2025-04-14T21:27:14Z",
+      "updated_at": "2025-04-14T21:27:14Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/137096#issuecomment-2746512377). :bell:"
+    },
+    {
+      "id": 2828900367,
+      "author": "rfcbot",
+      "created_at": "2025-04-24T21:28:20Z",
+      "updated_at": "2025-04-24T21:28:20Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/137096#issuecomment-2746512377), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

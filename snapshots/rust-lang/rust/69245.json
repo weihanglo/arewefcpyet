@@ -1,0 +1,65 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 69245,
+  "title": "Remove \"unnecessary `unsafe` block in `unsafe` fn\" lint",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "LeSeulArtichaut",
+  "created_at": "2020-02-17T19:30:21Z",
+  "closed_at": "2020-03-26T22:41:04Z",
+  "labels": [
+    "S-waiting-on-review",
+    "T-lang"
+  ],
+  "comments": [
+    {
+      "id": 587838012,
+      "author": "Centril",
+      "created_at": "2020-02-18T20:58:58Z",
+      "updated_at": "2020-02-18T22:05:57Z",
+      "body": "Let's kick of FCP to land this lint and the rough plan discussed in the language team (which everyone attending in the meeting agreed with) as outlined in https://github.com/rust-lang/rfcs/pull/2585#issuecomment-586513265.\n\n(To clarify, what is proposed:\n\n- Accept this PR.\n- Add an allow-by-default lint in the style of https://github.com/rust-lang/rust/issues/69270.\n- Eventually transition the new lint in https://github.com/rust-lang/rust/issues/69270 to warn-by-default.\n\n)\n\n@rfcbot merge"
+    },
+    {
+      "id": 587838041,
+      "author": "rfcbot",
+      "created_at": "2020-02-18T20:58:59Z",
+      "updated_at": "2020-03-05T20:36:35Z",
+      "body": "Team member @Centril has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Centril\n* [x] @cramertj\n* [x] @eddyb\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @pnkfelix\n* [x] @scottmcm\n* [ ] @withoutboats\n\nConcerns:\n\n* should-warn-on-unsafe-code-outside-of-previously-flagged-unsafe-block (https://github.com/rust-lang/rust/pull/69245#issuecomment-592111529)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 590442994,
+      "author": "nikomatsakis",
+      "created_at": "2020-02-24T17:11:48Z",
+      "updated_at": "2020-02-24T17:11:48Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 592111529,
+      "author": "pnkfelix",
+      "created_at": "2020-02-27T18:36:21Z",
+      "updated_at": "2020-02-27T18:37:06Z",
+      "body": "@rfcbot concern should-warn-on-unsafe-code-outside-of-previously-flagged-unsafe-block\n\nI just want to formalize the concern, initially denoted  `bar2` in @ogoffart 's [comment](https://github.com/rust-lang/rust/pull/69245#issuecomment-587860503) above, and the proposed plan to address it as described in @cramertj 's [comment](https://github.com/rust-lang/rust/pull/69245#issuecomment-590473831)\n\n(At least, I think what is being discussed is blocking a merge of this PR until that step is taken. Which I approve of, which is why I'm willing to have my name on the formal concern.)"
+    },
+    {
+      "id": 592167793,
+      "author": "scottmcm",
+      "created_at": "2020-02-27T20:44:01Z",
+      "updated_at": "2020-02-27T20:46:31Z",
+      "body": "@rfcbot reviewed\n\nI'm not certain that it's always the best choice to _require_ an unsafe block to call unsafe functions from an unsafe function, but the plan is still linting, so I'm good with the proposed plan.\n\n(I do also think the swap-the-warnings plan sounds interesting, but felix's concern will drive that conversation so I'm not going to wait on my box for that to finish.)"
+    },
+    {
+      "id": 604652086,
+      "author": "Centril",
+      "created_at": "2020-03-26T19:56:09Z",
+      "updated_at": "2020-03-26T19:56:09Z",
+      "body": "@rfcbot cancel"
+    },
+    {
+      "id": 604652095,
+      "author": "rfcbot",
+      "created_at": "2020-03-26T19:56:10Z",
+      "updated_at": "2020-03-26T19:56:10Z",
+      "body": "@Centril proposal cancelled."
+    }
+  ]
+}

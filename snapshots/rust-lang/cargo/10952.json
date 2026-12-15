@@ -1,0 +1,63 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 10952,
+  "title": "Add '-C' flag for changing current dir before build",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "compenguy",
+  "created_at": "2022-08-08T22:23:59Z",
+  "closed_at": "2023-02-10T21:30:34Z",
+  "labels": [
+    "A-cli",
+    "A-cli-help",
+    "A-documenting-cargo-itself",
+    "S-waiting-on-bors",
+    "T-cargo",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1412635222,
+      "author": "epage",
+      "created_at": "2023-02-01T19:51:17Z",
+      "updated_at": "2023-02-01T19:51:17Z",
+      "body": "I remember us talking about this during a cargo team meeting but can't find a reference to it, so going ahead and doing a quick poll\n\n@rfcbot merge"
+    },
+    {
+      "id": 1412635257,
+      "author": "rfcbot",
+      "created_at": "2023-02-01T19:51:19Z",
+      "updated_at": "2023-02-10T15:55:19Z",
+      "body": "Team member @epage has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Eh2406\n* [x] @ehuss\n* [x] @epage\n* [ ] @joshtriplett\n* [x] @weihanglo\n\nConcerns:\n\n* ~~bikeshed-flag-name~~ resolved by https://github.com/rust-lang/cargo/pull/10952#issuecomment-1426009513\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1412814344,
+      "author": "weihanglo",
+      "created_at": "2023-02-01T22:16:57Z",
+      "updated_at": "2023-02-01T22:16:57Z",
+      "body": "@rfcbot concerns bikeshed-flag-name\n\n#10098 mentions other tools like `make` and `git` choosing `-C` as the short form of this flag. However, only `make` adopts the long form `--directory`. Randomly googling some other tools, `go` CLI only have the short `-C`, whereas `mecurial` uses `--cwd`. \n\nPersonally I am happy with `-C` but not sure about the usefulness of the long form `--directory`."
+    },
+    {
+      "id": 1416594557,
+      "author": "joshtriplett",
+      "created_at": "2023-02-04T01:37:21Z",
+      "updated_at": "2023-02-04T01:37:21Z",
+      "body": "> @rfcbot concerns bikeshed-flag-name\n> \n> #10098 mentions other tools like `make` and `git` choosing `-C` as the short form of this flag. However, only `make` adopts the long form `--directory`. Randomly googling some other tools, `go` CLI only have the short `-C`, whereas `mecurial` uses `--cwd`.\n> \n> Personally I am happy with `-C` but not sure about the usefulness of the long form `--directory`.\n\nI personally don't care too much what the long form is: `--directory` is fine, as is `--cd`. I'd also be fine with this being short-only."
+    },
+    {
+      "id": 1426009513,
+      "author": "weihanglo",
+      "created_at": "2023-02-10T15:55:15Z",
+      "updated_at": "2023-02-10T15:55:15Z",
+      "body": "Thank you!\n\n@rfcbot resolved bikeshed-flag-name\n\n"
+    },
+    {
+      "id": 1426009637,
+      "author": "rfcbot",
+      "created_at": "2023-02-10T15:55:22Z",
+      "updated_at": "2023-02-10T15:55:22Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/cargo/pull/10952#issuecomment-1412635257). :bell:"
+    }
+  ]
+}

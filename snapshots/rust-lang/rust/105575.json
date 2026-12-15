@@ -1,0 +1,72 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 105575,
+  "title": "Add `IMPLIED_BOUNDS_ENTAILMENT` lint",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "compiler-errors",
+  "created_at": "2022-12-11T21:20:07Z",
+  "closed_at": "2022-12-20T07:00:24Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-types",
+    "beta-accepted",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "perf-regression",
+    "perf-regression-triaged",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 1357201969,
+      "author": "lcnr",
+      "created_at": "2022-12-19T07:18:12Z",
+      "updated_at": "2022-12-19T07:18:12Z",
+      "body": "This PR implements the fix for #105295, a `P-critical` unsoundness, as a lint. The fix is described in https://github.com/rust-lang/rust/pull/105483#issuecomment-1345630251.\n\nI propose that we land this as `warn` and backport that to beta and then later in the same cycle increase the lint to `deny` and change it to `FutureCompatReportNow` in this nightly cycle.\n\nI also propose that we land that PR once we're in the 10 days of FCP to give more time to users.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 1357201987,
+      "author": "rfcbot",
+      "created_at": "2022-12-19T07:18:13Z",
+      "updated_at": "2022-12-19T07:19:44Z",
+      "body": "Team member @lcnr has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Aaron1011\n* [ ] @cjgillot\n* [ ] @davidtwco\n* [ ] @eddyb\n* [ ] @estebank\n* [x] @lcnr\n* [ ] @matthewjasper\n* [ ] @michaelwoerister\n* [ ] @nagisa\n* [ ] @nikomatsakis\n* [ ] @oli-obk\n* [ ] @petrochenkov\n* [ ] @pnkfelix\n* [ ] @wesleywiser\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1357202876,
+      "author": "lcnr",
+      "created_at": "2022-12-19T07:19:11Z",
+      "updated_at": "2022-12-19T07:19:11Z",
+      "body": "woops, sorry. Wrong team (still need t-compiler to sign off the beta-backport though)\n\n@rfcbot fcp cancel\n"
+    },
+    {
+      "id": 1357202903,
+      "author": "rfcbot",
+      "created_at": "2022-12-19T07:19:12Z",
+      "updated_at": "2022-12-19T07:19:12Z",
+      "body": "@lcnr proposal cancelled."
+    },
+    {
+      "id": 1357203218,
+      "author": "lcnr",
+      "created_at": "2022-12-19T07:19:32Z",
+      "updated_at": "2022-12-19T07:19:32Z",
+      "body": "@rfcbot fcp merge"
+    },
+    {
+      "id": 1357203233,
+      "author": "rfcbot",
+      "created_at": "2022-12-19T07:19:34Z",
+      "updated_at": "2022-12-19T13:02:25Z",
+      "body": "Team member @lcnr has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @compiler-errors\n* [x] @jackh726\n* [x] @lcnr\n* [ ] @nikomatsakis\n* [x] @oli-obk\n* [ ] @spastorino\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1357632159,
+      "author": "rfcbot",
+      "created_at": "2022-12-19T13:03:00Z",
+      "updated_at": "2022-12-19T13:03:00Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/105575#issuecomment-1357203233). :bell:"
+    }
+  ]
+}

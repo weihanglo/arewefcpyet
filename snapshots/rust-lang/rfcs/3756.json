@@ -1,0 +1,68 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 3756,
+  "title": "Closing issues relevant to T-lang on this repo",
+  "kind": "issue",
+  "state": "open",
+  "author": "workingjubilee",
+  "created_at": "2025-01-01T19:38:42Z",
+  "closed_at": null,
+  "labels": [
+    "I-lang-radar",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 2595491831,
+      "author": "joshtriplett",
+      "created_at": "2025-01-16T12:37:29Z",
+      "updated_at": "2025-01-16T12:37:29Z",
+      "body": "FCPing this.\n\nT-lang, do we have consensus that we don't want to have issues on the rfcs repo used to report feature requests? (There are enough other places for feature requests that we actually look at; this isn't one that gets any attention, so we shouldn't give people the impression that it will be effective.)\n\n@rfcbot merge"
+    },
+    {
+      "id": 2595492035,
+      "author": "rfcbot",
+      "created_at": "2025-01-16T12:37:31Z",
+      "updated_at": "2025-07-09T19:56:06Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @scottmcm\n* [ ] @tmandry\n* [x] @traviscross\n\nConcerns:\n\n* ~~want-to-discuss-nuance~~ resolved by https://github.com/rust-lang/rfcs/issues/3756#issuecomment-3053825480\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2595620796,
+      "author": "nikomatsakis",
+      "created_at": "2025-01-16T13:13:31Z",
+      "updated_at": "2025-01-16T13:13:31Z",
+      "body": "I agree with 1 and 2. I don't 3 follows just from those 2. I do however agree with it... specifically the current situation is misleading for people and can create a blessed forum for acrimonious debate, which I'm not a fan of. Put another way, we know github issue threads are not a great forum or technology for discussion, and yet that is the purpose of these issues \n\n@rfcbot resolved "
+    },
+    {
+      "id": 2596772469,
+      "author": "traviscross",
+      "created_at": "2025-01-16T19:53:09Z",
+      "updated_at": "2025-01-16T19:53:09Z",
+      "body": "@rfcbot concern want-to-discuss-nuance\n\nI'm going to file a concern as a reminder to discuss this and see if we can either state a consensus on this with a touch of added nuance or agree through discussion that a blanket auto-close policy is right even in light of seemingly-reasonable ones like #3582.\n"
+    },
+    {
+      "id": 3053825480,
+      "author": "traviscross",
+      "created_at": "2025-07-09T19:56:02Z",
+      "updated_at": "2025-07-09T19:56:02Z",
+      "body": "We discussed this in the lang call today.  I agree with @scottmcm that we don't want to be making value judgments on e.g. \"whether the feature request in this issue is good enough.\"\n\nMy concerns over this proposal fell into three categories:\n\n**One**, it seems there are reasonable ways that people could use (and have used) issues in this repository that don't require us to make such value judgments.  E.g., as earlier mentioned:\n\n>  If someone wanted to create an issue to describe the problem (not the solution) of the orphan rule preventing useful patterns, and use that issue as a place to summarize feedback in preparation for filing an RFC that would then fix that issue, that seems OK.\n\nOr, e.g., if someone wanted to file an issue to document a plan of action the person intends to follow through on in a series of RFCs, that sounds OK to me.\n\nBasically, I worry a bit about just seeming too heavy-handed here with closing issues where people might be trying to use them for valid process reasons.\n\n**Two**, while we take for granted being present on all our platforms -- because we ourselves are on all of them -- I recognize that not everyone in our community is, and that many many people are just on GH.  In the call today, a sentiment was expressed that amounted to saying that being on all our platforms is just the minimum bar for interacting usefully with us on these matters, and that consequently we're safe to ignore, for this purpose, those who aren't, but I worry that 1) while it might not seem like a big ask, to us, to require that people leave GH in order to say their piece, that may not be how others experience it, and 2) consequently, I worry that in taking away this relief valve that we might just be pushing the problem elsewhere on GH that we don't want it, e.g. to tracking issues, and that we'll end up needing to lock more of those which causes other problems for us (see e.g. https://github.com/rust-lang/rfcs/pull/3762#pullrequestreview-2999819662).\n\n**Three**, the goal here is not entirely clear to me.  Or, more to the point, it's not clear to me that the goal as I understand it requires this solution.  E.g., if we just want people to know that if they have a lang proposal, that it should go in a PR instead, we could solve that by having triagebot autoreply to newly opened issues, or by better crafting our issue templates, or by improving our README, etc.  In the meeting, people mentioned other goals, such as the idea that an ever-increasing number of issues represents a kind of tech debt.  Probably I just take for granted that all software projects of substance have an ever-increasing set of issues and that whatever underlying debt we have is invariant to this.  There's also the matter that we have too an ever-growing number of RFC PRs, and I don't really expect we'll be able to keep that bounded either.  There was the thing done, in 2018, of the team going through and summarily closing many things quickly (even where we did eventually maybe want to do those things), but I don't personally look back on that as a successful process to model.  It seems OK to me for a PR to remain open as long as it's something we might want to do, just like I think an issue for a bug report should stay open for as long as it's something the project might want to fix.\n\nBut, that said, I'm persuaded that others whom I trust aren't too concerned that these will be problems, and in the end, this is a two-way door -- we can always try new and different things -- so I'm happy enough to...\n\n@rfcbot resolve want-to-discuss-nuance\n@rfcbot reviewed\n"
+    },
+    {
+      "id": 3053825720,
+      "author": "rfcbot",
+      "created_at": "2025-07-09T19:56:08Z",
+      "updated_at": "2025-07-09T19:56:08Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/3756#issuecomment-2595492035). :bell:"
+    },
+    {
+      "id": 3092542610,
+      "author": "rfcbot",
+      "created_at": "2025-07-19T19:57:48Z",
+      "updated_at": "2025-07-19T19:57:48Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/issues/3756#issuecomment-2595492035), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

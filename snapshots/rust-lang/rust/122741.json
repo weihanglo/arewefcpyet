@@ -1,0 +1,53 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 122741,
+  "title": "Tracking Issue for `Vec::pop_if`",
+  "kind": "issue",
+  "state": "closed",
+  "author": "igneousflock",
+  "created_at": "2024-03-19T19:14:34Z",
+  "closed_at": "2025-02-10T04:28:20Z",
+  "labels": [
+    "C-tracking-issue",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 2605116254,
+      "author": "Amanieu",
+      "created_at": "2025-01-21T15:55:56Z",
+      "updated_at": "2025-01-21T15:55:56Z",
+      "body": "@rfcbot merge"
+    },
+    {
+      "id": 2605116387,
+      "author": "rfcbot",
+      "created_at": "2025-01-21T15:55:59Z",
+      "updated_at": "2025-01-29T15:42:26Z",
+      "body": "Team member @Amanieu has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [ ] @m-ou-se\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2607734786,
+      "author": "GrigorenkoPV",
+      "created_at": "2025-01-22T16:39:49Z",
+      "updated_at": "2025-01-22T16:40:33Z",
+      "body": "~@rfcbot concern impl-trait-syntax~ (well, I guess not enough rights)\n\nIs there a reason why we use `f: F ... where F: Fn...` syntax instead of just `f: impl Fn...`? I recall having (or reading) a discussion about this with a reviewer like a year ago, and IIRC, they said that `impl Fn` is generally preferred, but since this syntax wasn't there since Rust 1.0, some APIs got stuck with an explicit generic argument.\n\nShould I change this from\n\n```rust\nimpl<T> Vec<T> {\n    pub fn pop_if<F>(&mut self, f: F) -> Option<T>\n        where F: FnOnce(&mut T) -> bool;\n}\n```\nto\n```rust\nimpl<T> Vec<T> {\n    pub fn pop_if(&mut self, predicate: impl FnOnce(&mut T) -> bool) -> Option<T>;\n}\n```\nin stabilization PR (#135488)?"
+    },
+    {
+      "id": 2622012710,
+      "author": "rfcbot",
+      "created_at": "2025-01-29T15:45:23Z",
+      "updated_at": "2025-01-29T15:45:23Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/122741#issuecomment--1689850909). :bell:"
+    },
+    {
+      "id": 2645796014,
+      "author": "rfcbot",
+      "created_at": "2025-02-08T15:45:52Z",
+      "updated_at": "2025-02-08T15:45:52Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/122741#issuecomment--1689850909), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 2509,
+  "title": "RFC: Introduce `concat_bytes!()` to join `[u8]` and byte `str` analogous to `concat!` for `str`",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "estebank",
+  "created_at": "2018-08-01T03:31:56Z",
+  "closed_at": "2021-07-28T15:43:47Z",
+  "labels": [
+    "A-macros-libstd",
+    "Libs-Tracked",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 801294309,
+      "author": "joshtriplett",
+      "created_at": "2021-03-17T18:01:25Z",
+      "updated_at": "2021-03-17T18:01:25Z",
+      "body": "@rfcbot merge"
+    },
+    {
+      "id": 801294327,
+      "author": "rfcbot",
+      "created_at": "2021-03-17T18:01:27Z",
+      "updated_at": "2021-05-27T13:26:07Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @KodrAus\n* [x] @dtolnay\n* [x] @joshtriplett\n* [x] @m-ou-se\n* [ ] @sfackler\n\nConcerns:\n\n* ~~argument types~~ resolved by https://github.com/rust-lang/rfcs/pull/2509#issuecomment-849633268\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 801343562,
+      "author": "m-ou-se",
+      "created_at": "2021-03-17T19:15:30Z",
+      "updated_at": "2021-03-17T19:15:30Z",
+      "body": "@rfcbot concern argument types\n\nWith `concat!()` it turned out that it accepting numbers/bools wasn't a great idea: `println!(..)` expanded to something like `print!(concat!(.., \"\\n\"))`, which caused `println!(123)` to be accepted, since `concat!()` converts it silently to a string. This proposed `concat_bytes!()` macro doesn't do number formatting, but would still accept integers as arguments, which are used as single bytes.\n\nConsidering this, I have two small related concerns about the types of arguments to accept:\n\n1. Inconsistency with `concat!()`: `concat!(123, \"\\n\")` produces `\"123\\n\"`, but `concat_bytes!(123, b\"\\n\")` produces `b\"\\x7b\\n\"`.\n2. Making the same mistakes possible as with `concat!()`: a macro expanding to `concat_bytes!($arg, b\"\\0\")` such as [the `zstr!()` example above](https://github.com/rust-lang/rfcs/pull/2509#issuecomment-572783392) would also accept `zstr!(123)`, which was probably not intended."
+    },
+    {
+      "id": 849633268,
+      "author": "m-ou-se",
+      "created_at": "2021-05-27T13:25:59Z",
+      "updated_at": "2021-05-27T13:25:59Z",
+      "body": "> Is now a good time to also rename the file from `0000-byte-concat.md` to `2509-byte-concat.md` or is that automated and I don't need to do anything?\n\nUsually that's done by whoever merges the RFC after the FCP is finished. But feel free to rename it yourself, to save that person one step in the rfc-merging process. ^^\n\n>  Is your concern resolved with the latest revision?\n\nYes\n\n@rfcbot resolve argument types\n\n> UTF-8\n\nI'd personally prefer for this macro to accept regular string literals for UTF-8, but we can always add that later if that turns out to be useful, as it'd be backwards compatible."
+    },
+    {
+      "id": 849633308,
+      "author": "rfcbot",
+      "created_at": "2021-05-27T13:26:03Z",
+      "updated_at": "2021-05-27T13:26:03Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/2509#issuecomment-801294327). :bell:"
+    },
+    {
+      "id": 855401267,
+      "author": "rfcbot",
+      "created_at": "2021-06-06T13:38:57Z",
+      "updated_at": "2021-06-06T13:38:57Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/pull/2509#issuecomment-801294327), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

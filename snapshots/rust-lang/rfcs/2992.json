@@ -1,0 +1,62 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 2992,
+  "title": "RFC: Add `target_abi` configuration",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "nvzqz",
+  "created_at": "2020-09-27T19:13:09Z",
+  "closed_at": "2021-01-13T04:59:05Z",
+  "labels": [
+    "A-cfg",
+    "A-target",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 718088290,
+      "author": "joshtriplett",
+      "created_at": "2020-10-28T17:23:44Z",
+      "updated_at": "2020-10-28T17:23:44Z",
+      "body": "We discussed this in the @rust-lang/lang meeting today. We're entirely in favor of doing this, and we just had one question:\n\nDoes this propose to change the value of `target_env` on any platform? Are there any platforms where the `target_env` contains the environment and the ABI concatenated together? `target_env` would need to keep its current value on those platforms, for compatibility.\n\nIf there's no compatibility break here, then :+1: for this RFC.\n\n@rfcbot merge\n@rfcbot concern compatibility"
+    },
+    {
+      "id": 718088299,
+      "author": "rfcbot",
+      "created_at": "2020-10-28T17:23:46Z",
+      "updated_at": "2020-12-09T00:04:22Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @cramertj\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @pnkfelix\n* [x] @scottmcm\n* [ ] @withoutboats\n\nConcerns:\n\n* ~~compatibility~~ resolved by https://github.com/rust-lang/rfcs/pull/2992#issuecomment-722603135\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 720484293,
+      "author": "nikomatsakis",
+      "created_at": "2020-11-02T13:51:05Z",
+      "updated_at": "2020-11-02T13:51:05Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 722603135,
+      "author": "joshtriplett",
+      "created_at": "2020-11-05T19:45:00Z",
+      "updated_at": "2020-11-05T19:45:00Z",
+      "body": "@cuviper Sounds reasonable. Could you please file an issue that lists the targets you found? We should also search the crater code corpus for instances of those target names to evaluate impact. And we should add some documentation in the codebase in places people will see when adding a new target, to make it clear that `target_env` should not include any ABI-related suffixes like `eabi` or `eabihf`.\n\n@rfcbot resolved compatibility"
+    },
+    {
+      "id": 741283225,
+      "author": "rfcbot",
+      "created_at": "2020-12-09T00:08:40Z",
+      "updated_at": "2020-12-09T00:08:40Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/2992#issuecomment-718088299). :bell:"
+    },
+    {
+      "id": 748383321,
+      "author": "rfcbot",
+      "created_at": "2020-12-19T00:11:25Z",
+      "updated_at": "2020-12-19T00:11:25Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/pull/2992#issuecomment-718088299), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

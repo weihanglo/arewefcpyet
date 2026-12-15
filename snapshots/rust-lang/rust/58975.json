@@ -1,0 +1,75 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 58975,
+  "title": "Implement `iter::Sum` and `iter::Product` for `Option`",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "jtdowney",
+  "created_at": "2019-03-06T18:24:50Z",
+  "closed_at": "2019-05-29T10:39:19Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 474508812,
+      "author": "alexcrichton",
+      "created_at": "2019-03-19T18:16:49Z",
+      "updated_at": "2019-03-19T18:16:49Z",
+      "body": "This looks reasonable to me to merge! In that case I'll...\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 474508858,
+      "author": "rfcbot",
+      "created_at": "2019-03-19T18:16:54Z",
+      "updated_at": "2019-04-24T01:30:42Z",
+      "body": "Team member @alexcrichton has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @Kimundi\n* [ ] @SimonSapin\n* [x] @alexcrichton\n* [x] @dtolnay\n* [x] @sfackler\n* [ ] @withoutboats\n\nConcerns:\n\n* ~~more fleshed out example use case in documentation~~ resolved by https://github.com/rust-lang/rust/issues/58975#issuecomment-475175599\n* ~~not sold on these impls~~ resolved by https://github.com/rust-lang/rust/issues/58975#issuecomment-475361457\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 474603102,
+      "author": "dtolnay",
+      "created_at": "2019-03-19T22:05:40Z",
+      "updated_at": "2019-03-19T22:05:40Z",
+      "body": "@rfcbot concern not sold on these impls\n\nThe use cases that come to mind would all be more clearly written with a for-loop. Could you point out some places in real code where these impls would be beneficial?\n\nI can see that part of the motivation is to be consistent with Result's Sum and Product impls. But I find that the behavior of summing an iterator of Result\\<T, E\\> into a Result\\<T, E\\> is more intuitive to me than the behavior of summing Option\\<T\\> into an Option\\<T\\>. Looking at the example code from the PR:\n\n```rust\nv.iter().map(|&x: &i32|\n    if x < 0 { None }\n    else { Some(x) }\n).sum()\n```\n\nit would be easy to read this as summing only those items that are Some and ignoring Nones."
+    },
+    {
+      "id": 475078521,
+      "author": "dtolnay",
+      "created_at": "2019-03-21T00:30:34Z",
+      "updated_at": "2019-03-21T00:30:34Z",
+      "body": "Thanks for the feedback -- I will give it some more thought under the understanding that @Centril finds the iterator chain easier to read.\n\nFor now, registering the comment about example code in the documentation, which I would still like to see:\n\n@rfcbot concern more fleshed out example use case in documentation"
+    },
+    {
+      "id": 475175599,
+      "author": "dtolnay",
+      "created_at": "2019-03-21T10:19:15Z",
+      "updated_at": "2019-03-21T10:19:15Z",
+      "body": "Thanks for the improved example!\n\n@rfcbot resolve more fleshed out example use case in documentation"
+    },
+    {
+      "id": 475361457,
+      "author": "dtolnay",
+      "created_at": "2019-03-21T18:59:18Z",
+      "updated_at": "2019-03-21T18:59:18Z",
+      "body": "Thanks @jtdowney and @Centril -- I think the case has been made that this is a matter of preference. I am on board with accepting the impl and leaving it up to preference when to rely on it.\n\n@rfcbot resolve not sold on these impls"
+    },
+    {
+      "id": 486034373,
+      "author": "rfcbot",
+      "created_at": "2019-04-24T01:41:46Z",
+      "updated_at": "2019-04-24T01:41:46Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/58975#issuecomment-474508858). :bell:"
+    },
+    {
+      "id": 489284355,
+      "author": "rfcbot",
+      "created_at": "2019-05-04T01:51:44Z",
+      "updated_at": "2019-05-04T01:51:44Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/58975#issuecomment-474508858), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

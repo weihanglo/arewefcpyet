@@ -1,0 +1,44 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 1746,
+  "title": "Check future-proofing of `macro_rules!` using FIRST sets.",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "LeoTestard",
+  "created_at": "2016-09-10T20:31:47Z",
+  "closed_at": "2017-05-01T22:20:29Z",
+  "labels": [
+    "T-lang",
+    "final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 284551890,
+      "author": "nikomatsakis",
+      "created_at": "2017-03-06T22:16:58Z",
+      "updated_at": "2017-03-06T22:16:58Z",
+      "body": "@rfcbot fcp close\n\nGiven @pnkfelix's comment, my feeling is that we ought to **close** this RFC, and instead just try to avoid these mistakes in Macros 2.0. We have already adopted the position (e.g. when we adopted the `:` type ascription operator) that we will allow ourselves to modify our expression grammar -- even though this can cause breakage in macros. In other words, that it is the macro author's responsibility to avoid complications that might arise by suitably bracketing their expressions and so forth. So far this hasn't really caused much difficulty, in part because we're not modifying our grammar all the time -- and we can certainly do warning periods and the like. "
+    },
+    {
+      "id": 284551896,
+      "author": "rfcbot",
+      "created_at": "2017-03-06T22:16:58Z",
+      "updated_at": "2017-04-19T08:54:41Z",
+      "body": "Team member @nikomatsakis has proposed to close this. The next step is review by the rest of the tagged teams:\n\n* [x] @aturon\n* [x] @eddyb\n* [x] @nikomatsakis\n* [x] @nrc\n* [x] @pnkfelix\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/dikaiosune/rust-dashboard/blob/master/RFCBOT.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 295184049,
+      "author": "rfcbot",
+      "created_at": "2017-04-19T09:24:45Z",
+      "updated_at": "2017-04-19T09:24:45Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/1746#issuecomment-284551896). :bell:"
+    },
+    {
+      "id": 298159685,
+      "author": "rfcbot",
+      "created_at": "2017-04-29T10:05:00Z",
+      "updated_at": "2017-04-29T10:05:00Z",
+      "body": "The final comment period is now complete."
+    }
+  ]
+}

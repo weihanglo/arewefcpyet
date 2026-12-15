@@ -1,0 +1,48 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 94356,
+  "title": "Rename unix::net::SocketAddr::from_path to from_pathname and stabilize it",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "Thomasdezeeuw",
+  "created_at": "2022-02-25T12:11:49Z",
+  "closed_at": "2022-03-11T06:47:59Z",
+  "labels": [
+    "A-io",
+    "S-waiting-on-bors",
+    "S-waiting-on-fcp",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1050802314,
+      "author": "m-ou-se",
+      "created_at": "2022-02-25T12:14:31Z",
+      "updated_at": "2022-02-25T12:14:31Z",
+      "body": "@rfcbot merge\n\nThis stabilizes #93423, and renames the method from `from_path` to `from_pathname`, to make it consistent with the already existing `as_pathname` method. That solves the only unresolved question in the tracking issue."
+    },
+    {
+      "id": 1050802322,
+      "author": "rfcbot",
+      "created_at": "2022-02-25T12:14:32Z",
+      "updated_at": "2022-02-28T23:40:34Z",
+      "body": "Team member @m-ou-se has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [x] @m-ou-se\n* [ ] @yaahc\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1054820742,
+      "author": "rfcbot",
+      "created_at": "2022-02-28T23:43:11Z",
+      "updated_at": "2022-02-28T23:43:11Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/94356#issuecomment-1050802322). :bell:"
+    },
+    {
+      "id": 1064633260,
+      "author": "rfcbot",
+      "created_at": "2022-03-10T23:55:37Z",
+      "updated_at": "2022-03-10T23:55:37Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/94356#issuecomment-1050802322), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

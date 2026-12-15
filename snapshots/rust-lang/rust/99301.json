@@ -1,0 +1,129 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 99301,
+  "title": "Tracking Issue for `error_generic_member_access`",
+  "kind": "issue",
+  "state": "open",
+  "author": "yaahc",
+  "created_at": "2022-07-15T22:04:19Z",
+  "closed_at": null,
+  "labels": [
+    "C-tracking-issue",
+    "I-lang-radar",
+    "T-libs"
+  ],
+  "comments": [
+    {
+      "id": 3660956330,
+      "author": "Amanieu",
+      "created_at": "2025-12-16T14:53:12Z",
+      "updated_at": "2025-12-16T14:53:12Z",
+      "body": "This was discussed in the @rust-lang/libs-api meeting and there was consensus on stabilizing this.\n\n@rfcbot merge\n\nI spent a bit of time looking into the LLVM IR, and I think the codegen issues might be fixable without any API changes. One thing to try would be to replace the `TaggedOption` with a `MaybeUninit` and have a special `tag_id` indicate whether the value is initialized and the request has been fulfilled. This should avoid the additional null check in the LLVM IR, which should hopefully make LLVM more reliably emit a jump table."
+    },
+    {
+      "id": 3660956490,
+      "author": "rust-rfcbot",
+      "created_at": "2025-12-16T14:53:14Z",
+      "updated_at": "2025-12-16T14:53:14Z",
+      "body": "Error encounted:\nProvided team `` is invalid"
+    },
+    {
+      "id": 3660957913,
+      "author": "Amanieu",
+      "created_at": "2025-12-16T14:53:34Z",
+      "updated_at": "2025-12-16T14:53:34Z",
+      "body": "@rfcbot merge libs-api"
+    },
+    {
+      "id": 3660958261,
+      "author": "rust-rfcbot",
+      "created_at": "2025-12-16T14:53:36Z",
+      "updated_at": "2026-01-06T17:32:21Z",
+      "body": "Team member @Amanieu has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [ ] @the8472\n\nConcerns:\n\n* ~~backtrace-via-eii~~ resolved by https://github.com/rust-lang/rust/issues/99301#issuecomment-3715630203\n* Recommend against delegating to source `provide` (https://github.com/rust-lang/rust/issues/99301#issuecomment-3661904330)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3661904330,
+      "author": "dtolnay",
+      "created_at": "2025-12-16T18:42:10Z",
+      "updated_at": "2025-12-16T18:42:10Z",
+      "body": "@rfcbot concern Recommend against delegating to source `provide`\n\nBefore or as part of stabilizing this, I think <https://doc.rust-lang.org/nightly/std/error/trait.Error.html#method.provide> needs to come with guidance that the intended way to implement this method is to expose context from the current piece of the cause chain only, not from sources. In other words we should discourage an `Error` implementation that looks like this:\n\n```rust\nimpl std::error::Error for MyError {\n    fn source(&self) -> Option<&(dyn Error + 'static)> {\n        Some(&self.source)\n    }\n    fn provide<'a>(&'a self, request: &mut Request<'a>) {\n        self.source.provide(request);\n    }\n}\n```\n\nWithout some clear guidance, based on my experience from `anyhow`/`thiserror` a lot of people will implement it this way or expect it to have been implemented this way. Or worse:\n\n```rust\n        for source in <dyn Error>::sources(&self.source) {\n            source.provide(request);\n        }\n```\n\nThese are well-intentioned but make error reporting harder because either information will be duplicated or the error reporting logic will need some heuristic for deduplicating the information.\n\nAlternatively I am open to arguments in favor of recommending one of these approaches. Either way the documentation of `provide` needs to recommend one approach that error types and error reporting can agree on."
+    },
+    {
+      "id": 3706260790,
+      "author": "Amanieu",
+      "created_at": "2026-01-02T21:31:47Z",
+      "updated_at": "2026-01-02T21:31:47Z",
+      "body": "I think there is merit in considering this, but I would also like to see a more concrete proposal of how backtraces could be made to with on core with EII.\n\n@rfcbot concern backtrace-via-eii"
+    },
+    {
+      "id": 3715627642,
+      "author": "Amanieu",
+      "created_at": "2026-01-06T17:31:32Z",
+      "updated_at": "2026-01-06T17:31:41Z",
+      "body": "We discussed this in the @rust-lang/libs-api meeting. \n\nWe think that adding a `Providable` trait solves a lot of the issues that were raised around the API being *too* dynamic. Specifically, we see value in having 2 traits: `ProvidableByValue` and `ProvidableByRef`. This will avoid confusion around whether a particular type is expected to be requested by value or by reference.\n\n---\n\nSeparately, I'm resolving my previous concern since there are valid reasons for having the API as it is separately from the backtrace use case.\n\n@rfcbot resolve backtrace-via-eii"
+    },
+    {
+      "id": 3715630203,
+      "author": "Amanieu",
+      "created_at": "2026-01-06T17:32:16Z",
+      "updated_at": "2026-01-06T17:32:16Z",
+      "body": "@rfcbot resolve backtrace-via-eii"
+    },
+    {
+      "id": 3726051794,
+      "author": "dtolnay",
+      "created_at": "2026-01-08T22:12:45Z",
+      "updated_at": "2026-01-08T22:12:45Z",
+      "body": "Thank you!\n@rfcbot resolve Recommend against delegating to source `provide`"
+    },
+    {
+      "id": 3726083502,
+      "author": "dtolnay",
+      "created_at": "2026-01-08T22:22:26Z",
+      "updated_at": "2026-01-08T22:22:26Z",
+      "body": "This issue no longer appears in https://rfcbot.rs, probably since being closed and reopened. I'll restart the FCP from https://github.com/rust-lang/rust/issues/99301#issuecomment-3660958261.\n\n@rfcbot fcp merge libs-api"
+    },
+    {
+      "id": 3726083612,
+      "author": "rust-rfcbot",
+      "created_at": "2026-01-08T22:22:28Z",
+      "updated_at": "2026-01-20T19:29:42Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [ ] @the8472\n\nConcerns:\n\n* providable trait (https://github.com/rust-lang/rust/issues/99301#issuecomment-3774582720)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3726086725,
+      "author": "rust-rfcbot",
+      "created_at": "2026-01-08T22:23:42Z",
+      "updated_at": "2026-01-08T22:23:42Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/99301#issuecomment-3726083612). :bell:"
+    },
+    {
+      "id": 3765820332,
+      "author": "rust-rfcbot",
+      "created_at": "2026-01-18T22:32:31Z",
+      "updated_at": "2026-01-18T22:32:31Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/99301#issuecomment-3726083612), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    },
+    {
+      "id": 3774582720,
+      "author": "Amanieu",
+      "created_at": "2026-01-20T19:29:36Z",
+      "updated_at": "2026-01-20T19:29:36Z",
+      "body": "@rfcbot concern providable trait\n\nThis was merged without adding a concern about the `ProvidableByVal`/`ProvidableByRef` trait, which we decided in libs-api discussion was something we wanted before stabilization."
+    },
+    {
+      "id": 3967404980,
+      "author": "Amanieu",
+      "created_at": "2026-02-26T15:36:37Z",
+      "updated_at": "2026-02-26T15:36:37Z",
+      "body": "[RFC 3885](https://github.com/rust-lang/rfcs/pull/3885) was discussed in the lang meeting and there was a lot of enthusiasm for it. As I've said before, the libs-api team strongly prefers language-level trait object casting to the provider API. However this fundamentally requires that someone put the work in to actually implement this feature. If anyone is interested then they should say so on the RFC thread.\n\nIn the meantime I will cancel the FCP since we have a better alternative solution in sight.\n\n@rfcbot cancel"
+    },
+    {
+      "id": 3967405218,
+      "author": "rust-rfcbot",
+      "created_at": "2026-02-26T15:36:40Z",
+      "updated_at": "2026-02-26T15:36:40Z",
+      "body": "@Amanieu proposal cancelled."
+    }
+  ]
+}

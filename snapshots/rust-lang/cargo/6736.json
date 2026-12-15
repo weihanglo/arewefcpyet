@@ -1,0 +1,30 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 6736,
+  "title": "Bugfix/crt static in config",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "ohadravid",
+  "created_at": "2019-03-12T17:53:25Z",
+  "closed_at": "2019-06-27T08:00:41Z",
+  "labels": [
+    "S-waiting-on-author",
+    "T-cargo"
+  ],
+  "comments": [
+    {
+      "id": 472187436,
+      "author": "alexcrichton",
+      "created_at": "2019-03-12T21:25:21Z",
+      "updated_at": "2019-03-12T21:25:21Z",
+      "body": "Thanks for this @ohadravid!\n\nI'm gonna run this by others on @rust-lang/cargo since this is a beahvioral change, but I think this is a reasonable semantics for Cargo to implement. Cargo doesn't necessarily uniformly handle empty env vars though, so I'd be curious about others' thoughts on that\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 472187439,
+      "author": "rfcbot",
+      "created_at": "2019-03-12T21:25:21Z",
+      "updated_at": "2019-06-26T17:48:21Z",
+      "body": "Team member @alexcrichton has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Eh2406\n* [x] @alexcrichton\n* [x] @dwijnand\n* [ ] @ehuss\n* [x] @joshtriplett\n* [ ] @nrc\n* [ ] @withoutboats\n* [ ] @wycats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    }
+  ]
+}

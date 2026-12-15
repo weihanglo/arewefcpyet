@@ -1,0 +1,53 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 79188,
+  "title": "Made matches! more useful by adding mapping support",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "zesterer",
+  "created_at": "2020-11-19T00:04:53Z",
+  "closed_at": "2020-12-18T03:34:40Z",
+  "labels": [
+    "S-waiting-on-author",
+    "T-libs-api",
+    "disposition-close",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 740105444,
+      "author": "withoutboats",
+      "created_at": "2020-12-07T18:43:40Z",
+      "updated_at": "2020-12-07T18:43:40Z",
+      "body": "I'm inclined to agree with @Mark-Simulacrum and @joshtriplett: I think this is too \"gadgety\" for a std macro. We've tended to have a philosophy of giving the std macros as few \"bells and whistles\" as possible, and making them do one thing as straightforwardly as possible. `matches!` takes an expression and a pattern and evaluates to a `bool`; I prefer that to also giving it a variant with different syntax that evaluates to an `Option`. I think its fine to require a `match` or an `if let` for this case.\n\nA similar case was the `dbg!` macro; in the original RFC, it had a much more complex API with many variations and options. The version that we have merged on the other hand is just about as simple as possible.\n\n(I'll note that if you don't need to bind anything inside the pattern, very soon you will be able to do `matches!(foo, Bar | Baz).then(|| quux)` as a single-liner, though it doesn't support the example in the top post.)\n\nThanks for the PR @zesterer; if you want to this could be a great little package on crates.io (and if it sees widespread use, maybe that would shift the balance on including it in std). But I'm currently inclined against adding this API to std.\n\n@rfcbot fcp close"
+    },
+    {
+      "id": 740105601,
+      "author": "withoutboats",
+      "created_at": "2020-12-07T18:43:59Z",
+      "updated_at": "2020-12-07T18:43:59Z",
+      "body": "@rfcbot fcp close (no label)"
+    },
+    {
+      "id": 740105608,
+      "author": "rfcbot",
+      "created_at": "2020-12-07T18:44:00Z",
+      "updated_at": "2020-12-08T03:13:32Z",
+      "body": "Team member @withoutboats has proposed to close this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Amanieu\n* [x] @BurntSushi\n* [ ] @KodrAus\n* [x] @dtolnay\n* [x] @m-ou-se\n* [x] @sfackler\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 740346829,
+      "author": "rfcbot",
+      "created_at": "2020-12-08T03:16:12Z",
+      "updated_at": "2020-12-08T03:16:12Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/79188#issuecomment-740105608). :bell:"
+    },
+    {
+      "id": 747842082,
+      "author": "rfcbot",
+      "created_at": "2020-12-18T03:17:12Z",
+      "updated_at": "2020-12-18T03:17:12Z",
+      "body": "The final comment period, with a disposition to **close**, as per the [review above](https://github.com/rust-lang/rust/pull/79188#issuecomment-740105608), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 45247,
+  "title": "[Syntax] Implement auto trait syntax",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "leoyvens",
+  "created_at": "2017-10-12T22:34:02Z",
+  "closed_at": "2017-11-04T00:09:23Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-lang",
+    "final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 336566387,
+      "author": "nikomatsakis",
+      "created_at": "2017-10-13T21:01:36Z",
+      "updated_at": "2017-10-13T21:01:36Z",
+      "body": "@rfcbot fcp merge\n\nThis PR changes the syntax of auto traits to be `auto trait Foo { }` instead of `trait Foo { } impl Foo for .. { }`. Regardless of the specific keyword that we choose, I think it's clear by now that co-induction (and auto-ness) is a propery of **the trait**, not an impl, and so it would be better to declare it at the trait level (e.g., the work on [co-logic programming](http://www.utdallas.edu/~gupta/ppdp06.pdf) also talks of mixing inductive and co-inductive predicates, not of making co-inductive **clauses**). `auto trait` seems like it is a reasonable choice. \n\nThis FCP is specifically for making the shift, but not for stabilization (of course) of any part of auto traits that are not already stabilized."
+    },
+    {
+      "id": 336576962,
+      "author": "rfcbot",
+      "created_at": "2017-10-13T21:55:28Z",
+      "updated_at": "2017-10-25T14:29:24Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [x] @nikomatsakis\n* [x] @nrc\n* [x] @pnkfelix\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/dikaiosune/rust-dashboard/blob/master/RFCBOT.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 336581789,
+      "author": "cramertj",
+      "created_at": "2017-10-13T22:25:27Z",
+      "updated_at": "2017-10-13T22:25:27Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 339350936,
+      "author": "rfcbot",
+      "created_at": "2017-10-25T14:35:25Z",
+      "updated_at": "2017-10-25T14:35:25Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/45247#issuecomment-336576962). :bell:"
+    }
+  ]
+}

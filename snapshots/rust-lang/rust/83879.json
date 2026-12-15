@@ -1,0 +1,58 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 83879,
+  "title": "`cfg(wasm)` unifying `target_arch=\"wasm32\"` and `target_arch=\"wasm64\"`",
+  "kind": "issue",
+  "state": "closed",
+  "author": "nagisa",
+  "created_at": "2021-04-05T10:58:31Z",
+  "closed_at": "2021-04-13T17:12:30Z",
+  "labels": [
+    "O-wasm",
+    "T-lang"
+  ],
+  "comments": [
+    {
+      "id": 813338391,
+      "author": "nagisa",
+      "created_at": "2021-04-05T11:00:23Z",
+      "updated_at": "2021-04-05T11:00:23Z",
+      "body": "@rfcbot fcp merge"
+    },
+    {
+      "id": 813534397,
+      "author": "joshtriplett",
+      "created_at": "2021-04-05T17:50:33Z",
+      "updated_at": "2021-04-05T17:50:33Z",
+      "body": "Based on discussions on Zulip, it sounds like we don't want to have this be insta-stable. However, I do think we want to have `cfg(wasm)`, it just needs a feature-gate for a little while. (And we may want to stabilize it sooner rather than later, if there are no issues, so that people can start using it rather than writing wasm32-specific code.)\n\nGathering consensus on adding a feature-gated `cfg(wasm)` that's true on WebAssembly targets:\n\n@rfcbot merge"
+    },
+    {
+      "id": 813534407,
+      "author": "rfcbot",
+      "created_at": "2021-04-05T17:50:34Z",
+      "updated_at": "2021-04-09T16:33:56Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @cramertj\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @pnkfelix\n* [ ] @scottmcm\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 816805092,
+      "author": "nikomatsakis",
+      "created_at": "2021-04-09T16:33:53Z",
+      "updated_at": "2021-04-09T16:33:53Z",
+      "body": "@rfcbot reviewed\n\nSpeaking personally, I am *so happy* I can write 'unix' vs 'windows', and I would be very happy to be able to type 'wasm'."
+    },
+    {
+      "id": 818902829,
+      "author": "nikomatsakis",
+      "created_at": "2021-04-13T17:12:26Z",
+      "updated_at": "2021-04-13T17:12:26Z",
+      "body": "@rfcbot fcp cancel"
+    },
+    {
+      "id": 818902839,
+      "author": "rfcbot",
+      "created_at": "2021-04-13T17:12:27Z",
+      "updated_at": "2021-04-13T17:12:27Z",
+      "body": "@nikomatsakis proposal cancelled."
+    }
+  ]
+}

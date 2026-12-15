@@ -1,0 +1,84 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 53639,
+  "title": "Consider deprecation of UB-happy `static mut`",
+  "kind": "issue",
+  "state": "closed",
+  "author": "eddyb",
+  "created_at": "2018-08-23T15:27:18Z",
+  "closed_at": "2024-10-27T15:54:01Z",
+  "labels": [
+    "C-enhancement",
+    "C-optimization",
+    "T-lang",
+    "disposition-close",
+    "finished-final-comment-period",
+    "maybe-future-edition",
+    "needs-rfc"
+  ],
+  "comments": [
+    {
+      "id": 415515748,
+      "author": "eddyb",
+      "created_at": "2018-08-23T18:10:19Z",
+      "updated_at": "2018-08-23T18:10:19Z",
+      "body": "@rfcbot poll @rust-lang/libs @rust-lang/lang Should we add `RacyUnsafeCell`?\n\n```rust\n#[repr(transparent)]\npub struct RacyUnsafeCell<T>(UnsafeCell<T>);\n\nunsafe impl<T: Sync> Sync for RacyUnsafeCell<T> {}\n\nimpl<T> RacyUnsafeCell<T> {\n    pub const fn new(x: T) -> Self {\n        RacyUnsafeCell(UnsafeCell::new(x))\n    }\n    pub fn get(&self) -> *mut T {\n        self.0.get()\n    }\n}\n```"
+    },
+    {
+      "id": 415515752,
+      "author": "rfcbot",
+      "created_at": "2018-08-23T18:10:20Z",
+      "updated_at": "2018-10-24T18:52:28Z",
+      "body": "Team member @eddyb has asked teams: T-lang, T-libs, for consensus on: \n > Should we add `RacyUnsafeCell`?\n\n* [x] @Centril\n* [x] @Kimundi\n* [x] @SimonSapin\n* [ ] @alexcrichton\n* [ ] @aturon\n* [x] @cramertj\n* [ ] @dtolnay\n* [x] @eddyb\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @nrc\n* [x] @pnkfelix\n* [x] @scottmcm\n* [ ] @sfackler\n* [ ] @withoutboats\n"
+    },
+    {
+      "id": 2310788819,
+      "author": "traviscross",
+      "created_at": "2024-08-26T18:14:38Z",
+      "updated_at": "2024-08-26T18:20:37Z",
+      "body": "Agreed.  Given the degree to which `deny-by-default` linting against potentially long-lived references to `static mut` items is going to resolve the underlying problem here, and given that there seem to be compelling use cases, it's difficult for me to imagine that we'd soon deprecate or remove `static mut` itself.  So, on that basis, I propose...\n\n@rfcbot fcp close\n"
+    },
+    {
+      "id": 2310788875,
+      "author": "rfcbot",
+      "created_at": "2024-08-26T18:14:40Z",
+      "updated_at": "2024-10-24T04:13:44Z",
+      "body": "Team member @traviscross has proposed to close this. The next step is review by the rest of the tagged team members:\n\n* [ ] @joshtriplett\n* [x] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2311700548,
+      "author": "scottmcm",
+      "created_at": "2024-08-27T06:46:02Z",
+      "updated_at": "2024-08-27T06:46:02Z",
+      "body": "I'm happy for the foreseeable future about the linting plan we've arrived at.  With a time machine I agree I'd just nuke `static mut` entirely, but I don't know that we get enough value from changing it now, especially since semantically they end up just being a `*mut`.  And it's also completely fine for clippy to lint fairly aggressively about non-trivial uses of `static mut`, or uses with certain types where there are good alternatives.\n\n@rfcbot reviewed\n\nMaybe in another 5 years we might revisit something like this again, but I don't think it's something we need to keep open."
+    },
+    {
+      "id": 2417445449,
+      "author": "nikomatsakis",
+      "created_at": "2024-10-16T17:16:52Z",
+      "updated_at": "2024-10-16T17:16:52Z",
+      "body": "@rfcbot reviewed\n\n@RalfJung put it well.\n\n(In fact, as I was typing this message, I originally had `@ralfbot reviewed`...maybe we need one of those?)"
+    },
+    {
+      "id": 2417496508,
+      "author": "rfcbot",
+      "created_at": "2024-10-16T17:42:48Z",
+      "updated_at": "2024-10-16T17:42:48Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/53639#issuecomment--1984178421). :bell:"
+    },
+    {
+      "id": 2434023115,
+      "author": "tmandry",
+      "created_at": "2024-10-24T01:32:21Z",
+      "updated_at": "2024-10-24T01:32:21Z",
+      "body": "Okay, I've skimmed this thread. I think it's compelling to have a future without `static mut` and where there is a clear replacement. `SyncUnsafeCell` might be that replacement, though it is a bit fiddly compared to the ergonomics of `static mut` today.\n\nGiven how we got here, I am comfortable _for now_ with the current story that `static mut` gives you a `*mut` and that the same caveats that apply to any `*mut` apply here – with the caveat that it is probably less forgiving of temporary lapses in judgment, since it's so easily accessed from multiple threads and from different places in your code. We are still in a much better place today than we were; with the lint, we have removed almost any possibility of surprising UB.\n\n### Closing the gap that remains\n\nThe remaining \"gap\" is about weighing the cost in ergonomics for those who know what they are doing, plus the cost of a transition, against the risk of accidental unsound code. I can see this being a difficult gap to close. On one side we could improve ergonomics of `SyncUnsafeCell` (or some equivalent), though I don't see any proposals on the table that seem ready to be accepted, and/or do an automated transition across an edition boundary. On the other side we could collect data that says enough people still write unsound code that this is a problem (or that they don't, but that is difficult with any of the ways we collect such data today; absence of evidence isn't evidence of absence).\n\nThe default outcome is that we never close the gap. In the absence of data that this is a real-world issue (even though I suspect it will be), that default outcome is probably correct.\n\n### Making a judgment call\n\nIn the absence of data, applying judgment here is difficult in that it balances two highly sensitive topics – the reliability of code in Rust, even `unsafe` code, and the ergonomics of unsafe code, aka \"getting things done\". Both, in my view, are critical for Rust's success.\n\nAt a higher level, the data _have_ says that Rust is far more reliable than just about any alternative, but less ergonomic than its alternatives when it comes to low-level systems tasks. I suspect this is in the back of the minds of other lang team members checking their boxes. Given my opinion that we should lean toward making design decisions [on the basis of code](https://tmandry.gitlab.io/blog/posts/the-main-thing/) rather than abstract properties of a language, this is useful data to base a decision on. Coupled with the cost of making a transition, defaulting to the status quo seems like the right course of action for now.\n\n### Conclusion\n\nI agree that clippy may want to lint aggressively against `static mut`. I also agree that we might want to revisit this question in a future with better mechanisms for decomposing safety guarantees. For now though, my impression is that we have solved the most important problem we've observed in the ecosystem, and we should wait for more data or more progress in other areas before going further.\n\nEffectively this checkbox is a vote for postponement, but the distinction isn't important enough for me to restart the FCP now.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 2439670218,
+      "author": "rfcbot",
+      "created_at": "2024-10-26T17:43:44Z",
+      "updated_at": "2024-10-26T17:43:44Z",
+      "body": "The final comment period, with a disposition to **close**, as per the [review above](https://github.com/rust-lang/rust/issues/53639#issuecomment--1984178421), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

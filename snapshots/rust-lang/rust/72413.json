@@ -1,0 +1,42 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 72413,
+  "title": "impl Step for char (make Range*<char> iterable)",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "CAD97",
+  "created_at": "2020-05-21T04:57:26Z",
+  "closed_at": "2020-05-30T03:25:21Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-libs",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "needs-fcp",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 631887635,
+      "author": "dtolnay",
+      "created_at": "2020-05-21T05:22:15Z",
+      "updated_at": "2020-05-21T05:22:15Z",
+      "body": "This PR adds `unsafe impl Step for char`, where Step is the unstable trait that's the bound for the implementation of Iterator for various Range types. This makes e.g. `'\\0'..=char::MAX` a usable iterator.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 631887640,
+      "author": "rfcbot",
+      "created_at": "2020-05-21T05:22:16Z",
+      "updated_at": "2020-05-23T01:02:43Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Amanieu\n* [x] @SimonSapin\n* [x] @dtolnay\n* [x] @sfackler\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 632013723,
+      "author": "rfcbot",
+      "created_at": "2020-05-21T10:36:44Z",
+      "updated_at": "2020-05-21T10:36:44Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/72413#issuecomment-631887640). :bell:"
+    }
+  ]
+}

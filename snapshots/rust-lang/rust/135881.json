@@ -1,0 +1,86 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 135881,
+  "title": "Arbitrary self types v2: stabilize",
+  "kind": "pull_request",
+  "state": "open",
+  "author": "adetaylor",
+  "created_at": "2025-01-22T14:53:56Z",
+  "closed_at": null,
+  "labels": [
+    "A-rustdoc-json",
+    "A-rustdoc-search",
+    "I-lang-radar",
+    "PG-exploit-mitigations",
+    "S-blocked",
+    "S-waiting-on-concerns",
+    "T-lang",
+    "T-rustdoc-frontend",
+    "T-types"
+  ],
+  "comments": [
+    {
+      "id": 2626024978,
+      "author": "traviscross",
+      "created_at": "2025-01-31T00:38:13Z",
+      "updated_at": "2025-01-31T00:38:13Z",
+      "body": "Having reviewed all of the tests and the documentation PRs, and after having addressed some questions resulting from that with @adetaylor (e.g. #136124, https://github.com/rust-lang/rust/pull/134524#discussion_r1930420383), this all seems to match what we asked for in the RFC and what I would expect, so we can probably get the ball rolling here.  For lang and types, I propose:\n\n@rfcbot fcp merge\n\nNote in particular, in your own reviews, that @adetaylor has put up a quite comprehensive articulation of the behavior, both new and existing, here:\n\n- https://github.com/rust-lang/reference/pull/1725\n"
+    },
+    {
+      "id": 2626025017,
+      "author": "rfcbot",
+      "created_at": "2025-01-31T00:38:15Z",
+      "updated_at": "2026-06-07T15:05:22Z",
+      "body": "@traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @BoxyUwU\n* [ ] @compiler-errors\n* [ ] @jackh726\n* [ ] @joshtriplett\n* [ ] @lcnr\n* [x] @nikomatsakis\n* [x] @oli-obk\n* [ ] @scottmcm\n* [ ] @spastorino\n* [x] @tmandry\n* [x] @traviscross\n\nConcerns:\n\n* discuss-plan-for-pin (https://github.com/rust-lang/rust/pull/135881#issuecomment-2712040175)\n* `Self: AutoTrait` bounds are unsound (https://github.com/rust-lang/rust/pull/135881#issuecomment-2642997752)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2628539933,
+      "author": "tmandry",
+      "created_at": "2025-01-31T23:02:50Z",
+      "updated_at": "2025-01-31T23:02:50Z",
+      "body": "This has truly been an epic journey, and I think we have finally reached the end :). Thanks to @adetaylor for sticking it out! I'm really looking forward to this landing.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 2638342778,
+      "author": "nikomatsakis",
+      "created_at": "2025-02-06T00:34:14Z",
+      "updated_at": "2025-02-06T00:34:14Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 2642997752,
+      "author": "BoxyUwU",
+      "created_at": "2025-02-07T13:48:42Z",
+      "updated_at": "2025-02-07T13:48:42Z",
+      "body": "@rfcbot concern `Self: AutoTrait` bounds are unsound\n\n#127323 has not been made a hard error yet, I don't feel great about stabilizing something with a known unsoundness only guarded by a FCW. At the very least the \"What static checks are done that are needed to prevent undefined behaviour\" needs to be updated to mention this."
+    },
+    {
+      "id": 2643651335,
+      "author": "programmerjake",
+      "created_at": "2025-02-07T18:06:07Z",
+      "updated_at": "2025-02-07T18:06:07Z",
+      "body": "> @rfcbot concern `Self: AutoTrait` bounds are unsound\n\nimo this should be a blocking concern on https://github.com/rust-lang/rust/pull/133820\nrather than here. arbitrary self types are still quite useful even if you can't do dynamic dispatch."
+    },
+    {
+      "id": 2712040175,
+      "author": "traviscross",
+      "created_at": "2025-03-10T23:03:17Z",
+      "updated_at": "2025-03-10T23:03:17Z",
+      "body": "@rfcbot concern discuss-plan-for-pin"
+    },
+    {
+      "id": 5506874251,
+      "author": "lcnr",
+      "created_at": "2026-09-02T08:40:55Z",
+      "updated_at": "2026-09-02T08:40:55Z",
+      "body": "This FCP has been open for a very long time and there are feature discussions happening since it has been opened. I would like there to be a clean slate with a new Types FCP proposal once this is ready for stabilization again\n\n@rfcbot fcp cancel"
+    },
+    {
+      "id": 5506874716,
+      "author": "rust-rfcbot",
+      "created_at": "2026-09-02T08:40:57Z",
+      "updated_at": "2026-09-02T08:40:57Z",
+      "body": "@lcnr proposal cancelled."
+    }
+  ]
+}

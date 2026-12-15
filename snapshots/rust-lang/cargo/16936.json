@@ -1,0 +1,63 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 16936,
+  "title": "Remove curl dependency from crates-io crate",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "arlosi",
+  "created_at": "2026-04-23T19:13:14Z",
+  "closed_at": "2026-04-28T17:34:15Z",
+  "labels": [
+    "A-interacts-with-crates.io",
+    "A-networking",
+    "Command-publish",
+    "T-cargo",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 4308275084,
+      "author": "arlosi",
+      "created_at": "2026-04-23T21:28:02Z",
+      "updated_at": "2026-04-23T21:29:49Z",
+      "body": "This is a breaking change for the `crates-io` crate which removes `curl` and requires users to provide their own HTTP client implementation using curl or another http request library.\n\n@rfcbot fcp merge cargo"
+    },
+    {
+      "id": 4308336479,
+      "author": "arlosi",
+      "created_at": "2026-04-23T21:35:08Z",
+      "updated_at": "2026-04-24T15:32:52Z",
+      "body": "@rfcbot fcp merge cargo"
+    },
+    {
+      "id": 4314337292,
+      "author": "weihanglo",
+      "created_at": "2026-04-24T15:32:26Z",
+      "updated_at": "2026-04-24T15:32:49Z",
+      "body": "@rfcbot fcp merge cargo"
+    },
+    {
+      "id": 4314340352,
+      "author": "weihanglo",
+      "created_at": "2026-04-24T15:32:56Z",
+      "updated_at": "2026-04-24T15:33:11Z",
+      "body": "See <https://github.com/rust-lang/cargo/pull/16936#issuecomment-4308275084>.\n\n@rfcbot fcp merge cargo"
+    },
+    {
+      "id": 4314340560,
+      "author": "rust-rfcbot",
+      "created_at": "2026-04-24T15:32:58Z",
+      "updated_at": "2026-04-28T14:08:18Z",
+      "body": "Team member @weihanglo has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @0xPoe\n* [x] @Eh2406\n* [x] @Muscraft\n* [x] @arlosi\n* [x] @ehuss\n* [x] @epage\n* [x] @joshtriplett\n* [x] @weihanglo\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 4335936716,
+      "author": "rust-rfcbot",
+      "created_at": "2026-04-28T14:03:45Z",
+      "updated_at": "2026-04-28T14:03:45Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/cargo/pull/16936#issuecomment-4314340560). :bell:"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 86336,
+  "title": "impl Pattern for char array",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "camsteffen",
+  "created_at": "2021-06-15T19:53:19Z",
+  "closed_at": "2021-10-31T18:57:15Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "needs-fcp",
+    "perf-regression",
+    "perf-regression-triaged",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 887033930,
+      "author": "dtolnay",
+      "created_at": "2021-07-26T21:18:03Z",
+      "updated_at": "2021-07-26T21:18:03Z",
+      "body": "@rust-lang/libs-api:\n@rfcbot fcp merge\n\nThis PR adds `impl<'a, const N: usize> Pattern<'a> for [char; N]` and `impl<'a, 'b, const N: usize> Pattern<'a> for &'b [char; N]`, which allows `str::find` and similar methods based on `Pattern` to work as:\n\n```rust\n\"...\".find([' ', '\\r', '\\n'])\n// or:\n\"...\".find(&[' ', '\\r', '\\n'])\n```\n\nwhereas before, due to #39511, it would have had to be written as:\n\n```rust\n\"...\".find(&[' ', '\\r', '\\n'][..])\n```"
+    },
+    {
+      "id": 887033947,
+      "author": "rfcbot",
+      "created_at": "2021-07-26T21:18:04Z",
+      "updated_at": "2021-10-30T23:05:45Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [x] @m-ou-se\n* [x] @yaahc\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 888334665,
+      "author": "rfcbot",
+      "created_at": "2021-07-28T14:02:18Z",
+      "updated_at": "2021-07-28T14:02:18Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/86336#issuecomment-887033947). :bell:"
+    },
+    {
+      "id": 894659276,
+      "author": "rfcbot",
+      "created_at": "2021-08-07T14:04:39Z",
+      "updated_at": "2021-08-07T14:04:39Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/86336#issuecomment-887033947), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

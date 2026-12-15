@@ -1,0 +1,96 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 2129,
+  "title": "RFC: Crate changelogs",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "newpavlov",
+  "created_at": "2017-08-27T00:13:38Z",
+  "closed_at": "2020-02-01T15:02:58Z",
+  "labels": [
+    "A-changelog",
+    "T-cargo",
+    "T-crates-io",
+    "closed",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 533753017,
+      "author": "ehuss",
+      "created_at": "2019-09-21T00:43:15Z",
+      "updated_at": "2019-09-21T00:43:15Z",
+      "body": "We discussed this RFC in the Cargo team meeting, and we feel like we probably don't want to move forward with this at this time. There are some points, such as the proposal for a single format that could be machine-readable that we think may be a little too strict. If the proposal then reduces to just a link that will be displayed, then it seems to not bring much value over placing a link within a README.  \n\nWe acknowledge that there is a desire to encourage crate authors to provide a changelog, and to make it easier to access that information. We thank everyone for their work and discussion. There may be some solution to improve communication of release notes, but it's not clear what that would look like.\n\n@rfcbot fcp close"
+    },
+    {
+      "id": 533753018,
+      "author": "rfcbot",
+      "created_at": "2019-09-21T00:43:16Z",
+      "updated_at": "2020-01-22T14:55:26Z",
+      "body": "Team member @ehuss has proposed to close this. The next step is review by the rest of the tagged team members:\n\n* [x] @Eh2406\n* [x] @Turbo87\n* [x] @alexcrichton\n* [ ] @ashleygwilliams\n* [x] @carols10cents\n* [x] @ehuss\n* [x] @ishitatsuyuki\n* [x] @joshtriplett\n* [x] @jtgeibel\n* [x] @locks\n* [ ] @nrc\n* [x] @pietroalbini\n* [x] @sgrif\n* [x] @smarnach\n* [x] @steveklabnik\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 533757356,
+      "author": "ishitatsuyuki",
+      "created_at": "2019-09-21T01:39:35Z",
+      "updated_at": "2019-09-21T01:39:35Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 533799228,
+      "author": "Eh2406",
+      "created_at": "2019-09-21T13:45:53Z",
+      "updated_at": "2019-09-21T13:45:53Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 533913013,
+      "author": "smarnach",
+      "created_at": "2019-09-22T19:55:53Z",
+      "updated_at": "2019-09-22T19:55:53Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 533915868,
+      "author": "sgrif",
+      "created_at": "2019-09-22T20:28:23Z",
+      "updated_at": "2019-09-22T20:28:23Z",
+      "body": "@rfcbot reviewed\n\nOn Sun, Sep 22, 2019, 1:56 PM Sven Marnach <notifications@github.com> wrote:\n\n> @rfcbot <https://github.com/rfcbot> reviewed\n>\n> —\n> You are receiving this because you were mentioned.\n> Reply to this email directly, view it on GitHub\n> <https://github.com/rust-lang/rfcs/pull/2129?email_source=notifications&email_token=AALVMK367NYFUMMJNQ4GXLTQK7EV3A5CNFSM4DYOUGE2YY3PNVWWK3TUL52HS4DFVREXG43VMVBW63LNMVXHJKTDN5WW2ZLOORPWSZGOD7JN3NI#issuecomment-533913013>,\n> or mute the thread\n> <https://github.com/notifications/unsubscribe-auth/AALVMK6EUFCPYS3L72GLYVDQK7EV3ANCNFSM4DYOUGEQ>\n> .\n>\n"
+    },
+    {
+      "id": 534008128,
+      "author": "Turbo87",
+      "created_at": "2019-09-23T08:39:14Z",
+      "updated_at": "2019-09-23T08:39:14Z",
+      "body": "@rfcbot reviewed\n\nWhile I do agree that crates with more than one release should probably have a changelog, I don't think enforcing them like that is something we should do. If we built some sort of rating system into crates.io that judges the quality of a crate we could consider it as part of the metric though."
+    },
+    {
+      "id": 570797448,
+      "author": "jtgeibel",
+      "created_at": "2020-01-04T16:10:22Z",
+      "updated_at": "2020-01-04T16:10:22Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 573195235,
+      "author": "locks",
+      "created_at": "2020-01-10T20:35:01Z",
+      "updated_at": "2020-01-10T20:35:01Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 577224407,
+      "author": "rfcbot",
+      "created_at": "2020-01-22T15:02:08Z",
+      "updated_at": "2020-01-22T15:02:08Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/2129#issuecomment-533753018). :bell:"
+    },
+    {
+      "id": 581038371,
+      "author": "rfcbot",
+      "created_at": "2020-02-01T15:02:56Z",
+      "updated_at": "2020-02-01T15:02:56Z",
+      "body": "The final comment period, with a disposition to **close**, as per the [review above](https://github.com/rust-lang/rfcs/pull/2129#issuecomment-533753018), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC is now closed."
+    }
+  ]
+}

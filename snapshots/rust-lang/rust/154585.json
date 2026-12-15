@@ -1,0 +1,70 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 154585,
+  "title": "treat no_mangle_generic_items as hard error instead of lint warning",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "HerrCai0907",
+  "created_at": "2026-03-30T13:02:53Z",
+  "closed_at": "2026-08-06T00:50:33Z",
+  "labels": [
+    "I-lang-radar",
+    "S-waiting-on-bors",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "has-reference-pr",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 4796360634,
+      "author": "traviscross",
+      "created_at": "2026-06-25T06:05:48Z",
+      "updated_at": "2026-06-25T06:05:48Z",
+      "body": "Makes sense to me.  Thanks @HerrCai0907, @oli-obk, and @RalfJung.  I propose we make this a hard error and accept this (minimal) observed breakage.\n\n@rfcbot fcp merge lang\n"
+    },
+    {
+      "id": 4796360899,
+      "author": "rust-rfcbot",
+      "created_at": "2026-06-25T06:05:51Z",
+      "updated_at": "2026-07-01T15:11:38Z",
+      "body": "@traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [x] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 4856753390,
+      "author": "tmandry",
+      "created_at": "2026-07-01T15:10:51Z",
+      "updated_at": "2026-07-01T15:10:51Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 4856760768,
+      "author": "scottmcm",
+      "created_at": "2026-07-01T15:11:33Z",
+      "updated_at": "2026-07-01T15:13:01Z",
+      "body": "Agreed.  Obviously can't work and easy to describe the error rule -- easier than giving it a meaning -- so 👍 \n\n@rfcbot reviewed "
+    },
+    {
+      "id": 4856762213,
+      "author": "rust-rfcbot",
+      "created_at": "2026-07-01T15:11:40Z",
+      "updated_at": "2026-07-01T15:11:40Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/154585#issuecomment-4796360899). :bell:"
+    },
+    {
+      "id": 4856769624,
+      "author": "nikomatsakis",
+      "created_at": "2026-07-01T15:12:28Z",
+      "updated_at": "2026-07-01T15:12:28Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 4947057223,
+      "author": "rust-rfcbot",
+      "created_at": "2026-07-11T15:15:23Z",
+      "updated_at": "2026-07-11T15:15:23Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/154585#issuecomment-4796360899), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

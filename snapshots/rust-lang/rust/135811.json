@@ -1,0 +1,46 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 135811,
+  "title": "Make Miri aware of leaks of `Box`/`Vec`/`String`",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "nvzqz",
+  "created_at": "2025-01-21T09:35:27Z",
+  "closed_at": "2025-02-15T11:54:59Z",
+  "labels": [
+    "S-waiting-on-fcp",
+    "T-libs-api",
+    "disposition-close",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 2634913482,
+      "author": "Amanieu",
+      "created_at": "2025-02-04T19:46:22Z",
+      "updated_at": "2025-02-04T19:46:22Z",
+      "body": "We discussed this in the libs-api meeting: we don't want `leak` to disable leak detection because there are valid use cases where you want to later free that allocation or bind it to a `static`. In those cases you do want to detect the case where the value is actually leaked instead of being bound or freed.\n\nInstead, we would prefer to document `miri_static_root` or expose it via `std::hint` so that it can be used where needed.\n\n@rfcbot close"
+    },
+    {
+      "id": 2634913574,
+      "author": "rfcbot",
+      "created_at": "2025-02-04T19:46:25Z",
+      "updated_at": "2025-02-05T11:26:24Z",
+      "body": "Team member @Amanieu has proposed to close this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @BurntSushi\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [x] @m-ou-se\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2636469493,
+      "author": "rfcbot",
+      "created_at": "2025-02-05T11:28:08Z",
+      "updated_at": "2025-02-05T11:28:08Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/135811#issuecomment--1660053722). :bell:"
+    },
+    {
+      "id": 2660880487,
+      "author": "rfcbot",
+      "created_at": "2025-02-15T11:32:03Z",
+      "updated_at": "2025-02-15T11:32:03Z",
+      "body": "The final comment period, with a disposition to **close**, as per the [review above](https://github.com/rust-lang/rust/pull/135811#issuecomment-2634913574), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

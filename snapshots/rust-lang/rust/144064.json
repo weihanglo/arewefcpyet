@@ -1,0 +1,51 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 144064,
+  "title": "prefer alias candidates for sizedness + auto trait goals ",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "davidtwco",
+  "created_at": "2025-07-17T10:44:38Z",
+  "closed_at": "2025-10-15T23:19:49Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "S-waiting-on-fcp",
+    "T-types",
+    "WG-trait-system-refactor",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "perf-regression",
+    "perf-regression-triaged"
+  ],
+  "comments": [
+    {
+      "id": 3127365540,
+      "author": "lcnr",
+      "created_at": "2025-07-28T13:57:14Z",
+      "updated_at": "2025-07-28T14:08:38Z",
+      "body": "This PR does two relevant changes we need to FCP. We've already tried the first change before in https://github.com/rust-lang/rust/pull/92191 and then reverted the PR as this caused a regression. The second change is necessary to avoid this regression and is also generally desirable. \n\n### `Sized` and auto trait goals now prefer alias-bound candidates over where-bounds\n\nSee https://github.com/rust-lang/rust/pull/132325 for our existing candidate preference rules. We currently prefer where-bounds over alias-bounds for all candidates. This preference (like all preference) is arbitrary to some degree.\n\nWe need to do this for the following example:\n```rust\ntrait Bound<'a> {}\ntrait Trait<'a> {\n    type Assoc: Bound<'a>;\n}\n\nfn impls_bound<'b, T: Bound<'b>>() {}\nfn foo<'a, 'b, 'c, T>()\nwhere\n    T: Trait<'a>,\n    for<'hr> T::Assoc: Bound<'hr>,\n{\n    impls_bound::<'b, T::Assoc>();\n    impls_bound::<'c, T::Assoc>();\n}\n```\nWe need to do so when normalizing:\n```rust\ntrait Iterator {\n    type Item;\n}\ntrait IntoIterator {\n    type Item;\n    type IntoIter: Iterator<Item = Self::Item>;\n}\n\nfn normalize<I: Iterator<Item = ()>>() {}\nfn foo<I>()\nwhere\n    I: IntoIterator,\n    I::IntoIter: Iterator<Item = ()>,\n{\n    // normalizing `<I::IntoIter as Iterator>::Item` has two candidates:\n    // - alias-bound normalizing to `<I as IntoIterator>::Item`\n    // - where-bound normalizing to `()`\n    normalize::<I::IntoIter>();\n}\n```\nHowever, arbitrary candidate preference is a mess, so this is sometimes incorrect, either if the where-bound actually talks about a *different alias*, or different *trait arguments*:\n```rust\ntrait Bound<'a> {}\ntrait Trait<'a> {\n    type Assoc: Bound<'a>;\n}\n\nfn impls_bound<'b, T: Bound<'b>>() {}\nfn foo<'a, 'b, T>()\nwhere\n    T: for<'hr> Trait<'hr>,\n    <T as Trait<'b>>::Assoc: Bound<'a>,\n{\n    // Using the where-bound for `<T as Trait<'a>>::Assoc: Bound<'a>`\n    // unnecessarily equates `<T as Trait<'a>>::Assoc` with the\n    // `<T as Trait<'b>>::Assoc` from the env.\n    impls_bound::<'a, <T as Trait<'a>>::Assoc>();\n    // For a `<T as Trait<'b>>::Assoc: Bound<'b>` the self type of the\n    // where-bound matches, but the arguments of the trait bound don't.\n    impls_bound::<'b, <T as Trait<'b>>::Assoc>();\n}\n```\nWhile figuring out whether where-bounds or alias-bounds have correct trait arguments isn't possible in general, we do know that alias-bound candidates always apply to exactly the right self type - the alias itself.\n\nThis means that in cases where the trait doesn't have any non-self parameters, prefering alias-bound candidates over where-bounds is **always** correct.\n\nThere is one edge case here, since https://github.com/rust-lang/rust/pull/120752 we may also get alias-bound candidates from a nested self-type, so prefering alias-bound over where-bound candidates can be incorrect:\n```rust\ntrait OtherTrait<'a> {\n    type Assoc: ?Sized;\n}\n\ntrait Trait\nwhere\n    <Self::Assoc as OtherTrait<'static>>::Assoc: Sized,\n{\n    type Assoc: for<'a> OtherTrait<'a>;\n}\n\nfn impls_sized<T: Sized>() {}\nfn foo<'a, T>()\nwhere\n    T: Trait,\n    for<'hr> <T::Assoc as OtherTrait<'hr>>::Assoc: Sized\n{\n    impls_sized::<<T::Assoc as OtherTrait<'a>>::Assoc>();\n}\n```\nTo avoid this issue, I propose limiting the preference of alias-bound over where-bound candidates only to the alias self-bounds, not indirect ones.\n\nIt also feels weird to me to implicitly change candidate preference depending on whether your trait has any generic arguments, so I propose to only change the preference rules for traits which are already special and guaranteed to not have any non-self arguments: `Sized` and auto traits.\n\nTo sum it up: we change our candidate preference rules to prefer alias self-bound candidates over where-bounds for `Sized` and auto traits. We continue to prefer where-bounds over alias bounds from nested self types and for all other traits. \n\n## Stop proving alias where-bounds when using alias-bounds\n\nWe currently prove the where-bounds of aliases when using an alias-bound candidate. This is generally redundant. We should have already proven these when checking whether the alias is well-formed.\n\nHowever, we may have only ever proven well-formedness while the alias was still higher-ranked. If we then prove their where-bounds after instantiating this binder with placeholders, we get spurious errors due to missing implied bounds.\n\n```rust\ntrait Bound {}\nimpl<'a, T> Bound for &'a T {}\ntrait Trait {\n    type Assoc<'a>: Bound\n    where\n        Self: 'a;\n}\nimpl<T> Trait for T {\n    type Assoc<'a>\n        = &'a T\n    where\n        Self: 'a;\n}\n\n// Using a higher ranked where-bound to prove itself succeeds,\n// we don't check does not check whether it's WF after we've\n// instantiated it. However, as normalizing an alias also requires\n// proving its where-bounds, this function can only be called\n// with types which are `'static`.\nfn prove_hr<T: Trait>()\nwhere\n    for<'a> T::Assoc<'a>: Bound,\n{\n    prove_hr::<T>(); // ok\n}\nfn via_alias_bound<T: Trait>() {\n    prove_hr::<T>(); // err, requires `T: 'static`, will compile with this PR\n}\n// Normalizing an associated item always checks its where-bounds.\nfn via_impl_err<T>() {\n    prove_hr::<T>(); // err, requires `T: 'static`\n}\n```\n\nIgnoring the implied bounds of binders is generally unsound, e.g. https://github.com/rust-lang/rust/issues/25860 and https://github.com/rust-lang/rust/issues/84591.\n\nThe question is whether ignoring these implied bounds when using alias-bound candidates introduces any additional exploitable unsoundnesses:\n- This only enables us to prove a where-bound whose self type is a higher-ranked alias\n- To actually use this higher-ranked where-bound we need to instantiate the alias, at which point we should end up proving WF. As trait and alias parameters are all invariant, we can't hide erase the implied bound as in https://github.com/rust-lang/rust/issues/25860.\n- I cannot think of an alternative way to use this alias-bound in a bad way. I've spent a few hours playing with this and wasn't able to come up with an exploit\n\ncc @steffahn would love for you to also take a look at this if you're interested. We already have the behavior of this PR with `-Znext-solver`.\n\nI am not totally confident that it's impossible to exploit this in theory, even though it feels unlikely to me. However, I do feel quite confident that any such exploit will be highly artificial and will get fixed once we properly support implied bounds for the existing unsoundnesses without requiring any additional effort or consideration.\n\nI personally think that checking WF of the alias when using its implied bounds feels somewhat arbitrary and am in favor of removing this check.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 3127365714,
+      "author": "rfcbot",
+      "created_at": "2025-07-28T13:57:16Z",
+      "updated_at": "2025-10-09T15:17:37Z",
+      "body": "Team member @lcnr has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @BoxyUwU\n* [x] @compiler-errors\n* [x] @jackh726\n* [x] @lcnr\n* [ ] @nikomatsakis\n* [x] @oli-obk\n* [x] @spastorino\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3352738961,
+      "author": "rust-rfcbot",
+      "created_at": "2025-09-30T15:26:04Z",
+      "updated_at": "2025-09-30T15:26:04Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/144064#issuecomment-3127365714). :bell:"
+    },
+    {
+      "id": 3390765330,
+      "author": "rust-rfcbot",
+      "created_at": "2025-10-10T15:26:20Z",
+      "updated_at": "2025-10-10T15:26:20Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/144064#issuecomment-3127365714), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

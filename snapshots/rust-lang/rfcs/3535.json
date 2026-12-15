@@ -1,0 +1,69 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 3535,
+  "title": "RFC: constants in patterns",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "RalfJung",
+  "created_at": "2023-11-25T13:07:29Z",
+  "closed_at": "2024-01-26T02:45:16Z",
+  "labels": [
+    "A-const",
+    "A-patterns",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 1875632857,
+      "author": "joshtriplett",
+      "created_at": "2024-01-03T16:23:13Z",
+      "updated_at": "2024-01-03T16:23:13Z",
+      "body": "We discussed this in today's @rust-lang/lang meeting, and agreed that we want to go forward with this:\n\n@rfcbot merge\n\nNote that we'll need a crater run to evaluate the impact of this, and we'll want to consider the crater results before committing to this."
+    },
+    {
+      "id": 1875632897,
+      "author": "rfcbot",
+      "created_at": "2024-01-03T16:23:15Z",
+      "updated_at": "2024-01-10T19:15:35Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @pnkfelix\n* [x] @scottmcm\n* [x] @tmandry\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1876169554,
+      "author": "tmandry",
+      "created_at": "2024-01-04T00:59:39Z",
+      "updated_at": "2024-01-04T00:59:39Z",
+      "body": "I think we should target making this opt-in in the 2027 edition. (2024 would definitely be nicer, but we would have to stabilize new traits and derives _and_ probably a convenience so you don't have to write so many traits, as the RFC notes.) Given the current state of the world, I think this proposal makes sense to adopt as-is.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 1876237197,
+      "author": "nikomatsakis",
+      "created_at": "2024-01-04T02:48:40Z",
+      "updated_at": "2024-01-04T02:48:40Z",
+      "body": "@RalfJung \n\n> There's no opt-in currently so if we don't want to use derive(PartialEq) as a signal then we'd have to reject all constants of user-defined types (or at least of user-defined types from foreign crates) in patterns.\n\nI'm not sure what you mean by currently, but when I [try to use a constant in a pattern](https://play.rust-lang.org/?version=stable&mode=debug&edition=2021&gist=72947006d7b8f6f366f3affc9c3ab9cc), I get errors unless the type is deriving both `PartialEq` and `Eq`. Which says that we are already using derive (of PartialEq/Eq) as a signal for \"structurally equal\"; or at least, we are already committing to accepting matches on things that derive partial-eq and eq.\n\nI agree with @tmandry that this RFC is pretty reasonable. To me, there were a few big decisions to make\n\n* How \"extensible\" is match? When you match against a value, are you invoking primitive operations (\"test which variant this is and match recursively against its fields\") or are you potentially invoking an overrideable operation (as with operators, where `==` can be defined in an arbitrary fashion)\n    * The fact that unit enum variants can be used as a pattern and they *always* test the variant of the enum (they don't invoke `PartialEq`) pushes me towards the idea that the tests performed when matching a pattern are not overrideable by a type.\n    * This means in turn that matching on a *constant value* ought to compile to fixed operations, not overrideable code. This also preserves the invariant that `const C: SomeEnum = SomeEnum::SomeVariant` and `SomeEnum::SomeVariant` behave the same in both matches and expressions, which seems desirable.\n* How do people opt-in to being able to match on constants?\n    * We are already committed (as shown above) to the idea of doing that via derive of `PartialEq, Eq`. Weakening that to `PartialEq` makes sense. We might want to make it an explicit opt-in in 2027, but I don't think we have the option of that for now, and it's not clear how big a semver hazard this *truly* is.\n\n@rfcbot reviewed\n\n"
+    },
+    {
+      "id": 1876237261,
+      "author": "rfcbot",
+      "created_at": "2024-01-04T02:48:46Z",
+      "updated_at": "2024-01-04T02:48:46Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3535#issuecomment-1875632897). :bell:"
+    },
+    {
+      "id": 1885506520,
+      "author": "scottmcm",
+      "created_at": "2024-01-10T19:15:08Z",
+      "updated_at": "2024-01-10T19:15:08Z",
+      "body": "@rfcbot reviewed\n\nFor the second drawback around matching on opaque constants, I think we can always add a new pattern syntax for that if needed (and `y if y == CONST` will often work in `match` today).  So I think it's an acceptable downside, and not something that needs to be addressed in this RFC -- and it might not *ever* need to be addressed."
+    },
+    {
+      "id": 1890830296,
+      "author": "rfcbot",
+      "created_at": "2024-01-14T02:53:31Z",
+      "updated_at": "2024-01-14T02:53:31Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3535#issuecomment-1875632897), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

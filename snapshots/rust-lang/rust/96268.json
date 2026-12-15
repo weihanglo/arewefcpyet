@@ -1,0 +1,68 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 96268,
+  "title": "Remove mutable_borrow_reservation_conflict lint and allow the code pattern",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "jackh726",
+  "created_at": "2022-04-21T02:13:20Z",
+  "closed_at": "2022-05-06T14:53:24Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-compiler",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors"
+  ],
+  "comments": [
+    {
+      "id": 1104746475,
+      "author": "joshtriplett",
+      "created_at": "2022-04-21T05:55:42Z",
+      "updated_at": "2022-04-21T05:55:42Z",
+      "body": "Let's go ahead and confirm consensus on this (momentarily switching labels to T-lang for rfcbot):\n\n@rfcbot merge"
+    },
+    {
+      "id": 1104746486,
+      "author": "rfcbot",
+      "created_at": "2022-04-21T05:55:43Z",
+      "updated_at": "2022-04-21T17:02:31Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @cramertj\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [x] @pnkfelix\n* [ ] @scottmcm\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1104746934,
+      "author": "joshtriplett",
+      "created_at": "2022-04-21T05:56:33Z",
+      "updated_at": "2022-04-21T05:56:33Z",
+      "body": "@rfcbot f? @RalfJung "
+    },
+    {
+      "id": 1104748946,
+      "author": "joshtriplett",
+      "created_at": "2022-04-21T05:59:55Z",
+      "updated_at": "2022-04-21T05:59:55Z",
+      "body": "@rfcbot concern confirmation-from-ralf\n\n@RalfJung, can we get explicit confirmation in this issue that Stacked Borrows won't have an issue with this anymore?"
+    },
+    {
+      "id": 1105478586,
+      "author": "rfcbot",
+      "created_at": "2022-04-21T17:07:36Z",
+      "updated_at": "2022-04-21T17:07:36Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/96268#issuecomment-1104746486). :bell:"
+    },
+    {
+      "id": 1114288802,
+      "author": "rfcbot",
+      "created_at": "2022-05-01T17:12:34Z",
+      "updated_at": "2022-05-01T17:12:34Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/96268#issuecomment-1104746486), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    },
+    {
+      "id": 1117678149,
+      "author": "nikomatsakis",
+      "created_at": "2022-05-04T18:39:58Z",
+      "updated_at": "2022-05-04T18:39:58Z",
+      "body": "@rfcbot fcp reviewed"
+    }
+  ]
+}

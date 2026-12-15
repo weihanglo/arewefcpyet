@@ -1,0 +1,53 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 58184,
+  "title": "Stabilize (only) the never type",
+  "kind": "issue",
+  "state": "closed",
+  "author": "SimonSapin",
+  "created_at": "2019-02-05T13:12:25Z",
+  "closed_at": "2019-11-21T17:52:22Z",
+  "labels": [
+    "A-never-type",
+    "B-unstable",
+    "C-tracking-issue",
+    "T-lang"
+  ],
+  "comments": [
+    {
+      "id": 460640986,
+      "author": "withoutboats",
+      "created_at": "2019-02-05T13:40:11Z",
+      "updated_at": "2019-02-05T13:40:11Z",
+      "body": "@rfcbot fcp merge\n\nThere is currently a lack of consensus regarding the change to fallback and how to handle edge case breakages. I don't believe there is any reason this change has to be tied together with making `!` usable from stable, for which we have a strong consensus and a lot of groundwork laid. I think its a reasonable way to move forward for us to separate these two changes, so we can stabilize `!` now without blocking it (and by extension, `TryFrom`) on reaching consensus about the fallback changes."
+    },
+    {
+      "id": 460640988,
+      "author": "rfcbot",
+      "created_at": "2019-02-05T13:40:12Z",
+      "updated_at": "2019-10-15T13:38:54Z",
+      "body": "Team member @withoutboats has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Centril\n* [x] @aturon\n* [ ] @cramertj\n* [x] @eddyb\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n* [x] @withoutboats\n\nConcerns:\n\n* ~~eddybs-concern-on-the-other-issue~~ resolved by https://github.com/rust-lang/rust/issues/58184#issuecomment-541583948\n* motivation-to-change-fallback (https://github.com/rust-lang/rust/issues/58184#issuecomment-460697760)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 460697760,
+      "author": "cramertj",
+      "created_at": "2019-02-05T16:11:16Z",
+      "updated_at": "2019-02-05T16:11:16Z",
+      "body": "@rfcbot concern motivation-to-change-fallback\n\nI'm concerned that if we stabilize `!` now without the fallback change then there won't be sufficient motivation for us to land the fallback change later, and we'll lose out on a feature that would have made the language better. IMO we should go ahead with the full stabilization-- there are inference changes that we don't currently warn against, but we've traditionally allowed such breakages in other places and I don't believe this change is more significant or detrimental."
+    },
+    {
+      "id": 460764673,
+      "author": "Centril",
+      "created_at": "2019-02-05T19:10:22Z",
+      "updated_at": "2019-02-05T19:10:22Z",
+      "body": "@rfcbot concern eddybs-concern-on-the-other-issue\n\nSee https://github.com/rust-lang/rust/issues/57012#issuecomment-460740678."
+    },
+    {
+      "id": 541583948,
+      "author": "Centril",
+      "created_at": "2019-10-14T09:49:22Z",
+      "updated_at": "2019-10-14T09:49:22Z",
+      "body": "Indeed it has.\n\n@rfcbot resolve eddybs-concern-on-the-other-issue"
+    }
+  ]
+}

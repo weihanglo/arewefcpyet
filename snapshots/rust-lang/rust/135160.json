@@ -1,0 +1,120 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 135160,
+  "title": "aarch64-softfloat: forbid enabling the neon target feature",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "RalfJung",
+  "created_at": "2025-01-06T15:24:01Z",
+  "closed_at": "2025-05-23T03:21:00Z",
+  "labels": [
+    "A-attributes",
+    "I-lang-radar",
+    "S-waiting-on-bors",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 2825099095,
+      "author": "tmandry",
+      "created_at": "2025-04-23T18:00:21Z",
+      "updated_at": "2025-04-23T18:00:21Z",
+      "body": "@rfcbot fcp merge"
+    },
+    {
+      "id": 2825099172,
+      "author": "rfcbot",
+      "created_at": "2025-04-23T18:00:22Z",
+      "updated_at": "2025-04-23T18:00:24Z",
+      "body": "Team member @tmandry has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @joshtriplett\n* [ ] @nikomatsakis\n* [ ] @scottmcm\n* [x] @tmandry\n* [ ] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2842860890,
+      "author": "tmandry",
+      "created_at": "2025-04-30T18:01:38Z",
+      "updated_at": "2025-04-30T18:01:38Z",
+      "body": "@rfcbot fcp cancel"
+    },
+    {
+      "id": 2842861061,
+      "author": "rfcbot",
+      "created_at": "2025-04-30T18:01:40Z",
+      "updated_at": "2025-04-30T18:01:40Z",
+      "body": "@tmandry proposal cancelled."
+    },
+    {
+      "id": 2842862611,
+      "author": "tmandry",
+      "created_at": "2025-04-30T18:02:09Z",
+      "updated_at": "2025-04-30T18:02:09Z",
+      "body": "@rfcbot fcp merge\n\nMy new proposal is to allow this but with an FCW warning in deps, so people who actually want the current behavior have a good workaround.\n\n@rfcbot concern make it a future compat warning instead of hard breakage"
+    },
+    {
+      "id": 2842862699,
+      "author": "rfcbot",
+      "created_at": "2025-04-30T18:02:11Z",
+      "updated_at": "2025-04-30T18:03:38Z",
+      "body": "Team member @tmandry has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [ ] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nConcerns:\n\n* make it a future compat warning instead of hard breakage (https://github.com/rust-lang/rust/pull/135160#issuecomment-2842862611)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2842865692,
+      "author": "traviscross",
+      "created_at": "2025-04-30T18:03:31Z",
+      "updated_at": "2025-04-30T18:03:31Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 2864354602,
+      "author": "traviscross",
+      "created_at": "2025-05-08T21:25:02Z",
+      "updated_at": "2025-05-08T21:25:02Z",
+      "body": "@rfcbot cancel"
+    },
+    {
+      "id": 2864354653,
+      "author": "rfcbot",
+      "created_at": "2025-05-08T21:25:05Z",
+      "updated_at": "2025-05-08T21:25:05Z",
+      "body": "@traviscross proposal cancelled."
+    },
+    {
+      "id": 2864355613,
+      "author": "traviscross",
+      "created_at": "2025-05-08T21:25:38Z",
+      "updated_at": "2025-05-08T21:25:38Z",
+      "body": "Proposing for FCP as a FCW, and I'll copy over the existing checkboxes.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 2864355671,
+      "author": "rfcbot",
+      "created_at": "2025-05-08T21:25:40Z",
+      "updated_at": "2025-05-08T21:25:54Z",
+      "body": "Team member @traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [ ] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2864359890,
+      "author": "traviscross",
+      "created_at": "2025-05-08T21:28:12Z",
+      "updated_at": "2025-05-08T21:28:12Z",
+      "body": "@rfcbot ping"
+    },
+    {
+      "id": 2864360059,
+      "author": "rfcbot",
+      "created_at": "2025-05-08T21:28:18Z",
+      "updated_at": "2025-05-08T21:28:18Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/135160#issuecomment-2864355671). :bell:"
+    },
+    {
+      "id": 2889221618,
+      "author": "rfcbot",
+      "created_at": "2025-05-18T21:30:26Z",
+      "updated_at": "2025-05-18T21:30:26Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/135160#issuecomment-2864355671), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

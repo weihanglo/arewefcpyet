@@ -1,0 +1,44 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 47152,
+  "title": "Don't force-enable frame pointers when generating debug info",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "dotdash",
+  "created_at": "2018-01-03T11:10:21Z",
+  "closed_at": "2018-03-02T19:22:33Z",
+  "labels": [
+    "S-inactive",
+    "T-compiler"
+  ],
+  "comments": [
+    {
+      "id": 358375205,
+      "author": "nikomatsakis",
+      "created_at": "2018-01-17T17:14:13Z",
+      "updated_at": "2018-01-18T15:55:11Z",
+      "body": "It seems like an FCP is a good idea. \n\n@rfcbot fcp merge\n\nI propose that we **merge** this PR, which will add an insta-stable `-C` flag for controlling frame pointer elimination. It would be good if @dotdash (or @michaelwoerister) can give a summary of the precise flag and its behavior, though.\n\nThe reason to make it instastable is basically that we want people to be able to use it on stable so they can do profiling, which is an important use case. It also seems like a pretty easy thing to commit to supporting in some form going forward (and, at worst, it can be deprecated and become a sort of no-op). I would also be ok with adding a `-Z` flag and doing a stabilization period, though, so that is the primary alternative. \n\n**UPDATE:** I realize now that the state of the PR is not what I described. My bad. To be clear, what we are voting on is:\n\n1. approving a new insta-stable option `-C force-frame-pointer` \n2. including frame pointers by default when debugging\n\nAs @michaelwoerister [points out here](https://github.com/rust-lang/rust/pull/47152#issuecomment-358627092), we may want some nice cargo tooling around this too. "
+    },
+    {
+      "id": 358375207,
+      "author": "rfcbot",
+      "created_at": "2018-01-17T17:14:14Z",
+      "updated_at": "2018-01-24T13:41:52Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @Zoxc\n* [x] @arielb1\n* [x] @cramertj\n* [x] @eddyb\n* [x] @estebank\n* [x] @jseyfried\n* [x] @michaelwoerister\n* [x] @nikomatsakis\n* [x] @nrc\n* [x] @petrochenkov\n* [x] @pnkfelix\n\nNo concerns currently listed.\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/RFCBOT.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 360137584,
+      "author": "rfcbot",
+      "created_at": "2018-01-24T13:42:10Z",
+      "updated_at": "2018-01-24T13:42:10Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/47152#issuecomment-358375207). :bell:"
+    },
+    {
+      "id": 362808476,
+      "author": "rfcbot",
+      "created_at": "2018-02-03T13:51:26Z",
+      "updated_at": "2018-02-03T13:51:26Z",
+      "body": "The final comment period is now complete."
+    }
+  ]
+}

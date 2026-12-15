@@ -1,0 +1,206 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 148605,
+  "title": "Stabilize the `supertrait_item_shadowing` feature",
+  "kind": "pull_request",
+  "state": "open",
+  "author": "Amanieu",
+  "created_at": "2025-11-06T20:01:23Z",
+  "closed_at": null,
+  "labels": [
+    "A-compiler-builtins",
+    "I-lang-radar",
+    "S-blocked",
+    "T-compiler",
+    "T-lang",
+    "T-types",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "relnotes",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 3582249766,
+      "author": "joshtriplett",
+      "created_at": "2025-11-26T16:52:59Z",
+      "updated_at": "2025-11-26T16:52:59Z",
+      "body": "Based on the stabilization report, I think this is ready to start a stabilization FCP:\n\n@rfcbot merge lang"
+    },
+    {
+      "id": 3582249995,
+      "author": "rust-rfcbot",
+      "created_at": "2025-11-26T16:53:02Z",
+      "updated_at": "2025-11-26T17:22:55Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [x] @scottmcm\n* [ ] @tmandry\n* [ ] @traviscross\n\nConcerns:\n\n* pending-reference-pr (https://github.com/rust-lang/rust/pull/148605#issuecomment-3582413736)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3582360537,
+      "author": "scottmcm",
+      "created_at": "2025-11-26T17:11:27Z",
+      "updated_at": "2025-11-26T17:11:27Z",
+      "body": "The one thing I'm thinking about here is cases that are in the other order, perhaps because of upgrading minor versions of different packages on different schedules -- like the super trait had the method first then the sub-trait got it later.  So I do wonder if there would be a way to have a warning to attempt to detect *that* problem at the callsite as more than allow-by-default, but I can't really come up with one.\n\nOverall this will certainly be helpful, and any potential footgun from picking the sub-trait feels better (or at least no worse) than existing footguns from a type adding an inherent method that hides a trait method.\n@rfcbot reviewed\n\nI suspect there's more work that would be nice as a follow-up (that allow-by-default lint would be a good thing to start the \"I'm a popular library that wants to be extra careful about what I'm doing\" group we've talked about before, and we'll plausibly find some interesting cases around different signatures that might change linting) but none of that's blocking."
+    },
+    {
+      "id": 3582413736,
+      "author": "traviscross",
+      "created_at": "2025-11-26T17:22:49Z",
+      "updated_at": "2025-11-26T19:45:18Z",
+      "body": "@rfcbot concern pending-reference-pr\n\nThe stabilization affects the rules of method resolution and of name resolution.  Let's write these rules out in the Reference.  Method resolution is documented and the rules for this can be integrated there.  Name resolution is currently a stub (but not for much longer, due to @yaahc's work in collaboration with @petrochenkov); in that case, the specific rules for this can be added to the stub and will be later integrated when the chapter is filled in.\n\nFor my part, generally, as a lang matter, I want to see the proposed language for the Reference before checking a box or proposing FCP myself (it's OK if there's further editorial work to do), as reviewing the proposed Reference text is part of understanding the change we're making to Rust.  Consequently, I don't think something should go into FCP before that language is available.  For that reason, I'll file a concern here.\n"
+    },
+    {
+      "id": 3582960660,
+      "author": "traviscross",
+      "created_at": "2025-11-26T19:40:31Z",
+      "updated_at": "2025-11-26T19:40:31Z",
+      "body": "@rfcbot cancel"
+    },
+    {
+      "id": 3582960741,
+      "author": "rust-rfcbot",
+      "created_at": "2025-11-26T19:40:33Z",
+      "updated_at": "2025-11-26T19:40:33Z",
+      "body": "@traviscross proposal cancelled."
+    },
+    {
+      "id": 3582961451,
+      "author": "traviscross",
+      "created_at": "2025-11-26T19:40:48Z",
+      "updated_at": "2025-11-26T19:43:34Z",
+      "body": "@rfcbot fcp merge lang types"
+    },
+    {
+      "id": 3582961541,
+      "author": "rust-rfcbot",
+      "created_at": "2025-11-26T19:40:50Z",
+      "updated_at": "2025-11-26T19:43:42Z",
+      "body": "Error encounted:\nProvided team `lang types` is invalid"
+    },
+    {
+      "id": 3582962283,
+      "author": "traviscross",
+      "created_at": "2025-11-26T19:41:05Z",
+      "updated_at": "2025-11-26T23:52:08Z",
+      "body": "@rfcbot fcp merge lang,types\n\n(We still need a Reference PR.  I'll refile my concern for this.  I'm reproposing FCP anyway so as to be able to recheck the boxes that have already been checked.)\n\nThis proposed FCP includes the rename of the lints in https://github.com/rust-lang/rust/pull/148605#issuecomment-3525414326."
+    },
+    {
+      "id": 3582962396,
+      "author": "rust-rfcbot",
+      "created_at": "2025-11-26T19:41:07Z",
+      "updated_at": "2026-08-22T09:39:53Z",
+      "body": "@traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @BoxyUwU\n* [x] @jackh726\n* [x] @joshtriplett\n* [x] @lcnr\n* [x] @nikomatsakis\n* [ ] @oli-obk\n* [x] @scottmcm\n* [x] @spastorino\n* [x] @tmandry\n* [x] @traviscross\n\nConcerns:\n\n* ~~implementation-confidence~~ resolved by https://github.com/rust-lang/rust/pull/148605#issuecomment-5379587450\n* ~~inconsistent-name-res-semantics~~ resolved by https://github.com/rust-lang/rust/pull/148605#issuecomment-5379590706\n* ~~pending-reference-pr~~ resolved by https://github.com/rust-lang/rust/pull/148605#issuecomment-3849926610\n* ~~rename-lints~~ resolved by https://github.com/rust-lang/rust/pull/148605#issuecomment-3638219804\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3582964236,
+      "author": "traviscross",
+      "created_at": "2025-11-26T19:41:48Z",
+      "updated_at": "2025-11-26T19:41:59Z",
+      "body": "@rfcbot concern pending-reference-pr\n\nThe stabilization affects the rules of method resolution and of name resolution.  Let's write these rules out in the Reference.  Method resolution is documented and the rules for this can be integrated there.  Name resolution is currently a stub (but not for much longer, due to @yaahc's work in collaboration with @petrochenkov); in that case, the specific rules for this can be added to the stub and will be later integrated when the chapter is filled in.\n\nFor my part, generally, as a lang matter, I want to see the proposed language for the Reference before checking a box or proposing FCP myself (it's OK if there's further editorial work to do), as reviewing the proposed Reference text is part of understanding the change we're making to Rust.  Consequently, I don't think something should go into FCP before that language is available.  For that reason, I'll file a concern here.\n\n(Originally https://github.com/rust-lang/rust/pull/148605#issuecomment-3582413736.)"
+    },
+    {
+      "id": 3583346927,
+      "author": "tmandry",
+      "created_at": "2025-11-26T22:02:55Z",
+      "updated_at": "2025-11-26T22:02:55Z",
+      "body": "Having reviewed the RFC text, I feel like I understand this change well enough to check a box. The reference PR will still be useful to check for any potential surprises, and I'll lean on the concern filed by @traviscross for that.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 3583574352,
+      "author": "traviscross",
+      "created_at": "2025-11-26T23:51:09Z",
+      "updated_at": "2025-11-26T23:51:09Z",
+      "body": "@rfcbot concern rename-lints\n\nSo we don't lose track of it, I'll file a concern too about the fact that the lints need to be renamed in accordance with https://github.com/rust-lang/rust/pull/148605#issuecomment-3525414326.  The proposed FCP includes that decision (which I'll now edit into the comment proposing FCP).\n"
+    },
+    {
+      "id": 3638219804,
+      "author": "traviscross",
+      "created_at": "2025-12-10T17:35:57Z",
+      "updated_at": "2025-12-10T17:35:57Z",
+      "body": "Based on https://github.com/rust-lang/rust/pull/149532 merging...\n\n@rfcbot resolve rename-lints"
+    },
+    {
+      "id": 3779579264,
+      "author": "nikomatsakis",
+      "created_at": "2026-01-21T16:46:54Z",
+      "updated_at": "2026-01-21T16:50:21Z",
+      "body": "@rfcbot reviewed\n\nFor the record, I do not believe the behavior of associated consts should be different than the behavior of associated types and friends. However, given that we are currently giving an \"ambiguity error\" in that case we can presumably make it work later on.\n\nWhat I would not want is that it resolves successfully but favors the supertrait instead of the subtrait or something like that."
+    },
+    {
+      "id": 3849926610,
+      "author": "traviscross",
+      "created_at": "2026-02-04T21:49:58Z",
+      "updated_at": "2026-02-04T21:51:48Z",
+      "body": "Thanks to @Amanieu for adding the rule about path-based resolution to the Reference (see https://github.com/rust-lang/rust/pull/148605#issuecomment-3582964236).  With that:\n\n@rfcbot resolve pending-reference-pr\n@rfcbot reviewed\n\n(We still need to approve the Reference PR before this PR merges; that's a separate matter and is what is tracked by `S-waiting-on-documentation`)."
+    },
+    {
+      "id": 3849928730,
+      "author": "rust-rfcbot",
+      "created_at": "2026-02-04T21:50:32Z",
+      "updated_at": "2026-02-04T21:50:32Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/148605#issuecomment-3582962396). :bell:"
+    },
+    {
+      "id": 3853046997,
+      "author": "BoxyUwU",
+      "created_at": "2026-02-05T11:34:43Z",
+      "updated_at": "2026-02-05T11:34:43Z",
+      "body": "@rfcbot concern implementation-confidence"
+    },
+    {
+      "id": 3853051038,
+      "author": "BoxyUwU",
+      "created_at": "2026-02-05T11:35:28Z",
+      "updated_at": "2026-02-05T11:35:28Z",
+      "body": "@rfcbot concern inconsistent-name-res-semantics"
+    },
+    {
+      "id": 5379587450,
+      "author": "BoxyUwU",
+      "created_at": "2026-08-22T09:38:53Z",
+      "updated_at": "2026-08-22T09:38:53Z",
+      "body": "@rfcbot resolve implementation-confidence\n\nI'd missed jacks comment here before"
+    },
+    {
+      "id": 5379590706,
+      "author": "BoxyUwU",
+      "created_at": "2026-08-22T09:39:46Z",
+      "updated_at": "2026-08-22T09:39:46Z",
+      "body": "@rfcbot resolve inconsistent-name-res-semantics"
+    },
+    {
+      "id": 5379591238,
+      "author": "rust-rfcbot",
+      "created_at": "2026-08-22T09:39:56Z",
+      "updated_at": "2026-08-22T09:39:56Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/148605#issuecomment-3582962396). :bell:"
+    },
+    {
+      "id": 5492031604,
+      "author": "rust-rfcbot",
+      "created_at": "2026-09-01T09:40:51Z",
+      "updated_at": "2026-09-01T09:40:51Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/148605#issuecomment-3582962396), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    },
+    {
+      "id": 5495239430,
+      "author": "jackh726",
+      "created_at": "2026-09-01T14:08:44Z",
+      "updated_at": "2026-09-01T14:09:31Z",
+      "body": "@rfcbot merge types\n\nRedoing FCP because item shadowing for associated types/consts have been added."
+    },
+    {
+      "id": 5495248719,
+      "author": "jackh726",
+      "created_at": "2026-09-01T14:09:25Z",
+      "updated_at": "2026-09-01T14:11:17Z",
+      "body": "@rfcbot merge types\n\nRedoing FCP because item shadowing for associated types/consts have been added."
+    },
+    {
+      "id": 5495265479,
+      "author": "jackh726",
+      "created_at": "2026-09-01T14:10:36Z",
+      "updated_at": "2026-09-01T14:11:26Z",
+      "body": "@rfcbot merge types\n\nRedoing FCP because item shadowing for associated types/consts have been added."
+    }
+  ]
+}

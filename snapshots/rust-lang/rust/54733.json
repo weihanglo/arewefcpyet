@@ -1,0 +1,62 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 54733,
+  "title": "Stabilize rustdoc theme options",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "GuillaumeGomez",
+  "created_at": "2018-10-01T22:43:48Z",
+  "closed_at": "2019-11-18T22:09:10Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-rustdoc",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 439163571,
+      "author": "QuietMisdreavus",
+      "created_at": "2018-11-15T19:36:01Z",
+      "updated_at": "2018-11-15T19:36:01Z",
+      "body": "@Mark-Simulacrum This still needs tests and needs to move the docs to the stable page (and now has a merge conflict because it was written before the CLI centralization), but we can at least ping everyone...\n\n@rust-lang/rustdoc This PR proposes to stabilize the `--themes` and `--theme-checker` flags, which allow users to add their own themes to a specific set of docs. These were introduced at the same time as the initial dark theme, and have a safeguard to ensure that a theme is covering the same elements as the default \"light\" theme.\n\nOne thing that is *not* being stabilized, and likely will not ever be stabilized, is the CSS rules themselves, or the semantic tag layout of the docs. This means that themes are able to \"break\" between versions, as we add or remove things from the default themes. Historically we have never made this promise (and specifically declared the layout perma-unstable in the initial `--themes` discussion and the discussion around `--extend-css`), but the fact that it can cause the same doc command with a certain custom theme to break between versions is something to note. (In fact this is partly why i'm hesitant to stabilize this - i'm not aware of anything else that follows this kind of rule.)\n\n@rfcbot fcp merge\n\n@rfcbot concern stability of css rules"
+    },
+    {
+      "id": 439163576,
+      "author": "rfcbot",
+      "created_at": "2018-11-15T19:36:01Z",
+      "updated_at": "2019-05-24T19:07:21Z",
+      "body": "Team member @QuietMisdreavus has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @GuillaumeGomez\n* [x] @QuietMisdreavus\n* [ ] @ollie27\n* [ ] @onur\n* [x] @steveklabnik\n\nConcerns:\n\n* ~~documentation~~ resolved by https://github.com/rust-lang/rust/pull/54733#issuecomment-495757521\n* ~~don't fail when building docs~~ resolved by https://github.com/rust-lang/rust/pull/54733#issuecomment-495757521\n* ~~stability of css rules~~ resolved by https://github.com/rust-lang/rust/pull/54733#issuecomment-494980337\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 494980337,
+      "author": "QuietMisdreavus",
+      "created_at": "2019-05-22T21:27:53Z",
+      "updated_at": "2019-05-22T21:27:53Z",
+      "body": "I'd stalled looking back at this because my opinion hadn't changed - i didn't see much use for stabilizing the flags as-is because of the stability question i raised in the initial FCP. Because `--themes` hard-errors when the theme rules differ, we open ourselves up to situations where the same command will work on one version, but fail the next. To me, that's a stability violation.\n\nHowever, @najamelan raises a viable alternative. If we make `--themes` only *warn* on rule differences, and continue to add it to documentation anyway, it provides a backstop against the stability problem, by allowing documentation to continue being built on version upgrades. The custom theme may not be 100% working, but the default themes will continue to ship with rustdoc, so the documentation is still usable. We can keep `--theme-checker` around as a CI tool to ensure that our builtin themes are properly working. This also allows people to experiment with in-progress themes, as mentioned.\n\nNote that if we want to allow users to create themes using SCSS/Sass, we would need to give rustdoc the ability to compile them. I checked what docs.rs used for its own SCSS stylesheet, and it looks like it uses the [`sass-rs`](https://crates.io/crates/sass-rs) crate. Since that bundles in the source of libsass, it wouldn't create a new build dependency for rustdoc if we started using that. (We've used this rationale to reject switching our client-side JavaScript to TypeScript or the like.) However, i don't want to introduce that as a prerequisite for this PR. It will be a nice thing to add in the future to facilitate theme development, but for now we can keep our CSS as-is.\n\nHowever, one thing that this feature completely lacks right now is any documentation. The flag isn't even mentioned in the Rustdoc Book's \"Unstable Features\" section, and this PR as it is right now would create a stable feature that has no documentation.\n\nSo, i guess, to make me willing to accept this feature getting stabilized, two things need to happen:\n\n* Change `--themes` to emit warnings and to not exit early on theme differences. (I'm not sure how the theme check code emits information about rule differences, but it should be configured to emit warnings when called from `--themes` and errors when called from `--theme-checker`.)\n* Add documentation to the Rustdoc Book about the use of the flag. Right now it can be basic, but i would like to extend it in the future into a bigger \"theming guide\", especially if we decide to switch our themes to SCSS or Sass.\n\n@rfcbot resolve stability of css rules\n\n@rfcbot concern don't fail when building docs\n\n@rfcbot concern documentation"
+    },
+    {
+      "id": 495757521,
+      "author": "QuietMisdreavus",
+      "created_at": "2019-05-24T19:07:18Z",
+      "updated_at": "2019-05-24T19:07:18Z",
+      "body": "After talking with Guillaume on Discord, i've gone ahead and pushed the test to his branch myself. With that, i personally believe this is ready to go! Time to unlock rfcbot!\n\n@rfcbot resolve don't fail when building docs\n\n@rfcbot resolve documentation"
+    },
+    {
+      "id": 495757545,
+      "author": "rfcbot",
+      "created_at": "2019-05-24T19:07:22Z",
+      "updated_at": "2019-05-24T19:07:22Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/54733#issuecomment-439163576). :bell:"
+    },
+    {
+      "id": 498386296,
+      "author": "rfcbot",
+      "created_at": "2019-06-03T19:07:46Z",
+      "updated_at": "2019-06-03T19:07:46Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/54733#issuecomment-439163576), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 13713,
+  "title": "fix(toml): Warn, rather than fail publish, if a target is excluded",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "epage",
+  "created_at": "2024-04-05T19:02:36Z",
+  "closed_at": "2024-04-29T18:52:23Z",
+  "labels": [
+    "A-manifest",
+    "Command-package",
+    "S-waiting-on-bors",
+    "T-cargo",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 2049848355,
+      "author": "epage",
+      "created_at": "2024-04-11T14:38:47Z",
+      "updated_at": "2024-04-11T15:12:20Z",
+      "body": "Starting the conversation on the behavior changes in parallel to the review of the implementation\n\nThis change snapshots implicit build targets into the published package, making them explicit.\n\nImmediate benefits\n- Makes implicit targets, explicit-without-path targets, and explicit-with-path targets consistent for error reporting (#13456) and for intentionally excluding targets (not needing `--allow-dirty` (as discussed in #13695)\n- Disallows adding `build.rs` to vendored source (#5806)\n- As a crate maintainer, makes it easier to inspect what the published result is\n\nThis unblocks\n- Performance optimizations.  This allows us to shift all of the burden onto TOML parsing which would likely be easier to optimize\n- crates.io specializing their rendering on bin vs lib (rust-lang/crates.io#5882, rust-lang/crates.io#814)\n\nBehavior changes that I'm looking for consensus on:\n- Switching some publish errors to warnings\n  - Excluded implicit target\n    - Before: silently ignored\n    - After: ignored with warning\n  - Excluded explicit target without a path\n    - Before: error since a path can't be discovered\n    - After: ignored with warning\n  - Excluded explicit target with a path\n    - Before: error if its a bin/lib, silently ignored otherwise\n    - After: ignored with warning\n- Case mismatches\n  - Situations:\n    - Implicit file target with alt case of (e.g. `src/Main.rs`)\n    - Implicit target search with alt case of (e.g. `Src/Bin/`)\n    - Explicit target without `path` whose `name` has different case than actual file\n    - Explicit target whose `path` has different case than the actual file\n  - Before:\n    - Publish worked\n    - Package would work on case-insensitive filesystems\n    - Package would fail on case-sensitive filesystems\n  - After:\n    - Ignored with a warning during publish\n  - Justification:\n    - This is a portability hazard, even within the same machine\n    - We've not seen people organically bring up the problem that their packages don't work on other platforms.  The main organic case situation was `cargo.toml` and that mostly came about because windows users didn't think to add the required case.  This is the opposite.\n    - These case mismatches could be indicative of more fundamental case problems and this could have a long tail of holes to patch\n  - Alternative: normalize the case\n    - One option is to use `canonicalize` but that will also resolve symlinks\n    - We could enumerate directories and find a best match.  This avoids \"how is case-insensitivity implemented\" because the cases we care about are ASCII.  However, we don't really know whether the filesystem is case-sensitive or not\n\nSee [changes to `tests/testsuite/package.rs`](https://github.com/epage/cargo/compare/bb9b3fdac8f7bbf7b4da341efa098d3b5865172f..db884b5171e74401a97dd484fc4319c34f62d74d#diff-536dea47bdf1670f771547855b858c1507baad3565eefe663ada0b1954134b7d), particularly `normalize_case` and `discovery*` tests\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 2049848418,
+      "author": "rfcbot",
+      "created_at": "2024-04-11T14:38:48Z",
+      "updated_at": "2024-04-24T02:30:43Z",
+      "body": "Team member @epage has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Eh2406\n* [x] @Muscraft\n* [x] @arlosi\n* [x] @ehuss\n* [x] @epage\n* [ ] @joshtriplett\n* [x] @weihanglo\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2067547006,
+      "author": "rfcbot",
+      "created_at": "2024-04-20T04:28:23Z",
+      "updated_at": "2024-04-20T04:28:23Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/cargo/pull/13713#issuecomment-2049848418). :bell:"
+    }
+  ]
+}

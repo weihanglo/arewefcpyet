@@ -1,0 +1,50 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 88561,
+  "title": "Allow redirecting subprocess stdout to our stderr etc.",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "ijackson",
+  "created_at": "2021-09-01T16:02:27Z",
+  "closed_at": "2023-09-07T22:51:59Z",
+  "labels": [
+    "A-process",
+    "A-testsuite",
+    "S-waiting-on-author",
+    "T-infra",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "needs-fcp"
+  ],
+  "comments": [
+    {
+      "id": 1640527595,
+      "author": "dtolnay",
+      "created_at": "2023-07-18T16:10:15Z",
+      "updated_at": "2023-07-18T16:10:15Z",
+      "body": "@rust-lang/libs-api:\n@rfcbot fcp merge\n\nThis PR makes it possible to spawn `Command` in a way that redirects the child process's stderr to invoking program's stdout, or vice versa, which is not previously expressible in a safe or portable way.\n\nSort of like `2>&1` in shell.\n\n```rust\nlet child = Command::new(\"whoami\")\n    .stdout(std::io::stderr())\n    .spawn()?;\n```"
+    },
+    {
+      "id": 1640527626,
+      "author": "rfcbot",
+      "created_at": "2023-07-18T16:10:16Z",
+      "updated_at": "2023-07-25T14:31:16Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Amanieu\n* [ ] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [x] @m-ou-se\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1649966893,
+      "author": "rfcbot",
+      "created_at": "2023-07-25T14:35:45Z",
+      "updated_at": "2023-07-25T14:35:45Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/88561#issuecomment-1640527626). :bell:"
+    },
+    {
+      "id": 1665727385,
+      "author": "rfcbot",
+      "created_at": "2023-08-04T14:42:37Z",
+      "updated_at": "2023-08-04T14:42:37Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/88561#issuecomment-1640527626), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

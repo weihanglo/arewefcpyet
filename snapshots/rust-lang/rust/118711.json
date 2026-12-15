@@ -1,0 +1,50 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 118711,
+  "title": "[rustdoc] Add `no-hidden-lines` codeblock attribute",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "GuillaumeGomez",
+  "created_at": "2023-12-07T15:35:57Z",
+  "closed_at": "2025-08-11T19:54:35Z",
+  "labels": [
+    "T-rustdoc"
+  ],
+  "comments": [
+    {
+      "id": 1847934086,
+      "author": "notriddle",
+      "created_at": "2023-12-08T22:44:54Z",
+      "updated_at": "2023-12-08T22:44:54Z",
+      "body": "@rfcbot fcp merge"
+    },
+    {
+      "id": 1847934126,
+      "author": "rfcbot",
+      "created_at": "2023-12-08T22:44:56Z",
+      "updated_at": "2023-12-09T16:24:26Z",
+      "body": "Team member @notriddle has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @GuillaumeGomez\n* [ ] @Manishearth\n* [ ] @Nemo157\n* [x] @aDotInTheVoid\n* [ ] @camelid\n* [ ] @jsha\n* [x] @notriddle\n\nConcerns:\n\n* is-this-a-bug (https://github.com/rust-lang/rust/pull/118711#issuecomment-1848454556)\n* why is this insta stable? (https://github.com/rust-lang/rust/pull/118711#issuecomment-1848332059)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1848332059,
+      "author": "aDotInTheVoid",
+      "created_at": "2023-12-09T08:56:22Z",
+      "updated_at": "2023-12-09T08:56:22Z",
+      "body": "@rfcbot concern why is this insta stable?\n\nOtherwise this looks good"
+    },
+    {
+      "id": 1848454556,
+      "author": "Manishearth",
+      "created_at": "2023-12-09T16:24:22Z",
+      "updated_at": "2023-12-09T16:24:22Z",
+      "body": "@rfcbot concern is-this-a-bug\n\nI'm not convinced the behavior where _indented_ pound symbols are hidden is not a bug. I didn't even know we did that, I always thought it only applied to lines that start with a pound symbol.\n\nIf we were designing the feature today I would have been pretty strongly against having it apply to all pound signs regardless of indentation.\n\nIt would be somewhat breaking but it's worth figuring out how many crates out there actually use this when indented."
+    },
+    {
+      "id": 1849075084,
+      "author": "GuillaumeGomez",
+      "created_at": "2023-12-10T20:28:56Z",
+      "updated_at": "2023-12-10T20:28:56Z",
+      "body": "> From the docs, line hiding only occurs on `# `, so the only time we need to do the replacement is `## ` => `# ` not `##[` => `#[`; that seems like it might be backwards compatible to fix (EDIT: or maybe if there are people using `###[` already to work around the issue, it could be an edition fix).\n\nThat's why I went with `raw` as tag originally. I can revert this part of the change if wanted. Might be worth checking if we can remove it.\n\n> @rfcbot concern is-this-a-bug\n> \n> I'm not convinced the behavior where _indented_ pound symbols are hidden is not a bug. I didn't even know we did that, I always thought it only applied to lines that start with a pound symbol.\n> \n> If we were designing the feature today I would have been pretty strongly against having it apply to all pound signs regardless of indentation.\n> \n> It would be somewhat breaking but it's worth figuring out how many crates out there actually use this when indented.\n\nI can send a PR tomorrow removing this behaviour so we can make a crater run."
+    }
+  ]
+}

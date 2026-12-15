@@ -1,0 +1,60 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 163364,
+  "title": "make semicolon_in_expressions_from_non_local_macros not report-in-deps",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "RalfJung",
+  "created_at": "2026-09-26T06:49:58Z",
+  "closed_at": "2026-10-05T20:19:42Z",
+  "labels": [
+    "I-lang-nominated",
+    "I-lang-radar",
+    "P-lang-drag-0",
+    "S-waiting-on-bors",
+    "S-waiting-on-review",
+    "T-compiler",
+    "T-lang",
+    "beta-accepted",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 5914522164,
+      "author": "joshtriplett",
+      "created_at": "2026-09-30T15:35:22Z",
+      "updated_at": "2026-09-30T15:35:22Z",
+      "body": "We talked about this in today's @rust-lang/lang meeting. We don't expect this to make the warning any more *targeted* to the crates affected (it's still always going to hit dependents rather than ), but it'll reduce the sheer *number* of hits in the ecoystem, and given the quantity that seems warranted while fixes are rolling out.\n\n@rfcbot merge lang\n\nWe should waive the 10-day period if we get all the checkboxes."
+    },
+    {
+      "id": 5914523285,
+      "author": "rust-rfcbot",
+      "created_at": "2026-09-30T15:35:26Z",
+      "updated_at": "2026-09-30T16:20:56Z",
+      "body": "@joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [x] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 5914611359,
+      "author": "traviscross",
+      "created_at": "2026-09-30T15:40:45Z",
+      "updated_at": "2026-09-30T15:40:45Z",
+      "body": "Thanks @RalfJung.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 5914613495,
+      "author": "scottmcm",
+      "created_at": "2026-09-30T15:40:53Z",
+      "updated_at": "2026-09-30T15:40:53Z",
+      "body": "Agreed we should avoid being too noisy initially if doing so is reasonable\n@rfcbot reviewed"
+    },
+    {
+      "id": 5914622343,
+      "author": "rust-rfcbot",
+      "created_at": "2026-09-30T15:41:29Z",
+      "updated_at": "2026-09-30T15:41:29Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/163364#issuecomment-5914523285). :bell:"
+    }
+  ]
+}

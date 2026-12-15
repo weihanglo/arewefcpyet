@@ -1,0 +1,47 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 97675,
+  "title": "Make `std::mem::needs_drop` accept `?Sized`",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "nvzqz",
+  "created_at": "2022-06-03T07:31:00Z",
+  "closed_at": "2022-06-17T02:32:28Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "needs-fcp"
+  ],
+  "comments": [
+    {
+      "id": 1145813588,
+      "author": "dtolnay",
+      "created_at": "2022-06-03T10:13:36Z",
+      "updated_at": "2022-06-03T10:13:36Z",
+      "body": "@rust-lang/libs-api:\n@rfcbot fcp merge\n\nI don't foresee this causing problems. `needs_drop` is defined as being allowed to be implemented conservatively, so in the worst case making it return `true` for \"weird\" unsized types would be okay.\n\nhttps://github.com/rust-lang/rust/blob/3a90bedb332d7d7eabfc1e98a1e3d96898579e1d/library/core/src/mem/mod.rs#L536-L540"
+    },
+    {
+      "id": 1145813603,
+      "author": "rfcbot",
+      "created_at": "2022-06-03T10:13:37Z",
+      "updated_at": "2022-06-20T10:17:42Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [x] @m-ou-se\n* [ ] @yaahc\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1147518156,
+      "author": "rfcbot",
+      "created_at": "2022-06-06T14:34:08Z",
+      "updated_at": "2022-06-06T14:34:08Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/97675#issuecomment-1145813603). :bell:"
+    },
+    {
+      "id": 1157735533,
+      "author": "rfcbot",
+      "created_at": "2022-06-16T14:37:10Z",
+      "updated_at": "2022-06-16T14:37:10Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/97675#issuecomment-1145813603), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

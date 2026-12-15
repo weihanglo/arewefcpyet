@@ -1,0 +1,46 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 86918,
+  "title": "Tracking Issue for `pin_deref_mut`",
+  "kind": "issue",
+  "state": "closed",
+  "author": "jonhoo",
+  "created_at": "2021-07-06T23:58:14Z",
+  "closed_at": "2024-10-14T19:24:10Z",
+  "labels": [
+    "C-tracking-issue",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 2311703775,
+      "author": "dtolnay",
+      "created_at": "2024-08-27T06:48:17Z",
+      "updated_at": "2024-08-27T06:48:17Z",
+      "body": "@rust-lang/libs-api:\n@rfcbot fcp merge\n\n[`.as_deref_mut()`](https://doc.rust-lang.org/nightly/core/pin/struct.Pin.html#method.as_deref_mut) is like `.get_mut().as_mut()`, but without enforcing an unnecessary `Ptr: Unpin`.\nIt is like `unsafe { .get_unchecked_mut() }.as_mut()`, but is unconditionally safe.\n\nThe use case arises in real-world code when you are implementing a trait that takes `self: Pin<&mut Self>` where the Self type of your impl is `Pin<Ptr>`. So what you have is something like `Pin<&mut Pin<Box<T>>>`, and want to delegate to the impl for `T` which takes `Pin<&mut T>`. Some examples:\n\nIn tokio: [`impl<P> AsyncRead for Pin<P>`](https://github.com/tokio-rs/tokio/blob/tokio-1.39.3/tokio/src/io/async_read.rs#L80-L86)\n\nIn hyper: [`impl<P> Read for Pin<P>`](https://github.com/hyperium/hyper/blob/v1.4.1/src/rt/io.rs#L298-L304)\n\nIn futures: [`impl<P> Stream for Pin<P>`](https://github.com/rust-lang/futures-rs/blob/0.3.30/futures-core/src/stream.rs#L112-L119)\n\nIn actix: [`impl<P, A> ActorFuture<A> for Pin<P>`](https://github.com/actix/actix/blob/actix-v0.13.5/actix/src/fut/future/mod.rs#L195-L204)\n\nIn libcore:\n\nhttps://github.com/rust-lang/rust/blob/bf662eb80838008acabc307dd64d84935ce3a20d/library/core/src/future/future.rs#L116-L122\n\nhttps://github.com/rust-lang/rust/blob/bf662eb80838008acabc307dd64d84935ce3a20d/library/core/src/async_iter/async_iter.rs#L99-L106\n\n\n"
+    },
+    {
+      "id": 2311703838,
+      "author": "rfcbot",
+      "created_at": "2024-08-27T06:48:20Z",
+      "updated_at": "2024-09-24T14:53:13Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [ ] @m-ou-se\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2371548800,
+      "author": "rfcbot",
+      "created_at": "2024-09-24T14:55:05Z",
+      "updated_at": "2024-09-24T14:55:05Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/86918#issuecomment--1983263458). :bell:"
+    },
+    {
+      "id": 2393899312,
+      "author": "rfcbot",
+      "created_at": "2024-10-04T14:55:11Z",
+      "updated_at": "2024-10-04T14:55:11Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/86918#issuecomment--1983263458), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

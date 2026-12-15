@@ -1,0 +1,58 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 76505,
+  "title": "Stabilize partition_in_place",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "slo1",
+  "created_at": "2020-09-09T04:48:23Z",
+  "closed_at": "2021-01-22T19:13:27Z",
+  "labels": [
+    "S-waiting-on-author",
+    "T-libs-api"
+  ],
+  "comments": [
+    {
+      "id": 709588225,
+      "author": "dtolnay",
+      "created_at": "2020-10-15T21:02:14Z",
+      "updated_at": "2020-10-15T21:02:14Z",
+      "body": "@rust-lang/libs: This PR stabilizes https://doc.rust-lang.org/1.47.0/std/iter/trait.Iterator.html#method.partition_in_place.\n\n```rust\npub trait Iterator {\n    ...\n\n    fn partition_in_place<'a, T, P>(self, predicate: P) -> usize\n    where\n        Self: Sized + DoubleEndedIterator<Item = &'a mut T>,\n        P: FnMut(&T) -> bool,\n        T: 'a {/*...*/}\n}\n```\n\nSome design questions from the tracking issue:\n\n- Is it maybe necessary to name it `partition_unstable_in_place` rather than `partition_in_place`, for symmetry with `sort`/`sort_unstable` and because the existing stable `Iterator::partition` is stable? Answer: not unless we'd want a stable in-place partition, but that would involve an allocated side buffer of displaced items and not something we would do. Stable partition in place isn't the common need that stable sort is.\n\n- Put the method on `Iterator` or `DoubleEndedIterator`? Answer: the behavior of the method involves enough forward work that I like it on `Iterator`. The `DoubleEndedIterator` methods are exclusively backward iterating.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 709588237,
+      "author": "rfcbot",
+      "created_at": "2020-10-15T21:02:16Z",
+      "updated_at": "2020-10-23T11:23:58Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @KodrAus\n* [x] @dtolnay\n* [ ] @sfackler\n* [ ] @withoutboats\n\nConcerns:\n\n* should-this-be-an-iter-method (https://github.com/rust-lang/rust/pull/76505#issuecomment-715282252)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 715222091,
+      "author": "rfcbot",
+      "created_at": "2020-10-23T09:28:39Z",
+      "updated_at": "2020-10-23T09:28:39Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/76505#issuecomment-709588237). :bell:"
+    },
+    {
+      "id": 715282252,
+      "author": "withoutboats",
+      "created_at": "2020-10-23T11:23:53Z",
+      "updated_at": "2020-10-23T11:23:53Z",
+      "body": "@rfcbot concern should-this-be-an-iter-method\n\nI'm vaguely concerned about the precedent set by this API addition, and I'd like to see more justification for it. It's a very strange and novel addition actually because of how it uses iterator, and I don't really see any big discussion of this.\n\n1. What is the motivation for this addition? What are the use cases that require it?\n2. The Iterator API is usually constructed as a by-value API: all of the adapters change the set of yielded members, they aren't designed to operate on an underlying collection in place. Is there any precedent in std for an in iterator that operates in place?\n3. Is there any precedent in std for the extremely unusual `where Self: DoubleEndedIterator<Item = &'mut T>` bound? I've never seen std restrict self type to a subtrait like this, or restrict the associated item via this trick. Is it normal?\n4. What types even meet this strange bound actually? Would it make more sense to just add this functionality to slice, instead of Iterator? I know there are some types that wouldn't be supported by that, but again this refers to the motivation question."
+    },
+    {
+      "id": 753322428,
+      "author": "m-ou-se",
+      "created_at": "2021-01-01T14:19:15Z",
+      "updated_at": "2021-01-01T14:19:15Z",
+      "body": "@rfcbot cancel"
+    },
+    {
+      "id": 753322430,
+      "author": "rfcbot",
+      "created_at": "2021-01-01T14:19:16Z",
+      "updated_at": "2021-01-01T14:19:16Z",
+      "body": "@m-ou-se proposal cancelled."
+    }
+  ]
+}

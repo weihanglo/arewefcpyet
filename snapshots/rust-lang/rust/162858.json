@@ -1,0 +1,71 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 162858,
+  "title": "Add extra types to `VaArgSafe`",
+  "kind": "pull_request",
+  "state": "open",
+  "author": "clarfonthey",
+  "created_at": "2026-09-16T17:09:27Z",
+  "closed_at": null,
+  "labels": [
+    "A-attributes",
+    "I-lang-radar",
+    "S-waiting-on-author",
+    "T-lang",
+    "T-libs",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 5701547086,
+      "author": "clarfonthey",
+      "created_at": "2026-09-16T17:15:28Z",
+      "updated_at": "2026-09-16T17:15:28Z",
+      "body": "@rfcbot merge libs,lang"
+    },
+    {
+      "id": 5701548195,
+      "author": "rust-rfcbot",
+      "created_at": "2026-09-16T17:15:32Z",
+      "updated_at": "2026-09-30T16:04:18Z",
+      "body": "@clarfonthey has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @ChrisDenton\n* [x] @Mark-Simulacrum\n* [ ] @cuviper\n* [x] @dtolnay\n* [x] @joshtriplett\n* [x] @nia-e\n* [x] @nikomatsakis\n* [x] @scottmcm\n* [ ] @the8472\n* [x] @thomcc\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\ncc @rust-lang/libs-ping: FCP proposed for libs, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 5701637461,
+      "author": "nia-e",
+      "created_at": "2026-09-16T17:21:37Z",
+      "updated_at": "2026-09-16T17:21:37Z",
+      "body": "The docs for `VaArgSafe::next_arg` [currently say](https://std.noratrieb.dev/x86_64-unknown-linux-gnu/std/ffi/struct.VaList.html#method.next_arg)\n> Currently, all types implementing VaArgSafe also implement Copy, but this may change in the future.\n\nthis should also be adjusted, but otherwise yeah this makes sense.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 5799203377,
+      "author": "traviscross",
+      "created_at": "2026-09-23T17:04:51Z",
+      "updated_at": "2026-09-25T05:38:01Z",
+      "body": "Thanks @clarfonthey.\n\n@rfcbot reviewed\n\nAnd thanks to @theemathas for catching that this would be breaking if `VaArgSafe` stabilized with Rust 1.99 so we could destabilize it to give us time in https://github.com/rust-lang/rust/pull/162909."
+    },
+    {
+      "id": 5799267752,
+      "author": "tmandry",
+      "created_at": "2026-09-23T17:08:38Z",
+      "updated_at": "2026-09-23T17:08:38Z",
+      "body": "@rfcbot reviewed\n\n+1, thanks @theemathas for the catch and @maxdexh for buying us time with #162909!"
+    },
+    {
+      "id": 5915050532,
+      "author": "rust-rfcbot",
+      "created_at": "2026-09-30T16:07:08Z",
+      "updated_at": "2026-09-30T16:07:08Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/162858#issuecomment-5701548195). :bell:"
+    },
+    {
+      "id": 6099491887,
+      "author": "rust-rfcbot",
+      "created_at": "2026-10-10T16:07:15Z",
+      "updated_at": "2026-10-10T16:07:15Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/162858#issuecomment-5701548195), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

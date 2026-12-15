@@ -1,0 +1,63 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 127436,
+  "title": "Decide on path forward for attributes on expressions",
+  "kind": "issue",
+  "state": "open",
+  "author": "traviscross",
+  "created_at": "2024-07-06T22:16:25Z",
+  "closed_at": null,
+  "labels": [
+    "C-discussion",
+    "F-stmt_expr_attributes",
+    "I-lang-radar",
+    "S-waiting-on-concerns",
+    "T-lang",
+    "disposition-merge",
+    "proposed-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 2233703384,
+      "author": "scottmcm",
+      "created_at": "2024-07-17T16:19:06Z",
+      "updated_at": "2024-07-17T16:19:06Z",
+      "body": "We had a short discussion about this in the lang triage meeting today.\n\nWe'd like to unblock progress here, but I had some concerns that I thought Tyler did a good job of phrasing: there might be a different between technically unambiguous and socially unambiguous.  I'd thus like to propose making a partial step, and potentially coming back later with additional motivation for more places if needed.\n\n**Proposal**: We stabilize attributes on *closures* and on *blocks*, like these\n```rust\nlet _x = #[foo] || 0;\nlet _y = #[foo] { 4 };\nlet _z = { #![foo] 2 };\n```\n\n@rfcbot fcp merge\n\n(Noting that attributes on *statements* are already stable.)"
+    },
+    {
+      "id": 2233703445,
+      "author": "rfcbot",
+      "created_at": "2024-07-17T16:19:08Z",
+      "updated_at": "2026-06-07T15:05:25Z",
+      "body": "@scottmcm has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [ ] @pnkfelix\n* [x] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nConcerns:\n\n* consider-handling-of-cold (https://github.com/rust-lang/rust/issues/127436#issuecomment-2576496106)\n* macros-in-lists (https://github.com/rust-lang/rust/issues/127436#issuecomment-2244128298)\n* we-should-figure-this-out-better (https://github.com/rust-lang/rust/issues/127436#issuecomment-2244535883)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2233714580,
+      "author": "traviscross",
+      "created_at": "2024-07-17T16:25:26Z",
+      "updated_at": "2024-07-17T16:25:26Z",
+      "body": "@rfcbot reviewed\n\nIn favor of taking an incremental step here.\n"
+    },
+    {
+      "id": 2244128298,
+      "author": "tmandry",
+      "created_at": "2024-07-23T02:24:18Z",
+      "updated_at": "2024-07-23T02:24:18Z",
+      "body": "I'm aligned on @scottmcm's proposal, assuming we can resolve concerns mentioned by @petrochenkov.\n\n@rfcbot reviewed\n@rfcbot concern macros-in-lists\n\n> Ideally proc macros should be able to turn 1 expression into multiple (including 0) expressions in this position, similarly to `cfg`s or macros in list contexts without separators.\n\nIt's definitely not clear to me what we want here. The original RFC makes no mention of macros or list contexts at all. Perhaps we should not include macros in this stabilization, and consider that question separately?"
+    },
+    {
+      "id": 2244535883,
+      "author": "scottmcm",
+      "created_at": "2024-07-23T08:07:19Z",
+      "updated_at": "2024-07-23T08:07:19Z",
+      "body": "Thanks for filing that, TC.  I'm also feeling unconfident in my own proposal, after the explorations.\n@rfcbot concern we-should-figure-this-out-better\n\n@WaffleLapkin, do you know which things people are more looking to be able to do right now that they can't?  What are people looking to be able to attribute? "
+    },
+    {
+      "id": 2576496106,
+      "author": "traviscross",
+      "created_at": "2025-01-08T00:50:56Z",
+      "updated_at": "2025-01-08T00:50:56Z",
+      "body": "@rfcbot concern consider-handling-of-cold\n\nFiling a concern so we remember to investigate the question raised by @dtolnay in https://github.com/rust-lang/rust/issues/127436#issuecomment-2576134477.  Note, to his point, that this does emit an error:\n\n```rust\nfn main() {\n    f((#[cold] || {}));\n    //~^ ERROR attributes on expressions are experimental\n    //~| WARN unnecessary parentheses around function argument\n}\n\nfn f(_: impl Fn()) {}\n```\n"
+    }
+  ]
+}

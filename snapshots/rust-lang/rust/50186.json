@@ -1,0 +1,49 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 50186,
+  "title": "Tracking issue for Cell::update",
+  "kind": "issue",
+  "state": "closed",
+  "author": "ghost",
+  "created_at": "2018-04-23T18:34:04Z",
+  "closed_at": "2025-04-24T12:05:11Z",
+  "labels": [
+    "B-unstable",
+    "C-tracking-issue",
+    "I-libs-radar",
+    "Libs-Small",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 2176956095,
+      "author": "Amanieu",
+      "created_at": "2024-06-18T20:55:21Z",
+      "updated_at": "2024-06-18T20:55:21Z",
+      "body": "We discussed this in the @rust-lang/libs-api meeting today and decided to stabilize `update` as-is (only for `T: Copy`).\n\nThe main reason is that, fundamentally, `update` is a convenience method meant to help with common use cases. The behavior of `take_update` is subtle, especially when the closure panics, and it is better for users who desire this behavior to explicitly write it out with `.set` and `.take`.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 2176956160,
+      "author": "rfcbot",
+      "created_at": "2024-06-18T20:55:23Z",
+      "updated_at": "2024-06-28T11:46:30Z",
+      "body": "Team member @Amanieu has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [ ] @m-ou-se\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2181651911,
+      "author": "rfcbot",
+      "created_at": "2024-06-20T22:24:35Z",
+      "updated_at": "2024-06-20T22:24:35Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/50186#issuecomment--2118011136). :bell:"
+    },
+    {
+      "id": 2198783432,
+      "author": "rfcbot",
+      "created_at": "2024-06-30T22:26:39Z",
+      "updated_at": "2024-06-30T22:26:39Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/50186#issuecomment--2118011136), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 58059,
+  "title": "deprecate before_exec in favor of unsafe pre_exec",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "RalfJung",
+  "created_at": "2019-02-01T18:54:35Z",
+  "closed_at": "2019-02-23T00:15:52Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 459873956,
+      "author": "alexcrichton",
+      "created_at": "2019-02-01T21:29:02Z",
+      "updated_at": "2019-02-01T21:29:02Z",
+      "body": "Thanks for this @RalfJung! \n\nIn terms of rollout I think we'll want to schedule this to be stabilized in the future when the replacement, `pre_exec`, is also on the stable channel. I think the `rustc_deprecated` tag, as written, will start warning immediately on nightly which provides a subpar experience for stable crates that test on all three versions. I'd recommend 1.37.0 because that means the replacement, `pre_exec`, has baked on stable for a full release.\n\nIn the documentation of `before_exec`, could it also be mentioned that the function, while stable and usable, is scheduled for a future deprecation. Additionally in the documentation for `pre_exec` in the safety section, I recall there being mentions on the issue about POSIX saying that it's only defined to do async-signal-safe things or something like that, so it may be worth adding language along those lines.\n\nFor other small pieces, could the formatting be updated where necessary to account for this change? There's a few argument lists out of sync and the tests aren't quite indented in an idiomatic way.\n\nFor the actual name itself and the plan, let's...\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 459873957,
+      "author": "rfcbot",
+      "created_at": "2019-02-01T21:29:03Z",
+      "updated_at": "2019-02-05T09:11:50Z",
+      "body": "Team member @alexcrichton has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Kimundi\n* [x] @SimonSapin\n* [x] @alexcrichton\n* [x] @dtolnay\n* [x] @sfackler\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 460564054,
+      "author": "rfcbot",
+      "created_at": "2019-02-05T09:13:30Z",
+      "updated_at": "2019-02-05T09:13:30Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/58059#issuecomment-459873957). :bell:"
+    },
+    {
+      "id": 463963614,
+      "author": "rfcbot",
+      "created_at": "2019-02-15T09:13:42Z",
+      "updated_at": "2019-02-15T09:13:42Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/58059#issuecomment-459873957), is now **complete**."
+    }
+  ]
+}

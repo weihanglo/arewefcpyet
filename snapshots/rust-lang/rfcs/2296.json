@@ -1,0 +1,45 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 2296,
+  "title": "RFC: Add `Option::replace` to the core library",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "Kerollmops",
+  "created_at": "2018-01-16T22:21:21Z",
+  "closed_at": "2018-07-02T18:16:19Z",
+  "labels": [
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 392293551,
+      "author": "SimonSapin",
+      "created_at": "2018-05-26T23:07:16Z",
+      "updated_at": "2018-05-26T23:07:16Z",
+      "body": "I think this is a nice complement to `Option::take`.\n\n@rfcbot fcp merge\n\nThe compat risk as the same as when adding any API to existing standard library types. If we have reason to believe it is significant here, we can do a crater run on the implementation PR."
+    },
+    {
+      "id": 392293553,
+      "author": "rfcbot",
+      "created_at": "2018-05-26T23:07:17Z",
+      "updated_at": "2018-06-18T18:20:59Z",
+      "body": "Team member @SimonSapin has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @Kimundi\n* [x] @SimonSapin\n* [ ] @alexcrichton\n* [x] @aturon\n* [x] @dtolnay\n* [ ] @sfackler\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 398151903,
+      "author": "rfcbot",
+      "created_at": "2018-06-18T18:32:10Z",
+      "updated_at": "2018-06-18T18:32:10Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2296#issuecomment-392293553). :bell:"
+    },
+    {
+      "id": 401132128,
+      "author": "rfcbot",
+      "created_at": "2018-06-28T18:36:07Z",
+      "updated_at": "2018-06-28T18:36:07Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2296#issuecomment-392293553), is now **complete**."
+    }
+  ]
+}

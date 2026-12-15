@@ -1,0 +1,60 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 70941,
+  "title": "Resolving `Ok`-wrapping for `try` blocks",
+  "kind": "issue",
+  "state": "closed",
+  "author": "joshtriplett",
+  "created_at": "2020-04-09T01:48:26Z",
+  "closed_at": "2020-06-26T13:41:27Z",
+  "labels": [
+    "F-try_blocks",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 611282375,
+      "author": "joshtriplett",
+      "created_at": "2020-04-09T01:49:12Z",
+      "updated_at": "2020-04-09T01:49:12Z",
+      "body": "Do we have language team consensus on the specific position that `try` should `Ok`-wrap its expression?\n\n@rfcbot merge"
+    },
+    {
+      "id": 611282378,
+      "author": "rfcbot",
+      "created_at": "2020-04-09T01:49:13Z",
+      "updated_at": "2020-06-26T12:14:49Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Centril\n* [x] @cramertj\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 611303743,
+      "author": "scottmcm",
+      "created_at": "2020-04-09T03:12:41Z",
+      "updated_at": "2020-04-09T03:12:41Z",
+      "body": "Well I'm [obviously](https://github.com/rust-lang/rust/issues/41414) in favour 🙂 \n\n@rfcbot reviewed\n\nDefinitely good to get this separated out from the other, more complicated questions.\n\nI think consistency with async/await also helps here, since that has the same\n```rust\n       try { x? } == x == (try{ x })?\nasync { x.await } == x == (async{ x }).await\n```\n\n"
+    },
+    {
+      "id": 611733713,
+      "author": "pnkfelix",
+      "created_at": "2020-04-09T20:20:22Z",
+      "updated_at": "2020-04-09T20:20:22Z",
+      "body": "Thank you for the clarification @joshtriplett \n\n@rfcbot reviewed"
+    },
+    {
+      "id": 611733742,
+      "author": "rfcbot",
+      "created_at": "2020-04-09T20:20:26Z",
+      "updated_at": "2020-04-09T20:20:26Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/70941#issuecomment-611282378). :bell:"
+    },
+    {
+      "id": 616219097,
+      "author": "rfcbot",
+      "created_at": "2020-04-19T20:22:02Z",
+      "updated_at": "2020-04-19T20:22:02Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/70941#issuecomment-611282378), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

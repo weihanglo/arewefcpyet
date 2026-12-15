@@ -1,0 +1,61 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 11062,
+  "title": "fix(publish): Block until it is in index",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "epage",
+  "created_at": "2022-09-08T18:43:03Z",
+  "closed_at": "2022-10-27T16:07:05Z",
+  "labels": [
+    "Command-publish",
+    "S-waiting-on-bors",
+    "T-cargo",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1277121899,
+      "author": "weihanglo",
+      "created_at": "2022-10-13T07:00:40Z",
+      "updated_at": "2022-10-13T07:00:40Z",
+      "body": "This patch changes the behaviour of `cargo publish` as listed below:\n\n- By default, synchronously wait for the publish propagating to crates.io index.\n  - The default timeout is 60 seconds. Polling interval is 1 second.\n- To opt out, set the unstable config `publish.timeout = 0`.\n\nEd summarizes this feature very well in the PR description. I'd recommend taking a look.\n\nI am going to propose this to be merged, but 1.65.0 is going to release on November 3rd, do we want to postpone the merge after that to maximize the test window?\n\n@rfcbot merge"
+    },
+    {
+      "id": 1277121919,
+      "author": "rfcbot",
+      "created_at": "2022-10-13T07:00:42Z",
+      "updated_at": "2022-10-21T03:51:48Z",
+      "body": "Team member @weihanglo has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Eh2406\n* [x] @ehuss\n* [x] @epage\n* [ ] @joshtriplett\n* [x] @weihanglo\n\nConcerns:\n\n* ~~update-issue~~ resolved by https://github.com/rust-lang/cargo/pull/11062#issuecomment-1286423072\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1277618826,
+      "author": "rfcbot",
+      "created_at": "2022-10-13T13:30:13Z",
+      "updated_at": "2022-10-13T13:30:13Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/cargo/pull/11062#issuecomment-1277121919). :bell:"
+    },
+    {
+      "id": 1281601465,
+      "author": "ehuss",
+      "created_at": "2022-10-17T22:54:05Z",
+      "updated_at": "2022-10-17T22:54:05Z",
+      "body": "@rfcbot concern update-issue\n\nI'm trying to test this out, but I can't seem to get it to work. I opened #11253 for what I'm seeing. Can someone take a look?\n"
+    },
+    {
+      "id": 1286423072,
+      "author": "ehuss",
+      "created_at": "2022-10-21T03:51:29Z",
+      "updated_at": "2022-10-21T03:51:29Z",
+      "body": "@rfcbot resolve update-issue"
+    },
+    {
+      "id": 1286423133,
+      "author": "rfcbot",
+      "created_at": "2022-10-21T03:51:38Z",
+      "updated_at": "2022-10-21T03:51:38Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/cargo/pull/11062#issuecomment-1277121919). :bell:"
+    }
+  ]
+}

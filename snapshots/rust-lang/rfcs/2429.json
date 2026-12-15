@@ -1,0 +1,80 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 2429,
+  "title": "RFC: Reserve `delegate` as a keyword in edition 2018",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "Centril",
+  "created_at": "2018-05-03T09:08:18Z",
+  "closed_at": "2018-07-02T19:33:18Z",
+  "labels": [
+    "T-lang",
+    "closed",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 386412110,
+      "author": "joshtriplett",
+      "created_at": "2018-05-03T19:38:14Z",
+      "updated_at": "2018-05-03T20:14:28Z",
+      "body": "We discussed this in the lang team meeting, and agreed to reserve `delegate` as a keyword. We're expecting a subsequent RFC to make use of this keyword and define the semantics.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 386412114,
+      "author": "rfcbot",
+      "created_at": "2018-05-03T19:38:14Z",
+      "updated_at": "2018-06-09T09:05:20Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [x] @nrc\n* [x] @pnkfelix\n* [x] @scottmcm\n* [x] @withoutboats\n\nConcerns:\n\n* value (https://github.com/rust-lang/rfcs/issues/2429#issuecomment-387326982)\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 387326982,
+      "author": "nrc",
+      "created_at": "2018-05-08T08:32:05Z",
+      "updated_at": "2018-05-08T08:32:05Z",
+      "body": "@rfcbot concern value\n\nI'm unsure of the value of this. Given that delegate is both a common design pattern (from the GoF book) and idiom, I would expect it to be relatively widely used as an identifier. So the cost to reserving it seems high. Given that in we will almost certainly be able to use a contextual keyword, that delegate is not a great keyword because of its length, and that I'm not at all convinced we need delegation in the language, I think this is a pretty low value (reward/risk) reservation."
+    },
+    {
+      "id": 397501773,
+      "author": "joshtriplett",
+      "created_at": "2018-06-15T03:19:00Z",
+      "updated_at": "2018-06-15T03:19:00Z",
+      "body": "Per further discussion, the modified keyword policy suggested by @aturon, and agreement from @centril:\n@rfcbot fcp cancel"
+    },
+    {
+      "id": 397501778,
+      "author": "rfcbot",
+      "created_at": "2018-06-15T03:19:00Z",
+      "updated_at": "2018-06-15T03:19:00Z",
+      "body": "@joshtriplett proposal cancelled."
+    },
+    {
+      "id": 397501796,
+      "author": "joshtriplett",
+      "created_at": "2018-06-15T03:19:07Z",
+      "updated_at": "2018-06-15T03:19:07Z",
+      "body": "@rfcbot fcp close"
+    },
+    {
+      "id": 397501797,
+      "author": "rfcbot",
+      "created_at": "2018-06-15T03:19:07Z",
+      "updated_at": "2018-06-22T19:20:02Z",
+      "body": "Team member @joshtriplett has proposed to close this. The next step is review by the rest of the tagged teams:\n\n* [x] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [x] @nrc\n* [ ] @pnkfelix\n* [x] @scottmcm\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 399553978,
+      "author": "rfcbot",
+      "created_at": "2018-06-22T19:20:24Z",
+      "updated_at": "2018-06-22T19:20:24Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2429#issuecomment-397501797). :bell:"
+    },
+    {
+      "id": 401910236,
+      "author": "rfcbot",
+      "created_at": "2018-07-02T19:33:18Z",
+      "updated_at": "2018-07-02T19:33:18Z",
+      "body": "The final comment period, with a disposition to **close**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2429#issuecomment-397501797), is now **complete**.\n\nBy the power vested in me by Rust, I hereby close this RFC."
+    }
+  ]
+}

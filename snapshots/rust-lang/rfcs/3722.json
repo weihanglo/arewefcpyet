@@ -1,0 +1,63 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 3722,
+  "title": "[RFC] Explicit ABI in `extern`",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "m-ou-se",
+  "created_at": "2024-10-30T10:46:06Z",
+  "closed_at": "2024-12-31T22:14:54Z",
+  "labels": [
+    "A-defaults",
+    "A-maybe-future-edition",
+    "T-edition",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 2447719047,
+      "author": "tmandry",
+      "created_at": "2024-10-30T16:25:29Z",
+      "updated_at": "2024-10-30T16:25:29Z",
+      "body": "The lang team discussed this in our meeting today and everyone was in favor of the change. Since it's too late for 2024 Edition, this RFC is not time sensitive, but we might as well approve it for the next edition.\n\nMeanwhile, there is an existing `missing_abi` lint that we should upgrade to warn-by-default in all editions. We should do that in a separate FCP. (There was some discussion of rolling this out _starting_ with 2024 – but that should not happen as part of the initial edition release, or it would fall under the testing and documentation requirements that we already said it was too late to do for 2024.)\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 2447719332,
+      "author": "rfcbot",
+      "created_at": "2024-10-30T16:25:33Z",
+      "updated_at": "2024-11-20T16:27:53Z",
+      "body": "Team member @tmandry has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2447905907,
+      "author": "scottmcm",
+      "created_at": "2024-10-30T17:38:26Z",
+      "updated_at": "2024-10-30T17:38:26Z",
+      "body": "I like being explicit here.  The burden of also saying `\"C\"` is small compared to also having to have said `extern`, so might as well -- especially as more people actually want `\"C-unwind\"`.\n\n@rfcbot reviewed\n\nI agree that we probably shouldn't change to a new default for some time, if ever."
+    },
+    {
+      "id": 2448131225,
+      "author": "traviscross",
+      "created_at": "2024-10-30T19:11:06Z",
+      "updated_at": "2024-10-30T19:11:06Z",
+      "body": "@rfcbot reviewed\n@rustbot labels -I-lang-nominated\n\nWe discussed this in lang triage today, resulting in tmandry's proposed FCP above, which sounds right to me."
+    },
+    {
+      "id": 2489046265,
+      "author": "rfcbot",
+      "created_at": "2024-11-20T16:28:09Z",
+      "updated_at": "2024-11-20T16:28:09Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3722#issuecomment--1847247964). :bell:"
+    },
+    {
+      "id": 2509025282,
+      "author": "rfcbot",
+      "created_at": "2024-11-30T16:28:18Z",
+      "updated_at": "2024-11-30T16:28:18Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3722#issuecomment--1847247964), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 1861,
+  "title": "extern types",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "canndrew",
+  "created_at": "2017-01-21T11:25:01Z",
+  "closed_at": "2017-07-25T04:13:42Z",
+  "labels": [
+    "A-dst",
+    "A-repr",
+    "A-typesystem",
+    "T-lang",
+    "final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 305077262,
+      "author": "aturon",
+      "created_at": "2017-05-31T04:09:48Z",
+      "updated_at": "2017-05-31T04:09:48Z",
+      "body": "@glaebhoerl Thanks much for your recent comment, which brought back to the fore the UX issues at play here. I was succumbing to a kind of argument that I usually try to push back on!\n\nIn particular, we have a situation here where:\n\n- There are some underlying mechanisms we could introduce that, used together, achieve the desired goal (namely, `OpaqueData` plus using the newtype pattern). That would be the minimal expansion of the language surface, and the interactions with the rest of the language are well understood. It's very easy to get attracted to seeming minimality and orthogonality.\n\n- Providing this feature through `extern type` provides a much better overall UX; it's more neatly targeted at one of the primary use-cases, and makes it easier to get things right by following your intuition. The (seeming) downside is that it couples two more basic mechanisms together, so feels less minimal. But there's a key point: **precisely because it has such a decomposition, it doesn't introduce meaningful new complexity to the language beyond the `OpaqueData` solution**. (And in fact, we could introduce `OpaqueData` as well and simply desugar `extern type` internally to use it).\n\nThis kind of design -- thinking in terms of well-behaved and orthogonal underlying mechanisms, but giving higher level, more sugary \"workflow\" based on those mechanisms -- is an approach we think about a lot on the lang team, and are striving to do more of. I often think of closures in this way, for example. I think it'd be good to try to write up these principles in a more general way, sort of like the [ergonomics initiative post](https://blog.rust-lang.org/2017/03/02/lang-ergonomics.html)...\n\nAnyway, I'm now pretty well convinced that offering `extern type` has significant upsides and little downside; it's also not mutually exclusive with https://github.com/rust-lang/rfcs/pull/1993, which we could also add (again, at essentially zero *semantic* cost, since it would just be part of the desugaring for `extern type`). But for now, I propose we try to reach a resolution on this RFC, and consider `OpaqueData` separately.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 305077264,
+      "author": "rfcbot",
+      "created_at": "2017-05-31T04:09:48Z",
+      "updated_at": "2017-07-06T20:00:20Z",
+      "body": "Team member @aturon has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @aturon\n* [x] @eddyb\n* [x] @nikomatsakis\n* [x] @nrc\n* [x] @pnkfelix\n* [x] @withoutboats\n\nConcerns:\n\n* size_of_val (https://github.com/rust-lang/rfcs/issues/1861#issuecomment-305285404)\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/dikaiosune/rust-dashboard/blob/master/RFCBOT.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 305285404,
+      "author": "withoutboats",
+      "created_at": "2017-05-31T19:02:53Z",
+      "updated_at": "2017-05-31T19:02:53Z",
+      "body": "@rfcbot concern size_of_val\n\nI agree we need to know the resolution of this static determination question. It seems this involves a new auto trait like Send or a new built-in trait like Sized. The cost of adding that is not small at all, and I'd like to have a plan to minimize those costs - e.g. users not using extern types should not need to learn about this trait."
+    },
+    {
+      "id": 314641836,
+      "author": "aturon",
+      "created_at": "2017-07-12T04:35:30Z",
+      "updated_at": "2017-07-12T04:35:30Z",
+      "body": "@jethrogb Agreed, I think starting with a panic for now and gaining experience is the right way forward.\n\nDue to issues with the bot, I'm going to cancel and restart the motion to FCP.\n\n@rfcbot fcp cancel"
+    },
+    {
+      "id": 314641838,
+      "author": "rfcbot",
+      "created_at": "2017-07-12T04:35:31Z",
+      "updated_at": "2017-07-12T04:35:31Z",
+      "body": "@aturon proposal cancelled."
+    },
+    {
+      "id": 314641852,
+      "author": "aturon",
+      "created_at": "2017-07-12T04:35:37Z",
+      "updated_at": "2017-07-12T04:35:37Z",
+      "body": "@rfcbot fcp merge"
+    },
+    {
+      "id": 314641856,
+      "author": "rfcbot",
+      "created_at": "2017-07-12T04:35:37Z",
+      "updated_at": "2017-07-12T04:37:12Z",
+      "body": "Team member @aturon has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @aturon\n* [x] @eddyb\n* [x] @nikomatsakis\n* [x] @nrc\n* [x] @pnkfelix\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/dikaiosune/rust-dashboard/blob/master/RFCBOT.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 314642050,
+      "author": "rfcbot",
+      "created_at": "2017-07-12T04:37:12Z",
+      "updated_at": "2017-07-12T04:37:12Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/1861#issuecomment-314641856). :bell:"
+    },
+    {
+      "id": 317156470,
+      "author": "rfcbot",
+      "created_at": "2017-07-22T05:18:05Z",
+      "updated_at": "2017-07-22T05:18:05Z",
+      "body": "The final comment period is now complete."
+    }
+  ]
+}

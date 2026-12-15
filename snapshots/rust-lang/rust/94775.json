@@ -1,0 +1,55 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 94775,
+  "title": "Fix constants not getting dropped if part of a diverging expression",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "oli-obk",
+  "created_at": "2022-03-09T17:12:06Z",
+  "closed_at": "2022-05-04T15:24:30Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "perf-regression-triaged"
+  ],
+  "comments": [
+    {
+      "id": 1072749350,
+      "author": "nikomatsakis",
+      "created_at": "2022-03-18T19:48:16Z",
+      "updated_at": "2022-03-18T19:48:16Z",
+      "body": "@rfcbot fcp merge\n\n@oli-obk did a [great writeup](https://github.com/rust-lang/rust/pull/94775#issuecomment-1069259751) here, but the tl;dr is that this is fixing what seems to me to be an obvious bug in our codegen."
+    },
+    {
+      "id": 1072749359,
+      "author": "rfcbot",
+      "created_at": "2022-03-18T19:48:17Z",
+      "updated_at": "2022-03-22T17:12:29Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @cramertj\n* [ ] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @pnkfelix\n* [x] @scottmcm\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1072800108,
+      "author": "scottmcm",
+      "created_at": "2022-03-18T21:14:23Z",
+      "updated_at": "2022-03-18T21:14:23Z",
+      "body": "Looks like if one \"inlines\" the const,\n```rust\nloop {\n    std::mem::forget(({Print(\"a\")}, Print(\"b\"), Print(\"c\"), break));\n}\n```\nthen it also gives \"cba\", so I agree the version using the `const` should do that too.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 1075424147,
+      "author": "rfcbot",
+      "created_at": "2022-03-22T17:30:27Z",
+      "updated_at": "2022-03-22T17:30:27Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/94775#issuecomment-1072749359). :bell:"
+    },
+    {
+      "id": 1086165624,
+      "author": "rfcbot",
+      "created_at": "2022-04-01T17:31:29Z",
+      "updated_at": "2022-04-01T17:31:29Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/94775#issuecomment-1072749359), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

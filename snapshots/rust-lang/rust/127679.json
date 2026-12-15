@@ -1,0 +1,114 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 127679,
+  "title": "Stabilize `raw_ref_op` (RFC 2582)",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "RalfJung",
+  "created_at": "2024-07-13T11:53:55Z",
+  "closed_at": "2024-08-19T09:49:33Z",
+  "labels": [
+    "F-raw_ref_op",
+    "PG-exploit-mitigations",
+    "S-waiting-on-bors",
+    "T-compiler",
+    "T-lang",
+    "T-opsem",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 2242122599,
+      "author": "joshtriplett",
+      "created_at": "2024-07-22T05:32:29Z",
+      "updated_at": "2024-07-22T05:32:29Z",
+      "body": "I'm going to go ahead and propose FCP, to asynchronously see how close we are to consensus. (This does not preclude the filing of concerns.)\n\n@rfcbot merge"
+    },
+    {
+      "id": 2242122678,
+      "author": "rfcbot",
+      "created_at": "2024-07-22T05:32:33Z",
+      "updated_at": "2024-08-06T21:45:42Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nConcerns:\n\n* ~~mitigate the ergonomic impact or don't soft-deprecate addr_of~~ resolved by https://github.com/rust-lang/rust/pull/127679#issuecomment--2022761799\n* ~~motivation~~ resolved by https://github.com/rust-lang/rust/pull/127679#issuecomment--2024905818\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2242243783,
+      "author": "traviscross",
+      "created_at": "2024-07-22T07:09:08Z",
+      "updated_at": "2024-07-22T07:09:08Z",
+      "body": "@rfcbot reviewed\n\nWhile the `addr_of!` and `addr_of_mut!` macros were a good stopgap, raw pointers are important enough in Rust that they seem to justify having a reference-style primitive constructor syntax.\n\nI re-read RFC 2582 and the marathon [thread](https://github.com/rust-lang/rfcs/pull/2582) for it after RalfJ posted this stabilization, and the outcome that was arrived at seemed sound and well motivated.  Every angle that came to my mind seemed to have been considered.  I'm comfortable there's not a lot more waiting to be discovered in the design space here.\n"
+    },
+    {
+      "id": 2260801276,
+      "author": "tmandry",
+      "created_at": "2024-07-31T15:31:17Z",
+      "updated_at": "2024-07-31T15:31:17Z",
+      "body": "I wasn't a part of the original RFC thread, but I tend to agree that a more dedicated syntax that doesn't include the word `addr` would be nice to have.\n\nThe prefix syntax often isn't great generally, but this will make raw pointers feel more integrated into, and supported by, the language. At the very least that's a subjective difference that I think is worth supporting.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 2260801527,
+      "author": "rfcbot",
+      "created_at": "2024-07-31T15:31:24Z",
+      "updated_at": "2024-07-31T15:31:24Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/127679#issuecomment--2052844618). :bell:"
+    },
+    {
+      "id": 2260813855,
+      "author": "scottmcm",
+      "created_at": "2024-07-31T15:37:19Z",
+      "updated_at": "2024-07-31T15:37:19Z",
+      "body": "TBH, I'm kinda torn here because I've kinda liked the grouping that the macro provides, and I end up wanting to call methods on it often if I'm using a raw pointer -- like `addr_of!(x).cast()` -- both of which are kinda elegant with the macro.  Not to mention that I continue to wish we had a better raw pointer type, say one that can have LLVM alignment parameter attributes.  But I agree that having \"native\" syntax would be nice, and agree that \"addr\" is a bit of an unfortunate name.\n\nBut after meeting conversation I'm convinced today that we might as well just go forward, and the specific `raw mut` and `raw const` syntax means we can always find some other thing for other things if needed for something else in future.\n@rfcbot reviewed\n"
+    },
+    {
+      "id": 2264073752,
+      "author": "tmandry",
+      "created_at": "2024-08-01T21:51:47Z",
+      "updated_at": "2024-08-01T21:51:47Z",
+      "body": "@rfcbot concern motivation\n\nSorry to do this. When I reviewed this proposal I was leaning on the heuristic of \"I wasn't around for the RFC and don't need to relitigate pieces like motivation\".  But the RFC was quite a long time ago, and after rereading this thread it looks like @nikomatsakis and @scottmcm both have concerns about how well motivated the solution is. I don't feel convinced either. Since Niko is on vacation it's hard to know if he would block; I'm filing this concern partly on account of that, and partly because of my own reservations.\n\nI replied inline to some points below.. but my reading now is that this feature\n\n* Is purely syntactic – it would be _nice_, but it doesn't fundamentally solve problems that we couldn't solve in other ways,\n* Doesn't significantly improve ergonomics over `addr_of!` – in fact, it's actually longer to type, and makes it harder to invoke pointer methods,\n* Is more difficult to visually parse, which _might_ lead to incorrect code given that pointers allow type casting, though I could be convinced otherwise, and\n* Might actually make it harder to improve pointer types later (though as the description says, there's no proposal for this on the table)\n\nTaken together, I'm finding myself unconvinced that we should be doing this now.\n\n> Being macros, `addr_of`/`addr_of_mut` could in theory do arbitrary magic with the expression on which they work. The only \"magic\" they actually do is using the argument as a place expression rather than as a value expression.\n\nI don't find this very motivating.. sure, macros can do anything, but if you really want to know you can look at their definition.\n\n> Place expressions are already a subtle topic and poorly understood by many programmers; having this hidden behind a macro makes this even worse.\n\nHow would this stabilization improve matters here? It seems like we are giving people new builtin magic instead of teaching them about the subtle topic. (Which might be the right thing to do – I just don't see how this being a subtle topic counts as motivation.)\n\n> The name `addr_of` is quite unfortunate from today's perspective, given that we have accepted provenance as a reality, which means that a pointer is _not_ just an address.\n\nI agree that the name is unfortunate given provenance, but we could literally make a new macro with a different name if that's the main issue.\n\n> Shouldn't we have a completely new, better raw pointer type instead? Yes we all want to see that happen\n\nI've heard references to this but don't actually know what it's referring to.\n\n> If we keep the `&raw $place` syntax free for this, we could use it in the future for that new type.\n\nAnd also `&mut raw $place`, right?\n\nEither way, I think having two similar syntaxes that mean different things would be confusing. I don't find it compelling as a future possibility, especially when this stabilization doesn't unblock anything.\n\n> TBH, I'm kinda torn here because I've kinda liked the grouping that the macro provides, and I end up wanting to call methods on it often if I'm using a raw pointer -- like `addr_of!(x).cast()` -- both of which are kinda elegant with the macro.\n\nWhen I first heard this my response was \"sure but that's a pre-existing part of `&` syntax\", but I think I should've listened more closely to what @scottmcm was saying. People who need to use raw pointers don't benefit from ergonomic mitigations like auto-ref on method receivers. If you were to mitigate this yourself by leaving parens around a bare expression like `(&raw const (*foo).thing)` rustfmt will remove them, so you have to go back and add them again if you decide to call a method. While we seem to be trying to make people's lives easier here, it seems questionable whether we are."
+    },
+    {
+      "id": 2270061478,
+      "author": "tmandry",
+      "created_at": "2024-08-05T23:01:18Z",
+      "updated_at": "2024-08-05T23:01:18Z",
+      "body": "@rfcbot resolve motivation\n\nThis stabilization has a big impact in terms of syntax, but it makes it easier for Rust users to learn how to use unsafe. The negative ergonomic impacts of moving from `addr_of!` can be mitigated in the ways I mention below.\n\n> I don't know when exactly rustfmt currently auto-removes parentheses, and in which cases you'd prefer that to not happen. Are you thinking of `let ptr = (&raw const <expr>);`?\n\nYes. Actually I misremembered; it's the rustc `unnecessary_parentheses` lint, not rustfmt that enforces this.\n\nMaybe if we just relax that lint in the case where it's around `&raw {const|mut}` expressions, that's good enough. I would be comfortable telling people to use this instead of `addr_of!` then. It's not as good as `.&raw` but that can come later.\n\n> * Is more difficult to visually parse, which _might_ lead to incorrect code given that pointers allow type casting, though I could be convinced otherwise, and\n\nFollowing up on my own point, I can't think of examples where this would lead to bugs."
+    },
+    {
+      "id": 2270061850,
+      "author": "rfcbot",
+      "created_at": "2024-08-05T23:01:39Z",
+      "updated_at": "2024-08-05T23:44:35Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/127679#issuecomment--2052844618). :bell:"
+    },
+    {
+      "id": 2270103847,
+      "author": "tmandry",
+      "created_at": "2024-08-05T23:44:03Z",
+      "updated_at": "2024-08-05T23:44:03Z",
+      "body": "@rfcbot concern mitigate the ergonomic impact or don't soft-deprecate addr_of"
+    },
+    {
+      "id": 2272205497,
+      "author": "tmandry",
+      "created_at": "2024-08-06T21:45:29Z",
+      "updated_at": "2024-08-06T21:45:29Z",
+      "body": "> Does \"suppress `unnecessary_parentheses`\" count as \"mitigate the ergonomic impact\"?\n> \n> We can add that to the FCP then, making it required before landing the PR.\n\nYes. I took the liberty of updating the PR description with this (and elaborated on the rationale based on your recent comments). Let's move it forward.\n\n@rfcbot resolve mitigate the ergonomic impact or don't soft-deprecate addr_of"
+    },
+    {
+      "id": 2272205848,
+      "author": "rfcbot",
+      "created_at": "2024-08-06T21:45:44Z",
+      "updated_at": "2024-08-06T21:45:44Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/127679#issuecomment--2052844618). :bell:"
+    },
+    {
+      "id": 2294355522,
+      "author": "rfcbot",
+      "created_at": "2024-08-16T21:46:38Z",
+      "updated_at": "2024-08-16T21:46:38Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/127679#issuecomment--2052844618), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

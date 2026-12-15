@@ -1,0 +1,131 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 1946,
+  "title": "Intra Rustdoc Links",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "killercup",
+  "created_at": "2017-03-07T11:11:19Z",
+  "closed_at": "2017-07-25T03:38:26Z",
+  "labels": [
+    "A-intra-links",
+    "T-dev-tools",
+    "T-doc",
+    "T-rustdoc",
+    "final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 309568775,
+      "author": "nrc",
+      "created_at": "2017-06-19T20:46:43Z",
+      "updated_at": "2017-06-19T20:46:43Z",
+      "body": "@rfcbot fcp merge"
+    },
+    {
+      "id": 309568777,
+      "author": "rfcbot",
+      "created_at": "2017-06-19T20:46:43Z",
+      "updated_at": "2017-06-19T20:56:34Z",
+      "body": "Team member @nrc has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [ ] @GuillaumeGomez\n* [ ] @brson\n* [ ] @frewsxcv\n* [ ] @japaric\n* [x] @jonathandturner\n* [x] @killercup\n* [ ] @michaelwoerister\n* [x] @nrc\n* [ ] @steveklabnik\n\nNo concerns currently listed.\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/dikaiosune/rust-dashboard/blob/master/RFCBOT.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 309569617,
+      "author": "killercup",
+      "created_at": "2017-06-19T20:49:57Z",
+      "updated_at": "2017-06-19T20:50:23Z",
+      "body": "From my end, this is ready to be merged. If anyone wants to talk about wonderful new syntax alternatives… it's your last chance! :)\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 309571294,
+      "author": "sophiajt",
+      "created_at": "2017-06-19T20:56:33Z",
+      "updated_at": "2017-06-19T20:56:33Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 309590926,
+      "author": "nrc",
+      "created_at": "2017-06-19T22:26:08Z",
+      "updated_at": "2017-06-19T22:26:08Z",
+      "body": "@rfcbot cancel"
+    },
+    {
+      "id": 309590961,
+      "author": "nrc",
+      "created_at": "2017-06-19T22:26:18Z",
+      "updated_at": "2017-06-19T22:26:18Z",
+      "body": "@rfcbot fcp merge"
+    },
+    {
+      "id": 309594661,
+      "author": "killercup",
+      "created_at": "2017-06-19T22:46:51Z",
+      "updated_at": "2017-06-19T22:46:51Z",
+      "body": "I see your point. That is a valid use case. I'm okay with adding it. I have\na few questions though:\n\nIs 'primitive' a namespace rust knows, or actually just a thing that\nrustdoc uses for various built-in stuff? (I assume the latter.) Can we easy\ngenerate these links?\n\nWe are linking to types by default, and for many primitives there are also\ntypes with the same name (stuff like i32). This leads me to assume that\nmany people will use the short, easy way and link to the types. Is that\nokay? Do these types all link to their respective primitives page?\n\nNick Cameron <notifications@github.com> schrieb am Di. 20. Juni 2017 um\n00:26:\n\n> @rfcbot <https://github.com/rfcbot> fcp merge\n>\n> —\n> You are receiving this because you were mentioned.\n> Reply to this email directly, view it on GitHub\n> <https://github.com/rust-lang/rfcs/pull/1946#issuecomment-309590961>, or mute\n> the thread\n> <https://github.com/notifications/unsubscribe-auth/AABOX5agiIAzYbggrNUjdiaCrStH6tNxks5sFvWWgaJpZM4MVWGT>\n> .\n>\n"
+    },
+    {
+      "id": 309654297,
+      "author": "nrc",
+      "created_at": "2017-06-20T06:09:28Z",
+      "updated_at": "2017-06-20T06:09:28Z",
+      "body": "@rfcbot fcp cancel"
+    },
+    {
+      "id": 309654299,
+      "author": "rfcbot",
+      "created_at": "2017-06-20T06:09:29Z",
+      "updated_at": "2017-06-20T06:09:29Z",
+      "body": "@nrc proposal cancelled."
+    },
+    {
+      "id": 309887986,
+      "author": "nrc",
+      "created_at": "2017-06-20T20:52:34Z",
+      "updated_at": "2017-06-20T20:52:34Z",
+      "body": "@rfcbot fcp merge"
+    },
+    {
+      "id": 309887989,
+      "author": "rfcbot",
+      "created_at": "2017-06-20T20:52:34Z",
+      "updated_at": "2017-07-13T19:30:49Z",
+      "body": "Team member @nrc has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @GuillaumeGomez\n* [x] @QuietMisdreavus\n* [x] @brson\n* [x] @frewsxcv\n* [x] @japaric\n* [x] @jonathandturner\n* [x] @killercup\n* [x] @michaelwoerister\n* [x] @nrc\n* [x] @steveklabnik\n\nNo concerns currently listed.\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/dikaiosune/rust-dashboard/blob/master/RFCBOT.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 310234518,
+      "author": "japaric",
+      "created_at": "2017-06-21T23:37:40Z",
+      "updated_at": "2017-06-21T23:37:40Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 310334745,
+      "author": "michaelwoerister",
+      "created_at": "2017-06-22T09:59:13Z",
+      "updated_at": "2017-06-22T09:59:13Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 310511918,
+      "author": "QuietMisdreavus",
+      "created_at": "2017-06-22T21:47:10Z",
+      "updated_at": "2017-06-22T21:47:10Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 315179956,
+      "author": "rfcbot",
+      "created_at": "2017-07-13T19:35:45Z",
+      "updated_at": "2017-07-13T19:35:45Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/1946#issuecomment-309887989). :bell:"
+    },
+    {
+      "id": 317277887,
+      "author": "rfcbot",
+      "created_at": "2017-07-23T19:58:49Z",
+      "updated_at": "2017-07-23T19:58:49Z",
+      "body": "The final comment period is now complete."
+    }
+  ]
+}

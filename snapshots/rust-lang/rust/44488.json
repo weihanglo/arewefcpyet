@@ -1,0 +1,61 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 44488,
+  "title": "Tracking issue for RFC 2043: Add `align_offset` intrinsic (formerly: and `[T]::align_to` function)",
+  "kind": "issue",
+  "state": "closed",
+  "author": "aturon",
+  "created_at": "2017-09-11T15:43:10Z",
+  "closed_at": "2019-04-26T15:35:49Z",
+  "labels": [
+    "B-RFC-approved",
+    "C-tracking-issue",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 373938805,
+      "author": "SimonSapin",
+      "created_at": "2018-03-17T17:41:53Z",
+      "updated_at": "2018-03-17T17:41:53Z",
+      "body": "Alright, then. Let’s stabilize `align_offset` and leave this issue open for tracking `align_to`.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 373938807,
+      "author": "rfcbot",
+      "created_at": "2018-03-17T17:41:54Z",
+      "updated_at": "2019-02-20T18:15:56Z",
+      "body": "Team member @SimonSapin has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Kimundi\n* [x] @SimonSapin\n* [ ] @alexcrichton\n* [x] @aturon\n* [x] @dtolnay\n* [x] @sfackler\n* [ ] @withoutboats\n\nConcerns:\n\n* ~~motivation-and-ergonomics~~ resolved by https://github.com/rust-lang/rust/issues/44488#issuecomment-465694093\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 374226917,
+      "author": "alexcrichton",
+      "created_at": "2018-03-19T14:16:24Z",
+      "updated_at": "2018-03-19T14:16:24Z",
+      "body": "@rfcbot concern motivation-and-ergonomics\n\nThe [original motivation](https://github.com/rust-lang/rfcs/pull/2043) for these functions (unless it's changed, which it may have!) I believe was for miri and const evaluating various functions. Is that still the main motivation for these functions? If so do we expect that more things to be available on stable once these are stabilized?\n\nI'm a little unclear about how and when such an intrinsic would be used so I'm mostly looking to straighten up my own thinking! In particular the clause \"If it is not possible to align the pointer, the implementation returns usize::max_value().\" I'm having trouble wrapping my head around in how it'd be expected to get used.\n\nIs the long term plan to make this a `const fn` but otherwise disallow operations like `*mut T as usize` in a `const fn`? \n\nIn terms of ergonomics I'd also naively expect a signature like:\n\n```rust\npub fn align_to(self, align: usize) -> Option<*mut Self>;\n```\n\nbut would that create the same problems it's trying to avoid?"
+    },
+    {
+      "id": 465694093,
+      "author": "alexcrichton",
+      "created_at": "2019-02-20T18:15:55Z",
+      "updated_at": "2019-02-20T18:15:55Z",
+      "body": "@rfcbot resolve motivation-and-ergonomics\n\nI don't want to personally be on the hook for blocking this any more"
+    },
+    {
+      "id": 465694106,
+      "author": "rfcbot",
+      "created_at": "2019-02-20T18:15:57Z",
+      "updated_at": "2019-02-20T18:15:57Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/44488#issuecomment-373938807). :bell:"
+    },
+    {
+      "id": 468946406,
+      "author": "rfcbot",
+      "created_at": "2019-03-02T18:23:14Z",
+      "updated_at": "2019-03-02T18:23:14Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/44488#issuecomment-373938807), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

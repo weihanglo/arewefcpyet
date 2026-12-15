@@ -1,0 +1,48 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 119536,
+  "title": "Make `Barrier::new()` const",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "Jules-Bertholet",
+  "created_at": "2024-01-03T02:44:03Z",
+  "closed_at": "2024-02-23T22:53:25Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "needs-fcp"
+  ],
+  "comments": [
+    {
+      "id": 1911476848,
+      "author": "dtolnay",
+      "created_at": "2024-01-26T04:51:22Z",
+      "updated_at": "2024-01-26T04:51:22Z",
+      "body": "@rust-lang/libs-api:\n@rfcbot fcp merge\n\nThis enables using std::sync::Barrier in `static`, as was recently done for Mutex and some other synchronization types.\n\n```rust\nuse std::sync::Barrier;\nuse std::thread;\nuse std::time::Duration;\n\nstatic BARRIER: Barrier = Barrier::new(3);\n\nfn main() {\n    loop {\n        thread::spawn(|| {\n            BARRIER.wait();\n            println!(\"{:?}\", thread::current().id());\n        });\n        thread::sleep(Duration::from_millis(300));\n    }\n}\n```"
+    },
+    {
+      "id": 1911476865,
+      "author": "rfcbot",
+      "created_at": "2024-01-26T04:51:23Z",
+      "updated_at": "2024-02-13T15:57:30Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [ ] @m-ou-se\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1941868798,
+      "author": "rfcbot",
+      "created_at": "2024-02-13T16:01:03Z",
+      "updated_at": "2024-02-13T16:01:03Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/119536#issuecomment-1911476865). :bell:"
+    },
+    {
+      "id": 1961588852,
+      "author": "rfcbot",
+      "created_at": "2024-02-23T16:01:14Z",
+      "updated_at": "2024-02-23T16:01:14Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/119536#issuecomment-1911476865), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

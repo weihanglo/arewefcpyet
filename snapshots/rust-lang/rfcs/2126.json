@@ -1,0 +1,68 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 2126,
+  "title": "RFC: Clarify and streamline paths and visibility",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "aturon",
+  "created_at": "2017-08-25T19:21:32Z",
+  "closed_at": "2017-09-17T18:53:33Z",
+  "labels": [
+    "A-modules",
+    "A-resolve",
+    "Ergonomics Initiative",
+    "T-lang",
+    "final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 326062036,
+      "author": "aturon",
+      "created_at": "2017-08-30T17:27:41Z",
+      "updated_at": "2017-08-30T17:39:11Z",
+      "body": "I've pushed an update to this RFC based on the discussion. The three major changes are:\n\n- **Migration strategy**: I've switched to employ a strategy that **does not require epochs at all, *nor* requires changes to the interface between `rustc` and the build system**. The downside is that you will not be able to have an external crate and a top-level item with the same name; allowing that will require a new epoch. We can do that in the future, but this RFC doesn't commit us to it.\n\n- **Cargo aliasing**: I took @alexcrichton's suggestion of reversing the direction of aliasing in Cargo.toml\n\n- **mod.rs is not deprecated**: There was previously an unresolved question about `mod.rs` files; this RFC specifically does *not* deprecate their use. We can reconsider that question at a later time.\n\nI've read the entire comment thread. Much of the recent commentary has dealt with issues around privacy. There seems to be continuing confusion about what `pub` and `pub(crate)` mean in today's module system, **which this RFC doesn't change**. I'm not sure what to add to my [previous response](https://github.com/rust-lang/rfcs/pull/2126#issuecomment-325152968) on this topic, but I will point out that the proposal in this area is a lint, which is something that is very easy to tweak or disable if it proves to be a problem.\n\nAt this point, I think as a community we've worked pretty deeply through the design space here, and have successfully split off the areas that need more exploration (i.e., determining modules from the file system). There seems to be broad support of this current, conservative RFC, and not much new coming up in discussion. Thus, I'm going to propose to move to FCP -- getting a formal review from the lang team prior to an additional 10 day comment period. Thanks again to all who've stuck through this process -- I'm very happy with where we've ended up!\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 326062039,
+      "author": "rfcbot",
+      "created_at": "2017-08-30T17:27:41Z",
+      "updated_at": "2017-09-06T00:09:56Z",
+      "body": "Team member @aturon has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @aturon\n* [x] @eddyb\n* [x] @nikomatsakis\n* [x] @nrc\n* [x] @pnkfelix\n* [x] @withoutboats\n\nConcerns:\n\n* ~~visibility~~ resolved by https://github.com/rust-lang/rfcs/issues/2126#issuecomment-327337347\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/dikaiosune/rust-dashboard/blob/master/RFCBOT.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 326321747,
+      "author": "aturon",
+      "created_at": "2017-08-31T14:56:20Z",
+      "updated_at": "2017-08-31T14:56:20Z",
+      "body": "Thanks for the continuing commentary around visibility. Let me start by saying I think we should block FCP until we get to the bottom of this discussion (which may not be total *consensus*, but at least mutual understanding):\n\n@rfcbot concern visibility\n\n## Digging into the core issues\n\nI think the root of the issue is how we understand the *intent* of the `pub(restricted)` feature. In my view, there are at least three distinct motivations for the feature:\n\n- **The Goldilocks Problem**. Sometimes you want to define an item in a location where making it `pub` would result in it being too visible (e.g. exported from the crate), but where making it private not be visible enough. Prior to `pub(restricted)`, you were just out of luck; you'd have to find some way to reorganize your modules to leverage the ability of children modules to see their parent's private items, which could sometimes be quite awkward.\n\n- **Invariant Checking**. We often use privacy to help protect core invariants for data structures: by making a field private to a module, you know that the only code responsible for upholding invariants on it is the code in that module. In more complex cases, you may have items that cannot be private (you need sibling modules to see them), but where you still want to strongly constrain the code that can access those items. You can use `pub(restricted)` to do so: it provides a hard upper bound on the code you have to look at to confirm how the item is used.\n\n- **Declaring Intent**. When you are reading Rust code and see an item marked `pub`, in order to know whether it's actually exported by the crate (and hence changes could have semver consequences), you have to trace module publicity and re-exports; you can't see it locally. This also ties back into the invariant checking motivation.\n\nThe [RFC introducing the feature](https://github.com/rust-lang/rfcs/blob/master/text/1422-pub-restricted.md) did not really distinguish between these goals.\n\nMy sense is that everyone agrees that the first two goals are important ones to solve, but that `pub(restricted)` as it is already solves them. That is, for the first two goals it's quite reasonable to choose to *opt in* to `pub(restricted)`, and the *need* to do so is unusual enough that `pub(crate)` is a fine syntax as-is.\n\nThe third goal, then, is the real point of contention. In idiomatic Rust code today, there are items that are marked `pub` that *could* have a more restricted visibility, which would aid in understanding intent and invariants, but where a more restricted visibility isn't *necessary* for the crate author's goals. This RFC attempts a tweak, wherein we try to get more precise at least about whether a given item is exported from the crate, so that semver considerations are clear *locally* when reading code.\n\nThe counter-argument, as I understand it, is that if a module defines an item that would be *fine* to make world-public (i.e., there aren't concerns around invariants), then it's not that module's business whether the item is in fact exported to the world. In particular, tying the two together means that changes to whether or not an item is exported from the crate require changing multiple pieces of code to match up.\n\nIf all that is correct, I'd like to raise a purely pragmatic question: in practice, how common is it to change an item from being **exported from the crate** to not, or vice versa? My operating assumption was that this kind of change was **very uncommon**, and hence the costs of having to keep code in sync were minimal, while the benefit of having more local information was relatively high.\n\nPut differently, I'd like to understand whether this argument is about principles (\"A module shouldn't care what its parent does with its public items\") or pragmatics (\"I'll have to constantly change code to satisfy the lint\").\n\n## An argument I don't understand\n\nOne argument I've seen raised multiple times on the thread, which I struggle to understand, is that a result of this RFC is that people will use `crate` visibility **when they otherwise would have chosen private visibility**. The RFC's *intent*, at least, is oriented in exactly the opposite way: it's trying to encourage *decreasing* visibility. And, in particular, the lint would never fire for private items, and `crate` is still longer than, well, nothing :-)\n\nIf you're worried about this potential consequence, can you try to spell out in more detail the steps you see leading people to eschew private items?\n\n## FCP\n\n> Why FCP? This RFC is only 6 days old and is still actively discussed.\n\nYes, I realize this feels like a bit of a sprint at the end. My basic goal here is just to keep the wheels of the process turning; proposing FCP merely *initiates* lang team review, which usually takes a while, and even if successful leads to *at least* 10 days of additional discussion. We have a lot of RFCs in flight ahead of the impl period, and I'm trying to avoid a situation in which they all go into FCP simultaneously. (And, as I'm sure I don't need to remind you, discussion of most of the ideas in this RFC has been ongoing for a much, much longer period.)\n\nre: active discussion, I hadn't realized the extent to which people still felt unsettled about visibility. This comment formally blocks FCP until we reach some better understanding on this topic."
+    },
+    {
+      "id": 327336990,
+      "author": "aturon",
+      "created_at": "2017-09-06T00:07:21Z",
+      "updated_at": "2017-09-06T00:07:21Z",
+      "body": "I've pushed up some clarifications and an updated summary. TL;DR:\n\n- The RFC now specifies that **all of the lints it introduces are allow-by-default to start**. While they are expected to eventually ratchet up from there, this is explicitly blocked on high tool coverage with `rustfix`.\n\n- The RFC gives slightly more detail about `extern::`; ultimately we determined that the main advantage boils down to avoiding resolution fallback.\n\n- The RFC now details the possible downside around people misusing `crate` visibility (replaying the discussion with @c143fa40c75b). While I can now see the thrust of the argument, I still think on balance that the proposed change will push people to *restrict*, rather than *loosen*, visibility on average (and hence increase modularity). Hence, while I'd welcome any new arguments on this front, for the time being I'm going to unblock FCP on it:\n\n@rfcbot resolve visibility\n\nMore generally, I think we're ready to move on to FCP (which will entail at least another 10 days of commentary). Some remaining topics that have been semi-active, where we might still uncover new arguments, are:\n\n- `extern::` tradeoffs\n- `local` vs `crate`\n- the ambiguity with `crate` as both a visibility and a path specifier\n- `mod.rs`\n\nAs usual, if significant new points are raised, we'll stall the process until they are resolved. That said, my sense is that the tradeoffs around these remaining items have been made about as clear as they're likely to be."
+    },
+    {
+      "id": 327337347,
+      "author": "aturon",
+      "created_at": "2017-09-06T00:09:55Z",
+      "updated_at": "2017-09-06T00:09:55Z",
+      "body": "Gah, I always get this wrong:\n\n@rfcbot resolved visibility"
+    },
+    {
+      "id": 327337352,
+      "author": "rfcbot",
+      "created_at": "2017-09-06T00:09:57Z",
+      "updated_at": "2017-09-06T00:09:57Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2126#issuecomment-326062039). :bell:"
+    },
+    {
+      "id": 329933979,
+      "author": "rfcbot",
+      "created_at": "2017-09-16T00:54:33Z",
+      "updated_at": "2017-09-16T00:54:33Z",
+      "body": "The final comment period is now complete."
+    }
+  ]
+}

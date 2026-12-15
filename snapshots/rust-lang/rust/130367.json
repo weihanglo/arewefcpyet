@@ -1,0 +1,47 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 130367,
+  "title": "Check elaborated projections from dyn don't mention unconstrained late bound lifetimes",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "compiler-errors",
+  "created_at": "2024-09-14T19:59:37Z",
+  "closed_at": "2024-10-05T06:18:30Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-types",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 2369641877,
+      "author": "compiler-errors",
+      "created_at": "2024-09-23T22:30:35Z",
+      "updated_at": "2024-09-23T22:30:35Z",
+      "body": "I looked at all the regressions and none seem relevant; just \"no space\" and \"signal bus\" and linker errors that every crater run features.\n\nSee the description for what this PR now validates.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 2369641947,
+      "author": "rfcbot",
+      "created_at": "2024-09-23T22:30:37Z",
+      "updated_at": "2024-09-25T07:04:58Z",
+      "body": "Team member @compiler-errors has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @BoxyUwU\n* [x] @compiler-errors\n* [x] @jackh726\n* [x] @lcnr\n* [ ] @nikomatsakis\n* [x] @oli-obk\n* [x] @spastorino\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2372397811,
+      "author": "rfcbot",
+      "created_at": "2024-09-24T21:14:08Z",
+      "updated_at": "2024-09-24T21:14:08Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/130367#issuecomment--1925325349). :bell:"
+    },
+    {
+      "id": 2394680067,
+      "author": "rfcbot",
+      "created_at": "2024-10-04T21:14:23Z",
+      "updated_at": "2024-10-04T21:14:23Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/130367#issuecomment--1925325349), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

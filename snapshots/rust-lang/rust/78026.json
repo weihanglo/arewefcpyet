@@ -1,0 +1,48 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 78026,
+  "title": "Define `fs::hard_link` to not follow symlinks.",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "sunfishcode",
+  "created_at": "2020-10-16T19:09:19Z",
+  "closed_at": "2020-11-09T02:58:53Z",
+  "labels": [
+    "A-filesystem",
+    "A-io",
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 713146579,
+      "author": "dtolnay",
+      "created_at": "2020-10-20T21:20:32Z",
+      "updated_at": "2020-10-20T21:20:32Z",
+      "body": "@rfcbot fcp merge\n@rust-lang/libs:\n\n> POSIX leaves it [implementation-defined] whether `link` follows symlinks. In practice, for example, on Linux it does not and on FreeBSD it does. So, switch to `linkat`, so that we can pick a behavior rather than depending on OS defaults.\n>\n> Pick the option to not follow symlinks. This is somewhat arbitrary, but seems the less surprising choice because hard linking is a very low-level feature which requires the source and destination to be on the same mounted filesystem, and following a symbolic link could end up in a different mounted filesystem.\n>\n> [implementation-defined]: https://pubs.opengroup.org/onlinepubs/9699919799/functions/link.html"
+    },
+    {
+      "id": 713146617,
+      "author": "rfcbot",
+      "created_at": "2020-10-20T21:20:33Z",
+      "updated_at": "2020-10-23T09:22:53Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @KodrAus\n* [x] @dtolnay\n* [ ] @sfackler\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 715222122,
+      "author": "rfcbot",
+      "created_at": "2020-10-23T09:28:40Z",
+      "updated_at": "2020-10-23T09:28:40Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/78026#issuecomment-713146617). :bell:"
+    },
+    {
+      "id": 720375764,
+      "author": "rfcbot",
+      "created_at": "2020-11-02T10:14:00Z",
+      "updated_at": "2020-11-02T10:14:00Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/78026#issuecomment-713146617), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

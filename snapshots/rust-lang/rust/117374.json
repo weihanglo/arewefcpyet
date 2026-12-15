@@ -1,0 +1,46 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 117374,
+  "title": "Tracking Issue for `Seek::seek_relative`",
+  "kind": "issue",
+  "state": "closed",
+  "author": "fintelia",
+  "created_at": "2023-10-30T02:09:46Z",
+  "closed_at": "2024-05-13T22:19:49Z",
+  "labels": [
+    "C-tracking-issue",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 2028473723,
+      "author": "Amanieu",
+      "created_at": "2024-03-30T21:32:44Z",
+      "updated_at": "2024-03-30T21:32:44Z",
+      "body": "@rfcbot fcp merge\n\nThis adds a `seek_relative` method to the `Seek` trait, which allows `BufReader::seek_relative` to be called from generic code over `R: Seek + Read`. This is an important optimization since `BufReader::seek` must always discard any currently buffered data."
+    },
+    {
+      "id": 2028473732,
+      "author": "rfcbot",
+      "created_at": "2024-03-30T21:32:46Z",
+      "updated_at": "2024-04-01T16:54:36Z",
+      "body": "Team member @Amanieu has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [x] @m-ou-se\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2028482323,
+      "author": "rfcbot",
+      "created_at": "2024-03-30T22:19:14Z",
+      "updated_at": "2024-03-30T22:19:14Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/117374#issuecomment-2028473732). :bell:"
+    },
+    {
+      "id": 2046135539,
+      "author": "rfcbot",
+      "created_at": "2024-04-09T22:19:54Z",
+      "updated_at": "2024-04-09T22:19:54Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/117374#issuecomment-2028473732), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

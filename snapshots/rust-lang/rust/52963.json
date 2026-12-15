@@ -1,0 +1,68 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 52963,
+  "title": "Tracking issue for integer types conversion to and from byte arrays",
+  "kind": "issue",
+  "state": "closed",
+  "author": "SimonSapin",
+  "created_at": "2018-08-01T22:42:03Z",
+  "closed_at": "2018-11-25T19:01:22Z",
+  "labels": [
+    "B-unstable",
+    "C-tracking-issue",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 411159804,
+      "author": "SimonSapin",
+      "created_at": "2018-08-07T18:42:10Z",
+      "updated_at": "2018-08-07T18:42:10Z",
+      "body": "I think this feature is ready for stabilization:\n\n@rfcbot fcp merge\n\nThis is very soon after landing in Nightly in its current form, but the same functionality already went through FCP for stabilization in https://github.com/rust-lang/rust/issues/49792 after a couple months in Nightly. The new API contains methods identical to the previous API (only renamed), plus new methods that implement what was previously documented as a typical usage of the previous API.\n\nSo there isn’t really anything new here, I expect this final period to be a formality except for possible last-minute naming bikeshed. (The methods landed with consistent abbreviation, another option that was considered was fully expansion with for example `to_native_endian_bytes` and `from_big_endian_bytes`.)"
+    },
+    {
+      "id": 411159809,
+      "author": "rfcbot",
+      "created_at": "2018-08-07T18:42:11Z",
+      "updated_at": "2018-08-18T11:17:30Z",
+      "body": "Team member @SimonSapin has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @Kimundi\n* [x] @SimonSapin\n* [x] @alexcrichton\n* [x] @dtolnay\n* [ ] @sfackler\n* [ ] @withoutboats\n\nConcerns:\n\n* ~~missing_impls~~ resolved by https://github.com/rust-lang/rust/issues/52963#issuecomment-414050854\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 411831246,
+      "author": "rfcbot",
+      "created_at": "2018-08-09T17:13:56Z",
+      "updated_at": "2018-08-09T17:13:56Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/52963#issuecomment-411159809). :bell:"
+    },
+    {
+      "id": 412233825,
+      "author": "Kimundi",
+      "created_at": "2018-08-10T23:51:53Z",
+      "updated_at": "2018-08-10T23:51:53Z",
+      "body": "@rfcbot concern missing_impls\n\nI just noticed that we are still missing half the implementation for this.\n\n#51919 did just add the changes for signed integers, but not for unsigned.\n\nCompare:\n\nhttps://doc.rust-lang.org/nightly/std/primitive.u8.html#method.to_bytes\nhttps://doc.rust-lang.org/nightly/std/primitive.i8.html#method.to_ne_bytes\n\ncc @tbu- "
+    },
+    {
+      "id": 414050854,
+      "author": "Kimundi",
+      "created_at": "2018-08-18T11:17:27Z",
+      "updated_at": "2018-08-18T11:17:27Z",
+      "body": "@SimonSapin: Yeah, seems to be all in order now.\n\n@rfcbot resolved missing_impls"
+    },
+    {
+      "id": 414050862,
+      "author": "rfcbot",
+      "created_at": "2018-08-18T11:17:31Z",
+      "updated_at": "2018-08-18T11:17:31Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/52963#issuecomment-411159809). :bell:"
+    },
+    {
+      "id": 416548327,
+      "author": "rfcbot",
+      "created_at": "2018-08-28T11:20:40Z",
+      "updated_at": "2018-08-28T11:20:40Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/52963#issuecomment-411159809), is now **complete**."
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 150933,
+  "title": "Improve precision of Duration-float operations",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "eggyal",
+  "created_at": "2026-01-10T17:52:10Z",
+  "closed_at": "2026-05-18T09:47:39Z",
+  "labels": [
+    "T-libs",
+    "disposition-close",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 3998962899,
+      "author": "Amanieu",
+      "created_at": "2026-03-04T17:17:38Z",
+      "updated_at": "2026-03-04T17:17:38Z",
+      "body": "Once you get into floating-point arithmetic, some amount of precision loss is to be expected. I actually *don't* find it too surprising that multiplying by 1.0 would result in precision loss for very large durations. The main problem with the code in this PR is that it adds a huge amount of complexity for what is really an edge case. It would be more appropriate to just have a warning in the documentation which explains that this method may cause precision loss due to the use of floating-point arithmetic, even when multiplying with 1.0.\n\n@rfcbot close libs"
+    },
+    {
+      "id": 3998963204,
+      "author": "rust-rfcbot",
+      "created_at": "2026-03-04T17:17:41Z",
+      "updated_at": "2026-05-03T02:24:21Z",
+      "body": "Team member @Amanieu has proposed to close this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @cuviper\n* [x] @joshtriplett\n* [ ] @the8472\n* [ ] @thomcc\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 4365215675,
+      "author": "rust-rfcbot",
+      "created_at": "2026-05-03T02:26:27Z",
+      "updated_at": "2026-05-03T02:26:27Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/150933#issuecomment-3998963204). :bell:"
+    },
+    {
+      "id": 4436658921,
+      "author": "rust-rfcbot",
+      "created_at": "2026-05-13T02:36:12Z",
+      "updated_at": "2026-05-13T02:36:12Z",
+      "body": "The final comment period, with a disposition to **close**, as per the [review above](https://github.com/rust-lang/rust/pull/150933#issuecomment-3998963204), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

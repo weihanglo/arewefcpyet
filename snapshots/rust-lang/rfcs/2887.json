@@ -1,0 +1,47 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 2887,
+  "title": "Allow specifying dependencies for individual artifacts",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "dmarcuse",
+  "created_at": "2020-03-23T01:49:20Z",
+  "closed_at": "2024-06-27T18:28:34Z",
+  "labels": [
+    "A-dependencies",
+    "T-cargo",
+    "closed",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 2123012589,
+      "author": "epage",
+      "created_at": "2024-05-21T16:32:21Z",
+      "updated_at": "2024-05-21T16:32:21Z",
+      "body": "@rfcbot close\n\n#3374 was created as an alternative to this but has since been closed.  A major problem that had that is also shared with this is that it takes an existing problem for users (feature unification) and applies it not just to the package level but to the individual build target (see https://github.com/rust-lang/rfcs/pull/3374#discussion_r1235768792).  Adding new dependencies tables would also cause a significant ecosystem churn that we need to be mindful of.\n\nNote also that this isn't the only problem in dealing with wanting a package to scale to complex build targets needs.  We [discussed this as a team](https://blog.rust-lang.org/inside-rust/2024/02/13/this-development-cycle-in-cargo-1-77.html#when-to-use-packages-or-workspaces).  For myself, I think we should focus more on improving the experience with workflows before we re-evaluate how much more we should do for improving complex package needs."
+    },
+    {
+      "id": 2123012708,
+      "author": "rfcbot",
+      "created_at": "2024-05-21T16:32:26Z",
+      "updated_at": "2024-06-18T14:44:04Z",
+      "body": "Team member @epage has proposed to close this. The next step is review by the rest of the tagged team members:\n\n* [x] @Eh2406\n* [x] @Muscraft\n* [ ] @arlosi\n* [x] @ehuss\n* [x] @epage\n* [x] @joshtriplett\n* [x] @weihanglo\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2174107343,
+      "author": "rfcbot",
+      "created_at": "2024-06-17T18:28:12Z",
+      "updated_at": "2024-06-17T18:28:12Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/2887#issuecomment-2123012708). :bell:"
+    },
+    {
+      "id": 2195422097,
+      "author": "rfcbot",
+      "created_at": "2024-06-27T18:28:33Z",
+      "updated_at": "2024-06-27T18:28:33Z",
+      "body": "The final comment period, with a disposition to **close**, as per the [review above](https://github.com/rust-lang/rfcs/pull/2887#issuecomment-2123012708), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis is now closed."
+    }
+  ]
+}

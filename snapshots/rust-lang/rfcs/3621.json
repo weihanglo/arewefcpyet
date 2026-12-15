@@ -1,0 +1,102 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 3621,
+  "title": "RFC: #[derive(SmartPointer)]",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "Darksonn",
+  "created_at": "2024-05-02T07:49:52Z",
+  "closed_at": "2024-07-11T20:24:27Z",
+  "labels": [
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 2125706719,
+      "author": "nikomatsakis",
+      "created_at": "2024-05-22T20:38:50Z",
+      "updated_at": "2024-05-22T20:38:50Z",
+      "body": "I went through the RFC and comments and I have a few thoughts.\n\n## On soundness with `Pin`\n\nIt seems to me that...\n\n* we should change the `Pin` requirements to be `unsafe trait PinCoerceUnsized: CoerceUnsized` -- based on [prior thread discussion](https://internals.rust-lang.org/t/the-pin-unsoundness-and-coerceunsized/11593/13), I'm not sure if we know just what those constraints *are*, but it doesn't block this RFC\n* we can consider stabilizing `derive(SmartPointer)` without having resolved that, since you don't need it\n\n...the only reason *not* to do this is if we want `derive(SmartPointer)` to **require** that you meet the pin contract -- i.e., we don't want to allow people in the future to have a \"coercible pointer\" that is not also pinnable. I generally think that we eventually want some simpler way to say \"this is a true smart pointer\" -- i.e., it is backed by a pointer, it is dynamic dispatch safe, supports pure deref, etc, all in one convenient package, but I think we don't know how to do that yet. So maybe it's fine to start with just the pieces and come back to it.\n\n[Zulip discussion here](https://rust-lang.zulipchat.com/#narrow/stream/425075-rust-for-linux/topic/.23.5Bderive.28SmartPointer.29.5D.20and.20pin.20unsoundness.20rfc.233621)\n\n## On naming\n\nOn the topic of starting with just the pieces, I don't love the name `derive(SmartPointer)`. It promises quite a lot but delivers quite a bit less. It seems to me that what this is *really* doing is saying \"this is an unsizeable pointer\". Perhaps a name like one of the following would be better\n\n* `#[derive(std::ptr::UnsizeReferent)]` \n* `#[derive(std::ptr::UnsizePointee)]`\n* `#[derive(std::ptr::PointerUnsize)]`\n* etc\n\n...or perhaps in some module other than `std::ptr` (maybe even not from `std`, but just `core`? seems a bit weird, but it would let us keep this \"quieter\".)\n\n## Overall\n\nBut the above are really nits. The *concept* of \"let's stabilize SOME way to get unsizing and work out the underlying traits later\" I think is very solid. Therefore I am going to proposed FCP...\n\n@rfcbot fcp merge\n\n...and get wider @rust-lang/lang attention!\n\nPS, I posted this once before with the wrong bot name. =)"
+    },
+    {
+      "id": 2125706849,
+      "author": "rfcbot",
+      "created_at": "2024-05-22T20:38:55Z",
+      "updated_at": "2024-06-27T18:08:45Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n* [x] @tmandry\n\nConcerns:\n\n* ~~name~~ resolved by https://github.com/rust-lang/rfcs/pull/3621#issuecomment-2129958745\n* ~~require-repr-transparent~~ resolved by https://github.com/rust-lang/rfcs/pull/3621#issuecomment--2099601329\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2125709470,
+      "author": "nikomatsakis",
+      "created_at": "2024-05-22T20:40:54Z",
+      "updated_at": "2024-05-22T20:42:04Z",
+      "body": "@rfcbot concern name\n\nI propose we rename the derive to something like \"unsize pointee\". Not sure what. I think this concern can be resolved by just adding an \"unresolved concern\" to the RFC that says we'll settle on the ultimate name prior to stabilization."
+    },
+    {
+      "id": 2125710975,
+      "author": "nikomatsakis",
+      "created_at": "2024-05-22T20:42:06Z",
+      "updated_at": "2024-05-22T20:42:06Z",
+      "body": "@rfcbot concern name\n\nI propose we rename the derive to something like \"unsize pointee\". Not sure what. I think this concern can be resolved by just adding an \"unresolved concern\" to the RFC that says we'll settle on the ultimate name prior to stabilization."
+    },
+    {
+      "id": 2129958745,
+      "author": "nikomatsakis",
+      "created_at": "2024-05-24T16:33:58Z",
+      "updated_at": "2024-05-24T16:33:58Z",
+      "body": "@rfcbot resolve name"
+    },
+    {
+      "id": 2174720736,
+      "author": "scottmcm",
+      "created_at": "2024-06-18T01:13:20Z",
+      "updated_at": "2024-06-18T01:13:20Z",
+      "body": "@rfcbot concern require-repr-transparent\n\nThe reference section spells out a bunch of requirements that I think should be deduped to referencing an existing feature.\n\nRather than\n\n> 3. The struct must not be #[repr(packed)] or #[repr(C)].\n> 4. Other than one-aligned, zero-sized fields, the struct must have exactly one field.\n\nI think the requirements should just be\n\n> 3. The struct is `#[repr(transparent)]`\n> 4. The struct must have at least one field.\n\n(Where that latter one is already implied by the requirement that there's a pointer in it somewhere.)\n\nFor layout reasons it sounds like these ought to always be `repr(transparent)` anyway (so you can assume the layout of `MySmartPointer<SizedType>`), so might as well insist on it.\n\n---\n\nOtherwise, 👍 \n\n@rfcbot reviewed\n"
+    },
+    {
+      "id": 2176521688,
+      "author": "pnkfelix",
+      "created_at": "2024-06-18T16:33:03Z",
+      "updated_at": "2024-06-18T16:33:03Z",
+      "body": "I've [posted my opinion](https://github.com/rust-lang/rfcs/pull/3621/files#r1644758361) regarding what I see as a slight hiccup between `#[smart_pointer:...]` and `#[derive(SmartPointer)]`.\n\nBut I don't feel that opinion strongly enough to frame it as a formal concern.\n\n@rfcbot reviewed "
+    },
+    {
+      "id": 2177289654,
+      "author": "tmandry",
+      "created_at": "2024-06-19T00:18:00Z",
+      "updated_at": "2024-06-19T00:19:07Z",
+      "body": "This RFC is clearly the result of a lot of thorough discussion and iteration. It anticipated many of my questions with better answers than I expected. Thank you for pushing it forward, @Darksonn, and to the many others who contributed.\n\nAfter reading it I agree that `SmartPointer` is a name that promises too much for a type that isn't required to implement either `Deref` or `Receiver`.\n\nOn the `#[repr(transparent)]` question I'm not sure. I think we should either defer to the safety requirements of `DispatchFromDyn` or update those accordingly.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 2189175939,
+      "author": "pnkfelix",
+      "created_at": "2024-06-25T14:51:48Z",
+      "updated_at": "2024-06-25T14:51:48Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 2195365967,
+      "author": "scottmcm",
+      "created_at": "2024-06-27T18:08:26Z",
+      "updated_at": "2024-06-27T18:08:26Z",
+      "body": "@rfcbot resolve require-repr-transparent\n\nI don't have strong feelings regarding whether the macro should check for it syntactically or use an internal marker trait.  I'm happy to leave *how* the requirement is checked up to compiler folks in the implementation."
+    },
+    {
+      "id": 2195367379,
+      "author": "rfcbot",
+      "created_at": "2024-06-27T18:08:46Z",
+      "updated_at": "2024-06-27T18:08:46Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3621#issuecomment-2125706849). :bell:"
+    },
+    {
+      "id": 2212528694,
+      "author": "rfcbot",
+      "created_at": "2024-07-07T18:15:32Z",
+      "updated_at": "2024-07-07T18:15:32Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3621#issuecomment-2125706849), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

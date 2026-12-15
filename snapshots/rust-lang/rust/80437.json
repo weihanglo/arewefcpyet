@@ -1,0 +1,78 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 80437,
+  "title": "Tracking Issue for `box_into_inner`",
+  "kind": "issue",
+  "state": "open",
+  "author": "crlf0710",
+  "created_at": "2020-12-28T12:46:45Z",
+  "closed_at": null,
+  "labels": [
+    "A-box",
+    "C-tracking-issue",
+    "I-libs-radar",
+    "S-tracking-design-concerns",
+    "S-waiting-on-concerns",
+    "T-libs",
+    "disposition-merge",
+    "proposed-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1125966459,
+      "author": "BurntSushi",
+      "created_at": "2022-05-13T11:37:41Z",
+      "updated_at": "2022-05-13T11:37:41Z",
+      "body": "`Box::into_inner` appears to have been around for a while, and I don't see any obvious issues with it? What do others think?\n\n@rfcbot merge"
+    },
+    {
+      "id": 1125966472,
+      "author": "rfcbot",
+      "created_at": "2022-05-13T11:37:42Z",
+      "updated_at": "2022-05-13T12:00:52Z",
+      "body": "Team member @BurntSushi has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Amanieu\n* [x] @BurntSushi\n* [ ] @cramertj\n* [ ] @dtolnay\n* [ ] @joshtriplett\n* [ ] @m-ou-se\n* [ ] @nikomatsakis\n* [ ] @pnkfelix\n* [ ] @scottmcm\n* [ ] @yaahc\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1125982401,
+      "author": "m-ou-se",
+      "created_at": "2022-05-13T12:00:27Z",
+      "updated_at": "2022-05-13T12:01:02Z",
+      "body": "Untagging lang and restarting the FCP.\n\n@rfcbot cancel"
+    },
+    {
+      "id": 1125982416,
+      "author": "rfcbot",
+      "created_at": "2022-05-13T12:00:28Z",
+      "updated_at": "2022-05-13T12:01:07Z",
+      "body": "@m-ou-se proposal cancelled."
+    },
+    {
+      "id": 1125982485,
+      "author": "m-ou-se",
+      "created_at": "2022-05-13T12:00:35Z",
+      "updated_at": "2022-05-13T12:01:11Z",
+      "body": "@rfcbot merge"
+    },
+    {
+      "id": 1125982498,
+      "author": "rfcbot",
+      "created_at": "2022-05-13T12:00:35Z",
+      "updated_at": "2026-09-20T23:28:37Z",
+      "body": "@m-ou-se has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [ ] @dtolnay\n* [x] @joshtriplett\n* [x] @m-ou-se\n* [x] @yaahc\n\nConcerns:\n\n* convey the use case in documentation (https://github.com/rust-lang/rust/issues/80437#issuecomment-1150255531)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/libs-ping: FCP proposed for libs, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1150224947,
+      "author": "rfcbot",
+      "created_at": "2022-06-08T17:59:12Z",
+      "updated_at": "2022-06-08T17:59:12Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/80437#issuecomment-1125982498). :bell:"
+    },
+    {
+      "id": 1150255531,
+      "author": "dtolnay",
+      "created_at": "2022-06-08T18:31:51Z",
+      "updated_at": "2022-06-08T18:31:51Z",
+      "body": "I think I would want to see better documentation of this before I would be comfortable stabilizing it.\n\nThe current example code given for this function is:\n\n```rust\nlet c = Box::new(5);\n\nassert_eq!(Box::into_inner(c), 5);\n```\n\nwhich is not a thing that we want people to use this function for, right? We would prefer `assert_eq!(*c, 5)` in that situation still, right?\n\nIdeally the documentation would mention `*` and try to articulate what the use case for the function, as opposed to the syntax, is. I'd like to see an example code that is best written using `Box::into_inner` and would not be made better by changing `Box::into_inner` to `*`.\n\nAs currently written, it's not clear whether this function has been added because we want people to stop writing `*` as often in favor of some named behavior with better specificity (the way some people feel about `as`), vs for some other justification.\n\n@rfcbot concern convey the use case in documentation"
+    }
+  ]
+}

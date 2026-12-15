@@ -1,0 +1,54 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 122201,
+  "title": "Document overrides of `clone_from()` in core/std",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "coolreader18",
+  "created_at": "2024-03-08T18:36:22Z",
+  "closed_at": "2024-04-17T18:30:09Z",
+  "labels": [
+    "A-box",
+    "A-btree",
+    "A-collections",
+    "A-hashtable",
+    "A-path",
+    "A-slice-vec",
+    "A-str",
+    "A-vecdeque",
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 2028877841,
+      "author": "dtolnay",
+      "created_at": "2024-03-31T19:03:14Z",
+      "updated_at": "2024-03-31T19:03:14Z",
+      "body": "@rust-lang/libs-api:\n\nPlease take a skim through the added documentation and decide whether these are all commitments we can make.\n\nSome of them are in the form of _\"This method is preferred over simply assigning `source.clone()` to `self`, as it avoids reallocation if possible\"_, and it's debatable to what extent that constitutes a commitment. It sounds like something that can be changed saying \"yeah we decided it wasn't possible after all\".\n\nOther ones are stronger commitments.\n\nDeliberate new commitments:\n\n- `Box::<[T], A>::clone_from` (equivalent to the already existing commitment on `Box::<T, A>::clone_from` for `T: Sized`)\n- `LinkedList::<T, A>::clone_from`\n- `Vec::<T, A>::clone_from`\n- `Waker::clone_from` (https://github.com/rust-lang/rust/pull/96979)\n\n\"Commitments\":\n\n- `BinaryHeap::<T, A>::clone_from`\n- `VecDeque::<T, A>::clone_from`\n- `String::clone_from`\n- `HashSet::<T, S>::clone_from`\n- `OsString::clone_from`\n- `PathBuf::clone_from`\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 2028877849,
+      "author": "rfcbot",
+      "created_at": "2024-03-31T19:03:16Z",
+      "updated_at": "2024-04-01T16:54:04Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @BurntSushi\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [x] @m-ou-se\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2030153475,
+      "author": "rfcbot",
+      "created_at": "2024-04-01T16:55:59Z",
+      "updated_at": "2024-04-01T16:55:59Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/122201#issuecomment-2028877849). :bell:"
+    },
+    {
+      "id": 2050123080,
+      "author": "rfcbot",
+      "created_at": "2024-04-11T16:58:44Z",
+      "updated_at": "2024-04-11T16:58:44Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/122201#issuecomment-2028877849), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

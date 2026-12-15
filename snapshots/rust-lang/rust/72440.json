@@ -1,0 +1,49 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 72440,
+  "title": "Tracking Issue for constify-ing non-trait `Duration` methods",
+  "kind": "issue",
+  "state": "closed",
+  "author": "marmeladema",
+  "created_at": "2020-05-21T22:30:07Z",
+  "closed_at": "2024-10-12T12:07:01Z",
+  "labels": [
+    "A-const-eval",
+    "A-time",
+    "C-tracking-issue",
+    "I-libs-radar",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 2338952186,
+      "author": "dtolnay",
+      "created_at": "2024-09-09T19:49:47Z",
+      "updated_at": "2024-09-09T19:49:47Z",
+      "body": "@rfcbot fcp merge\n\n`const` for these 6 already-stable Duration methods, unblocked by https://github.com/rust-lang/rust/pull/128596 in Rust 1.82 (current beta).\n\n- https://doc.rust-lang.org/nightly/core/time/struct.Duration.html#method.as_secs_f64\n- https://doc.rust-lang.org/nightly/core/time/struct.Duration.html#method.as_secs_f32\n- https://doc.rust-lang.org/nightly/core/time/struct.Duration.html#method.as_millis_f64\n- https://doc.rust-lang.org/nightly/core/time/struct.Duration.html#method.as_millis_f32\n- https://doc.rust-lang.org/nightly/core/time/struct.Duration.html#method.div_duration_f64\n- https://doc.rust-lang.org/nightly/core/time/struct.Duration.html#method.div_duration_f32"
+    },
+    {
+      "id": 2338952235,
+      "author": "rfcbot",
+      "created_at": "2024-09-09T19:49:48Z",
+      "updated_at": "2024-10-01T14:52:04Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [ ] @m-ou-se\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2386227713,
+      "author": "rfcbot",
+      "created_at": "2024-10-01T14:53:18Z",
+      "updated_at": "2024-10-01T14:53:18Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/72440#issuecomment--1956015061). :bell:"
+    },
+    {
+      "id": 2407732912,
+      "author": "rfcbot",
+      "created_at": "2024-10-11T16:16:06Z",
+      "updated_at": "2024-10-11T16:16:06Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/72440#issuecomment--1956015061), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

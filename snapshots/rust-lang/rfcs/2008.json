@@ -1,0 +1,47 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 2008,
+  "title": "Future-proofing enums/structs with #[non_exhaustive] attribute",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "clarfonthey",
+  "created_at": "2017-05-25T22:10:39Z",
+  "closed_at": "2017-08-26T23:03:46Z",
+  "labels": [
+    "A-data-types",
+    "A-privacy",
+    "A-typesystem",
+    "T-lang",
+    "final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 308109012,
+      "author": "nikomatsakis",
+      "created_at": "2017-06-13T13:05:18Z",
+      "updated_at": "2017-06-13T13:05:18Z",
+      "body": "@rfcbot fcp merge \n\nI think this RFC is ready for a decision. In short, it proposes adding a `#[non_exhaustive]` attribute that can be applied to structs, enums, or enum variants. Applied to a struct or enum variant, it implies that more fields may be added, and restricts the use of struct literals as well as matching appropriately. Applied to an enum, it implies that more variants may be added, and forces matching to be non-exhaustive (include a `_` case). **However, within the crate that defines the struct/enum, none of those restrictions apply.** This basically adds a language pattern to replace the existing hacks that people use in practice, e.g., a hidden enum variant, or dummy private field.\n\nThe major question that came up in the discussion was whether to use a dedicated bit of syntax. The conclusion was that an attribute is a fine choice -- this doesn't *change the semantics* of the existing type in any particular way, it just forces end-users to write \"defensively\". But all the code that they are able to write still works the same way as it would if the attribute were removed.\n\n"
+    },
+    {
+      "id": 308109013,
+      "author": "rfcbot",
+      "created_at": "2017-06-13T13:05:18Z",
+      "updated_at": "2017-07-20T19:29:01Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @aturon\n* [x] @eddyb\n* [x] @nikomatsakis\n* [x] @nrc\n* [x] @pnkfelix\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/dikaiosune/rust-dashboard/blob/master/RFCBOT.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 316806406,
+      "author": "rfcbot",
+      "created_at": "2017-07-20T19:30:52Z",
+      "updated_at": "2017-07-20T19:30:52Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2008#issuecomment-308109013). :bell:"
+    },
+    {
+      "id": 318926992,
+      "author": "rfcbot",
+      "created_at": "2017-07-30T20:21:37Z",
+      "updated_at": "2017-07-30T20:21:37Z",
+      "body": "The final comment period is now complete."
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 121364,
+  "title": "Implement lint against ambiguous negative literals",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "Urgau",
+  "created_at": "2024-02-20T22:06:45Z",
+  "closed_at": "2024-07-25T18:03:56Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-compiler",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 2220931732,
+      "author": "scottmcm",
+      "created_at": "2024-07-10T16:08:57Z",
+      "updated_at": "2024-07-10T16:08:57Z",
+      "body": "We discussed this in the lang triage meeting today.\n\nThere was some unwillingness to phrase this in terms of unary operators, in the sense that there's lots of potentially-ambiguous things -- `*foo.bar` for example -- that we wouldn't necessarily want to lint on, expecting instead that people know those precedences.\n\nThere was broad agreement that the confusing case of *negation* with *literals* is particularly footgunny, however.\n\nSo the proposed decision is the following:\n\n> Deny-by-default lint `ambiguous_negative_literal` for cases that are confusing between a negative literal and a negation that's not part of the literal.\n\n@rfcbot fcp merge \n\nI'm checking tyler and josh's boxes per their in-meeting request.\n\n(I think that's already the implemented semantic, just a different name?)\n"
+    },
+    {
+      "id": 2220931814,
+      "author": "rfcbot",
+      "created_at": "2024-07-10T16:09:00Z",
+      "updated_at": "2024-07-10T16:11:46Z",
+      "body": "Team member @scottmcm has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [ ] @pnkfelix\n* [x] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2220937692,
+      "author": "traviscross",
+      "created_at": "2024-07-10T16:11:29Z",
+      "updated_at": "2024-07-10T16:11:29Z",
+      "body": "@rfcbot reviewed\n"
+    },
+    {
+      "id": 2220938388,
+      "author": "rfcbot",
+      "created_at": "2024-07-10T16:11:48Z",
+      "updated_at": "2024-07-10T16:11:48Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/121364#issuecomment--2074035482). :bell:"
+    },
+    {
+      "id": 2241196890,
+      "author": "rfcbot",
+      "created_at": "2024-07-20T16:18:23Z",
+      "updated_at": "2024-07-20T16:18:23Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/121364#issuecomment--2074035482), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

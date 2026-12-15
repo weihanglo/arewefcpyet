@@ -1,0 +1,60 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 43017,
+  "title": "Individualize feature gates for const fn invocation",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "durka",
+  "created_at": "2017-07-02T20:20:03Z",
+  "closed_at": "2017-09-16T19:54:57Z",
+  "labels": [
+    "S-waiting-on-review",
+    "T-lang",
+    "final-comment-period",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 312522573,
+      "author": "withoutboats",
+      "created_at": "2017-07-02T23:07:53Z",
+      "updated_at": "2017-07-02T23:07:53Z",
+      "body": "@rfcbot fcp merge"
+    },
+    {
+      "id": 312524111,
+      "author": "rfcbot",
+      "created_at": "2017-07-02T23:44:29Z",
+      "updated_at": "2017-08-29T18:31:20Z",
+      "body": "Team member @withoutboats has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @aturon\n* [x] @eddyb\n* [x] @nikomatsakis\n* [x] @nrc\n* [x] @pnkfelix\n* [x] @withoutboats\n\nConcerns:\n\n* ~~constness~~ resolved by https://github.com/rust-lang/rust/issues/43017#issuecomment-325737015\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/dikaiosune/rust-dashboard/blob/master/RFCBOT.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 313497929,
+      "author": "nikomatsakis",
+      "created_at": "2017-07-06T19:38:49Z",
+      "updated_at": "2017-07-06T19:38:49Z",
+      "body": "@rfcbot concern constness\n\nIn discussion in the @rust-lang/lang meeting, the question was raised whether we want to have the ability to control whether to stabilize the \"constness\" of individual functions. So, for example, one might imagine making `size_of` and `align_of` usable in constants, but not necessarily *every* const fn (since some of them might rely on impl details that we are not sure if we will want to stabilize). "
+    },
+    {
+      "id": 325737015,
+      "author": "nikomatsakis",
+      "created_at": "2017-08-29T17:31:32Z",
+      "updated_at": "2017-08-29T17:31:32Z",
+      "body": "@rfcbot resolved constness \n\nIt seems like work is \"underway\" here so I'm going to mark my concern as resolved."
+    },
+    {
+      "id": 325754099,
+      "author": "rfcbot",
+      "created_at": "2017-08-29T18:31:21Z",
+      "updated_at": "2017-08-29T18:31:21Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/43017#issuecomment-312524111). :bell:"
+    },
+    {
+      "id": 328184935,
+      "author": "rfcbot",
+      "created_at": "2017-09-08T18:49:22Z",
+      "updated_at": "2017-09-08T18:49:22Z",
+      "body": "The final comment period is now complete."
+    }
+  ]
+}

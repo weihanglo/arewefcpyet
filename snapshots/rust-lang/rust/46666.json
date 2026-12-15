@@ -1,0 +1,66 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 46666,
+  "title": "Move Duration to libcore",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "clarfonthey",
+  "created_at": "2017-12-11T18:43:06Z",
+  "closed_at": "2018-01-31T06:59:19Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 353710920,
+      "author": "sfackler",
+      "created_at": "2017-12-23T06:55:58Z",
+      "updated_at": "2017-12-23T06:55:58Z",
+      "body": "Er, actually, let's make sure the rest of the libs folks are okay with this since the move is insta-stable.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 353710921,
+      "author": "rfcbot",
+      "created_at": "2017-12-23T06:55:59Z",
+      "updated_at": "2018-01-16T22:15:46Z",
+      "body": "Team member @sfackler has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @BurntSushi\n* [x] @Kimundi\n* [x] @alexcrichton\n* [x] @aturon\n* [x] @dtolnay\n* [x] @sfackler\n\nConcerns:\n\n* ~~we-may-want-std~~ resolved by https://github.com/rust-lang/rust/issues/46666#issuecomment-358125663\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/RFCBOT.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 354020784,
+      "author": "alexcrichton",
+      "created_at": "2017-12-26T22:37:55Z",
+      "updated_at": "2017-12-26T22:37:55Z",
+      "body": "@rfcbot concern we-may-want-std\n\nThis was previously proposed in https://github.com/rust-lang/rust/pull/30594 and we closed with this comment https://github.com/rust-lang/rust/pull/30594#issuecomment-179550823. Has something changed in the meantime though?"
+    },
+    {
+      "id": 358091887,
+      "author": "alexcrichton",
+      "created_at": "2018-01-16T20:19:58Z",
+      "updated_at": "2018-01-16T20:19:58Z",
+      "body": "Ah sorry I meant to comment on this but forgot! The @rust-lang/libs team discussed this PR at triage last week and the conclusion was that we should go ahead and move forward with it. Our thinking was that we can't think of any functionality we'd *really* like to add to `Duration` any time soon which requires libstd, and if this does come about we can always figure out a solution. In the meantime `Duration` also has a pro in that it's so simple, so it seems fine to include in libcore.\n\n@clarcharr want to rebase before merging?\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 358125663,
+      "author": "alexcrichton",
+      "created_at": "2018-01-16T22:15:36Z",
+      "updated_at": "2018-01-16T22:15:36Z",
+      "body": "er sorry that's my mistake, it was already done above!\n\n@rfcbot resolved we-may-want-std "
+    },
+    {
+      "id": 358126099,
+      "author": "rfcbot",
+      "created_at": "2018-01-16T22:17:19Z",
+      "updated_at": "2018-01-16T22:17:19Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/46666#issuecomment-353710921). :bell:"
+    },
+    {
+      "id": 360920145,
+      "author": "rfcbot",
+      "created_at": "2018-01-26T22:18:59Z",
+      "updated_at": "2018-01-26T22:18:59Z",
+      "body": "The final comment period is now complete."
+    }
+  ]
+}

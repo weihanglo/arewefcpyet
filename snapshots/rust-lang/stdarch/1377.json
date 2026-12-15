@@ -1,0 +1,57 @@
+{
+  "repo": "rust-lang/stdarch",
+  "number": 1377,
+  "title": "attempt to resolve #852",
+  "kind": "pull_request",
+  "state": "open",
+  "author": "matthiascy",
+  "created_at": "2023-02-07T21:00:51Z",
+  "closed_at": null,
+  "labels": [
+    "T-libs-api"
+  ],
+  "comments": [
+    {
+      "id": 1426808851,
+      "author": "Amanieu",
+      "created_at": "2023-02-11T16:03:28Z",
+      "updated_at": "2023-02-11T16:03:28Z",
+      "body": "LGTM! For the CI failure, you can add an exception in `crates/stdarch-verify/tests/x86-intel.rs` to ignore the check for this function.\n\nThis requires an FCP since it is adding a stable API.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 1426817374,
+      "author": "rfcbot",
+      "created_at": "2023-02-11T16:35:07Z",
+      "updated_at": "2023-02-28T19:10:52Z",
+      "body": "Team member @Amanieu has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @BurntSushi\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [x] @m-ou-se\n\nConcerns:\n\n* unstable for a time (https://github.com/rust-lang/stdarch/pull/1377#issuecomment-1448663228)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1448344619,
+      "author": "rfcbot",
+      "created_at": "2023-02-28T15:04:19Z",
+      "updated_at": "2023-02-28T15:04:19Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/stdarch/pull/1377#issuecomment-1426817374). :bell:\n\n*psst @Amanieu, I wasn't able to add the `final-comment-period` label, please do so.*"
+    },
+    {
+      "id": 1448663228,
+      "author": "BurntSushi",
+      "created_at": "2023-02-28T18:26:43Z",
+      "updated_at": "2023-02-28T18:29:19Z",
+      "body": "My understanding is that we should try to land new APIs as unstable, and only after some time has passed, then we can mark them stable.\n\n@rfcbot concern unstable for a time \n\nEDIT: Not sure why, but rfcbot doesn't seem to be registering my concern."
+    },
+    {
+      "id": 1455121199,
+      "author": "Amanieu",
+      "created_at": "2023-03-05T15:21:55Z",
+      "updated_at": "2023-03-05T15:21:55Z",
+      "body": "@rfcbot fcp cancel"
+    },
+    {
+      "id": 1455136070,
+      "author": "rfcbot",
+      "created_at": "2023-03-05T16:18:21Z",
+      "updated_at": "2023-03-05T16:18:21Z",
+      "body": "@Amanieu proposal cancelled."
+    }
+  ]
+}

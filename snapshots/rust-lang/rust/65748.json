@@ -1,0 +1,46 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 65748,
+  "title": "Under what conditions can you implement Copy for a union?",
+  "kind": "issue",
+  "state": "closed",
+  "author": "Centril",
+  "created_at": "2019-10-24T00:59:11Z",
+  "closed_at": "2019-11-04T03:22:47Z",
+  "labels": [
+    "F-untagged_unions",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 546083230,
+      "author": "nikomatsakis",
+      "created_at": "2019-10-24T20:12:55Z",
+      "updated_at": "2019-10-24T20:12:55Z",
+      "body": "@rfcbot fcp merge\n\nWe discussed this in today's @rust-lang/lang meeting and we all felt that this behavior seemed like the obvious and correct one. It is also the one that is presently implemented. Moreover, it's a *conservative* choice -- if we wanted to permit `Copy` impls under more conditions, we could do so at some later point. Therefore, I move that we \"merge\". (Since the behavior is already implemented, no changes are needed -- though one good question is whether we have suitable tests.)"
+    },
+    {
+      "id": 546083236,
+      "author": "rfcbot",
+      "created_at": "2019-10-24T20:12:56Z",
+      "updated_at": "2019-10-24T23:16:59Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Centril\n* [x] @cramertj\n* [x] @eddyb\n* [ ] @joshtriplett\n* [x] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 546112243,
+      "author": "rfcbot",
+      "created_at": "2019-10-24T21:32:05Z",
+      "updated_at": "2019-10-24T21:32:05Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/65748#issuecomment-546083236). :bell:"
+    },
+    {
+      "id": 549181606,
+      "author": "rfcbot",
+      "created_at": "2019-11-03T21:39:29Z",
+      "updated_at": "2019-11-03T21:39:29Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/65748#issuecomment-546083236), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

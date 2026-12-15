@@ -1,0 +1,74 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 141509,
+  "title": "Draft: Make into_parts methods on Vec associated functions",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "GoldsteinE",
+  "created_at": "2025-05-24T16:33:27Z",
+  "closed_at": "2025-07-11T20:49:10Z",
+  "labels": [
+    "T-libs-api",
+    "disposition-close",
+    "finished-final-comment-period",
+    "needs-fcp"
+  ],
+  "comments": [
+    {
+      "id": 3025023864,
+      "author": "Amanieu",
+      "created_at": "2025-07-01T18:01:42Z",
+      "updated_at": "2025-07-01T18:01:42Z",
+      "body": "We discussed this in the @rust-lang/libs-api meeting. We felt that the main argument against making these associated function is that unlike `Box`/`Arc`/`Rc`, `Vec` doesn't `Deref` to an arbitrary `T` but instead to a slice type which has a fixed set of methods which we know this will not conflict with.\n\n@rfcbot close"
+    },
+    {
+      "id": 3025024014,
+      "author": "rfcbot",
+      "created_at": "2025-07-01T18:01:45Z",
+      "updated_at": "2025-07-01T19:59:56Z",
+      "body": "Team member @Amanieu has proposed to close this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @BurntSushi\n* [ ] @cuviper\n* [ ] @dtolnay\n* [ ] @joshtriplett\n* [ ] @m-ou-se\n* [ ] @the8472\n* [ ] @thomcc\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3025026422,
+      "author": "Amanieu",
+      "created_at": "2025-07-01T18:02:31Z",
+      "updated_at": "2025-07-01T20:00:02Z",
+      "body": "@rfcbot cancel"
+    },
+    {
+      "id": 3025026556,
+      "author": "rfcbot",
+      "created_at": "2025-07-01T18:02:34Z",
+      "updated_at": "2025-07-01T20:00:09Z",
+      "body": "@Amanieu proposal cancelled."
+    },
+    {
+      "id": 3025026714,
+      "author": "Amanieu",
+      "created_at": "2025-07-01T18:02:36Z",
+      "updated_at": "2025-07-01T18:02:36Z",
+      "body": "@rfcbot close"
+    },
+    {
+      "id": 3025027310,
+      "author": "rfcbot",
+      "created_at": "2025-07-01T18:02:48Z",
+      "updated_at": "2025-07-01T20:05:24Z",
+      "body": "Team member @Amanieu has proposed to close this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @BurntSushi\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [x] @m-ou-se\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3025354882,
+      "author": "rfcbot",
+      "created_at": "2025-07-01T20:08:21Z",
+      "updated_at": "2025-07-01T20:08:21Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/141509#issuecomment-3025027310). :bell:"
+    },
+    {
+      "id": 3063656952,
+      "author": "rfcbot",
+      "created_at": "2025-07-11T20:08:58Z",
+      "updated_at": "2025-07-11T20:08:58Z",
+      "body": "The final comment period, with a disposition to **close**, as per the [review above](https://github.com/rust-lang/rust/pull/141509#issuecomment-3025027310), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

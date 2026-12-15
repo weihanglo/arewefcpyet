@@ -1,0 +1,47 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 89433,
+  "title": "Fix ctrl-c causing reads of stdin to return empty on Windows.",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "arlosi",
+  "created_at": "2021-10-01T15:44:55Z",
+  "closed_at": "2021-10-14T19:23:11Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "needs-fcp"
+  ],
+  "comments": [
+    {
+      "id": 932863065,
+      "author": "dtolnay",
+      "created_at": "2021-10-03T04:53:47Z",
+      "updated_at": "2021-10-03T04:53:47Z",
+      "body": "This PR closes an inconsistency between how the standard library implements reading from stdin on Windows vs other platforms. https://github.com/rust-lang/rust/issues/89177#issuecomment-926642320 is the clearest example of the discrepancy: ctrl+C during a read would previously cause the read to return on Windows, but not other platforms, while the ctrl+C handler runs.\n\nI don't believe we want to keep this as a platform-specific inconsistency. As for which behavior to go with, I would biasedly say the non-Windows behavior seems better to me, which this PR makes the Windows implementation consistent with.\n\n@rust-lang/libs-api \n@rfcbot fcp merge"
+    },
+    {
+      "id": 932863069,
+      "author": "rfcbot",
+      "created_at": "2021-10-03T04:53:48Z",
+      "updated_at": "2021-10-06T16:08:14Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [x] @m-ou-se\n* [x] @yaahc\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 933136833,
+      "author": "rfcbot",
+      "created_at": "2021-10-04T04:36:53Z",
+      "updated_at": "2021-10-04T04:36:53Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/89433#issuecomment-932863069). :bell:"
+    },
+    {
+      "id": 942942423,
+      "author": "rfcbot",
+      "created_at": "2021-10-14T04:43:51Z",
+      "updated_at": "2021-10-14T04:43:51Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/89433#issuecomment-932863069), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

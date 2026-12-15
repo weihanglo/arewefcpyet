@@ -1,0 +1,71 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 146989,
+  "title": "Inhibit all-absent-variant optimization for all enum reprs that inhibit layout optimization, not just repr(C).",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "zachs18",
+  "created_at": "2025-09-24T15:35:42Z",
+  "closed_at": "2026-03-01T01:50:08Z",
+  "labels": [
+    "I-lang-radar",
+    "T-compiler",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "needs-crater",
+    "relnotes",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 3720147472,
+      "author": "joshtriplett",
+      "created_at": "2026-01-07T18:19:00Z",
+      "updated_at": "2026-01-07T18:19:00Z",
+      "body": "We talked about this in today's @rust-lang/lang meeting.\n\n`repr(int)` (e.g. `repr(u32)`) does have some layout guarantees, and we were not meeting those guarantees. This could affect the layout of real structures. (Even though the enum in question would have to be uninhabited, it could appear somewhere that affects the size of an overall inhabited type, such as a union variant or enum variant.)\n\nWe'd like to evaluate making this change. It'll need relnotes (in the compatibility section), and we should also ping some of the folks who do creative serialization/deserialization stunts (e.g. `zerocopy`, `rkyv`) to find out if they might be affected by this.\n\n@rfcbot merge lang\n@rfcbot concern crater"
+    },
+    {
+      "id": 3720147580,
+      "author": "rust-rfcbot",
+      "created_at": "2026-01-07T18:19:02Z",
+      "updated_at": "2026-02-22T11:29:30Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [x] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nConcerns:\n\n* ~~crater~~ resolved by https://github.com/rust-lang/rust/pull/146989#issuecomment-3885434661\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3720613028,
+      "author": "tmandry",
+      "created_at": "2026-01-07T20:15:09Z",
+      "updated_at": "2026-01-07T20:15:09Z",
+      "body": "I think this change is good because\n\n1. You asked for `repr(int)`; you should get `repr(int)`, and unsafe code should be able to rely on that.\n2. That's how we documented it in the reference.\n3. I can't recall a purpose for using the attribute other than controlling the layout and representation. It doesn't change things like whether a enum is castable to an integer. Even if there were another purpose, it would be a weak reason to keep the current behavior because of the meaning suggested by `repr` and the above points.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 3812471308,
+      "author": "scottmcm",
+      "created_at": "2026-01-28T16:48:08Z",
+      "updated_at": "2026-01-28T16:48:08Z",
+      "body": "@rfcbot reviewed\n\nTBH, I think it was a mistake that `repr(Rust, u32)` is considered a repr that inhibits layout optimization -- I wish we'd have `repr(C_union_of_structs, u32)` and `repr(C_struct_with_union, u32)` or something -- but given the current state of `repr` I think this makes sense, and doesn't make it harder to solve that problem in future."
+    },
+    {
+      "id": 3885434661,
+      "author": "joshtriplett",
+      "created_at": "2026-02-11T16:11:06Z",
+      "updated_at": "2026-02-11T16:11:06Z",
+      "body": "@rfcbot resolve crater\n\nThank you for the analysis!"
+    },
+    {
+      "id": 3885435256,
+      "author": "rust-rfcbot",
+      "created_at": "2026-02-11T16:11:13Z",
+      "updated_at": "2026-02-11T16:11:13Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/146989#issuecomment-3720147580). :bell:"
+    },
+    {
+      "id": 3939045728,
+      "author": "rust-rfcbot",
+      "created_at": "2026-02-21T16:22:57Z",
+      "updated_at": "2026-02-21T16:22:57Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/146989#issuecomment-3720147580), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

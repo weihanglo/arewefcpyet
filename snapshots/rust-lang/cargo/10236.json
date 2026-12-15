@@ -1,0 +1,46 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 10236,
+  "title": "Add a progress indicator for `cargo clean`",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "theo-lw",
+  "created_at": "2021-12-28T02:18:39Z",
+  "closed_at": "2022-04-10T07:42:24Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-cargo",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1083785378,
+      "author": "ehuss",
+      "created_at": "2022-03-30T23:43:58Z",
+      "updated_at": "2022-03-30T23:43:58Z",
+      "body": "I did some testing on various systems and different project sizes, and got roughly the same performance hit that you mentioned (ranging from 0 to 10%).  The small performance hit is a bit unfortunate, but overall I don't think will be noticed much.  I'm a little concerned for using cargo over a slow network connection, as I think this could tick quite frequently.  I think there can possibly be followup in the future if that turns into a serious concern.  Another possibility is to explore deleting files in parallel.\n\n@rust-lang/cargo I'm going to just do a quick fcp check since this changes the output of a stable command, and there is a small performance hit.\n\n@rfcbot fcp merge\n"
+    },
+    {
+      "id": 1083785396,
+      "author": "rfcbot",
+      "created_at": "2022-03-30T23:43:58Z",
+      "updated_at": "2022-03-31T14:54:07Z",
+      "body": "Team member @ehuss has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Eh2406\n* [x] @ehuss\n* [x] @epage\n* [ ] @joshtriplett\n* [x] @weihanglo\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1083853588,
+      "author": "rfcbot",
+      "created_at": "2022-03-31T00:29:52Z",
+      "updated_at": "2022-03-31T00:29:52Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/cargo/pull/10236#issuecomment-1083785396). :bell:"
+    },
+    {
+      "id": 1094152474,
+      "author": "rfcbot",
+      "created_at": "2022-04-10T01:10:52Z",
+      "updated_at": "2022-04-10T01:10:52Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/cargo/pull/10236#issuecomment-1083785396), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

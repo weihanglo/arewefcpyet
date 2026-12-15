@@ -1,0 +1,67 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 152761,
+  "title": "Never break between empty parens",
+  "kind": "issue",
+  "state": "open",
+  "author": "traviscross",
+  "created_at": "2025-04-30T20:17:45Z",
+  "closed_at": null,
+  "labels": [
+    "E-help-wanted",
+    "I-style-radar",
+    "T-style",
+    "final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 3916169357,
+      "author": "traviscross",
+      "created_at": "2025-04-30T20:18:06Z",
+      "updated_at": "2025-04-30T20:18:06Z",
+      "body": "@rfcbot fcp merge"
+    },
+    {
+      "id": 3916169397,
+      "author": "rfcbot",
+      "created_at": "2025-04-30T20:18:09Z",
+      "updated_at": "2025-05-08T14:21:42Z",
+      "body": "Team member @traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @calebcartwright\n* [x] @joshtriplett\n* [x] @traviscross\n\nConcerns:\n\n* ~~max-width~~ resolved by https://github.com/rust-lang/rust/issues/152761#issuecomment-3916169524\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3916169458,
+      "author": "rfcbot",
+      "created_at": "2025-04-30T20:22:57Z",
+      "updated_at": "2025-04-30T20:22:57Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/152761#issuecomment-3916169397). :bell:\n\n*psst @traviscross, I wasn't able to add the `final-comment-period` label, please do so.*"
+    },
+    {
+      "id": 3916169487,
+      "author": "calebcartwright",
+      "created_at": "2025-05-01T01:38:46Z",
+      "updated_at": "2025-05-01T01:38:46Z",
+      "body": "@rfcbot concern max-width\n\nJust adding this as a concern to hold until we have a chance to talk through edge cases (e.g. where forcing the closing paren would be placed on the same line would require putting it on the next column past the width limit)"
+    },
+    {
+      "id": 3916169524,
+      "author": "calebcartwright",
+      "created_at": "2025-05-08T14:21:31Z",
+      "updated_at": "2025-05-08T14:21:31Z",
+      "body": "@rfcbot resolve max-width\n\nThis was discussed at this week's t-style meeting and it's those exact edge cases (where the closing paren would be in column 100 or 101) that we want to not have linebreaks before the paren"
+    },
+    {
+      "id": 3916169562,
+      "author": "rfcbot",
+      "created_at": "2025-05-08T14:21:36Z",
+      "updated_at": "2025-05-08T14:21:36Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/152761#issuecomment-3916169397). :bell:\n\n*psst @traviscross, I wasn't able to add the `final-comment-period` label, please do so.*"
+    },
+    {
+      "id": 3916169601,
+      "author": "rfcbot",
+      "created_at": "2025-05-18T14:21:59Z",
+      "updated_at": "2025-05-18T14:21:59Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/152761#issuecomment-3916169397), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon.\n\n*psst @traviscross, I wasn't able to add the `finished-final-comment-period` label, please do so.*"
+    }
+  ]
+}

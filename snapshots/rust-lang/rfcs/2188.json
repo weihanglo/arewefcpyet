@@ -1,0 +1,45 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 2188,
+  "title": "Support long path names on all Windows versions",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "DemiMarie",
+  "created_at": "2017-10-24T23:01:49Z",
+  "closed_at": "2018-09-15T17:48:06Z",
+  "labels": [
+    "T-libs-api",
+    "closed",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 415518351,
+      "author": "alexcrichton",
+      "created_at": "2018-08-23T18:19:02Z",
+      "updated_at": "2018-08-23T18:19:02Z",
+      "body": "@rfcbot fcp close \n\nThis RFC has been open for quite some time and I'd like to propose that we close this RFC. My [previous findings](https://github.com/rust-lang/rfcs/pull/2188#issuecomment-361317110) seem to indicate that there's not necessarily broad consensus among language standard libraires about whether this is a good idea or not, and I'd personally prefer to err on the side of less \"magic\" in the standard library.\n\nWhile I think that it's always possible we could support the manifest option more easily in Rust I'd specifically like to propose closing this RFC with the idea of inserting expansion of paths on all system calls in the standard library."
+    },
+    {
+      "id": 415518379,
+      "author": "rfcbot",
+      "created_at": "2018-08-23T18:19:06Z",
+      "updated_at": "2018-09-05T17:45:11Z",
+      "body": "Team member @alexcrichton has proposed to close this. The next step is review by the rest of the tagged teams:\n\n* [x] @Kimundi\n* [x] @SimonSapin\n* [x] @alexcrichton\n* [x] @dtolnay\n* [ ] @sfackler\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 418820188,
+      "author": "rfcbot",
+      "created_at": "2018-09-05T17:48:03Z",
+      "updated_at": "2018-09-05T17:48:03Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2188#issuecomment-415518379). :bell:"
+    },
+    {
+      "id": 421606528,
+      "author": "rfcbot",
+      "created_at": "2018-09-15T17:48:05Z",
+      "updated_at": "2018-09-15T17:48:05Z",
+      "body": "The final comment period, with a disposition to **close**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2188#issuecomment-415518379), is now **complete**.\n\nBy the power vested in me by Rust, I hereby close this RFC."
+    }
+  ]
+}

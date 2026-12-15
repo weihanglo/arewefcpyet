@@ -1,0 +1,38 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 39658,
+  "title": "<ctype.h> functions for AsciiExt",
+  "kind": "issue",
+  "state": "closed",
+  "author": "zackw",
+  "created_at": "2017-02-08T22:38:13Z",
+  "closed_at": "2018-03-22T20:01:17Z",
+  "labels": [
+    "B-unstable",
+    "C-tracking-issue",
+    "T-libs-api"
+  ],
+  "comments": [
+    {
+      "id": 333888824,
+      "author": "aturon",
+      "created_at": "2017-10-03T15:59:56Z",
+      "updated_at": "2017-10-03T15:59:56Z",
+      "body": "@rfcbot fcp merge"
+    },
+    {
+      "id": 333897436,
+      "author": "rfcbot",
+      "created_at": "2017-10-03T16:29:19Z",
+      "updated_at": "2017-11-14T18:18:53Z",
+      "body": "Team member @aturon has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @BurntSushi\n* [x] @Kimundi\n* [x] @alexcrichton\n* [x] @aturon\n* [x] @dtolnay\n* [x] @sfackler\n\nConcerns:\n\n* str and [u8] methods (https://github.com/rust-lang/rust/issues/39658#issuecomment-333977502)\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/dikaiosune/rfcbot-rs/blob/master/RFCBOT.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 333977502,
+      "author": "dtolnay",
+      "created_at": "2017-10-03T21:02:07Z",
+      "updated_at": "2017-10-03T21:02:07Z",
+      "body": "The semantics of e.g. `str::is_ascii_hexdigit` as meaning every byte is a hex digit is a bit of a stretch. Now that these are inherent methods rather than a common extension trait across char and str, we should consider that we no longer need all the methods across all the types.\n\n- Is `\"A\"` an ASCII hex digit? Sure.\n- Is `\"AA\"` an ASCII hex digit? Not obvious to me.\n- Is `\"\"` an ASCII hex digit?\n\nWould it be bad to require the user to be more explicit in some of these cases?\n\n```rust\ns.bytes().all(|b| b.is_ascii_hexdigit())\n```\n\n@rfcbot concern str and [u8] methods"
+    }
+  ]
+}

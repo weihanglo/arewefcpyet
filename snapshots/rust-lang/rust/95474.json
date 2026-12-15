@@ -1,0 +1,154 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 95474,
+  "title": "Neither require nor imply lifetime bounds on opaque type for well formedness",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "oli-obk",
+  "created_at": "2022-03-30T14:14:13Z",
+  "closed_at": "2022-09-25T21:37:28Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-types",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "perf-regression-triaged",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 1122697850,
+      "author": "nikomatsakis",
+      "created_at": "2022-05-10T17:53:10Z",
+      "updated_at": "2022-05-10T17:53:10Z",
+      "body": "@rfcbot fcp merge\n\nWe discussed this in the @rust-lang/lang meeting today and agreed this was a clear bug fix.\n\n"
+    },
+    {
+      "id": 1122697874,
+      "author": "rfcbot",
+      "created_at": "2022-05-10T17:53:11Z",
+      "updated_at": "2022-05-12T16:01:55Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Aaron1011\n* [ ] @cjgillot\n* [x] @davidtwco\n* [x] @eddyb\n* [x] @estebank\n* [ ] @lcnr\n* [ ] @matthewjasper\n* [ ] @michaelwoerister\n* [ ] @nagisa\n* [x] @nikomatsakis\n* [ ] @oli-obk\n* [ ] @petrochenkov\n* [x] @pnkfelix\n* [ ] @wesleywiser\n\nConcerns:\n\n* good-relnotes-writeup (https://github.com/rust-lang/rust/pull/95474#issuecomment-1122698064)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1122698064,
+      "author": "nikomatsakis",
+      "created_at": "2022-05-10T17:53:24Z",
+      "updated_at": "2022-05-10T17:53:24Z",
+      "body": "@rfcbot concern good-relnotes-writeup\n\nI agreed to write a good relnotes writeup"
+    },
+    {
+      "id": 1122698352,
+      "author": "nikomatsakis",
+      "created_at": "2022-05-10T17:53:47Z",
+      "updated_at": "2022-05-10T17:53:47Z",
+      "body": "@rfcbot cancel\n\nwrong team label dang it"
+    },
+    {
+      "id": 1122698743,
+      "author": "nikomatsakis",
+      "created_at": "2022-05-10T17:54:16Z",
+      "updated_at": "2022-05-10T17:54:16Z",
+      "body": "@rfcbot fcp merge\n\nWe discussed this in the @rust-lang/lang meeting today and agreed this was a clear bug fix.\n\n"
+    },
+    {
+      "id": 1122698843,
+      "author": "nikomatsakis",
+      "created_at": "2022-05-10T17:54:23Z",
+      "updated_at": "2022-05-10T17:54:40Z",
+      "body": "@rfcbot concern good-relnotes-writeup\n\nI agreed to write a relnotes writeup"
+    },
+    {
+      "id": 1125090404,
+      "author": "oli-obk",
+      "created_at": "2022-05-12T14:49:52Z",
+      "updated_at": "2022-05-12T14:49:52Z",
+      "body": "@rfcbot cancel"
+    },
+    {
+      "id": 1125090437,
+      "author": "rfcbot",
+      "created_at": "2022-05-12T14:49:53Z",
+      "updated_at": "2022-05-12T14:49:53Z",
+      "body": "@oli-obk proposal cancelled."
+    },
+    {
+      "id": 1125167381,
+      "author": "nikomatsakis",
+      "created_at": "2022-05-12T15:59:02Z",
+      "updated_at": "2022-05-12T15:59:02Z",
+      "body": "@rfcbot fcp merge\n\nWe discussed this in the https://github.com/orgs/rust-lang/teams/lang meeting today and agreed this was a clear bug fix."
+    },
+    {
+      "id": 1125167397,
+      "author": "rfcbot",
+      "created_at": "2022-05-12T15:59:03Z",
+      "updated_at": "2022-05-12T16:07:17Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @cramertj\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @pnkfelix\n* [ ] @scottmcm\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1125176307,
+      "author": "rfcbot",
+      "created_at": "2022-05-12T16:07:35Z",
+      "updated_at": "2022-05-12T16:07:35Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/95474#issuecomment-1125167397). :bell:"
+    },
+    {
+      "id": 1133927251,
+      "author": "rfcbot",
+      "created_at": "2022-05-22T16:09:16Z",
+      "updated_at": "2022-05-22T16:09:16Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/95474#issuecomment-1125167397), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    },
+    {
+      "id": 1238017903,
+      "author": "oli-obk",
+      "created_at": "2022-09-06T11:20:57Z",
+      "updated_at": "2022-09-09T16:56:00Z",
+      "body": "This PR fixes a soundness bug by making `&'b WithLifetime<'a>` not imply `'a` outlives `'b` anymore.\nThis is a breaking change for completely fine code, too, as people have been relying on `&'x impl Trait` implying that all generic type parameters (which are captured implicitly) of the function outlive `'x`. Now they must explicitly mention `&'x impl Trait + 'x` for that to be true.\n\nThe breakage on crater was minimal (3 failures, one of which is already not relevant anymore as the crate owner has changed the code enough already for this to be a non issue, and one already got the fix merged and published to crates.io). All failures have trivial fixes (which are also suggested by rustc) and I have created PRs against the crates to fix the issue.\n\n@rfcbot pr merge"
+    },
+    {
+      "id": 1238019110,
+      "author": "oli-obk",
+      "created_at": "2022-09-06T11:22:15Z",
+      "updated_at": "2022-09-06T11:22:15Z",
+      "body": "@rfcbot cancel"
+    },
+    {
+      "id": 1238019135,
+      "author": "rfcbot",
+      "created_at": "2022-09-06T11:22:16Z",
+      "updated_at": "2022-09-06T11:22:16Z",
+      "body": "@oli-obk proposal cancelled."
+    },
+    {
+      "id": 1238019239,
+      "author": "oli-obk",
+      "created_at": "2022-09-06T11:22:23Z",
+      "updated_at": "2022-09-06T11:22:23Z",
+      "body": "@rfcbot merge"
+    },
+    {
+      "id": 1238019261,
+      "author": "rfcbot",
+      "created_at": "2022-09-06T11:22:25Z",
+      "updated_at": "2022-09-12T20:48:38Z",
+      "body": "Team member @oli-obk has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @compiler-errors\n* [x] @jackh726\n* [x] @lcnr\n* [ ] @nikomatsakis\n* [x] @oli-obk\n* [x] @spastorino\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1244455032,
+      "author": "rfcbot",
+      "created_at": "2022-09-12T20:54:27Z",
+      "updated_at": "2022-09-12T20:54:27Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/95474#issuecomment-1238019261). :bell:"
+    },
+    {
+      "id": 1255539992,
+      "author": "rfcbot",
+      "created_at": "2022-09-22T20:55:48Z",
+      "updated_at": "2022-09-22T20:55:48Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/95474#issuecomment-1238019261), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

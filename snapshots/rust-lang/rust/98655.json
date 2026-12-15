@@ -1,0 +1,48 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 98655,
+  "title": "Don't derive `PartialEq::ne`.",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "nnethercote",
+  "created_at": "2022-06-29T04:12:32Z",
+  "closed_at": "2022-08-18T12:56:27Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 1197049115,
+      "author": "dtolnay",
+      "created_at": "2022-07-27T17:02:03Z",
+      "updated_at": "2022-07-27T17:02:03Z",
+      "body": "> While it seems like there might be value in deprecating the implementation of `ne`, I also don't think that needs to be a hard gate on modifying the derive.&emsp;*\\[...\\]*&emsp;Could we just start an FCP to stop deriving `ne`, and consider any deprecations separately?\n\nQuoted from @joshtriplett's comment: https://github.com/rust-lang/rust/pull/98655#issuecomment-1174560163.\n\nI agree and I would be prepared to approve removing the derived `ne`, and pursuing a deprecation elsewhere.\n\nThis is \"option 1\" from @nnethercote's summary comment https://github.com/rust-lang/rust/pull/98655#issuecomment-1176827089, which lists the rest of the rationale and options.\n\n@rust-lang/libs-api:\n@rfcbot fcp merge"
+    },
+    {
+      "id": 1197049139,
+      "author": "rfcbot",
+      "created_at": "2022-07-27T17:02:04Z",
+      "updated_at": "2022-08-01T00:57:06Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [ ] @m-ou-se\n* [x] @yaahc\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1200328076,
+      "author": "rfcbot",
+      "created_at": "2022-07-31T01:38:30Z",
+      "updated_at": "2022-07-31T01:38:30Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/98655#issuecomment-1197049139). :bell:"
+    },
+    {
+      "id": 1210060028,
+      "author": "rfcbot",
+      "created_at": "2022-08-10T01:51:09Z",
+      "updated_at": "2022-08-10T01:51:09Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/98655#issuecomment-1197049139), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

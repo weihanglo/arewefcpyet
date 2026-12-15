@@ -1,0 +1,94 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 71835,
+  "title": "Tracking Issue for const_btree_len",
+  "kind": "issue",
+  "state": "closed",
+  "author": "LG3696",
+  "created_at": "2020-05-03T11:39:21Z",
+  "closed_at": "2026-10-24T01:52:40Z",
+  "labels": [
+    "A-binaryheap",
+    "A-btree",
+    "A-const-eval",
+    "A-linkedlist",
+    "A-vecdeque",
+    "C-tracking-issue",
+    "S-waiting-on-review",
+    "T-libs",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1212623041,
+      "author": "Amanieu",
+      "created_at": "2022-08-12T00:41:28Z",
+      "updated_at": "2022-08-12T00:41:28Z",
+      "body": "I'm 100% in favor of making `BTreeMap::new` const, but `len`/`is_empty` seem a bit much given that we don't even have those as const on `Vec`.\n\nSo I'm starting an FCP just for constifying the `new` function.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 1212623052,
+      "author": "rfcbot",
+      "created_at": "2022-08-12T00:41:29Z",
+      "updated_at": "2022-09-13T15:34:45Z",
+      "body": "Team member @Amanieu has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [ ] @m-ou-se\n* [x] @yaahc\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1245590374,
+      "author": "rfcbot",
+      "created_at": "2022-09-13T15:36:56Z",
+      "updated_at": "2022-09-13T15:36:56Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/71835#issuecomment-1212623052). :bell:"
+    },
+    {
+      "id": 1256369771,
+      "author": "rfcbot",
+      "created_at": "2022-09-23T15:37:01Z",
+      "updated_at": "2022-09-23T15:37:01Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/71835#issuecomment-1212623052), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    },
+    {
+      "id": 4986299670,
+      "author": "Amanieu",
+      "created_at": "2026-07-15T23:35:30Z",
+      "updated_at": "2026-07-15T23:35:30Z",
+      "body": "Yes, it makes sense to have these as const now that `Vec::len` is const.\n\n@rfcbot merge libs-api"
+    },
+    {
+      "id": 4997398779,
+      "author": "Mark-Simulacrum",
+      "created_at": "2026-07-16T23:12:24Z",
+      "updated_at": "2026-07-16T23:14:38Z",
+      "body": "Cleaning up the previous FCP and starting a new one. I think we should just do it for all of the len/is_empty methods across the in-std collections:\n\n* [`BTreeMap::len`](https://doc.rust-lang.org/nightly/std/collections/struct.BTreeMap.html#method.len)\n* [`BTreeMap::is_empty`](https://doc.rust-lang.org/nightly/std/collections/struct.BTreeMap.html#method.is_empty)\n* [`BTreeSet::len`](https://doc.rust-lang.org/nightly/std/collections/struct.BTreeSet.html#method.len)\n* [`BTreeSet::is_empty`](https://doc.rust-lang.org/nightly/std/collections/struct.BTreeSet.html#method.is_empty)\n* [`VecDeque::len`](https://doc.rust-lang.org/nightly/std/collections/struct.VecDeque.html#method.len)\n* [`VecDeque::is_empty`](https://doc.rust-lang.org/nightly/std/collections/struct.VecDeque.html#method.is_empty)\n* [`LinkedList::len`](https://doc.rust-lang.org/nightly/std/collections/struct.LinkedList.html#method.len)\n* [`LinkedList::is_empty`](https://doc.rust-lang.org/nightly/std/collections/struct.LinkedList.html#method.is_empty)\n* [`BinaryHeap::len`](https://doc.rust-lang.org/nightly/std/collections/struct.BinaryHeap.html#method.len)\n* [`BinaryHeap::is_empty`](https://doc.rust-lang.org/nightly/std/collections/struct.BinaryHeap.html#method.is_empty)\n\nThis just leaves HashMap/Set but those both would need upstream work in hashbrown so I think deferring them makes sense. None of these are technically const-unstable but I don't see much value in that, all of them are trivial field getters.\n\n@rfcbot fcp cancel\n\n@rfcbot merge libs-api"
+    },
+    {
+      "id": 4997406053,
+      "author": "Mark-Simulacrum",
+      "created_at": "2026-07-16T23:14:29Z",
+      "updated_at": "2026-07-16T23:15:02Z",
+      "body": "Cleaning up the previous FCP and starting a new one. I think we should just make all of the len/is_empty methods across the in-std collections `const`:\n\n* [`BTreeMap::len`](https://doc.rust-lang.org/nightly/std/collections/struct.BTreeMap.html#method.len)\n* [`BTreeMap::is_empty`](https://doc.rust-lang.org/nightly/std/collections/struct.BTreeMap.html#method.is_empty)\n* [`BTreeSet::len`](https://doc.rust-lang.org/nightly/std/collections/struct.BTreeSet.html#method.len)\n* [`BTreeSet::is_empty`](https://doc.rust-lang.org/nightly/std/collections/struct.BTreeSet.html#method.is_empty)\n* [`VecDeque::len`](https://doc.rust-lang.org/nightly/std/collections/struct.VecDeque.html#method.len)\n* [`VecDeque::is_empty`](https://doc.rust-lang.org/nightly/std/collections/struct.VecDeque.html#method.is_empty)\n* [`LinkedList::len`](https://doc.rust-lang.org/nightly/std/collections/struct.LinkedList.html#method.len)\n* [`LinkedList::is_empty`](https://doc.rust-lang.org/nightly/std/collections/struct.LinkedList.html#method.is_empty)\n* [`BinaryHeap::len`](https://doc.rust-lang.org/nightly/std/collections/struct.BinaryHeap.html#method.len)\n* [`BinaryHeap::is_empty`](https://doc.rust-lang.org/nightly/std/collections/struct.BinaryHeap.html#method.is_empty)\n\nThis just leaves HashMap/Set but those both would need upstream work in hashbrown so I think deferring them makes sense. None of these are technically const-unstable but I don't see much value in that, all of them are trivial field getters.\n\n@rfcbot merge libs-api"
+    },
+    {
+      "id": 4997406150,
+      "author": "rust-rfcbot",
+      "created_at": "2026-07-16T23:14:31Z",
+      "updated_at": "2026-07-20T17:35:24Z",
+      "body": "@Mark-Simulacrum has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [ ] @the8472\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 5025241230,
+      "author": "rust-rfcbot",
+      "created_at": "2026-07-20T17:37:01Z",
+      "updated_at": "2026-07-20T17:37:01Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/71835#issuecomment-4997406150). :bell:"
+    },
+    {
+      "id": 5134230682,
+      "author": "rust-rfcbot",
+      "created_at": "2026-07-30T17:37:23Z",
+      "updated_at": "2026-07-30T17:37:23Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/71835#issuecomment-4997406150), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

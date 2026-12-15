@@ -1,0 +1,49 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 91091,
+  "title": "Stabilize `ControlFlow::{is_break, is_continue}`",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "ecstatic-morse",
+  "created_at": "2021-11-20T19:58:11Z",
+  "closed_at": "2021-12-13T03:52:56Z",
+  "labels": [
+    "A-control-flow",
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "needs-fcp",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 980451810,
+      "author": "dtolnay",
+      "created_at": "2021-11-26T22:10:38Z",
+      "updated_at": "2021-11-26T22:10:38Z",
+      "body": "@rust-lang/libs-api:\n@rfcbot fcp merge\n\n```rust\nimpl<B, C> ControlFlow<B, C> {\n    pub fn is_break(&self) -> bool;\n    pub fn is_continue(&self) -> bool;\n}\n```\n\nThe ControlFlow type has been stable since #85608:\n\n```rust\npub enum ControlFlow<B, C = ()> {\n    Continue(C),\n    Break(B),\n}\n```"
+    },
+    {
+      "id": 980451815,
+      "author": "rfcbot",
+      "created_at": "2021-11-26T22:10:39Z",
+      "updated_at": "2021-12-02T14:43:48Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [ ] @m-ou-se\n* [x] @yaahc\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 984699827,
+      "author": "rfcbot",
+      "created_at": "2021-12-02T14:52:36Z",
+      "updated_at": "2021-12-02T14:52:36Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/91091#issuecomment-980451815). :bell:"
+    },
+    {
+      "id": 991913764,
+      "author": "rfcbot",
+      "created_at": "2021-12-12T15:02:39Z",
+      "updated_at": "2021-12-12T15:02:39Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/91091#issuecomment-980451815), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

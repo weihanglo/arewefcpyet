@@ -1,0 +1,62 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 98051,
+  "title": "session: stabilize split debuginfo on linux",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "davidtwco",
+  "created_at": "2022-06-13T11:02:24Z",
+  "closed_at": "2022-08-26T18:53:34Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-bootstrap",
+    "T-compiler",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors"
+  ],
+  "comments": [
+    {
+      "id": 1153776677,
+      "author": "davidtwco",
+      "created_at": "2022-06-13T11:02:36Z",
+      "updated_at": "2023-06-08T10:16:01Z",
+      "body": "## Stabilization report\nI think it's been long enough that we can stabilize split debuginfo on some more platforms:\n\n- On Linux, all values of `-Csplit-debuginfo` are stabilized.\n- On other platforms, the default value of the option (e.g. `-Csplit-debuginfo=packed` on Windows).\n\n@rfcbot fcp merge\n\n### Brief summary\nrustc already has support on stable for split debuginfo on Windows (`*.pdb`) and macOS (`*.dSYM`), but is missing support for split debuginfo on Linux (Split DWARF's `*.dwp`/`*.dwo` files).\n\nrustc's existing support (as of rustc stable 1.61, released May 19th 2022) for split debuginfo is platform-dependent and exposed through the `-Csplit-debuginfo` compiler flag:\n\n- `-Csplit-debuginfo=off`\n  - Split debuginfo is not desired, debuginfo should be in the final artifact.\n  - **Windows:** `-Csplit-debuginfo=off` is not supported. Debuginfo is always separate on Windows. Unstable.\n  - **macOS:** `-Csplit-debuginfo=off` is supported, `dsymutil` is not executed. Stable.\n  - **Linux:** `-Csplit-debuginfo=off` is supported and is the default. Unstable. _This pull request is proposing to stabilize this option on this platform._\n- `-Csplit-debuginfo=unpacked`\n  - Split debuginfo is in many separate files, spread throughout the build directory. `unpacked` split debuginfo might be contained within object files or in separate files, depending on the platform.\n  - **Windows:** `-Csplit-debuginfo=unpacked` is not supported. Debuginfo is always packed on Windows. Unstable.\n  - **macOS:** `-Csplit-debuginfo=unpacked` is supported, `dsymutil` is not executed. Stable.\n  - **Linux:** `-Csplit-debuginfo=unpacked` is supported. Unstable. _This pull request is proposing to stabilize this option on this platform._\n- `-Csplit-debuginfo=packed`\n  - Split debuginfo is desired in a single location separate from the executable.\n  - **Windows:** `-Csplit-debuginfo=packed` is supported and the default, debuginfo packed into a `.pdb` file. Unstable. _This pull request is proposing to stabilize this option on this platform (despite being the default, using the flag isn't actually allowed right now)._\n  - **macOS:** `-Csplit-debuginfo=packed` is supported and the default, debuginfo packed into a `.dSYM` file. Stable.\n  - **Linux:** `-Csplit-debuginfo=packed` is supported. Unstable. _This pull request is proposing to stabilize this option on this platform._\n\nSplit DWARF is a new addition to the DWARF specification, starting in version 5 (released February 2017). Prior versions of DWARF supported Split DWARF through extensions to the specification by the GNU project (\"Debug Fission\" project).\n\nWith Split DWARF, debuginfo which does not require link-time relocation is split and is not processed by the linker, resulting in time/memory link-time savings and smaller output.\n\nSplit DWARF adds support for `-Csplit-debuginfo` on Linux platforms, and adds the `-Zsplit-dwarf-kind` flag (`-Csplit-dwarf-kind` once stabilized, which is not being proposed in this pull request):\n\n- `-Cdebuginfo=0 -Csplit-debuginfo=off`\n  - No debug information.\n- `-Cdebuginfo=2 -Csplit-debuginfo=off`\n  - Debug information in relocatable object files (`.o`), linked into the final executable.\n- `-Cdebuginfo=2 -Csplit-debuginfo=unpacked -Zsplit-dwarf-kind=single`\n  - Debug information in relocatable object files (`.o`), ignored by the linker, not in the final executable.\n- `-Cdebuginfo=2 -Csplit-debuginfo=packed -Zsplit-dwarf-kind=single`\n  - Debug information in relocatable object files (`.o`), ignored by the linker, not in the final executable. Packaged from relocatable object files (`.o`)  into dwarf package (`.dwp`).\n- `-Cdebuginfo=2 -Csplit-debuginfo=unpacked` (uses the default of `-Zsplit-dwarf-kind=split`)\n  - Debug information in dwarf object files (`.dwo`), not in the final executable.\n- `-Cdebuginfo=2 -Csplit-debuginfo=packed` (uses the default of `-Zsplit-dwarf-kind=split`)\n  - Debug information in dwarf object files (`.dwo`), not in the final executable.\n  - Packaged from dwarf object files (`.dwo`) into dwarf package (`.dwp`).\n\n### Implementation History\n- rust-lang/rust#34651 (original issue)\n- rust-lang/rust#77117 (initial implementation of Split DWARF)\n- rust-lang/rust#80087 (adding `llvm-dwp` to the CI)\n- Implement [`rust-lang/thorin`](https://github.com/rust-lang/thorin) - a Rust implementation of a DWARF packaging utility\n- rust-lang/rust#89819 (using `thorin` in `rustc` instead of `llvm-dwp`)\n- rust-lang/rust#95612 (adding `split-debuginfo` option to `config.toml`)\n- rust-lang/rust#96758 (fixing fallout from rust-lang/rust#95612)\n- rust-lang/rust#96199 (benchmarking of Split DWARF)\n- rust-lang/rust#98886 (tracking Split DWARF flags in incremental compilation)\n- rust-lang/rust#98901 (including DWARF objects in work products)\n\n### Open issues\n- rust-lang/cargo#12243 (documentation inconsistency between `cargo` and `rustc` regarding split debuginfo)\n  - Shouldn't block stabilization."
+    },
+    {
+      "id": 1153776703,
+      "author": "rfcbot",
+      "created_at": "2022-06-13T11:02:37Z",
+      "updated_at": "2022-07-27T16:10:07Z",
+      "body": "Team member @davidtwco has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Aaron1011\n* [x] @cjgillot\n* [x] @davidtwco\n* [x] @eddyb\n* [x] @estebank\n* [x] @lcnr\n* [x] @matthewjasper\n* [x] @michaelwoerister\n* [x] @nagisa\n* [ ] @nikomatsakis\n* [x] @oli-obk\n* [x] @petrochenkov\n* [x] @pnkfelix\n* [x] @wesleywiser\n\nConcerns:\n\n* ~~INCR_COMP_INTERACTION~~ resolved by https://github.com/rust-lang/rust/pull/98051#issuecomment-1176318826\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1172365447,
+      "author": "michaelwoerister",
+      "created_at": "2022-07-01T13:44:04Z",
+      "updated_at": "2022-07-01T13:44:04Z",
+      "body": "@rfcbot concern INCR_COMP_INTERACTION\n\nAs discussed [on Zulip](https://rust-lang.zulipchat.com/#narrow/stream/317568-t-compiler.2Fwg-debugging/topic/Split.20DWARF.20and.20incr.2E.20comp.2E), @davidtwco and I are not a 100% sure yet if the current implementation is sound when incremental compilation is being used. It probably isn't when `-Zsplit-dwarf-kind=split` is specified. Hopefully that's easy enough to fix though."
+    },
+    {
+      "id": 1176318826,
+      "author": "michaelwoerister",
+      "created_at": "2022-07-06T14:50:23Z",
+      "updated_at": "2022-07-06T14:50:23Z",
+      "body": "https://github.com/rust-lang/rust/pull/98886 and https://github.com/rust-lang/rust/pull/98901 solve all incr. comp. related issues I came across.\n\n@rfcbot resolved INCR_COMP_INTERACTION"
+    },
+    {
+      "id": 1189039442,
+      "author": "rfcbot",
+      "created_at": "2022-07-19T13:14:56Z",
+      "updated_at": "2022-07-19T13:14:56Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/98051#issuecomment-1153776703). :bell:"
+    },
+    {
+      "id": 1199276017,
+      "author": "rfcbot",
+      "created_at": "2022-07-29T13:18:02Z",
+      "updated_at": "2022-07-29T13:18:02Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/98051#issuecomment-1153776703), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

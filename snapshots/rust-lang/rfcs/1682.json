@@ -1,0 +1,67 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 1682,
+  "title": "Field init shorthand",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "ranweiler",
+  "created_at": "2016-07-19T16:42:43Z",
+  "closed_at": "2016-10-22T05:22:56Z",
+  "labels": [
+    "A-expressions",
+    "A-syntax",
+    "T-lang",
+    "final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 250951904,
+      "author": "aturon",
+      "created_at": "2016-10-02T03:46:28Z",
+      "updated_at": "2016-10-02T03:46:28Z",
+      "body": "I hereby propose moving to FCP for merging:\n\n@rfcbot fcp merge\n\nI've re-read the discussion, and to briefly summarize:\n- Quite a few participants mention running into a desire for this feature previously, or using other languages that have it.\n- The main argument against appears to be that, as a piece of syntactic sugar, it doesn't carry its weight. \n  - This was particularly well-articulated by [@nrc's comment](https://github.com/rust-lang/rfcs/pull/1682#issuecomment-233797764), which talks about the blurring between \"formal\" and \"actual\" parameters going on here.\n- A partial counter-argument is that this feature essentially already exists for destructuring, which means we've bought into the complexity anyway, and the lack of symmetry here can be seen as a kind of \"corner\" in the language that introduces its own complexity.\n- There's been some amount of discussion around alternative syntaxes, which is summarized in the RFC, but the connection to the destructing syntax basically forces our hand here.\n\nLang team, if I've missed any issues that might be a blocking objection, or if you don't buy the overall argument, please raise a concern with @rfcbot!\n"
+    },
+    {
+      "id": 250952613,
+      "author": "rfcbot",
+      "created_at": "2016-10-02T04:13:00Z",
+      "updated_at": "2016-10-04T19:01:17Z",
+      "body": "FCP proposed with disposition to merge. Review requested from:\n- [x] @aturon\n- [x] @eddyb\n- [x] @nikomatsakis\n- [x] @nrc\n- [x] @pnkfelix\n\nConcerns:\n- ~~hygiene~~ resolved by https://github.com/rust-lang/rfcs/issues/1682#issuecomment-251255635\n\nSee [this document](https://github.com/dikaiosune/rust-dashboard/blob/master/RFCBOT.md) for info about what commands tagged team members can give me.\n"
+    },
+    {
+      "id": 250991896,
+      "author": "nrc",
+      "created_at": "2016-10-02T19:58:45Z",
+      "updated_at": "2016-10-02T19:58:45Z",
+      "body": "Oh\n\n@rfcbot concern hygiene\n\nI think that is the only concrete-enough point I have that needs addressing before (if) we accept.\n"
+    },
+    {
+      "id": 251255635,
+      "author": "nrc",
+      "created_at": "2016-10-03T23:25:33Z",
+      "updated_at": "2016-10-03T23:25:33Z",
+      "body": "> First, my expectation is that this is the purest of syntactic sugar: we could implement this entirely in the parser, if we wanted to, by parsing Foo { x } exactly as if the user had typed Foo { x: x }. Since the user can always type this, it should interact with hygiene in precisely the same way.\n\nThis makes sense, I assume the desugaring would happen in the HIR lowering (with most others) and we would copy the hygienic identifer, rather than trying to match names.\n\n@rfcbot resolved hygiene\n\n> At present, we don't apply hygiene (afaik) to field names, do we? This is not to say we shouldn't, but it's somewhat complicated, since the lookup of fields is type-directed, no? \n\nCorrect, and it is one area where I'm not sure what the long-term picture should look like exactly. However, it is not too important - my concern is with the hygiene of the local variable name, not the field name.\n\n> I  forget -- Have you tried to express what Rust hygiene would look like in terms of sets-of-scopes? Since we don't have hygiene in fields presently afaik, it'd be helpful to have some more concrete notion of what you imagine the semantics ought to be.\n\nI have, but like I said, I don't think the field name hygiene is the issue so I don't this would help.\n\n> I'm constantly forgetting that Rust doesn't do this, and it feels boring and repetitive to type out\n\nI guess I very, very rarely have this experience - I nearly always use a ctor function for every struct, and when I don't I don't instantiate fields with just variables. The only time I hit this is in ctor functions themselves (or sometimes Builder methods), where I'd rather address this with tooling (a good IDE could generate the boilerplate with a click) or `derive(new)` rather than with a language feature.\n\n> why am I doing something that the compiler can just do for me\n\nThere is lots of stuff the compiler could just do - global type inference or spelling correction or implicit coercion, there's always a trade-off. Whilst I admit that this feature is not very costly, I don't agree that it is much of a benefit. And it does have costs - incentivising poor variable names, for example.\n"
+    },
+    {
+      "id": 251481262,
+      "author": "rfcbot",
+      "created_at": "2016-10-04T19:01:18Z",
+      "updated_at": "2016-10-04T19:01:18Z",
+      "body": "All relevant subteam members have reviewed. No concerns remain.\n"
+    },
+    {
+      "id": 251497639,
+      "author": "aturon",
+      "created_at": "2016-10-04T20:06:49Z",
+      "updated_at": "2016-10-04T20:06:49Z",
+      "body": "@jimmycuadra \n\n> Not sure there's any point in commenting on this now since all the subteam members have voted to merge\n\nTo be clear, we've recently moved to a system, with @rfcbot, where everyone on the subteam signs off on _going into FCP_ with a particular disposition. Previously, it was too easy for some team members to only evaluate carefully during FCP, which was not ideal.\n\nSo, at this point the RFC is ready to go _into_ FCP, but that still leaves another week for final community discussion, which can raise new issues.\n"
+    },
+    {
+      "id": 253012750,
+      "author": "rfcbot",
+      "created_at": "2016-10-11T19:02:20Z",
+      "updated_at": "2016-10-11T19:02:20Z",
+      "body": "It has been one week since all blocks to the FCP were resolved.\n"
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 117329,
+  "title": "offset: allow zero-byte offset on arbitrary pointers",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "RalfJung",
+  "created_at": "2023-10-28T19:13:39Z",
+  "closed_at": "2024-05-22T15:58:58Z",
+  "labels": [
+    "A-raw-pointers",
+    "S-waiting-on-bors",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 2102871474,
+      "author": "scottmcm",
+      "created_at": "2024-05-09T15:19:50Z",
+      "updated_at": "2024-05-09T15:20:02Z",
+      "body": "Thanks for splitting, Ralf!  My recollection of the room was that the `.offset(0)` parts had broad agreement, and sticking to just the \"well we need `offset` and `offset_from` to be inverses\" part there as you wrote it makes good sense to me.  So let's try to land this part\n\n@rfcbot fcp merge\n\nand then we can do the other part once lang understands it better."
+    },
+    {
+      "id": 2102871548,
+      "author": "rfcbot",
+      "created_at": "2024-05-09T15:19:52Z",
+      "updated_at": "2024-06-18T19:10:13Z",
+      "body": "Team member @scottmcm has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n* [x] @tmandry\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2103385378,
+      "author": "tmandry",
+      "created_at": "2024-05-09T20:38:55Z",
+      "updated_at": "2024-05-09T20:38:55Z",
+      "body": "@rfcbot reviewed\n\n\n> Because integers cannot carry provenance, so in `*ptr = *ptr`, the RHS (of type `usize`) evaluates to a value that does not have provenance, and then that gets stored to memory. Thus after that statement, the memory behind `*ptr` definitely has no provenance any more, even if it did have provenance before.\n\nYes, that makes sense – the thing that I missed or was unclear was that `ptr` is a pointer to a pointer in this case."
+    },
+    {
+      "id": 2104539450,
+      "author": "nikomatsakis",
+      "created_at": "2024-05-10T12:40:03Z",
+      "updated_at": "2024-05-10T12:40:03Z",
+      "body": "@rfcbot reviewed \n\nOn Fri, May 10, 2024, at 8:26 AM, Ralf Jung wrote:\n> \n> \n> Okay, filed some issues for the GCC backend:\n> \n>  • rust-lang/rustc_codegen_gcc#515 <https://github.com/rust-lang/rustc_codegen_gcc/issues/515>\n>  • rust-lang/rustc_codegen_gcc#516 <https://github.com/rust-lang/rustc_codegen_gcc/issues/516>\n> \n> —\n> Reply to this email directly, view it on GitHub <https://github.com/rust-lang/rust/pull/117329#issuecomment-2103951170>, or unsubscribe <https://github.com/notifications/unsubscribe-auth/AABF4ZRDVVLTCBCNHIA646DZBRSDHAVCNFSM6AAAAAA6UI33T2VHI2DSMVQWIX3LMV43OSLTON2WKQ3PNVWWK3TUHMZDCMBTHE2TCMJXGA>.\n> You are receiving this because you were mentioned.Message ID: ***@***.***>\n> "
+    },
+    {
+      "id": 2104539629,
+      "author": "rfcbot",
+      "created_at": "2024-05-10T12:40:10Z",
+      "updated_at": "2024-05-10T12:40:10Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/117329#issuecomment-2102871548). :bell:"
+    },
+    {
+      "id": 2120387415,
+      "author": "rfcbot",
+      "created_at": "2024-05-20T12:43:09Z",
+      "updated_at": "2024-05-20T12:43:09Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/117329#issuecomment-2102871548), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 50836,
+  "title": "Arc downcast",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "jsgf",
+  "created_at": "2018-05-17T15:33:13Z",
+  "closed_at": "2018-06-01T03:24:59Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 390111726,
+      "author": "SimonSapin",
+      "created_at": "2018-05-18T06:48:49Z",
+      "updated_at": "2018-05-18T06:50:45Z",
+      "body": "r=me on the diff. Let’s also get team sign off on insta-stable APIs:\n\n* `impl Debug for Any + Send + Sync`\n* `<Any+Send+Sync>::is:<T: Any>(&self) -> bool`\n* `<Any+Send+Sync>::downcast_ref:<T: Any>(&self) -> Option<&T>`\n* `<Any+Send+Sync>::downcast_mut:<T: Any>(&mut self) -> Option<&mut T>`\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 390112235,
+      "author": "SimonSapin",
+      "created_at": "2018-05-18T06:51:31Z",
+      "updated_at": "2018-05-18T06:51:31Z",
+      "body": "@rfcbot fcp merge"
+    },
+    {
+      "id": 390112237,
+      "author": "rfcbot",
+      "created_at": "2018-05-18T06:51:32Z",
+      "updated_at": "2018-05-26T09:32:13Z",
+      "body": "Team member @SimonSapin has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @Kimundi\n* [x] @SimonSapin\n* [x] @alexcrichton\n* [ ] @aturon\n* [x] @dtolnay\n* [x] @sfackler\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 392250180,
+      "author": "rfcbot",
+      "created_at": "2018-05-26T09:41:51Z",
+      "updated_at": "2018-05-26T09:41:51Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/50836#issuecomment-390112237). :bell:"
+    }
+  ]
+}

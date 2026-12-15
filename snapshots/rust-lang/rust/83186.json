@@ -1,0 +1,46 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 83186,
+  "title": "Tracking Issue for fs_try_exists",
+  "kind": "issue",
+  "state": "closed",
+  "author": "Kixunil",
+  "created_at": "2021-03-16T07:37:58Z",
+  "closed_at": "2024-06-22T20:55:40Z",
+  "labels": [
+    "C-tracking-issue",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 2040794163,
+      "author": "dtolnay",
+      "created_at": "2024-04-05T23:53:21Z",
+      "updated_at": "2024-04-05T23:54:32Z",
+      "body": "@rust-lang/libs-api:\n@rfcbot fcp merge\n\nI am interested in stabilizing `fs::try_exists` with a **rename** to `fs::exists`.\n\nhttps://doc.rust-lang.org/nightly/std/fs/fn.try_exists.html\n\nExample usage:\n\n```rust\n// build.rs\n\nfn main() -> Result<()> {\n    let header = \"libstable/include/libstable.h\";\n    println!(\"cargo:rerun-if-changed={}\", header);\n\n    if !fs::exists(header)? {\n        Command::new(\"git\")\n            .args([\"submodule\", \"update\", \"--init\", \"libstable\"])\n            .status()\n            .exit_ok()?;\n    }\n\n    // bindgen stuff\n}\n```\n\n`fs::exists(pathlike)` is a more pleasant way to write `Path::new(&pathlike).try_exists()`, similar to how `fs::metadata(pathlike)` is equivalent to `Path::new(&pathlike).metadata()`.\n\n`std::path::Path::try_exists` (<https://doc.rust-lang.org/nightly/std/path/struct.Path.html#method.try_exists>) has been stable since Rust 1.63, and retains its usefulness when you are already working with a `Path`, such as:\n\n```rust\nfn find_cargo_manifest() -> Result<PathBuf> {\n    let dir = env::current_dir()?;\n    let mut dir = dir.as_path();\n    loop {\n        let path = dir.join(\"Cargo.toml\");\n        if path.try_exists()? {\n            return Ok(path);\n        }\n        dir = match dir.parent() {\n            Some(parent) => parent,\n            None => return Err(Error::new(ErrorKind::NotFound, \"Cargo.toml not found\")),\n        };\n    }\n}\n```\n\nRegarding the choice of name `fs::exists` vs `fs::try_exists`, I think there is no need for `try_` in the name because we can decide to rule out adding a `-> bool` version of `exists` in `std::fs`. If we are able to rule that out now, then keeping `try_` in the name no longer serves a purpose. Likewise, `fs::metadata` is not called `fs::try_metadata` despite returning Result."
+    },
+    {
+      "id": 2040794201,
+      "author": "rfcbot",
+      "created_at": "2024-04-05T23:53:23Z",
+      "updated_at": "2024-04-16T11:40:16Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [x] @m-ou-se\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2041032501,
+      "author": "rfcbot",
+      "created_at": "2024-04-06T09:41:08Z",
+      "updated_at": "2024-04-06T09:41:08Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/83186#issuecomment-2040794201). :bell:"
+    },
+    {
+      "id": 2058712874,
+      "author": "rfcbot",
+      "created_at": "2024-04-16T10:02:25Z",
+      "updated_at": "2024-04-16T10:02:25Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/83186#issuecomment-2040794201), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

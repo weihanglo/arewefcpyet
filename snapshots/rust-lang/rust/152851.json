@@ -1,0 +1,50 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 152851,
+  "title": "Fix SGX delayed host lookup via ToSocketAddr",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "jethrogb",
+  "created_at": "2026-02-19T12:32:23Z",
+  "closed_at": "2026-04-04T20:59:58Z",
+  "labels": [
+    "A-networking",
+    "O-SGX",
+    "S-waiting-on-bors",
+    "T-libs",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 3992866106,
+      "author": "joshtriplett",
+      "created_at": "2026-03-03T18:34:16Z",
+      "updated_at": "2026-03-03T18:34:16Z",
+      "body": "We talked about this at length in today's @rust-lang/libs-api meeting.\n\nWe appreciate that this was rewritten to be minimally invasive to other targets.\n\nWe'd like to merge this *for now*, to fix the stable regression on SGX.\n\n*However*, we also observe that this was effectively a unilateral API extension to the standard library by the SGX target, to handle on a target-specific basis the use of SRV records (e.g. `_https._tcp.example.org`) and named services (e.g. `hostname:ssh` or `hostname:https`). Those are something that *could* have been done in a portable fashion on other targets, and then separately the standard library could have handled those *differently* on SGX if SGX has different requirements on name resolution. But instead, we find ourselves with a target-specific API extension that people are relying on.\n\nWe'd like to see a *portable* fix here in a reasonably timely fashion, which adds support for SRV records and named services on all targets. This will take some API design, and might be able to go via `connect` or might require a new API.\n\n@Amanieu also has some thoughts on how we might be able to do that.\n\nProposing an FCP to confirm consensus that we're willing to do this, and that we'd like to see a better alternative in the future.\n\n@rfcbot merge libs-api"
+    },
+    {
+      "id": 3992866335,
+      "author": "rust-rfcbot",
+      "created_at": "2026-03-03T18:34:19Z",
+      "updated_at": "2026-03-17T16:41:21Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [ ] @the8472\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 4076592555,
+      "author": "rust-rfcbot",
+      "created_at": "2026-03-17T17:08:47Z",
+      "updated_at": "2026-03-17T17:08:47Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/152851#issuecomment-3992866335). :bell:"
+    },
+    {
+      "id": 4144056447,
+      "author": "rust-rfcbot",
+      "created_at": "2026-03-27T17:11:09Z",
+      "updated_at": "2026-03-27T17:11:09Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/152851#issuecomment-3992866335), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

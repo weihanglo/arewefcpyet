@@ -1,0 +1,47 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 136638,
+  "title": "warn on empty precision",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "hkBst",
+  "created_at": "2025-02-06T11:18:40Z",
+  "closed_at": "2026-03-05T07:10:43Z",
+  "labels": [
+    "A-fmt",
+    "T-libs-api",
+    "disposition-close",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 3224262230,
+      "author": "m-ou-se",
+      "created_at": "2025-08-26T13:49:27Z",
+      "updated_at": "2025-08-26T13:49:27Z",
+      "body": "I don't think we should merge this, as I mentioned [above](https://github.com/rust-lang/rust/pull/136638#issuecomment-2684895378):\n\n> A default placeholder can be written as `{}` or `{:}` or `{:.}`. Should we also warn about `{:}`? I don't think we should. But then I'm not sure why we would warn about `{:.}`.\n> \n> It seems that in every single occurence of `{:.}`, the author got exactly what they wanted: a placeholder with default settings. A warning would make sense if it is an easy mistake that looks very similar to something with a different meaning, but that's not the case here.\n\nI think instead we should fix the reference, as mentioned by @traviscross above: https://github.com/rust-lang/rust/pull/136638#issuecomment-2686322150\n\n@rfcbot close"
+    },
+    {
+      "id": 3224262371,
+      "author": "rfcbot",
+      "created_at": "2025-08-26T13:49:30Z",
+      "updated_at": "2026-02-25T18:00:27Z",
+      "body": "Team member @m-ou-se has proposed to close this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [x] @m-ou-se\n* [ ] @the8472\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3961023300,
+      "author": "rust-rfcbot",
+      "created_at": "2026-02-25T18:02:06Z",
+      "updated_at": "2026-02-25T18:02:06Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/136638#issuecomment-3224262371). :bell:"
+    },
+    {
+      "id": 3972364026,
+      "author": "hkBst",
+      "created_at": "2026-02-27T11:21:52Z",
+      "updated_at": "2026-02-27T11:21:52Z",
+      "body": "@rfcbot concern\n\nI've addressed previously listed concerns with this implementation (such that the most common occurrence (\"{:.}\") is now not warned against any more) but have seen nothing to indicate anyone took this into consideration.\n\nIt is also false that this does not catch bugs, as a bug was caught during the initial crater run. My correction of this statement also seems not to have gotten any attention.\n\nGiven these facts, I cannot shake the feeling that some votes might be based on outdated or wrong information...\n\nOf course it is possible that even with a full picture this solution is not preferred, but the alternatives do seem objectively worse:\n - fix the documentation to allow for this (does not catch the bug this impl does)\n - do this in clippy (seems to require that clippy does its own separate parsing of format strings)"
+    }
+  ]
+}

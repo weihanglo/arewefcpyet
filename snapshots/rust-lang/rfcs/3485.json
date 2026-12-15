@@ -1,0 +1,103 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 3485,
+  "title": "RFC: Cargo feature descriptions",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "tgross35",
+  "created_at": "2023-09-09T22:59:28Z",
+  "closed_at": "2026-09-06T01:04:33Z",
+  "labels": [
+    "S-waiting-on-review",
+    "T-cargo",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 2181841951,
+      "author": "joshtriplett",
+      "created_at": "2024-06-21T01:58:52Z",
+      "updated_at": "2024-06-21T01:58:52Z",
+      "body": "@rfcbot merge"
+    },
+    {
+      "id": 2181842114,
+      "author": "rfcbot",
+      "created_at": "2024-06-21T01:59:06Z",
+      "updated_at": "2026-08-26T18:44:47Z",
+      "body": "@joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Eh2406\n* [x] @Muscraft\n* [x] @arlosi\n* [x] @ehuss\n* [x] @epage\n* [x] @joshtriplett\n* [x] @weihanglo\n\nConcerns:\n\n* ~~cargo-metadata~~ resolved by https://github.com/rust-lang/rfcs/pull/3485#issuecomment-5429616876\n* ~~docs-included-in-design~~ resolved by https://github.com/rust-lang/rfcs/pull/3485#issuecomment-2228610289\n* ~~naming~~ resolved by https://github.com/rust-lang/rfcs/pull/3485#issuecomment-5429616876\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2184033172,
+      "author": "weihanglo",
+      "created_at": "2024-06-22T13:29:05Z",
+      "updated_at": "2024-06-22T13:29:27Z",
+      "body": "@rfcbot reviewed\n\nThough I still want to call out that intra-doc links are important <https://github.com/rust-lang/rfcs/pull/3416#pullrequestreview-1486325528>. CC @GuillaumeGomez if they have any opinion on this.\n\n"
+    },
+    {
+      "id": 2218338583,
+      "author": "epage",
+      "created_at": "2024-07-09T18:04:48Z",
+      "updated_at": "2024-07-09T18:05:21Z",
+      "body": "@rfcbot concern naming\n\nSee [my comment](https://github.com/rust-lang/rfcs/pull/3485/#discussion_r1670837683)"
+    },
+    {
+      "id": 2228582348,
+      "author": "Eh2406",
+      "created_at": "2024-07-15T14:02:10Z",
+      "updated_at": "2024-07-15T14:02:10Z",
+      "body": "This technically avoids promising work from the `rustdoc` and `docs.rs` teams, but that seems like a technicality. The obvious follow-up is for those teams to do something with this information. I have been in adequately following the conversation here. Have they been consulted? Given that none of the technical details have been decided, I don't think their checkboxes should be required, but I also don't want this to be a surprise to them.\n\n@rfcbot concern docs-included-in-design\n\n(Anyone should feel free to resolve this concern if members of those teams have been consulted.)"
+    },
+    {
+      "id": 2228610289,
+      "author": "Eh2406",
+      "created_at": "2024-07-15T14:14:43Z",
+      "updated_at": "2024-07-15T14:14:43Z",
+      "body": "@rfcbot resolve docs-included-in-design"
+    },
+    {
+      "id": 2229243153,
+      "author": "epage",
+      "created_at": "2024-07-15T19:36:53Z",
+      "updated_at": "2024-07-15T19:36:53Z",
+      "body": ">  I think this should eventually wind up [in cargo metadata] even though I didn't mention it in this RFC (@epage does it seem reasonable to add it?).\n\nSo while this isn't relevant for  #3421, this is a good point more generally and one we overlooked in #3416.  We need to decide if we want to include this in `cargo metadata` and what that schema would look like.  Would we need a parallel structure?  Update the format version?\n\n@rfcbot concern cargo-metadata"
+    },
+    {
+      "id": 2229613051,
+      "author": "tgross35",
+      "created_at": "2024-07-15T23:27:14Z",
+      "updated_at": "2024-08-17T18:53:12Z",
+      "body": "> > I think this should eventually wind up [in cargo metadata] even though I didn't mention it in this RFC (@epage does it seem reasonable to add it?).\n> \n> So while this isn't relevant for #3421, this is a good point more generally and one we overlooked in #3416. We need to decide if we want to include this in `cargo metadata` and what that schema would look like. Would we need a parallel structure? Update the format version?\n> \n> @rfcbot concern cargo-metadata\n\nThe most elegant schema would be to mirror these tables directly into metadata. That is, update:\n\n```json5\n\"features\": {\n    \"foo\": [\"bar\"],\n    \"bar\": [],\n    \"baz\": []\n}\n```\n\nTo be something like:\n\n```json5\n\"features\": {\n    \"foo\": { \"enables\": [\"bar\"], \"doc\": \"Enable wxyz\" },\n                               // ^ bikeshed still being built\n    \"bar\": { \"enables\": [], \"doc\": \"Make use of ...\" },\n    \"baz\": { \"enables\": [] } // < only having one serialization seems easier than allowing\n                             // `\"bar\": []`, but doesn't matter much\n}\n```\n\nHowever; being that Cargo needs to support all possible schema versions forever (as I understand it), it seems like the barrier for a breaking schema change is quite high. So maybe we should add a new `features_metadata` object next to `features` that adds this information in a redundant but backward-compatible way. And then just put replacing `features` with `features_metadata` on a \"wanted for v2\" list for whenever there is enough to justify the new version."
+    },
+    {
+      "id": 3260938405,
+      "author": "weihanglo",
+      "created_at": "2025-09-06T05:25:03Z",
+      "updated_at": "2025-09-08T14:43:16Z",
+      "body": "> `@rfcbot` concern cargo-metadata\n\nDuring RustConf 2025 UnConf this RFC has been brought up again.\n\nI wonder whether `cargo metadata` integration is really a hard blocker.\n\n* Without the integration, tools may need to use `cargo-util-schemas` to get the value of feature doc, though that is not too terrible.\n* Stabilizing the new manifest field itself won't block any future compatibility of `cargo metadadta` schema, as the feature doc field schema is pretty much settled.\n* `cargo metadata` JSON schema is a broader topic than feature description/documentation. If needed, we should break it out to its own issue or RFC.\n\n"
+    },
+    {
+      "id": 5429616876,
+      "author": "epage",
+      "created_at": "2026-08-26T18:44:39Z",
+      "updated_at": "2026-08-26T18:44:39Z",
+      "body": "@rfcbot resolve cargo-metadata\n@rfcbot resolve naming"
+    },
+    {
+      "id": 5429619172,
+      "author": "rust-rfcbot",
+      "created_at": "2026-08-26T18:44:50Z",
+      "updated_at": "2026-08-26T18:44:50Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3485#issuecomment-2181842114). :bell:"
+    },
+    {
+      "id": 5554005518,
+      "author": "rust-rfcbot",
+      "created_at": "2026-09-05T18:47:10Z",
+      "updated_at": "2026-09-05T18:47:10Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3485#issuecomment-2181842114), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

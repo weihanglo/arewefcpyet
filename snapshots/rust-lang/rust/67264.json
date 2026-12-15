@@ -1,0 +1,86 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 67264,
+  "title": "Tracking issue for `..X`, and `..=X` (`#![feature(half_open_range_patterns)]`)",
+  "kind": "issue",
+  "state": "open",
+  "author": "Centril",
+  "created_at": "2019-12-12T21:39:35Z",
+  "closed_at": null,
+  "labels": [
+    "A-patterns",
+    "B-unstable",
+    "C-tracking-issue",
+    "F-exclusive_range_pattern",
+    "F-half_open_range_patterns",
+    "S-tracking-design-concerns",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1209771052,
+      "author": "scottmcm",
+      "created_at": "2022-08-09T19:08:03Z",
+      "updated_at": "2022-08-09T19:08:03Z",
+      "body": "@rfcbot merge\n\nWe discussed this in a (not-so-recent) lang team meeting.  My recollection of the consensus was that it wasn't obvious that there's a lint here obviously-valuable enough to block the existence of the feature on having it.  (And, by analogy, you don't have to write `x <= 0 || x < 2` for signed numbers, just `x < 2` is enough, so a `..=2` pattern seems enough as well.)  As such, I propose that we just accept this as a feature, and let people propose lints once we find out whether there's actually any confusion that results from it.\n\nEspecially since patterns like this are the only way to use exhaustive matching on `isize` without a catch-all, the same way that `X..` patterns are the only way to do exhaustive matching on `usize` without a catch-all.\n\n(As an example for lints, I'd happily turn on a lint for something like \"hey, that `..X` could be `0..X` because the type is unsigned\", since that's easy to read+type and exhaustive integer patterns allow that without an extra wildcard arm.  That would then mean that `..2` that's *not* `0..2` would subtly hint that it's signed.  But that's not something I think this feature should be *blocked* on having, nor is it even something I would necessarily say belongs as warn-by-default in rustc.)"
+    },
+    {
+      "id": 1209771069,
+      "author": "rfcbot",
+      "created_at": "2022-08-09T19:08:04Z",
+      "updated_at": "2022-08-30T18:18:00Z",
+      "body": "Team member @scottmcm has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @cramertj\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @pnkfelix\n* [x] @scottmcm\n\nConcerns:\n\n* ~~rust-reference~~ resolved by https://github.com/rust-lang/rust/issues/67264#issuecomment-1232006277\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1217052215,
+      "author": "nikomatsakis",
+      "created_at": "2022-08-16T19:09:44Z",
+      "updated_at": "2022-08-16T19:09:44Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 1217052382,
+      "author": "rfcbot",
+      "created_at": "2022-08-16T19:09:49Z",
+      "updated_at": "2022-08-16T19:09:49Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/67264#issuecomment-1209771069). :bell:"
+    },
+    {
+      "id": 1217057223,
+      "author": "nikomatsakis",
+      "created_at": "2022-08-16T19:14:52Z",
+      "updated_at": "2022-08-16T19:14:52Z",
+      "body": "@rfcbot concern rust-reference\n\nIs there a PR adding this to the rust reference?"
+    },
+    {
+      "id": 1232006277,
+      "author": "nikomatsakis",
+      "created_at": "2022-08-30T18:17:54Z",
+      "updated_at": "2022-08-30T18:17:54Z",
+      "body": "@rfcbot resolve rust-reference "
+    },
+    {
+      "id": 1232006406,
+      "author": "nikomatsakis",
+      "created_at": "2022-08-30T18:18:02Z",
+      "updated_at": "2022-08-30T18:18:02Z",
+      "body": "@rfcbot concern rust-reference"
+    },
+    {
+      "id": 1232006411,
+      "author": "rfcbot",
+      "created_at": "2022-08-30T18:18:02Z",
+      "updated_at": "2022-08-30T18:18:02Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/67264#issuecomment-1209771069). :bell:"
+    },
+    {
+      "id": 1242318868,
+      "author": "rfcbot",
+      "created_at": "2022-09-09T18:18:30Z",
+      "updated_at": "2022-09-09T18:18:30Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/67264#issuecomment-1209771069), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

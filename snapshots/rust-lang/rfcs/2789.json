@@ -1,0 +1,47 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 2789,
+  "title": "RFC: Serve crates-io registry over HTTP as static files",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "kornelski",
+  "created_at": "2019-10-18T19:53:17Z",
+  "closed_at": "2021-01-12T21:08:17Z",
+  "labels": [
+    "A-registry",
+    "T-cargo",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 746543185,
+      "author": "alexcrichton",
+      "created_at": "2020-12-16T16:05:35Z",
+      "updated_at": "2020-12-16T16:05:35Z",
+      "body": "@rfcbot fcp merge\n\nI think this is in a good state to merge now personally, thanks again @jonhoo and @kornelski. To recap for cc'd members here, this RFC is about declaring the git index as having a finite amount of time left before its scalability is a large problem. The RFC here proposes using HTTP instead for each crate's index file, but details about how exactly this all works are not specified in the RFC (but examples are given). @jonhoo's prototype work shows that this should be a very viable solution for the registry's index on crates.io and while the implementation work in Cargo needs more to be done we're already in a pretty good state.\n\nI have also removed T-crates-io from this RFC since this is currently just related to Cargo really. We've discussed with the crates-io team that work may be upcoming in the future, but while this is implemented in Cargo and tested in the ecosystem the goal is to avoid any changes to crates.io itself."
+    },
+    {
+      "id": 746543222,
+      "author": "rfcbot",
+      "created_at": "2020-12-16T16:05:36Z",
+      "updated_at": "2020-12-19T15:47:40Z",
+      "body": "Team member @alexcrichton has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Eh2406\n* [x] @alexcrichton\n* [x] @ehuss\n* [ ] @joshtriplett\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 748490896,
+      "author": "rfcbot",
+      "created_at": "2020-12-19T15:50:44Z",
+      "updated_at": "2020-12-19T15:50:44Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/2789#issuecomment-746543222). :bell:"
+    },
+    {
+      "id": 752131430,
+      "author": "rfcbot",
+      "created_at": "2020-12-29T15:50:50Z",
+      "updated_at": "2020-12-29T15:50:50Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/pull/2789#issuecomment-746543222), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

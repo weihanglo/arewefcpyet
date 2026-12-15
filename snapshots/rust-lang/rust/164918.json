@@ -1,0 +1,89 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 164918,
+  "title": "Move lint validation to attribute parsing",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "JonathanBrouwer",
+  "created_at": "2026-10-25T16:08:48Z",
+  "closed_at": "2026-11-23T18:21:36Z",
+  "labels": [
+    "A-attributes",
+    "I-lang-radar",
+    "S-waiting-on-bors",
+    "T-clippy",
+    "T-compiler",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "perf-regression",
+    "perf-regression-triaged",
+    "to-announce",
+    "waived-reference-pr"
+  ],
+  "comments": [
+    {
+      "id": 6637937404,
+      "author": "traviscross",
+      "created_at": "2026-11-04T17:54:22Z",
+      "updated_at": "2026-11-04T17:54:22Z",
+      "body": "Makes sense to me.  Thanks @JonathanBrouwer and @mejrs.\n\n@rfcbot fcp merge lang\n"
+    },
+    {
+      "id": 6637943202,
+      "author": "rust-rfcbot",
+      "created_at": "2026-11-04T17:54:35Z",
+      "updated_at": "2026-11-04T18:26:47Z",
+      "body": "@traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @joshtriplett\n* [ ] @nikomatsakis\n* [ ] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 6638658631,
+      "author": "tmandry",
+      "created_at": "2026-11-04T18:26:40Z",
+      "updated_at": "2026-11-04T18:26:40Z",
+      "body": "Makes sense. Thanks @JonathanBrouwer.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 6638849821,
+      "author": "traviscross",
+      "created_at": "2026-11-04T18:35:05Z",
+      "updated_at": "2026-11-04T18:35:05Z",
+      "body": "We talked about this in the lang call today.  With @tmandry's agreement as well (since we were the two boxes checked):\n\n@rfcbot fcp cancel\n\n@joshtriplett will leave a comment with more details.\n"
+    },
+    {
+      "id": 6638850816,
+      "author": "rust-rfcbot",
+      "created_at": "2026-11-04T18:35:08Z",
+      "updated_at": "2026-11-04T18:35:08Z",
+      "body": "@traviscross proposal cancelled."
+    },
+    {
+      "id": 6794361084,
+      "author": "traviscross",
+      "created_at": "2026-11-11T11:16:22Z",
+      "updated_at": "2026-11-11T11:16:22Z",
+      "body": "Thanks @mejrs, @JonathanBrouwer, and @petrochenkov for the further details and elaboration and for the careful walkthrough.  (And thanks to @steffahn for testing the example.)\n\nIn particular, this seems a good design axiom to adopt:\n\n> We should not reject something normally but accept it if it originates from a macro expansion.\n\nThis PR makes things more consistent in that way.  It seems consistent with the direction in https://github.com/rust-lang/rust/issues/165073 and desirable regardless of the exact details chosen for that.  And the elaboration resolves, for me, the concerns discussed in the meeting.  Therefore, I propose:\n\n@rfcbot fcp merge lang\n"
+    },
+    {
+      "id": 6794361914,
+      "author": "rust-rfcbot",
+      "created_at": "2026-11-11T11:16:25Z",
+      "updated_at": "2026-11-11T16:48:57Z",
+      "body": "@traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @scottmcm\n* [ ] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 6801817408,
+      "author": "rust-rfcbot",
+      "created_at": "2026-11-11T16:50:39Z",
+      "updated_at": "2026-11-11T16:50:39Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/164918#issuecomment-6794361914). :bell:"
+    },
+    {
+      "id": 7066078777,
+      "author": "rust-rfcbot",
+      "created_at": "2026-11-21T16:56:27Z",
+      "updated_at": "2026-11-21T16:56:27Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/164918#issuecomment-6794361914), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

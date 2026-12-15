@@ -1,0 +1,64 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 147984,
+  "title": "resolve: Preserve ambiguous glob reexports in crate metadata",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "petrochenkov",
+  "created_at": "2025-10-22T13:12:42Z",
+  "closed_at": "2025-12-09T19:36:18Z",
+  "labels": [
+    "I-lang-radar",
+    "S-waiting-on-bors",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "perf-regression",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 3463022338,
+      "author": "traviscross",
+      "created_at": "2025-10-29T18:19:44Z",
+      "updated_at": "2025-10-29T18:19:44Z",
+      "body": "We talked about this and ended up liking it.  This preserves what I might call \"ambiguity monotonicity\" -- adding ambiguity should never reduce ambiguity warnings.\n\nWe'd also like to see a def-site warning about these cases paired with this -- in this PR or otherwise concurrently -- if possible.\n\n@rfcbot fcp merge\n"
+    },
+    {
+      "id": 3463022727,
+      "author": "rust-rfcbot",
+      "created_at": "2025-10-29T18:19:46Z",
+      "updated_at": "2025-10-29T18:23:24Z",
+      "body": "Team member @traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3463030562,
+      "author": "nikomatsakis",
+      "created_at": "2025-10-29T18:20:47Z",
+      "updated_at": "2025-10-29T18:20:47Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 3463048859,
+      "author": "tmandry",
+      "created_at": "2025-10-29T18:23:03Z",
+      "updated_at": "2025-10-29T18:23:27Z",
+      "body": "I think a def-site warning is important to \"shift left\" failures like this.\n\nWe won't be catching cases where the ambiguity comes from a dependency adding an item in a subsequent version. @nikomatsakis made a suggestion to lint anytime we glob export from two different crates, which I liked. Otherwise, we can at least catch cases where there is a known conflict at the time of writing the code.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 3463049883,
+      "author": "rust-rfcbot",
+      "created_at": "2025-10-29T18:23:09Z",
+      "updated_at": "2025-10-29T18:23:09Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/147984#issuecomment-3463022727). :bell:"
+    },
+    {
+      "id": 3506782843,
+      "author": "rust-rfcbot",
+      "created_at": "2025-11-08T18:29:54Z",
+      "updated_at": "2025-11-08T18:29:54Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/147984#issuecomment-3463022727), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 99153,
+  "title": "Add Read Impl for &Stdin",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "Dajamante",
+  "created_at": "2022-07-11T13:30:38Z",
+  "closed_at": "2024-03-09T23:19:57Z",
+  "labels": [
+    "A-io",
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1911364374,
+      "author": "dtolnay",
+      "created_at": "2024-01-26T03:18:52Z",
+      "updated_at": "2024-01-26T03:18:52Z",
+      "body": "@rust-lang/libs-api:\n@rfcbot fcp merge\n\nQuoting @RalfJung in https://github.com/rust-lang/rust/issues/95622#issue-1191032532:\n\n> It is possible to write to a `&Stdout` thanks to `impl Write for &Stdout`, but it is not possible to read from a `&Stdin` as the corresponding `impl Read for &Stdin` is missing. This seems to be entirely an accident, given that [`read_line`](https://doc.rust-lang.org/nightly/std/io/struct.Stdin.html#method.read_line) *does* work on `&Stdin`.\n\nWe implement `std::io::Read` for references already where appropriate, such as for `&File` and `&TcpStream`."
+    },
+    {
+      "id": 1911364409,
+      "author": "rfcbot",
+      "created_at": "2024-01-26T03:18:54Z",
+      "updated_at": "2024-02-13T15:57:07Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [ ] @m-ou-se\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1941868995,
+      "author": "rfcbot",
+      "created_at": "2024-02-13T16:01:09Z",
+      "updated_at": "2024-02-13T16:01:09Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/99153#issuecomment-1911364409). :bell:"
+    },
+    {
+      "id": 1961588939,
+      "author": "rfcbot",
+      "created_at": "2024-02-23T16:01:16Z",
+      "updated_at": "2024-02-23T16:01:16Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/99153#issuecomment-1911364409), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

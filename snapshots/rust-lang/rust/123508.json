@@ -1,0 +1,121 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 123508,
+  "title": "Edition 2024: Make `!` fall back to `!`",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "WaffleLapkin",
+  "created_at": "2024-04-05T18:01:55Z",
+  "closed_at": "2024-06-12T03:04:34Z",
+  "labels": [
+    "A-edition-2024",
+    "A-never-type",
+    "S-waiting-on-bors",
+    "T-lang",
+    "T-types",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "needs-fcp"
+  ],
+  "comments": [
+    {
+      "id": 2047918907,
+      "author": "nikomatsakis",
+      "created_at": "2024-04-10T15:54:48Z",
+      "updated_at": "2024-04-10T15:54:48Z",
+      "body": "@rfcbot merge\n\nThis PR changes fallback to `!` in Rust 2024. This has raised concerns about two particular kinds of problems, and we have plans to add two lints to catch common errors\n\n* Add a lint against fallback affecting a generic that is passed to an `unsafe` function.\n* Add a future incompat lint for some/most of the code that will be broken by fallback to `!` (i.e. check trait obligations on diverging type variables which are affected by fallback).\n\nThese lints are valuable in all editions because they both address \"suspicious\" / error-prone code. They also catch the cases that could change behavior. Ideally we'll have them before we get to the new edition, if not, we'll want to revisit whether to proceed.\n"
+    },
+    {
+      "id": 2047918975,
+      "author": "rfcbot",
+      "created_at": "2024-04-10T15:54:50Z",
+      "updated_at": "2024-05-15T10:15:29Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @pnkfelix\n* [x] @scottmcm\n* [x] @tmandry\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2061844943,
+      "author": "tmandry",
+      "created_at": "2024-04-17T17:33:55Z",
+      "updated_at": "2024-04-17T17:33:55Z",
+      "body": "I'm happy with doing this, contingent on having mitigations to avoid unsafe code changing behavior.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 2061845095,
+      "author": "rfcbot",
+      "created_at": "2024-04-17T17:34:02Z",
+      "updated_at": "2024-04-17T17:34:02Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/123508#issuecomment-2047918975). :bell:"
+    },
+    {
+      "id": 2081108758,
+      "author": "rfcbot",
+      "created_at": "2024-04-27T17:34:39Z",
+      "updated_at": "2024-04-27T17:34:39Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/123508#issuecomment-2047918975), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    },
+    {
+      "id": 2103002196,
+      "author": "BoxyUwU",
+      "created_at": "2024-05-09T16:28:13Z",
+      "updated_at": "2024-05-09T16:28:13Z",
+      "body": "@rfcbot fcp merge\n\ncontext:\n[Lang fcp information](https://github.com/rust-lang/rust/pull/123508#issuecomment-2040358607)\n[Types fcp information](https://github.com/rust-lang/rust/pull/123508#issuecomment-2102777034)\n\nnote: This doesn't stabilise naming the never type only the fallback of diverging type variables (though it can already be named in some circumstances on stable already) i.e. this does not allow writing `impl Foo for !`."
+    },
+    {
+      "id": 2103005918,
+      "author": "compiler-errors",
+      "created_at": "2024-05-09T16:30:44Z",
+      "updated_at": "2024-05-09T16:30:44Z",
+      "body": "@rfcbot fcp cancel"
+    },
+    {
+      "id": 2103005950,
+      "author": "rfcbot",
+      "created_at": "2024-05-09T16:30:46Z",
+      "updated_at": "2024-05-09T16:30:46Z",
+      "body": "@compiler-errors proposal cancelled."
+    },
+    {
+      "id": 2103006114,
+      "author": "compiler-errors",
+      "created_at": "2024-05-09T16:30:52Z",
+      "updated_at": "2024-05-09T16:30:52Z",
+      "body": "@rfcbot merge"
+    },
+    {
+      "id": 2103006160,
+      "author": "rfcbot",
+      "created_at": "2024-05-09T16:30:54Z",
+      "updated_at": "2024-05-23T09:23:30Z",
+      "body": "Team member @compiler-errors has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @BoxyUwU\n* [ ] @aliemjay\n* [x] @compiler-errors\n* [x] @jackh726\n* [x] @joshtriplett\n* [x] @lcnr\n* [x] @nikomatsakis\n* [x] @oli-obk\n* [x] @pnkfelix\n* [x] @scottmcm\n* [x] @spastorino\n* [x] @tmandry\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2103106470,
+      "author": "lcnr",
+      "created_at": "2024-05-09T17:32:22Z",
+      "updated_at": "2024-05-10T15:20:04Z",
+      "body": "from a types team perspective, this change seems straightforward. While I am somewhat concerned that linting all affected cases may prove difficult, that's the responsibility of t-lang :p so I am just going to trust you with that.\n\n> Add a lint against fallback affecting a generic that is passed to an `unsafe` function.\n\nI could imagine that there exist (hopefully internal) functions which trigger this pattern which are not marked as `unsafe` even though they can cause unsoundness when used incorrectly. I expect that lint to therefore not catch all places where this inference change causes unsoundness. I think that this is acceptable. I would like us to explicitly mention this possibility in the edition guide for this change.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 2104531063,
+      "author": "nikomatsakis",
+      "created_at": "2024-05-10T12:34:07Z",
+      "updated_at": "2024-05-10T12:34:07Z",
+      "body": "+1 to the release (and edition) notes talking about this possibility \n\nOn Thu, May 9, 2024, at 7:32 PM, lcnr wrote:\n> \n> \n> from a types team perspective, this change seems straightforward. While I am somewhat concerned that linting all affected cases may prove difficult, that's the responsibility of t-lang :p so I am just going to trust you with that.\n> \n>> Add a lint against fallback affecting a generic that is passed to an `unsafe` function.\n>> \n> I could imagine that there exist (hopefully internal) functions which triggers this pattern which ar enot marked as `unsafe` even though can cause unsoundness when used incorrectly. I expect that lint to therefore not catch all places where this inference change causes unsoundness. I think that this is acceptable. I would like us to explicitly mention this possibility in the edition guide for this change.\n> \n> @rfcbot <https://github.com/rfcbot> reviewed\n> \n> \n> —\n> Reply to this email directly, view it on GitHub <https://github.com/rust-lang/rust/pull/123508#issuecomment-2103106470>, or unsubscribe <https://github.com/notifications/unsubscribe-auth/AABF4ZTZHCPARB3WIDDNS5LZBOXLZAVCNFSM6AAAAABFZR53G6VHI2DSMVQWIX3LMV43OSLTON2WKQ3PNVWWK3TUHMZDCMBTGEYDMNBXGA>.\n> You are receiving this because you were mentioned.Message ID: ***@***.***>\n> "
+    },
+    {
+      "id": 2112662795,
+      "author": "rfcbot",
+      "created_at": "2024-05-15T14:11:56Z",
+      "updated_at": "2024-05-15T14:11:56Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/123508#issuecomment-2103006160). :bell:"
+    },
+    {
+      "id": 2131289923,
+      "author": "rfcbot",
+      "created_at": "2024-05-25T14:26:37Z",
+      "updated_at": "2024-05-25T14:26:37Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/123508#issuecomment-2103006160), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

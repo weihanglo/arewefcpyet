@@ -1,0 +1,55 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 9427,
+  "title": "Tracking Issue for `-Z doctest-in-workspace`",
+  "kind": "issue",
+  "state": "closed",
+  "author": "ehuss",
+  "created_at": "2021-04-28T21:36:51Z",
+  "closed_at": "2023-06-17T21:30:17Z",
+  "labels": [
+    "A-doctests",
+    "C-tracking-issue",
+    "S-waiting-on-feedback",
+    "T-cargo",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1572936996,
+      "author": "ehuss",
+      "created_at": "2023-06-02T00:00:38Z",
+      "updated_at": "2023-06-02T00:00:38Z",
+      "body": "@rust-lang/cargo I'm going to propose stabilizing this feature now that `--test-run-directory` is available on stable.\n\nI *think* the risk of this causing breakage is relatively low. With this feature enabled, tests run in the same directory as they did before. It just affects things like relative paths in RUSTDOCFLAGS. There aren't a lot of flags that have relative paths, and it seems unlikely that most of them are being used when running doctests. However, there is a definite risk so I wanted to start this to poll the team to see what you think.\n\nUnfortunately I can't think of a good way to test this, since we don't have a good way to try out various workspaces. I don't see any issues with the rust-lang/rust repository, but more testing there is probably warranted.\n\nIf the risk seems too large, then we could make this an option that gets flipped in the next edition, but I'm reluctant to do that for a change that seems like it shouldn't affect too many people.\n\nNote: I did find one thing that is broken, `--persist-doctests` doesn't work, see https://github.com/rust-lang/rust/issues/112191. I hope that a fix for that should be easy. That flag is nightly-only.\n\n@rfcbot fcp merge\n"
+    },
+    {
+      "id": 1572937028,
+      "author": "rfcbot",
+      "created_at": "2023-06-02T00:00:40Z",
+      "updated_at": "2023-06-06T16:50:25Z",
+      "body": "Team member @ehuss has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Eh2406\n* [x] @Muscraft\n* [x] @arlosi\n* [x] @ehuss\n* [x] @epage\n* [ ] @joshtriplett\n* [x] @weihanglo\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1573494055,
+      "author": "weihanglo",
+      "created_at": "2023-06-02T10:15:31Z",
+      "updated_at": "2023-06-02T10:15:31Z",
+      "body": "Is it required that TOOL in [`--runtool <TOOL>`](https://doc.rust-lang.org/nightly/rustdoc/unstable-features.html#--runtool---runtool-arg-program-to-run-tests-with-args-to-pass-to-it)  becomes relative to `--test-run-directory`?\n\nGiven that is also a nightly feature, I have no concern right now.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 1579138038,
+      "author": "rfcbot",
+      "created_at": "2023-06-06T17:00:01Z",
+      "updated_at": "2023-06-06T17:00:01Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/cargo/issues/9427#issuecomment-1572937028). :bell:"
+    },
+    {
+      "id": 1594986436,
+      "author": "rfcbot",
+      "created_at": "2023-06-16T17:00:38Z",
+      "updated_at": "2023-06-16T17:00:38Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/cargo/issues/9427#issuecomment-1572937028), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

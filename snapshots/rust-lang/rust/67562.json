@@ -1,0 +1,39 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 67562,
+  "title": "Make `Any` an unsafe trait",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "Mark-Simulacrum",
+  "created_at": "2019-12-23T15:51:19Z",
+  "closed_at": "2020-01-14T22:34:55Z",
+  "labels": [
+    "S-waiting-on-review",
+    "T-libs-api",
+    "disposition-close",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 568673627,
+      "author": "dtolnay",
+      "created_at": "2019-12-24T06:55:26Z",
+      "updated_at": "2019-12-24T06:55:26Z",
+      "body": "I can't say that I am excited about this. I follow the justification, but I disagree with it on the basis that the boundary at which Rust is designed to contain unsafe code is at the module level. The std::any module uses careful library design to perfectly contain its unsafe internals in a way that can't be misused outside the module. From the point of view of library design at the module level, Any as a safe trait is correct and I am happy to encourage libraries that follow a similar design to also document such traits as safe traits.\n\nI think whatever teaching benefits there are to publicly associating the Any trait with unsafety are far less than the downsides of publicly associating the Any trait with unsafety.\n\nThanks anyway!\n\n@rfcbot fcp close"
+    },
+    {
+      "id": 568673629,
+      "author": "rfcbot",
+      "created_at": "2019-12-24T06:55:27Z",
+      "updated_at": "2020-01-11T07:27:54Z",
+      "body": "Team member @dtolnay has proposed to close this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @KodrAus\n* [ ] @SimonSapin\n* [x] @alexcrichton\n* [x] @dtolnay\n* [x] @sfackler\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 573291592,
+      "author": "rfcbot",
+      "created_at": "2020-01-11T07:33:41Z",
+      "updated_at": "2020-01-11T07:33:41Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/67562#issuecomment-568673629). :bell:"
+    }
+  ]
+}

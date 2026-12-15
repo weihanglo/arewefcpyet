@@ -1,0 +1,65 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 145838,
+  "title": "don't apply temporary lifetime extension rules to non-extended `super let`",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "dianne",
+  "created_at": "2025-08-25T07:43:16Z",
+  "closed_at": "2025-09-17T10:43:18Z",
+  "labels": [
+    "I-lang-radar",
+    "S-waiting-on-bors",
+    "T-compiler",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "needs-fcp",
+    "relnotes",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 3221641831,
+      "author": "traviscross",
+      "created_at": "2025-08-25T20:28:03Z",
+      "updated_at": "2025-08-25T20:28:03Z",
+      "body": "This is correct, I believe.  Let's propose to do it.\n\n@rfcbot fcp merge\n\n@dianne, let's document this in the Reference.\n\ncc @rust-lang/lang-docs"
+    },
+    {
+      "id": 3221641918,
+      "author": "rfcbot",
+      "created_at": "2025-08-25T20:28:05Z",
+      "updated_at": "2025-08-30T03:07:18Z",
+      "body": "Team member @traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3228679055,
+      "author": "nikomatsakis",
+      "created_at": "2025-08-27T15:27:33Z",
+      "updated_at": "2025-08-27T15:27:33Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 3228697327,
+      "author": "rust-rfcbot",
+      "created_at": "2025-08-27T15:32:40Z",
+      "updated_at": "2025-08-27T15:32:40Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/145838#issuecomment-3221641918). :bell:"
+    },
+    {
+      "id": 3238893297,
+      "author": "tmandry",
+      "created_at": "2025-08-30T03:06:48Z",
+      "updated_at": "2025-08-30T03:06:48Z",
+      "body": "@rfcbot reviewed\n\n> ```rust\n> &EXPR === { super let x = &EXPR; x }\n> ```\n\nThis equivalence makes sense to me, especially for the purpose of using `super let` inside braces of expression-position macro expansions, as it's being used today. The change makes the behavior of `super let` more compositional, and the behavior of the macros less surprising.\n\nIt also makes `super let` less powerful in one sense, since the lifetime extension is now controlled by the enclosing block. My feeling is that this behavior is the correct default. If we find use cases for extending lifetimes to larger scopes than whatever the enclosing block does, we can handle those use cases with a different syntax."
+    },
+    {
+      "id": 3262435562,
+      "author": "rust-rfcbot",
+      "created_at": "2025-09-06T15:36:40Z",
+      "updated_at": "2025-09-06T15:36:40Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/145838#issuecomment-3221641918), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

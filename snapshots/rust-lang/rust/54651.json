@@ -1,0 +1,55 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 54651,
+  "title": "Tracking issue for inclusion of `derive` in lint `unused_attributes`",
+  "kind": "issue",
+  "state": "closed",
+  "author": "Havvy",
+  "created_at": "2018-09-28T20:56:43Z",
+  "closed_at": "2019-06-23T03:09:46Z",
+  "labels": [
+    "A-attributes",
+    "A-lints",
+    "C-tracking-issue",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 425626827,
+      "author": "Centril",
+      "created_at": "2018-09-29T08:20:43Z",
+      "updated_at": "2018-09-29T08:20:43Z",
+      "body": "It seems eminently reasonable to me to include `#[derive()]` in `unused_attributes` since it is an attribute applied with no effect; so let's kick off fcp for that.\n\n@rfcbot merge"
+    },
+    {
+      "id": 425626829,
+      "author": "rfcbot",
+      "created_at": "2018-09-29T08:20:44Z",
+      "updated_at": "2018-11-23T07:50:17Z",
+      "body": "Team member @Centril has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @Centril\n* [x] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [x] @nrc\n* [x] @pnkfelix\n* [x] @scottmcm\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 441172901,
+      "author": "scottmcm",
+      "created_at": "2018-11-23T07:50:16Z",
+      "updated_at": "2018-11-23T07:50:16Z",
+      "body": "@rfcbot reviewed\n\nI certainly agree with moving warnings to lints."
+    },
+    {
+      "id": 441172905,
+      "author": "rfcbot",
+      "created_at": "2018-11-23T07:50:18Z",
+      "updated_at": "2018-11-23T07:50:18Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/54651#issuecomment-425626829). :bell:"
+    },
+    {
+      "id": 443619477,
+      "author": "rfcbot",
+      "created_at": "2018-12-03T07:54:35Z",
+      "updated_at": "2018-12-03T07:54:35Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/54651#issuecomment-425626829), is now **complete**."
+    }
+  ]
+}

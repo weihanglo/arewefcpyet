@@ -1,0 +1,49 @@
+{
+  "repo": "rust-lang/unsafe-code-guidelines",
+  "number": 281,
+  "title": "Can a pointer obtained by casting `&UnsafeCell<T>` to `*mut T` be written to?",
+  "kind": "issue",
+  "state": "closed",
+  "author": "Kestrer",
+  "created_at": "2021-04-07T18:43:29Z",
+  "closed_at": "2026-07-27T07:28:04Z",
+  "labels": [
+    "A-aliasing-model",
+    "C-support",
+    "S-pending-team-decision",
+    "T-opsem",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 3819429245,
+      "author": "digama0",
+      "created_at": "2026-01-29T18:23:52Z",
+      "updated_at": "2026-01-29T18:23:52Z",
+      "body": "@rfcbot fcp merge opsem\n\nWe discussed this at the triage meeting, and believe that we can FCP the following: An `&UnsafeCell<T>` can be freely transmuted to/from `*mut T` without immediate UB, and reads/writes through the `*mut T` have the same behavior as accesses via `UnsafeCell::get`. (This does not include deallocation, that can be discussed separately.) This would answer the title question positively."
+    },
+    {
+      "id": 3819429652,
+      "author": "rust-rfcbot",
+      "created_at": "2026-01-29T18:23:54Z",
+      "updated_at": "2026-01-29T23:31:12Z",
+      "body": "Team member @digama0 has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @CAD97\n* [ ] @JakobDegen\n* [x] @RalfJung\n* [x] @digama0\n* [x] @saethlin\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3820043925,
+      "author": "rust-rfcbot",
+      "created_at": "2026-01-29T20:09:44Z",
+      "updated_at": "2026-01-29T20:09:44Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/unsafe-code-guidelines/issues/281#issuecomment-3819429652). :bell:"
+    },
+    {
+      "id": 3868179193,
+      "author": "rust-rfcbot",
+      "created_at": "2026-02-08T20:12:17Z",
+      "updated_at": "2026-02-08T20:12:17Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/unsafe-code-guidelines/issues/281#issuecomment-3819429652), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

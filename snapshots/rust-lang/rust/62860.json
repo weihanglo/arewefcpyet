@@ -1,0 +1,47 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 62860,
+  "title": "Stabilize checked_duration_since for 1.39.0",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "vi",
+  "created_at": "2019-07-21T22:10:59Z",
+  "closed_at": "2019-09-05T06:03:52Z",
+  "labels": [
+    "S-waiting-on-author",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 516022764,
+      "author": "alexcrichton",
+      "created_at": "2019-07-29T14:46:18Z",
+      "updated_at": "2019-07-29T14:46:18Z",
+      "body": "Looks reasonable to me to merge, so let's...\n\n@rfcbot fcp merge\n\nNew functions here are:\n\n```rust\nimpl Instant {\n    pub fn checked_duration_since(&self, earlier: Instant) -> Option<Duration>;\n    pub fn saturating_duration_since(&self, earlier: Instant) -> Duration;\n}\n```"
+    },
+    {
+      "id": 516023679,
+      "author": "rfcbot",
+      "created_at": "2019-07-29T14:48:32Z",
+      "updated_at": "2019-07-30T19:23:37Z",
+      "body": "Team member @alexcrichton has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @Kimundi\n* [x] @SimonSapin\n* [x] @alexcrichton\n* [x] @dtolnay\n* [x] @sfackler\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 516558614,
+      "author": "rfcbot",
+      "created_at": "2019-07-30T19:24:26Z",
+      "updated_at": "2019-07-30T19:24:26Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/62860#issuecomment-516023679). :bell:"
+    },
+    {
+      "id": 520036166,
+      "author": "rfcbot",
+      "created_at": "2019-08-09T19:26:04Z",
+      "updated_at": "2019-08-09T19:26:04Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/62860#issuecomment-516023679), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

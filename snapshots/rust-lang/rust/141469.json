@@ -1,0 +1,71 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 141469,
+  "title": "Allow `&raw [mut | const]` for union field in safe code",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "Kivooeo",
+  "created_at": "2025-05-23T19:49:45Z",
+  "closed_at": "2025-09-28T19:39:54Z",
+  "labels": [
+    "I-lang-radar",
+    "S-waiting-on-bors",
+    "T-lang",
+    "T-opsem",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "needs-fcp",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 3239581894,
+      "author": "traviscross",
+      "created_at": "2025-08-30T22:28:28Z",
+      "updated_at": "2025-08-30T22:28:28Z",
+      "body": "Seems right to me.  The Reference is already [correct](https://doc.rust-lang.org/nightly/reference/unsafety.html) on this matter.\n\n@rfcbot fcp merge\n\ncc @rust-lang/opsem\n"
+    },
+    {
+      "id": 3239581900,
+      "author": "rust-rfcbot",
+      "created_at": "2025-08-30T22:28:30Z",
+      "updated_at": "2025-09-15T23:33:36Z",
+      "body": "Team member @traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3239631101,
+      "author": "scottmcm",
+      "created_at": "2025-08-31T00:30:53Z",
+      "updated_at": "2025-08-31T00:30:53Z",
+      "body": "Makes sense to me.  Getting the pointer is fine, and inside the allocation of the union the fields have to be `GEPi` too so no need to worry about that the way pointer projection does.\n\n@rust-rfcbot reviewed \n"
+    },
+    {
+      "id": 3275407128,
+      "author": "tmandry",
+      "created_at": "2025-09-10T15:10:20Z",
+      "updated_at": "2025-09-10T15:10:20Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 3275407580,
+      "author": "rust-rfcbot",
+      "created_at": "2025-09-10T15:10:28Z",
+      "updated_at": "2025-09-10T15:10:28Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/141469#issuecomment-3239581900). :bell:"
+    },
+    {
+      "id": 3275496772,
+      "author": "nikomatsakis",
+      "created_at": "2025-09-10T15:33:56Z",
+      "updated_at": "2025-09-10T15:33:56Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 3315044639,
+      "author": "rust-rfcbot",
+      "created_at": "2025-09-20T15:15:44Z",
+      "updated_at": "2025-09-20T15:15:44Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/141469#issuecomment-3239581900), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

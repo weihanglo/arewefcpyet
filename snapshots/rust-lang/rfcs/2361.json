@@ -1,0 +1,47 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 2361,
+  "title": "Simpler alternative dbg!() macro",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "SimonSapin",
+  "created_at": "2018-03-13T10:14:25Z",
+  "closed_at": "2018-09-17T19:50:12Z",
+  "labels": [
+    "A-debugging",
+    "A-macros-libstd",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 418834306,
+      "author": "SimonSapin",
+      "created_at": "2018-09-05T18:31:52Z",
+      "updated_at": "2018-09-05T18:31:52Z",
+      "body": "The libs team discussed this at today’s triage meeting, we feel comfortable accepting this RFC as-is:\n\n@rfcbot fcp merge\n\nIn particular:\n\n* We felt that the behavior of this macro should not change in release mode. In addition to bugs that only occur with optimizations, another case that came up was debugging a program that is CPU-intensive enough that a debug build is too slow to be usable.\n\n* Using specialization to accept types that do not necessarily implement `Debug` seems very worthwhile for generic code, but we’re not ready to do so until some form of specialization is stable in the language. However that can still be added later even if `dbg!(x: T)` is stabilized with a `T: Debug` requirement at first."
+    },
+    {
+      "id": 418834311,
+      "author": "rfcbot",
+      "created_at": "2018-09-05T18:31:52Z",
+      "updated_at": "2018-09-05T19:07:03Z",
+      "body": "Team member @SimonSapin has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [ ] @Kimundi\n* [x] @SimonSapin\n* [x] @alexcrichton\n* [x] @dtolnay\n* [ ] @sfackler\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 418847210,
+      "author": "rfcbot",
+      "created_at": "2018-09-05T19:09:57Z",
+      "updated_at": "2018-09-05T19:09:57Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2361#issuecomment-418834311). :bell:"
+    },
+    {
+      "id": 421619337,
+      "author": "rfcbot",
+      "created_at": "2018-09-15T19:13:37Z",
+      "updated_at": "2018-09-15T19:13:37Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2361#issuecomment-418834311), is now **complete**."
+    }
+  ]
+}

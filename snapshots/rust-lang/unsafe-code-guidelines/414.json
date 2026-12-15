@@ -1,0 +1,61 @@
+{
+  "repo": "rust-lang/unsafe-code-guidelines",
+  "number": 414,
+  "title": "Should validity of a reference depend on the *contents* of memory in any way?",
+  "kind": "issue",
+  "state": "open",
+  "author": "RalfJung",
+  "created_at": "2023-06-06T20:39:29Z",
+  "closed_at": null,
+  "labels": [
+    "A-validity",
+    "T-opsem",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 4090976382,
+      "author": "RalfJung",
+      "created_at": "2026-03-19T15:29:17Z",
+      "updated_at": "2026-03-20T15:12:41Z",
+      "body": "I'd like to figure out if we have consensus on this question. To gather some further data, I have run the Miri test suite with recursive validity enabled, the results are [here](https://hackmd.io/@RalfJung/BkLxeLtqbg). I will also run the standard library test suite, but for that I'll have to disable Box validity checking first  due to https://github.com/rust-lang/rust/issues/154089. I'll extend the document once I have that data.\n\nConcretely what I am proposing FCP for is: validity of references does not at all depend on the bytes the reference points to. So, if you think there should be any dependency (like, checking only one layer deep, or checking fully recursively, or any other variant of this), then you should not approve the FCP.  OTOH if you think that even `&!` should be fine then you definitely want to approve this. This does however not settle the question of  `&!` question as there, the memory contents do not matter. It is also independent of https://github.com/rust-lang/unsafe-code-guidelines/issues/605, which is about the aliasing state the reference \"points to\", not the bytes, and independent of #84, which is about *when* things have to be valid but not about *which* things are valid.\n\nThis does mean that while references are dereferenceable, the data loaded that way cannot be annotated with `noundef` unless the program actually does such a load, which limits what optimizations can do. OTOH, checking memory contents for validity fully recursively causes UB very quickly as the examples above show, and IMO doing something in-between like \"one layer of recursion\" is too ad-hoc. Overall to me the strongest argument is that non-recursive validity can be explained as a direct consequence of the value/representation duality: UB due to invalid values is simply a natural consequence of what happens during a typed copy where the value is being loaded from memory and interpreted at the given type. This naturally stops at pointer indirections.\n\nAlso see https://github.com/rust-lang/unsafe-code-guidelines/issues/346 for further arguments.\n\n@rfcbot merge opsem\n(If this passes, that is not yet a stable guarantee as I think we'll have to involve the lang team for that.)"
+    },
+    {
+      "id": 4093235308,
+      "author": "RalfJung",
+      "created_at": "2026-03-19T20:54:54Z",
+      "updated_at": "2026-03-19T20:54:54Z",
+      "body": "Let's try that again I guess?\n@rfcbot fcp merge opsem"
+    },
+    {
+      "id": 4096685735,
+      "author": "RalfJung",
+      "created_at": "2026-03-20T08:58:51Z",
+      "updated_at": "2026-03-20T08:58:51Z",
+      "body": "@rfcbot fcp merge opsem"
+    },
+    {
+      "id": 4096685918,
+      "author": "rust-rfcbot",
+      "created_at": "2026-03-20T08:58:53Z",
+      "updated_at": "2026-04-25T18:04:53Z",
+      "body": "Team member @RalfJung has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @CAD97\n* [ ] @JakobDegen\n* [x] @RalfJung\n* [x] @digama0\n* [x] @saethlin\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 4312942683,
+      "author": "rust-rfcbot",
+      "created_at": "2026-04-24T11:56:53Z",
+      "updated_at": "2026-04-24T11:56:53Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/unsafe-code-guidelines/issues/414#issuecomment-4096685918). :bell:"
+    },
+    {
+      "id": 4370876572,
+      "author": "rust-rfcbot",
+      "created_at": "2026-05-04T12:06:22Z",
+      "updated_at": "2026-05-04T12:06:22Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/unsafe-code-guidelines/issues/414#issuecomment-4096685918), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

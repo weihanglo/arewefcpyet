@@ -1,0 +1,54 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 125763,
+  "title": "conflicting impl since nightly-2024-05-01",
+  "kind": "issue",
+  "state": "closed",
+  "author": "conradludgate",
+  "created_at": "2024-05-30T08:45:16Z",
+  "closed_at": "2024-06-16T13:34:41Z",
+  "labels": [
+    "A-coherence",
+    "C-bug",
+    "T-types",
+    "disposition-close",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 2139324178,
+      "author": "lcnr",
+      "created_at": "2024-05-30T11:11:51Z",
+      "updated_at": "2024-05-30T11:14:06Z",
+      "body": "Thank you for opening this issue!\n\nfurther minimized\n```rust\npub trait Overlap {}\nimpl<T: Overlap + ?Sized> Overlap for &'static T {}\nimpl<T: LabelSet> Overlap for T\nwhere\n    for<'a> T::Value<'a>: LabelGroup,\n{}\n\npub trait LabelGroup {}\npub trait LabelSet {\n    type Value<'a>;\n}\n```\nThis pattern is #114061. Coherence now considers `for<'a> <&'static ?x as LabelSet>::Value<'a>: LabelGroup` to be unknowable, as downstream crates could implement `LabelSet` for `&'static LocalType` where there's an impl of `LabelGroup` for `LocalType`. This should break. The FCP in https://github.com/rust-lang/rust/pull/117164#issuecomment-1970903449 did not mention that this part of the change will immediately be a hard error instead of a future-compat lint.\n\nWe use `orphan_check_trait_ref` in two places: for the orphan check itself, and when checking whether some trait goal is \"knowable\" We only added the future compat lint behavior to the orphan check, always using the correct approach in `trait_ref_is_knowable`. This is the first regression caused by that. https://github.com/rust-lang/rust/blob/d43930dab36b81267d436fd16066419d3a66e054/compiler/rustc_trait_selection/src/traits/coherence.rs#L944-L948\n\n---\n\nSorry for not mentioning this in the original FCP. I was aware of this immediate breakage but did not mention it.\n\nChanging this to also be a future compat lint is annoying and I intentionally did not suggest this in #117164, as that is \"inside of the trait solver\" and has a smaller impact than the changes to the orphan check itself.\n\nI would like to not revert this change as there have been some small follow-up PRs and I want to close these unsoundnesses asap. I propose accepting this breakage and to close this issue after adding it as a test. However, given that this has slipped through the FCP process, I am open to revert and re-land with another FCP in case there are any concerns by a @rust-lang/types member.\n\n@rfcbot fcp close"
+    },
+    {
+      "id": 2139324219,
+      "author": "rfcbot",
+      "created_at": "2024-05-30T11:11:53Z",
+      "updated_at": "2024-06-04T14:28:04Z",
+      "body": "Team member @lcnr has proposed to close this. The next step is review by the rest of the tagged team members:\n\n* [x] @BoxyUwU\n* [ ] @aliemjay\n* [x] @compiler-errors\n* [x] @jackh726\n* [x] @lcnr\n* [x] @nikomatsakis\n* [x] @oli-obk\n* [ ] @spastorino\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2147600995,
+      "author": "nikomatsakis",
+      "created_at": "2024-06-04T13:54:19Z",
+      "updated_at": "2024-06-04T13:54:19Z",
+      "body": "@rfcbot reviewed\n\nOn Thu, May 30, 2024, at 1:00 PM, Rémy Rakic wrote:\n> \n> \n>> yes, we did no catch the breakage in your crate when running crater, unsure why that was the case 🤔\n>> \n> yeah it's not the first time this happened, there's rust-lang/crater#727 <https://github.com/rust-lang/crater/issues/727> and discussions on zulip IIRC\n> \n> \n> —\n> Reply to this email directly, view it on GitHub <https://github.com/rust-lang/rust/issues/125763#issuecomment-2140272863>, or unsubscribe <https://github.com/notifications/unsubscribe-auth/AABF4ZWOU2HYIBT6YOVVZMDZE5LLFAVCNFSM6AAAAABIQPESU2VHI2DSMVQWIX3LMV43OSLTON2WKQ3PNVWWK3TUHMZDCNBQGI3TEOBWGM>.\n> You are receiving this because you were mentioned.Message ID: ***@***.***>\n> "
+    },
+    {
+      "id": 2151166555,
+      "author": "rfcbot",
+      "created_at": "2024-06-06T00:28:45Z",
+      "updated_at": "2024-06-06T00:28:45Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/125763#issuecomment-2139324219). :bell:"
+    },
+    {
+      "id": 2170994364,
+      "author": "rfcbot",
+      "created_at": "2024-06-16T00:47:15Z",
+      "updated_at": "2024-06-16T00:47:15Z",
+      "body": "The final comment period, with a disposition to **close**, as per the [review above](https://github.com/rust-lang/rust/issues/125763#issuecomment-2139324219), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

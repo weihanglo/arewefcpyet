@@ -1,0 +1,85 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 128543,
+  "title": "const-eval interning: accept interior mutable pointers in final value",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "RalfJung",
+  "created_at": "2024-08-02T13:46:13Z",
+  "closed_at": "2024-09-14T23:46:55Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "S-waiting-on-fcp",
+    "T-compiler",
+    "T-lang",
+    "T-opsem",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors"
+  ],
+  "comments": [
+    {
+      "id": 2329464304,
+      "author": "nikomatsakis",
+      "created_at": "2024-09-04T16:06:16Z",
+      "updated_at": "2024-09-04T16:06:49Z",
+      "body": "OK, we discussed this, and I would like to propose \n\n@rfcbot fcp merge\n\nHowever, I also want @RalfJung to confirm that my understanding of the situation is accurate. I believe it comes down to this:\n\n* According to whatever provenance system we create (Tree Borrows, Stack Borrows, etc), `Cell` is considered infectious. This means that if your object (in the C sense) is typed with some type `T` that has a `Cell` embedded anywhere in it, then shared references can at least *potentially* mutate any of its fields (via unsafe code) without UB.\n* However, when code seeks to perform a mutation not possible with safe Rust (i.e., mutating a field, including the discriminant, that is outside the scope of the `Cell`), the \"borrow permissions\" are not the only thing you must consider. The reference could for example point into static memory using a read-only data segment, and that is *always* UB to write. We would not put this value into such a segment if it creates a `Cell` accessible from safe code (e.g., a `JSObject::Value` variant), but we will if there is interior mutability obtained via infection and not actually embedded in the value (e.g., a `JSObject::Undefined` variant). I think this implies that users with unsafe code could also (safely) put `JSObject::Undefined` in some other form of memory segment where writes are disallowed.\n\nI consider this scenario to be fine -- knowing where your pointer points and hence what kind of access permissions exist on that memory is just part of the \"correctness contract\" when doing a raw-pointer write. Some kinds of raw-pointer writes are always valid (e.g., to `Cell` values that can be obtained via safe code) but other kinds require extra information not encoded in the type. "
+    },
+    {
+      "id": 2329464371,
+      "author": "rfcbot",
+      "created_at": "2024-09-04T16:06:18Z",
+      "updated_at": "2024-09-04T16:06:55Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Aaron1011\n* [ ] @CAD97\n* [ ] @JakobDegen\n* [ ] @RalfJung\n* [ ] @cjgillot\n* [ ] @compiler-errors\n* [ ] @davidtwco\n* [ ] @digama0\n* [ ] @eddyb\n* [ ] @estebank\n* [ ] @jackh726\n* [ ] @joshtriplett\n* [ ] @lcnr\n* [ ] @matthewjasper\n* [ ] @michaelwoerister\n* [ ] @nagisa\n* [x] @nikomatsakis\n* [ ] @oli-obk\n* [ ] @petrochenkov\n* [ ] @pnkfelix\n* [ ] @saethlin\n* [ ] @scottmcm\n* [ ] @tmandry\n* [ ] @traviscross\n* [ ] @wesleywiser\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2329464966,
+      "author": "nikomatsakis",
+      "created_at": "2024-09-04T16:06:36Z",
+      "updated_at": "2024-09-04T16:07:36Z",
+      "body": "FML, I don't think this needs such a long list.\n\n@rfcbot fcp cancel"
+    },
+    {
+      "id": 2329465116,
+      "author": "rfcbot",
+      "created_at": "2024-09-04T16:06:40Z",
+      "updated_at": "2024-09-04T16:07:41Z",
+      "body": "@nikomatsakis proposal cancelled."
+    },
+    {
+      "id": 2329466313,
+      "author": "nikomatsakis",
+      "created_at": "2024-09-04T16:07:16Z",
+      "updated_at": "2024-09-04T16:07:16Z",
+      "body": "OK, we discussed this, and I would like to propose \n\n@rfcbot fcp merge\n\nHowever, I also want @RalfJung to confirm that my understanding of the situation is accurate. I believe it comes down to this:\n\n* According to whatever provenance system we create (Tree Borrows, Stack Borrows, etc), `Cell` is considered infectious. This means that if your object (in the C sense) is typed with some type `T` that has a `Cell` embedded anywhere in it, then shared references can at least *potentially* mutate any of its fields (via unsafe code) without UB.\n* However, when code seeks to perform a mutation not possible with safe Rust (i.e., mutating a field, including the discriminant, that is outside the scope of the `Cell`), the \"borrow permissions\" are not the only thing you must consider. The reference could for example point into static memory using a read-only data segment, and that is *always* UB to write. We would not put this value into such a segment if it creates a `Cell` accessible from safe code (e.g., a `JSObject::Value` variant), but we will if there is interior mutability obtained via infection and not actually embedded in the value (e.g., a `JSObject::Undefined` variant). I think this implies that users with unsafe code could also (safely) put `JSObject::Undefined` in some other form of memory segment where writes are disallowed.\n\nI consider this scenario to be fine -- knowing where your pointer points and hence what kind of access permissions exist on that memory is just part of the \"correctness contract\" when doing a raw-pointer write. Some kinds of raw-pointer writes are always valid (e.g., to `Cell` values that can be obtained via safe code) but other kinds require extra information not encoded in the type. "
+    },
+    {
+      "id": 2329467332,
+      "author": "rfcbot",
+      "created_at": "2024-09-04T16:07:45Z",
+      "updated_at": "2024-09-04T18:00:04Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @pnkfelix\n* [ ] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2329670872,
+      "author": "tmandry",
+      "created_at": "2024-09-04T17:59:48Z",
+      "updated_at": "2024-09-04T17:59:48Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 2329671477,
+      "author": "rfcbot",
+      "created_at": "2024-09-04T18:00:06Z",
+      "updated_at": "2024-09-04T18:00:06Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/128543#issuecomment--1965499964). :bell:"
+    },
+    {
+      "id": 2351086441,
+      "author": "rfcbot",
+      "created_at": "2024-09-14T18:03:34Z",
+      "updated_at": "2024-09-14T18:03:34Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/128543#issuecomment--1965499964), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

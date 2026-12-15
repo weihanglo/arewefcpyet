@@ -1,0 +1,71 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 126660,
+  "title": "Allow dropping `dyn Trait` principal",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "Jules-Bertholet",
+  "created_at": "2024-06-19T03:43:46Z",
+  "closed_at": "2024-10-18T09:55:35Z",
+  "labels": [
+    "A-coercions",
+    "A-dyn-trait",
+    "T-lang",
+    "T-types",
+    "WG-trait-system-refactor",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "needs-fcp"
+  ],
+  "comments": [
+    {
+      "id": 2289484584,
+      "author": "traviscross",
+      "created_at": "2024-08-14T17:58:24Z",
+      "updated_at": "2024-08-14T17:58:24Z",
+      "body": "@rustbot labels -I-lang-nominated\n@rfcbot fcp merge\n\nWe discussed this today in lang triage.  This sounded right to us, in terms of making the language more consistent.  We discussed whether we were closing any meaningful doors here and couldn't really find any.  This seems in particular consistent with the direction that we set with dyn trait upcasting.  We'll of course do this as a dual FCP with T-types.\n"
+    },
+    {
+      "id": 2289484669,
+      "author": "rfcbot",
+      "created_at": "2024-08-14T17:58:27Z",
+      "updated_at": "2024-09-19T18:29:16Z",
+      "body": "Team member @traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @BoxyUwU\n* [x] @compiler-errors\n* [x] @jackh726\n* [x] @joshtriplett\n* [x] @lcnr\n* [x] @nikomatsakis\n* [x] @oli-obk\n* [ ] @pnkfelix\n* [x] @scottmcm\n* [x] @spastorino\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2289486758,
+      "author": "scottmcm",
+      "created_at": "2024-08-14T17:59:44Z",
+      "updated_at": "2024-08-14T17:59:44Z",
+      "body": "This seems entirely reasonable to me -- it's basically like every trait has the supertrait ε and you can go from `dyn Foo + ε` to just `dyn ε`.\n\n@rfcbot reviewed "
+    },
+    {
+      "id": 2358928456,
+      "author": "tmandry",
+      "created_at": "2024-09-18T16:33:02Z",
+      "updated_at": "2024-09-18T16:33:02Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 2358928878,
+      "author": "rfcbot",
+      "created_at": "2024-09-18T16:33:16Z",
+      "updated_at": "2024-09-18T16:33:16Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/126660#issuecomment--2005482627). :bell:"
+    },
+    {
+      "id": 2360828836,
+      "author": "nikomatsakis",
+      "created_at": "2024-09-19T12:15:21Z",
+      "updated_at": "2024-09-19T12:15:21Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 2380768232,
+      "author": "rfcbot",
+      "created_at": "2024-09-28T16:36:22Z",
+      "updated_at": "2024-09-28T16:36:22Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/126660#issuecomment--2005482627), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

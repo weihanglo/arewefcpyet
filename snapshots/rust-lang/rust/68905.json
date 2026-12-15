@@ -1,0 +1,55 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 68905,
+  "title": "`is_x86_feature_detected!(\"avx512f\")` fails to build on beta and nightly",
+  "kind": "issue",
+  "state": "closed",
+  "author": "oconnor663",
+  "created_at": "2020-02-06T20:17:38Z",
+  "closed_at": "2020-03-21T11:11:31Z",
+  "labels": [
+    "P-high",
+    "T-lang",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "regression-from-stable-to-nightly"
+  ],
+  "comments": [
+    {
+      "id": 592176692,
+      "author": "joshtriplett",
+      "created_at": "2020-02-27T21:06:37Z",
+      "updated_at": "2020-02-27T21:06:37Z",
+      "body": "We discussed this in the language team meeting. We agreed that we should stabilize *processor feature detection* even if we don't have *intrinsics* for a given feature. So, in particular, we should re-stabilize support in `is_x86_feature_detected!` for any feature we know how to detect, even those we don't have stable intrinsics for. (That includes `mmx`, even though it doesn't sound like anyone is likely to care about it.)\n\n@rfcbot poll lang Re-stabilize is_x86_feature_detected for any processor feature we know how to detect?"
+    },
+    {
+      "id": 592176695,
+      "author": "rfcbot",
+      "created_at": "2020-02-27T21:06:38Z",
+      "updated_at": "2020-02-29T06:43:06Z",
+      "body": "Team member @joshtriplett has asked teams: T-lang, for consensus on: \n > Re-stabilize is_x86_feature_detected for any processor feature we know how to detect?\n\n* [x] @Centril\n* [x] @cramertj\n* [x] @eddyb\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n* [ ] @withoutboats\n"
+    },
+    {
+      "id": 595376319,
+      "author": "Amanieu",
+      "created_at": "2020-03-05T18:24:26Z",
+      "updated_at": "2020-03-05T18:24:26Z",
+      "body": "OK, let's try to make some progress on this. I'd like to propose stabilizing the following features for feature detection only:\n- mmx\n- sse4a\n- tbm\n- avx512f\n- avx512cd\n- avx512er\n- avx512pf\n- avx512bw\n- avx512dq\n- avx512vl\n\nThe SSE4a and TBM features were already scheduled to be stabilized in #60109, but the PR got abandoned. Only a subset of the AVX512 features are listed here because there is some uncertainty with the newer ones as to whether they should contain an underscore: `avx512vbmi` vs `avx512_vbmi`. Finally MMX, while not supported by LLVM, is a well known feature name.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 595376327,
+      "author": "rfcbot",
+      "created_at": "2020-03-05T18:24:27Z",
+      "updated_at": "2020-03-22T00:16:54Z",
+      "body": "Team member @Amanieu has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @Centril\n* [x] @KodrAus\n* [x] @SimonSapin\n* [x] @cramertj\n* [x] @dtolnay\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n* [x] @sfackler\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 598046663,
+      "author": "rfcbot",
+      "created_at": "2020-03-12T07:33:56Z",
+      "updated_at": "2020-03-12T07:33:56Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/68905#issuecomment-595376327). :bell:"
+    }
+  ]
+}

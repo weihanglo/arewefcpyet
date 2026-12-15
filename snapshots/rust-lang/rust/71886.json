@@ -1,0 +1,41 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 71886,
+  "title": "Stabilize saturating_abs and saturating_neg",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "t-rapp",
+  "created_at": "2020-05-04T15:55:50Z",
+  "closed_at": "2020-05-19T15:12:47Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "needs-fcp",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 626236578,
+      "author": "dtolnay",
+      "created_at": "2020-05-09T21:17:52Z",
+      "updated_at": "2020-05-09T21:17:52Z",
+      "body": "@rust-lang/libs:\nThis PR stabilizes two associated methods on the signed integer types (i8, i16, i32, i64, i128, isize):\n\n```rust\npub fn saturating_neg(self) -> Self {...}\npub fn saturating_abs(self) -> Self {...}\n```\n\nThese are negation and absolute value that saturate to Self::MAX when applied to Self::MIN (whose negative and absolute value are mathematically Self::MAX+1).\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 626236580,
+      "author": "rfcbot",
+      "created_at": "2020-05-09T21:17:53Z",
+      "updated_at": "2020-05-09T21:22:50Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @SimonSapin\n* [x] @dtolnay\n* [x] @sfackler\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 626237076,
+      "author": "rfcbot",
+      "created_at": "2020-05-09T21:22:55Z",
+      "updated_at": "2020-05-09T21:22:55Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/71886#issuecomment-626236580). :bell:"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 56753,
+  "title": "Stabilize the `integer_atomics` feature: Atomic{I,U}{8,16,32,64}",
+  "kind": "issue",
+  "state": "closed",
+  "author": "alexcrichton",
+  "created_at": "2018-12-12T19:55:48Z",
+  "closed_at": "2019-01-26T12:21:28Z",
+  "labels": [
+    "B-unstable",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 446722390,
+      "author": "alexcrichton",
+      "created_at": "2018-12-12T19:56:12Z",
+      "updated_at": "2018-12-12T19:56:12Z",
+      "body": "@rfcbot fcp merge \n\nProposing a formal stabilization here, lots of words are above!"
+    },
+    {
+      "id": 446722393,
+      "author": "rfcbot",
+      "created_at": "2018-12-12T19:56:13Z",
+      "updated_at": "2019-01-07T17:25:00Z",
+      "body": "Team member @alexcrichton has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [ ] @Kimundi\n* [x] @SimonSapin\n* [x] @alexcrichton\n* [x] @dtolnay\n* [x] @sfackler\n* [ ] @withoutboats\n\nConcerns:\n\n* ~~target_has_atomic~~ resolved by https://github.com/rust-lang/rust/issues/56753#issuecomment-452010855\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 446731615,
+      "author": "SimonSapin",
+      "created_at": "2018-12-12T20:25:47Z",
+      "updated_at": "2018-12-12T20:25:47Z",
+      "body": "@rfcbot concern target_has_atomic\n\nWhy not stabilize this `cfg` as well? For code that does want to be compatible with those esoteric platforms while using those types, it seems that a `cfg`-based fallback would be useful."
+    },
+    {
+      "id": 452010855,
+      "author": "SimonSapin",
+      "created_at": "2019-01-07T17:19:39Z",
+      "updated_at": "2019-01-07T17:19:39Z",
+      "body": "@rfcbot resolve target_has_atomic"
+    },
+    {
+      "id": 452014933,
+      "author": "rfcbot",
+      "created_at": "2019-01-07T17:32:06Z",
+      "updated_at": "2019-01-07T17:32:06Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/56753#issuecomment-446722393). :bell:"
+    },
+    {
+      "id": 455259492,
+      "author": "rfcbot",
+      "created_at": "2019-01-17T17:33:01Z",
+      "updated_at": "2019-01-17T17:33:01Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/56753#issuecomment-446722393), is now **complete**."
+    }
+  ]
+}

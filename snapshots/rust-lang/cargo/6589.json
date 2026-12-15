@@ -1,0 +1,52 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 6589,
+  "title": "Alternative Registries Stabilization Proposal",
+  "kind": "issue",
+  "state": "closed",
+  "author": "ehuss",
+  "created_at": "2019-01-22T21:55:03Z",
+  "closed_at": "2019-02-12T20:36:08Z",
+  "labels": [
+    "A-registries",
+    "T-cargo",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 456581913,
+      "author": "ehuss",
+      "created_at": "2019-01-22T22:07:35Z",
+      "updated_at": "2019-01-22T22:07:35Z",
+      "body": "@rfcbot merge"
+    },
+    {
+      "id": 456583018,
+      "author": "rfcbot",
+      "created_at": "2019-01-22T22:11:22Z",
+      "updated_at": "2019-02-05T00:38:56Z",
+      "body": "Team member @ehuss has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Eh2406\n* [x] @alexcrichton\n* [x] @dwijnand\n* [x] @ehuss\n* [x] @joshtriplett\n* [ ] @nrc\n* [x] @withoutboats\n* [ ] @wycats\n\nConcerns:\n\n* ~~registry-and-registries-key~~ resolved by https://github.com/rust-lang/cargo/issues/6589#issuecomment-460470055\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 460299554,
+      "author": "withoutboats",
+      "created_at": "2019-02-04T15:51:33Z",
+      "updated_at": "2019-02-04T15:51:33Z",
+      "body": "@rfcbot concern registry-and-registries-key\n\nI don't love that we are adding a key called \"registry\" and a key called \"registries.\" Is there a better syntax for specifying the default registry we could add? Until I saw the stabilization post I thought the `registry.default` syntax was already stable, if thats not true I think a different syntax would be preferable."
+    },
+    {
+      "id": 460470055,
+      "author": "withoutboats",
+      "created_at": "2019-02-05T00:38:48Z",
+      "updated_at": "2019-02-05T00:38:48Z",
+      "body": "Thanks for refreshing my memory: the reason i hought `registry.default`pre-existed was I remembered `registry.index`. Since it predates this feature and we can't change it, I don't think its worthwhile to try to do something different here.\n\n@rfcbot resolve registry-and-registries-key"
+    },
+    {
+      "id": 460470601,
+      "author": "rfcbot",
+      "created_at": "2019-02-05T00:41:06Z",
+      "updated_at": "2019-02-05T00:41:06Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/cargo/issues/6589#issuecomment-456583018). :bell:\n\n*psst @ehuss, I wasn't able to add the `final-comment-period` label, please do so.*"
+    }
+  ]
+}

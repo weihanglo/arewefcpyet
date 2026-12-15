@@ -1,0 +1,41 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 71447,
+  "title": "impl From<Cow> for Box, Rc, and Arc",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "cuviper",
+  "created_at": "2020-04-22T21:25:49Z",
+  "closed_at": "2020-05-19T11:33:51Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 626233829,
+      "author": "dtolnay",
+      "created_at": "2020-05-09T20:52:33Z",
+      "updated_at": "2020-05-09T21:18:38Z",
+      "body": "@rust-lang/libs:\n@rfcbot fcp merge\n\n```rust\nimpl From<Cow<str>> for Box<str> {...}\nimpl From<Cow<CStr>> for Box<CStr> {...}\nimpl From<Cow<OsStr>> for Box<OsStr> {...}\nimpl From<Cow<Path>> for Box<Path> {...}\n\nimpl<T> From<Cow<[T]>> for Box<[T]>\nwhere\n    T: Copy,\n{...}\n\nimpl<'a, B> From<Cow<'a, B>> for Rc<B>\nwhere\n    B: ToOwned + ?Sized,\n    Rc<B>: From<&'a B> + From<B::Owned>,\n{...}\n\nimpl<'a, B> From<Cow<'a, B>> for Arc<B>\nwhere\n    B: ToOwned + ?Sized,\n    Arc<B>: From<&'a B> + From<B::Owned>,\n{...}\n```\n\nAll of the impls follow the same pattern:\n\n```rust\nfn from(cow: Cow<...>) -> Self {\n    match cow {\n        Cow::Borrowed(v) => Self::from(v),\n        Cow::Owned(v) => Self::from(v),\n    }\n}\n```\n"
+    },
+    {
+      "id": 626233834,
+      "author": "rfcbot",
+      "created_at": "2020-05-09T20:52:34Z",
+      "updated_at": "2020-05-09T21:24:57Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @SimonSapin\n* [x] @dtolnay\n* [x] @sfackler\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 626237344,
+      "author": "rfcbot",
+      "created_at": "2020-05-09T21:25:15Z",
+      "updated_at": "2020-05-09T21:25:15Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/71447#issuecomment-626233834). :bell:"
+    }
+  ]
+}

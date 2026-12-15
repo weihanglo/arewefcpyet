@@ -1,0 +1,47 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 4021,
+  "title": "Deprecate `std::env::{vars, args}`",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "kotauskas",
+  "created_at": "2026-10-19T20:19:06Z",
+  "closed_at": "2026-11-13T15:51:13Z",
+  "labels": [
+    "S-waiting-on-review",
+    "T-libs",
+    "closed",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 6448316863,
+      "author": "clarfonthey",
+      "created_at": "2026-10-27T17:04:44Z",
+      "updated_at": "2026-10-27T17:04:44Z",
+      "body": "So, discussion from the libs meeting: we think that in general, it's probably not best to deprecate these methods and instead the most likely path is either removing some of the issues with panicking (e.g. don't panic on skipped arg0) or offering better APIs we can point people toward first.\n\nIn general, we are open to submitting ACPs to the libs-team repo to cover these various concerns also.\n\nSo, with that in mind:\n\n@rfcbot close libs"
+    },
+    {
+      "id": 6448318180,
+      "author": "rust-rfcbot",
+      "created_at": "2026-10-27T17:04:48Z",
+      "updated_at": "2026-11-03T15:50:20Z",
+      "body": "@clarfonthey has proposed to close this. The next step is review by the rest of the tagged team members:\n\n* [x] @ChrisDenton\n* [x] @Mark-Simulacrum\n* [x] @cuviper\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [x] @nia-e\n* [ ] @the8472\n* [x] @thomcc\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/libs-ping: FCP proposed for libs, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 6608458255,
+      "author": "rust-rfcbot",
+      "created_at": "2026-11-03T15:50:28Z",
+      "updated_at": "2026-11-03T15:50:28Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/4021#issuecomment-6448318180). :bell:"
+    },
+    {
+      "id": 6857934659,
+      "author": "rust-rfcbot",
+      "created_at": "2026-11-13T15:51:11Z",
+      "updated_at": "2026-11-13T15:51:11Z",
+      "body": "The final comment period, with a disposition to **close**, as per the [review above](https://github.com/rust-lang/rfcs/pull/4021#issuecomment-6448318180), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis is now closed."
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 114036,
+  "title": "Rework upcasting confirmation to support upcasting to fewer projections in target bounds",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "compiler-errors",
+  "created_at": "2023-07-24T22:40:23Z",
+  "closed_at": "2023-08-04T12:38:47Z",
+  "labels": [
+    "F-trait_upcasting",
+    "S-waiting-on-bors",
+    "T-types",
+    "WG-trait-system-refactor",
+    "merged-by-bors"
+  ],
+  "comments": [
+    {
+      "id": 1661271121,
+      "author": "compiler-errors",
+      "created_at": "2023-08-02T00:11:57Z",
+      "updated_at": "2023-08-02T00:17:34Z",
+      "body": "Howdy types team. @lcnr thought that this should be FCP'd, so I'll start one.\n\nThis PR implements a modified trait upcasting algorithm that is resilient to changes in the number of associated types in the bounds of the source and target trait objects.\n\nIt does this by equating each bound of the target trait ref individually against the bounds of the source trait ref, rather than doing them all together by constructing a new trait object.\n\n#### The new way we do trait upcasting confirmation\n\n1. Equate the target trait object's principal trait ref with one of the supertraits of the source trait object's principal.\nhttps://github.com/rust-lang/rust/blob/fdcab310b2a57a4e9cc0b2629abd27afda49cd80/compiler/rustc_trait_selection/src/traits/select/mod.rs#L2509-L2525\n\n2. Make sure that every auto trait in the *target* trait object is present in the source trait ref's bounds.\nhttps://github.com/rust-lang/rust/blob/fdcab310b2a57a4e9cc0b2629abd27afda49cd80/compiler/rustc_trait_selection/src/traits/select/mod.rs#L2559-L2562\n\n3. For each projection in the *target* trait object, make sure there is exactly one projection that equates with it in the source trait ref's bound. If there is more than one, bail with ambiguity.\nhttps://github.com/rust-lang/rust/blob/fdcab310b2a57a4e9cc0b2629abd27afda49cd80/compiler/rustc_trait_selection/src/traits/select/mod.rs#L2526-L2557\n    * Since there may be more than one that applies, we probe first to check that there is exactly one, then we equate it outside of a probe once we know that it's unique.\n\n4. Make sure the lifetime of the source trait object outlives the lifetime of the target.\n\n<details>\n<summary>Meanwhile, this is how we used to do upcasting:</summary>\n\n1. For each supertrait of the source trait object, take that supertrait, append the source object's projection bounds, and the *target* trait object's auto trait bounds, and make this into a new object type:\nhttps://github.com/rust-lang/rust/blob/d12c6e947ceacf3b22c154caf9532b390d8dc88a/compiler/rustc_trait_selection/src/traits/select/confirmation.rs#L915-L929\n\n2. Then equate it with the target trait object:\nhttps://github.com/rust-lang/rust/blob/d12c6e947ceacf3b22c154caf9532b390d8dc88a/compiler/rustc_trait_selection/src/traits/select/confirmation.rs#L936\n\nThis will be a type mismatch if the target trait object has fewer projection bounds, since we compare the bounds structurally in relate:\nhttps://github.com/rust-lang/rust/blob/d12c6e947ceacf3b22c154caf9532b390d8dc88a/compiler/rustc_middle/src/ty/relate.rs#L696-L698\n\n</details>\n\n---\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 1661271138,
+      "author": "rfcbot",
+      "created_at": "2023-08-02T00:11:59Z",
+      "updated_at": "2023-08-02T00:12:01Z",
+      "body": "Team member @compiler-errors has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @BoxyUwU\n* [ ] @aliemjay\n* [x] @compiler-errors\n* [ ] @jackh726\n* [ ] @lcnr\n* [ ] @nikomatsakis\n* [ ] @oli-obk\n* [ ] @spastorino\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1664214963,
+      "author": "compiler-errors",
+      "created_at": "2023-08-03T15:39:26Z",
+      "updated_at": "2023-08-03T15:39:26Z",
+      "body": "@rfcbot fcp cancel"
+    },
+    {
+      "id": 1664214990,
+      "author": "rfcbot",
+      "created_at": "2023-08-03T15:39:28Z",
+      "updated_at": "2023-08-03T15:39:28Z",
+      "body": "@compiler-errors proposal cancelled."
+    }
+  ]
+}

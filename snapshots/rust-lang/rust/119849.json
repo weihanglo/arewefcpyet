@@ -1,0 +1,80 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 119849,
+  "title": "more eagerly instantiate binders",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "lcnr",
+  "created_at": "2024-01-11T12:04:10Z",
+  "closed_at": "2024-03-14T21:04:36Z",
+  "labels": [
+    "A-testsuite",
+    "S-waiting-on-bors",
+    "T-bootstrap",
+    "T-types",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "needs-fcp",
+    "perf-regression",
+    "perf-regression-triaged"
+  ],
+  "comments": [
+    {
+      "id": 1906510832,
+      "author": "lcnr",
+      "created_at": "2024-01-23T16:57:45Z",
+      "updated_at": "2024-01-23T17:05:50Z",
+      "body": "This PR delays some `normalize` until after we instantiate a binder. Because of this we can now replace previously higher ranked projections with inference variables.\n\nAs we previously did not replaced these projections with inference variables, we incorrectly relied on structural equality when relating them, guiding type inference.\n\nFor an example, see https://github.com/rust-lang/rust/pull/119849#discussion_r1448812002\n\n```rust\npub trait Scalar: 'static {\n    type RefType<'a>: ScalarRef<'a>;\n}\n\npub trait ScalarRef<'a>: 'a {}\n\nfn cmp_eq<'a, 'b, A: Scalar, B: Scalar, O: Scalar>(a: A::RefType<'a>, b: B::RefType<'b>) -> O {\n    todo!()\n}\n\nfn build_expression<A: Scalar, B: Scalar, O: Scalar>(\n) -> impl Fn(A::RefType<'_>, B::RefType<'_>) -> O {\n    cmp_eq\n    //~^ ERROR type annotations needed\n}\n\nfn main() {}\n```\n> This previously compiled because of incompleteness when proving `for<'a, 'b> cmp_eq<?0, ?1, ?2>: Fn(A::RefType<'a>, B::RefType<'b>) -> O`\n> \n> This constrained `?0` to `A` even though there could have been another type for which `<?x as Scalar>::RefType<'a> eq <A as Scalar>::RefType<'a>>` holds, this is related to https://github.com/rust-lang/rust/issues/102048 and is fixed because we now normalize `for<'a> <?x as Scalar>::RefType<'a>` after instantiating the binder, causing it to be replaced with a fresh infer var.\n\nI consider this to clearly be a bug fix, making higher ranked projections slightly less broken. It also matches the behavior of the new solver, which handles higher ranked projections correctly due to deferred projection equality.\n\nCrater found a single regression for which I have opened a fix:  koute/polkavm#93\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 1906510965,
+      "author": "rfcbot",
+      "created_at": "2024-01-23T16:57:48Z",
+      "updated_at": "2024-01-23T16:59:49Z",
+      "body": "Team member @lcnr has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Aaron1011\n* [ ] @BoxyUwU\n* [ ] @aliemjay\n* [ ] @cjgillot\n* [ ] @compiler-errors\n* [ ] @davidtwco\n* [ ] @eddyb\n* [ ] @estebank\n* [ ] @jackh726\n* [x] @lcnr\n* [ ] @matthewjasper\n* [ ] @michaelwoerister\n* [ ] @nagisa\n* [ ] @nikomatsakis\n* [ ] @oli-obk\n* [ ] @petrochenkov\n* [ ] @pnkfelix\n* [ ] @spastorino\n* [ ] @wesleywiser\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1906513424,
+      "author": "lcnr",
+      "created_at": "2024-01-23T16:59:09Z",
+      "updated_at": "2024-01-23T16:59:09Z",
+      "body": "@rfcbot fcp cancel\n\nsorry"
+    },
+    {
+      "id": 1906513477,
+      "author": "rfcbot",
+      "created_at": "2024-01-23T16:59:11Z",
+      "updated_at": "2024-01-23T16:59:11Z",
+      "body": "@lcnr proposal cancelled."
+    },
+    {
+      "id": 1906514027,
+      "author": "lcnr",
+      "created_at": "2024-01-23T16:59:29Z",
+      "updated_at": "2024-01-23T16:59:29Z",
+      "body": "@rfcbot fcp merge"
+    },
+    {
+      "id": 1906514084,
+      "author": "rfcbot",
+      "created_at": "2024-01-23T16:59:31Z",
+      "updated_at": "2024-02-29T14:34:12Z",
+      "body": "Team member @lcnr has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @BoxyUwU\n* [ ] @aliemjay\n* [x] @compiler-errors\n* [x] @jackh726\n* [x] @lcnr\n* [ ] @nikomatsakis\n* [x] @oli-obk\n* [x] @spastorino\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1971277765,
+      "author": "rfcbot",
+      "created_at": "2024-02-29T14:35:24Z",
+      "updated_at": "2024-02-29T14:35:24Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/119849#issuecomment-1906514084). :bell:"
+    },
+    {
+      "id": 1987255209,
+      "author": "rfcbot",
+      "created_at": "2024-03-10T14:39:16Z",
+      "updated_at": "2024-03-10T14:39:16Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/119849#issuecomment-1906514084), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

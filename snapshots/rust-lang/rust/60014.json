@@ -1,0 +1,47 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 60014,
+  "title": "Stabilize the core::array module and reexport in std (for TryFromSliceError)",
+  "kind": "issue",
+  "state": "closed",
+  "author": "ollie27",
+  "created_at": "2019-04-16T17:08:11Z",
+  "closed_at": "2019-05-09T21:51:27Z",
+  "labels": [
+    "C-bug",
+    "T-libs-api",
+    "beta-accepted",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 484247689,
+      "author": "SimonSapin",
+      "created_at": "2019-04-17T20:25:44Z",
+      "updated_at": "2019-04-18T04:13:13Z",
+      "body": "The libs team discussed this in today’s triage meeting. `std::slice` was suggested as an alternative location for this type, but David pointed out that `array::TryFromSliceError` reads better than `slice::TryFromSliceError`. Additionally, we expect to have more array-related APIs (e.g. iterator types) in the future. So consensus was to **stabilize the array module** and reexport it in `std`.\n\nWe feel comfortable backporting this to beta, but backporting to stable and mentioning this in a point release blog post seems excessive. This error type is part of another of a return type in another API and typically does not need to be named.\n\nSince `std::array` hasn’t been formally proposed before, let’s do the process dance:\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 484247691,
+      "author": "rfcbot",
+      "created_at": "2019-04-17T20:25:44Z",
+      "updated_at": "2019-04-29T01:07:52Z",
+      "body": "Team member @SimonSapin has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @Kimundi\n* [x] @SimonSapin\n* [x] @alexcrichton\n* [x] @dtolnay\n* [x] @sfackler\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 487431752,
+      "author": "rfcbot",
+      "created_at": "2019-04-29T01:16:12Z",
+      "updated_at": "2019-04-29T01:16:12Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/60014#issuecomment-484247691). :bell:"
+    },
+    {
+      "id": 490708185,
+      "author": "rfcbot",
+      "created_at": "2019-05-09T01:25:06Z",
+      "updated_at": "2019-05-09T01:25:06Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/60014#issuecomment-484247691), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

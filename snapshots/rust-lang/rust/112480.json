@@ -1,0 +1,53 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 112480,
+  "title": "MSVC on x86-32 Windows fails to align variables to their required alignment",
+  "kind": "issue",
+  "state": "open",
+  "author": "glandium",
+  "created_at": "2023-06-10T00:09:33Z",
+  "closed_at": null,
+  "labels": [
+    "A-ABI",
+    "A-FFI",
+    "A-align",
+    "C-bug",
+    "I-unsound",
+    "O-windows",
+    "O-windows-msvc",
+    "O-x86_32",
+    "T-compiler",
+    "disposition-close",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1606326864,
+      "author": "JakobDegen",
+      "created_at": "2023-06-25T23:29:35Z",
+      "updated_at": "2023-06-25T23:29:35Z",
+      "body": "T-compiler asked for an official response from T-opsem, and there's been enough discussion about this at this point that I think it's worth having an FCP. When this FCP finishes, I'll re-nominate for T-compiler so that the team is aware of this result and can decide on next steps:\n\nThe issue: On some targets, MSVC currently fails to sufficiently align values on the stack when their alignment is 8. This is behavior that is incompatible both with assumptions that Rust currently makes and with the C standard.\n\nAfter discussion, T-opsem does not believe that we should do anything about this on the lang side; #98112 was correct in treating this code as UB. A variety of lang changes to accommodate this behavior were considered ([example](https://github.com/rust-lang/rust/issues/112480#issuecomment-1599055734)), but none of them seem acceptable. We should treat this as a bug in MSVC - there is even a matching report in the [MSVC issue tracker](https://developercommunity.visualstudio.com/t/visual-c-alignof-is-not-conformant-on-x86/1258506) (although that issue has been closed in the meantime).\n\nThere has been some discussion about potential MSVC fixes to this bug. It is unclear if there will be any fixes, or what the options under consideration are. If MSVC does anything, opsem/lang *may* reconsider whether a lang change on the Rust side is needed at that time.\n\nT-compiler is free to do damage control to avoid breaking users. This may mean disabling #98112 on the affected targets (as has already been done), reducing the alignment metadata which is emitted to LLVM, documenting the bug, or demoting the affected target to Tier-2. Such changes do not need opsem consultation, but they should also not be seen as language guarantees; they will always be best-effort.\n\n@rfcbot fcp close\n\n(Using \"close\" since it seems the most appropriate, although the issue should not actually be closed with completion of the FCP)\n"
+    },
+    {
+      "id": 1606326869,
+      "author": "rfcbot",
+      "created_at": "2023-06-25T23:29:36Z",
+      "updated_at": "2023-06-26T08:20:07Z",
+      "body": "Team member @JakobDegen has proposed to close this. The next step is review by the rest of the tagged team members:\n\n* [x] @CAD97\n* [x] @JakobDegen\n* [x] @RalfJung\n* [x] @digama0\n* [x] @saethlin\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1606409564,
+      "author": "rfcbot",
+      "created_at": "2023-06-26T01:40:15Z",
+      "updated_at": "2023-06-26T01:40:15Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/112480#issuecomment-1606326869). :bell:"
+    },
+    {
+      "id": 1622845194,
+      "author": "rfcbot",
+      "created_at": "2023-07-06T02:09:03Z",
+      "updated_at": "2023-07-06T02:09:03Z",
+      "body": "The final comment period, with a disposition to **close**, as per the [review above](https://github.com/rust-lang/rust/issues/112480#issuecomment-1606326869), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

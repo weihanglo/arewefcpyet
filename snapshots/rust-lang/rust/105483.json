@@ -1,0 +1,45 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 105483,
+  "title": "Check that impl method args are WF given implied-bounds from trait method",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "compiler-errors",
+  "created_at": "2022-12-09T01:56:22Z",
+  "closed_at": "2022-12-20T04:22:54Z",
+  "labels": [
+    "S-blocked",
+    "T-types",
+    "perf-regression"
+  ],
+  "comments": [
+    {
+      "id": 1345630251,
+      "author": "compiler-errors",
+      "created_at": "2022-12-11T18:58:07Z",
+      "updated_at": "2022-12-11T19:00:17Z",
+      "body": "Well, @aliemjay is correct that this commit ([`8c1df5a`](https://github.com/compiler-errors/rust/commit/8c1df5a873dd63146cf7df01b9c4e374fbd6aa14)) which adds the impl header types to the assumed WF types has no effect on the crater results. So, I'll treat that as a separate change that they can land in #105548.\n\nI'll go ahead and FCP this. \n\n---\n\n## Proposal\n\nThis PR adds a check that an impl's method signature is well-formed given the impl's where clauses and *trait*'s method's where clauses. This is best demonstrated in this weaponization that @aliemjay produced in the linked issue fixed by this PR:\n\n```rust\ntrait Trait {\n    fn get<'s>(s: &'s str, _: &'static &'static ()) -> &'static str;\n}\nimpl Trait for () {\n    fn get<'s>(s: &'s str, _: &'static &'s ()) -> &'static str {\n        s\n    }\n}\nfn main() {\n    let val = <() as Trait>::get(&String::from(\"blah blah blah\"), &&());\n    println!(\"{}\", val);\n}\n```\n\nNeither the trait method (which provides no implied bounds about `'s`) nor the impl (which can't name `'s`) require the `main` function to prove that `'s: 'static`, but the impl method is able to assume that `'s: 'static` within its own body!\n\n## Consequences\n\n@aliemjay and I have independently looked through the crater runs, and they all seem like legitimate cases of this check rejecting code that could be unsound.\n\nThe biggest fallout of this change is that `rustc_serialize` now fails to compile. It has been deprecated for about six years, and was recently archived on github, so it's not possible to backwards-compatibly fix this unless we ask T-libs, I think.\n\n@rfcbot merge"
+    },
+    {
+      "id": 1345630257,
+      "author": "rfcbot",
+      "created_at": "2022-12-11T18:58:08Z",
+      "updated_at": "2022-12-11T18:58:09Z",
+      "body": "Team member @compiler-errors has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @compiler-errors\n* [ ] @jackh726\n* [ ] @lcnr\n* [ ] @nikomatsakis\n* [ ] @oli-obk\n* [ ] @spastorino\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1358822909,
+      "author": "compiler-errors",
+      "created_at": "2022-12-20T04:22:21Z",
+      "updated_at": "2022-12-20T04:22:21Z",
+      "body": "@rfcbot cancel"
+    },
+    {
+      "id": 1358823008,
+      "author": "rfcbot",
+      "created_at": "2022-12-20T04:22:30Z",
+      "updated_at": "2022-12-20T04:22:30Z",
+      "body": "@compiler-errors proposal cancelled."
+    }
+  ]
+}

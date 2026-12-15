@@ -1,0 +1,70 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 160441,
+  "title": "PowerPC inline ASM: Fix scalar floats being in the wrong vector lane on little endian",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "beetrees",
+  "created_at": "2026-08-03T14:15:50Z",
+  "closed_at": "2026-08-14T17:08:23Z",
+  "labels": [
+    "A-LLVM",
+    "I-lang-radar",
+    "S-waiting-on-bors",
+    "S-waiting-on-review",
+    "T-compiler",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 5189094796,
+      "author": "traviscross",
+      "created_at": "2026-08-05T07:51:19Z",
+      "updated_at": "2026-08-05T07:52:58Z",
+      "body": "Makes sense to me.  I propose to waive the 10-day final comment period (with all checkboxes).\n\n(I'm setting aside here whether it needs an FCP.  It's safer to just FCP it than to risk us not getting to this in the meeting and thereby leaving it sit.)\n\n@rfcbot fcp merge lang\n"
+    },
+    {
+      "id": 5189095152,
+      "author": "rust-rfcbot",
+      "created_at": "2026-08-05T07:51:21Z",
+      "updated_at": "2026-08-05T15:39:25Z",
+      "body": "@traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 5193832734,
+      "author": "nikomatsakis",
+      "created_at": "2026-08-05T15:32:27Z",
+      "updated_at": "2026-08-05T15:32:27Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 5193885718,
+      "author": "rust-rfcbot",
+      "created_at": "2026-08-05T15:37:09Z",
+      "updated_at": "2026-08-05T15:37:09Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/160441#issuecomment-5189095152). :bell:"
+    },
+    {
+      "id": 5193893017,
+      "author": "scottmcm",
+      "created_at": "2026-08-05T15:37:49Z",
+      "updated_at": "2026-08-05T15:37:49Z",
+      "body": "I haven't dug into exactly the change, but it sounds like a bugfix to me -- if there's no way that it was ever possible or desired intended to put them into the current spot, I'd probably do this without an FCP.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 5193908684,
+      "author": "joshtriplett",
+      "created_at": "2026-08-05T15:39:12Z",
+      "updated_at": "2026-08-05T15:39:12Z",
+      "body": "Registering that this should not be a lang matter; it seems like an architectural bugfix. We need to find a process by which we can stop having these matters come to lang.\n\nBut for today:\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 5193912062,
+      "author": "tmandry",
+      "created_at": "2026-08-05T15:39:30Z",
+      "updated_at": "2026-08-05T15:39:30Z",
+      "body": "@rfcbot reviewed"
+    }
+  ]
+}

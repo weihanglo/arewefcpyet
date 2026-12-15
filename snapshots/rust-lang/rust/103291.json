@@ -1,0 +1,50 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 103291,
+  "title": "Remove structural match from `TypeId`",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "raldone01",
+  "created_at": "2022-10-20T06:31:54Z",
+  "closed_at": "2023-05-26T20:05:01Z",
+  "labels": [
+    "A-testsuite",
+    "S-waiting-on-bors",
+    "S-waiting-on-fcp",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "needs-fcp"
+  ],
+  "comments": [
+    {
+      "id": 1529793775,
+      "author": "m-ou-se",
+      "created_at": "2023-05-01T14:51:09Z",
+      "updated_at": "2023-05-01T14:51:09Z",
+      "body": "This removes the [StructuralPartialEq](https://doc.rust-lang.org/stable/std/marker/trait.StructuralPartialEq.html) implementation from TypeId, by removing derive(PartialEq) and replacing it with a manual `impl PartialEq for TypeId`.\n\n@rfcbot merge"
+    },
+    {
+      "id": 1529793795,
+      "author": "rfcbot",
+      "created_at": "2023-05-01T14:51:11Z",
+      "updated_at": "2023-05-17T12:37:30Z",
+      "body": "Team member @m-ou-se has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [x] @m-ou-se\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1550271510,
+      "author": "rfcbot",
+      "created_at": "2023-05-16T19:50:53Z",
+      "updated_at": "2023-05-16T19:50:53Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/103291#issuecomment-1529793795). :bell:"
+    },
+    {
+      "id": 1564860835,
+      "author": "rfcbot",
+      "created_at": "2023-05-26T19:55:15Z",
+      "updated_at": "2023-05-26T19:55:15Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/103291#issuecomment-1529793795), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

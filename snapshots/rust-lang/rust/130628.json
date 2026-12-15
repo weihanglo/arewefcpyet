@@ -1,0 +1,96 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 130628,
+  "title": "Finish stabilization of `result_ffi_guarantees`",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "workingjubilee",
+  "created_at": "2024-09-20T16:31:05Z",
+  "closed_at": "2024-10-21T11:09:21Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors"
+  ],
+  "comments": [
+    {
+      "id": 2364753816,
+      "author": "tmandry",
+      "created_at": "2024-09-20T23:38:50Z",
+      "updated_at": "2024-09-20T23:38:50Z",
+      "body": "@rfcbot fcp merge\n\nThis completes stabilization of [RFC 3391](https://rust-lang.github.io/rfcs/3391-result_ffi_guarantees.html), which guarantees the layout of `Option<T>`, `Result<T, ()>`, and `Result<(), T>` where `T` is a nonzero type like `Nonnull`, function pointer, etc. to be the same as the underlying type.\n\nThese semantics were already [documented](https://doc.rust-lang.org/std/result/index.html#representation) prematurely without lang FCP in https://github.com/rust-lang/rust/pull/124870. The effect of this RFC appears to be to stop linting on such types in `extern \"C\"` fn declarations as not being FFI safe.\n\nThis FCP serves as signoff that we are fine with fully stabilizing the RFC.\n\n@rustbot label I-lang-nominated"
+    },
+    {
+      "id": 2364753837,
+      "author": "rfcbot",
+      "created_at": "2024-09-20T23:38:52Z",
+      "updated_at": "2024-10-09T15:49:48Z",
+      "body": "Team member @tmandry has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @joshtriplett\n* [x] @nikomatsakis\n* [x] @pnkfelix\n* [ ] @scottmcm\n* [x] @tmandry\n* [ ] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2402697813,
+      "author": "pnkfelix",
+      "created_at": "2024-10-09T15:46:15Z",
+      "updated_at": "2024-10-09T15:46:15Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 2402704685,
+      "author": "nikomatsakis",
+      "created_at": "2024-10-09T15:49:26Z",
+      "updated_at": "2024-10-09T15:49:44Z",
+      "body": "@rfcbot reviewed\n\nI am in favor of Ralf's guarantee, including the stronger variant. I do not believe that `non_exhaustive` should impact the layout guarantees of the compiler but it *should* inform (hypothetical) future lints or checks, which ought to be informing users not only of things that are broken *now* but (where possible) \"fragile\" things that might break in minor semver bumps."
+    },
+    {
+      "id": 2402743824,
+      "author": "scottmcm",
+      "created_at": "2024-10-09T16:07:46Z",
+      "updated_at": "2024-10-09T16:07:46Z",
+      "body": "In the meeting we discussed Ralf's suggestion here, and decided to adopt it in a slightly more general form.  To make sure all the checkboxes are thinking about the new proposal, I'll restart.\n\n@rfcbot cancel"
+    },
+    {
+      "id": 2402743913,
+      "author": "rfcbot",
+      "created_at": "2024-10-09T16:07:48Z",
+      "updated_at": "2024-10-09T16:07:48Z",
+      "body": "@scottmcm proposal cancelled."
+    },
+    {
+      "id": 2402761599,
+      "author": "scottmcm",
+      "created_at": "2024-10-09T16:16:43Z",
+      "updated_at": "2024-10-09T16:16:43Z",
+      "body": "We ended up at the following definition for when this is guaranteed:\n\n* The enum `E` has exactly two variants.\n* One variant has exactly one field, of type `T`.\n* `T` is a `rustc_nonnull_optimization_guaranteed` type.\n* All fields of the other variant are 1-ZSTs.\n\nWhere \"all\" fields includes \"there aren't any fields, so they're vacuously all 1-ZSTs\".  And the assumption that in user-facing documentation this would reuse some shared list of the `rustc_nonnull_optimization_guaranteed` types (similar to [this](https://doc.rust-lang.org/std/option/index.html#representation)), rather than mentioning the internal-only attribute.\n\n@rfcbot merge\n\n(I will re-check Tyler and Niko's boxes per their assent in the meeting.)\n\n---\n\nThe observation that guided this direction was that inside a crate we still want a `non_exhaustive` type to get layout guarantees so that that crate can rely on it as an implementation detail if needed, and trying to write a \"no `non_exhaustive` types _from a different crate_\" clause didn't seem fruitful, especially if it needed to be considered recursively.\n\nThis is slightly more general than https://github.com/rust-lang/rust/pull/130628#issuecomment-2366890272 , but I proposed this version because I prefer changing a \"no fields\" rule to a \"all fields\" rule rather than a \"zero or one fields\" rule when the ∀ is simple.\n"
+    },
+    {
+      "id": 2402761646,
+      "author": "rfcbot",
+      "created_at": "2024-10-09T16:16:45Z",
+      "updated_at": "2024-10-09T16:19:38Z",
+      "body": "Team member @scottmcm has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @pnkfelix\n* [x] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2402766679,
+      "author": "traviscross",
+      "created_at": "2024-10-09T16:19:19Z",
+      "updated_at": "2024-10-09T16:19:19Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 2402767342,
+      "author": "rfcbot",
+      "created_at": "2024-10-09T16:19:40Z",
+      "updated_at": "2024-10-09T16:19:40Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/130628#issuecomment--1892205650). :bell:"
+    },
+    {
+      "id": 2424043859,
+      "author": "rfcbot",
+      "created_at": "2024-10-19T16:19:50Z",
+      "updated_at": "2024-10-19T16:19:50Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/130628#issuecomment--1892205650), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

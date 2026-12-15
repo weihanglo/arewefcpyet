@@ -1,0 +1,50 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 62633,
+  "title": "Tracking issue for Option::expect_none(msg) and unwrap_none()",
+  "kind": "issue",
+  "state": "closed",
+  "author": "cuviper",
+  "created_at": "2019-07-12T20:07:13Z",
+  "closed_at": "2021-03-25T05:07:33Z",
+  "labels": [
+    "A-option-result",
+    "B-unstable",
+    "C-tracking-issue",
+    "I-libs-radar",
+    "Libs-Small",
+    "T-libs-api",
+    "disposition-close",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 777009499,
+      "author": "KodrAus",
+      "created_at": "2021-02-10T20:31:01Z",
+      "updated_at": "2021-02-10T20:31:01Z",
+      "body": "@rfcbot fcp close\n\nWe discussed this in the Libs meeting and decided against stabilizing these methods in favor of `assert!(option.is_none())`.\n\nThe reasoning was that all this method can do is either succeed with a `()` or panic, so is an assert, but that's already handled by the `assert!` macro."
+    },
+    {
+      "id": 777009512,
+      "author": "rfcbot",
+      "created_at": "2021-02-10T20:31:02Z",
+      "updated_at": "2021-02-11T13:54:25Z",
+      "body": "Team member @KodrAus has proposed to close this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @KodrAus\n* [x] @dtolnay\n* [x] @m-ou-se\n* [x] @sfackler\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 777067067,
+      "author": "rfcbot",
+      "created_at": "2021-02-10T22:05:27Z",
+      "updated_at": "2021-02-10T22:05:27Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/62633#issuecomment-777009512). :bell:"
+    },
+    {
+      "id": 782756481,
+      "author": "rfcbot",
+      "created_at": "2021-02-20T22:06:23Z",
+      "updated_at": "2021-02-20T22:06:23Z",
+      "body": "The final comment period, with a disposition to **close**, as per the [review above](https://github.com/rust-lang/rust/issues/62633#issuecomment-777009512), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

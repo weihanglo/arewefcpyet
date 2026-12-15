@@ -1,0 +1,95 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 152902,
+  "title": "Stabilize rustdoc `--merge` `--parts-out-dir`, and `--include-parts-dir` options",
+  "kind": "pull_request",
+  "state": "open",
+  "author": "GuillaumeGomez",
+  "created_at": "2026-02-20T12:19:12Z",
+  "closed_at": null,
+  "labels": [
+    "A-run-make",
+    "S-blocked",
+    "T-rustdoc",
+    "needs-fcp"
+  ],
+  "comments": [
+    {
+      "id": 3941917552,
+      "author": "camelid",
+      "created_at": "2026-02-22T23:33:58Z",
+      "updated_at": "2026-02-22T23:33:58Z",
+      "body": "@rfcbot fcp merge"
+    },
+    {
+      "id": 3941917603,
+      "author": "rust-rfcbot",
+      "created_at": "2026-02-22T23:34:00Z",
+      "updated_at": "2026-02-22T23:34:00Z",
+      "body": "Error encounted:\nProvided team `` is invalid"
+    },
+    {
+      "id": 3941917936,
+      "author": "camelid",
+      "created_at": "2026-02-22T23:34:16Z",
+      "updated_at": "2026-02-22T23:34:16Z",
+      "body": "@rfcbot concern wait for stabilization of --emit?"
+    },
+    {
+      "id": 3941918144,
+      "author": "camelid",
+      "created_at": "2026-02-22T23:34:26Z",
+      "updated_at": "2026-02-22T23:34:26Z",
+      "body": "@rfcbot fcp merge rustdoc"
+    },
+    {
+      "id": 3941918189,
+      "author": "rust-rfcbot",
+      "created_at": "2026-02-22T23:34:28Z",
+      "updated_at": "2026-06-09T15:10:08Z",
+      "body": "@camelid has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @GuillaumeGomez\n* [ ] @Manishearth\n* [ ] @Urgau\n* [ ] @aDotInTheVoid\n* [x] @camelid\n* [ ] @fmease\n* [ ] @lolbinarycat\n* [x] @notriddle\n* [ ] @yotamofek\n\nConcerns:\n\n* use rmeta instead of bespoke system (https://github.com/rust-lang/rust/pull/152902#issuecomment-4507418012)\n* ~~wait for stabilization of --emit?~~ resolved by https://github.com/rust-lang/rust/pull/152902#issuecomment-4661169580\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3941918319,
+      "author": "camelid",
+      "created_at": "2026-02-22T23:34:34Z",
+      "updated_at": "2026-02-22T23:34:34Z",
+      "body": "@rfcbot concern wait for stabilization of --emit?"
+    },
+    {
+      "id": 4507418012,
+      "author": "camelid",
+      "created_at": "2026-05-21T10:53:18Z",
+      "updated_at": "2026-05-21T10:53:18Z",
+      "body": "@rfcbot concern use rmeta instead of bespoke system\n\n@jyn514 mentioned an idea at the All Hands of adding support for putting rustdoc information in rmeta files. We could then emit rmeta files instead of our bespoke mergeable CCI JSON and ingest it as a normal, second rmeta file (in addition to rustc's rmeta). This would be helpful towards a potential rustdoc+cargo initiative of separating rustdoc's \"compilation\" of information for docs from its final emission of the HTML website (which would be once per workspace, not happen as appending per crate). This would help rustdoc with improving UI around inlining etc. and help cargo with caching and other things.\n\ncc @epage "
+    },
+    {
+      "id": 4651797311,
+      "author": "fmease",
+      "created_at": "2026-06-08T17:48:41Z",
+      "updated_at": "2026-06-08T21:05:17Z",
+      "body": "`--emit` has been stabilized.\n\n@rfcbot resolve wait for stabilization of --emit?\n\nEdit: Mm, thx rfcbot for not resolving the concern. Did I mistype it smh or does the original issuer (camelid) need to resolve it, I forgot?"
+    },
+    {
+      "id": 4661169580,
+      "author": "camelid",
+      "created_at": "2026-06-09T15:09:53Z",
+      "updated_at": "2026-06-09T15:09:53Z",
+      "body": "I think I need to resolve the concern. Though I think the team overall would still prefer to use the rustdoc metadata approach instead of mergeable CCI, so it doesn't per se matter.\n\n@rfcbot resolve wait for stabilization of --emit?"
+    },
+    {
+      "id": 5006766625,
+      "author": "camelid",
+      "created_at": "2026-07-17T19:25:51Z",
+      "updated_at": "2026-07-17T19:25:51Z",
+      "body": "@rfcbot fcp cancel\n\nWe're changing the interface for CCI, so we should start a fresh FCP. I'll wait until https://github.com/rust-lang/rust/pull/159415 and its to-be-created followup to forbid the `--read-doc-meta-dir` and `--write-doc-meta-dir` combo are merged."
+    },
+    {
+      "id": 5006766870,
+      "author": "rust-rfcbot",
+      "created_at": "2026-07-17T19:25:53Z",
+      "updated_at": "2026-07-17T19:25:53Z",
+      "body": "@camelid proposal cancelled."
+    }
+  ]
+}

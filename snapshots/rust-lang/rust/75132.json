@@ -1,0 +1,49 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 75132,
+  "title": "Stabilize Range[Inclusive]::is_empty",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "scottmcm",
+  "created_at": "2020-08-04T06:21:37Z",
+  "closed_at": "2020-08-25T07:37:38Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "needs-fcp",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 668408574,
+      "author": "KodrAus",
+      "created_at": "2020-08-04T06:35:17Z",
+      "updated_at": "2020-08-04T06:35:17Z",
+      "body": "@rfcbot fcp merge\n\nThis proposes stabilizing the following API:\n\n```rust\nimpl<Idx: PartialOrd<Idx>> Range<Idx> {\n    pub fn is_empty(&self) -> bool;\n}\n\nimpl<Idx: PartialOrd<Idx>> RangeInclusive<Idx> {\n    pub fn is_empty(&self) -> bool;\n}\n```"
+    },
+    {
+      "id": 668408577,
+      "author": "rfcbot",
+      "created_at": "2020-08-04T06:35:18Z",
+      "updated_at": "2020-08-13T12:58:45Z",
+      "body": "Team member @KodrAus has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @KodrAus\n* [ ] @SimonSapin\n* [x] @dtolnay\n* [x] @sfackler\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 673463563,
+      "author": "rfcbot",
+      "created_at": "2020-08-13T13:00:14Z",
+      "updated_at": "2020-08-13T13:00:14Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/75132#issuecomment-668408577). :bell:"
+    },
+    {
+      "id": 678772415,
+      "author": "rfcbot",
+      "created_at": "2020-08-23T13:07:54Z",
+      "updated_at": "2020-08-23T13:07:54Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/75132#issuecomment-668408577), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

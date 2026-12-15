@@ -1,0 +1,74 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 125779,
+  "title": "[rustdoc] Add copy code feature",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "GuillaumeGomez",
+  "created_at": "2024-05-30T16:35:41Z",
+  "closed_at": "2024-07-28T21:13:32Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-rustdoc",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 2146063099,
+      "author": "notriddle",
+      "created_at": "2024-06-03T20:27:28Z",
+      "updated_at": "2024-06-03T20:27:28Z",
+      "body": "@rfcbot fcp merge"
+    },
+    {
+      "id": 2146063143,
+      "author": "rfcbot",
+      "created_at": "2024-06-03T20:27:29Z",
+      "updated_at": "2024-07-18T17:11:55Z",
+      "body": "Team member @notriddle has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @GuillaumeGomez\n* [x] @Manishearth\n* [x] @Nemo157\n* [x] @aDotInTheVoid\n* [x] @camelid\n* [x] @fmease\n* [ ] @jsha\n* [x] @notriddle\n\nConcerns:\n\n* ~~need for feature~~ resolved by https://github.com/rust-lang/rust/pull/125779#issuecomment--2070895667\n* ~~should-actually-work~~ resolved by https://github.com/rust-lang/rust/pull/125779#issuecomment--2057863793\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2146330851,
+      "author": "Manishearth",
+      "created_at": "2024-06-04T00:09:39Z",
+      "updated_at": "2024-06-04T00:09:39Z",
+      "body": "@rfcbot concern should-actually-work\n\nlet's not land this until it has been thoroughly tested out"
+    },
+    {
+      "id": 2146449356,
+      "author": "camelid",
+      "created_at": "2024-06-04T02:24:57Z",
+      "updated_at": "2024-06-04T02:28:44Z",
+      "body": "Regarding the feature itself (ignoring the fixable implementation issues), has there been any further discussion since #86851? It seems we reached a bit of a stalemate there, and it might be worth revisiting our previous discussion. I see https://github.com/Rust-for-Linux/linux/issues/350 linked to that issue as a \"rustdoc wanted feature\". @ojeda if you have time, would you mind telling us a bit about why RfL wants this feature? It would help us get a better understanding.\n\n@rfcbot concern need for feature"
+    },
+    {
+      "id": 2224071629,
+      "author": "camelid",
+      "created_at": "2024-07-11T22:40:06Z",
+      "updated_at": "2024-07-11T22:40:06Z",
+      "body": "Apologies for forgetting about this, and thank you ojeda for telling us about your use case! It's helpful in figuring out how the feature should be designed. I'm on board with adding this, with the idea that it will currently just copy what's visible and later we'll add a \"show hidden code\" feature like mdbook has. Ideally we'd also use mdbook's run icon instead of the big textual \"Run\" button -- I agree with ojeda that it's too big.\n\n@rfcbot reviewed\n@rfcbot resolve need for feature\n\nThe should-actually-work concern must be resolved by Manish, and I'd also like to check the bugs are actually fixed before that is done. @GuillaumeGomez could you update the crud page? It's not loading for me."
+    },
+    {
+      "id": 2237103503,
+      "author": "Manishearth",
+      "created_at": "2024-07-18T17:11:07Z",
+      "updated_at": "2024-07-18T17:11:07Z",
+      "body": "@rfcbot resolve should-actually-work\n\n"
+    },
+    {
+      "id": 2237104796,
+      "author": "rfcbot",
+      "created_at": "2024-07-18T17:11:56Z",
+      "updated_at": "2024-07-18T17:11:56Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/125779#issuecomment-2146063143). :bell:"
+    },
+    {
+      "id": 2254585054,
+      "author": "rfcbot",
+      "created_at": "2024-07-28T17:15:27Z",
+      "updated_at": "2024-07-28T17:15:27Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/125779#issuecomment-2146063143), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

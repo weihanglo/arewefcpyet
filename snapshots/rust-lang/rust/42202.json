@@ -1,0 +1,75 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 42202,
+  "title": "Tracking issue for the `thiscall` calling convention",
+  "kind": "issue",
+  "state": "closed",
+  "author": "froydnj",
+  "created_at": "2017-05-24T20:35:40Z",
+  "closed_at": "2023-08-07T18:07:45Z",
+  "labels": [
+    "B-unstable",
+    "C-tracking-issue",
+    "S-tracking-design-concerns",
+    "S-tracking-needs-summary",
+    "T-lang"
+  ],
+  "comments": [
+    {
+      "id": 1616179522,
+      "author": "Trolldemorted",
+      "created_at": "2023-07-01T23:26:02Z",
+      "updated_at": "2023-07-02T08:23:53Z",
+      "body": "How does one trigger an FCP? After reading through the [stabilization guide](https://rustc-dev-guide.rust-lang.org/stabilization_guide.html#fcp), \"any member of the team responsible for tracking this feature\" has to start the process by commenting `@rfcbot fcp merge`. According to the tags of this issue and the compiler team member list [here](https://www.rust-lang.org/governance/teams/compiler), @petrochenkov would be eligible for that.\n\n@petrochenkov could you either do that, or tell us what needs to be done? Right now we have to call thiscall functions with `asm!`, which is very annoying and dangerous since one might get the clobbering wrong.\n"
+    },
+    {
+      "id": 1616187723,
+      "author": "petrochenkov",
+      "created_at": "2023-07-01T23:54:22Z",
+      "updated_at": "2023-07-01T23:54:22Z",
+      "body": "@rfcbot fcp merge\nStabilization report: https://github.com/rust-lang/rust/issues/42202#issuecomment-1565207948"
+    },
+    {
+      "id": 1616187726,
+      "author": "rfcbot",
+      "created_at": "2023-07-01T23:54:23Z",
+      "updated_at": "2023-07-16T12:24:14Z",
+      "body": "Team member @petrochenkov has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Aaron1011\n* [x] @cjgillot\n* [x] @compiler-errors\n* [x] @davidtwco\n* [x] @eddyb\n* [x] @estebank\n* [ ] @jackh726\n* [ ] @lcnr\n* [x] @matthewjasper\n* [x] @michaelwoerister\n* [ ] @nagisa\n* [x] @oli-obk\n* [x] @petrochenkov\n* [ ] @pnkfelix\n* [ ] @wesleywiser\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1640802849,
+      "author": "joshtriplett",
+      "created_at": "2023-07-18T18:59:37Z",
+      "updated_at": "2023-07-18T18:59:37Z",
+      "body": "@rfcbot poll T-lang Should we stabilize thiscall?"
+    },
+    {
+      "id": 1640802915,
+      "author": "rfcbot",
+      "created_at": "2023-07-18T18:59:39Z",
+      "updated_at": "2023-07-18T19:00:20Z",
+      "body": "Team member @joshtriplett has asked teams: T-lang, for consensus on: \n > Should we stabilize thiscall?\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n* [x] @tmandry\n"
+    },
+    {
+      "id": 1668270998,
+      "author": "compiler-errors",
+      "created_at": "2023-08-07T17:06:04Z",
+      "updated_at": "2023-08-07T17:06:04Z",
+      "body": "canceling fcp in favor of poll above\n\n@rfcbot fcp cancel"
+    },
+    {
+      "id": 1668272421,
+      "author": "compiler-errors",
+      "created_at": "2023-08-07T17:07:10Z",
+      "updated_at": "2023-08-07T17:07:10Z",
+      "body": "@rfcbot cancel"
+    },
+    {
+      "id": 1668272442,
+      "author": "rfcbot",
+      "created_at": "2023-08-07T17:07:11Z",
+      "updated_at": "2023-08-07T17:07:11Z",
+      "body": "@compiler-errors proposal cancelled."
+    }
+  ]
+}

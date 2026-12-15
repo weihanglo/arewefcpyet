@@ -1,0 +1,64 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 143607,
+  "title": "Port the proc macro attributes to the new attribute parsing infrastructure",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "JonathanBrouwer",
+  "created_at": "2025-07-07T19:08:31Z",
+  "closed_at": "2025-07-28T05:24:18Z",
+  "labels": [
+    "A-attributes",
+    "I-lang-radar",
+    "S-waiting-on-bors",
+    "T-clippy",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "needs-fcp"
+  ],
+  "comments": [
+    {
+      "id": 3079097466,
+      "author": "joshtriplett",
+      "created_at": "2025-07-16T15:15:48Z",
+      "updated_at": "2025-07-16T15:15:48Z",
+      "body": "It looks like the breaking change here is that when applied in the *wrong place*, this was previously a warning and bailed out before it also checked the arguments of the attribute, and now it'll also produce an error if the attribute arguments aren't valid.\n\n@rfcbot merge"
+    },
+    {
+      "id": 3079097624,
+      "author": "rfcbot",
+      "created_at": "2025-07-16T15:15:50Z",
+      "updated_at": "2025-07-16T15:17:05Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [x] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3079098342,
+      "author": "tmandry",
+      "created_at": "2025-07-16T15:16:02Z",
+      "updated_at": "2025-07-16T15:16:02Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 3079098468,
+      "author": "traviscross",
+      "created_at": "2025-07-16T15:16:05Z",
+      "updated_at": "2025-07-16T15:16:05Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 3079099548,
+      "author": "rfcbot",
+      "created_at": "2025-07-16T15:16:20Z",
+      "updated_at": "2025-07-16T15:16:20Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/143607#issuecomment-3079097624). :bell:"
+    },
+    {
+      "id": 3122037065,
+      "author": "rfcbot",
+      "created_at": "2025-07-26T15:18:29Z",
+      "updated_at": "2025-07-26T15:18:29Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/143607#issuecomment-3079097624), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

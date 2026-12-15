@@ -1,0 +1,46 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 3266,
+  "title": "RFC: Rust SemVer 2",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "Stargateur",
+  "created_at": "2022-05-17T12:59:00Z",
+  "closed_at": "2022-11-11T17:59:19Z",
+  "labels": [
+    "T-cargo",
+    "closed",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 1298888040,
+      "author": "joshtriplett",
+      "created_at": "2022-11-01T17:44:45Z",
+      "updated_at": "2022-11-01T17:44:45Z",
+      "body": "We discussed this in today's @rust-lang/cargo meeting.\n\nWe felt like this RFC is trying to do too many things at once.\n\nWe'd like to see one RFC that *just* proposes removing things, but doesn't add anything new. We'd also like that RFC to tie it to edition, rather than adding a separate option; for instance if a project's `Cargo.toml` specifies `edition = \"2024\"`, it can't use those removed things.\n\n(Also, please don't call this \"SemVer 2\"; that's really confusing given that SemVer version 2 is a thing that exists and isn't related to this. Please call this something like \"Removing some semver operators in a future edition\".)\n\nSeparate from that, *if* we want to add new operators, we'd want those to be a separate proposal. And a sketch of that proposal should be discussed and roughly approved of before it becomes a full RFC.\n\n@rfcbot close"
+    },
+    {
+      "id": 1298888061,
+      "author": "rfcbot",
+      "created_at": "2022-11-01T17:44:46Z",
+      "updated_at": "2022-11-01T17:53:19Z",
+      "body": "Team member @joshtriplett has proposed to close this. The next step is review by the rest of the tagged team members:\n\n* [x] @Eh2406\n* [x] @ehuss\n* [x] @epage\n* [x] @joshtriplett\n* [x] @weihanglo\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1298894011,
+      "author": "rfcbot",
+      "created_at": "2022-11-01T17:49:59Z",
+      "updated_at": "2022-11-01T17:49:59Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3266#issuecomment-1298888061). :bell:"
+    },
+    {
+      "id": 1312004805,
+      "author": "rfcbot",
+      "created_at": "2022-11-11T17:59:17Z",
+      "updated_at": "2022-11-11T17:59:17Z",
+      "body": "The final comment period, with a disposition to **close**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3266#issuecomment-1298888061), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis is now closed."
+    }
+  ]
+}

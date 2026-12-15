@@ -1,0 +1,47 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 2503,
+  "title": "Make AcqRel universally usable as ordering mode",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "RalfJung",
+  "created_at": "2018-07-19T11:00:47Z",
+  "closed_at": "2019-02-11T08:54:32Z",
+  "labels": [
+    "A-sync",
+    "A-sync-atomics",
+    "T-libs-api",
+    "closed",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 435474065,
+      "author": "alexcrichton",
+      "created_at": "2018-11-02T18:48:34Z",
+      "updated_at": "2018-11-02T18:48:34Z",
+      "body": "Ah yes that's true, I'm considering the model and the API one and the same because they have a 1:1 correspondance today (roughly at least). I think it's definitely a good thing this proposal is purely sugar, but I don't think such sugar belongs in the standard library personally at least.\n\nI'm curious to hear what others on @rust-lang/libs think, though, and the best way to figure that out is probably...\n\n@rfcbot fcp close"
+    },
+    {
+      "id": 435474072,
+      "author": "rfcbot",
+      "created_at": "2018-11-02T18:48:35Z",
+      "updated_at": "2019-02-01T08:52:03Z",
+      "body": "Team member @alexcrichton has proposed to close this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Kimundi\n* [x] @SimonSapin\n* [x] @alexcrichton\n* [x] @dtolnay\n* [x] @sfackler\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 459650683,
+      "author": "rfcbot",
+      "created_at": "2019-02-01T08:52:10Z",
+      "updated_at": "2019-02-01T08:52:10Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2503#issuecomment-435474072). :bell:"
+    },
+    {
+      "id": 462254615,
+      "author": "rfcbot",
+      "created_at": "2019-02-11T08:54:31Z",
+      "updated_at": "2019-02-11T08:54:31Z",
+      "body": "The final comment period, with a disposition to **close**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2503#issuecomment-435474072), is now **complete**.\n\nBy the power vested in me by Rust, I hereby close this RFC."
+    }
+  ]
+}

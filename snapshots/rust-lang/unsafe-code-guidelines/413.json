@@ -1,0 +1,89 @@
+{
+  "repo": "rust-lang/unsafe-code-guidelines",
+  "number": 413,
+  "title": "Can references to uninhabited types ever be valid?",
+  "kind": "issue",
+  "state": "open",
+  "author": "RalfJung",
+  "created_at": "2023-06-06T20:00:22Z",
+  "closed_at": null,
+  "labels": [
+    "A-validity",
+    "T-opsem",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 4529063212,
+      "author": "RalfJung",
+      "created_at": "2026-05-24T14:50:03Z",
+      "updated_at": "2026-05-24T14:50:03Z",
+      "body": "The [discussion at the all-hands](https://hackmd.io/1jnofdY2Q2uthDnmgvK1GQ) reached the conclusion that we should make references to uninhabited types invalid. The main arguments that convinced the folks in the room were\n- Benefits for enum layout computation\n- If this turns out to cause problems we can relax the validity requirements later\n\nSo let's make this a team decision. :)\n@rfcbot fcp merge"
+    },
+    {
+      "id": 4529063289,
+      "author": "rust-rfcbot",
+      "created_at": "2026-05-24T14:50:06Z",
+      "updated_at": "2026-05-24T14:50:23Z",
+      "body": "Error encountered:\nProvided team `` is invalid"
+    },
+    {
+      "id": 4529063712,
+      "author": "RalfJung",
+      "created_at": "2026-05-24T14:50:18Z",
+      "updated_at": "2026-05-24T14:58:25Z",
+      "body": "@rfcbot fcp merge opsem"
+    },
+    {
+      "id": 4529075729,
+      "author": "RalfJung",
+      "created_at": "2026-05-24T14:55:47Z",
+      "updated_at": "2026-05-24T14:55:47Z",
+      "body": "@rfcbot merge opsem"
+    },
+    {
+      "id": 4529075817,
+      "author": "rust-rfcbot",
+      "created_at": "2026-05-24T14:55:49Z",
+      "updated_at": "2026-05-28T17:09:44Z",
+      "body": "Team member @RalfJung has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @CAD97\n* [x] @RalfJung\n* [ ] @digama0\n* [x] @joshlf\n* [x] @saethlin\n\nConcerns:\n\n* ~~recursive-types~~ resolved by https://github.com/rust-lang/unsafe-code-guidelines/issues/413#issuecomment-4566471525\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 4529904926,
+      "author": "rust-rfcbot",
+      "created_at": "2026-05-24T20:40:26Z",
+      "updated_at": "2026-05-24T20:40:26Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/unsafe-code-guidelines/issues/413#issuecomment-4529075817). :bell:"
+    },
+    {
+      "id": 4557546707,
+      "author": "RalfJung",
+      "created_at": "2026-05-27T18:39:27Z",
+      "updated_at": "2026-05-27T18:39:27Z",
+      "body": "@rfcbot concern recursive-types\n\nWhile implementing this for https://github.com/rust-lang/rust/pull/156977 I realized that the semantics are not as obvious as I thought. Specifically, when are recursive types inhabited?\n\nIt is fairly easy to handle a type like this\n```rust\nstruct S(&'static S);\n```\nby just noticing the cycle and considering the type (coinductively) inhabited. But what about types that are infinite without repeating?\n```rust\nstruct S<T: 'static>(&'static S<(T, T)>);\n```\nIf we make \"uninhabited\" part of the opsem we need to have a proper definition for whether `S<()>` is inhabited or not... and we need to be able to check it."
+    },
+    {
+      "id": 4566471525,
+      "author": "RalfJung",
+      "created_at": "2026-05-28T17:09:39Z",
+      "updated_at": "2026-05-28T17:09:39Z",
+      "body": "> I think we have to treat this more like a layout question: the unspecified layout algorithm will determine whether a type is inhabited. It guarantees that certain types are inhabited, but for the remainder, either answer is valid. The layout algorithm can change in the future.\n\nWe discussed this in the opsem meeting and the general vibe was to continue down this route: \"inhabited\" is an underspecified function on types similar to \"size\" and \"alignment\". We do not guarantee anything about that function except \"if the validity invariant of a type is satisfiable, then the type is inhabited\".\n\n@rfcbot resolve recursive-types"
+    },
+    {
+      "id": 4566473042,
+      "author": "rust-rfcbot",
+      "created_at": "2026-05-28T17:09:47Z",
+      "updated_at": "2026-05-28T17:09:47Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/unsafe-code-guidelines/issues/413#issuecomment-4529075817). :bell:"
+    },
+    {
+      "id": 4643360626,
+      "author": "rust-rfcbot",
+      "created_at": "2026-06-07T17:10:52Z",
+      "updated_at": "2026-06-07T17:10:52Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/unsafe-code-guidelines/issues/413#issuecomment-4529075817), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 63770,
+  "title": "Stabilize `str::len`, `[T]::len` and `str::as_bytes` as const fn",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "oli-obk",
+  "created_at": "2019-08-21T04:52:17Z",
+  "closed_at": "2019-09-24T14:50:54Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-lang",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 524104831,
+      "author": "Centril",
+      "created_at": "2019-08-22T22:40:58Z",
+      "updated_at": "2019-08-22T22:40:58Z",
+      "body": "Dear libs and language teams and the community at large...\n\n...I propose that we stabilize the following functions as `const fn` as it seems clear (to me) that committing to these being `const fn` is a safe commitment:\n- `str::len`, `str::is_empty`, and `str::as_bytes`\n- `[T]::len` and `[T]::is_empty`.\n\nThe language team element in this FCP consists of accepting the internal use of `     #[allow_internal_unstable(const_fn_union)]` as seen throughout this PR.\n\n**We are not stabilizing `const_fn_union` at this time because it can be used to `transmute` between types.** This in turn would allow you to encode the operation `*[const|mut] T -> usize` which can be used to observe addresses during execution. __However, a `const fn` *must* retain deterministic execution *even at run-time*__ [as laid out by](https://www.ralfj.de/blog/2018/07/19/const.html) @RalfJung: - *\"CTFE is correct if, when it loops forever, completes with a result, or panics, that behavior matches the run-time behavior of the same code.\"*. As such, a `const fn` which behaves non-deterministically at run-time has *undefined behavior*. At this point in time we lack sufficient educational material to stabilize this for everyone but can still make internal use of it.\n\n**[Our policy-to-be re. `allow_internal_unstable` with regards to `const fn` is documented here](https://github.com/rust-lang/rustc-guide/blob/6c08bd09cf24d34bb07469aa4660cea5cef0652c/src/stability.md#allow_internal_unstable).** Additionally, we would appreciate that you always ping @oli-obk, @RalfJung, and @Centril if you are adding more `allow_internal_unstable` attributes to any `const fn`.\n\n@rfcbot merge"
+    },
+    {
+      "id": 524105487,
+      "author": "rfcbot",
+      "created_at": "2019-08-22T22:43:54Z",
+      "updated_at": "2019-09-12T19:45:20Z",
+      "body": "Team member @Centril has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @Centril\n* [x] @Kimundi\n* [x] @SimonSapin\n* [x] @alexcrichton\n* [x] @cramertj\n* [x] @dtolnay\n* [x] @eddyb\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n* [x] @sfackler\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 530958260,
+      "author": "nikomatsakis",
+      "created_at": "2019-09-12T18:53:02Z",
+      "updated_at": "2019-09-12T18:53:02Z",
+      "body": "@rfcbot fcp reviewed"
+    },
+    {
+      "id": 530958965,
+      "author": "rfcbot",
+      "created_at": "2019-09-12T18:55:02Z",
+      "updated_at": "2019-09-12T18:55:02Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/63770#issuecomment-524105487). :bell:"
+    },
+    {
+      "id": 533908047,
+      "author": "rfcbot",
+      "created_at": "2019-09-22T18:57:00Z",
+      "updated_at": "2019-09-22T18:57:00Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/63770#issuecomment-524105487), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

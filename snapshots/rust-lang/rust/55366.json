@@ -1,0 +1,59 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 55366,
+  "title": "Add tracking issue for Layout methods (and some API changes)",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "Amanieu",
+  "created_at": "2018-10-25T22:54:58Z",
+  "closed_at": "2018-11-08T09:39:00Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 433305202,
+      "author": "SimonSapin",
+      "created_at": "2018-10-26T06:50:14Z",
+      "updated_at": "2018-10-26T06:50:14Z",
+      "body": "@rfcbot fcp merge"
+    },
+    {
+      "id": 433305205,
+      "author": "rfcbot",
+      "created_at": "2018-10-26T06:50:14Z",
+      "updated_at": "2018-11-05T16:44:57Z",
+      "body": "Team member @SimonSapin has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @Kimundi\n* [x] @SimonSapin\n* [ ] @alexcrichton\n* [ ] @dtolnay\n* [ ] @sfackler\n* [x] @withoutboats\n\nConcerns:\n\n* ~~compat with repr(C)~~ resolved by https://github.com/rust-lang/rust/issues/55366#issuecomment-433706638\n* not-ready-yet (https://github.com/rust-lang/rust/issues/55366#issuecomment-435945734)\n* return types consistency (https://github.com/rust-lang/rust/issues/55366#issuecomment-433305316)\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 433305316,
+      "author": "SimonSapin",
+      "created_at": "2018-10-26T06:50:46Z",
+      "updated_at": "2018-10-26T06:50:46Z",
+      "body": "@rfcbot concern return types consistency\n\nFor https://github.com/rust-lang/rust/pull/55366#issuecomment-433301851"
+    },
+    {
+      "id": 433355429,
+      "author": "SimonSapin",
+      "created_at": "2018-10-26T09:56:55Z",
+      "updated_at": "2018-10-26T09:56:55Z",
+      "body": "@rfcbot concern compat with repr(C)\n\nFor example:\n\n```rust\n#[repr(C)]\nstruct Pair<A, B> {\n   a: A,\n   b: B,\n}\n\nassert_eq!(Layout::new::<Pair<Foo, Bar>>(),\n           Layout::new::<Foo>().extend(Layout::new::<Bar>()))\n```\n\nDoes this hold for any types `Foo` and `Bar`? Do we want to guarantee it’ll always hold? If so, let’s document that guarantee.\n\nSimilarly for `repr(C, packed)` and `extend_packed`.\n\nNote that `Layout::array` is already documented as compatible with `[T; n]`."
+    },
+    {
+      "id": 433706638,
+      "author": "SimonSapin",
+      "created_at": "2018-10-28T13:46:07Z",
+      "updated_at": "2018-10-28T13:46:07Z",
+      "body": "@Amanieu I personally agree with changing `extern_packed` to return `Layout` without a tuple.\n\n@rust-lang/libs Any thoughts on the **API change** proposed above?\n\n@rfcbot resolve compat with repr(C)"
+    },
+    {
+      "id": 435945734,
+      "author": "alexcrichton",
+      "created_at": "2018-11-05T16:44:53Z",
+      "updated_at": "2018-11-05T16:44:53Z",
+      "body": "FWIW these sorts of comments are what I would expect to be, for example, in the description of this PR, the description of an FCP to stabilize, etc. Right now these comments are buried in a discussion that is quite long at this point and hard to extract, but the comments provide good rationale for stabilizing these methods. \n\nProcedurally I would prefer at this point if we open a dedicated tracking issue for the proposal to stabilize here. Such a tracking issue would contain rationale, use cases, etc, along with the proposed-to-be-stabilized interface. Other issues mentioning these APIs could then also get a comment indicating that this tracking issue is proposing stabilization of a few APIs.\n\nI'm gonna go ahead and register a formal concern for this PR:\n\n@rfcbot concern not-ready-yet"
+    }
+  ]
+}

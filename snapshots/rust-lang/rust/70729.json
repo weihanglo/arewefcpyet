@@ -1,0 +1,47 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 70729,
+  "title": "A big options clean-up",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "nnethercote",
+  "created_at": "2020-04-03T06:20:18Z",
+  "closed_at": "2020-04-20T15:44:05Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-compiler",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors"
+  ],
+  "comments": [
+    {
+      "id": 610034489,
+      "author": "petrochenkov",
+      "created_at": "2020-04-06T21:01:11Z",
+      "updated_at": "2020-04-06T21:03:40Z",
+      "body": "This PR turns most of the \"flag\" command line options `-C foo` into \"boolean\" command line options `-C foo=yes/no`.\n\n---\nThe benefit of \"boolean\" options is that they can override each other on the command line, so hierarchical build systems can set one option value for most of the code and then override it for some specific subsets of code by appending options to the command line.\n\nFor example, compiletest sets `-Z deduplicate-diagnostics=no` by default for UI tests, but individual tests can opt-out of this by using `// compile-flags: -Z deduplicate-diagnostics=yes`.\n\nFor another example, the author of #58211 tried to introduce a single common lint list for multiple projects, then perhaps override some of the lints for individual projects (that issue resulted in lint options becoming overridable).\n\nUnfortunately, rustc options cannot be used in hierarchical way with `.cargo/config`s right now, because cargo concatenates them in the opposite order (from more specific to less specific), but maybe that can be fixed (cc @ehuss).\n\n---\n\nThe transformations from \"flag\" to \"boolean\" is applied to `-C` and `-Z` options.\n\nOptions starting with `no-*` (e.g. `-C no-foo`) are **not** changed because `-C no-foo=yes` and `-C no-foo=no` look bad, there are plans to change them to `-C foo=yes/no` in a separate PR, and remove or deprecate the `no-*` versions (for unstable or stable options respectively).\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 610034495,
+      "author": "rfcbot",
+      "created_at": "2020-04-06T21:01:12Z",
+      "updated_at": "2020-04-16T15:18:21Z",
+      "body": "Team member @petrochenkov has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Zoxc\n* [x] @eddyb\n* [ ] @estebank\n* [x] @matthewjasper\n* [x] @nagisa\n* [x] @nikomatsakis\n* [x] @oli-obk\n* [x] @petrochenkov\n* [x] @pnkfelix\n* [x] @varkor\n* [x] @wesleywiser\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 611956406,
+      "author": "rfcbot",
+      "created_at": "2020-04-10T09:25:33Z",
+      "updated_at": "2020-04-10T09:25:33Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/70729#issuecomment-610034495). :bell:"
+    },
+    {
+      "id": 616431034,
+      "author": "rfcbot",
+      "created_at": "2020-04-20T09:36:50Z",
+      "updated_at": "2020-04-20T09:36:50Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/70729#issuecomment-610034495), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 2565,
+  "title": "RFC: Attributes in formal function parameter position",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "Robbepop",
+  "created_at": "2018-10-15T09:53:31Z",
+  "closed_at": "2019-04-30T10:10:23Z",
+  "labels": [
+    "A-attributes",
+    "A-syntax",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 469570989,
+      "author": "Centril",
+      "created_at": "2019-03-05T07:31:03Z",
+      "updated_at": "2019-03-05T07:31:03Z",
+      "body": "This RFC represents an extension to where attributes are permitted in the language. The extension is small, consistently applied, and has notable use cases as per comments in this RFC. I believe that the extension of attributes to other places in the language affords users to encode the EDSLs that they like. As this RFC is an important step on that road, I think we should move ahead with it and so therefore, I propose that we:\n\n@rfcbot merge"
+    },
+    {
+      "id": 469570990,
+      "author": "rfcbot",
+      "created_at": "2019-03-05T07:31:03Z",
+      "updated_at": "2019-04-19T17:02:46Z",
+      "body": "Team member @Centril has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Centril\n* [x] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 484665598,
+      "author": "scottmcm",
+      "created_at": "2019-04-18T19:55:24Z",
+      "updated_at": "2019-04-18T19:55:24Z",
+      "body": "Sounds reasonable to me, though the implementation will need to be careful to avoid adding a bunch of new \"we forgot to block that attribute in that particular position\" mistakes.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 484677319,
+      "author": "rfcbot",
+      "created_at": "2019-04-18T20:25:29Z",
+      "updated_at": "2019-04-18T20:25:29Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2565#issuecomment-469570990). :bell:"
+    },
+    {
+      "id": 487412787,
+      "author": "rfcbot",
+      "created_at": "2019-04-28T20:29:04Z",
+      "updated_at": "2019-04-28T20:29:04Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/pull/2565#issuecomment-469570990), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

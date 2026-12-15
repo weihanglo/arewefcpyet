@@ -1,0 +1,48 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 79270,
+  "title": "Acknowledge that `[CONST; N]` is stable",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "RalfJung",
+  "created_at": "2020-11-21T17:17:53Z",
+  "closed_at": "2020-12-21T16:10:22Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 736812936,
+      "author": "scottmcm",
+      "created_at": "2020-12-01T20:53:07Z",
+      "updated_at": "2020-12-01T20:53:07Z",
+      "body": "We discussed this in the lang team meeting today and decided to go ahead and\n\n@rfcbot fcp merge\n\n---\n\nI agree that we might as well just allow this to work for something that's just the ident (well, a path) of a `const`.  As you mentioned, we'll want `[const { EMPTY }; 2]` to work at some point, and it seems fine for this specific case to allow it without the extra `const{}` -- it feels kinda weird to have to put it around something that's already a `const` anyway."
+    },
+    {
+      "id": 736812944,
+      "author": "rfcbot",
+      "created_at": "2020-12-01T20:53:08Z",
+      "updated_at": "2020-12-08T18:56:04Z",
+      "body": "Team member @scottmcm has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @cramertj\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @pnkfelix\n* [x] @scottmcm\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 740855490,
+      "author": "rfcbot",
+      "created_at": "2020-12-08T18:58:45Z",
+      "updated_at": "2020-12-08T18:58:45Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/79270#issuecomment-736812944). :bell:"
+    },
+    {
+      "id": 748263861,
+      "author": "rfcbot",
+      "created_at": "2020-12-18T19:01:10Z",
+      "updated_at": "2020-12-18T19:01:10Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/79270#issuecomment-736812944), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

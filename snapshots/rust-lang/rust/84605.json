@@ -1,0 +1,95 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 84605,
+  "title": "Tracking issue for function attribute `#[coverage]`",
+  "kind": "issue",
+  "state": "open",
+  "author": "richkadel",
+  "created_at": "2021-04-27T01:35:11Z",
+  "closed_at": null,
+  "labels": [
+    "A-code-coverage",
+    "B-unstable",
+    "C-tracking-issue",
+    "T-lang"
+  ],
+  "comments": [
+    {
+      "id": 1937373487,
+      "author": "joshtriplett",
+      "created_at": "2024-02-11T00:43:26Z",
+      "updated_at": "2024-02-11T00:43:26Z",
+      "body": "I don't think applying this to automatically derived code is a blocker for stabilization, though it seems like a potentially good idea.\n\nLet's go ahead and see if we have consensus to stabilize this *other* than the potential issue of applying it automatically to nested functions or inlined functions.\n\n@rfcbot merge\n\n@rfcbot concern should-attribute-disable-coverage-for-nested-functions?\n@rfcbot concern should-attribute-disable-coverage-for-inlined-functions?\n\nI've also marked this I-lang-nominated, to discuss these two questions.\n\nMy proposal would be that `coverage(off)` should automatically apply to functions (and closures) nested inside the function in question, but that it *shouldn't* automatically apply to inlined functions.\n\nRationale: putting `#[coverage(off)]` on a function should apply to everything inside it for convenience, but things it *calls* might still want coverage for other reasons. I'd propose that if we want something that recursively disables coverage, that should be an additional attribute.\n\nHowever, this is a loosely held position, and I'd love to see a good argument / use case for also disabling it on inlined functions."
+    },
+    {
+      "id": 1937373497,
+      "author": "rfcbot",
+      "created_at": "2024-02-11T00:43:28Z",
+      "updated_at": "2024-06-28T21:30:05Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @pnkfelix\n* [ ] @scottmcm\n* [x] @tmandry\n\nConcerns:\n\n* ~~should-attribute-disable-coverage-for-inlined-functions?~~ resolved by https://github.com/rust-lang/rust/issues/84605#issuecomment--2097287884\n* ~~should-attribute-disable-coverage-for-nested-functions?~~ resolved by https://github.com/rust-lang/rust/issues/84605#issuecomment--2097293465\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1947599998,
+      "author": "tmandry",
+      "created_at": "2024-02-16T01:25:40Z",
+      "updated_at": "2024-02-16T01:25:40Z",
+      "body": "I agree with @joshtriplett here. While I'm less certain about the nested functions question, I do feel that I want to be able to write `#![coverage(off)]` in a module and have it apply to everything in that module, so making it apply to nested functions is consistent with that.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 2147623486,
+      "author": "nikomatsakis",
+      "created_at": "2024-06-04T14:03:29Z",
+      "updated_at": "2024-06-04T14:03:29Z",
+      "body": "@rfcbot reviewed\n\nI want to stabilize but I feel uncertain what we are stabilizing exactly.  I don't really see a stabilization report summarizing the design we landed on, steps we took along the way, or rationale.  Did I miss it?\n\n@rfcbot concern no stabilization report"
+    },
+    {
+      "id": 2197673831,
+      "author": "joshtriplett",
+      "created_at": "2024-06-28T21:17:11Z",
+      "updated_at": "2024-06-28T21:17:11Z",
+      "body": "@rfcbot resolved should-attribute-disable-coverage-for-nested-functions?"
+    },
+    {
+      "id": 2197679412,
+      "author": "joshtriplett",
+      "created_at": "2024-06-28T21:22:53Z",
+      "updated_at": "2024-06-28T21:22:53Z",
+      "body": "@rfcbot resolved should-attribute-disable-coverage-for-inlined-functions?"
+    },
+    {
+      "id": 2197685878,
+      "author": "nikomatsakis",
+      "created_at": "2024-06-28T21:29:59Z",
+      "updated_at": "2024-06-28T21:29:59Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 2197685997,
+      "author": "rfcbot",
+      "created_at": "2024-06-28T21:30:07Z",
+      "updated_at": "2024-06-28T21:30:07Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/84605#issuecomment-1937373497). :bell:"
+    },
+    {
+      "id": 2215386432,
+      "author": "rfcbot",
+      "created_at": "2024-07-08T21:34:47Z",
+      "updated_at": "2024-07-08T21:34:47Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/84605#issuecomment-1937373497), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    },
+    {
+      "id": 2559791222,
+      "author": "traviscross",
+      "created_at": "2024-12-23T14:18:05Z",
+      "updated_at": "2024-12-23T14:19:34Z",
+      "body": "@rfcbot cancel\n\nAs noted in the revert, our FCP on this is now kind of ancient and should be reclarified.  Whenever this is later proposed again for stabilization, please nominate the stabilization PR for lang for proper handling.\n"
+    },
+    {
+      "id": 2559791391,
+      "author": "rfcbot",
+      "created_at": "2024-12-23T14:18:10Z",
+      "updated_at": "2024-12-23T14:18:10Z",
+      "body": "@traviscross proposal cancelled."
+    }
+  ]
+}

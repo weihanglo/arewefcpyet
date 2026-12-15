@@ -1,0 +1,62 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 2294,
+  "title": "propose if let guard",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "strake",
+  "created_at": "2018-01-16T04:04:53Z",
+  "closed_at": "2018-05-27T22:25:13Z",
+  "labels": [
+    "A-control-flow",
+    "A-expressions",
+    "A-syntax",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 373507896,
+      "author": "aturon",
+      "created_at": "2018-03-15T20:13:02Z",
+      "updated_at": "2018-03-15T20:13:02Z",
+      "body": "The Lang Team discussed this RFC today, with the following take-aways:\n\n- This seems like a natural syntactic extension, under the guise of \"if you can use `if` as a guard, it's reasonable to expect `if let` to work as well\".\n- At least some members of the team expressed running into situations where such syntax would've been useful, and they instead used something like matching against a pair.\n- Generally there were no real objections. However, there's a concern of \"syntax creep\": we've been getting (and accepting) a number of such RFCs to \"complete\" various parts of our grammar, and we need to make sure that at the end we're left with something that sits together well.\n\nOverall, the consensus was that we should move forward with this RFC, but with a clearly *provisional* flavor (as with other recent syntactic additions): when it comes time to stabilize, we want to take a holistic look at the way the syntax is evolving across these RFCs.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 373507904,
+      "author": "rfcbot",
+      "created_at": "2018-03-15T20:13:04Z",
+      "updated_at": "2018-05-17T21:02:42Z",
+      "body": "Team member @aturon has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [ ] @nikomatsakis\n* [x] @nrc\n* [x] @pnkfelix\n* [x] @withoutboats\n\nConcerns:\n\n* ~~borrowck~~ resolved by https://github.com/rust-lang/rfcs/issues/2294#issuecomment-390010453\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 380968777,
+      "author": "nikomatsakis",
+      "created_at": "2018-04-12T22:54:51Z",
+      "updated_at": "2018-04-12T22:54:51Z",
+      "body": "@rfcbot concern borrowck\n\nWe are currently working through how to rationalize our existing patterns in MIR borrowck, and in particular addressing a number of soundness complications. It's not entirely obvious to me how this RFC is going to interact with that -- for example, the current treatment that we are moving towards is that -- in a guard expression -- the bindings from the pattern are compiled into refrences into the value being matched, with an implicit deref. So e.g. in a match like this:\n\n```rust\nmatch foo {\n    Some(x) if x > 5 => {..}\n}\n```\n\nalthough the type of `x` in the binding is `i32`, the type of the value representing `x` in the **MIR** is an `&i32`, and the `x > 5` becomes `*x > 5`. (This is similar to what we do for closures.) The goal here is to prevent arms from mutating through `x` (e.g., if it is a `ref mut` binding) or from moving out of `x`.\n\nI feel like before we accept this RFC, we ought to talk through what its MIR desugaring will be and how it will interact with the borrow check.\n\n(cc @pnkfelix)"
+    },
+    {
+      "id": 390010453,
+      "author": "nikomatsakis",
+      "created_at": "2018-05-17T21:02:41Z",
+      "updated_at": "2018-05-17T21:02:41Z",
+      "body": "@rfcbot resolve borrowck\n\nOK, so it seems I killed the conversation with my comment. I apologize that the comment didn't make it particularly clearly what sort of follow-up would satisfy me. After some consideration, I've decided to withdraw my concern. It's not that I'm not still worried, it's that I think it's ok to merge this RFC basically as our \"stated intention\" to specify this more clearly."
+    },
+    {
+      "id": 390010464,
+      "author": "rfcbot",
+      "created_at": "2018-05-17T21:02:43Z",
+      "updated_at": "2018-05-17T21:02:43Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2294#issuecomment-373507904). :bell:"
+    },
+    {
+      "id": 392368682,
+      "author": "rfcbot",
+      "created_at": "2018-05-27T21:03:52Z",
+      "updated_at": "2018-05-27T21:03:52Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2294#issuecomment-373507904), is now **complete**."
+    }
+  ]
+}

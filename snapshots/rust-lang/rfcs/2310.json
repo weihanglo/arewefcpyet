@@ -1,0 +1,45 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 2310,
+  "title": "RFC: DynSized without ?DynSized — Lint against use of `extern type` in `size_of_val`, and more",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "kennytm",
+  "created_at": "2018-01-25T18:01:52Z",
+  "closed_at": "2018-06-03T21:38:40Z",
+  "labels": [
+    "T-lang",
+    "finished-final-comment-period",
+    "postponed"
+  ],
+  "comments": [
+    {
+      "id": 384770802,
+      "author": "nikomatsakis",
+      "created_at": "2018-04-26T20:00:20Z",
+      "updated_at": "2018-04-26T20:00:56Z",
+      "body": "@rfcbot fcp postpone\n\nI am going to move to **postpone** this RFC. At present, there is only one kind of type for which this is relevant (extern types) and even more specifically one set of functions (`size_of_val`, `align_of_val`). We have a pending decision in https://github.com/rust-lang/rust/issues/49708 that basically aims to layout a policy around `size_of_val` and `align_of_val` where they will panic/abort (tbd) when invoked on such a type. We would also expect lints to help people detect this whenever possible. (This proposal is quite similar to this RFC, in fact.)\n\nThis doesn't however foreclose adding a `DynSized` trait in the future, particularly if we move foward with some kind of custom DST proposal -- and one could imagine deprecating the existing methods and adding others that carry a `DynSized` bound, for example. In that case, some of the ideas from this RFC seem potentially useful and relevant, hence the proposal to **postpone** until that time (as ever, this is not meant to imply that would adopt this exact proposal, but rather that it contains useful ingredients)."
+    },
+    {
+      "id": 384770809,
+      "author": "rfcbot",
+      "created_at": "2018-04-26T20:00:21Z",
+      "updated_at": "2018-05-24T21:47:51Z",
+      "body": "Team member @nikomatsakis has proposed to postpone this. The next step is review by the rest of the tagged teams:\n\n* [x] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @nrc\n* [ ] @pnkfelix\n* [x] @scottmcm\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 391870809,
+      "author": "rfcbot",
+      "created_at": "2018-05-24T21:36:22Z",
+      "updated_at": "2018-05-24T21:36:22Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2310#issuecomment-384770809). :bell:"
+    },
+    {
+      "id": 394193525,
+      "author": "rfcbot",
+      "created_at": "2018-06-03T21:38:40Z",
+      "updated_at": "2018-06-03T21:38:40Z",
+      "body": "The final comment period, with a disposition to **postpone**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2310#issuecomment-384770809), is now **complete**.\n\nBy the power vested in me by Rust, I hereby postpone this RFC."
+    }
+  ]
+}

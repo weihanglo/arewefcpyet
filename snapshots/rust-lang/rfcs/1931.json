@@ -1,0 +1,36 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 1931,
+  "title": "RFC: Constant generics (restricted Π types) for Rust, core RFC (v2)",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "ticki",
+  "created_at": "2017-02-26T15:19:20Z",
+  "closed_at": "2017-06-06T07:35:32Z",
+  "labels": [
+    "T-lang"
+  ],
+  "comments": [
+    {
+      "id": 285976021,
+      "author": "withoutboats",
+      "created_at": "2017-03-12T20:58:53Z",
+      "updated_at": "2017-03-12T23:00:14Z",
+      "body": "I think there's been a good amount of discussion of *textual* concerns with this RFC, but I want to raise some *semantic* concerns about const params that I don't feel this RFC adequately addresses. I strongly suspect there are more of these issues to be uncovered, and I'd like to figure out a way to unearth them, but here are two:\n\n@rfcbot concern expression-equality\n\n## Expression Equality\n\nThis RFC glosses over the issue of determining the equality of expressions without evaluating them. Consider these examples:\n\n```rust\nstruct Foo<const x: u8>;\n\n// x + 1 ?== x + 2\nfn foo<const x: u8>() {\n    vec![\n        Foo::<{x + 1}>,\n        Foo::<{x + 2}>,\n    ];\n}\n\n// x + 1 ?== 1 + x\nfn bar<const x: u8>() {\n    vec![\n        Foo::<{x + 1}>,\n        Foo::<{1 + x}>,\n    ];\n}\n\n// x + y ?== y + x\nfn baz<const x: u8, const y: u8>() {\n    vec![\n        Foo::<{x + y}>,\n        Foo::<{y + x}>,\n    ];\n}\n```\n\nClearly, the first of these is a type error, but from my human intuition, neither the second nor third ought to be. But we do not have enough information to evaluate them completely while typechecking these functions.\n\nIf I remember my computability theory correctly, unless constexprs are strongly normalizing, we cannot evaluate the equality of two arbitrary constexprs. Are const expressions strongly normalizing? If not, what do we do here?\n\n@rfcbot concern coherence\n\n## Coherence\n\nThe type equality example above applies in reverse to coherence - we may need to prove two expressions non-equivalent in order to determine that two impls are coherent.\n\nBut even that would not be enough: we may need to guarantee that the two expressions have no intersection points at all (that is, for the same inputs, they never produce the same outputs). Consider this example:\n\n```rust\nstruct Foo<const x: u8>;\n\ntrait Bar<const y: u8> { }\n\nimpl<const x: u8> Bar<{x + x}> for Foo<x> { }\nimpl<const x: u8> Bar<{x * x}> for Foo<x> { }\n```\n\nThese are incoherent because they overlap at `x == 2`. But how could we possibly determine that?"
+    },
+    {
+      "id": 304105162,
+      "author": "withoutboats",
+      "created_at": "2017-05-25T19:46:28Z",
+      "updated_at": "2017-05-25T19:46:28Z",
+      "body": "@rfcbot fcp close\n\nIn favor of #2000.\n\nThanks for this RFC @ticki, and the previous one as well. This trilogy as a whole has been more ambitious than we feel comfortable committing to right now, but it really highlighted how valuable const generics would be to many users in the community. I'm excited to see us move toward a more expressive const system, if in more incremental steps."
+    },
+    {
+      "id": 304105165,
+      "author": "rfcbot",
+      "created_at": "2017-05-25T19:46:29Z",
+      "updated_at": "2017-05-27T01:11:50Z",
+      "body": "Team member @withoutboats has proposed to close this. The next step is review by the rest of the tagged teams:\n\n* [x] @aturon\n* [x] @eddyb\n* [x] @nikomatsakis\n* [x] @nrc\n* [ ] @pnkfelix\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/dikaiosune/rust-dashboard/blob/master/RFCBOT.md) for info about what commands tagged team members can give me."
+    }
+  ]
+}

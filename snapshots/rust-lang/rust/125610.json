@@ -1,0 +1,55 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 125610,
+  "title": "Allow constraining opaque types during various unsizing casts",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "oli-obk",
+  "created_at": "2024-05-27T11:05:31Z",
+  "closed_at": "2024-06-25T07:20:11Z",
+  "labels": [
+    "A-impl-trait",
+    "S-waiting-on-bors",
+    "T-types",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors"
+  ],
+  "comments": [
+    {
+      "id": 2133242752,
+      "author": "oli-obk",
+      "created_at": "2024-05-27T11:07:56Z",
+      "updated_at": "2024-05-27T11:07:56Z",
+      "body": "all the tests and insta-stable behaviour changes are of the form\n\n```rust\nstruct Foo<T: ?Sized>(T);\n\nfn hello() -> Foo<[impl Sized; 2]> {\n    if false {\n        let x = hello();\n        let _: &Foo<[i32]> = &x; // used to error, now constrains the opaque type\n    }\n    todo!()\n}\n```\n\njust for different types, but always for unsizing casts (trait object to trait object unsizing casts that only differ in auto traits also belong in this category).\n\n@rfcbot merge"
+    },
+    {
+      "id": 2133242815,
+      "author": "rfcbot",
+      "created_at": "2024-05-27T11:07:58Z",
+      "updated_at": "2024-06-11T18:20:24Z",
+      "body": "Team member @oli-obk has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @BoxyUwU\n* [ ] @aliemjay\n* [x] @compiler-errors\n* [ ] @jackh726\n* [x] @lcnr\n* [x] @nikomatsakis\n* [x] @oli-obk\n* [x] @spastorino\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2137987956,
+      "author": "nikomatsakis",
+      "created_at": "2024-05-29T18:07:59Z",
+      "updated_at": "2024-05-29T18:07:59Z",
+      "body": "@rfcbot reviewed \n\nOn Mon, May 27, 2024, at 4:08 AM, Rust RFC bot wrote:\n> \n> \n> Team member @oli-obk <https://github.com/oli-obk> has proposed to merge this. The next step is review by the rest of the tagged team members:\n> \n>  • @BoxyUwU <https://github.com/BoxyUwU>\n>  • @aliemjay <https://github.com/aliemjay>\n>  • @compiler-errors <https://github.com/compiler-errors>\n>  • @jackh726 <https://github.com/jackh726>\n>  • @lcnr <https://github.com/lcnr>\n>  • @nikomatsakis <https://github.com/nikomatsakis>\n>  • @oli-obk <https://github.com/oli-obk>\n>  • @spastorino <https://github.com/spastorino>\n> No concerns currently listed.\n> \n> Once a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n> \n> See this document <https://github.com/rust-lang/rfcbot-rs/blob/master/README.md> for info about what commands tagged team members can give me.\n> \n> \n> —\n> Reply to this email directly, view it on GitHub <https://github.com/rust-lang/rust/pull/125610#issuecomment-2133242815>, or unsubscribe <https://github.com/notifications/unsubscribe-auth/AABF4ZRNL5LWHN4BPM266J3ZEMH2LAVCNFSM6AAAAABIK7JFK6VHI2DSMVQWIX3LMV43OSLTON2WKQ3PNVWWK3TUHMZDCMZTGI2DEOBRGU>.\n> You are receiving this because you were mentioned.Message ID: ***@***.***>\n> \n"
+    },
+    {
+      "id": 2161358994,
+      "author": "rfcbot",
+      "created_at": "2024-06-11T18:21:19Z",
+      "updated_at": "2024-06-11T18:21:19Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/125610#issuecomment-2133242815). :bell:"
+    },
+    {
+      "id": 2183248125,
+      "author": "rfcbot",
+      "created_at": "2024-06-21T18:26:44Z",
+      "updated_at": "2024-06-21T18:26:44Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/125610#issuecomment-2133242815), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

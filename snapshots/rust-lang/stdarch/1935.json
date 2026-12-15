@@ -1,0 +1,63 @@
+{
+  "repo": "rust-lang/stdarch",
+  "number": 1935,
+  "title": "Make `cpuid` safe and update docs",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "sayantn",
+  "created_at": "2025-10-05T00:00:47Z",
+  "closed_at": "2025-11-30T02:52:19Z",
+  "labels": [
+    "I-lang-radar",
+    "T-lang",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "needs-fcp",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 3407555262,
+      "author": "traviscross",
+      "created_at": "2025-10-15T17:34:07Z",
+      "updated_at": "2025-10-15T17:34:07Z",
+      "body": "Thanks @sayantn.  Le'ts propose to do it.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 3407555342,
+      "author": "rust-rfcbot",
+      "created_at": "2025-10-15T17:34:09Z",
+      "updated_at": "2025-11-17T14:26:38Z",
+      "body": "Team member @traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @scottmcm\n* [ ] @the8472\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3407574977,
+      "author": "tmandry",
+      "created_at": "2025-10-15T17:38:47Z",
+      "updated_at": "2025-10-15T17:39:12Z",
+      "body": "We discussed this in the lang team meeting today and the agreement was that if we add support for an older target like i586, we can make this unsafe and require target_feature for the intrinsic on that target. These intrinsics are already platform-specific, so it's natural to have a more target-specific definition that changes the safety of the intrinsic.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 3433478054,
+      "author": "nikomatsakis",
+      "created_at": "2025-10-22T17:39:54Z",
+      "updated_at": "2025-10-22T17:39:54Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 3542134244,
+      "author": "rust-rfcbot",
+      "created_at": "2025-11-17T14:28:06Z",
+      "updated_at": "2025-11-17T14:28:06Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/stdarch/pull/1935#issuecomment-3407555342). :bell:"
+    },
+    {
+      "id": 3586172893,
+      "author": "rust-rfcbot",
+      "created_at": "2025-11-27T14:30:34Z",
+      "updated_at": "2025-11-27T14:30:34Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/stdarch/pull/1935#issuecomment-3407555342), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

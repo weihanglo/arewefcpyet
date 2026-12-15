@@ -1,0 +1,52 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 70922,
+  "title": "Tracking Issue for core::task::ready! macro",
+  "kind": "issue",
+  "state": "closed",
+  "author": "yoshuawuyts",
+  "created_at": "2020-04-08T11:04:32Z",
+  "closed_at": "2022-07-19T16:33:45Z",
+  "labels": [
+    "A-async-await",
+    "A-macros",
+    "AsyncAwait-Triaged",
+    "B-unstable",
+    "C-tracking-issue",
+    "I-libs-radar",
+    "Libs-Small",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1176285418,
+      "author": "m-ou-se",
+      "created_at": "2022-07-06T14:21:56Z",
+      "updated_at": "2022-07-06T14:59:41Z",
+      "body": "After all the discussion on https://github.com/rust-lang/rust/issues/89780 and [Zulip](https://rust-lang.zulipchat.com/#narrow/stream/187312-wg-async/topic/Poll.3A.3Aready), I think there might be a consensus on continuing with stabilizing the `std::task::ready!()` macro. (Regardless of whether we want to continue investigating the `.ready()?` route or not.)\n\n@rfcbot merge"
+    },
+    {
+      "id": 1176285454,
+      "author": "rfcbot",
+      "created_at": "2022-07-06T14:21:58Z",
+      "updated_at": "2022-07-06T19:04:33Z",
+      "body": "Team member @m-ou-se has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [x] @m-ou-se\n* [x] @yaahc\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1176425458,
+      "author": "rfcbot",
+      "created_at": "2022-07-06T16:22:55Z",
+      "updated_at": "2022-07-06T16:22:55Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/70922#issuecomment-1176285454). :bell:"
+    },
+    {
+      "id": 1186231855,
+      "author": "rfcbot",
+      "created_at": "2022-07-16T16:24:32Z",
+      "updated_at": "2022-07-16T16:24:32Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/70922#issuecomment-1176285454), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

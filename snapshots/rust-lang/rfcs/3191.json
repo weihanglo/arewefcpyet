@@ -1,0 +1,61 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 3191,
+  "title": "New Rust attribute to support embedding debugger visualizers",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "ridwanabdillahi",
+  "created_at": "2021-11-03T21:00:27Z",
+  "closed_at": "2022-04-11T14:23:55Z",
+  "labels": [
+    "T-compiler",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 1064452035,
+      "author": "wesleywiser",
+      "created_at": "2022-03-10T20:00:36Z",
+      "updated_at": "2022-03-10T20:00:36Z",
+      "body": "Thanks @ridwanabdillahi for your work on this RFC! \n\nI think we've achieved reasonable consensus from participants in this RFC for this to move forward. While we can continue to discuss the exact name of the attribute, I don't think that needs to block starting an \n\n@rfcbot merge"
+    },
+    {
+      "id": 1064452047,
+      "author": "rfcbot",
+      "created_at": "2022-03-10T20:00:38Z",
+      "updated_at": "2022-03-24T08:27:24Z",
+      "body": "Team member @wesleywiser has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Aaron1011\n* [x] @cjgillot\n* [x] @cramertj\n* [x] @davidtwco\n* [x] @eddyb\n* [x] @estebank\n* [x] @joshtriplett\n* [x] @lcnr\n* [x] @matthewjasper\n* [x] @michaelwoerister\n* [ ] @nagisa\n* [x] @nikomatsakis\n* [x] @oli-obk\n* [x] @petrochenkov\n* [x] @pnkfelix\n* [x] @scottmcm\n* [x] @wesleywiser\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1065827309,
+      "author": "joshtriplett",
+      "created_at": "2022-03-12T06:41:19Z",
+      "updated_at": "2022-03-12T06:41:19Z",
+      "body": "Confirming some behavior: `include_str!` does not take inline modules into account, only the file containing `include_str!`. So, for instance:\n\n```\n/tmp/pathtest/src$ cat main.rs \npub mod a {\n    pub mod b {\n        pub mod c {\n            pub const C1: &str = include_str!(\"path\");\n        }\n    }\n}\n\nconst C2: &str = {\n    pub mod a {\n        pub mod b {\n            pub mod c {\n                pub const S: &str = include_str!(\"path\");\n            }\n        }\n    }\n    a::b::c::S\n};\n\nfn main() {\n    dbg!(a::b::c::C1, C2);\n\n}\n/tmp/pathtest/src$ cat path \nsrc\n/tmp/pathtest/src$ cargo run\n    Finished dev [unoptimized + debuginfo] target(s) in 0.00s\n     Running `/tmp/pathtest/target/debug/pathtest`\n[src/main.rs:21] a::b::c::C1 = \"src\\n\"\n[src/main.rs:21] C2 = \"src\\n\"\n```\n\nThis is the behavior I would expect.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 1075493070,
+      "author": "nikomatsakis",
+      "created_at": "2022-03-22T18:38:30Z",
+      "updated_at": "2022-03-22T18:38:30Z",
+      "body": "@rfcbot fcp reviewed"
+    },
+    {
+      "id": 1076764826,
+      "author": "rfcbot",
+      "created_at": "2022-03-23T19:59:26Z",
+      "updated_at": "2022-03-23T19:59:26Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3191#issuecomment-1064452047). :bell:"
+    },
+    {
+      "id": 1086713793,
+      "author": "rfcbot",
+      "created_at": "2022-04-02T20:06:15Z",
+      "updated_at": "2022-04-02T20:06:15Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3191#issuecomment-1064452047), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

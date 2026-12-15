@@ -1,0 +1,49 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 53668,
+  "title": "Tracking issue for eRFC 2497, \"if- and while-let-chains, take 2\", edition changes",
+  "kind": "issue",
+  "state": "closed",
+  "author": "Centril",
+  "created_at": "2018-08-24T12:29:28Z",
+  "closed_at": "2018-10-03T07:47:28Z",
+  "labels": [
+    "A-let-chains",
+    "B-RFC-approved",
+    "B-RFC-implemented",
+    "C-tracking-issue",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 422892580,
+      "author": "nikomatsakis",
+      "created_at": "2018-09-19T17:36:04Z",
+      "updated_at": "2018-09-19T17:36:04Z",
+      "body": "@rfcbot fcp merge\n\nSo, there was some [discussion on Discord](https://discordapp.com/channels/442252698964721669/443151225160990732/492020753907318794). First off, independent of the merits of the decision, @durka is correct that we did not really follow the proper process here.  We ought not to make a decision like this without an FCP to allow for public comment.\n\nTherefore, I am making a formal \"move to merge\" here to allow for this discussion. At the moment, the only thing that has landed is a \"post-parse\" check that issues errors in the event of the disallowed construction -- it'd be relatively easy to roll back if we decide to do that. (As to whether or not to do so, I find myself somewhat torn.)\n\nThe rationale in the meeting was that we had plenty of evidence that there would be no crates affected by this change at all:\n\n- We had complete a crater run that showed zero regressions.\n- We had also done regular-expression based tests that show similar results.\n- The actual breaking pattern is awfully unlikely (`if let false = foo && bar`) though certainly not impossible (e.g., one could imagine macros generating something like this).\n\nAll in all, it did not seem necessary to gate this change on the Edition. There are some advantages to not doing so -- it reduces the code maintenance burden and removes the need to document two variants of the language. But these are more \"tactical\" advantages.\n\nAnd, of course, we can never know with 100% certainty whether anyone is affected. **It would be nice to know if there are any actual crates affected by this decision (whether or not they are on crates.io).** @SimonSapin is correct that we should not be cavalier about making breaking changes."
+    },
+    {
+      "id": 422892583,
+      "author": "rfcbot",
+      "created_at": "2018-09-19T17:36:05Z",
+      "updated_at": "2018-09-20T20:30:54Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @Centril\n* [x] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @nrc\n* [x] @pnkfelix\n* [x] @scottmcm\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 423303130,
+      "author": "rfcbot",
+      "created_at": "2018-09-20T19:25:12Z",
+      "updated_at": "2018-09-20T19:25:12Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/53668#issuecomment-422892583). :bell:"
+    },
+    {
+      "id": 425745491,
+      "author": "rfcbot",
+      "created_at": "2018-09-30T19:34:12Z",
+      "updated_at": "2018-09-30T19:34:12Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/53668#issuecomment-422892583), is now **complete**."
+    }
+  ]
+}

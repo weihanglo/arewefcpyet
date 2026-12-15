@@ -1,0 +1,60 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 11099,
+  "title": "Import `cargo remove` into cargo",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "cassaundra",
+  "created_at": "2022-09-16T22:07:48Z",
+  "closed_at": "2022-10-06T22:54:21Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-cargo",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1252894441,
+      "author": "epage",
+      "created_at": "2022-09-20T20:47:20Z",
+      "updated_at": "2022-09-20T20:47:20Z",
+      "body": "@rfcbot fcp merge\n\nWhile this doesn't require insta-stablization like `cargo-add` did because of the rename from `cargo-rm` to `cargo-remove`, this is also a lot less risky than `cargo-add`, having a much narrower scope and getting more runtime on the design being proposed for merge.  I feel like there is little for us to learn through a separate stablization for this.\n\nLike with cargo-add, there is work deferred out of this PR\n- Add documentation.\n- Add shell completions.\n- Perform GC on workspace dependencies when they are no longer used (see https://github.com/rust-lang/cargo/issues/8415).\n\nWork has already started on these.  So long as merging this PR doesn't happen near the cut to beta, we should be safe deferring these out of this PR (again, like with cargo-add)."
+    },
+    {
+      "id": 1252894462,
+      "author": "rfcbot",
+      "created_at": "2022-09-20T20:47:22Z",
+      "updated_at": "2022-09-26T12:12:48Z",
+      "body": "Team member @epage has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Eh2406\n* [ ] @ehuss\n* [x] @epage\n* [x] @joshtriplett\n* [x] @weihanglo\n\nConcerns:\n\n* ~~cargo-rm alias~~ resolved by https://github.com/rust-lang/cargo/pull/11099#issuecomment-1257939116\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1253001269,
+      "author": "joshtriplett",
+      "created_at": "2022-09-20T23:02:52Z",
+      "updated_at": "2022-09-20T23:02:52Z",
+      "body": "@rfcbot reviewed\n\n@rfcbot concern cargo-rm alias\n\nI do think we should have a cargo-rm alias, to help with transition and keep people's finger-memory working. I think that's worth the additional transition effort."
+    },
+    {
+      "id": 1257939116,
+      "author": "joshtriplett",
+      "created_at": "2022-09-26T12:12:42Z",
+      "updated_at": "2022-09-26T12:12:42Z",
+      "body": "@rfcbot resolved cargo-rm alias"
+    },
+    {
+      "id": 1257939276,
+      "author": "rfcbot",
+      "created_at": "2022-09-26T12:12:50Z",
+      "updated_at": "2022-09-26T12:12:50Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/cargo/pull/11099#issuecomment-1252894462). :bell:"
+    },
+    {
+      "id": 1269926479,
+      "author": "rfcbot",
+      "created_at": "2022-10-06T12:14:19Z",
+      "updated_at": "2022-10-06T12:14:19Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/cargo/pull/11099#issuecomment-1252894462), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

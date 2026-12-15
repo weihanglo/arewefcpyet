@@ -1,0 +1,58 @@
+{
+  "repo": "rust-lang/leadership-council",
+  "number": 343,
+  "title": "Allocate budget for paying for zulip features we need",
+  "kind": "issue",
+  "state": "closed",
+  "author": "oli-obk",
+  "created_at": "2026-10-23T16:11:29Z",
+  "closed_at": "2026-12-04T07:43:46Z",
+  "labels": [
+    "A-budget",
+    "S-triage",
+    "S-waiting-on-review",
+    "T-leadership-council",
+    "budget-ask",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "question",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 7045522316,
+      "author": "oli-obk",
+      "created_at": "2026-11-20T17:00:49Z",
+      "updated_at": "2026-11-20T17:00:49Z",
+      "body": "TLDR: asking for $10k to send to zulip now, see separate issue for future ask(s)\n\nThere are two points that the zulip folk specifically said they could do for a total of $20k. Since we only have $14k left in our budget ([#council > council budget updates @ 💬](https://rust-lang.zulipchat.com/#narrow/channel/392734-council/topic/council.20budget.20updates/near/639721110) + EUR 3k for mods) I want to send $10k to the zulip foundation this year, and will open a separate issue for funds for next year, similarly for things beyond those two points, we will revisit them once these two features are available on our zulip.\n \n1. Pinned messages in topics, including frontend implementation for the web and desktop apps. Zulip folk currently imagine a pinned message will 'stick' to the topic header, in conversation views. Note: while they do anticipate mobile app support for pinned messages to follow, it is considered out of scope for this proposal.\n2. Hardened GitHub profile links. Zulip folk propose implementing this as an organization-level setting. If that administrative setting was switched on for an organization, users would be offered a GitHub authentication flow to confirm they control that account, after which the verified field would be displayed on their user profile.\n\nOne thing that we can get immediately is a clear marker when you're writing to someone who is not a team \n\nIf we were to switch to using [Guest accounts](https://zulip.com/help/guest-users) for users not part of the core development team, we would then have the option to configure a “(guest)” indicator to display next to their name, and/or a warning when drafting a direct message to a guest user. There are also a few things Guests cannot do (also listed at the link above) which may help us decide whether this designation is appropriate for those users.\n\nSee the following links for where some work items are tracked\n\n* https://github.com/zulip/zulip/issues/40752\n* https://github.com/zulip/zulip/issues/40750\n* https://github.com/zulip/zulip/issues/40751\n\n@rfcbot fcp merge leadership-council"
+    },
+    {
+      "id": 7045526210,
+      "author": "rust-rfcbot",
+      "created_at": "2026-11-20T17:00:59Z",
+      "updated_at": "2026-11-23T16:11:51Z",
+      "body": "@oli-obk has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Kobzol\n* [x] @Manishearth\n* [x] @Mark-Simulacrum\n* [ ] @PLeVasseur\n* [x] @lqd\n* [ ] @m-ou-se\n* [x] @oli-obk\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 7049307295,
+      "author": "Kobzol",
+      "created_at": "2026-11-20T19:59:51Z",
+      "updated_at": "2026-11-20T19:59:51Z",
+      "body": "I think that the hardened GitHub profile link support is quite important, and might help prevent certain possible impersonation attacks. In this day and age, I think that is kind a big deal :)\n\nSo if it is possible, for me it would be nice if they could prioritize that (out of the two mentioned features) for the initial $10k. But I only see that as a nice-to-have, not any kind of blocker.\n\nThanks a lot for setting this up with the Zulip Foundation, oli!\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 7106778299,
+      "author": "rust-rfcbot",
+      "created_at": "2026-11-23T16:12:31Z",
+      "updated_at": "2026-11-23T16:12:31Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/leadership-council/issues/343#issuecomment-7045526210). :bell:"
+    },
+    {
+      "id": 7384451041,
+      "author": "rust-rfcbot",
+      "created_at": "2026-12-03T16:12:33Z",
+      "updated_at": "2026-12-03T16:12:33Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/leadership-council/issues/343#issuecomment-7045526210), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

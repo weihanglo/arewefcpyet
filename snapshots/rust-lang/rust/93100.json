@@ -1,0 +1,53 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 93100,
+  "title": "`impl PartialEq<ErrorKind> for io::Error`",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "ChrisDenton",
+  "created_at": "2022-01-20T00:07:29Z",
+  "closed_at": "2022-01-21T17:30:08Z",
+  "labels": [
+    "S-waiting-on-review",
+    "T-libs-api",
+    "needs-fcp",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 1018170269,
+      "author": "joshtriplett",
+      "created_at": "2022-01-21T04:30:25Z",
+      "updated_at": "2022-01-21T04:30:25Z",
+      "body": "@rfcbot merge"
+    },
+    {
+      "id": 1018170279,
+      "author": "rfcbot",
+      "created_at": "2022-01-21T04:30:26Z",
+      "updated_at": "2022-01-21T06:25:05Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Amanieu\n* [ ] @BurntSushi\n* [ ] @dtolnay\n* [x] @joshtriplett\n* [ ] @m-ou-se\n* [ ] @yaahc\n\nConcerns:\n\n* eq-to-wider-category (https://github.com/rust-lang/rust/pull/93100#issuecomment-1018218241)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1018218241,
+      "author": "m-ou-se",
+      "created_at": "2022-01-21T06:24:59Z",
+      "updated_at": "2022-01-21T06:24:59Z",
+      "body": "I'm not convinced it makes sense to consider an error and the wider category it falls into as 'equal'. This seems similar to adding `PartialEq<FpCategory> for f64` to allow `1.0 == FpCategory::Normal`.\n\nBeing able to skip `.kind()` doesn't seem that useful, and skipping that method call hides that an `io::Error` contains more information than just the `io::ErrorKind`.\n\n(The PartialEq documentation even warns against \"a comparison like the one above, which ignores some fields of the struct\".)\n\n@rfcbot concern eq-to-wider-category"
+    },
+    {
+      "id": 1018714300,
+      "author": "joshtriplett",
+      "created_at": "2022-01-21T17:26:57Z",
+      "updated_at": "2022-01-21T17:26:57Z",
+      "body": "@rfcbot cancel"
+    },
+    {
+      "id": 1018714314,
+      "author": "rfcbot",
+      "created_at": "2022-01-21T17:26:58Z",
+      "updated_at": "2022-01-21T17:26:58Z",
+      "body": "@joshtriplett proposal cancelled."
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 74985,
+  "title": "Tracking Issue for slice::array_chunks",
+  "kind": "issue",
+  "state": "closed",
+  "author": "lcnr",
+  "created_at": "2020-07-31T19:18:38Z",
+  "closed_at": "2025-07-29T05:29:06Z",
+  "labels": [
+    "A-array",
+    "A-const-generics",
+    "A-slice-vec",
+    "C-tracking-issue",
+    "F-generic_const_exprs",
+    "I-libs-radar",
+    "P-low",
+    "T-libs-api"
+  ],
+  "comments": [
+    {
+      "id": 2751861090,
+      "author": "Amanieu",
+      "created_at": "2025-03-25T16:34:01Z",
+      "updated_at": "2025-03-25T16:34:01Z",
+      "body": "We discussed this in the libs-api meeting today. Overall we are happy with the current behavior using a runtime panic. Although a compile-time warning would be helpful, the scenario where it would be most useful likely involves generic wrappers forwarding `N` and we can only really warn at the immediate call site of `array_chunks` where `N` is not yet known.\n\n@rfcbot merge"
+    },
+    {
+      "id": 2751861204,
+      "author": "rfcbot",
+      "created_at": "2025-03-25T16:34:04Z",
+      "updated_at": "2025-03-25T21:37:24Z",
+      "body": "Team member @Amanieu has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [x] @m-ou-se\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2752109348,
+      "author": "rfcbot",
+      "created_at": "2025-03-25T18:01:57Z",
+      "updated_at": "2025-03-25T18:01:57Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/74985#issuecomment-2751861204). :bell:"
+    },
+    {
+      "id": 2769936734,
+      "author": "Amanieu",
+      "created_at": "2025-04-01T16:32:23Z",
+      "updated_at": "2025-04-01T16:32:23Z",
+      "body": "@rfcbot cancel"
+    },
+    {
+      "id": 2769936833,
+      "author": "rfcbot",
+      "created_at": "2025-04-01T16:32:25Z",
+      "updated_at": "2025-04-01T16:32:25Z",
+      "body": "@Amanieu proposal cancelled."
+    },
+    {
+      "id": 2769963395,
+      "author": "Amanieu",
+      "created_at": "2025-04-01T16:43:29Z",
+      "updated_at": "2025-04-01T16:43:29Z",
+      "body": "In the @rust-lang/libs-api meeting today we discussed the specific methods that we are considering stabilizing. We decided to only stabilize the `as_chunks` methods which return slices and leave the methods returning an iterator as unstable.\n\nMethods being stabilized are:\n```rust\nimpl [T] {\n    const fn as_chunks<const N: usize>(&self) -> (&[[T; N]], &[T]);\n    const fn as_rchunks<const N: usize>(&self) -> (&[T], &[[T; N]]);\n    const unsafe fn as_chunks_unchecked<const N: usize>(&self) -> &[[T; N]];\n    const fn as_chunks_mut<const N: usize>(&mut self) -> (&mut [[T; N]], &mut [T]);\n    const fn as_rchunks_mut<const N: usize>(&mut self) -> (&mut [T], &mut [[T; N]]);\n    const unsafe fn as_chunks_unchecked_mut<const N: usize>(&mut self) -> &mut [[T; N]];\n}\n```\n\n@rfcbot merge"
+    },
+    {
+      "id": 2769963476,
+      "author": "rfcbot",
+      "created_at": "2025-04-01T16:43:31Z",
+      "updated_at": "2025-04-01T20:23:21Z",
+      "body": "Team member @Amanieu has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [ ] @m-ou-se\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2770600437,
+      "author": "rfcbot",
+      "created_at": "2025-04-01T20:24:34Z",
+      "updated_at": "2025-04-01T20:24:34Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/74985#issuecomment-2769963476). :bell:"
+    },
+    {
+      "id": 2797951535,
+      "author": "rfcbot",
+      "created_at": "2025-04-11T20:28:19Z",
+      "updated_at": "2025-04-11T20:28:19Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/74985#issuecomment-2769963476), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    },
+    {
+      "id": 3024465102,
+      "author": "Amanieu",
+      "created_at": "2025-07-01T15:13:09Z",
+      "updated_at": "2025-07-01T15:13:09Z",
+      "body": "We discussed this again the @rust-lang/libs-api meeting and concluded that there is little use for an `array_chunks` iterator when we already have `as_chunks`. As such we would like to remove this unstable API.\n\n@rfcbot close"
+    }
+  ]
+}

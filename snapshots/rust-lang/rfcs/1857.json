@@ -1,0 +1,81 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 1857,
+  "title": "Stabilize drop order",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "aochagavia",
+  "created_at": "2017-01-19T13:09:20Z",
+  "closed_at": "2017-07-03T18:31:04Z",
+  "labels": [
+    "A-drop",
+    "A-machine",
+    "T-lang",
+    "final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 280378443,
+      "author": "nikomatsakis",
+      "created_at": "2017-02-16T16:19:27Z",
+      "updated_at": "2017-02-16T16:20:09Z",
+      "body": "@rfcbot fcp merge\n\nI'd like to move that we **merge** this RFC. The RFC proposes that we document the current drop order and commit to not changing it. The counterarguments raised thus far in the thread are as follows:\n\n- We should leave the order undefined, because it's bad style to rely on it and because we may want to change it if we change the representation so as to optimize (e.g., [1](https://github.com/rust-lang/rfcs/pull/1857#issuecomment-275808433) and [2](https://github.com/rust-lang/rfcs/pull/1857#issuecomment-273774983))\n    - Users can control drop order manually if desired by overriding `Drop` (and maybe using `union`).\n    - Counterarguments:\n        - [Predictability matters more](https://github.com/rust-lang/rfcs/pull/1857#issuecomment-276648561)\n        - Users can still optimize by reordering fields\n        - There is existing code that relies on the current drop order\n- We should adopt a more uniform order than the one we currently have, and in particular drop in reverse order of construction (e.g., [1](https://github.com/rust-lang/rfcs/pull/1857#issuecomment-279130439))\n    - Counterarguments:\n        - There is existing code that relies on the current drop order\n        - In some cases, such as arrays, dropping in-order has been shown to be empirically faster, albeit in microbenchmarks.\n\nFor me personally, the bottom line is the following:\n\n(a) I have a preference for defining execution order\n(b) I know existing code relies on this\n(c) I don't see any strong benefits to changing the existing order nor to leaving it undefined\n\n\n"
+    },
+    {
+      "id": 280378450,
+      "author": "rfcbot",
+      "created_at": "2017-02-16T16:19:27Z",
+      "updated_at": "2017-03-10T00:26:31Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @aturon\n* [x] @eddyb\n* [x] @nikomatsakis\n* [x] @nrc\n* [x] @pnkfelix\n* [x] @withoutboats\n\nConcerns:\n\n* internal-references-future-proofing (https://github.com/rust-lang/rfcs/issues/1857#issuecomment-281350720)\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/dikaiosune/rust-dashboard/blob/master/RFCBOT.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 281350720,
+      "author": "pnkfelix",
+      "created_at": "2017-02-21T13:56:36Z",
+      "updated_at": "2017-02-21T14:09:28Z",
+      "body": "@rfcbot concern internal-references-future-proofing\n\n@jpernst makes two claims in a [comment](https://github.com/rust-lang/rfcs/pull/1857#issuecomment-280962463), contingent on *if* Rust is ever extended to allow internal references within structures (aka \"self-referential structs\"), then:\n * claim 1: the current forward drop order would require people to order their fields so that references come before the target (because the self-references might be wrapped in values that override `Drop` and access the referenced data in their destructors), and \n * claim 2: it is more natural for the most dependent field to come last, analogously to how things are ordered in stack frames.\n\nI want to highlight this point because it is not captured in the current [discussion summary](https://github.com/rust-lang/rfcs/pull/1857#issuecomment-280378443).\n\n### Regarding the two claims\n\nI agree with the first claim, at least in terms of how the struct definition is written, unless some strange exceptions were made as part of adding support for self-referential structures.\n\nI interpret the second claim to only be about struct literal expressions, not struct definitions. It is worth noting that the field ordering for non-tuple struct literals is not constrained by the definition order. So I think the second claim is *really* only about tuple struct literals where one does not use `feature(relaxed_adts)` to initialize the fields via their numeric id's.\n\nSo... the second claim is arguably about a somewhat narrow class of syntax construction, that one should be able to \"reasonably\" workaround by the time this hypothetical self-referential structure feature were to land.\n\nAdmission: I have in the past dismissed this concern (see [comment](https://github.com/rust-lang/rfcs/issues/744#issuecomment-132324686) from issue #744)), but with more recent discussion of immovable values (#1858), I've become more optimistic that we might actually add self-referential structures at some point, and so I'd like to make sure we explicitly acknowledge the drawback."
+    },
+    {
+      "id": 285511463,
+      "author": "pnkfelix",
+      "created_at": "2017-03-09T22:59:58Z",
+      "updated_at": "2017-03-09T22:59:58Z",
+      "body": "@rfcbot resolved internal-references-future-proofing\n\n(as noted above, I was convinced by @nikomatsakis argument that if we do add support for internal references, we can and probably will also add some simple way to control the drop order for such cases to ensure that dropck constraints are satisfied.)"
+    },
+    {
+      "id": 286260953,
+      "author": "aturon",
+      "created_at": "2017-03-13T22:16:10Z",
+      "updated_at": "2017-03-13T22:16:10Z",
+      "body": "@rfcbot resolved internal-references-future-proofing"
+    },
+    {
+      "id": 299332747,
+      "author": "nikomatsakis",
+      "created_at": "2017-05-04T23:02:51Z",
+      "updated_at": "2017-05-04T23:02:51Z",
+      "body": "All right, I think this has sat long enough. Let's reach a decision. Ultimately, I still don't see much value in changing things. I propose we merge the RFC as is.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 299332748,
+      "author": "rfcbot",
+      "created_at": "2017-05-04T23:02:52Z",
+      "updated_at": "2017-06-15T11:51:19Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @aturon\n* [x] @eddyb\n* [x] @nikomatsakis\n* [x] @nrc\n* [x] @pnkfelix\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/dikaiosune/rust-dashboard/blob/master/RFCBOT.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 308712033,
+      "author": "rfcbot",
+      "created_at": "2017-06-15T12:10:32Z",
+      "updated_at": "2017-06-15T12:10:32Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/1857#issuecomment-299332748). :bell:"
+    },
+    {
+      "id": 310900030,
+      "author": "rfcbot",
+      "created_at": "2017-06-25T12:30:59Z",
+      "updated_at": "2017-06-25T12:30:59Z",
+      "body": "The final comment period is now complete."
+    }
+  ]
+}

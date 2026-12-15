@@ -1,0 +1,76 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 74372,
+  "title": "Tracking issue for WebAssembly SIMD support",
+  "kind": "issue",
+  "state": "closed",
+  "author": "alexcrichton",
+  "created_at": "2020-07-15T17:00:30Z",
+  "closed_at": "2021-06-11T07:44:57Z",
+  "labels": [
+    "A-SIMD",
+    "C-tracking-issue",
+    "O-wasm",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 832838289,
+      "author": "joshtriplett",
+      "created_at": "2021-05-05T16:36:21Z",
+      "updated_at": "2021-05-05T16:36:21Z",
+      "body": "I think it's appropriate to start checking for consensus here, and we can use concerns to track blockers.\n\n@rfcbot merge\n\nstdarch needs an update to a version matching the proposal:\n@rfcbot concern update-stdarch\n\nI'd love to see `#[target_feature]` made safe on wasm targets, if that's feasible and not excessively difficult, to avoid having to make a transition in the future:\n@rfcbot concern wasm-safe-target-feature"
+    },
+    {
+      "id": 832838296,
+      "author": "rfcbot",
+      "created_at": "2021-05-05T16:36:22Z",
+      "updated_at": "2021-05-20T22:00:36Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [ ] @m-ou-se\n* [x] @sfackler\n* [x] @yaahc\n\nConcerns:\n\n* ~~load/store intrinsics~~ resolved by https://github.com/rust-lang/rust/issues/74372#issuecomment-835380540\n* ~~update-stdarch~~ resolved by https://github.com/rust-lang/rust/issues/74372#issuecomment-845505450\n* ~~wasm-safe-target-feature~~ resolved by https://github.com/rust-lang/rust/issues/74372#issuecomment-844398455\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 833972872,
+      "author": "Amanieu",
+      "created_at": "2021-05-07T00:36:06Z",
+      "updated_at": "2021-05-07T00:36:32Z",
+      "body": "My [concerns](https://github.com/rust-lang/rust/issues/74372#issuecomment-803545958) about the `load`/`store` intrinsics still stand.\n\nMost of these can be replaced with another intrinsic plus a normal Rust load/store, which has the main advantage of being able to work with safe references instead of raw pointers. This allows Wasm SIMD intrinsics to be used without any unsafe code.\n\nIIRC LLVM currently doesn't support the necessary patterns to turn these combinations into a single wasm instruction, but this seems like a limitation that could be overcome with time.\n\n@rfcbot concern load/store intrinsics"
+    },
+    {
+      "id": 835380540,
+      "author": "Amanieu",
+      "created_at": "2021-05-08T14:15:50Z",
+      "updated_at": "2021-05-08T14:15:50Z",
+      "body": "After thinking about it a bit, I'll withdraw my objection. When LLVM becomes able to recognize load/store patterns then people will simply move away from using these intrinsics and will use normal Rust operations instead.\n\n@rfcbot resolve load/store intrinsics"
+    },
+    {
+      "id": 844398455,
+      "author": "joshtriplett",
+      "created_at": "2021-05-19T19:20:13Z",
+      "updated_at": "2021-05-19T19:20:13Z",
+      "body": "https://github.com/rust-lang/rust/pull/84988 is now in FCP, so:\n\n@rfcbot resolved wasm-safe-target-feature"
+    },
+    {
+      "id": 845505450,
+      "author": "joshtriplett",
+      "created_at": "2021-05-20T22:00:33Z",
+      "updated_at": "2021-05-20T22:00:33Z",
+      "body": "Per https://github.com/rust-lang/rust/issues/74372#issuecomment-835696632 :\n\n@rfcbot resolved update-stdarch"
+    },
+    {
+      "id": 845505480,
+      "author": "rfcbot",
+      "created_at": "2021-05-20T22:00:37Z",
+      "updated_at": "2021-05-20T22:00:37Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/74372#issuecomment-832838296). :bell:"
+    },
+    {
+      "id": 851067948,
+      "author": "rfcbot",
+      "created_at": "2021-05-30T22:02:41Z",
+      "updated_at": "2021-05-30T22:02:41Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/74372#issuecomment-832838296), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

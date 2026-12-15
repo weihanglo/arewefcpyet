@@ -1,0 +1,40 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 14980,
+  "title": "simplify SourceID Ord/Eq",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "Eh2406",
+  "created_at": "2024-12-24T19:29:23Z",
+  "closed_at": "2025-01-07T20:04:57Z",
+  "labels": [
+    "S-waiting-on-review",
+    "T-cargo",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 2561477795,
+      "author": "weihanglo",
+      "created_at": "2024-12-24T22:40:01Z",
+      "updated_at": "2024-12-24T22:40:01Z",
+      "body": "@rfcbot fcp merge\n\nI propose to the team to merge this. See the comment in 2a9527be4926c75f99030d76cc6715641acf48b9 for detailed explanation.\n\ntl;dr\n\n* Cargo can never have two `SourceId`s with everything the same except for the `url` field, because when interning, we hash only `kind`, `precise`, and `canonical_url`, not `url`.\n* One of the risks we can think of is described in https://github.com/rust-lang/cargo/pull/14980?new_mergebox=true#issuecomment-2561384117\n* The other one might be a `path` dependency having a path ending with `.git` [got chopped off](https://github.com/rust-lang/cargo/blob/c86f4b3a1b153218e6e50861214b0b4b4e695f23/src/cargo/util/canonical_url.rs?plain=1#L49-L57), making the package order different in lockfile. I also think this is a weird use case we can ignore.\n\nIf there is any implication we're missing here, please call it out!\n\n\n\n\n\n\n"
+    },
+    {
+      "id": 2561477810,
+      "author": "rfcbot",
+      "created_at": "2024-12-24T22:40:04Z",
+      "updated_at": "2025-01-07T17:20:10Z",
+      "body": "Team member @weihanglo has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Eh2406\n* [x] @Muscraft\n* [x] @Rustin170506\n* [x] @arlosi\n* [x] @ehuss\n* [x] @epage\n* [ ] @joshtriplett\n* [x] @weihanglo\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2575672793,
+      "author": "rfcbot",
+      "created_at": "2025-01-07T16:07:41Z",
+      "updated_at": "2025-01-07T16:07:41Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/cargo/pull/14980#issuecomment--1733489486). :bell:"
+    }
+  ]
+}

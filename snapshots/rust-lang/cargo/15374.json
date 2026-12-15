@@ -1,0 +1,64 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 15374,
+  "title": "Add `http.proxy-cainfo` config for proxy certs",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "koxu1996",
+  "created_at": "2025-04-01T08:38:17Z",
+  "closed_at": "2025-06-27T16:48:03Z",
+  "labels": [
+    "A-configuration",
+    "A-documenting-cargo-itself",
+    "A-networking",
+    "S-waiting-on-review",
+    "T-cargo",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 2791032749,
+      "author": "weihanglo",
+      "created_at": "2025-04-09T21:26:18Z",
+      "updated_at": "2025-06-04T01:46:23Z",
+      "body": "@rfcbot fcp merge\n\nI propose to the team that we merge and insta-stabilize the `http.proxy-cainfo` config.\n\n### What is being stabilized\n\nThe `http.proxy-cainfo` config. It provides a way to set Certificate Authority (CA) bundle independently to `http.cainfo`  which also affects non-proxy requests.\n\n### How is this useful\n\nThis `http.proxy-cainfo` and `http.cainfo` separation is useful in environments where the proxy uses an internal or self-signed certificate that should not be trusted for all HTTPS connections. For example, in a corporate network, you can use `http.proxy-cainfo` to trust the proxy’s certificate without compromising how Cargo validates crates.io or other HTTPS hosts.\n\n* Without `http.proxy-cainfo`, adding internal CA to `http.cainfo` will give it too much trust. For example, if the proxy is comproised, with cainfo separations, traffic to crates.io would not be affected or will reject the connection.\n* Changing System CA is usually not an option for non-root user\n* Disable certificate checks completely is not in scope of this discussion.\n"
+    },
+    {
+      "id": 2791032791,
+      "author": "rfcbot",
+      "created_at": "2025-04-09T21:26:20Z",
+      "updated_at": "2025-06-17T14:12:27Z",
+      "body": "Team member @weihanglo has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @0xPoe\n* [x] @Eh2406\n* [ ] @Muscraft\n* [x] @arlosi\n* [x] @ehuss\n* [x] @epage\n* [x] @joshtriplett\n* [x] @weihanglo\n\nConcerns:\n\n* ~~need-rationale-other-than-curl-bug~~ resolved by https://github.com/rust-lang/cargo/pull/15374#issuecomment-2935531064\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2805478898,
+      "author": "joshtriplett",
+      "created_at": "2025-04-15T14:32:10Z",
+      "updated_at": "2025-04-15T14:32:57Z",
+      "body": "@rfcbot concern need-rationale-other-than-curl-bug\n\nAccording to https://github.com/rust-lang/cargo/issues/15376 , it sounds like the `curl` command-line tool automatically uses the non-proxy CA info as the proxy CA info, if no proxy CA info is specifically provided. This behavior doesn't occur in libcurl, or in other clients like cargo.\n\nI think it'd be appropriate for cargo to implement the same behavior as the curl command-line tool. That would make this use case work automatically, without requiring configuration.\n\nThere may still be a reason to have this separate configuration, but we'd need a separate motivation for it *other* than the case where the proxy needs a system CA certificate and this config is being used to work around us not automatically using that."
+    },
+    {
+      "id": 2935531064,
+      "author": "joshtriplett",
+      "created_at": "2025-06-03T14:21:49Z",
+      "updated_at": "2025-06-03T14:21:49Z",
+      "body": "OK, if I understand correctly, the rationale here is that you want to use a given CA for the proxy, but *not* permit that CA for the server accessed through the proxy?\n\nAssuming this is an accurate summary of the use case:\n\n@rfcbot resolved need-rationale-other-than-curl-bug"
+    },
+    {
+      "id": 2980555788,
+      "author": "rfcbot",
+      "created_at": "2025-06-17T14:14:22Z",
+      "updated_at": "2025-06-17T14:14:22Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/cargo/pull/15374#issuecomment-2791032791). :bell:"
+    },
+    {
+      "id": 3013232243,
+      "author": "rfcbot",
+      "created_at": "2025-06-27T14:15:46Z",
+      "updated_at": "2025-06-27T14:15:46Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/cargo/pull/15374#issuecomment-2791032791), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

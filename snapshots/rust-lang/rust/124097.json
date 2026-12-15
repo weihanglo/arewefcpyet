@@ -1,0 +1,64 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 124097,
+  "title": "Add `IntoIterator` for `Box<[T]>` + edition 2024-specific lints",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "compiler-errors",
+  "created_at": "2024-04-17T21:10:35Z",
+  "closed_at": "2024-05-21T12:49:08Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-lang",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "needs-fcp",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 2062631090,
+      "author": "tmandry",
+      "created_at": "2024-04-17T23:11:26Z",
+      "updated_at": "2024-04-17T23:11:26Z",
+      "body": "I looked over the PR and I think we can kick off FCP in tandem with code review. The implementation includes a full migration that behaves as I'd expect.\n\n@rust-lang/lang Are we okay with applying the same method resolution hack used for slices in 2021 to boxed slices in 2024?\n\n@rust-lang/libs-api Are we okay with insta-stabilizing `impl<T> IntoIterator for Box<[T]>` and applying the method resolution hack?\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 2062631109,
+      "author": "rfcbot",
+      "created_at": "2024-04-17T23:11:28Z",
+      "updated_at": "2024-04-30T13:37:57Z",
+      "body": "Team member @tmandry has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [x] @m-ou-se\n* [x] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n* [x] @tmandry\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2064431130,
+      "author": "scottmcm",
+      "created_at": "2024-04-18T16:21:37Z",
+      "updated_at": "2024-04-18T16:21:37Z",
+      "body": "No lang concerns from me!\n@rfcbot reviewed\n\n> The `IntoIterator` impl using `vec::IntoIter<I, A>` for `Box<[T]>` strikes me as a little odd, since `Box<[T]>` isn't a `Vec`.\n\nTo me this makes sense, and parallels how when you collect into a `Box<[T]>` it works by just first collecting into a `Vec<T>` because those have the same needs.  The `IntoIterator` for a boxed slice fundamentally needs 4 things: the pointer from the allocator, the capacity that was allocated (to deallocate properly), and because it's double-ended the pointers/indexes to the front and back of the not-yet-moved-out part.\n\nThose are exactly the same needs that `Vec` has for `IntoIterator`, so the same type seems fine.  And it means that (non-guaranteed) specialization optimizations we already have like \"collecting a `vec::IntoIter` into a `VecDeque` is O(1)\" will automatically apply without needing to repeat them.\n\nSaid otherwise, the core differences of Box vs Vec here is the `cap == len` property, but that doesn't hold for iterators after `next_back` anyway, so I don't think the `IntoIterator` type could take advantage of it in any way, so it doesn't need to be a separate type."
+    },
+    {
+      "id": 2075257479,
+      "author": "nikomatsakis",
+      "created_at": "2024-04-24T15:41:57Z",
+      "updated_at": "2024-04-24T15:41:57Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 2075257799,
+      "author": "rfcbot",
+      "created_at": "2024-04-24T15:42:06Z",
+      "updated_at": "2024-04-24T15:42:06Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/124097#issuecomment-2062631109). :bell:"
+    },
+    {
+      "id": 2094266660,
+      "author": "rfcbot",
+      "created_at": "2024-05-04T15:43:25Z",
+      "updated_at": "2024-05-04T15:43:25Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/124097#issuecomment-2062631109), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 2229,
+  "title": "Closures Capture Disjoint Fields",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "samsartor",
+  "created_at": "2017-11-29T02:53:42Z",
+  "closed_at": "2018-08-19T08:58:10Z",
+  "labels": [
+    "A-borrowck",
+    "A-closures",
+    "A-expressions",
+    "A-product-types",
+    "A-typesystem",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 384735983,
+      "author": "nikomatsakis",
+      "created_at": "2018-04-26T18:07:42Z",
+      "updated_at": "2018-04-26T18:07:42Z",
+      "body": "@rfcbot fcp merge\n\nI propose that we **accept** this RFC, which addresses a clear ergonomic stumbling block. There are a few nits I'd like to see updated, but I thought I might as well get the FCP underway. "
+    },
+    {
+      "id": 384735991,
+      "author": "rfcbot",
+      "created_at": "2018-04-26T18:07:43Z",
+      "updated_at": "2018-07-27T17:39:39Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @nrc\n* [x] @pnkfelix\n* [x] @scottmcm\n* [ ] @withoutboats\n\nConcerns:\n\n* ~~box-as-special-case~~ resolved by https://github.com/rust-lang/rfcs/issues/2229#issuecomment-408093811\n* ~~optimized-implementation-possible~~ resolved by https://github.com/rust-lang/rfcs/issues/2229#issuecomment-407850941\n* ~~true-lvalue~~ resolved by https://github.com/rust-lang/rfcs/issues/2229#issuecomment-408093918\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 384736076,
+      "author": "nikomatsakis",
+      "created_at": "2018-04-26T18:07:56Z",
+      "updated_at": "2018-04-26T18:07:56Z",
+      "body": "@rfcbot concern box-as-special-case\n\nI'd like to see an unresolved question about how to handle `Box`"
+    },
+    {
+      "id": 384736264,
+      "author": "nikomatsakis",
+      "created_at": "2018-04-26T18:08:25Z",
+      "updated_at": "2018-04-26T18:08:25Z",
+      "body": "@rfcbot concern true-lvalue\n\nI'd like to see \"true lvalue\" more precisely defined, maybe as [laid out here](https://github.com/rust-lang/rfcs/pull/2229#issuecomment-384734792)."
+    },
+    {
+      "id": 384747245,
+      "author": "joshtriplett",
+      "created_at": "2018-04-26T18:37:46Z",
+      "updated_at": "2018-04-26T19:09:19Z",
+      "body": "@rfcbot concern optimized-implementation-possible\nI'd like to see an explicit mention in the RFC that we'd *like* to see this implemented in a way that still only passes the top-level object rather than passing all the individual fields, but that we also don't know if that optimized implementation will produce difficulties, and we don't know how expensive the unoptimized version might be in practice.\n\nWe've discussed that in this thread, but that needs capturing in the RFC."
+    },
+    {
+      "id": 384764973,
+      "author": "samsartor",
+      "created_at": "2018-04-26T19:38:48Z",
+      "updated_at": "2018-04-26T19:38:48Z",
+      "body": "@rfcbot @joshtriplett @nikomatsakis  Thanks for all the feedback! I'm in the middle of Finals, so it might be a few weeks before I finish making all the changes. Still, I'll get on it ASAP."
+    },
+    {
+      "id": 407784649,
+      "author": "nikomatsakis",
+      "created_at": "2018-07-25T14:58:11Z",
+      "updated_at": "2018-07-25T14:58:40Z",
+      "body": "@rfcbot fcp merge\n\nArgh, I apologize @samsartor for the ungodly delay. Thank you for the pings. I believe your unresolved question sets covers all my concerns, and I personally keep stubbing my toe on this proposal, so I am kind of eager to have it implemented. ;) I therefore propose that we **merge** this RFC.\n\nTo summarize, as @samsartor wrote in the header:\n\n> Closures will capture individual fields and not the whole struct when possible.\n\ne.g., if you write `|| drop(foo.a)`, then you can access `foo.b` from the rest of the function (which is not true today, since the closure would capture `foo` in its entirety).\n\nThere are a number of edge cases, described in the unresolved questions section of the RFC. I'll copy them here, along with a few brief comments for context. Actually in some cases I think that the \"unresolved questions\" are probably fairly clear, and I think that in those cases I'd probably just remove them from the RFC, but I don't see how it does much harm either way:\n\n- How to optimize pointers. Can borrows that all reference parts of the same\nobject be stored as a single pointer? How should this optimization be\nimplemented (e.g. a special `repr`, refinement typing)?\n  - This seems like a purely \"implementation\" issue for the most part.\n- Any reason for non-overloaded index-by-constant to be pre-evaluated? It is\ntechnically pure. Could this be left as an implementation/optimization\ndecision?\n    - This comes down to whether e.g. `foo[3].x` would capture `foo` or just `foo[3].x`.\n    - I don't think there is much reason to support that, though -- if this is a shared borrow, then borrowing just `foo` is also ok. If this is a mut borrow, then the borrow-checker wouldn't permit borrows from other indices anyway, so you might as well capture `foo[3].x`. We don't allow moves from individual indices.\n- How to signal that a function is pure. Is this even needed/wanted? Any other\nplaces where the language could benefit?\n    - I think this is orthogonal from this RFC really and would be an RFC of its own.\n- Should `Box` be special?\n    - I think this is orthogonal from this RFC really -- NLL has already basically decided to make `Box` special in other, comparable cases, so it seems like we should be consistent here.\n- Drop order can change as a result of this RFC, is this a real stability problem? It is hard to imagine this breaking anything in the rust ecosystem.\n    - This is specifically referring, I believe, to the case of capturing `foo.a` instead of `foo` -- in which case the other fields of `foo` might get dropped at another time. **We do have to resolve this** -- but I do think we want to implement first so that we can run some tests to observe the impact and so forth.\n- Would lifetime changes be more breaking after NLL is stabilized?\n    - I actually don't understand this but I think the answer is basically \"no\"...?\n- How to avoid breaking changes if needed.\n    - Also not sure what this is referring to."
+    },
+    {
+      "id": 407850941,
+      "author": "joshtriplett",
+      "created_at": "2018-07-25T18:27:07Z",
+      "updated_at": "2018-07-25T18:27:07Z",
+      "body": "@rfcbot resolved optimized-implementation-possible\n\nThe notes in the RFC address all my concerns."
+    },
+    {
+      "id": 408093811,
+      "author": "nikomatsakis",
+      "created_at": "2018-07-26T13:16:55Z",
+      "updated_at": "2018-07-26T13:16:55Z",
+      "body": "@rfcbot resolve box-as-special-case\n\n"
+    },
+    {
+      "id": 408093918,
+      "author": "nikomatsakis",
+      "created_at": "2018-07-26T13:17:12Z",
+      "updated_at": "2018-07-26T13:17:12Z",
+      "body": "@rfcbot resolve true-lvalue"
+    },
+    {
+      "id": 408410037,
+      "author": "rfcbot",
+      "created_at": "2018-07-27T12:54:05Z",
+      "updated_at": "2018-07-27T12:54:05Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2229#issuecomment-384735991). :bell:"
+    },
+    {
+      "id": 410699084,
+      "author": "rfcbot",
+      "created_at": "2018-08-06T12:58:08Z",
+      "updated_at": "2018-08-06T12:58:08Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2229#issuecomment-384735991), is now **complete**."
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 146220,
+  "title": "feat(rustdoc): stabilize `--emit` flag",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "weihanglo",
+  "created_at": "2025-09-05T00:00:58Z",
+  "closed_at": "2026-05-14T19:02:37Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-rustdoc",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "needs-fcp",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 3740443342,
+      "author": "GuillaumeGomez",
+      "created_at": "2026-01-12T20:53:24Z",
+      "updated_at": "2026-02-20T19:21:38Z",
+      "body": "@rfcbot fcp merge"
+    },
+    {
+      "id": 3740443435,
+      "author": "rust-rfcbot",
+      "created_at": "2026-01-12T20:53:26Z",
+      "updated_at": "2026-02-20T19:21:43Z",
+      "body": "Error encounted:\nProvided team `` is invalid"
+    },
+    {
+      "id": 3740447820,
+      "author": "GuillaumeGomez",
+      "created_at": "2026-01-12T20:54:14Z",
+      "updated_at": "2026-01-12T20:54:14Z",
+      "body": "@rfcbot fcp merge rustdoc"
+    },
+    {
+      "id": 3740447985,
+      "author": "rust-rfcbot",
+      "created_at": "2026-01-12T20:54:17Z",
+      "updated_at": "2026-05-05T20:47:16Z",
+      "body": "Team member @GuillaumeGomez has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @GuillaumeGomez\n* [x] @Manishearth\n* [x] @aDotInTheVoid\n* [x] @camelid\n* [x] @fmease\n* [ ] @lolbinarycat\n* [x] @notriddle\n* [x] @yotamofek\n\nConcerns:\n\n* ~~interaction-with-other-modes~~ resolved by https://github.com/rust-lang/rust/pull/146220#issuecomment-4245935143\n* ~~naming~~ resolved by https://github.com/rust-lang/rust/pull/146220#issuecomment-4039187684\n* ~~outdir-not-honored~~ resolved by https://github.com/rust-lang/rust/pull/146220#issuecomment-3997425933\n* ~~tiny-stab-report~~ resolved by https://github.com/rust-lang/rust/pull/146220#issuecomment-4245935143\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3936957755,
+      "author": "fmease",
+      "created_at": "2026-02-20T20:19:59Z",
+      "updated_at": "2026-02-23T15:01:56Z",
+      "body": "@rfcbot reviewed\n\n> Do we want a stabilization report?\n\nI'd like to have a tiny stabilization report, just a few sentences esp. around the motivation would be great. For example, it's unclear to me right now whether Cargo is only interested in `--emit=dep-info` or if it also cares about the other two options `toolchain-shared-resources` & `invocation-specific` or rather the mechanism they enable, namely *suppressing* the emission of invocation-specific artifacts (via `--emit=toolchain-shared-resources` (sic!)) and shared resources (via `--emit=invocation-specific` (sic!)). That'd be useful to know imo.\n\n@rfcbot concern tiny-stab-report\n\nI've noticed that `--emit=depinfo` (i.e., default path) doesn't put the `*.d` file into the outdir but instead in the CWD. rustc does put in in the CWD by default but that's because the default outdir is the CWD. However, for rustdoc it's `doc/`. If you give rustc an `--outdir=<DIR>` it does put the `*.d` file into `<DIR>` while rustdoc completely ignores `--outdir=<DIR>` for depinfo.\n\nCould we please honor the outdir?\n\n@rfcbot concern outdir-not-honored\n\n(minor bikeshedding) Re. the naming of `toolchain-shared-resources` and `invocation-specific`, it feels slightly off to me. I'll retract my concern immediately if everyone else is fine with these terms.\n\nE.g., seeing the word *toolchain* in the context of the `rustdoc` binary seems a bit \"weird\". The (often rustup) toolchain is the set of `rustc`+`rustdoc`+docs+other components, they live at different level of abstraction? `version-specific-shared-resources` feels more natural, maybe? Although at this point, I'd just go with `shared-resources`. Isn't it obvious that these shared resources aren't stable across versions? If we hypothetically had a \"stable rustdoc ABI\", `stable-shared-resources` would do the trick, wouldn't it?\n\nRe. `--emit=invocation-specific`, we're emitting an adjective here. I know, this is pure bikeshedding at this point and a noun like `invocation-specific-data` is hardly better?\n\n@rfcbot concern naming\n\nLastly, what should we do if the user passes (stable) `--test` or (unstable) `--output-format=doctest`? Or if the user passes a `*.md` Markdown file to rustdoc (stable)? At the moment, `--emit=dep-info` doesn't emit any `*.d` file in these three cases because they take completely different execution paths in rustdoc. I'm leaning towards rejecting `--emit=dep-info` in these cases or is that too strict / artificially restricted? Or do we want to follow rustc's example: Under `--test --emit=dep-info` it doesn't generate any (test) binary, it only emits a `*.d` file.\n\n@rfcbot concern interaction-with-other-modes\n\n---\n\nThe following isn't an official concern and only tangentially related. I'm wondering whether `--output-format=doctests` (#134529) should actually be `--emit=doctests`. I'd also like to CC the proposed `--print` (#151618, print requests like rustc) for visibility, too. They're distinct but quite similar (I guess print requests are completely non-normal execution and emissions \"happen on the side\" during normal execution but they can also make execution halt early?)."
+    },
+    {
+      "id": 3997425933,
+      "author": "fmease",
+      "created_at": "2026-03-04T13:04:28Z",
+      "updated_at": "2026-03-04T13:04:28Z",
+      "body": "@rfcbot resolve outdir-not-honored\n\nFixed in #153003. Thanks, notriddle!"
+    },
+    {
+      "id": 4039187684,
+      "author": "fmease",
+      "created_at": "2026-03-11T13:23:43Z",
+      "updated_at": "2026-03-11T13:23:43Z",
+      "body": "@rfcbot resolve naming\n\nFixed in #153460. Thanks, notriddle! If you disagree with the new names that were chosen please raise a new pFCP concern!"
+    },
+    {
+      "id": 4245935143,
+      "author": "fmease",
+      "created_at": "2026-04-14T17:37:18Z",
+      "updated_at": "2026-04-16T09:07:54Z",
+      "body": "@rfcbot resolve interaction-with-other-modes\n\nAs already mentioned, we now emit an error if `--emit` and `--test` are specified at the same time (PR #153895). Moreover, `--emit=depinfo` now works for Markdown input files (PR #154352).\n\n`--emit=html-static-files`~~, `--emit=dep-info`~~ still emits a HTML artifact for Markdown input files despite `--emit` not containing `html-non-static-files` if the flag is specified like that. That's tracked in #155298 (ideally it would be fixed before the stabilization but it's not super pressing).\n\nWe still don't honor `--emit` under `--output-format doctests -Zunstable-options` but it's okay to postpone that.\n\n@rfcbot resolve tiny-stab-report\n\nThanks, weihanglo, for adding a stabilization report!"
+    },
+    {
+      "id": 4372015718,
+      "author": "rust-rfcbot",
+      "created_at": "2026-05-04T14:48:37Z",
+      "updated_at": "2026-05-04T14:48:37Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/146220#issuecomment-3740447985). :bell:"
+    },
+    {
+      "id": 4451772686,
+      "author": "rust-rfcbot",
+      "created_at": "2026-05-14T14:49:32Z",
+      "updated_at": "2026-05-14T14:49:32Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/146220#issuecomment-3740447985), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

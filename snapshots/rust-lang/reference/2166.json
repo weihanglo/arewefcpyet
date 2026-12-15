@@ -1,0 +1,63 @@
+{
+  "repo": "rust-lang/reference",
+  "number": 2166,
+  "title": "Fields must fit in the type, even for repr(Rust)",
+  "kind": "pull_request",
+  "state": "open",
+  "author": "Darksonn",
+  "created_at": "2026-02-11T21:56:13Z",
+  "closed_at": null,
+  "labels": [
+    "I-lang-nominated",
+    "I-lang-radar",
+    "P-lang-drag-2",
+    "S-waiting-on-review",
+    "T-lang",
+    "disposition-merge",
+    "proposed-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 4796230396,
+      "author": "traviscross",
+      "created_at": "2026-06-25T05:40:29Z",
+      "updated_at": "2026-06-25T06:37:46Z",
+      "body": "This PR guarantees that for all `repr(Rust)` structs, unions, and inhabited enum variants, each field must fit in the type.  It makes no guarantees about uninhabited enum variants (those with any uninhabited field).\n\nThe guarantee implies that `(u8, !)` can never be a ZST, fully closing that door.\n\nThis makes sense to me.  It does make me a bit sad, at some level, that we may end up with different guarantees for uninhabited structs and uninhabited enum variants.  That doesn't feel fundamentally necessary, but it may be practical.\n\nThanks @Darksonn for your work on this.\n\n@rfcbot fcp merge lang\n\ncc @rust-lang/opsem\n"
+    },
+    {
+      "id": 4796230533,
+      "author": "rust-rfcbot",
+      "created_at": "2026-06-25T05:40:30Z",
+      "updated_at": "2026-07-03T03:25:06Z",
+      "body": "@traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [x] @scottmcm\n* [ ] @tmandry\n* [x] @traviscross\n\nConcerns:\n\n* consider interaction with enum variant types (https://github.com/rust-lang/reference/pull/2166#issuecomment-4872305841)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 4857270435,
+      "author": "scottmcm",
+      "created_at": "2026-07-01T15:52:12Z",
+      "updated_at": "2026-07-01T16:12:29Z",
+      "body": "I like the new phrasing here (compared to last I remembered reading this) that re-uses *inhabitedness*.\n\n@rfcbot reviewed\n\n---\n\nAs I've written [elsewhere](https://github.com/rust-lang/lang-team/pull/346), the distinction between structs and enum variants here seems well-motivated to me because at runtime you'll have very few instances of partially-initialized uninhabited structs, so the cost of the extra space is tiny, whereas being able to \"turn off\" a variant of an enum could plausibly give broad wins since using *other* variants of the enum is presumably plausible.  And thus I wouldn't want to close the door *on that* for now."
+    },
+    {
+      "id": 4857272039,
+      "author": "rust-rfcbot",
+      "created_at": "2026-07-01T15:52:23Z",
+      "updated_at": "2026-07-01T15:52:23Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/reference/pull/2166#issuecomment-4796230533). :bell:"
+    },
+    {
+      "id": 4857330063,
+      "author": "joshtriplett",
+      "created_at": "2026-07-01T15:57:22Z",
+      "updated_at": "2026-07-01T15:57:22Z",
+      "body": "This makes sense to me. I think in the future if we add `move` fields or similar mechanisms, we may allow those to not exist (since a `move` field doesn't have an offset or an address at all). But in the absence of mechanisms like that (which would also prevent you from writing the code that might break), let's go ahead and avoid footguns.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 4872305841,
+      "author": "tmandry",
+      "created_at": "2026-07-03T03:24:59Z",
+      "updated_at": "2026-07-03T03:24:59Z",
+      "body": "@rfcbot concern consider interaction with enum variant types\n\nAs I wrote in https://github.com/rust-lang/lang-team/pull/346#issuecomment-4872290914:\n\n> Widening the distinction between structs and enums might have directional implications for enum variant types (as discussed in e.g. https://github.com/rust-lang/lang-team/issues/122) and pattern types. We should accept this with an understanding of any doors we would be closing."
+    }
+  ]
+}

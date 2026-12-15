@@ -1,0 +1,65 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 149192,
+  "title": "NFC normalize lifetime identifiers",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "gmorenz",
+  "created_at": "2025-11-21T19:29:59Z",
+  "closed_at": "2025-12-14T00:58:43Z",
+  "labels": [
+    "I-lang-radar",
+    "S-waiting-on-bors",
+    "S-waiting-on-fcp",
+    "T-compiler",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 3608347725,
+      "author": "traviscross",
+      "created_at": "2025-12-03T18:59:22Z",
+      "updated_at": "2025-12-03T18:59:22Z",
+      "body": "We talked about this on the lang call today.  We agreed that idents used for lifetimes should work in the same way here as idents in other positions.\n\n@rfcbot fcp merge lang"
+    },
+    {
+      "id": 3608347835,
+      "author": "rust-rfcbot",
+      "created_at": "2025-12-03T18:59:23Z",
+      "updated_at": "2025-12-03T19:26:30Z",
+      "body": "Team member @traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [x] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3608348431,
+      "author": "tmandry",
+      "created_at": "2025-12-03T18:59:34Z",
+      "updated_at": "2025-12-03T18:59:34Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 3608348889,
+      "author": "rust-rfcbot",
+      "created_at": "2025-12-03T18:59:42Z",
+      "updated_at": "2025-12-03T18:59:42Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/149192#issuecomment-3608347835). :bell:"
+    },
+    {
+      "id": 3608350534,
+      "author": "scottmcm",
+      "created_at": "2025-12-03T19:00:10Z",
+      "updated_at": "2025-12-03T19:00:10Z",
+      "body": "I absolutely think we should always have lifetimes treated like tick-then-ident, so if we're doing NFC for idents then 100% agreed we should do the same for lifetimes.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 3649719325,
+      "author": "rust-rfcbot",
+      "created_at": "2025-12-13T19:07:43Z",
+      "updated_at": "2025-12-13T19:07:43Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/149192#issuecomment-3608347835), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

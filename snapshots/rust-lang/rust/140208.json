@@ -1,0 +1,46 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 140208,
+  "title": "Make well-formedness predicates no longer coinductive",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "compiler-errors",
+  "created_at": "2025-04-23T17:13:28Z",
+  "closed_at": "2025-05-17T13:11:18Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-types",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 2839451053,
+      "author": "lcnr",
+      "created_at": "2025-04-29T16:03:53Z",
+      "updated_at": "2025-04-29T16:04:18Z",
+      "body": "I would like to stop treating well-formed goals as coinductive, even if the reasoning for why it will be problematic is a bit far fetched.\n\n--- \n\nWe may want to elaborate  `WellFormed(Ty)` where-clauses, e.g. allow a `&'a T:` where-bound to imply `T: 'a`.\n\nWe currently only elaborate where-bounds by eagerly extending the `ParamEnv`. we may want to generalize elaboration to simply consider sub-traits when proving super traits, e.g.\n\n```rust\ntrait Trait: Sup {}\nfn is_sup<T: Sup>() {}\nfn foo<T: Trait>() {\n    is_sup::<T>();\n}\n```\nThis currently elaborates the env to `[T: Trait, T: Sup]` and then proves `T: Sup` using that environment directly.\n\nAlternatively, we could not elaborate the env and instead have the following proof tree:\n- `T: Sup` prove via \"super trait of `Trait`\"\n    - `T: Trait` via where-bound.\n\nWhen doing this, we need to be careful that this doesn't allow for cyclic reasoning:\n```rust\ntrait Trait: Sup {}\nimpl<T> Trait for T {}\nfn is_trait<T: Trait>() {}\nfn foo<T>() {\n    is_trait::<T>();\n}\n```\nIf we simply check `T: Sup` when checking that he impl is well-formed:\n- `T: Sup` prove via \"super trait of `Trait`\"\n    - `T: Trait` prove via impl\n\nWe therefore need to prove `T: Sup` non-productively whenever we want to prove `T: Trait`\n- `T: Sup` prove via \"super trait of `Trait`\"\n    - `T: Trait` prove via impl, requires provnig super trait bounds\n        - `T: Sup` non-productive cycle\n\nWith this, let's look at the following example:\n```rust\nstruct WfImpliesOutlives<'a, T> {\n    field: &'a T,\n}\nwhere\n    T: 'a,\n    Wf<'a, T>:;\n```\nNow, one could imagine that elaborating `WellFormed` clauses can also go backwards, i.e. proving `T: 'a` by checking `wf(WfImpliesOutlives<'a, T>)`\n- `T: 'a` via \"implied by well-formedness\"\n    - `wf(WfImpliesOutlives<'a, T>)`\n        - `T: 'a` cycle\n        - `wf(WfImpliesOutlives<'a, T>)` cycle\n\nThis means these cycles would have to be non-productive. With the current setup this is only achievable by making nested goals of `WellFormed` goals to be non-productive. I don't see a clean design where `wf -> wf` cycles are productive but `wf -> other-predicate -> wf` are not.\n\nWhile I don't know whether we'll ever *lazily elaborate* `WellFormed` goals, I would prefer to not have to worry about this at all. \n\n---\n\nThis PR causes the following snippet to no longer compile\n```rust\nstruct Foo\nwhere\n    Foo:;\n\nstruct Bar\nwhere\n   Vec<Bar>:;\n```\n\nWe do not break crates which have `feature(generic_const_exprs)` enabled as this feature relies on `[whatever; CONST]:` where bounds at add `ConstEvaluatable` clauses into the environment. The feature is very much incomplete and will need to get significantly reworked before landing, and any stabilization should use a better syntax.\n\nIt's generally difficult to support `feature(generic_const_exprs)` with the new solver and we currently want it to get replaced by a better approach before we're stabilizing the new solver.\n\nThis is why I believe that keeping `WellFormed` goals coinductive only when GCE is enabled is fine for now. Removing this special case for GCE later on should not require an FCP.\n\nThere is no crater breakage.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 2839451182,
+      "author": "rfcbot",
+      "created_at": "2025-04-29T16:03:56Z",
+      "updated_at": "2025-05-15T09:17:02Z",
+      "body": "Team member @lcnr has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @BoxyUwU\n* [x] @compiler-errors\n* [x] @jackh726\n* [x] @lcnr\n* [ ] @nikomatsakis\n* [x] @oli-obk\n* [x] @spastorino\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2852010268,
+      "author": "rfcbot",
+      "created_at": "2025-05-05T18:51:48Z",
+      "updated_at": "2025-05-05T18:51:48Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/140208#issuecomment-2839451182). :bell:"
+    },
+    {
+      "id": 2884778207,
+      "author": "rfcbot",
+      "created_at": "2025-05-15T18:52:35Z",
+      "updated_at": "2025-05-15T18:52:35Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/140208#issuecomment-2839451182), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

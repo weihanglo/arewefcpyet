@@ -1,0 +1,46 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 126840,
+  "title": "Tracking Issue for `mpmc`",
+  "kind": "issue",
+  "state": "open",
+  "author": "obeis",
+  "created_at": "2024-06-22T19:47:16Z",
+  "closed_at": null,
+  "labels": [
+    "C-tracking-issue",
+    "T-libs",
+    "disposition-merge",
+    "proposed-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 4860808021,
+      "author": "BurntSushi",
+      "created_at": "2026-07-01T23:20:32Z",
+      "updated_at": "2026-07-01T23:20:32Z",
+      "body": "I took a look over the module and I don't see any unresolved questions. So let's see what happens.\n\n@rfcbot fcp merge libs-api"
+    },
+    {
+      "id": 4860808228,
+      "author": "rust-rfcbot",
+      "created_at": "2026-07-01T23:20:34Z",
+      "updated_at": "2026-09-20T23:28:54Z",
+      "body": "@BurntSushi has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [ ] @the8472\n\nConcerns:\n\n* async-and-unbounded-are-not-the-same-thing (https://github.com/rust-lang/rust/issues/126840#issuecomment-5181310113)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/libs-ping: FCP proposed for libs, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 5181052989,
+      "author": "rust-rfcbot",
+      "created_at": "2026-08-04T15:17:59Z",
+      "updated_at": "2026-08-04T15:17:59Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/126840#issuecomment-4860808228). :bell:"
+    },
+    {
+      "id": 5181310113,
+      "author": "joshtriplett",
+      "created_at": "2026-08-04T15:39:54Z",
+      "updated_at": "2026-08-04T15:39:54Z",
+      "body": "@rfcbot concern async-and-unbounded-are-not-the-same-thing\n\nI'm very confused by the current API. We have a `channel` function that says it returns an async channel, and a `sync_channel` function that says it returns a synchronous channel, but both return the same types. `Sender` says \"synchronous `channel` type\", but `Receiver` says \"`channel` (or `sync_channel`) type\".\n\nLooking into the APIs further, this naming turns out to be even *more* confusing. What mpmc calls \"async channel\" is really an unbounded channel, and what it calls \"sync channel\" is really a bounded channel; neither one has `async` support (e.g. `.await`).\n\nThis is not naming we should go forward with; that's far too confusing. It makes *some* sense that mpsc *historically* used that, before `async`/`await` was even a thing. But that's not something we should propagate into a *new* API.\n\nThese should be called `unbounded` and `bounded`, and the documentation should describe them as such. These should not say *anything* about sync vs async, because async and unbounded are not the same thing.\n\nHopefully, in the future, we can add *actual* async support to mpmc, on the same types (e.g. a `send_async` method on `Sender` and a `recv_async` method on `Receiver`, which return futures). (When we add that, it should be methods on the same types, *not* a separate type.) I don't think there's anything in the current API that makes that impossible."
+    }
+  ]
+}

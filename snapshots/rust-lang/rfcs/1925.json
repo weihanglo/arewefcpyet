@@ -1,0 +1,82 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 1925,
+  "title": "Allow an optional vert at the beginning of a match branch",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "mdinger",
+  "created_at": "2017-02-24T02:12:07Z",
+  "closed_at": "2017-08-26T18:26:03Z",
+  "labels": [
+    "A-control-flow",
+    "A-patterns",
+    "A-syntax",
+    "T-lang",
+    "final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 293651708,
+      "author": "nikomatsakis",
+      "created_at": "2017-04-12T17:32:35Z",
+      "updated_at": "2017-04-12T17:32:35Z",
+      "body": "@rfcbot fcp merge\n\nOK, I think there isn't much controversy here, so I'm going to move to **accept** this RFC. In summary, the proposal is to permit a leading`|` in patterns, primarily because this will make macro generation and so forth easier (every pattern can be emitted as `| pat`). This may or may not affect the choices that the rustfmt team makes (likely not, based on the comments here)."
+    },
+    {
+      "id": 293654525,
+      "author": "rfcbot",
+      "created_at": "2017-04-12T17:42:58Z",
+      "updated_at": "2017-05-31T00:03:21Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @aturon\n* [x] @eddyb\n* [x] @nikomatsakis\n* [x] @nrc\n* [ ] @pnkfelix\n* [x] @withoutboats\n\nConcerns:\n\n* trailing-vert (https://github.com/rust-lang/rfcs/issues/1925#issuecomment-297851933)\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/dikaiosune/rust-dashboard/blob/master/RFCBOT.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 297851933,
+      "author": "pnkfelix",
+      "created_at": "2017-04-27T22:04:04Z",
+      "updated_at": "2017-04-28T13:51:05Z",
+      "body": "@rfcbot concern trailing-vert\n\nI think a number of people do not like supporting trailing vert. I hit the FCP check-box originally thinking that this RFC was solely about adding support for leading vert (because that was the draft I had originally read), but then I double-checked and realized that the RFC author had added trailing vert to the spec as well.\n\n----\n\nUpdate: Furthermore, even @nikomatsakis 's original propsal to fcp-merge seems to be under the impression that this is solely about a leading vert bar:\n> In summary, the proposal is to permit a leading `|` in patterns\n\nSo I think it would be good to make sure that all of the stake-holders agree in their understanding of what the RFC is proposing, by acknowledging that the current draft includes trailing vert bar."
+    },
+    {
+      "id": 308602416,
+      "author": "nikomatsakis",
+      "created_at": "2017-06-15T01:25:14Z",
+      "updated_at": "2017-06-15T01:25:14Z",
+      "body": "@rfcbot fcp cancel\n\nGiven the concerns about leading/trailing bars, I'm going to cancel my request to merge. I'm not really sure what the consensus is now so I think better to restart."
+    },
+    {
+      "id": 308602417,
+      "author": "rfcbot",
+      "created_at": "2017-06-15T01:25:14Z",
+      "updated_at": "2017-06-15T01:25:14Z",
+      "body": "@nikomatsakis proposal cancelled."
+    },
+    {
+      "id": 313502408,
+      "author": "aturon",
+      "created_at": "2017-07-06T19:57:21Z",
+      "updated_at": "2017-07-06T19:57:21Z",
+      "body": "@rfcbot fcp merge"
+    },
+    {
+      "id": 313502410,
+      "author": "rfcbot",
+      "created_at": "2017-07-06T19:57:22Z",
+      "updated_at": "2017-07-20T19:33:34Z",
+      "body": "Team member @aturon has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @aturon\n* [x] @eddyb\n* [x] @nikomatsakis\n* [x] @nrc\n* [x] @pnkfelix\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/dikaiosune/rust-dashboard/blob/master/RFCBOT.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 316807459,
+      "author": "rfcbot",
+      "created_at": "2017-07-20T19:35:21Z",
+      "updated_at": "2017-07-20T19:35:21Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/1925#issuecomment-313502410). :bell:"
+    },
+    {
+      "id": 318926995,
+      "author": "rfcbot",
+      "created_at": "2017-07-30T20:21:38Z",
+      "updated_at": "2017-07-30T20:21:38Z",
+      "body": "The final comment period is now complete."
+    }
+  ]
+}

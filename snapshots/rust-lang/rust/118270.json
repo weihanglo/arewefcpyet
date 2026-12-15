@@ -1,0 +1,66 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 118270,
+  "title": "Allow coercions from never-type when ref binding is involved",
+  "kind": "pull_request",
+  "state": "open",
+  "author": "Aaron1011",
+  "created_at": "2023-11-24T23:24:30Z",
+  "closed_at": null,
+  "labels": [
+    "S-waiting-on-author",
+    "T-types",
+    "needs-fcp"
+  ],
+  "comments": [
+    {
+      "id": 1855971786,
+      "author": "compiler-errors",
+      "created_at": "2023-12-14T14:39:28Z",
+      "updated_at": "2023-12-14T14:39:28Z",
+      "body": "Sorry for taking so long to get to this. I think this behavior is fine, but I don't feel comfortable approving this without some consensus. I'll start a types FCP.\n\n@rfcbot fcp merge\n\nSee description and test for what this enables. Seems pretty clear to me."
+    },
+    {
+      "id": 1855971852,
+      "author": "rfcbot",
+      "created_at": "2023-12-14T14:39:31Z",
+      "updated_at": "2024-02-08T12:43:06Z",
+      "body": "Team member @compiler-errors has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @BoxyUwU\n* [ ] @aliemjay\n* [x] @compiler-errors\n* [x] @jackh726\n* [ ] @lcnr\n* [ ] @nikomatsakis\n* [x] @oli-obk\n* [x] @spastorino\n\nConcerns:\n\n* coerce place vs value (https://github.com/rust-lang/rust/pull/118270#issuecomment-1929656215)\n* ~~want to look into always enabling coercions~~ resolved by https://github.com/rust-lang/rust/pull/118270#issuecomment-1928907168\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1892383756,
+      "author": "lcnr",
+      "created_at": "2024-01-15T15:29:41Z",
+      "updated_at": "2024-01-15T15:29:41Z",
+      "body": "@rfcbot concern want to look into always enabling coercions\n\neven if there is a `ref` we should still detect any unsoundness in thir unsafeck or borrowck, so I don't think the original concerns still apply. Want to look into this. Specialcasing only `!` here feels less than ideal"
+    },
+    {
+      "id": 1928907168,
+      "author": "lcnr",
+      "created_at": "2024-02-06T07:10:59Z",
+      "updated_at": "2024-02-06T07:15:08Z",
+      "body": "@rfcbot resolve want to look into always enabling coercions\n\nwhile I still lack quite a lot of context here, I will sadly not get to actually spend significantly more time on this :/ relying on\n\n> In my understanding, this is consistent: https://github.com/rust-lang/rust/issues/117288 is about whether *constructing a place* of type `!` should coerce, and the decision was \"no\". This applies because a `_` pattern doesn't do anything to the place. This current issue however involves an explicit pattern, which counts as accessing the place.\n\ncc @RalfJung @digama0 who seem to have a lot more context here given their comments in #117288.\n\nI think that assuming we actually convert the place to a value in the following example, I feel fairly confident that it's a step in the right direction, regardless of whether we want to also allow more general coercions if there are `ref` bindings in the future:\n```rust\nstruct Foo(u8);\n// This currently does not coerce but afaict will with this PR.\n// Please add this as a test.\nfn should_coerce_with_this_pr() {\n    let ref foo: Foo = loop {};\n}\n\n// this currently coerces and afaict it should ideally\n// not do so according to RalfJ in #117288.\nfn already_coerces() {\n    let _: Foo = loop {};\n}\n```\nCan I get some confirmation whether `let ref foo: Foo = expr;` converts `expr` to a value?[^1] Note that due to the `ref` we refer to the `place` from `expr`:\n```rust\nuse std::cell::Cell;\n\nfn ref_pat(x: &Cell<bool>) {\n    let ref new_val_same_place = *x;\n    new_val_same_place.set(true);\n}\n\nfn main() {\n    let x = Cell::new(false);\n    ref_pat(&x);\n    assert!(x.get());\n}\n```\n[^1]: afaict equivalent question: should `let ref x: ! = *ptr_to_never` be UB?"
+    },
+    {
+      "id": 1929656215,
+      "author": "lcnr",
+      "created_at": "2024-02-06T13:43:22Z",
+      "updated_at": "2024-02-08T08:25:30Z",
+      "body": "@RalfJung to make sure I understand you correctly:\n\nFirst a question: is there currently a consensus whether a place expression of type `!` is unreachable? Afaict the consensus is that it is not. A place of type `!` is totally acceptable and only causes UB when converted to a value. `let _ = *(&1 as *const u32 as *const !);` is not UB.\n\n> It's not at all clear to me that `let ref x = expr` should be constructing a value -- AFAIK it is equivalent to `let x = &expr`, which evaluates `expr` as a place only.\n>\n> For `let Foo { ref my_field } = expr;`, that seems equivalent to `let my_field = &expr.my_field`. `expr` is in place position here so again, I don't think this constructs a value.\n\nYou believe that `let ref var = place_expr` does **not** convert `place_expr` to a value and neither does `let Foo { ref my_field } = *raw_ptr;`.\n\nYou therefore believe that the PR as is is not desirable. We should only apply coercions from `!` to any other type if the source is an expression, not a place?\n\nAssuming that 1) we have not yet decided that a place of type `!` is UB (or even decided the opposite) and 2) this PR would result in coercions from places to pattern to be unique for `!` by adding a `place_to_value` conversion not present for other types:\n\n@rfcbot concern coerce place vs value \n\nI am not confident that I fully understand what is going on here and how this fits into the greater picture, but I would like to definitely involve @rust-lang/opsem to make sure the behavior here is consistent"
+    },
+    {
+      "id": 2308834876,
+      "author": "lcnr",
+      "created_at": "2024-08-25T13:18:40Z",
+      "updated_at": "2024-08-25T13:18:40Z",
+      "body": "given the blocking concern and that quite a lot of time elapsed since first opening this PR, I agree with @compiler-errors and am going to cancel the FCP for now. Given the concern by @compiler-errors I would like us to also properly figure out how to handle the place/value distinction in general before landing this change.\n\n@rfcbot cancel"
+    },
+    {
+      "id": 2308834887,
+      "author": "rfcbot",
+      "created_at": "2024-08-25T13:18:42Z",
+      "updated_at": "2024-08-25T13:18:42Z",
+      "body": "@lcnr proposal cancelled."
+    }
+  ]
+}

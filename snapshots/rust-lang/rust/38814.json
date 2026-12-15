@@ -1,0 +1,57 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 38814,
+  "title": "syntax: enable attributes and cfg on struct fields",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "Ralith",
+  "created_at": "2017-01-04T04:45:14Z",
+  "closed_at": "2017-01-12T22:52:05Z",
+  "labels": [
+    "T-lang"
+  ],
+  "comments": [
+    {
+      "id": 270479883,
+      "author": "nikomatsakis",
+      "created_at": "2017-01-04T20:37:47Z",
+      "updated_at": "2017-01-04T20:37:47Z",
+      "body": "@rfcbot fcp merge \n\nThe proposal here is to allow attributes on struct fields. This is a relatively small extension to the general trend of allowing attributes on statements and so forth. @nrc is proposing that we approve this (with a feature gate, naturally) without an FCP. I'm in favor since an RFC feels like overkill and we have a big enough backlog as it is. What do you think, @rust-lang/lang?"
+    },
+    {
+      "id": 270482973,
+      "author": "rfcbot",
+      "created_at": "2017-01-04T20:51:13Z",
+      "updated_at": "2017-01-05T00:18:36Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @aturon\n* [x] @eddyb\n* [x] @nikomatsakis\n* [x] @nrc\n* [ ] @pnkfelix\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/dikaiosune/rust-dashboard/blob/master/RFCBOT.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 270750321,
+      "author": "pnkfelix",
+      "created_at": "2017-01-05T20:36:08Z",
+      "updated_at": "2017-01-05T20:36:08Z",
+      "body": "@rfcbot concern struct-fields-in-patterns\n\nIs the proposed extension intended to cover fields in patterns as well?  I cannot tell from skimming the code, and in any case I do not see any test coverage of fields in patterns.\n\nBy that \"fields in patterns\" mean the following:\n\n```rust\nstruct S { x: i32, y: i32 }\nfn main() {\n    let s = S { x: 10, y: 20 };\n    match s {\n        S {\n            x: 11, // this is a field in a pattern ...\n            y: the_y // ... and this is a field in a binding pattern\n        } => println!(\"the_y: {}\", the_y),\n        \n        S { x: the_x, y: 20 } => println!(\"the_x: {}\", the_x),\n        \n        S { .. } => {}\n    }\n}\n```\n\n(and of course such patterns can also be used with `let`, `if let` , et cetera)"
+    },
+    {
+      "id": 271929665,
+      "author": "pnkfelix",
+      "created_at": "2017-01-11T17:12:34Z",
+      "updated_at": "2017-01-11T17:12:34Z",
+      "body": "@rfcbot resolved struct-fields-in-patterns"
+    },
+    {
+      "id": 271929721,
+      "author": "pnkfelix",
+      "created_at": "2017-01-11T17:12:46Z",
+      "updated_at": "2017-01-11T17:12:46Z",
+      "body": "@rfcbot reviewed "
+    },
+    {
+      "id": 272015972,
+      "author": "withoutboats",
+      "created_at": "2017-01-11T22:28:29Z",
+      "updated_at": "2017-01-11T22:28:29Z",
+      "body": "@rfcbot reviewed"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 120248,
+  "title": "Make casts of pointers to trait objects stricter",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "WaffleLapkin",
+  "created_at": "2024-01-22T19:34:47Z",
+  "closed_at": "2024-07-08T18:21:22Z",
+  "labels": [
+    "I-lang-radar",
+    "S-waiting-on-bors",
+    "T-compiler",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1981358150,
+      "author": "nikomatsakis",
+      "created_at": "2024-03-06T17:00:25Z",
+      "updated_at": "2024-03-06T18:13:05Z",
+      "body": "@rfcbot merge\n\nWe discussed this in the @rust-lang/lang meeting today and meeting consensus was to do the following:\n\n* Approve breaking changes 1 (Generics must match) and 2 (Lifetimes must match).\n* Approve breaking change 3 (Auto traits can't be added) but as a future-compatibility warning.\n\nWe are not opposed to a more precise check that would accept anymap but it in general would be better to just disallow this if we can. The anymap crate is a persistent problem because it hits the trifecta: leans on unsafe magic, unmaintained, and fills a real need and hence gets actual use. Rather than bending over backwards to accommodate it, we wanted to raise the possibility of taking it over somehow or issuing a new anymap crate, maybe adding it into the stdlib, *something* that will put us in a better position longer term."
+    },
+    {
+      "id": 1981506494,
+      "author": "nikomatsakis",
+      "created_at": "2024-03-06T18:12:49Z",
+      "updated_at": "2024-03-06T18:12:49Z",
+      "body": "@rfcbot fcp merge\n\nWe discussed this in the @rust-lang/lang meeting today and meeting consensus was to do the following:\n\n* Approve breaking changes 1 (Generics must match) and 2 (Lifetimes must match).\n* Approve breaking change 3 (Auto traits can't be added) but as a future-compatibility warning.\n\nWe are not opposed to a more precise check that would accept anymap but it in general would be better to just disallow this if we can. The anymap crate is a persistent problem because it hits the trifecta: leans on unsafe magic, unmaintained, and fills a real need and hence gets actual use. Rather than bending over backwards to accommodate it, we wanted to raise the possibility of taking it over somehow or issuing a new anymap crate, maybe adding it into the stdlib, *something* that will put us in a better position longer term."
+    },
+    {
+      "id": 1981506568,
+      "author": "rfcbot",
+      "created_at": "2024-03-06T18:12:51Z",
+      "updated_at": "2024-04-24T00:10:09Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n* [x] @tmandry\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2073523947,
+      "author": "rfcbot",
+      "created_at": "2024-04-23T21:50:19Z",
+      "updated_at": "2024-04-23T21:50:19Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/120248#issuecomment-1981506568). :bell:"
+    },
+    {
+      "id": 2073681364,
+      "author": "tmandry",
+      "created_at": "2024-04-24T00:01:51Z",
+      "updated_at": "2024-04-24T00:01:51Z",
+      "body": "@rfcbot reviewed\n\nI'm okay with the steps outlined in this FCP.\n\n> This prevents casting `*const dyn Trait<'a>` to `*const dyn Trait<'b>` as such pointers can cause unsoundness with arbitrary_self_types (see https://github.com/rust-lang/rust/issues/120217#issue-2092855174 for an example).\n\nThis seems okay; all the use cases I can think of are satisfied with `*const dyn for<'a> Trait<'a>`.\n\n> For context, the alternative approach to fixing the soundness issues is by 1) making vtables less efficient by storing entries even if they should be unnecessary, preventing the casts from changing their layout this way and 2) restricting `#![feature(arbitrary_self_type)]` to not allow using method calls on raw pointers to trait objects.\n\nI think both of these would be entirely reasonable if we had some use case for manipulating pointers to trait objects in this way. For example, maybe we want to allow unsafe code to do something like the following:\n\n```rust\nlet ptr = &() as *const dyn Foo + Send;\nlet ptr = ptr as *const dyn Foo; // with more regular vtables, this would be safe\n// store ptr somewhere.\n\n// ..later..\n// Notice that \"downcasting\" a trait object pointer is unsafe.\n// SAFETY: Okay because if we got here, the original pointer and vtable are Send.\nlet ptr = unsafe { ptr as *const dyn Foo + Send };\n```\n\nIf we continue with the breaking changes in this FCP, it might be possible to allow this while _also_ allowing raw pointers to trait objects as receivers of safe methods. Either way, we should keep both of these unstable until a compelling use case is presented for them."
+    },
+    {
+      "id": 2093807980,
+      "author": "rfcbot",
+      "created_at": "2024-05-03T21:50:23Z",
+      "updated_at": "2024-05-03T21:50:23Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/120248#issuecomment-1981506568), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

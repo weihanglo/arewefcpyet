@@ -1,0 +1,64 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 157497,
+  "title": "rustc_lint: Allow scoped `non_ascii_idents` lint levels",
+  "kind": "pull_request",
+  "state": "open",
+  "author": "joshlf",
+  "created_at": "2026-06-05T17:41:28Z",
+  "closed_at": null,
+  "labels": [
+    "I-lang-radar",
+    "S-waiting-on-author",
+    "T-compiler",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "perf-regression",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 4790992468,
+      "author": "traviscross",
+      "created_at": "2026-06-24T15:36:20Z",
+      "updated_at": "2026-06-24T15:36:20Z",
+      "body": "@rfcbot fcp merge lang\n"
+    },
+    {
+      "id": 4790992860,
+      "author": "rust-rfcbot",
+      "created_at": "2026-06-24T15:36:22Z",
+      "updated_at": "2026-06-24T15:40:03Z",
+      "body": "@traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [x] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 4791008643,
+      "author": "scottmcm",
+      "created_at": "2026-06-24T15:38:01Z",
+      "updated_at": "2026-06-24T15:38:01Z",
+      "body": "I'd have been fine doing this even without an FCP, since if it's linting the same *intent* allowing it to be scoped sounds nearly always good -- people can forbid if necessary to prevent it.\n\n@rfcbot reviewed "
+    },
+    {
+      "id": 4791010083,
+      "author": "rust-rfcbot",
+      "created_at": "2026-06-24T15:38:10Z",
+      "updated_at": "2026-06-24T15:38:10Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/157497#issuecomment-4790992860). :bell:"
+    },
+    {
+      "id": 4791036365,
+      "author": "joshtriplett",
+      "created_at": "2026-06-24T15:40:57Z",
+      "updated_at": "2026-06-24T15:40:57Z",
+      "body": "I don't think this needs a lang FCP, but nonetheless, :+1: for this:\n\n@rfcbot reviewed\n\n(As noted in the previous issue, though, we'd love to have a feature proposed for a gensym/fresh mechanism, too.)"
+    },
+    {
+      "id": 4882862196,
+      "author": "rust-rfcbot",
+      "created_at": "2026-07-04T15:38:34Z",
+      "updated_at": "2026-07-04T15:38:34Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/157497#issuecomment-4790992860), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

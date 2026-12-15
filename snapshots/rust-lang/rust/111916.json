@@ -1,0 +1,56 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 111916,
+  "title": "make `noop_method_call` warn by default",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "fee1-dead",
+  "created_at": "2023-05-24T16:06:04Z",
+  "closed_at": "2023-07-29T04:18:49Z",
+  "labels": [
+    "A-testsuite",
+    "T-bootstrap",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 1599418200,
+      "author": "scottmcm",
+      "created_at": "2023-06-20T19:58:16Z",
+      "updated_at": "2023-07-18T19:09:24Z",
+      "body": "@rfcbot fcp merge\n\nFrom the random things I checked in the crater run, this looks like it'll be a great warning to have on-by-default.\n\nTwo quick samples:\n```\n[INFO] [stdout] error: call to `.borrow()` on a reference in this situation does nothing\n[INFO] [stdout]    --> src/main.rs:267:27\n[INFO] [stdout]     |\n[INFO] [stdout] 267 |             let col = self.borrow().get_col(col_idx);\n[INFO] [stdout]     |                           ^^^^^^^^^ unnecessary method call\n[INFO] [stdout]     |\n[INFO] [stdout]     = note: the type `Board` does not implement `Borrow`, so calling `borrow` on `&Board` copies the reference, which does not do anything and can be removed\n[INFO] [stdout]     = note: `#[deny(noop_method_call)]` on by default\n```\n\n```\n[INFO] [stdout] error: call to `.clone()` on a reference in this situation does nothing\n[INFO] [stdout]    --> src/client/mod.rs:336:53\n[INFO] [stdout]     |\n[INFO] [stdout] 336 |         let (_, _, client0) = mock_client(client0_id.clone(), 1);\n[INFO] [stdout]     |                                                     ^^^^^^^^ unnecessary method call\n[INFO] [stdout]     |\n[INFO] [stdout]     = note: the type `str` does not implement `Clone`, so calling `clone` on `&str` copies the reference, which does not do anything and can be removed\n[INFO] [stdout]     = note: `#[deny(noop_method_call)]` on by default\n```"
+    },
+    {
+      "id": 1599418260,
+      "author": "rfcbot",
+      "created_at": "2023-06-20T19:58:19Z",
+      "updated_at": "2023-07-18T18:57:29Z",
+      "body": "Team member @scottmcm has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @pnkfelix\n* [x] @scottmcm\n* [x] @tmandry\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1640795542,
+      "author": "nikomatsakis",
+      "created_at": "2023-07-18T18:57:26Z",
+      "updated_at": "2023-07-18T18:57:26Z",
+      "body": "@rfcbot reviewed\n\nI've seen plenty of user confusion and I *think* seen bugs related to this."
+    },
+    {
+      "id": 1640795852,
+      "author": "rfcbot",
+      "created_at": "2023-07-18T18:57:31Z",
+      "updated_at": "2023-07-18T18:57:31Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/111916#issuecomment-1599418260). :bell:"
+    },
+    {
+      "id": 1656192119,
+      "author": "rfcbot",
+      "created_at": "2023-07-28T19:02:24Z",
+      "updated_at": "2023-07-28T19:02:24Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/111916#issuecomment-1599418260), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

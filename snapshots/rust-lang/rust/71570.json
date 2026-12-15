@@ -1,0 +1,52 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 71570,
+  "title": "Implement Fn traits for Rc and Arc",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "upsuper",
+  "created_at": "2020-04-26T06:13:23Z",
+  "closed_at": "2020-05-28T02:26:22Z",
+  "labels": [
+    "S-waiting-on-review",
+    "T-libs-api",
+    "needs-fcp"
+  ],
+  "comments": [
+    {
+      "id": 626254853,
+      "author": "dtolnay",
+      "created_at": "2020-05-10T00:39:13Z",
+      "updated_at": "2020-05-10T00:39:13Z",
+      "body": "@rust-lang/libs:\n@rfcbot fcp merge\n\n```rust\nimpl<A, F: Fn<A> + ?Sized> FnOnce<A> for Rc<F> {...}\nimpl<A, F: Fn<A> + ?Sized> FnMut<A> for Rc<F> {...}\nimpl<A, F: Fn<A> + ?Sized> Fn<A> for Rc<F> {...}\n\nimpl<A, F: Fn<A> + ?Sized> FnOnce<A> for Arc<F> {...}\nimpl<A, F: Fn<A> + ?Sized> FnMut<A> for Arc<F> {...}\nimpl<A, F: Fn<A> + ?Sized> Fn<A> for Arc<F> {...}\n```\n\nThe trait bounds on the above new impls match the impls for &amp;F that have existed since 1.0.0:\n\n```rust\nimpl<A, F: Fn<A> + ?Sized> FnOnce<A> for &F {...}\nimpl<A, F: Fn<A> + ?Sized> FnMut<A> for &F {...}\nimpl<A, F: Fn<A> + ?Sized> Fn<A> for &F {...}\n```"
+    },
+    {
+      "id": 626254855,
+      "author": "rfcbot",
+      "created_at": "2020-05-10T00:39:14Z",
+      "updated_at": "2020-05-24T14:33:19Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @SimonSapin\n* [x] @dtolnay\n* [ ] @sfackler\n* [ ] @withoutboats\n\nConcerns:\n\n* This is a breaking change, and definitely not an \"allowed\" breaking change (https://github.com/rust-lang/rust/pull/71570#issuecomment-629454367)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 629454367,
+      "author": "dtolnay",
+      "created_at": "2020-05-15T20:00:10Z",
+      "updated_at": "2020-05-15T20:00:10Z",
+      "body": "@rfcbot concern This is a breaking change, and definitely not an \"allowed\" breaking change"
+    },
+    {
+      "id": 635055961,
+      "author": "dtolnay",
+      "created_at": "2020-05-28T02:26:06Z",
+      "updated_at": "2020-05-28T02:26:06Z",
+      "body": "I agree with that.\n\n@rfcbot fcp cancel"
+    },
+    {
+      "id": 635055971,
+      "author": "rfcbot",
+      "created_at": "2020-05-28T02:26:07Z",
+      "updated_at": "2020-05-28T02:26:07Z",
+      "body": "@dtolnay proposal cancelled."
+    }
+  ]
+}

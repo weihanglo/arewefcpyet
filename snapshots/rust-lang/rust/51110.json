@@ -1,0 +1,60 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 51110,
+  "title": "Loosened rules involving statics mentioning other statics",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "alexreg",
+  "created_at": "2018-05-27T16:10:37Z",
+  "closed_at": "2018-07-02T00:58:28Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 397129448,
+      "author": "nikomatsakis",
+      "created_at": "2018-06-14T00:30:14Z",
+      "updated_at": "2018-06-14T00:30:14Z",
+      "body": "@rfcbot fcp merge\n\nI propose that we adopt this tweak to the rules. The description by @alexreg of the changes follows:\n\n---\n\nBefore this PR, trying to mention a static in any way other than taking a reference to it caused a compile-time error. So, while\n\n```rust\nstatic A: u32 = 42;\nstatic B: &u32 = &A;\n```\n\ncompiles successfully,\n\n```rust\nstatic A: u32 = 42;\nstatic B: u32 = A; // error\n```\n\nand \n\n```rust\nstatic A: u32 = 42;\nstatic B: u32 = *&A; // error\n```\n\nare not possible to express in Rust. On the other hand, introducing an intermediate `const fn` can presently allow one to do just that:\n\n```rust\nstatic A: u32 = 42;\nstatic B: u32 = foo(&A); // success!\n\nconst fn foo(a: &u32) -> u32 {\n    *a\n}\n```\n\nPreventing `const fn` from allowing to work around the ban on reading from statics would cripple `const fn` almost into uselessness.\nAdditionally, the limitation for reading from statics comes from the old const evaluator(s) and is not shared by `miri`.\n\nThis PR loosens the rules around use of statics to allow statics to evaluate other statics by value, allowing all of the above examples to compile and run successfully.\nReads from extern (foreign) statics are however still disallowed by miri, because there is no compile-time value to be read.\n\n```rust\nextern static A: u32;\n\nstatic B: u32 = A; // error\n```\n\nThis opens up a new avenue of potential issues, as a static can now not just refer to other statics or read from other statics, but even contain references that point into itself.\nWhile it might seem like this could cause subtle bugs like allowing a static to be initialized by its own value, this is inherently impossible in miri.\nReading from a static causes the `const_eval` query for that static to be invoked. Calling the `const_eval` query for a static while already inside the `const_eval` query of said static will cause cycle errors.\nIt is not possible to accidentally create a bug in miri that would enable initializing a static with itself, because the memory of the static *does not exist* while being initialized.\nThe memory is not uninitialized, it is not there. Thus any change that would accidentally allow reading from a not yet initialized static would cause ICEs.\n\nTests have been modified according to the new rules, and new tests have been added for writing to `static mut`s within definitions of statics (which needs to fail), and incremental compilation with complex/interlinking static definitions.\nNote that incremental compilation did not need to be adjusted, because all of this was already possible before with workarounds (like intermediate `const fn`s) and the encoding/decoding already supports all the possible cases.\n"
+    },
+    {
+      "id": 397129454,
+      "author": "rfcbot",
+      "created_at": "2018-06-14T00:30:15Z",
+      "updated_at": "2018-06-14T19:12:27Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [ ] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @nrc\n* [ ] @pnkfelix\n* [x] @scottmcm\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 397354238,
+      "author": "alexreg",
+      "created_at": "2018-06-14T16:20:15Z",
+      "updated_at": "2018-06-14T16:20:15Z",
+      "body": "Hmm, shouldn't FCP begin now, or does it take time for @rfcbot to notice?"
+    },
+    {
+      "id": 397361604,
+      "author": "alexreg",
+      "created_at": "2018-06-14T16:44:29Z",
+      "updated_at": "2018-06-14T16:44:29Z",
+      "body": "@scottmcm Oh. In that case, might be good to change @rfcbot's message, since we already have a majority. :-)"
+    },
+    {
+      "id": 397407739,
+      "author": "rfcbot",
+      "created_at": "2018-06-14T19:15:23Z",
+      "updated_at": "2018-06-14T19:15:23Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/51110#issuecomment-397129454). :bell:"
+    },
+    {
+      "id": 399780600,
+      "author": "rfcbot",
+      "created_at": "2018-06-24T19:20:08Z",
+      "updated_at": "2018-06-24T19:20:08Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/51110#issuecomment-397129454), is now **complete**."
+    }
+  ]
+}

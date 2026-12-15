@@ -1,0 +1,46 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 8725,
+  "title": "Add \"--workspace\" to update command",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "chaaz",
+  "created_at": "2020-09-22T22:42:38Z",
+  "closed_at": "2020-12-02T02:12:24Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-cargo",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 726352868,
+      "author": "ehuss",
+      "created_at": "2020-11-12T21:29:42Z",
+      "updated_at": "2020-11-12T21:29:42Z",
+      "body": "@rfcbot fcp merge\n\nThis adds a new stable flag `--workspace` (or `-w`) to `cargo update` which will cause it to update only the workspace members (or more specifically, it does an update equivalent to `cargo build` which updates any out-of-date path sources).  This can be useful when bumping the version in `Cargo.toml`, and you want to update `Cargo.lock`, but don't want to run some other command (like `build` or `metadata`), or don't want to explicitly list each workspace member like `cargo update -p foo`.\n"
+    },
+    {
+      "id": 726353078,
+      "author": "ehuss",
+      "created_at": "2020-11-12T21:30:06Z",
+      "updated_at": "2020-11-12T21:30:06Z",
+      "body": "@rfcbot fcp merge"
+    },
+    {
+      "id": 726353090,
+      "author": "rfcbot",
+      "created_at": "2020-11-12T21:30:07Z",
+      "updated_at": "2020-12-01T20:50:27Z",
+      "body": "Team member @ehuss has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Eh2406\n* [x] @alexcrichton\n* [x] @ehuss\n* [x] @joshtriplett\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 736799089,
+      "author": "rfcbot",
+      "created_at": "2020-12-01T20:26:51Z",
+      "updated_at": "2020-12-01T20:26:51Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/cargo/pull/8725#issuecomment-726353090). :bell:"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 17335,
+  "title": "feat(resolver): Stabilize min-publish-age",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "epage",
+  "created_at": "2026-08-07T20:04:56Z",
+  "closed_at": "2026-08-28T14:57:58Z",
+  "labels": [
+    "A-dependency-resolution",
+    "A-documenting-cargo-itself",
+    "A-min-publish-age",
+    "A-unstable",
+    "A-workspaces",
+    "T-cargo",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 5271605091,
+      "author": "weihanglo",
+      "created_at": "2026-08-12T19:13:43Z",
+      "updated_at": "2026-08-12T19:13:43Z",
+      "body": "@rfcbot fcp merge T-cargo\n\nThis stabilizes rust-lang/rfcs#3923 the min-publish-age. See the PR description for details.\n\nDrifts from the RFC:\n\n* `registry.min-publish-age` is removed. There are confusion between `[registry]` and `[registries.crates-io]` tables and to avoid adding more things onto the confusions, we defer the field.\n* `cargo install` not respecting min-publish-age. There was a miscommunication in the RFC over what was being stabilized due to edits that happened during the FCP that weren't noticed. `[resolver]` is defined as not affecting `cargo install` which this preserves, just like `incompatible-rust-version`."
+    },
+    {
+      "id": 5271605739,
+      "author": "rust-rfcbot",
+      "created_at": "2026-08-12T19:13:47Z",
+      "updated_at": "2026-08-18T14:03:52Z",
+      "body": "@weihanglo has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @0xPoe\n* [x] @Eh2406\n* [x] @Muscraft\n* [x] @arlosi\n* [x] @epage\n* [x] @joshtriplett\n* [x] @ranger-ross\n* [x] @weihanglo\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 5329278335,
+      "author": "rust-rfcbot",
+      "created_at": "2026-08-18T14:01:50Z",
+      "updated_at": "2026-08-18T14:01:50Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/cargo/pull/17335#issuecomment-5271605739). :bell:"
+    },
+    {
+      "id": 5453453976,
+      "author": "rust-rfcbot",
+      "created_at": "2026-08-28T14:01:59Z",
+      "updated_at": "2026-08-28T14:01:59Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/cargo/pull/17335#issuecomment-5271605739), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

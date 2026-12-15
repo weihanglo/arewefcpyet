@@ -1,0 +1,57 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 156188,
+  "title": "riscv: promote d, e, and f target_features to CfgStableToggleUnstable",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "romancardenas",
+  "created_at": "2026-05-05T12:01:47Z",
+  "closed_at": "2026-06-08T01:09:27Z",
+  "labels": [
+    "I-lang-radar",
+    "S-waiting-on-bors",
+    "T-compiler",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "has-reference-pr",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 4465442542,
+      "author": "traviscross",
+      "created_at": "2026-05-16T03:47:43Z",
+      "updated_at": "2026-05-16T03:47:43Z",
+      "body": "Thanks @Amanieu.\n\n@rfcbot fcp merge lang\n"
+    },
+    {
+      "id": 4465442635,
+      "author": "rust-rfcbot",
+      "created_at": "2026-05-16T03:47:45Z",
+      "updated_at": "2026-05-27T15:54:58Z",
+      "body": "Team member @traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [ ] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 4556228776,
+      "author": "tmandry",
+      "created_at": "2026-05-27T15:54:49Z",
+      "updated_at": "2026-05-28T21:56:25Z",
+      "body": "@rfcbot reviewed\n\n~My understanding is that we are moving toward supporting these with `#[target_feature]`, just trying to avoid potential implementation hazards.~\n\nIf it turned out that this was not a coherent feature to expose to end users because of the ABI interaction, we might need to have a conversation about whether it makes sense to use the same abstractions for features that are only ever program level vs features that can be enabled at runtime (probably it does make sense, but it's worth having a conversation)."
+    },
+    {
+      "id": 4556230381,
+      "author": "rust-rfcbot",
+      "created_at": "2026-05-27T15:55:01Z",
+      "updated_at": "2026-05-27T15:55:01Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/156188#issuecomment-4465442635). :bell:"
+    },
+    {
+      "id": 4639553632,
+      "author": "rust-rfcbot",
+      "created_at": "2026-06-06T15:55:02Z",
+      "updated_at": "2026-06-06T15:55:02Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/156188#issuecomment-4465442635), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 138424,
+  "title": "Stabilize return type notation (RFC 3654)",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "compiler-errors",
+  "created_at": "2025-03-12T20:36:09Z",
+  "closed_at": "2025-12-27T21:33:37Z",
+  "labels": [
+    "I-lang-radar",
+    "S-waiting-on-documentation",
+    "T-lang",
+    "T-types"
+  ],
+  "comments": [
+    {
+      "id": 2729237433,
+      "author": "traviscross",
+      "created_at": "2025-03-17T12:05:02Z",
+      "updated_at": "2025-03-17T12:05:02Z",
+      "body": "Having reviewed all the tests and beat on this myself, this all looks in order to me.  In terms of tooling, it looks like the `rustdoc` support has now been merged.  Rust-analyzer has parser support, which is usually enough for us to ship a feature, and there's a PR up with further support.  We'll still need an approved Reference PR before we merge this stabilization, but we can go ahead and get the ball rolling.\n\nBased on the fact that CE, who would know, tagged this only for lang and then mentioned, \"this PR doesn't do that much interesting on the types side other than giving us a new way of naming RPITITs\", I'm going to propose a lang-only FCP here.\n\n@rfcbot fcp merge\n\nThanks to @compiler-errors for pushing forward this important work.\n"
+    },
+    {
+      "id": 2729237532,
+      "author": "rfcbot",
+      "created_at": "2025-03-17T12:05:04Z",
+      "updated_at": "2025-03-17T12:07:47Z",
+      "body": "Team member @traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @joshtriplett\n* [ ] @nikomatsakis\n* [ ] @scottmcm\n* [ ] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2729243312,
+      "author": "traviscross",
+      "created_at": "2025-03-17T12:07:00Z",
+      "updated_at": "2025-03-17T12:07:57Z",
+      "body": "@rfcbot cancel\n\n(The bot neglected to add checkboxes... trying again.)\n"
+    },
+    {
+      "id": 2729243620,
+      "author": "rfcbot",
+      "created_at": "2025-03-17T12:07:03Z",
+      "updated_at": "2025-03-17T12:08:07Z",
+      "body": "@traviscross proposal cancelled."
+    },
+    {
+      "id": 2729245587,
+      "author": "traviscross",
+      "created_at": "2025-03-17T12:07:19Z",
+      "updated_at": "2025-03-17T12:08:17Z",
+      "body": "@rfcbot fcp merge\n"
+    },
+    {
+      "id": 2729245845,
+      "author": "rfcbot",
+      "created_at": "2025-03-17T12:07:21Z",
+      "updated_at": "2025-03-31T21:59:04Z",
+      "body": "Team member @traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nConcerns:\n\n* needs-types-fcp (https://github.com/rust-lang/rust/pull/138424#issuecomment-2767106529)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2754937091,
+      "author": "nikomatsakis",
+      "created_at": "2025-03-26T15:59:38Z",
+      "updated_at": "2025-03-26T15:59:38Z",
+      "body": "@rfcbot reviewed\n\nI've been playing with this. I am satisfied with the behavior. I still would like to do more QA but I'm checking my box on the expectation that this will not find anything very surprising. =)"
+    },
+    {
+      "id": 2755068418,
+      "author": "joshtriplett",
+      "created_at": "2025-03-26T16:44:04Z",
+      "updated_at": "2025-03-26T16:44:04Z",
+      "body": "This is awesome and I'm thrilled for us to ship it.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 2755068785,
+      "author": "rfcbot",
+      "created_at": "2025-03-26T16:44:13Z",
+      "updated_at": "2025-03-26T16:44:13Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/138424#issuecomment-2729245845). :bell:"
+    },
+    {
+      "id": 2755073891,
+      "author": "tmandry",
+      "created_at": "2025-03-26T16:46:11Z",
+      "updated_at": "2025-03-26T16:46:11Z",
+      "body": "Since I'm expecting a positive response to my above comment, I'll do\n\n@rfcbot reviewed\n\nI'm very grateful to @compiler-errors for all the meticulous work you've done to make this feature a reality, and thanks @nikomatsakis for the RFC!"
+    },
+    {
+      "id": 2767106529,
+      "author": "tmandry",
+      "created_at": "2025-03-31T18:46:55Z",
+      "updated_at": "2025-03-31T21:58:38Z",
+      "body": "~@rfcbot concern needs-types-fcp~\n\nEDIT: @compiler-errors restarted FCP and I re-checked all the lang team boxes from the previous proposal.\n\n> This very much needs a T-Types FCP and I am not confident in how this interacts with the remaining blockers for TAIT itself.\n\nFrom the lang side the major blocker I recall was having to worry about which uses are defining or not (we wanted to mark these with the `#[defines]` attribute, which hit implementation snags). This doesn't have that problem, because there is only one defining use and it's obvious what it is. cc @traviscross and @oli-obk who were driving this feature and might know of other blockers.\n\nI'm not aware of the blockers on the T-types side."
+    },
+    {
+      "id": 2767210000,
+      "author": "compiler-errors",
+      "created_at": "2025-03-31T19:34:03Z",
+      "updated_at": "2025-03-31T19:34:03Z",
+      "body": "@rfcbot fcp cancel"
+    },
+    {
+      "id": 2767210063,
+      "author": "rfcbot",
+      "created_at": "2025-03-31T19:34:05Z",
+      "updated_at": "2025-03-31T19:34:05Z",
+      "body": "@compiler-errors proposal cancelled."
+    },
+    {
+      "id": 2767210317,
+      "author": "compiler-errors",
+      "created_at": "2025-03-31T19:34:11Z",
+      "updated_at": "2025-03-31T19:34:11Z",
+      "body": "@rfcbot fcp merge"
+    },
+    {
+      "id": 2767210488,
+      "author": "rfcbot",
+      "created_at": "2025-03-31T19:34:15Z",
+      "updated_at": "2025-10-19T09:52:15Z",
+      "body": "Team member @compiler-errors has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @BoxyUwU\n* [x] @compiler-errors\n* [ ] @jackh726\n* [x] @joshtriplett\n* [ ] @lcnr\n* [x] @nikomatsakis\n* [x] @oli-obk\n* [x] @scottmcm\n* [x] @spastorino\n* [x] @tmandry\n* [x] @traviscross\n\nConcerns:\n\n* ~~accidentally-similar-to-type-position-rtn~~ resolved by https://github.com/rust-lang/rust/pull/138424#issuecomment-2773111458\n* accidentally stabilizing TAIT/ATPIT (https://github.com/rust-lang/rust/pull/138424#issuecomment-2767230606)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2767230606,
+      "author": "lcnr",
+      "created_at": "2025-03-31T19:43:49Z",
+      "updated_at": "2025-03-31T19:43:49Z",
+      "body": "Formalizing the above concern\n\n@rfcbot concern accidentally stabilizing TAIT/ATPIT\n\nRTN allows naming opaque types in arbitrary positions. This means we get nearly all implementation issues preventing TAIT, at least in theory. We either have to wait for them to get fixed (which I am working on right now), or somehow make sure users (ab)using RTN won't cause issues as we're working towards the stabilization of TAIT/the next-generation trait solver."
+    },
+    {
+      "id": 2768290530,
+      "author": "traviscross",
+      "created_at": "2025-04-01T06:21:57Z",
+      "updated_at": "2025-04-01T06:45:04Z",
+      "body": "Great catch.  Extremely interesting.  In retrospect, \"of course that would be possible.\"\n\nI'm going to file an overlapping lang concern,\n\n@rfcbot concern accidentally-similar-to-type-position-rtn\n\nthough it amounts to the same thing, since clearly we didn't mean to do this and so we should discuss.  Procedurally, though, I'm expecting we'll just end up canceling the proposal and later making a new proposed FCP if the answer to this is likely to be substantial (or delayed) enough that we'd want people to check back off anyway.\n"
+    },
+    {
+      "id": 2773111458,
+      "author": "traviscross",
+      "created_at": "2025-04-02T16:23:41Z",
+      "updated_at": "2025-04-02T16:23:41Z",
+      "body": "As promised, we discussed this new information in the lang call.  Nobody present felt that this accidentally stabilizing a restricted kind of TAIT affected whether they would want this in the language.  So this remains good to go as a language matter.\n\n@rfcbot resolve accidentally-similar-to-type-position-rtn\n"
+    }
+  ]
+}

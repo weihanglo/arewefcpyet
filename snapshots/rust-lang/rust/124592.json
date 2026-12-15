@@ -1,0 +1,47 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 124592,
+  "title": "cleanup `candidate_should_be_dropped_in_favor_of`",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "lcnr",
+  "created_at": "2024-05-01T18:29:57Z",
+  "closed_at": "2024-11-14T18:03:51Z",
+  "labels": [
+    "A-testsuite",
+    "S-waiting-on-concerns",
+    "S-waiting-on-fcp",
+    "T-types",
+    "needs-fcp"
+  ],
+  "comments": [
+    {
+      "id": 2118984340,
+      "author": "lcnr",
+      "created_at": "2024-05-18T19:31:23Z",
+      "updated_at": "2024-05-18T19:31:23Z",
+      "body": "This PR changes the rule to candidate winnowing during selection. We prefer candidates over others, both to guide inference and to avoid ambiguity in case there are multipe applicable candidates.\n\nThe current preference rules aren't a proper order, making candidate selection order-dependent. The issue arrises for \"global `ParamEnv` candidates\": where-bounds which are not higher-ranked and do not mention any generic parameters.\n\nThis current preference rules are as follows\n```\nnon-global ParamEnv > impl\nimpl > global ParamEnv\nglobal ParamEnv == non-global ParamEnv\n```\nI propose to change these rules to a proper ordering:\n```\nnon-global ParamEnv > impl > global ParamEnv\n```\nThis avoids order-dependence and is easier to support in the next-generation trait solver. The current behavior is also unintuitive.\n\n---\n\nThis change adds additional incomplete inference guidance in cases with\n- at least one applicable global `ParamEnv` candidate\n- exactly one applicable non-global `ParamEnv` candidate\n- less than 2 or 3 (depending of the order of where-clauses) impl candidates\n\nWith this setup, we previously did not use the impls to drop the global `ParamEnv` candidate as the impls were first dropped via the non-global candidate.\n\nIf there were more than 2 or 3 impl candidates, we ended dropping the global `ParamEnv` candidates via an impl candidate before all impls were dropped due to the non-global `ParamEnv` candidate. This subtle behavior is caused by using `swap_remove` when dropping impl candidates: https://github.com/rust-lang/rust/blob/cf2baaa8350c9cac9a5bc139926bcb246303b9f8/compiler/rustc_trait_selection/src/traits/select/mod.rs#L498-L508\n\nThis causes the following patterns to change behavior\n- https://github.com/rust-lang/rust/blob/2017214dbd8380b58c9b95d95e6e867c746b40ee/tests/ui/traits/winnowing/global-non-global-env-1.rs\n- https://github.com/rust-lang/rust/blob/2017214dbd8380b58c9b95d95e6e867c746b40ee/tests/ui/traits/winnowing/global-non-global-env-3.rs\n\nwhile keeping the behavior of the patterns in\n- https://github.com/rust-lang/rust/blob/2017214dbd8380b58c9b95d95e6e867c746b40ee/tests/ui/traits/winnowing/global-non-global-env-2.rs\n- https://github.com/rust-lang/rust/blob/2017214dbd8380b58c9b95d95e6e867c746b40ee/tests/ui/traits/winnowing/global-non-global-env-4.rs\n\nThe new solver currently does not implement the lowered priority of global `ParamEnv` candidates, so the divergence between it and the old solver in the added tests will be resolved in favor of the old solver behavior after this PR.\n\nThere are multiple existing crates which break due to inference changes, see https://github.com/rust-lang/rust/pull/124592#issuecomment-2104541495. All breakage should be fixable by adding explicit type annotations and we intend to open PRs doing so once this is in FCP. Thank you @fmease for minimizing them.\n\n@rfcbot fcp merge\n"
+    },
+    {
+      "id": 2118984349,
+      "author": "rfcbot",
+      "created_at": "2024-05-18T19:31:25Z",
+      "updated_at": "2024-06-17T15:23:44Z",
+      "body": "Team member @lcnr has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @BoxyUwU\n* [ ] @aliemjay\n* [x] @compiler-errors\n* [x] @jackh726\n* [x] @lcnr\n* [x] @nikomatsakis\n* [x] @oli-obk\n* [x] @spastorino\n\nConcerns:\n\n* could we instead prioritize trivial where-bounds over impls without preventing impls in normalization somehow? (https://github.com/rust-lang/rust/pull/124592#issuecomment--2127350540)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2167616756,
+      "author": "lcnr",
+      "created_at": "2024-06-14T09:21:23Z",
+      "updated_at": "2024-06-14T09:21:23Z",
+      "body": "> I still think we should go ahead with it. The fix to it will be local. I don't mind if we have to keep this regression on nightly for 1 or 2 versions\n\n@rfcbot concern could we instead prioritize trivial where-bounds over impls without preventing impls in normalization somehow?"
+    },
+    {
+      "id": 2173383573,
+      "author": "nikomatsakis",
+      "created_at": "2024-06-17T13:21:12Z",
+      "updated_at": "2024-06-17T13:21:12Z",
+      "body": "As I've said a few times, I hope that in the new solver we can convert this to more of a \"guidance\" setup, but regardless we will need *some* kind of ordering to give that guidance, and in that vein...\n\n@rfcbot reviewed\n\n...I think this ordering makes intuitive sense. It would be good to work with the regressions (especially imgui) to ensure they update their where-clauses up front, if that is needed, and/or issue point releases."
+    }
+  ]
+}

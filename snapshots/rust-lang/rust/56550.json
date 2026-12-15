@@ -1,0 +1,39 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 56550,
+  "title": "Short-circuit Rc/Arc equality checking on equal pointers where T: Eq",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "chpio",
+  "created_at": "2018-12-05T23:04:05Z",
+  "closed_at": "2018-12-19T12:49:45Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 446386849,
+      "author": "alexcrichton",
+      "created_at": "2018-12-11T22:27:55Z",
+      "updated_at": "2018-12-11T22:27:55Z",
+      "body": "Thanks for the PR @chpio and sorry for the delay! Initially reading this I was wary that this would break cases like @oli-obk mentioned above, but I think after reading over it this is correct and we should consider merging it. \n\n@rfcbot fcp merge\n\nFor those just joining, this reimplements `PartialEq` for `Rc<T>` and `Arc<T>` with internal specialization that does a pointer check before calling `T::eq` if `T: Eq`. According to [`Eq`'s own documentation](https://doc.rust-lang.org/std/cmp/trait.Eq.html) it signifies the reflexive property (`a == a`) which I believe means that this is a semantically correct implementation.\n\nOne minor worry I'd have is that for very simple `T` this may cause `Rc<T>::eq` to be a bit slower. For example `Rc<i32>` may be more expensive now as the previous one tiny branch is now two tiny branches. Have others seen this sort of optimization in standard libraries before? Should we be wary of something like this?"
+    },
+    {
+      "id": 446386860,
+      "author": "rfcbot",
+      "created_at": "2018-12-11T22:27:57Z",
+      "updated_at": "2018-12-13T14:28:07Z",
+      "body": "Team member @alexcrichton has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @Kimundi\n* [x] @SimonSapin\n* [x] @alexcrichton\n* [x] @dtolnay\n* [ ] @sfackler\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 446707677,
+      "author": "rfcbot",
+      "created_at": "2018-12-12T19:12:00Z",
+      "updated_at": "2018-12-12T19:12:00Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/56550#issuecomment-446386860). :bell:"
+    }
+  ]
+}

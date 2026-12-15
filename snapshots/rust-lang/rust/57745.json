@@ -1,0 +1,29 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 57745,
+  "title": "[WIP] resolve: Fallback to extern crates in absolute paths on 2015 edition",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "petrochenkov",
+  "created_at": "2019-01-18T21:01:11Z",
+  "closed_at": "2019-03-21T20:10:55Z",
+  "labels": [
+    "T-lang"
+  ],
+  "comments": [
+    {
+      "id": 456217898,
+      "author": "Centril",
+      "created_at": "2019-01-21T22:47:03Z",
+      "updated_at": "2019-01-21T22:47:03Z",
+      "body": "Assigning over to r? @nikomatsakis  to double check.\n\nI believe these changes are sorely needed to make the module system and resolution more scrutable and reduce the number of rules since even language team members have a hard time following them.\n\nAt the same time, this is not exactly a bug-fix but rather a choice to make to simplify things and make the edition story smoother. In particular, the breakage to `skeptic` makes me uneasy. (actix only has a test breakage which makes it less problematic).\n\nI am torn about this... but the amount of regressions is sufficiently small to make filing PRs to each of them possible.. and I think the ecosystem as a whole will benefit more than it suffers; so with that said, let's see what the rest of the team thinks...\n\n@rfcbot merge"
+    },
+    {
+      "id": 456217902,
+      "author": "rfcbot",
+      "created_at": "2019-01-21T22:47:04Z",
+      "updated_at": "2019-02-22T14:33:15Z",
+      "body": "Team member @Centril has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Centril\n* [ ] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [ ] @joshtriplett\n* [ ] @nikomatsakis\n* [ ] @pnkfelix\n* [ ] @scottmcm\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    }
+  ]
+}

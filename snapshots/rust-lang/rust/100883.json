@@ -1,0 +1,46 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 100883,
+  "title": "Stabilize doc_cfg, auto_doc_cfg and cfg_hide features",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "GuillaumeGomez",
+  "created_at": "2022-08-22T15:36:24Z",
+  "closed_at": "2023-04-26T06:44:52Z",
+  "labels": [
+    "A-translation",
+    "S-waiting-on-review",
+    "T-rustdoc",
+    "needs-fcp"
+  ],
+  "comments": [
+    {
+      "id": 1264403442,
+      "author": "GuillaumeGomez",
+      "created_at": "2022-10-01T15:51:36Z",
+      "updated_at": "2022-10-01T15:51:36Z",
+      "body": "Let's start the FCP then. I already talked with @Amanieu about how we will go around the incompatibility with `stdarch` and he told me that we can force push a PR there which removes the feature so that it can fix the CI here.\n\n@rfcbot merge"
+    },
+    {
+      "id": 1264403451,
+      "author": "rfcbot",
+      "created_at": "2022-10-01T15:51:38Z",
+      "updated_at": "2022-10-01T18:23:06Z",
+      "body": "Team member @GuillaumeGomez has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @CraftSpider\n* [x] @GuillaumeGomez\n* [ ] @Manishearth\n* [x] @Nemo157\n* [ ] @camelid\n* [ ] @jsha\n* [x] @notriddle\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1265111051,
+      "author": "GuillaumeGomez",
+      "created_at": "2022-10-03T08:33:01Z",
+      "updated_at": "2022-10-11T14:15:37Z",
+      "body": "`auto_cfg` doesn't remove the need for `doc(cfg)`. In some cases, you don't want `auto_cfg` at all and manually do `doc(cfg)` whereas in some other cases, you just want to add some extra information that is not provided automatically with `auto_cfg`. I think both are needed. But yes, I can cancel the FCP if it's better to wait for the new release to be out.\n\n@rfcbot cancel"
+    },
+    {
+      "id": 1265111077,
+      "author": "rfcbot",
+      "created_at": "2022-10-03T08:33:03Z",
+      "updated_at": "2022-10-03T08:33:03Z",
+      "body": "@GuillaumeGomez proposal cancelled."
+    }
+  ]
+}

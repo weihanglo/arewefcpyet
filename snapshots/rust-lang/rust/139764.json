@@ -1,0 +1,42 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 139764,
+  "title": "Consistent trait bounds for ExtractIf Debug impls",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "dtolnay",
+  "created_at": "2025-04-13T20:24:54Z",
+  "closed_at": "2025-05-06T09:45:31Z",
+  "labels": [
+    "A-rustdoc-search",
+    "A-slice-vec",
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "T-rustdoc-frontend",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 2849062339,
+      "author": "dtolnay",
+      "created_at": "2025-05-04T07:41:59Z",
+      "updated_at": "2025-05-04T07:41:59Z",
+      "body": "@rust-lang/libs-api:\n@rfcbot fcp merge\n\nThis PR alters 2 recent stabilizations, the `extract_if` feature from https://github.com/rust-lang/rust/issues/43244#issuecomment-2486160758 covering `Vec::extract_if` and `LinkedList::extract_if`, and the `hash_extract_if` feature from https://github.com/rust-lang/rust/issues/59618#issuecomment-2486202509 covering `HashMap::extract_if` and `HashSet::extract_if`.\n\nBoth stabilization PRs landed in nightly for 1.87.0: https://github.com/rust-lang/rust/pull/137109 and https://github.com/rust-lang/rust/pull/134655. The second one (`hash_extract_if`) has been reverted by https://github.com/rust-lang/rust/pull/139765 and is no longer going to be releasing in 1.87.0 later this month. `extract_if` is still on track for 1.87.0.\n\nThis PR makes **breaking** changes to `HashMap::extract_if` and `HashSet::extract_if` (hence the un-stabilization) and **non-breaking** changes to the very-soon-stable `Vec::extract_if`, `LinkedList::extract_if`, and non-breaking changes to unstable `BTreeMap::extract_if` and `BTreeSet::extract_if`.\n\nRefer to a summary of the API changes in https://github.com/rust-lang/rust/pull/139764#issue-2991464126 that is more readable than the content of the PR.\n\nIf someone would prefer, we have time to revert https://github.com/rust-lang/rust/pull/137109 in beta, either out of an abundance of caution or so that `extract_if` and `hash_extract_if` ship together in the same Rust version. Personally I don't think this is necessary."
+    },
+    {
+      "id": 2849062349,
+      "author": "rfcbot",
+      "created_at": "2025-05-04T07:42:01Z",
+      "updated_at": "2025-05-06T11:36:04Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [x] @m-ou-se\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2849100654,
+      "author": "rfcbot",
+      "created_at": "2025-05-04T09:14:30Z",
+      "updated_at": "2025-05-04T09:14:30Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/139764#issuecomment-2849062349). :bell:"
+    }
+  ]
+}

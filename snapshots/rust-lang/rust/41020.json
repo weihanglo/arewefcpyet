@@ -1,0 +1,53 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 41020,
+  "title": "Tracking issue for `[T]::rsplit` and `[T]::rsplit_mut`",
+  "kind": "issue",
+  "state": "closed",
+  "author": "jorendorff",
+  "created_at": "2017-04-02T17:02:08Z",
+  "closed_at": "2018-04-18T22:30:15Z",
+  "labels": [
+    "B-unstable",
+    "C-tracking-issue",
+    "T-libs-api",
+    "final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 373913986,
+      "author": "SimonSapin",
+      "created_at": "2018-03-17T11:45:38Z",
+      "updated_at": "2018-03-17T11:46:33Z",
+      "body": "By itself this API seems unnecessary to me as it is the same as `split(…).rev()`, but `str::rsplit` and `[T]::rsplitn` already exist, so adding it for consistency seems good.\n\nThis has been in nightly for 11 months without issue:\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 373914037,
+      "author": "SimonSapin",
+      "created_at": "2018-03-17T11:46:53Z",
+      "updated_at": "2018-03-17T11:46:53Z",
+      "body": "With proper labels…\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 373914038,
+      "author": "rfcbot",
+      "created_at": "2018-03-17T11:46:54Z",
+      "updated_at": "2018-03-19T16:50:15Z",
+      "body": "Team member @SimonSapin has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @Kimundi\n* [x] @SimonSapin\n* [x] @alexcrichton\n* [x] @aturon\n* [x] @dtolnay\n* [x] @sfackler\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 374233723,
+      "author": "rfcbot",
+      "created_at": "2018-03-19T14:35:33Z",
+      "updated_at": "2018-03-19T14:35:33Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/41020#issuecomment-373914038). :bell:"
+    },
+    {
+      "id": 377259884,
+      "author": "rfcbot",
+      "created_at": "2018-03-29T14:49:12Z",
+      "updated_at": "2018-03-29T14:49:12Z",
+      "body": "The final comment period is now complete."
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 77688,
+  "title": "Add built-in implementations of `Default` for function definition and…",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "Diggsey",
+  "created_at": "2020-10-08T02:04:21Z",
+  "closed_at": "2020-12-28T10:36:45Z",
+  "labels": [
+    "S-waiting-on-review",
+    "T-lang",
+    "disposition-close",
+    "finished-final-comment-period",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 729133358,
+      "author": "joshtriplett",
+      "created_at": "2020-11-17T18:57:20Z",
+      "updated_at": "2020-11-17T18:57:20Z",
+      "body": "We discussed this again in today's lang team meeting.\n\nThe general consensus was that we don't think we should make this change.\n\nThis would add a new capability, allowing you to materialize and call a function, knowing only the type of that function. That seems like surprising behavior; for instance, if you're passed a `FnOnce` you could call it more than once. We also feel like the broader type-system implications are not sufficiently understood to feel confident that this will not lead to any soundness issue.\n\nWe aren't opposed to other potential solutions to the underlying problems (e.g. writing function wrappers). But we'd like to see that start with a problem statement (in an MCP), not a proposed solution.\n\n@rfcbot close"
+    },
+    {
+      "id": 729133368,
+      "author": "rfcbot",
+      "created_at": "2020-11-17T18:57:21Z",
+      "updated_at": "2020-12-08T18:22:41Z",
+      "body": "Team member @joshtriplett has proposed to close this. The next step is review by the rest of the tagged team members:\n\n* [x] @cramertj\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @pnkfelix\n* [x] @scottmcm\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 740820052,
+      "author": "rfcbot",
+      "created_at": "2020-12-08T18:24:30Z",
+      "updated_at": "2020-12-08T18:24:30Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/77688#issuecomment-729133368). :bell:"
+    },
+    {
+      "id": 748245162,
+      "author": "rfcbot",
+      "created_at": "2020-12-18T18:25:48Z",
+      "updated_at": "2020-12-18T18:25:48Z",
+      "body": "The final comment period, with a disposition to **close**, as per the [review above](https://github.com/rust-lang/rust/pull/77688#issuecomment-729133368), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

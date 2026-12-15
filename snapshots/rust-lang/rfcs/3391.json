@@ -1,0 +1,67 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 3391,
+  "title": "RFC: result_ffi_guarantees",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "Lokathor",
+  "created_at": "2023-02-21T15:55:16Z",
+  "closed_at": "2023-04-18T19:46:47Z",
+  "labels": [
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 1448763007,
+      "author": "joshtriplett",
+      "created_at": "2023-02-28T19:45:12Z",
+      "updated_at": "2023-02-28T19:45:12Z",
+      "body": "@rfcbot merge"
+    },
+    {
+      "id": 1448763059,
+      "author": "rfcbot",
+      "created_at": "2023-02-28T19:45:13Z",
+      "updated_at": "2023-03-14T18:22:16Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @pnkfelix\n* [ ] @scottmcm\n* [x] @tmandry\n\nConcerns:\n\n* ~~needs-to-mention-non_exhaustive~~ resolved by https://github.com/rust-lang/rfcs/pull/3391#issuecomment-1458683510\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1448776897,
+      "author": "scottmcm",
+      "created_at": "2023-02-28T19:51:28Z",
+      "updated_at": "2023-02-28T19:51:28Z",
+      "body": "Overall seems reasonable.\n\n@rfcbot concern needs-to-mention-non_exhaustive\n\nIt's implied by the definition of `non_exhaustive` that a non-exhaustive ZST can't be guaranteed here, but since we've had so many issues about it (https://github.com/rust-lang/rust/issues/78586), I'd like to see it called out explicitly in here to make sure we get tests about it."
+    },
+    {
+      "id": 1458683510,
+      "author": "scottmcm",
+      "created_at": "2023-03-07T19:08:03Z",
+      "updated_at": "2023-03-07T19:08:03Z",
+      "body": "@rfcbot resolve needs-to-mention-non_exhaustive"
+    },
+    {
+      "id": 1468613919,
+      "author": "nikomatsakis",
+      "created_at": "2023-03-14T18:22:13Z",
+      "updated_at": "2023-03-14T18:22:13Z",
+      "body": "@rfcbot fcp reviewed\n\nThis makes sense to me."
+    },
+    {
+      "id": 1468614033,
+      "author": "rfcbot",
+      "created_at": "2023-03-14T18:22:18Z",
+      "updated_at": "2023-03-14T18:22:18Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3391#issuecomment-1448763059). :bell:"
+    },
+    {
+      "id": 1483237335,
+      "author": "rfcbot",
+      "created_at": "2023-03-24T18:25:12Z",
+      "updated_at": "2023-03-24T18:25:12Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3391#issuecomment-1448763059), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

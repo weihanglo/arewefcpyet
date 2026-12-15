@@ -1,0 +1,74 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 110577,
+  "title": "Use fulfillment to check `Drop` impl compatibility",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "compiler-errors",
+  "created_at": "2023-04-20T04:21:24Z",
+  "closed_at": "2023-05-06T17:43:45Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-types",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1518183376,
+      "author": "compiler-errors",
+      "created_at": "2023-04-21T18:17:16Z",
+      "updated_at": "2023-04-21T18:17:16Z",
+      "body": "Added tests.\n\nPer description and lcnr's comment above, this PR changes the way we do the `Drop` impl check to no longer require *syntactic* correspondence between every impl bound and a bound on the ADT, but instead use fulfillment to ensure that the `Drop` impl's bounds are *semantically* implied by the ADT it's being implemented for.\n\nSince we now accept more `Drop` impls, this represents a committment to a larger set of accepted `Drop` impls, but in reality, this makes the `Drop` impl check align with the way we check predicate entailment for other items such as methods and associated types. \n\nI can't see any reason why we would prefer the check that we have right now or ever move back to it-- it's both fragile to experimental and future trait system features (constification, changes to implied bounds, non-lifetime-binders, generic const exprs) and also more confusing to understand since it's one of the only places in the type-checking layer that we actually care about syntactic rather than semantic implication.\n\nSo with that... \n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 1518183875,
+      "author": "compiler-errors",
+      "created_at": "2023-04-21T18:17:49Z",
+      "updated_at": "2023-04-21T18:19:31Z",
+      "body": "Oops, forgot to adjust team label. \n\n@rfcbot cancel"
+    },
+    {
+      "id": 1518186590,
+      "author": "compiler-errors",
+      "created_at": "2023-04-21T18:19:23Z",
+      "updated_at": "2023-04-21T18:19:23Z",
+      "body": "Oh, lol, it didn't start a compiler fcp luckily.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 1518186613,
+      "author": "rfcbot",
+      "created_at": "2023-04-21T18:19:25Z",
+      "updated_at": "2023-05-02T15:18:53Z",
+      "body": "Team member @compiler-errors has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @aliemjay\n* [x] @compiler-errors\n* [x] @jackh726\n* [x] @lcnr\n* [x] @nikomatsakis\n* [x] @oli-obk\n* [x] @spastorino\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1518502855,
+      "author": "nikomatsakis",
+      "created_at": "2023-04-22T04:15:57Z",
+      "updated_at": "2023-04-22T04:15:57Z",
+      "body": "@rfcbot fcp reviewed\n\ncc @spastorino this is relevant to the \"always applicable negative impls\" discussion  we were having recently"
+    },
+    {
+      "id": 1519184716,
+      "author": "jackh726",
+      "created_at": "2023-04-23T22:39:58Z",
+      "updated_at": "2023-04-23T22:39:58Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 1519184722,
+      "author": "rfcbot",
+      "created_at": "2023-04-23T22:40:03Z",
+      "updated_at": "2023-04-23T22:40:03Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/110577#issuecomment-1518186613). :bell:"
+    },
+    {
+      "id": 1533845057,
+      "author": "rfcbot",
+      "created_at": "2023-05-03T22:43:42Z",
+      "updated_at": "2023-05-03T22:43:42Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/110577#issuecomment-1518186613), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 80841,
+  "title": "Add `OsStr::display` as a counterpart to `Path::display`",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "jyn514",
+  "created_at": "2021-01-09T16:22:03Z",
+  "closed_at": "2021-02-01T02:38:20Z",
+  "labels": [
+    "S-waiting-on-author",
+    "T-libs-api"
+  ],
+  "comments": [
+    {
+      "id": 757339257,
+      "author": "m-ou-se",
+      "created_at": "2021-01-09T17:27:41Z",
+      "updated_at": "2021-01-09T17:27:41Z",
+      "body": "@rfcbot merge\n\nThis adds `OsStr::display()`, the equivalent of `Path::display()` for `OsStr`. It doesn't add a new public type, but it uses `impl Display + '_` as return type.\n"
+    },
+    {
+      "id": 757339261,
+      "author": "rfcbot",
+      "created_at": "2021-01-09T17:27:43Z",
+      "updated_at": "2021-01-21T09:16:24Z",
+      "body": "Team member @m-ou-se has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @BurntSushi\n* [x] @KodrAus\n* [ ] @dtolnay\n* [x] @m-ou-se\n* [x] @sfackler\n* [ ] @withoutboats\n\nConcerns:\n\n* impl-trait (https://github.com/rust-lang/rust/pull/80841#issuecomment-757340912)\n* module (https://github.com/rust-lang/rust/pull/80841#issuecomment-757595487)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 757340912,
+      "author": "BurntSushi",
+      "created_at": "2021-01-09T17:40:22Z",
+      "updated_at": "2021-01-09T17:40:22Z",
+      "body": "@rfcbot concern impl-trait\n\nI don't think `impl Trait` is suitable here. It is too restrictive. And I don't see any reason why it shouldn't be consistent with Path::display and return its own concrete type. We probably should create a new type, perhaps defined as `pub struct Display<'a>(std::path::Display<'a>)` in the std::ffi module.\n\nIn general, I don't think we should use `impl Trait` as the return type in public APIs unless we have to. And I don't think we have to here."
+    },
+    {
+      "id": 757595487,
+      "author": "dtolnay",
+      "created_at": "2021-01-11T02:36:45Z",
+      "updated_at": "2021-01-11T02:36:45Z",
+      "body": "@rfcbot concern module\nOsStr is not the only current or future thing in std::ffi that one would want a display adapter for, so using std::ffi::Display for this seems inappropriate. Maybe std::ffi::os_str::Display?"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 2388,
+  "title": "RFC: Reserve `try` for `try { .. }` block expressions",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "Centril",
+  "created_at": "2018-04-04T18:29:20Z",
+  "closed_at": "2018-05-03T07:35:05Z",
+  "labels": [
+    "A-error-handling",
+    "A-keyword",
+    "A-syntax",
+    "T-lang",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 381059548,
+      "author": "scottmcm",
+      "created_at": "2018-04-13T08:12:21Z",
+      "updated_at": "2018-04-13T08:12:21Z",
+      "body": "I [agree with @Ixrec](https://github.com/rust-lang/rfcs/pull/2388?#issuecomment-379734765) that we seem to have reached a sufficiently-complete set of arguments here to move towards a decision.  Personally I [remain](https://internals.rust-lang.org/t/bikeshed-rename-catch-blocks-to-fallible-blocks/7121/47?u=scottmcm) [convinced](https://github.com/rust-lang/rfcs/pull/2388#issuecomment-379440124) that `try` is the right choice, so I propose\n\n@rfcbot fcp merge\n\nDiscussion summary in favour of `try`:\n\n- It's consistent with the behaviour of `try_*` methods in the library\n  - \"Try is the perfect verb for the undertaking of actions that are fallible, which is why it is used as prefix for these fn names, and as the name for the proposed fallible block construct.\" (https://github.com/rust-lang/rfcs/pull/2388#discussion_r181226630)\n  - \"By this pattern, a try operation is a fallible operation that returns a Result value representing the success and failure cases. This understanding works for both try_ functions and\ntry { ... } expressions.\" ([IRLO#39](https://internals.rust-lang.org/t/bikeshed-rename-catch-blocks-to-fallible-blocks/7121/39?u=scottmcm))\n- It allows us to leverage peoples' intuitions from other languages (https://github.com/rust-lang/rfcs/pull/2388#issuecomment-378748038 [IRLO#3](https://internals.rust-lang.org/t/bikeshed-rename-catch-blocks-to-fallible-blocks/7121/3?u=scottmcm))\n  - \"The fact that the terms point in the general vicinity of error handling provides a toe hold which is useful when starting out.\" ([IRLO#38](https://internals.rust-lang.org/t/bikeshed-rename-catch-blocks-to-fallible-blocks/7121/38?u=scottmcm))\n  - \"Try denotes a block of statements that either run to completion or exit early via error propagation.\" (https://github.com/rust-lang/rfcs/pull/2388#issuecomment-379739459)\n  - As in many other languages, the proposed `try{}` block is the scope in which an error may happen (with `?`, in Rust) that you may want to handle inside this function instead of propagating it upwards to the caller (as happens outside a `try{}` block when using a `?` in Rust) ([IRLO#5](https://internals.rust-lang.org/t/bikeshed-rename-catch-blocks-to-fallible-blocks/7121/5?u=scottmcm))\n    - And which you _must_ handle inside the function in Rust, if the function's return type isn't something Result-like that supports the `?` operator\n  - It leaves room for `try {} catch {}` in the future—if, over time, conventions develop that make it worthwhile.  (It's definitely not proposed now, and `match try` may make it never needed.)\n  - `catch` for this is particularly bad as the value of the block \"is not the value of what was caught, in the try-catch sense (i.e. the exception), but instead the result of trying something -- the attempt -- good or bad, success or failure\" (https://github.com/rust-lang/rfcs/pull/2388#issuecomment-380911324)\n- The `try!` macro is**n't** concerning\n  - The book now [teaches `?` directly](https://doc.rust-lang.org/book/second-edition/ch09-02-recoverable-errors-with-result.html#a-shortcut-for-propagating-errors-)\n    - the `try` macro isn't common on StackOverflow either ([IRLO#49](https://internals.rust-lang.org/t/bikeshed-rename-catch-blocks-to-fallible-blocks/7121/49?u=scottmcm))\n  - \"code that uses [`try!`] already looks quite dated\" (https://github.com/rust-lang/rfcs/pull/2388#issuecomment-378748038)\n  - We could keep `try!()` working in Rust 2018 by parsing `try` as an ident if it's followed by `!`, needing only one item of lookahead (https://github.com/rust-lang/rfcs/pull/2388#issuecomment-379273296)\n  - The `try!` macro is not at all like `try_*` methods, so is already suboptimial (https://github.com/rust-lang/rfcs/pull/2388#issuecomment-379273296)\n  - \"it seems that \"try operator\" name was strongly influenced by its predecessor's name, rather than its semantics.\" (https://github.com/rust-lang/rfcs/pull/2388#issuecomment-379755331 [Better-name-bikeshed](https://internals.rust-lang.org/t/bikeshed-a-consise-verb-for-the-operator/7289?u=scottmcm))\n- Subjectively, I feel that the opposition to `try` hasn't coalesced around any particular alternative ([IRLO#52](https://internals.rust-lang.org/t/bikeshed-rename-catch-blocks-to-fallible-blocks/7121/52?u=scottmcm))\n\nDiscussion summary of objections:\n\n- Other keyword proposals\n  - `catch` as more directly implying the bounding of `?` (https://github.com/rust-lang/rfcs/pull/2388#issuecomment-378720035)\n  - `trycatch`/ `try_catch`/`try catch` as it's \"the combination\" (https://github.com/rust-lang/rfcs/pull/2388#issuecomment-378772963)\n  - `wrap` because of ok-wrapping and relation to `unwrap` (https://github.com/rust-lang/rfcs/pull/2388#issuecomment-378998490)\n  - `fallible` as a word already used in the ecosystem for the concept ([IRLO#29](https://internals.rust-lang.org/t/bikeshed-rename-catch-blocks-to-fallible-blocks/7121/29?u=scottmcm))\n  - `capture` (https://github.com/rust-lang/rfcs/pull/2388#issuecomment-379736767)\n  - Many more ([IRLO#13](https://internals.rust-lang.org/t/bikeshed-rename-catch-blocks-to-fallible-blocks/7121/13?u=scottmcm) [IRLO#45](https://internals.rust-lang.org/t/bikeshed-rename-catch-blocks-to-fallible-blocks/7121/45?u=scottmcm) [IRLO#71](https://internals.rust-lang.org/t/bikeshed-rename-catch-blocks-to-fallible-blocks/7121/71?u=scottmcm))\n- Misleading familiarity\n  - `try{}` is not what the `try!()` macro does (https://github.com/rust-lang/rfcs/pull/2388#issuecomment-378736848)\n  - `try` and `catch` \"bend familiarity the wrong way\" (https://github.com/rust-lang/rfcs/pull/2388#issuecomment-378828974)\n  - There isn't a `catch` next to it (https://github.com/rust-lang/rfcs/pull/2388#issuecomment-379242807 [IRLO#27](https://internals.rust-lang.org/t/bikeshed-rename-catch-blocks-to-fallible-blocks/7121/27?u=scottmcm))\n  - The library uses `catch_panic` for panics, not `?` errors (https://github.com/rust-lang/rfcs/pull/2388#discussion_r181218833)\n- This stuff \"hide\"s that errors are values (https://github.com/rust-lang/rfcs/pull/2388#issuecomment-379232091 https://github.com/rust-lang/rfcs/pull/2388#issuecomment-379732731)\n  - \"I believe training people to think of errors as distinguished from other values is a learning mistake when it comes to Rust.\" (https://github.com/rust-lang/rfcs/pull/2388#issuecomment-379782167)\n- The `try!` macro **is** concerning\n  - We can't purge it from the memories of Rustaceans nor online resources ([IRLO#50](https://internals.rust-lang.org/t/bikeshed-rename-catch-blocks-to-fallible-blocks/7121/50?u=scottmcm))\n"
+    },
+    {
+      "id": 381059550,
+      "author": "rfcbot",
+      "created_at": "2018-04-13T08:12:22Z",
+      "updated_at": "2018-04-23T04:33:44Z",
+      "body": "Team member @scottmcm has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @aturon\n* [x] @cramertj\n* [x] @eddyb\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @nrc\n* [ ] @pnkfelix\n* [x] @scottmcm\n* [ ] @withoutboats\n\nConcerns:\n\n* ~~manually-specifying-error-type~~ resolved by https://github.com/rust-lang/rfcs/issues/2388#issuecomment-382892042\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 381205214,
+      "author": "cramertj",
+      "created_at": "2018-04-13T17:24:33Z",
+      "updated_at": "2018-04-13T17:24:33Z",
+      "body": "Thanks @scottmcm for the [amazing summary](https://github.com/rust-lang/rfcs/pull/2388#issuecomment-381059548)! Overall, I tend to agree that `try` is a more familiar and recognizable name for error-catching blocks, so I'm excited about this plan. However, I do have one thing I want to sort out before moving into FCP.\n\n@rfcbot concern manually-specifying-error-type\n\nAs @clarcharr and @nikomatsakis [discussed above](https://github.com/rust-lang/rfcs/pull/2388#issuecomment-378750364), it's nearly always necessary to manually specify the error type for these blocks because of the `Into` conversion that `?` does. @nikomatsakis mentioned that we might even want a syntax which *requires* users to explicitly state the error type (or the full result type, for compatibility with `Option`, `Poll`, etc.). In my opinion, `catch` fits really naturally in `catch io::Error { ... }` (or `catch Error { ... }` when using `failure::Error`). `try`, on the other hand, feels more forced: `try io::Error { ... }` sounds wrong to me, like you're trying to get an error, while `try Result<(), io::Error> { ... }` seems very verbose and still \"feels wrong\" to me. Before ruling out `catch io::Error { ... }`, I'd like to decide on what the syntax for this should be, since I think this will be the most common way in which `try` blocks are used."
+    },
+    {
+      "id": 382859733,
+      "author": "cramertj",
+      "created_at": "2018-04-19T19:51:03Z",
+      "updated_at": "2018-04-19T19:52:00Z",
+      "body": "@rfcbot resolve manually-specifying-error-type\n\nAfter thinking more about @scottmcm's comment [here](https://github.com/rust-lang/rfcs/pull/2388#issuecomment-381300774), i'm convinced that if we do introduce a dedicated syntax for ascribing the type that results from a `try` block, it won't be able to name just an error type. Previously, I'd thought that perhaps `try`/`catch` blocks should be limited to just error handling with `Result`, rather than all `Try` types, but it seems like I'm not giving enough weight to other `Try` types, which I personally don't use often. Since we decided to introduce `Try`, it would be inconsistent to support it in functions but not `try`/`catch`.\n\nGiven that we have to specify the carrier type (`Result`) rather than the error type, `try` vs. `catch` doesn't seem as important here (`try Result<...>` doesn't seem significantly better or worse than `catch Result<...>` to me). I'd still be interested in adding a sugar for this in the future, and I definitely think we need to make sure to give good tailored error messages when `try` inference fails, but I think that the decision of keyword (`try` vs. `catch`) does not affect this situation."
+    },
+    {
+      "id": 382892042,
+      "author": "cramertj",
+      "created_at": "2018-04-19T21:51:34Z",
+      "updated_at": "2018-04-19T21:51:34Z",
+      "body": "@rfcbot resolved manually-specifying-error-type\n\n(the \"d\" is important ;) )"
+    },
+    {
+      "id": 383455337,
+      "author": "rfcbot",
+      "created_at": "2018-04-23T05:06:06Z",
+      "updated_at": "2018-04-23T05:06:06Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2388#issuecomment-381059550). :bell:"
+    },
+    {
+      "id": 386194096,
+      "author": "rfcbot",
+      "created_at": "2018-05-03T05:21:14Z",
+      "updated_at": "2018-05-03T05:21:14Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/issues/2388#issuecomment-381059550), is now **complete**."
+    }
+  ]
+}

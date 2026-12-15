@@ -1,0 +1,46 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 99477,
+  "title": "Update cc-rs to 1.0.73 for compiler + bootstrap",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "dpaoliello",
+  "created_at": "2022-07-19T19:44:20Z",
+  "closed_at": "2022-08-12T17:11:14Z",
+  "labels": [
+    "S-waiting-on-review",
+    "T-bootstrap",
+    "T-compiler",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 1196934916,
+      "author": "wesleywiser",
+      "created_at": "2022-07-27T15:48:11Z",
+      "updated_at": "2022-07-27T15:48:11Z",
+      "body": "Since this is technically a user-facing change, I think we should FCP it. \n\n## Summary \n\nThis PR updates cc-rs to a newer version which contains a bug fix that causes the code which locates the msvc linker to now respect some environment variables set by `vcvars` which is used by the Visual Studio Developer Command Prompt to configure which compilers/linkers/other tools are used by default in the shell session. This code has existed within cc-rs for a while but never ran because of a simple bug. \n\nAs a result, there is the small potential for a user-facing change if a user was running rustc inside a VS Developer Command Prompt but we had found a different (probably newer) version of the linker than the one that is normally used in that environment. \n\nI think the likelihood of this actually breaking someone is small and outweighed by the benefits of making rustc use the expected linker within the VS Developer Command Prompt environment. \n\n@rfcbot merge"
+    },
+    {
+      "id": 1196934940,
+      "author": "rfcbot",
+      "created_at": "2022-07-27T15:48:12Z",
+      "updated_at": "2022-08-12T15:27:07Z",
+      "body": "Team member @wesleywiser has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Aaron1011\n* [ ] @cjgillot\n* [x] @davidtwco\n* [x] @eddyb\n* [x] @estebank\n* [x] @lcnr\n* [x] @matthewjasper\n* [x] @michaelwoerister\n* [x] @nagisa\n* [ ] @nikomatsakis\n* [x] @oli-obk\n* [x] @petrochenkov\n* [ ] @pnkfelix\n* [x] @wesleywiser\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1213272172,
+      "author": "wesleywiser",
+      "created_at": "2022-08-12T16:01:28Z",
+      "updated_at": "2022-08-12T16:01:28Z",
+      "body": "Thanks for heads up @klensy! It's unfortunate this already landed in such a nondescript PR but consensus looks to be that everyone is ok with it. \n\n@rfcbot cancel\n\n@dpaoliello If you think we should still update the `Cargo.toml` files, I can r+ otherwise I guess we can just close this PR. "
+    },
+    {
+      "id": 1213272186,
+      "author": "rfcbot",
+      "created_at": "2022-08-12T16:01:29Z",
+      "updated_at": "2022-08-12T16:01:29Z",
+      "body": "@wesleywiser proposal cancelled."
+    }
+  ]
+}

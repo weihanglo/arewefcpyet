@@ -1,0 +1,53 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 160902,
+  "title": "borrowck dataflow: respect borrow shallowness when killing borrows that conflict with assignments",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "dianne",
+  "created_at": "2026-08-11T09:52:47Z",
+  "closed_at": "2026-10-23T18:53:42Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-types",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 5990274899,
+      "author": "oli-obk",
+      "created_at": "2026-10-05T07:46:04Z",
+      "updated_at": "2026-10-05T07:46:04Z",
+      "body": "@rfcbot fcp merge types\n\nHey types gang!\n\nwe have another fun soundness bug in borrowck. This time we dropped information on the floor (the BorrowKind information of the borrowed place). This mostly worked fine since we were replacing it with a mutable borrow, which conflicts a lot. But if the actual borrow is a fake borrow (e.g. for match patterns), then we don't have a conflict in some situations (specifically when the projections on the borrowed places are exactly the same, but the borrowed place's projection doesn't go as deep (e.g. `a.b.c` for the fake borrow and `a.b.c.d` for the access).\n\nOnce legacy polonius is gone, we can get rid of the `places_conflict` function entirely and avoid this footgun in the future."
+    },
+    {
+      "id": 5990275570,
+      "author": "rust-rfcbot",
+      "created_at": "2026-10-05T07:46:07Z",
+      "updated_at": "2026-10-11T01:39:32Z",
+      "body": "@oli-obk has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @BoxyUwU\n* [x] @jackh726\n* [x] @lcnr\n* [x] @oli-obk\n* [ ] @spastorino\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 6055855828,
+      "author": "lcnr",
+      "created_at": "2026-10-08T08:25:20Z",
+      "updated_at": "2026-10-08T08:26:59Z",
+      "body": "The match handling code is somewhat confusing to me. @dianne related to https://github.com/rust-lang/rust/issues/161578. For that I am somewhat confused that we read the fake borrow at the end of the guard instead of before the next match arm :thinking: \n\nFirst, can we slap a big and scary comment somewhere that the \"does this kill X\" needs to match (or be weaker than) \"does this overlap\" :thinking: \n\nI feel out of my depth here. However, given that @oli-obk, @lqd and @matthewjasper have looked over it and I think adding fewer kills is always less permissive, I am going to check my box.\n\nI really want to spend a few months diving into the actual borrowck part of borrowck so that I understand how it works!\n\n@rfcbot reviewed\n"
+    },
+    {
+      "id": 6104358130,
+      "author": "rust-rfcbot",
+      "created_at": "2026-10-11T01:51:31Z",
+      "updated_at": "2026-10-11T01:51:31Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/160902#issuecomment-5990275570). :bell:"
+    },
+    {
+      "id": 6306037765,
+      "author": "rust-rfcbot",
+      "created_at": "2026-10-21T01:51:44Z",
+      "updated_at": "2026-10-21T01:51:44Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/160902#issuecomment-5990275570), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

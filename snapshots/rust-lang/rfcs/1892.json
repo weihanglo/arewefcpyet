@@ -1,0 +1,165 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 1892,
+  "title": "Deprecate uninitialized in favor of a new MaybeUninit type",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "canndrew",
+  "created_at": "2017-02-09T16:14:06Z",
+  "closed_at": "2018-08-19T10:20:16Z",
+  "labels": [
+    "T-lang",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 374385534,
+      "author": "nikomatsakis",
+      "created_at": "2018-03-19T21:29:27Z",
+      "updated_at": "2018-03-19T21:29:27Z",
+      "body": "@rfcbot fcp merge\n\nI propose that we **merge** this RFC. It formalizes a notion that is [already true in a de facto sense](https://play.rust-lang.org/?gist=3c5cf1ecd2ddb33f2444b7b997553b5d&version=nightly); that is, that `mem::uninitialized` is basically not the right way to deal with uninitialized data.\n\nI am not 100% sure about the fine details of the API choices here though. I have marked this as also being T-libs since I think that those aspects are more the domain of those API wizards over at @rust-lang/libs."
+    },
+    {
+      "id": 374385537,
+      "author": "rfcbot",
+      "created_at": "2018-03-19T21:29:28Z",
+      "updated_at": "2018-08-09T09:35:30Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @Kimundi\n* [x] @SimonSapin\n* [x] @alexcrichton\n* [x] @aturon\n* [x] @cramertj\n* [x] @dtolnay\n* [x] @eddyb\n* [x] @nikomatsakis\n* [x] @nrc\n* [x] @pnkfelix\n* [x] @sfackler\n* [ ] @withoutboats\n\nConcerns:\n\n* ~~as_mut_ptr-for-initializing~~ resolved by https://github.com/rust-lang/rfcs/issues/1892#issuecomment-411169336\n* ~~drop~~ resolved by https://github.com/rust-lang/rfcs/issues/1892#issuecomment-411698430\n* ~~get~~ resolved by https://github.com/rust-lang/rfcs/issues/1892#issuecomment-411696606\n* ~~set~~ resolved by https://github.com/rust-lang/rfcs/issues/1892#issuecomment-411696857\n* ~~union-semantics~~ resolved by https://github.com/rust-lang/rfcs/issues/1892#issuecomment-385062222\n* ~~zeroed~~ resolved by https://github.com/rust-lang/rfcs/issues/1892#issuecomment-411169383\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 382789111,
+      "author": "SimonSapin",
+      "created_at": "2018-04-19T15:58:09Z",
+      "updated_at": "2018-04-19T15:58:09Z",
+      "body": "Formally registering my concerns from https://github.com/rust-lang/rfcs/pull/1892#issuecomment-374641487:\n\n* [ ] The RFC does not discuss the semantics of `MaybeUninit<T>` and its APIs where `T: Drop`. Avoiding double-free, use-after-free, or other kinds of undefined behavior is tricky.\n\n@rfcbot concern drop"
+    },
+    {
+      "id": 382789223,
+      "author": "SimonSapin",
+      "created_at": "2018-04-19T15:58:27Z",
+      "updated_at": "2018-04-19T15:58:27Z",
+      "body": "* [ ] The implementation of the `set` looks wrong\n\n@rfcbot concern set"
+    },
+    {
+      "id": 382789295,
+      "author": "SimonSapin",
+      "created_at": "2018-04-19T15:58:40Z",
+      "updated_at": "2018-04-19T15:58:40Z",
+      "body": "* [ ] The `get` method seems to be a footgun that I’d prefer to see removed or replaced with `into_inner` that moves/takes `self` by value.\n\n@rfcbot concern get"
+    },
+    {
+      "id": 384773097,
+      "author": "joshtriplett",
+      "created_at": "2018-04-26T20:08:48Z",
+      "updated_at": "2018-04-26T20:08:48Z",
+      "body": "@rfcbot concern union-semantics\n\nThis seems like it needs to block on the same union semantics issues that have come up in several other threads."
+    },
+    {
+      "id": 384974401,
+      "author": "RalfJung",
+      "created_at": "2018-04-27T13:45:07Z",
+      "updated_at": "2018-04-27T13:47:06Z",
+      "body": "> There's the concerns list here\n\nAh, thanks! I didn't know that post already existed, it's somewhere in the middle of this thread after all. (Maybe the bot should add a link to there from the initial post?)\n\n> To add to the list, I think the syntax is @`rfcbot concern <cname>`\n\nLet's see if I have the power to invoke this bot...\n\n@rfcbot concern zeroed\n\n`mem::zeroed` shares many of the problems of `mem::uninitialized` around uninhabited types. We should deprecate both of them at once and use a similar solution for their replacement. One option would be to add a `zeroed` constructor to `MaybeUninit`, as [shown above](https://github.com/rust-lang/rfcs/pull/1892#issuecomment-383847944).\n\n(EDIT: Seems the bot only talks to team members)"
+    },
+    {
+      "id": 385062222,
+      "author": "joshtriplett",
+      "created_at": "2018-04-27T18:53:25Z",
+      "updated_at": "2018-04-27T18:53:25Z",
+      "body": "@rfcbot resolved union-semantics\n\nWhile I still have concerns over the ongoing discussions of union semantics, and whether those will end up affecting union types like these, I'll withdraw those from blocking this FCP for now, "
+    },
+    {
+      "id": 385062394,
+      "author": "joshtriplett",
+      "created_at": "2018-04-27T18:54:01Z",
+      "updated_at": "2018-04-27T18:54:01Z",
+      "body": "On behalf of @RalfJung:\n@rfcbot concern zeroed\nhttps://github.com/rust-lang/rfcs/pull/1892#issuecomment-384974401"
+    },
+    {
+      "id": 385062759,
+      "author": "joshtriplett",
+      "created_at": "2018-04-27T18:55:27Z",
+      "updated_at": "2018-04-27T18:55:27Z",
+      "body": "@rfcbot concern as_mut_ptr-for-initializing\n\nThe documentation for `as_mut_ptr` says:\n\n```\n    /// Get a mutable pointer to the contained value. This pointer will only be valid if the\n    /// `MaybeUninit` is in an initialized state.\n    pub fn as_mut_ptr(&mut self) -> *mut T {\n```\n\nHowever, it seems entirely valid to call `as_mut_ptr` and use the resulting pointer to initialize the `T`."
+    },
+    {
+      "id": 385063182,
+      "author": "Centril",
+      "created_at": "2018-04-27T18:57:06Z",
+      "updated_at": "2018-04-27T18:57:06Z",
+      "body": "> On behalf of @RalfJung:\n\noff-topic: @anp could be nice to allow rfcbot to delegate `@rfcbot resolved <concern>` of concerns when this happens?"
+    },
+    {
+      "id": 395920837,
+      "author": "comex",
+      "created_at": "2018-06-08T23:49:11Z",
+      "updated_at": "2018-06-08T23:49:11Z",
+      "body": "@rfcbot concern deref How about adding `impl<T> Deref<[MaybeUninitialized<T>]> for MaybeUninitialized<[T]>`?\n\nWhat would be really nice would be compiler magic to allow the equivalent for structs, i.e.\n```rust\nstruct S { x: i32 }\nfn get_x(s: &mut MaybeUninitialized<S>) -> &mut MaybeUninitialized<i32> {\n    &mut s.x\n}\n```\n\nAnyone want to speculate on the feasibility of implementing that?"
+    },
+    {
+      "id": 410738953,
+      "author": "RalfJung",
+      "created_at": "2018-08-06T15:01:55Z",
+      "updated_at": "2018-08-06T15:09:51Z",
+      "body": "I [submitted a PR](https://github.com/canndrew/rfcs/pull/2) to hopefully take care of all immediate concerns:\n\n* Add a `zeroed` constructor.\n* Extend discussion to explain that this is not just about `!`. For example, `mem::uninitialized::<bool>()` is also UB.\n* Address @joshtriplett's concern about using a raw pointer method to perform initialization.\n* Make `set` not return an `&mut`, that seems strange for a method called `set`. Just call `get_mut` instead.\n* Use `ManuallyDrop`, both to match with the plans for drop and unions and to resolve @SimonSapin's questions about drop.\n* Change `get` to `into_inner`.\n* Clarify documentation.\n\n@comex \n> @rfcbot concern deref How about adding impl<T> Deref<[MaybeUninitialized<T>]> for MaybeUninitialized<[T]>?\n\nWe could have that, but I think we can also leave this for resolution in the stabilization phase, or even stabilize without that. I think at this point we should really try to get something useful shipped. I do not even remember how often I told people that what they are doing is wrong but fixing it needs `MaybeUninit`...\n\nEDIT: Just saw this `#[repr(transparent)]`. Does that even make sense for a `union`? I changed the implemenations of `as_(mut_)ptr`, so I think I can now remove this attribute.\n\n---\n\nI hope this addresses all open concerns, let me know if I missed yours. And please tell rfcbot if this resolved your concern(s).\n\nThis is now the second-oldest open PR in the RFC repo, and yet it solves a problem that actually comes up again and again in real code (as @cramertj likes to remind me), and also blocks other progress like defining what the basic invariants the compiler can always rely on even are. Let's finally push this forwards. :)"
+    },
+    {
+      "id": 411004349,
+      "author": "RalfJung",
+      "created_at": "2018-08-07T10:03:02Z",
+      "updated_at": "2018-08-07T10:03:38Z",
+      "body": "@rfcbot resolved as_mut_ptr-for-initializing\n\nDoes this work? EDIT: Doesn't look like it does."
+    },
+    {
+      "id": 411169336,
+      "author": "joshtriplett",
+      "created_at": "2018-08-07T19:13:03Z",
+      "updated_at": "2018-08-07T19:13:03Z",
+      "body": "@rfcbot resolved as_mut_ptr-for-initializing"
+    },
+    {
+      "id": 411169383,
+      "author": "joshtriplett",
+      "created_at": "2018-08-07T19:13:14Z",
+      "updated_at": "2018-08-07T19:13:14Z",
+      "body": "@rfcbot resolved zeroed"
+    },
+    {
+      "id": 411696606,
+      "author": "SimonSapin",
+      "created_at": "2018-08-09T09:28:19Z",
+      "updated_at": "2018-08-09T09:28:19Z",
+      "body": "@rfcbot resolved get\n\nThe `get` method was replaced by `into_inner`"
+    },
+    {
+      "id": 411696857,
+      "author": "SimonSapin",
+      "created_at": "2018-08-09T09:29:11Z",
+      "updated_at": "2018-08-09T09:29:11Z",
+      "body": "@rfcbot resolved set\n\nThe use of `ManuallyDrop` fixed the implementation, and the doc-comment was clarified."
+    },
+    {
+      "id": 411698430,
+      "author": "SimonSapin",
+      "created_at": "2018-08-09T09:34:47Z",
+      "updated_at": "2018-08-09T09:34:47Z",
+      "body": "@rfcbot resolved drop\n\nThe semantics of `MaybeUninit<T>` where `T: Drop` are now properly documented.\n\n"
+    },
+    {
+      "id": 411698439,
+      "author": "rfcbot",
+      "created_at": "2018-08-09T09:34:49Z",
+      "updated_at": "2018-08-09T09:34:49Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/1892#issuecomment-374385537). :bell:"
+    },
+    {
+      "id": 414115941,
+      "author": "rfcbot",
+      "created_at": "2018-08-19T09:40:34Z",
+      "updated_at": "2018-08-19T09:40:34Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/issues/1892#issuecomment-374385537), is now **complete**."
+    }
+  ]
+}

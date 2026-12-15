@@ -1,0 +1,56 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 117088,
+  "title": "generalize: handle occurs check failure in aliases",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "lcnr",
+  "created_at": "2023-10-23T14:50:32Z",
+  "closed_at": "2023-12-05T02:35:51Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "S-waiting-on-fcp",
+    "T-types",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "needs-fcp"
+  ],
+  "comments": [
+    {
+      "id": 1790442278,
+      "author": "lcnr",
+      "created_at": "2023-11-02T10:15:15Z",
+      "updated_at": "2023-11-02T10:15:15Z",
+      "body": "coolio :3\n\n## background\n\nWhen relating an inference variable with another type we first *generalize* the type and then instantiate the inference variable with the resulting type. E.g. `?0 <: Vec<&'a ()>` first generalizes to `Vec<&'new ()>` and then instantiate `?0` with `Vec<&'new ()>`.\n\nIf we encounter a type variable itself while generalizing, e.g. `?0 <: Vec<?0>`, we fail to relate, as this would result in an infinite/cyclic type. This is called the \"occurs check\".\n\nThis is correct for *rigid* types, but for *aliases* this can result in incorrect errors: `?0 == <?0 as IntoIterator>::IntoIter` could hold, e.g. by constraining `?0` to `std::iter::Once<()>`. Due to eager normalization and because we replace associated types with inference variables if there is still ambiguity, this only affects associated types containing bound variables and opaque types with the old solver. In the new solver we do not eager normalize, so this issue is a lot more prevalent there.\n\nAs this is incomplete, this can result in overlapping impls passing coherence: #105787\n\n## changes in this PR\n\nWhen we get and occurs check failure while generalizing an alias type, we do not error but instead emit a delayed `Projection` obligation. This does not completely resolve all the ways generalization is incomplete, but handles the only relevant one :3 see https://github.com/rust-lang/trait-system-refactor-initiative/issues/8 for a full list of known issues with generalization, this only fully fixes the second case.\n\nSee the affected changes to see the impact of this PR.\n\n@rfcbot fcp merge\n"
+    },
+    {
+      "id": 1790442325,
+      "author": "rfcbot",
+      "created_at": "2023-11-02T10:15:17Z",
+      "updated_at": "2023-11-23T17:50:17Z",
+      "body": "Team member @lcnr has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @BoxyUwU\n* [ ] @aliemjay\n* [x] @compiler-errors\n* [x] @jackh726\n* [x] @lcnr\n* [ ] @nikomatsakis\n* [x] @oli-obk\n* [x] @spastorino\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1824778852,
+      "author": "jackh726",
+      "created_at": "2023-11-23T17:52:26Z",
+      "updated_at": "2023-11-23T17:52:26Z",
+      "body": "@rfcbot reviewed\n\nI am a tad wary about this, since this doesn't feel very \"formalized\" and I'd rather have this proven out in a-mir-formality, but I'm not going to block this PR."
+    },
+    {
+      "id": 1824778944,
+      "author": "rfcbot",
+      "created_at": "2023-11-23T17:52:32Z",
+      "updated_at": "2023-11-23T17:52:32Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/117088#issuecomment-1790442325). :bell:"
+    },
+    {
+      "id": 1837552281,
+      "author": "rfcbot",
+      "created_at": "2023-12-03T17:55:22Z",
+      "updated_at": "2023-12-03T17:55:22Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/117088#issuecomment-1790442325), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

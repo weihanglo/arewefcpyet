@@ -1,0 +1,64 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 12280,
+  "title": "fix: encode URL params correctly for SourceId in Cargo.lock",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "weihanglo",
+  "created_at": "2023-06-17T09:53:51Z",
+  "closed_at": "2023-07-23T19:48:06Z",
+  "labels": [
+    "A-dependency-resolution",
+    "A-git",
+    "A-lockfile",
+    "A-manifest",
+    "S-waiting-on-bors",
+    "T-cargo",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1603139607,
+      "author": "ehuss",
+      "created_at": "2023-06-22T18:38:12Z",
+      "updated_at": "2023-06-22T18:38:12Z",
+      "body": "I think I'd like to go ahead and kick of an fcp to merge this, though not strictly necessary since this is still unstable. I think we should be extra cautious about lockfile changes. Also, please confirm my rehashing of the issue.\n\n@rfcbot fcp merge\n\n@rust-lang/cargo This is an unstable change to `Cargo.lock` encoding. This will be part of the version 4 encoding, which is currently unstable and can only be used with `-Znext-lockfile-bump` on nightly. We may accumulate other changes to roll up in the version 4 change to reduce churn (described in #12120).\n\nFor a rollout, eventually in the future we will stabilize the ability for cargo to read the version 4 lock files, but cargo won't create them. Eventually, after at least 6 months after that, cargo will start writing version 4 lock files when creating them from scratch. Otherwise, lock file versions are sticky, and they aren't updated automatically (which we may want to reconsider, at least for this specific case).\n\nThis change involves changing the serialization of git dependencies. Git dependencies are encoded as a URL in the lock file:\n\n```toml\n[[package]]\nname = \"regex\"\nversion = \"1.8.4\"\nsource = \"git+https://github.com/rust-lang/regex.git?branch=branchname#5a34a39b72d85730065d3ffe4ce3715f2731e49a\"\n```\n\nUnfortunately the serialization code blindly includes the git branch, tag, or revision as a string in the URL without properly escaping the contents (with % encoding). But the deserialization is expecting a URL and does proper decoding. This results in a few different problems:\n\n* A `+` symbol gets changed to a space. When cargo loads that, it sees `?branch=foo+bar` does not match `?branch=foo bar` and assumes it has changed, forcing it to fetch the git repo and rewrite `Cargo.lock` every time. \n* A `#` symbol confuses the fragment parser. `?branch=foo#bar#SHA1` is interpreted as `branch=foo`. This causes cargo to think `Cargo.lock` is out of date (because the branch is actually `foo#bar`), and re-fetches the git repo, and rewrites `Cargo.lock` (again with the broken `#`). \n* A `%` symbol is interpreted as % encoding when it shouldn't. If the next two letters are hex-like, then it will decode them. For example, `foo%bar` would be decoded as `foo�r`, causing the same refetch/rewrite cycle as mentioned above.\n\nWe can't just change this without a lock version bump, because older versions of Cargo will see the `%` encoding and convert it back to the non-% encoding, overwrite `Cargo.lock`, and start the cycle of refetching and updating Cargo.lock.\n"
+    },
+    {
+      "id": 1603139631,
+      "author": "rfcbot",
+      "created_at": "2023-06-22T18:38:14Z",
+      "updated_at": "2023-07-19T21:42:11Z",
+      "body": "Team member @ehuss has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Eh2406\n* [x] @Muscraft\n* [x] @arlosi\n* [x] @ehuss\n* [x] @epage\n* [ ] @joshtriplett\n* [x] @weihanglo\n\nConcerns:\n\n* ~~consistency~~ resolved by https://github.com/rust-lang/cargo/pull/12280#issuecomment-1608106524\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1603142144,
+      "author": "ehuss",
+      "created_at": "2023-06-22T18:40:35Z",
+      "updated_at": "2023-06-22T18:40:35Z",
+      "body": "@rfcbot concern consistency\n\nRaising a concern to have SourceId serialized consistently in JSON messages to match that in Cargo.lock mentioned at https://github.com/rust-lang/cargo/pull/12280#issuecomment-1599363050. I'm not sure how feasible that is to do properly. For example, should it be dependent on the current version of `Cargo.lock`? Or should it always use the new format?  For simplicity, I would lean towards always using the new format, but I'm uncertain about what considerations are needed here.\n"
+    },
+    {
+      "id": 1608106524,
+      "author": "ehuss",
+      "created_at": "2023-06-26T19:29:41Z",
+      "updated_at": "2023-06-26T19:29:41Z",
+      "body": "Seems good enough to resolve my concern.\n\n@rfcbot resolve consistency\n"
+    },
+    {
+      "id": 1629924233,
+      "author": "rfcbot",
+      "created_at": "2023-07-11T00:40:42Z",
+      "updated_at": "2023-07-11T00:40:42Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/cargo/pull/12280#issuecomment-1603139631). :bell:"
+    },
+    {
+      "id": 1644834799,
+      "author": "rfcbot",
+      "created_at": "2023-07-21T00:41:17Z",
+      "updated_at": "2023-07-21T00:41:17Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/cargo/pull/12280#issuecomment-1603139631), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

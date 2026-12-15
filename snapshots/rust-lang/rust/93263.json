@@ -1,0 +1,56 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 93263,
+  "title": "Consistently present absent stdio handles on Windows as NULL handles.",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "sunfishcode",
+  "created_at": "2022-01-24T13:32:18Z",
+  "closed_at": "2022-03-19T05:04:08Z",
+  "labels": [
+    "A-io",
+    "O-windows",
+    "S-waiting-on-bors",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "needs-fcp"
+  ],
+  "comments": [
+    {
+      "id": 1023928384,
+      "author": "dtolnay",
+      "created_at": "2022-01-28T06:34:56Z",
+      "updated_at": "2022-01-28T06:35:16Z",
+      "body": "@rust-lang/libs-api:\n@rfcbot fcp merge\n\nThis PR concerns the behavior of the stable [AsRawHandle](https://doc.rust-lang.org/std/os/windows/io/trait.AsRawHandle.html) on Windows. Previously a process with absent stdio would return null ptr for its stdio handles, **but** child processes of that process would return INVALID_HANDLE_VALUE (which is `!0`) for its stdio handles. This discrepancy is surprising and problematic because INVALID_HANDLE_VALUE aliases the value of the *current process* handle.\n\nI haven't read all of #90964, though hopefully one of my teammates more knowledgeable on Windows will take a closer look. The justification in https://github.com/rust-lang/rust/issues/90964#issuecomment-1020122293 seems compelling to me. Though be aware this solution diverges from [the preference of a set of anonymous Microsoft consultees](https://github.com/rust-lang/rust/issues/90964#issuecomment-1019505844)."
+    },
+    {
+      "id": 1023928386,
+      "author": "rfcbot",
+      "created_at": "2022-01-28T06:34:57Z",
+      "updated_at": "2022-03-02T17:17:17Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [ ] @m-ou-se\n* [x] @yaahc\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1057178430,
+      "author": "joshtriplett",
+      "created_at": "2022-03-02T17:17:10Z",
+      "updated_at": "2022-03-02T17:17:10Z",
+      "body": "Discussed some minor tweaks for readability of the repeated handle usage with @sunfishcode (adding a helper function), but otherwise LGTM.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 1057178538,
+      "author": "rfcbot",
+      "created_at": "2022-03-02T17:17:18Z",
+      "updated_at": "2022-03-02T17:17:18Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/93263#issuecomment-1023928386). :bell:"
+    },
+    {
+      "id": 1065923207,
+      "author": "rfcbot",
+      "created_at": "2022-03-12T17:18:24Z",
+      "updated_at": "2022-03-12T17:18:24Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/93263#issuecomment-1023928386), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

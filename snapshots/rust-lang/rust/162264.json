@@ -1,0 +1,86 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 162264,
+  "title": "Allow `:` after `pat_param`",
+  "kind": "pull_request",
+  "state": "open",
+  "author": "coolreader18",
+  "created_at": "2026-09-03T22:33:01Z",
+  "closed_at": null,
+  "labels": [
+    "I-lang-radar",
+    "S-waiting-on-review",
+    "T-compiler",
+    "T-lang",
+    "T-rustfmt",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "needs-reference-pr",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 5702038129,
+      "author": "traviscross",
+      "created_at": "2026-09-16T17:52:33Z",
+      "updated_at": "2026-09-16T17:52:33Z",
+      "body": "Makes sense to me.  Thanks @coolreader18, @nnethercote.\n\n@rfcbot fcp merge lang\n"
+    },
+    {
+      "id": 5702038833,
+      "author": "rust-rfcbot",
+      "created_at": "2026-09-16T17:52:36Z",
+      "updated_at": "2026-10-07T19:37:03Z",
+      "body": "@traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [x] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nConcerns:\n\n* ~~extend-migration-lint~~ resolved by https://github.com/rust-lang/rust/pull/162264#issuecomment-6045398402\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 5702042886,
+      "author": "tmandry",
+      "created_at": "2026-09-16T17:52:55Z",
+      "updated_at": "2026-09-16T17:52:55Z",
+      "body": "It's surprising we don't already allow this. Thanks for the PR.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 5799887822,
+      "author": "scottmcm",
+      "created_at": "2026-09-23T17:43:23Z",
+      "updated_at": "2026-09-23T17:48:37Z",
+      "body": "This absolutely makes sense to me.  And if for some reason there's an edge case, we have the option later to introduce a new matcher that doesn't allow this.\n\n@rfcbot reviewed\n\n---\n\nThere's potentially some surprises that this could cause if people are writing new macros in e2015 (where `param` means `pat_param`), but surprises for people doing that doesn't really bother me.\n\nIf future if we do want colons for things like `Some(x: u32)` that wouldn't be impacted by this either because that *inner* pattern is a full pat, not a pat param."
+    },
+    {
+      "id": 5799890388,
+      "author": "rust-rfcbot",
+      "created_at": "2026-09-23T17:43:34Z",
+      "updated_at": "2026-09-23T17:43:34Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/162264#issuecomment-5702038833). :bell:"
+    },
+    {
+      "id": 5800313286,
+      "author": "traviscross",
+      "created_at": "2026-09-23T18:11:37Z",
+      "updated_at": "2026-09-23T18:11:37Z",
+      "body": "@rfcbot concern extend-migration-lint\n\nDo we need to extend `rust_2021_incompatible_or_patterns` to handle `pat` followed by `:`?  Let's please add a test for the migration here.\n"
+    },
+    {
+      "id": 6045398402,
+      "author": "traviscross",
+      "created_at": "2026-10-07T19:36:56Z",
+      "updated_at": "2026-10-07T19:36:56Z",
+      "body": "To summarize, this PR proposes that `pat_param` should live up to its name by being useful for matching parameters.  To do that, we need to allow `:` after the fragment in a matcher.\n\nBut then what should we do about `pat` prior to Rust 2021?  In those editions, `pat` is an alias for `pat_param`.  The edition migrations don't handle `:` following `pat` and so wouldn't migrate `$p:pat :` to `$p:pat_param :` (resulting in a broken migration).  Should we fix the migrations?  The author proposes that we not do that.  Instead, the proposal is to allow `:` *only* after `pat_param` and not after `pat`, even in the editions where `pat` is otherwise an alias for `pat_param`.\n\nThat makes logical sense given our motivations: the name `pat` doesn't imply usefulness for matching parameters, so there's no reason to retroactively support `:` after `pat` in the earlier editions.  It creates some tension, since the behavior of `pat_param` and that of older-edition `pat` now differ.  But this is less bad than it sounds, as they both continue to match the same grammar — only what's allowed to follow the fragment changes.\n\nWe talked about this in the lang meeting today.  The solution makes sense to me.  Thanks to @coolreader18 for this work.\n\n@rfcbot resolve extend-migration-lint\n"
+    },
+    {
+      "id": 6045400991,
+      "author": "rust-rfcbot",
+      "created_at": "2026-10-07T19:37:06Z",
+      "updated_at": "2026-10-07T19:37:06Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/162264#issuecomment-5702038833). :bell:"
+    },
+    {
+      "id": 6239729379,
+      "author": "rust-rfcbot",
+      "created_at": "2026-10-17T19:37:44Z",
+      "updated_at": "2026-10-17T19:37:44Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/162264#issuecomment-5702038833), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

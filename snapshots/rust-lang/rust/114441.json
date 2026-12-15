@@ -1,0 +1,46 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 114441,
+  "title": "Tracking Issue for `cstr_count_bytes`",
+  "kind": "issue",
+  "state": "closed",
+  "author": "tgross35",
+  "created_at": "2023-08-03T22:51:32Z",
+  "closed_at": "2024-04-11T02:36:32Z",
+  "labels": [
+    "C-tracking-issue",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 2016942566,
+      "author": "dtolnay",
+      "created_at": "2024-03-24T21:04:26Z",
+      "updated_at": "2024-03-24T21:04:26Z",
+      "body": "@rust-lang/libs-api:\n@rfcbot fcp merge\n\nI propose stabilizing this signature, including the constness:\n\n```rust\nimpl CStr {\n    pub const fn count_bytes(&self) -> usize;\n}\n```\n\nHere is the comment where our team made the suggestion to expose this under the name `.count_bytes()`: https://github.com/rust-lang/libs-team/issues/256#issuecomment-1697423133\n\nNew developments since then: the `CStr::bytes` iterator was added just last week in https://github.com/rust-lang/rust/pull/104353. With that, an alternative spelling to evaluate would be `.bytes().count()` using the `Iterator` trait's `count` (possibly with a non-default implementation specific to this impl for performance). But this couldn't be `const` until perhaps the distant future, and wouldn't be straightforwardly locatable in the method list of `CStr` or in autocomplete..\n\nThis method comes with a doc alias that makes it show up in rustdoc search for `strlen`.\n\n<p align=\"center\"><img src=\"https://github.com/rust-lang/rust/assets/1940490/27e28fee-2b32-426f-9004-729a802f9dc2\" width=\"500\"></p>\n\nThe constness of this signature has so far been tracked separately under https://github.com/rust-lang/rust/issues/113219, and involves a T-lang matter. I have proposed an FCP in that issue in parallel to this one that would relinquish the constness of `count_bytes` into a T-libs-api decision only. If both FCPs go through, we stabilize `const fn count_bytes`. If only the FCP here goes through and not the one in https://github.com/rust-lang/rust/issues/113219, then we stabilize `fn count_bytes` and the constness will be left unstable for now."
+    },
+    {
+      "id": 2016942573,
+      "author": "rfcbot",
+      "created_at": "2024-03-24T21:04:28Z",
+      "updated_at": "2024-03-31T20:07:57Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [ ] @joshtriplett\n* [ ] @m-ou-se\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2028893571,
+      "author": "rfcbot",
+      "created_at": "2024-03-31T20:12:21Z",
+      "updated_at": "2024-03-31T20:12:21Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/114441#issuecomment-2016942573). :bell:"
+    },
+    {
+      "id": 2048359212,
+      "author": "rfcbot",
+      "created_at": "2024-04-10T20:12:22Z",
+      "updated_at": "2024-04-10T20:12:22Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/114441#issuecomment-2016942573), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 162140,
+  "title": "fn_addr_eq: we actually can guarantee basically nothing",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "RalfJung",
+  "created_at": "2026-09-01T17:57:19Z",
+  "closed_at": "2026-10-12T19:46:56Z",
+  "labels": [
+    "A-raw-pointers",
+    "S-waiting-on-bors",
+    "T-lang",
+    "T-lang-docs",
+    "T-libs",
+    "T-opsem",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 5512150688,
+      "author": "traviscross",
+      "created_at": "2026-09-02T15:36:53Z",
+      "updated_at": "2026-09-02T15:36:53Z",
+      "body": "Makes sense to me.  Thanks @RalfJung.\n\n(Proposing FCP as we're retracting language guarantees.  Based on discussion on the call, people will likely leave some review comments about strengthening the guidance to users in the text without strengthening the guarantees.)\n\n@rfcbot fcp merge lang\n"
+    },
+    {
+      "id": 5512151427,
+      "author": "rust-rfcbot",
+      "created_at": "2026-09-02T15:36:57Z",
+      "updated_at": "2026-09-30T15:44:21Z",
+      "body": "@traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [ ] @scottmcm\n* [ ] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 5512935010,
+      "author": "RalfJung",
+      "created_at": "2026-09-02T16:34:45Z",
+      "updated_at": "2026-09-02T16:53:09Z",
+      "body": "> Deduping on LLVM-IR is fine, right?\n\nNo. LLVM could just as well\n- inline the function\n- remove the `unreachable_unchecked` in the function\n- dedup them because now the IR is the same\n\nThis is not an LLVM bug, it is a fundamental consequence of allowing deduplication of items based on whether they are equal *after some transformations*. If you accept that, you have to accept this as a consequence; everything in between is just logic. The only way to avoid this weirdness would be to tag functions with some sort of hash *before we do any transformations* (say, we hash the HIR or so), and then only allowing functions with the same hash to be merged.\n\n> @rfcbot fcp merge lang\n\nWould you mind restarting this with opsem included? Since this is basically \"do function pointers have provenance\", I think opsem should be involved."
+    },
+    {
+      "id": 5516089581,
+      "author": "traviscross",
+      "created_at": "2026-09-02T20:40:09Z",
+      "updated_at": "2026-09-02T20:40:09Z",
+      "body": "@rfcbot fcp cancel"
+    },
+    {
+      "id": 5516090188,
+      "author": "rust-rfcbot",
+      "created_at": "2026-09-02T20:40:12Z",
+      "updated_at": "2026-09-02T20:40:12Z",
+      "body": "@traviscross proposal cancelled."
+    },
+    {
+      "id": 5516097149,
+      "author": "traviscross",
+      "created_at": "2026-09-02T20:40:45Z",
+      "updated_at": "2026-09-02T20:40:45Z",
+      "body": "@rfcbot fcp merge lang,opsem"
+    },
+    {
+      "id": 5516097806,
+      "author": "rust-rfcbot",
+      "created_at": "2026-09-02T20:40:49Z",
+      "updated_at": "2026-09-30T16:17:30Z",
+      "body": "@traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @CAD97\n* [x] @RalfJung\n* [x] @digama0\n* [ ] @joshlf\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @saethlin\n* [x] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\ncc @rust-lang/libs-ping: FCP proposed for libs, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 5701829559,
+      "author": "tmandry",
+      "created_at": "2026-09-16T17:36:23Z",
+      "updated_at": "2026-09-16T17:36:23Z",
+      "body": "This is still useful for people with low-level control of their binary, but within LLVM we can't say much about when it's useful, so I'm in favor of relaxing the guarantees. If we can say more that's useful in the future, we can add that to the docs then.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 5914907174,
+      "author": "rust-rfcbot",
+      "created_at": "2026-09-30T15:58:23Z",
+      "updated_at": "2026-09-30T15:58:23Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/162140#issuecomment-5516097806). :bell:"
+    },
+    {
+      "id": 6099447034,
+      "author": "rust-rfcbot",
+      "created_at": "2026-10-10T16:03:00Z",
+      "updated_at": "2026-10-10T16:03:00Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/162140#issuecomment-5516097806), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 97867,
+  "title": "lub: don't bail out due to empty binders",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "lcnr",
+  "created_at": "2022-06-08T10:44:10Z",
+  "closed_at": "2022-06-22T02:51:57Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-types",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1150318670,
+      "author": "jackh726",
+      "created_at": "2022-06-08T19:32:23Z",
+      "updated_at": "2022-06-09T02:21:39Z",
+      "body": "@rfcbot fcp merge\n\nDo we want to commit to not inferring the LUB of `fn(fn(&'a ()))` and `fn(fn(&'b ()))` to `fn(for<'c> fn(&'c ()))` in the future?"
+    },
+    {
+      "id": 1150319993,
+      "author": "jackh726",
+      "created_at": "2022-06-08T19:33:51Z",
+      "updated_at": "2022-06-09T02:21:33Z",
+      "body": "Let's try that again.\n\n@rfcbot merge\n\nDo we want to commit to not inferring the LUB of `fn(fn(&'a ()))` and `fn(fn(&'b ()))` to `fn(for<'c> fn(&'c ()))` in the future?"
+    },
+    {
+      "id": 1150597968,
+      "author": "compiler-errors",
+      "created_at": "2022-06-09T02:19:11Z",
+      "updated_at": "2022-06-09T02:19:11Z",
+      "body": "Let's try this again:\n\n@rfcbot merge\n\nDo we want to commit to not inferring the LUB of `fn(fn(&'a ()))` and `fn(fn(&'b ()))` to `fn(for<'c> fn(&'c ()))` in the future?"
+    },
+    {
+      "id": 1150597978,
+      "author": "rfcbot",
+      "created_at": "2022-06-09T02:19:12Z",
+      "updated_at": "2022-06-13T12:12:25Z",
+      "body": "Team member @compiler-errors has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @compiler-errors\n* [x] @jackh726\n* [x] @lcnr\n* [ ] @nikomatsakis\n* [x] @oli-obk\n* [x] @spastorino\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1152395751,
+      "author": "rfcbot",
+      "created_at": "2022-06-10T14:01:59Z",
+      "updated_at": "2022-06-10T14:01:59Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/97867#issuecomment-1150597978). :bell:"
+    },
+    {
+      "id": 1152401224,
+      "author": "nikomatsakis",
+      "created_at": "2022-06-10T14:07:35Z",
+      "updated_at": "2022-06-10T14:07:35Z",
+      "body": "@rfcbot reviewed\n\nFor future references, we had a detailed discussion [in the types team meeting](https://rust-lang.zulipchat.com/#narrow/stream/326132-t-types.2Fmeetings/topic/meeting.202022-06-10), where we went over what was being proposed here, how it fit historically, and how it relates to the new subtyping algorithm that we are developing in a-mir-formality."
+    },
+    {
+      "id": 1160501510,
+      "author": "rfcbot",
+      "created_at": "2022-06-20T14:14:22Z",
+      "updated_at": "2022-06-20T14:14:22Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/97867#issuecomment-1150597978), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

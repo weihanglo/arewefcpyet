@@ -1,0 +1,109 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 97601,
+  "title": "Tracking Issue for map_many_mut",
+  "kind": "issue",
+  "state": "closed",
+  "author": "Urgau",
+  "created_at": "2022-05-31T22:14:22Z",
+  "closed_at": "2025-02-07T06:25:41Z",
+  "labels": [
+    "C-tracking-issue",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 2428142873,
+      "author": "joshtriplett",
+      "created_at": "2024-10-22T03:38:24Z",
+      "updated_at": "2024-10-22T03:38:24Z",
+      "body": "@rfcbot merge"
+    },
+    {
+      "id": 2428142898,
+      "author": "rfcbot",
+      "created_at": "2024-10-22T03:38:26Z",
+      "updated_at": "2024-11-19T22:08:13Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [ ] @m-ou-se\n\nConcerns:\n\n* stabilize-with-slice (https://github.com/rust-lang/rust/issues/97601#issuecomment--1808115301)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2486851995,
+      "author": "Amanieu",
+      "created_at": "2024-11-19T22:08:08Z",
+      "updated_at": "2024-11-19T22:08:08Z",
+      "body": "I'd like to stabilize this at the same time as the slice version in case any API issues come up in either of them.\n\n@rfcbot concern stabilize-with-slice"
+    },
+    {
+      "id": 2515870257,
+      "author": "Amanieu",
+      "created_at": "2024-12-04T00:31:21Z",
+      "updated_at": "2024-12-04T00:31:21Z",
+      "body": "We discussed this in the libs-api meeting today and decided to change the name to `get_multi_mut`, which was the least controversial choice. As such I will restart the FCP.\n\n@rfcbot cancel"
+    },
+    {
+      "id": 2515870575,
+      "author": "rfcbot",
+      "created_at": "2024-12-04T00:31:38Z",
+      "updated_at": "2024-12-04T00:31:38Z",
+      "body": "@Amanieu proposal cancelled."
+    },
+    {
+      "id": 2515870775,
+      "author": "Amanieu",
+      "created_at": "2024-12-04T00:31:48Z",
+      "updated_at": "2024-12-04T00:31:48Z",
+      "body": "@rfcbot merge"
+    },
+    {
+      "id": 2515871404,
+      "author": "rfcbot",
+      "created_at": "2024-12-04T00:32:20Z",
+      "updated_at": "2024-12-04T07:55:02Z",
+      "body": "Team member @Amanieu has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @BurntSushi\n* [ ] @dtolnay\n* [x] @joshtriplett\n* [ ] @m-ou-se\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2532708215,
+      "author": "Amanieu",
+      "created_at": "2024-12-10T19:41:56Z",
+      "updated_at": "2024-12-10T19:41:56Z",
+      "body": "We discussed this in the libs-api meeting and most of the team preferred `get_disjoint_mut` for both slices and `HashMap`. Restarting the FCP again!\n\n@rfcbot cancel"
+    },
+    {
+      "id": 2532709207,
+      "author": "rfcbot",
+      "created_at": "2024-12-10T19:42:28Z",
+      "updated_at": "2024-12-10T19:42:28Z",
+      "body": "@Amanieu proposal cancelled."
+    },
+    {
+      "id": 2532709418,
+      "author": "Amanieu",
+      "created_at": "2024-12-10T19:42:34Z",
+      "updated_at": "2024-12-10T19:42:34Z",
+      "body": "@rfcbot merge"
+    },
+    {
+      "id": 2532710423,
+      "author": "rfcbot",
+      "created_at": "2024-12-10T19:43:07Z",
+      "updated_at": "2025-02-06T12:43:55Z",
+      "body": "Team member @Amanieu has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [x] @m-ou-se\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2615120759,
+      "author": "rfcbot",
+      "created_at": "2025-01-27T08:32:15Z",
+      "updated_at": "2025-01-27T08:32:15Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/97601#issuecomment--1762256873). :bell:"
+    },
+    {
+      "id": 2639187442,
+      "author": "rfcbot",
+      "created_at": "2025-02-06T08:50:59Z",
+      "updated_at": "2025-02-06T08:50:59Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/97601#issuecomment--1762256873), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

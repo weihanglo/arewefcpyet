@@ -1,0 +1,75 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 145608,
+  "title": "Prevent downstream `impl DerefMut for Pin<LocalType>`",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "Darksonn",
+  "created_at": "2025-08-19T14:51:03Z",
+  "closed_at": "2025-10-07T17:36:52Z",
+  "labels": [
+    "A-pin",
+    "I-lang-radar",
+    "S-waiting-on-bors",
+    "T-lang",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "merged-by-bors",
+    "perf-regression",
+    "perf-regression-triaged",
+    "relnotes",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 3273485668,
+      "author": "traviscross",
+      "created_at": "2025-09-10T06:27:02Z",
+      "updated_at": "2025-09-10T06:27:02Z",
+      "body": "This looks right to me.  I propose we accept the behavior of this PR.  As far as this pFCP goes, it would be OK to land the [alternate](https://github.com/Darksonn/rust/commit/5e4d49ad0ae05c0500b0b7a051cf05d688a01100) implementation as well or @lcnr's proposed alternative without the transmute.\n\n@rfcbot fcp merge\n\ncc @rust-lang/types"
+    },
+    {
+      "id": 3273485754,
+      "author": "rust-rfcbot",
+      "created_at": "2025-09-10T06:27:04Z",
+      "updated_at": "2025-09-24T22:33:54Z",
+      "body": "Team member @traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [ ] @m-ou-se\n* [x] @nikomatsakis\n* [x] @scottmcm\n* [x] @the8472\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3275521207,
+      "author": "tmandry",
+      "created_at": "2025-09-10T15:40:34Z",
+      "updated_at": "2025-09-10T15:40:34Z",
+      "body": "Writing an impl like this doesn't make a lot of sense and I'm fine removing the ability, especially given the clean crater run.\n\nGiven the fact that Pin is `#[fundamental]` and the pin ergonomics work that makes Pin a lang item I think it makes sense to lang FCP this.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 3275523287,
+      "author": "nikomatsakis",
+      "created_at": "2025-09-10T15:41:05Z",
+      "updated_at": "2025-09-10T15:41:05Z",
+      "body": "@rfcbot reviewed\n\nSo, I think this is very clever and we should land it. I *also* feel like this is an interesting case study -- there is obviously *something* missing at the language level that we ought to be expressing more clearly. But I'm not really clear on what it is. I'm also struggling a bit to express the requirements around this impl in 'plain english' terms."
+    },
+    {
+      "id": 3303658652,
+      "author": "scottmcm",
+      "created_at": "2025-09-17T16:01:39Z",
+      "updated_at": "2025-09-17T16:01:39Z",
+      "body": "Delegating to others for this, but because we haven't moved to \"supermajority\" bot rules yet, that means I have to\n@rfcbot reviewed"
+    },
+    {
+      "id": 3330328681,
+      "author": "rust-rfcbot",
+      "created_at": "2025-09-24T19:20:07Z",
+      "updated_at": "2025-09-24T19:20:07Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/145608#issuecomment-3273485754). :bell:"
+    },
+    {
+      "id": 3368498815,
+      "author": "rust-rfcbot",
+      "created_at": "2025-10-04T19:41:56Z",
+      "updated_at": "2025-10-04T19:41:56Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/145608#issuecomment-3273485754), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

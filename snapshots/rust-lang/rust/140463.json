@@ -1,0 +1,113 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 140463,
+  "title": "Document MaybeUninit bit validity",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "joshlf",
+  "created_at": "2025-04-29T14:56:46Z",
+  "closed_at": "2025-10-23T14:29:06Z",
+  "labels": [
+    "I-lang-radar",
+    "S-waiting-on-bors",
+    "S-waiting-on-t-lang",
+    "S-waiting-on-t-opsem",
+    "T-lang",
+    "T-opsem",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 3321023338,
+      "author": "traviscross",
+      "created_at": "2025-09-22T19:26:17Z",
+      "updated_at": "2025-09-24T07:32:23Z",
+      "body": "In this PR, we're making (or perhaps confirming) two language guarantees:\n\n- `MaybeUninit<T>` has no validity requirements –- any sequence of [bytes] of the appropriate length, initialized or uninitialized, are a valid representation.\n- Moving or copying a value of type `MaybeUninit<T>` (i.e., performing a \"typed copy\") will exactly preserve the contents, including the [provenance], of all non-padding bytes of type `T` in the value's representation.\n\nThe text of the PR contains these two guarantees and elaborates some implications of them.\n\n@rfcbot fcp merge\n\n[bytes]: https://doc.rust-lang.org/nightly/reference/memory-model.html#bytes\n[provenance]: https://doc.rust-lang.org/core/ptr/index.html#provenance"
+    },
+    {
+      "id": 3321023659,
+      "author": "rust-rfcbot",
+      "created_at": "2025-09-22T19:26:19Z",
+      "updated_at": "2025-09-24T15:56:10Z",
+      "body": "Team member @traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3329619774,
+      "author": "tmandry",
+      "created_at": "2025-09-24T15:54:37Z",
+      "updated_at": "2025-09-24T15:54:37Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 3329624571,
+      "author": "nikomatsakis",
+      "created_at": "2025-09-24T15:55:57Z",
+      "updated_at": "2025-09-24T15:55:57Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 3329625165,
+      "author": "rust-rfcbot",
+      "created_at": "2025-09-24T15:56:06Z",
+      "updated_at": "2025-09-24T15:56:06Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/140463#issuecomment-3321023659). :bell:"
+    },
+    {
+      "id": 3329769753,
+      "author": "traviscross",
+      "created_at": "2025-09-24T16:25:45Z",
+      "updated_at": "2025-09-24T16:26:04Z",
+      "body": "Sure, more the merrier.\n\n@rfcbot cancel"
+    },
+    {
+      "id": 3329770447,
+      "author": "traviscross",
+      "created_at": "2025-09-24T16:25:57Z",
+      "updated_at": "2025-09-24T16:26:12Z",
+      "body": "@rfcbot cancel"
+    },
+    {
+      "id": 3329770570,
+      "author": "rust-rfcbot",
+      "created_at": "2025-09-24T16:25:59Z",
+      "updated_at": "2025-09-24T16:25:59Z",
+      "body": "@traviscross proposal cancelled."
+    },
+    {
+      "id": 3329772401,
+      "author": "traviscross",
+      "created_at": "2025-09-24T16:26:34Z",
+      "updated_at": "2025-09-24T16:26:34Z",
+      "body": "@rfcbot fcp merge"
+    },
+    {
+      "id": 3329772483,
+      "author": "rust-rfcbot",
+      "created_at": "2025-09-24T16:26:36Z",
+      "updated_at": "2025-10-12T22:43:13Z",
+      "body": "Team member @traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @CAD97\n* [ ] @JakobDegen\n* [x] @RalfJung\n* [ ] @digama0\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @saethlin\n* [x] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3356998778,
+      "author": "scottmcm",
+      "created_at": "2025-10-01T15:35:13Z",
+      "updated_at": "2025-10-01T15:35:13Z",
+      "body": "This sounds good to me.  I'm glad to see the exclusion written out for the `MU<(u8, u16)>` problem since it exists, though obviously I hope we eventually do something about that.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 3395437352,
+      "author": "rust-rfcbot",
+      "created_at": "2025-10-12T22:46:48Z",
+      "updated_at": "2025-10-12T22:46:48Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/140463#issuecomment-3329772483). :bell:"
+    },
+    {
+      "id": 3434447665,
+      "author": "rust-rfcbot",
+      "created_at": "2025-10-22T22:48:59Z",
+      "updated_at": "2025-10-22T22:48:59Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/140463#issuecomment-3329772483), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

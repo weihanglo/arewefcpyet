@@ -1,0 +1,63 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 141661,
+  "title": "Make the `dangerous_implicit_autorefs` lint deny-by-default",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "Urgau",
+  "created_at": "2025-05-27T18:38:34Z",
+  "closed_at": "2025-06-08T02:03:37Z",
+  "labels": [
+    "A-lints",
+    "I-lang-radar",
+    "L-dangerous_implicit_autorefs",
+    "S-waiting-on-bors",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 2913581111,
+      "author": "traviscross",
+      "created_at": "2025-05-27T18:46:42Z",
+      "updated_at": "2025-05-27T18:46:42Z",
+      "body": "@rustbot labels +P-lang-drag-1\n\nThanks @Urgau.  Somehow we all missed this discrepancy.  It's too late, in my view, for this to go in for Rust 1.88; we want some time in nightly and a full beta cycle with this as deny-by-default.  So let's just make the change and put it on the train.\n\nGiven that many of us reviewed the diff on https://github.com/rust-lang/rust/pull/123239, and that, in reviewing our minutes, we did not discuss the lint level specifically, it's actually hard to say for sure what we intended, and the situation has now changed, so let's propose to bump this lint level by FCP.\n\n@rfcbot fcp merge\n"
+    },
+    {
+      "id": 2913581183,
+      "author": "rfcbot",
+      "created_at": "2025-05-27T18:46:44Z",
+      "updated_at": "2025-05-28T19:37:52Z",
+      "body": "Team member @traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [x] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2916977735,
+      "author": "tmandry",
+      "created_at": "2025-05-28T16:42:25Z",
+      "updated_at": "2025-05-28T16:42:25Z",
+      "body": "> This is not as footgun-heavy as `static_mut_refs`, however I see the appeal in deny-by-default for reviewers: if I'm reviewing unsafe code I really don't want to have to run type inference in my head to figure out if there's a hidden autoref.\n\nThat's compelling to me. @traviscross also said in the lang team meeting something along the lines of \"we want people to write this explicit form all the time so that when you're reviewing you don't have to think about whether there's implicit autoref\", which I agree with.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 2916977987,
+      "author": "rfcbot",
+      "created_at": "2025-05-28T16:42:32Z",
+      "updated_at": "2025-05-28T16:42:32Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/141661#issuecomment-2913581183). :bell:"
+    },
+    {
+      "id": 2917006459,
+      "author": "scottmcm",
+      "created_at": "2025-05-28T16:54:05Z",
+      "updated_at": "2025-05-28T19:37:43Z",
+      "body": "> that we have typically reserved for operations that we wish we had made errors to begin with\n\nI've generally phrased this as things where we have to define what it *does* anyway, and thus where making it a hard error would actually be more annoying than it being a lint, especially if it's something worth tuning later.  (Notably here there's no question of what it actually means, just that it's probably not what you meant.)\n\nI don't know that this is necessary the \"not even worth running tests\" bar that I've sometimes used for deny-by-default, but I'm fine with going deny-by-default -- I agree this is worth strongly conveying and we can always re-evaluate later if necessary.\n\n@rfcbot reviewed "
+    },
+    {
+      "id": 2952740856,
+      "author": "rfcbot",
+      "created_at": "2025-06-07T16:42:35Z",
+      "updated_at": "2025-06-07T16:42:35Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/141661#issuecomment-2913581183), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

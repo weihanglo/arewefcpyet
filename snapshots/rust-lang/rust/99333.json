@@ -1,0 +1,47 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 99333,
+  "title": "Allow ?-converting from Result<T, E> in functions returning Option<Result<T, E>>",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "GoldsteinE",
+  "created_at": "2022-07-16T15:08:52Z",
+  "closed_at": "2024-02-28T20:38:39Z",
+  "labels": [
+    "S-waiting-on-review",
+    "T-libs-api",
+    "disposition-close",
+    "finished-final-comment-period",
+    "needs-fcp"
+  ],
+  "comments": [
+    {
+      "id": 1942019921,
+      "author": "joshtriplett",
+      "created_at": "2024-02-13T17:04:46Z",
+      "updated_at": "2024-02-13T17:04:46Z",
+      "body": "We discussed this in today's @rust-lang/libs-api meeting.\n\nWe were generally in agreement with @scottmcm's comment at https://github.com/rust-lang/rust/pull/99333#issuecomment-1186263450.\n\nWe did look at the code samples for code that would be shortened by these `?` impls, but felt that even those examples did not seem sufficient to add this additional complexity.\n\nWe're hoping that some combination of `try` and `gen` and the existing `?` will be able to simplify those use cases. But even if there are cases that those do not handle, we still felt that having this `?` impl would make subsequent *reading* of the code less clear.\n\n@rfcbot close"
+    },
+    {
+      "id": 1942019998,
+      "author": "rfcbot",
+      "created_at": "2024-02-13T17:04:48Z",
+      "updated_at": "2024-02-14T12:36:55Z",
+      "body": "Team member @joshtriplett has proposed to close this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [ ] @m-ou-se\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1942022648,
+      "author": "rfcbot",
+      "created_at": "2024-02-13T17:06:14Z",
+      "updated_at": "2024-02-13T17:06:14Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/99333#issuecomment-1942019998). :bell:"
+    },
+    {
+      "id": 1961691638,
+      "author": "rfcbot",
+      "created_at": "2024-02-23T17:07:40Z",
+      "updated_at": "2024-02-23T17:07:40Z",
+      "body": "The final comment period, with a disposition to **close**, as per the [review above](https://github.com/rust-lang/rust/pull/99333#issuecomment-1942019998), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

@@ -1,0 +1,196 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 133820,
+  "title": "Stabilize `derive(CoercePointee)`",
+  "kind": "pull_request",
+  "state": "open",
+  "author": "dingxiangfei2009",
+  "created_at": "2024-12-03T21:12:16Z",
+  "closed_at": null,
+  "labels": [
+    "F-derive_coerce_pointee",
+    "I-lang-radar",
+    "S-blocked",
+    "T-lang",
+    "T-types",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 2536523016,
+      "author": "traviscross",
+      "created_at": "2024-12-11T16:45:28Z",
+      "updated_at": "2024-12-11T16:45:28Z",
+      "body": "@rfcbot fcp merge\n\nThanks @dingxiangfei2009.  We talked about this in our triage call today.  Let's ship it."
+    },
+    {
+      "id": 2536523146,
+      "author": "rfcbot",
+      "created_at": "2024-12-11T16:45:31Z",
+      "updated_at": "2024-12-19T01:49:19Z",
+      "body": "Team member @traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2536524551,
+      "author": "nikomatsakis",
+      "created_at": "2024-12-11T16:46:04Z",
+      "updated_at": "2024-12-11T16:46:04Z",
+      "body": "@rfcbot reviewed\n\nI'll be excited to see this land."
+    },
+    {
+      "id": 2536527607,
+      "author": "rfcbot",
+      "created_at": "2024-12-11T16:47:12Z",
+      "updated_at": "2024-12-11T16:47:12Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/133820#issuecomment--1758444150). :bell:"
+    },
+    {
+      "id": 2552672990,
+      "author": "tmandry",
+      "created_at": "2024-12-19T02:59:04Z",
+      "updated_at": "2024-12-19T02:59:04Z",
+      "body": "@rfcbot reviewed\n\n(Already checked my box, but rfcbot doesn't seem to register this.)"
+    },
+    {
+      "id": 2558171491,
+      "author": "rfcbot",
+      "created_at": "2024-12-21T16:47:52Z",
+      "updated_at": "2024-12-21T16:47:52Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/133820#issuecomment--1758444150), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    },
+    {
+      "id": 2558714016,
+      "author": "traviscross",
+      "created_at": "2024-12-23T01:12:50Z",
+      "updated_at": "2024-12-23T01:12:50Z",
+      "body": "@rfcbot fcp merge\n"
+    },
+    {
+      "id": 2558714695,
+      "author": "compiler-errors",
+      "created_at": "2024-12-23T01:13:47Z",
+      "updated_at": "2024-12-23T01:13:47Z",
+      "body": "@rfcbot fcp cancel"
+    },
+    {
+      "id": 2558714726,
+      "author": "rfcbot",
+      "created_at": "2024-12-23T01:13:49Z",
+      "updated_at": "2024-12-23T01:13:49Z",
+      "body": "@compiler-errors proposal cancelled."
+    },
+    {
+      "id": 2558714791,
+      "author": "compiler-errors",
+      "created_at": "2024-12-23T01:13:54Z",
+      "updated_at": "2024-12-23T01:13:54Z",
+      "body": "@rfcbot fcp merge"
+    },
+    {
+      "id": 2558715336,
+      "author": "rfcbot",
+      "created_at": "2024-12-23T01:14:37Z",
+      "updated_at": "2025-06-03T15:49:58Z",
+      "body": "Team member @compiler-errors has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @BoxyUwU\n* [x] @compiler-errors\n* [x] @jackh726\n* [x] @joshtriplett\n* [x] @lcnr\n* [x] @nikomatsakis\n* [x] @oli-obk\n* [x] @scottmcm\n* [ ] @spastorino\n* [x] @tmandry\n* [x] @traviscross\n\nConcerns:\n\n* ~~arbitrary self types impl status~~ resolved by https://github.com/rust-lang/rust/pull/133820#issuecomment-2708023823\n* ~~`CoerceUnsized` builtin checks do not handle aliases~~ resolved by https://github.com/rust-lang/rust/pull/133820#issuecomment-2599615667\n* ~~`DispatchFromDyn` builtin checks are weaker than `CoerceUnsized`~~ resolved by https://github.com/rust-lang/rust/pull/133820#issuecomment-2599615667\n* ~~leaking unstable `Unsize` impls~~ resolved by https://github.com/rust-lang/rust/pull/133820#issuecomment-2703276718\n* ~~not properly checking repr(transparent) #135206~~ resolved by https://github.com/rust-lang/rust/pull/133820#issuecomment-2708023823\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2558715512,
+      "author": "traviscross",
+      "created_at": "2024-12-23T01:14:52Z",
+      "updated_at": "2024-12-23T01:14:52Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 2559403237,
+      "author": "lcnr",
+      "created_at": "2024-12-23T10:35:45Z",
+      "updated_at": "2024-12-23T10:35:45Z",
+      "body": "```rust\n#![feature(derive_coerce_pointee)]\nuse std::marker::PhantomData;\nuse std::marker::CoercePointee; \n#[derive(CoercePointee)] #[repr(transparent)]\nstruct MyPointer<'a, T, #[pointee] U: ?Sized> {\n    ptr: &'a (T, U),\n}\n\nfn main() {\n    let x = MyPointer { ptr: &(1u32, 1u32) };\n    let _: MyPointer<u32, dyn Send> = x;\n}\n```\n\n\n@rfcbot concern leaking unstable `Unsize` impls"
+    },
+    {
+      "id": 2575674444,
+      "author": "BoxyUwU",
+      "created_at": "2025-01-07T16:08:19Z",
+      "updated_at": "2025-01-07T16:08:19Z",
+      "body": "@rfcbot concern not properly checking repr(transparent) #135206"
+    },
+    {
+      "id": 2576063767,
+      "author": "BoxyUwU",
+      "created_at": "2025-01-07T19:25:58Z",
+      "updated_at": "2025-01-07T19:27:30Z",
+      "body": "`DispatchFromDyn` doesn't require the type parameter to only be used in one field and potentially phantomdata, instead it requires one field and arbitarily many ZSTs [playground](https://play.rust-lang.org/?version=nightly&mode=debug&edition=2021&gist=9c5079af6045e37dca6e77618687ca6a). This in theory means that dispatch from dyn impls can result in effectively arbitrary transmutes from `MyZST<dyn Trait>` to `MyZST<Foo>`.\n\nIn practice I don't think this is exploitable, regardless I don't think we should stabilize the ability for semi-user-written impls or trait bounds to be written involving this trait until the builtin checks are brought in line with `CoerceUnsized`.\n\nedit: thanks to @steffahn for pointing this out\n\n@rfcbot concern `DispatchFromDyn` builtin checks are weaker than `CoerceUnsized`"
+    },
+    {
+      "id": 2576124822,
+      "author": "BoxyUwU",
+      "created_at": "2025-01-07T20:02:57Z",
+      "updated_at": "2025-01-07T20:02:57Z",
+      "body": "The `CoerceUnsized` builtin checks that the parameter being unsized is only used in `PhantomData`s and one field does not handle aliases and just directly checks if the `Ty` is a `PhantomData`. This will have to be fixed before stabilizing `lazy_type_alias` so we may as well just handle it from the beginning. See the following two playground examples for things that don't compile but probably ought to before we stabilize any form of user written impls for the trait:\nhttps://play.rust-lang.org/?version=nightly&mode=debug&edition=2021&gist=35e9d30ae8a278601de5d8a45bc40417\nhttps://play.rust-lang.org/?version=nightly&mode=debug&edition=2021&gist=850f363579a53b61b88c6b02a502c31b\n\n@rfcbot concern `CoerceUnsized` builtin checks do not handle aliases"
+    },
+    {
+      "id": 2599615667,
+      "author": "BoxyUwU",
+      "created_at": "2025-01-18T08:14:29Z",
+      "updated_at": "2025-01-18T08:14:29Z",
+      "body": "@rfcbot resolved `DispatchFromDyn` builtin checks are weaker than `CoerceUnsized`\n@rfcbot resolved `CoerceUnsized` builtin checks do not handle aliases"
+    },
+    {
+      "id": 2602163540,
+      "author": "BoxyUwU",
+      "created_at": "2025-01-20T11:24:53Z",
+      "updated_at": "2025-01-20T11:24:53Z",
+      "body": "I dont know who the \"owners\" of arbitrary self types are but I would like for them to sign off on this to some degree as this *does* stabilize additional method receivers and I can't speak to the status of the implementation of that feature.\n\n@rfcbot concern arbitrary self types impl status\n\nFrom a types POV though I've spent a while thinking over the traits involved and feel somewhat convinced that `DispatchFromDyn` is conceptually fine especially with the restrictions imposed by `CoercePointee`. I will write something more about this on the tracking issue though, or here later as other people might find the reasoning useful"
+    },
+    {
+      "id": 2602228956,
+      "author": "BoxyUwU",
+      "created_at": "2025-01-20T11:56:33Z",
+      "updated_at": "2025-01-20T11:56:33Z",
+      "body": "@rfcbot resolved concern arbitrary self types impl status"
+    },
+    {
+      "id": 2703276718,
+      "author": "lcnr",
+      "created_at": "2025-03-06T09:24:38Z",
+      "updated_at": "2025-03-06T09:24:38Z",
+      "body": "@rfcbot resolved leaking unstable `Unsize` impls"
+    },
+    {
+      "id": 2707253810,
+      "author": "BoxyUwU",
+      "created_at": "2025-03-07T19:34:40Z",
+      "updated_at": "2025-03-07T19:34:40Z",
+      "body": "@rfcbot resolved not properly checking repr(transparent)"
+    },
+    {
+      "id": 2708020439,
+      "author": "traviscross",
+      "created_at": "2025-03-08T04:55:58Z",
+      "updated_at": "2025-03-08T04:55:58Z",
+      "body": "@BoxyUwU: The bot didn't resolve the concern you meant to resolve.  Perhaps it needs:\n\n```\n@rfcbot resolve not properly checking repr(transparent) #135206\n```\n"
+    },
+    {
+      "id": 2708023823,
+      "author": "BoxyUwU",
+      "created_at": "2025-03-08T05:03:48Z",
+      "updated_at": "2025-03-08T05:05:00Z",
+      "body": "ah so neither of the remaining concerns were resolved when I intended to lol. arbitrary self types doesn't matter either as this feature doesn't actually stabilize the coercable smart pointers being able to dispatch to the trait object pointee so I intended to resolve that (atleast from a types POV). If lang wants to block this on arbitrary self types stabilizing at the same time as sort of a \"package deal\" that would seem reasonable to me (feels a bit weird to support coercing `Ptr<T>` to `Ptr<dyn Trait>` but not actually calling a `Ptr<Self>` trait method but I don't forsee any types problems there as outlined in my doc on the arbitrary self types PR)\n\n@rfcbot resolve not properly checking repr(transparent) #135206\n@rfcbot resolve arbitrary self types impl status"
+    },
+    {
+      "id": 2936062051,
+      "author": "rfcbot",
+      "created_at": "2025-06-03T15:47:36Z",
+      "updated_at": "2025-06-03T15:47:36Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/133820#issuecomment-2558715336). :bell:"
+    },
+    {
+      "id": 2970807873,
+      "author": "rfcbot",
+      "created_at": "2025-06-13T15:50:05Z",
+      "updated_at": "2025-06-13T15:50:05Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/133820#issuecomment-2558715336), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

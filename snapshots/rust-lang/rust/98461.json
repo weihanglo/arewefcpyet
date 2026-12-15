@@ -1,0 +1,54 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 98461,
+  "title": "Document lack of panic safety guarantees of `Clone::clone_from`",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "AngelicosPhosphoros",
+  "created_at": "2022-06-24T15:57:23Z",
+  "closed_at": "2024-04-14T17:26:02Z",
+  "labels": [
+    "S-inactive",
+    "S-waiting-on-author",
+    "T-libs-api",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1190671999,
+      "author": "joshtriplett",
+      "created_at": "2022-07-20T19:30:58Z",
+      "updated_at": "2022-07-20T19:30:58Z",
+      "body": "Since this is a change to the documented guarantees (or lack thereof):\n\n@rfcbot merge\n\nAlso, @Amanieu wanted to propose a different wording to avoid the term \"safe\" (which in this context is unrelated to the usual Rust safe/unsafe distinction).\n\n@rfcbot concern reword"
+    },
+    {
+      "id": 1190672011,
+      "author": "rfcbot",
+      "created_at": "2022-07-20T19:30:59Z",
+      "updated_at": "2023-08-19T05:55:38Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [x] @m-ou-se\n* [x] @yaahc\n\nConcerns:\n\n* ~~reword~~ resolved by https://github.com/rust-lang/rust/pull/98461#issuecomment-1684841909\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1684841909,
+      "author": "joshtriplett",
+      "created_at": "2023-08-19T05:55:36Z",
+      "updated_at": "2023-08-19T05:55:36Z",
+      "body": "@rfcbot resolve reword\n\nSorry to have missed the ping here."
+    },
+    {
+      "id": 1684841918,
+      "author": "rfcbot",
+      "created_at": "2023-08-19T05:55:40Z",
+      "updated_at": "2023-08-19T05:55:40Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/98461#issuecomment-1190672011). :bell:"
+    },
+    {
+      "id": 1696819557,
+      "author": "rfcbot",
+      "created_at": "2023-08-29T06:00:43Z",
+      "updated_at": "2023-08-29T06:00:43Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/98461#issuecomment-1190672011), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

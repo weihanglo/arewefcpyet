@@ -1,0 +1,46 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 157841,
+  "title": "Ensure inferred let pattern types are well-formed",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "Kivooeo",
+  "created_at": "2026-06-13T00:22:57Z",
+  "closed_at": "2026-08-11T04:22:11Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-compiler",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 4831652658,
+      "author": "lcnr",
+      "created_at": "2026-06-29T10:52:52Z",
+      "updated_at": "2026-06-29T10:52:52Z",
+      "body": "Slightly adjusted from #157013 by @s7tya\n\n\n> This registers a well-formedness obligation for inferred let pattern types which never get fully initialized.\n> \n> Previously, let PAT; without an explicit type annotation could infer a non-well-formed pattern input type, such as [str; 2] or (str, str). Some bindings inside the pattern can still have well-formed local types, for example `ref x` gives `x: &str`, so checking only the binding locals missed the enclosing array or tuple type. As a result, invalid unsized array/tuple pattern types were accepted and could later lead to layout ICEs.\n> \n> The new check registers a WF obligation for the type of the whole pattern.\n\nThis is theoretically breaking existing incorrect code, but causes no crater regression.\n\n@rfcbot fcp merge types"
+    },
+    {
+      "id": 4831652944,
+      "author": "rust-rfcbot",
+      "created_at": "2026-06-29T10:52:54Z",
+      "updated_at": "2026-07-29T20:04:52Z",
+      "body": "@lcnr has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @BoxyUwU\n* [x] @jackh726\n* [x] @lcnr\n* [x] @oli-obk\n* [x] @spastorino\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 5115007047,
+      "author": "rust-rfcbot",
+      "created_at": "2026-07-29T08:22:43Z",
+      "updated_at": "2026-07-29T08:22:43Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/157841#issuecomment-4831652944). :bell:"
+    },
+    {
+      "id": 5225311239,
+      "author": "rust-rfcbot",
+      "created_at": "2026-08-08T08:23:30Z",
+      "updated_at": "2026-08-08T08:23:30Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/157841#issuecomment-4831652944), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

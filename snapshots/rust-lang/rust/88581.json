@@ -1,0 +1,123 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 88581,
+  "title": "Tracking Issue for `int_roundings`",
+  "kind": "issue",
+  "state": "open",
+  "author": "jhpratt",
+  "created_at": "2021-09-02T05:24:48Z",
+  "closed_at": null,
+  "labels": [
+    "C-tracking-issue",
+    "T-libs",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 1054642118,
+      "author": "joshtriplett",
+      "created_at": "2022-02-28T20:38:42Z",
+      "updated_at": "2022-03-11T21:11:05Z",
+      "body": "## Stabilization Report\n\n### Implementation History\n\n- These four functions were added back in https://github.com/rust-lang/rust/pull/88582 , in the 1.56 timeframe.\n- This led to conflicts with functions of the same name in `num-integer`. This is an \"allowed\" form of compatibility issue (because otherwise we could never add new functions), but we decided it was too much ecosystem breakage: https://github.com/rust-lang/rust/issues/88971\n- To address that, we temporarily renamed the functions to avoid the breakage: https://github.com/rust-lang/rust/pull/89184\n- Meanwhile, some common users of these functions started referencing the `num-integer` version explicitly, to avoid the compatibility issue.\n- Subsequently, the compiler learned to prioritize stable methods over unstable ones in name resolution: https://github.com/rust-lang/rust/pull/90329\n- With this change in place, we renamed the functions back: https://github.com/rust-lang/rust/pull/91141\n- The compiler warns if using a stable function from a crate for which there's currently an unstable conflicting function in the standard library. The text of that warning currently suggests that they explicitly reference the function from a crate.\n\n### API Summary\n\nA summary of the API is included [at the top of this tracking issue](https://github.com/rust-lang/rust/issues/88581#issue-986159120).\n\n### Experience Report\n\n**Example Usages**\n\n* [`div_floor`](https://cs.github.com/sisshiki1969/ruruby?q=language%3Arust+div_floor)\n* [`div_ceil`](https://cs.github.com/reminder-bot/reminder-rs?q=language%3Arust+div_ceil)\n* [`next_multiple_of`](https://cs.github.com/hube12/num-bigint?q=language%3Arust+num_integer+next_multiple_of)\n* [`checked_next_multiple_of`](https://cs.github.com/vsrinivas/fuchsia?q=language%3Arust+checked_next_multiple_of)\n\nMany people have used these functions as part of `num-integer`; we're expecting that (subject to MSRV requirements) users can use the same functions as part of the standard library. A few folks reported converting their code over, while the functions were on nightly, and observed no issues doing so.\n\n---\n\nI think, at this point, we can reasonably stabilize these functions. We have evidence that people want these functions, and we have the infrastructure in place to avoid breakage. This also seems like a good time, since we just shipped 1.59 and 1.60 beta just branched, so we can put these into 1.61 and give the stabilization plenty of time to bake there.\n\nShall we stabilize these four functions on integers?\n\n@rfcbot merge"
+    },
+    {
+      "id": 1054642132,
+      "author": "rfcbot",
+      "created_at": "2022-02-28T20:38:43Z",
+      "updated_at": "2022-04-27T09:00:39Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [ ] @m-ou-se\n* [x] @yaahc\n\nConcerns:\n\n* ~~Should these panic or wrap around on overflow in release mode?~~ resolved by https://github.com/rust-lang/rust/issues/88581#issuecomment-1110748349\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1063388353,
+      "author": "m-ou-se",
+      "created_at": "2022-03-09T21:27:15Z",
+      "updated_at": "2022-03-09T21:27:15Z",
+      "body": "@rfcbot concern Should these panic or wrap around on overflow in release mode?\n\nThe docs of these say `This function will panic if [..] the operation results in overflow.`, but the implementation seems to use `#[rustc_inherit_overflow_checks]` and will only panic in debug mode, and silently overflow/wrap in release mode."
+    },
+    {
+      "id": 1110748349,
+      "author": "m-ou-se",
+      "created_at": "2022-04-27T09:00:36Z",
+      "updated_at": "2022-04-27T09:00:36Z",
+      "body": "@rfcbot resolve Should these panic or wrap around on overflow in release mode?"
+    },
+    {
+      "id": 1110748422,
+      "author": "rfcbot",
+      "created_at": "2022-04-27T09:00:40Z",
+      "updated_at": "2022-04-27T09:00:40Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/88581#issuecomment-1054642132). :bell:"
+    },
+    {
+      "id": 1110750146,
+      "author": "m-ou-se",
+      "created_at": "2022-04-27T09:02:11Z",
+      "updated_at": "2022-04-27T09:02:11Z",
+      "body": "With https://github.com/rust-lang/rust/pull/95359 open, it seems like there's more discussion to be had before we do the FCP.\n\n@rfcbot fcp cancel"
+    },
+    {
+      "id": 1110750165,
+      "author": "rfcbot",
+      "created_at": "2022-04-27T09:02:12Z",
+      "updated_at": "2022-04-27T09:02:12Z",
+      "body": "@m-ou-se proposal cancelled."
+    },
+    {
+      "id": 1118123547,
+      "author": "joshtriplett",
+      "created_at": "2022-05-05T03:12:07Z",
+      "updated_at": "2022-05-05T03:12:07Z",
+      "body": "The int_roundings methods have been updated to address the issues about types, division-by-zero, and overflow handling. The PR to do so (#95359) should get merged soon.\n\nWith that in mind, I'm re-starting the proposed FCP to stabilize.\n\n@rfcbot merge\n\n@rfcbot concern wait-for-95359"
+    },
+    {
+      "id": 1118123560,
+      "author": "rfcbot",
+      "created_at": "2022-05-05T03:12:08Z",
+      "updated_at": "2023-07-26T14:15:54Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [x] @BurntSushi\n* [x] @dtolnay\n* [x] @joshtriplett\n* [ ] @m-ou-se\n* [x] @yaahc\n\nConcerns:\n\n* ~~do we need div_floor and div_ceil?~~ resolved by https://github.com/rust-lang/rust/issues/88581#issuecomment-1651897346\n* ~~wait-for-95359~~ resolved by https://github.com/rust-lang/rust/issues/88581#issuecomment-1120078431\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 1120078431,
+      "author": "joshtriplett",
+      "created_at": "2022-05-06T23:42:21Z",
+      "updated_at": "2022-05-06T23:42:21Z",
+      "body": "@rfcbot resolved wait-for-95359"
+    },
+    {
+      "id": 1124024587,
+      "author": "rfcbot",
+      "created_at": "2022-05-11T17:04:06Z",
+      "updated_at": "2022-05-11T17:04:06Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/88581#issuecomment-1118123560). :bell:"
+    },
+    {
+      "id": 1129657366,
+      "author": "m-ou-se",
+      "created_at": "2022-05-18T07:16:51Z",
+      "updated_at": "2022-05-18T07:16:51Z",
+      "body": "@rfcbot concern do we need div_floor and div_ceil?\n\nSee https://github.com/rust-lang/rust/issues/88581#issuecomment-1128202400"
+    },
+    {
+      "id": 1651897346,
+      "author": "m-ou-se",
+      "created_at": "2023-07-26T14:15:51Z",
+      "updated_at": "2023-07-26T14:15:51Z",
+      "body": "@rfcbot resolve do we need div_floor and div_ceil?"
+    },
+    {
+      "id": 1651897539,
+      "author": "rfcbot",
+      "created_at": "2023-07-26T14:15:56Z",
+      "updated_at": "2023-07-26T14:15:56Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/88581#issuecomment-1118123560). :bell:"
+    },
+    {
+      "id": 1666518886,
+      "author": "rfcbot",
+      "created_at": "2023-08-05T14:19:42Z",
+      "updated_at": "2023-08-05T14:19:42Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/issues/88581#issuecomment-1118123560), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThis will be merged soon."
+    }
+  ]
+}

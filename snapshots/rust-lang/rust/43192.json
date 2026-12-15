@@ -1,0 +1,36 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 43192,
+  "title": "librustc_*: Use `pub(crate)` instead of `pub` and remove dead code",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "petrochenkov",
+  "created_at": "2017-07-12T18:47:59Z",
+  "closed_at": "2017-08-19T11:28:28Z",
+  "labels": [
+    "T-compiler"
+  ],
+  "comments": [
+    {
+      "id": 320089231,
+      "author": "petrochenkov",
+      "created_at": "2017-08-03T21:02:05Z",
+      "updated_at": "2017-08-03T21:04:51Z",
+      "body": "@aidanhs \nThe compiler team most likely.\nA good occasion to try rfcbot (will it listen to me?).\nEDIT: It won't listen :( Could someone with rights do this instead?\n\n@rfcbot fcp merge\n\nQuestions:\n- Should the dead code removal part of this PR be merged?\n- Should the \"`pub` -> `pub(crate)`\" part of this PR be merged?\n- Should the [formatting commit](https://github.com/rust-lang/rust/pull/43192/commits/b9b1013bf7931857aff47c9c0f3cdee7cf788087) be reverted to reduce the noise in git history?"
+    },
+    {
+      "id": 320090357,
+      "author": "eddyb",
+      "created_at": "2017-08-03T21:06:50Z",
+      "updated_at": "2017-08-03T21:06:50Z",
+      "body": "@rfcbot fcp merge"
+    },
+    {
+      "id": 320101617,
+      "author": "rfcbot",
+      "created_at": "2017-08-03T21:59:39Z",
+      "updated_at": "2017-08-03T21:59:39Z",
+      "body": "Team member @eddyb has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [ ] @Aatch\n* [ ] @arielb1\n* [x] @eddyb\n* [ ] @jseyfried\n* [ ] @michaelwoerister\n* [ ] @nikomatsakis\n* [ ] @nrc\n* [ ] @pnkfelix\n\nNo concerns currently listed.\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/dikaiosune/rust-dashboard/blob/master/RFCBOT.md) for info about what commands tagged team members can give me."
+    }
+  ]
+}

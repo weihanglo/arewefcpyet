@@ -1,0 +1,97 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 3715,
+  "title": "Unsafe derives and attributes",
+  "kind": "pull_request",
+  "state": "open",
+  "author": "joshtriplett",
+  "created_at": "2024-10-22T13:38:06Z",
+  "closed_at": null,
+  "labels": [
+    "A-macros",
+    "A-proc-macros",
+    "I-lang-radar",
+    "T-lang",
+    "disposition-merge",
+    "proposed-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 2490323227,
+      "author": "joshtriplett",
+      "created_at": "2024-11-21T08:04:44Z",
+      "updated_at": "2024-11-21T08:04:44Z",
+      "body": "We had a @rust-lang/lang design meeting today on the set of macro RFCs. I've updated the RFC to incorporate the feedback from that design meeting.\n\nPer the feedback in that meeting, I'm starting an FCP to start letting people register consensus for this RFC.\n\n@rfcbot merge"
+    },
+    {
+      "id": 2490323315,
+      "author": "rfcbot",
+      "created_at": "2024-11-21T08:04:47Z",
+      "updated_at": "2024-11-21T08:04:48Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [ ] @pnkfelix\n* [ ] @scottmcm\n* [ ] @tmandry\n* [ ] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2727050910,
+      "author": "traviscross",
+      "created_at": "2025-03-15T23:18:24Z",
+      "updated_at": "2025-03-15T23:18:24Z",
+      "body": "Let's cancel the stale FCP and restart...\n\n@rfcbot fcp cancel"
+    },
+    {
+      "id": 2727050919,
+      "author": "rfcbot",
+      "created_at": "2025-03-15T23:18:26Z",
+      "updated_at": "2025-03-15T23:18:26Z",
+      "body": "@traviscross proposal cancelled."
+    },
+    {
+      "id": 2727052336,
+      "author": "traviscross",
+      "created_at": "2025-03-15T23:22:36Z",
+      "updated_at": "2025-03-15T23:25:05Z",
+      "body": "This all looks correct and desirable to me with one amendment, which I'm including in this proposed FCP, which is that we change the def site for derive macros to match the use site, and write the `unsafe(..)` around the derive macro name in the `proc_macro_derive` attribute, e.g.:\n\n```rust\n#[proc_macro_derive(unsafe(DangerousDeriveMacro))]\npub fn derive_helper_attr(_item: TokenStream) -> TokenStream {\n    TokenStream::new()\n}\n```\n\n(For me, that the use site syntax we chose allows for this symmetry is yet another reason to prefer it.)\n\n@rfcbot fcp merge\n"
+    },
+    {
+      "id": 2727052359,
+      "author": "rfcbot",
+      "created_at": "2025-03-15T23:22:38Z",
+      "updated_at": "2026-06-07T15:05:19Z",
+      "body": "@traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @scottmcm\n* [ ] @tmandry\n* [x] @traviscross\n\nConcerns:\n\n* needs fleshed out use case (https://github.com/rust-lang/rfcs/pull/3715#issuecomment-2815798055)\n* ~~pick-def-site-name~~ resolved by https://github.com/rust-lang/rfcs/pull/3715#issuecomment-2810241277\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2727185119,
+      "author": "traviscross",
+      "created_at": "2025-03-16T04:37:39Z",
+      "updated_at": "2025-03-16T05:00:39Z",
+      "body": "Let's use a concern to mark the discussion we need to have on def-site syntax.\n\n@rfcbot concern pick-def-site-name\n\n(Edit: I meant to type `pick-def-site-syntax`, but it's OK.)"
+    },
+    {
+      "id": 2810217466,
+      "author": "nikomatsakis",
+      "created_at": "2025-04-16T17:16:34Z",
+      "updated_at": "2025-04-16T17:17:01Z",
+      "body": "@rfcbot reviewed \n\nI am happy with the syntax and I think you should write `unsafe(Trait)` in both the def and use site. \n\nI like the idea of unsafe attributes.\n\nI agree that facet-rs/facet#80 would be a nice thing to include in the motivation.\n"
+    },
+    {
+      "id": 2810241277,
+      "author": "traviscross",
+      "created_at": "2025-04-16T17:27:33Z",
+      "updated_at": "2025-04-16T17:27:33Z",
+      "body": "@rfcbot resolve pick-def-site-name\n\nWe discussed this in the lang call today and aligned around the def-site syntax that matches the use-site syntax.\n\nWe also talked about expanding on the motivation section of the document, so as to document more of this for posterity, and @joshtriplett is working on making this update.\n"
+    },
+    {
+      "id": 2810241511,
+      "author": "rfcbot",
+      "created_at": "2025-04-16T17:27:41Z",
+      "updated_at": "2025-04-16T17:27:41Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3715#issuecomment-2727052359). :bell:"
+    },
+    {
+      "id": 2815798055,
+      "author": "tmandry",
+      "created_at": "2025-04-18T16:26:38Z",
+      "updated_at": "2025-04-18T16:26:38Z",
+      "body": "@rfcbot concern needs fleshed out use case"
+    }
+  ]
+}

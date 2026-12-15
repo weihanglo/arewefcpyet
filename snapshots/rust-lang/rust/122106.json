@@ -1,0 +1,52 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 122106,
+  "title": "Add encoding for `f16` and `f128`",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "tgross35",
+  "created_at": "2024-03-06T20:00:18Z",
+  "closed_at": "2024-04-11T18:28:35Z",
+  "labels": [
+    "S-waiting-on-review",
+    "T-compiler",
+    "needs-fcp"
+  ],
+  "comments": [
+    {
+      "id": 1983030057,
+      "author": "michaelwoerister",
+      "created_at": "2024-03-07T09:02:46Z",
+      "updated_at": "2024-03-07T09:02:46Z",
+      "body": "This PR reserves space in the v0 symbol mangling grammar for the new `f16` and `f128` primitive types. The change to the grammar is backwards compatible and straightforward. Since the change is public-facing (i.e. it needs to be picked up by downstream tooling), let's do an FCP.\n\n@rfcbot merge\n\nThanks for opening the PR, @tgross35!"
+    },
+    {
+      "id": 1983030121,
+      "author": "rfcbot",
+      "created_at": "2024-03-07T09:02:48Z",
+      "updated_at": "2024-04-04T14:25:16Z",
+      "body": "Team member @michaelwoerister has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Aaron1011\n* [x] @cjgillot\n* [x] @compiler-errors\n* [x] @davidtwco\n* [ ] @eddyb\n* [x] @estebank\n* [ ] @jackh726\n* [x] @lcnr\n* [x] @matthewjasper\n* [x] @michaelwoerister\n* [x] @nagisa\n* [x] @oli-obk\n* [x] @petrochenkov\n* [ ] @pnkfelix\n* [ ] @wesleywiser\n\nConcerns:\n\n* Compatibility with existing tools (https://github.com/rust-lang/rust/pull/122106#issuecomment-2037362280)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 2037362280,
+      "author": "michaelwoerister",
+      "created_at": "2024-04-04T14:25:11Z",
+      "updated_at": "2024-04-04T14:25:11Z",
+      "body": "Given the above conversation I guess I'm going to file a concern on my own FCP 🙂\n\n@rfcbot concern Compatibility with existing tools\n\nThe extremely long latency before downstream tooling like `perf` or `gdb` can pick up changes to the grammar has been by far the main obstacle to using the v0 scheme by default. The change to the grammar here is minimal but both @eddyb's `C3f16` proposal and using a full path to something in libcore are good alternatives -- especially when considering that these types won't be very common in symbol names.\n\nIf noboby objects, I'm going to cancel the FCP and suggest that we just use `C3f16` for now (which does not require a grammar change or an FCP)"
+    },
+    {
+      "id": 2047417947,
+      "author": "michaelwoerister",
+      "created_at": "2024-04-10T12:31:00Z",
+      "updated_at": "2024-04-10T12:31:00Z",
+      "body": "I'm seeing no objections to cancelling the FCP, so:\n@rfcbot fcp cancel\n\nI think [MCP 737](https://github.com/rust-lang/compiler-team/issues/737) provides a good, general solution to evolving the mangling scheme without too much breakage."
+    },
+    {
+      "id": 2047418010,
+      "author": "rfcbot",
+      "created_at": "2024-04-10T12:31:02Z",
+      "updated_at": "2024-04-10T12:31:02Z",
+      "body": "@michaelwoerister proposal cancelled."
+    }
+  ]
+}

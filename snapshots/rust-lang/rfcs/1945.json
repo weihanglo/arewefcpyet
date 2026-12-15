@@ -1,0 +1,44 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 1945,
+  "title": "Polymorphic Numeric Constants",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "retep998",
+  "created_at": "2017-03-06T17:41:30Z",
+  "closed_at": "2017-04-10T05:28:56Z",
+  "labels": [
+    "T-lang",
+    "final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 285763135,
+      "author": "nikomatsakis",
+      "created_at": "2017-03-10T19:32:44Z",
+      "updated_at": "2017-03-10T19:32:44Z",
+      "body": "@rfcbot fcp postpone\n\nWe discussed this RFC in the @rust-lang/lang meeting yesterday and decided to move to postpone the RFC. This is with some regret, since I think that we all felt the motivation was fairly strong. In particular, it'd be nice to make numeric constants ergonomic, and it's true that FFI (and Windows integration!) is an important application. I'm particularly keen on finding ways to improve FFI ergonomics and approachability.\n\nHowever, ultimately we felt like the approach outlined in this RFC probably wasn't the approach we would want, and the proposal presents a number of complications. The first is that the syntax it proposes, `const Foo = 22`, strongly suggests that this is an ordinary constant with an *inferred* type, when in fact it would be something rather different.\n\nIf we wanted to put this on some kind of solid foundation, there would be perhaps three ways to do it, both of which expose non-trivial complications. The first is, as @eddyb suggested, to use generics, so we could understand `const Foo = 22` as some kind of shorthand for a generic constant which infers its type from the use-site, rather like `Default::default()`:\n\n```rust\nconst Foo<T: Integer>: T = 22\n```\n\nTo do this would also require some sort of special trait (here I called it `Integer`) that represents \"a built-in integer type\". This trait would be fairly special, since for example we'd be able to assign the integer literal `22` the type `T` because `T: Integer` (in other words, we have a kind of integer literal overloading going on here). Generic constants seem like a good idea, and literal overloading is also potentially a good idea, but neither is a particuarly *trivial* idea. If we want to have them, it'll take quite a bit of design work and iteration.\n\nAnother complication is that the handling of integer literals in rustc today is kind of tricky in some ways. For example, we currently use a distinct kind of type variable to represent integer types. Unfortunately, the type-checker takes advantage of the fact that it knows that `22` has a type that is known to be \"some built-in integer type\" during unification, so e.g. it will fail to unify such a variable with a struct type. It'd be nice to try and stop doing that, and instead using regular type variables with a special trait (rather like what was suggesed in the last paragraph), but this may not be backwards compatible since it will interact with inference (we'd have to experiment). This fact *may* suggest that we wind up formalizing the concept of an \"integral type\" as a distinct \"subkind\" of normal types, but I wouldn't particularly want to do that -- it would potentially help with this RFC in some ways.\n\nFinally there are the complications that others mentioned around precision and so forth.\n\nNone of these points are blockers, but they are all substantial enough to suggest that the time is not ripe for this RFC, and that if we were to pursue it as a kind of \"on the side\" endeavor, it has a high probability of requiring a lot of time and effort which would distract from other roadmap goals. Hence the decision to move to postpone. "
+    },
+    {
+      "id": 285763139,
+      "author": "rfcbot",
+      "created_at": "2017-03-10T19:32:45Z",
+      "updated_at": "2017-03-21T12:16:45Z",
+      "body": "Team member @nikomatsakis has proposed to postpone this. The next step is review by the rest of the tagged teams:\n\n* [x] @aturon\n* [x] @eddyb\n* [x] @nikomatsakis\n* [x] @nrc\n* [x] @pnkfelix\n* [x] @withoutboats\n\nNo concerns currently listed.\n\nOnce these reviewers reach consensus, this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/dikaiosune/rust-dashboard/blob/master/RFCBOT.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 288073622,
+      "author": "rfcbot",
+      "created_at": "2017-03-21T13:12:21Z",
+      "updated_at": "2017-03-21T13:12:21Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/issues/1945#issuecomment-285763139). :bell:"
+    },
+    {
+      "id": 290708511,
+      "author": "rfcbot",
+      "created_at": "2017-03-31T13:14:06Z",
+      "updated_at": "2017-03-31T13:14:06Z",
+      "body": "The final comment period is now complete."
+    }
+  ]
+}

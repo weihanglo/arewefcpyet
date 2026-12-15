@@ -1,0 +1,101 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 2757,
+  "title": "Add methods for converting from `bool` to `Option<T>`",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "varkor",
+  "created_at": "2019-09-05T11:32:31Z",
+  "closed_at": "2019-12-11T18:55:56Z",
+  "labels": [
+    "A-impls-libstd",
+    "A-primitive",
+    "T-libs-api"
+  ],
+  "comments": [
+    {
+      "id": 542176970,
+      "author": "SimonSapin",
+      "created_at": "2019-10-15T12:00:20Z",
+      "updated_at": "2019-10-15T12:00:20Z",
+      "body": "I like this feature, and the names `to_option` and `to_option_with` feel very reasonable and unsurprising to me. As far as I can tell naming was the only remaining question, so let’s\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 542176977,
+      "author": "rfcbot",
+      "created_at": "2019-10-15T12:00:20Z",
+      "updated_at": "2019-10-23T12:32:24Z",
+      "body": "Team member @SimonSapin has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @Kimundi\n* [x] @SimonSapin\n* [x] @alexcrichton\n* [ ] @dtolnay\n* [ ] @sfackler\n* [ ] @withoutboats\n\nConcerns:\n\n* :( (https://github.com/rust-lang/rfcs/pull/2757#issuecomment-544277420)\n* ~~:((~~ resolved by https://github.com/rust-lang/rfcs/pull/2757#issuecomment-545420935\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 544277420,
+      "author": "dtolnay",
+      "created_at": "2019-10-20T18:17:15Z",
+      "updated_at": "2019-10-20T18:45:26Z",
+      "body": "I sympathize with the desire for an easy postfix bool to Option conversion -- but skimming the uses of to\\_option in rust-lang/rust#65195, I find practically all of them quite confusing relative to the original straightforward code.\n\nFor example:\n\n```diff\n- if path.is_absolute() {\n-     Some(PathBuf::from(path))\n- } else {\n-     None\n- }\n+ path.is_absolute().to_option_with(|| PathBuf::from(path))\n```\n\n^ Obviously this is fewer lines, but if you read the line on the bottom does it actually make sense? The original code is crystal clear in contrast.\n\nSo with that I say the naming question still isn't settled.\n\nTo give an example of naming that I think reads more clearly, I would be on board with:\n\n```rust\nlet _ = path.is_absolute().then(|| PathBuf::from(path));\nlet _ = path.is_absolute().then_some(path_buf);\n```\n\n@rfcbot concern :("
+    },
+    {
+      "id": 545418392,
+      "author": "withoutboats",
+      "created_at": "2019-10-23T12:25:22Z",
+      "updated_at": "2019-10-23T12:26:35Z",
+      "body": "@rfcbot concern :((\n\nNot sure whether to maintain this concern or not. I don't really feel optimistic that I can convince the Rust community these combinators are obscure and unhelpful, and I'm mostly resigned to std being full of them, since I will just never use them myself.\n\nLike @dtolnay, I think the changes in #65195 made the code less clear, but unlike @dtolnay, I don't think changing the method name would help. Comparing [this example](https://github.com/rust-lang/rust/pull/65195/files#diff-b1a8cbfd82e0e33a362f270c6cab425eL636):\n\n```rust\nif found { Some(cur) }\n    else { None }\n```\n\n```rust\nfound.then(cur)\n```\n\nThe second in my view is totally opaque, now I need to figure out the type of `found`, and know what its `then` method does, to figure out what this code is doing. I think the theoretical arguments for `to_option` are pretty compelling in this example, but the best solution is to just not use a method: with the if statement, everything is just right there for you: you know that found is a boolean and that the statement evaluates to an option without looking elsewhere.\n\nI think the main objection that leads people to want these methods is that rustfmt styles these if statements awfully (readers will note I styled the above code irregularly), so you end up with things like this:\n\n```rust\nif fn_like {\n    Some(FnLikeNode {\n        node,\n    })\n} else {\n    None\n}\n```\n\nWhereas it will allow you to write the method form in a single line. This is the sort of reason I don't use rustfmt or any other automatic code formatter when I write code. I realize \"don't use rustfmt\" is a losing argument, but it seems rather misguided to make your code less self-evident because the your formatter is making it less pleasing, seems like a really clear failure of the formatter to me in this case.\n\nI don't know what to do here. I'm probably inclined to just let this be stabilized under whatever name other people can reach consensus on and then personally almost never use this method. But I am really at odds with the attitude this method improves on the corresponding if statements in every or even most cases."
+    },
+    {
+      "id": 545420935,
+      "author": "withoutboats",
+      "created_at": "2019-10-23T12:32:19Z",
+      "updated_at": "2019-10-23T12:32:19Z",
+      "body": "@rfcbot resolve :((\n\nDon't think its worth blocking."
+    },
+    {
+      "id": 552343740,
+      "author": "dtolnay",
+      "created_at": "2019-11-11T08:34:03Z",
+      "updated_at": "2019-11-11T08:34:03Z",
+      "body": "@rfcbot fcp cancel"
+    },
+    {
+      "id": 552343746,
+      "author": "rfcbot",
+      "created_at": "2019-11-11T08:34:04Z",
+      "updated_at": "2019-11-11T08:34:04Z",
+      "body": "@dtolnay proposal cancelled."
+    },
+    {
+      "id": 552343795,
+      "author": "dtolnay",
+      "created_at": "2019-11-11T08:34:13Z",
+      "updated_at": "2019-11-11T08:34:13Z",
+      "body": "\nProposing FCP to introduce *unstable* methods on bool for conditionally creating an Option::Some or running a closure.\n\nThis RFC has been unusual compared to other libs RFCs in that whether we accept these methods hinges on whether we can settle on sufficiently clear names for the behavior; it isn't like e.g. MaybeUninit where we know we need the functionality and we'll pick a name one way or another. As such, mostly the FCP is to confirm that we are interested in gathering experience using this set of names&mdash;if it seems to work out then we'll follow up in the tracking issue with a separate FCP to stabilize later.\n\n```rust\nimpl bool {\n    fn then_some<T>(self, t: T) -> Option<T> {\n        if self {\n            Some(t)\n        } else {\n            None\n        }\n    }\n\n    fn then<T, F: FnOnce() -> T>(self, f: F) -> Option<T> {\n        if self {\n            Some(f())\n        } else {\n            None\n        }\n    }\n}\n```\n\nThis is the same functionality as from the earlier FCP in https://github.com/rust-lang/rfcs/pull/2757#issuecomment-542176970, but new names as motivated in https://github.com/rust-lang/rfcs/pull/2757#issuecomment-544437510.\n\n@rfcbot fcp merge"
+    },
+    {
+      "id": 552343806,
+      "author": "rfcbot",
+      "created_at": "2019-11-11T08:34:15Z",
+      "updated_at": "2019-11-25T14:50:38Z",
+      "body": "Team member @dtolnay has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @Amanieu\n* [ ] @Kimundi\n* [ ] @KodrAus\n* [ ] @SimonSapin\n* [x] @alexcrichton\n* [x] @dtolnay\n* [ ] @sfackler\n* [ ] @withoutboats\n\nConcerns:\n\n* ~~:((~~ resolved by https://github.com/rust-lang/rfcs/pull/2757#issuecomment-552344531\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 552344297,
+      "author": "dtolnay",
+      "created_at": "2019-11-11T08:35:44Z",
+      "updated_at": "2019-11-11T08:35:44Z",
+      "body": "@rfcbot concern :((\n\nRegistering withoutboats's concern from https://github.com/rust-lang/rfcs/pull/2757#issuecomment-545418392."
+    },
+    {
+      "id": 552344531,
+      "author": "dtolnay",
+      "created_at": "2019-11-11T08:36:23Z",
+      "updated_at": "2019-11-11T08:36:23Z",
+      "body": "@rfcbot resolve :(("
+    },
+    {
+      "id": 564683455,
+      "author": "dtolnay",
+      "created_at": "2019-12-11T18:56:10Z",
+      "updated_at": "2019-12-11T18:56:10Z",
+      "body": "@rfcbot cancel"
+    }
+  ]
+}

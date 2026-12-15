@@ -1,0 +1,64 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 162597,
+  "title": "raise ambiguity error on attribute macro that could be tool attribute",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "mejrs",
+  "created_at": "2026-09-10T14:37:19Z",
+  "closed_at": "2026-10-28T18:34:11Z",
+  "labels": [
+    "I-lang-radar",
+    "S-waiting-on-bors",
+    "T-compiler",
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "missed-reference-pr",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 6172442348,
+      "author": "tmandry",
+      "created_at": "2026-10-14T15:53:23Z",
+      "updated_at": "2026-10-14T15:53:23Z",
+      "body": "@rfcbot fcp merge lang\n\nI propose that we adopt this PR and give guidance that the ambiguity errors in this PR should remain. That is, we do _not_ want this example to compile:\n\n```rust\nmod rustfmt {}\n\n#[rustfmt::skip]\nfn main() {}\n```\n\n(or this):\n\n\n```rust\n#![register_tool_attribute(foo)]\nmod foo {}\n\n#[foo::skip]\nfn main() {}\n```"
+    },
+    {
+      "id": 6172443619,
+      "author": "rust-rfcbot",
+      "created_at": "2026-10-14T15:53:27Z",
+      "updated_at": "2026-10-14T16:15:06Z",
+      "body": "@tmandry has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 6172492165,
+      "author": "nikomatsakis",
+      "created_at": "2026-10-14T15:55:53Z",
+      "updated_at": "2026-10-14T15:58:37Z",
+      "body": "@rfcbot reviewed\n\nCopying my comment from our lang-team minutes:\n\n> Our existing `#![register_tool_attribute]` support is obviously a big old hack and eventually we should do better. Our usual ethos in name resolution is that we error if it's ambiguous, but if we can, give precedence. In this case, the rule is ambiguous relative to a naive tool algorithm, which seems like something we should support (naive tools). In the future I imagine we'll have better ways for tools to integrate and declare their namespaces (e.g., maybe a `[tools]` section in `Cargo.toml` and the ability for tools crates to declare metadata about what kind of shadowing they support). So I think for now I am happy to agree that \"we will always support naive tools that don't want to be smart about name resolution and hence, absent some yet-to-be-defined way of knowing the tool is not naive, an example like this would be an error\".\n"
+    },
+    {
+      "id": 6172524676,
+      "author": "rust-rfcbot",
+      "created_at": "2026-10-14T15:57:31Z",
+      "updated_at": "2026-10-14T15:57:31Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/162597#issuecomment-6172443619). :bell:"
+    },
+    {
+      "id": 6172873855,
+      "author": "traviscross",
+      "created_at": "2026-10-14T16:14:59Z",
+      "updated_at": "2026-10-14T16:14:59Z",
+      "body": "Makes sense to me.  And this saves space.\n\nAs @nikomatsakis mentioned in the meeting, if we were to later give  tools a way to declare that they're smart about name resolution and could handle shadowing, we could revisit this.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 6386333830,
+      "author": "rust-rfcbot",
+      "created_at": "2026-10-24T15:58:21Z",
+      "updated_at": "2026-10-24T15:58:21Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/162597#issuecomment-6172443619), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}

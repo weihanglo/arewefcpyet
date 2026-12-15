@@ -1,0 +1,50 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 61415,
+  "title": "Use const generics for array `Default` impl",
+  "kind": "issue",
+  "state": "open",
+  "author": "varkor",
+  "created_at": "2019-05-31T21:38:19Z",
+  "closed_at": null,
+  "labels": [
+    "A-array",
+    "A-const-generics",
+    "A-slice-vec",
+    "I-lang-radar",
+    "I-libs-radar",
+    "T-compiler",
+    "T-lang",
+    "T-libs"
+  ],
+  "comments": [
+    {
+      "id": 3304348722,
+      "author": "nikomatsakis",
+      "created_at": "2025-09-17T19:44:46Z",
+      "updated_at": "2025-09-17T20:02:04Z",
+      "body": "@rfcbot fcp merge\n\nAfter discussion in today's lang-team meeting, I think we should merge this PR. There's some confusion here but from what I understand the goal of this PR is to ensure that `#[track_caller]` fn items can be converted into fn pointers. In that case, the obvious result should be that the fn pointer points to a function with the number of arguments declared in the type (after all, it might also point to a fn without `#[track_caller]`). This is the same as you would get with a dyn Trait dispatch that does not have `#[track_caller]` declared in the trait, which is good.\n\nFrom what I understand, the current behavior is that if #[no_mangle] is included, you wind up with a shim (which has the signature the user declared) and the underlying function (which has an extra argument), both of which have no-mangle and hence which cause linker errors. Bad. But the point here is that you should be able to create a `fn()` from a `#[track_caller]` function (well, or it could've been an error, but that ship has sailed); the `no_mangle` is just a sideshow.\n\nThis interacts with a curious discovery that (1) `#[track_caller]` and `#[no_mangle]` can be combined, which is not obviously good; (2) the behavior specified in the RFC (the function that receives the name from the no-mangle attribute does NOT have the extra argument) is not what is currently implemented (that receives the name from the no-mangle attribute DOES have the extra argument). But that is not a decision that really interacts with this PR in particular, and anyway, the behavior is stable now and documented in the reference. Also, given that `#[track_caller]` can only be applied to `extern \"Rust\"` functions, the current behavior makes a certain amount of sense: you can't legally call it from anywhere but the Rust compiler, since the ABI is impl defined, and then as long as you are consistent with labeling it with `#[track_caller]`, you might as well preserve the information (it certainly affects our definition of UB, since no-mangle functions must agree on their track-caller status)."
+    },
+    {
+      "id": 3304348847,
+      "author": "rust-rfcbot",
+      "created_at": "2025-09-17T19:44:49Z",
+      "updated_at": "2025-09-17T20:17:35Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Amanieu\n* [ ] @BurntSushi\n* [ ] @Mark-Simulacrum\n* [ ] @Noratrieb\n* [ ] @SparrowLii\n* [ ] @cjgillot\n* [ ] @compiler-errors\n* [ ] @davidtwco\n* [ ] @dtolnay\n* [ ] @estebank\n* [ ] @jieyouxu\n* [ ] @joshtriplett\n* [ ] @m-ou-se\n* [ ] @matthewjasper\n* [ ] @nagisa\n* [x] @nikomatsakis\n* [ ] @oli-obk\n* [ ] @petrochenkov\n* [ ] @scottmcm\n* [ ] @spastorino\n* [ ] @the8472\n* [ ] @tmandry\n* [ ] @traviscross\n* [ ] @wesleywiser\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 3304386100,
+      "author": "traviscross",
+      "created_at": "2025-09-17T19:57:26Z",
+      "updated_at": "2025-09-17T20:18:05Z",
+      "body": "@rfcbot cancel\n"
+    },
+    {
+      "id": 3304386202,
+      "author": "rust-rfcbot",
+      "created_at": "2025-09-17T19:57:28Z",
+      "updated_at": "2025-09-17T20:18:10Z",
+      "body": "@traviscross proposal cancelled."
+    }
+  ]
+}

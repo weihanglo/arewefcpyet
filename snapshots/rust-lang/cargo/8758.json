@@ -1,0 +1,39 @@
+{
+  "repo": "rust-lang/cargo",
+  "number": 8758,
+  "title": "Reinstate CARGO_PRIMARY_PACKAGE (take 2)",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "ebroto",
+  "created_at": "2020-10-06T21:15:04Z",
+  "closed_at": "2020-10-14T23:37:46Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-cargo",
+    "disposition-merge",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 707282864,
+      "author": "ehuss",
+      "created_at": "2020-10-12T18:37:25Z",
+      "updated_at": "2020-10-12T18:37:25Z",
+      "body": "Thanks!\n\n@rust-lang/cargo This will add a new, stable environment variable set when running `rustc`. `CARGO_PRIMARY_PACKAGE` indicates that this is one of the \"root\" packages requested on the command-line (via `-p` or the default package).  The use case for this is primarily for clippy, so that it can know if it should emit lints.  In particular, this will help with the `--fix` flag, so that it doesn't attempt to run clippy on other dependencies in a workspace, which can cause errors and problems.  This can also help with solving https://github.com/rust-lang/rust-clippy/issues/3025, though that issue will require some additional UI on the clippy side to determine whether or not it runs for all members. This should help lead towards stabilizing #8143 (`RUSTC_WORKSPACE_WRAPPER`) which will fix the caching problems with clippy.\n\nI think it is OK to go straight to stable for this, though feel free to disagree. I expect that after updating clippy and testing some things out, we can move to stabilize `RUSTC_WORKSPACE_WRAPPER` soon as well.\n\n@rfcbot fcp merge\n"
+    },
+    {
+      "id": 707282878,
+      "author": "rfcbot",
+      "created_at": "2020-10-12T18:37:27Z",
+      "updated_at": "2020-10-13T03:59:32Z",
+      "body": "Team member @ehuss has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Eh2406\n* [x] @alexcrichton\n* [x] @ehuss\n* [x] @joshtriplett\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 707471438,
+      "author": "rfcbot",
+      "created_at": "2020-10-13T04:04:00Z",
+      "updated_at": "2020-10-13T04:04:00Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/cargo/pull/8758#issuecomment-707282878). :bell:"
+    }
+  ]
+}

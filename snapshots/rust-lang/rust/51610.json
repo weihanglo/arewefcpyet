@@ -1,0 +1,136 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 51610,
+  "title": "Undeprecate `thread::sleep_ms`",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "matklad",
+  "created_at": "2018-06-17T19:31:57Z",
+  "closed_at": "2018-08-14T16:41:14Z",
+  "labels": [
+    "T-libs-api",
+    "disposition-close",
+    "finished-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 397951056,
+      "author": "withoutboats",
+      "created_at": "2018-06-18T06:08:18Z",
+      "updated_at": "2018-06-18T06:08:18Z",
+      "body": "@rfcbot fcp merge\n\nI think @matklad makes a compelling argument. This kind of sleep functionality is common for quick & dirty kind of code, where the type safety of accepting a duration would not be beneficial. I'm even compelled by the argument that we should add `sleep_ms` to the prelude."
+    },
+    {
+      "id": 397951058,
+      "author": "rfcbot",
+      "created_at": "2018-06-18T06:08:18Z",
+      "updated_at": "2018-06-20T01:13:54Z",
+      "body": "Team member @withoutboats has proposed to merge this. The next step is review by the rest of the tagged teams:\n\n* [x] @Kimundi\n* [x] @SimonSapin\n* [ ] @alexcrichton\n* [ ] @dtolnay\n* [x] @sfackler\n* [x] @withoutboats\n\nConcerns:\n\n* constants instead (https://github.com/rust-lang/rust/issues/51610#issuecomment-398577897)\n* Duration constants instead (https://github.com/rust-lang/rust/issues/51610#issuecomment-398466378)\n* duration-constants-instead2 (https://github.com/rust-lang/rust/issues/51610#issuecomment-398591041)\n* duration-constants-instead3 (https://github.com/rust-lang/rust/issues/51610#issuecomment-398593151)\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 398399234,
+      "author": "rfcbot",
+      "created_at": "2018-06-19T13:29:59Z",
+      "updated_at": "2018-06-19T13:29:59Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/51610#issuecomment-397951058). :bell:"
+    },
+    {
+      "id": 398466378,
+      "author": "SimonSapin",
+      "created_at": "2018-06-19T16:43:47Z",
+      "updated_at": "2018-06-19T16:44:08Z",
+      "body": "@rfcbot concern duration-constants-instead"
+    },
+    {
+      "id": 398577897,
+      "author": "SimonSapin",
+      "created_at": "2018-06-19T23:33:46Z",
+      "updated_at": "2018-06-23T19:20:31Z",
+      "body": "Trying to debug concern listing:\n\n@rfcbot concern constants instead"
+    },
+    {
+      "id": 398577974,
+      "author": "SimonSapin",
+      "created_at": "2018-06-19T23:34:19Z",
+      "updated_at": "2018-06-23T19:20:38Z",
+      "body": "@rfcbot resolve duration-constants-instead"
+    },
+    {
+      "id": 398591041,
+      "author": "sfackler",
+      "created_at": "2018-06-20T00:59:28Z",
+      "updated_at": "2018-06-23T19:20:45Z",
+      "body": "@rfcbot concern duration-constants-instead2\n\n(just testing for @Centril)"
+    },
+    {
+      "id": 398593151,
+      "author": "sfackler",
+      "created_at": "2018-06-20T01:13:50Z",
+      "updated_at": "2018-06-23T19:20:50Z",
+      "body": "@rfcbot concern duration-constants-instead3"
+    },
+    {
+      "id": 400791341,
+      "author": "SimonSapin",
+      "created_at": "2018-06-27T18:52:18Z",
+      "updated_at": "2018-06-27T18:52:18Z",
+      "body": "The libs team discussed this and consensus was that the use case can be separated between:\n\n* Code that is “throw-away” and is going to be removed after a few executions, in which case `sleep_ms` can be used and the deprecation warning ignored\n* And code that is not, in which case having shorter code with fewer imports is not as much of a factor.\n\nAs such, we’re inclined to not revert the previous decision to deprecate:\n\n@rfcbot fcp close\n\n`Duration` constants can be proposed separately, but we feel unlikely to accept them in the prelude so they would need to be imported and wouldn’t save much typing over using the existing `Duration` constructors."
+    },
+    {
+      "id": 400791498,
+      "author": "SimonSapin",
+      "created_at": "2018-06-27T18:52:45Z",
+      "updated_at": "2018-06-27T18:52:45Z",
+      "body": "@rfcbot fcp cancel"
+    },
+    {
+      "id": 400791501,
+      "author": "rfcbot",
+      "created_at": "2018-06-27T18:52:46Z",
+      "updated_at": "2018-06-27T18:52:46Z",
+      "body": "@SimonSapin proposal cancelled."
+    },
+    {
+      "id": 400791554,
+      "author": "SimonSapin",
+      "created_at": "2018-06-27T18:52:55Z",
+      "updated_at": "2018-06-27T18:52:55Z",
+      "body": "@rfcbot fcp close"
+    },
+    {
+      "id": 400791605,
+      "author": "rfcbot",
+      "created_at": "2018-06-27T18:53:04Z",
+      "updated_at": "2018-08-02T11:38:32Z",
+      "body": "Team member @SimonSapin has proposed to close this. The next step is review by the rest of the tagged teams:\n\n* [x] @Kimundi\n* [x] @SimonSapin\n* [x] @alexcrichton\n* [x] @dtolnay\n* [x] @sfackler\n* [ ] @withoutboats\n\nConcerns:\n\n* ~~dissensus~~ resolved by https://github.com/rust-lang/rust/issues/51610#issuecomment-409897222\n\nOnce a majority of reviewers approve (and none object), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/anp/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 400795764,
+      "author": "withoutboats",
+      "created_at": "2018-06-27T19:07:41Z",
+      "updated_at": "2018-06-27T19:07:41Z",
+      "body": "@rfcbot concern dissensus\n\nI wasnt in the libs team meeting but I'm pretty strongly in favor of merging this undeprecation. I think APIs should only be deprecated because they are strictly inferior to other APIs; I don't understand why we would tell people with certain use cases that they should just ignore the deprecation warnings telling them not to use an API?"
+    },
+    {
+      "id": 409897222,
+      "author": "withoutboats",
+      "created_at": "2018-08-02T11:38:30Z",
+      "updated_at": "2018-08-02T11:38:30Z",
+      "body": "@rfcbot resolve dissensus\n\nI still think we should accept this PR but don't have the time to hash this out now."
+    },
+    {
+      "id": 409897230,
+      "author": "rfcbot",
+      "created_at": "2018-08-02T11:38:32Z",
+      "updated_at": "2018-08-02T11:38:32Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/issues/51610#issuecomment-400791605). :bell:"
+    },
+    {
+      "id": 412337357,
+      "author": "rfcbot",
+      "created_at": "2018-08-12T11:47:53Z",
+      "updated_at": "2018-08-12T11:47:53Z",
+      "body": "The final comment period, with a disposition to **close**, as per the [review above](https://github.com/rust-lang/rust/issues/51610#issuecomment-400791605), is now **complete**."
+    }
+  ]
+}

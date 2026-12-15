@@ -1,0 +1,47 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 76107,
+  "title": "Write manifest for MAJOR.MINOR channel to enable rustup convenience",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "carols10cents",
+  "created_at": "2020-08-30T14:09:34Z",
+  "closed_at": "2020-10-03T00:43:04Z",
+  "labels": [
+    "S-waiting-on-bors",
+    "T-release",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "relnotes"
+  ],
+  "comments": [
+    {
+      "id": 692334702,
+      "author": "Mark-Simulacrum",
+      "created_at": "2020-09-14T21:54:43Z",
+      "updated_at": "2020-09-14T21:54:43Z",
+      "body": "Yes, the removal behavior is as I would expect (even if it's a bit unfortunate).\n\n@rfcbot fcp merge\n\nThis is proposing that we create a new channel for each stable release (e.g., 1.45) intended to both avoid the annoying \"1.45 is not a release\" rustup error and for CI and other places where you may want to test that you compile with some 1.x Rust release but want to upgrade to patch releases if they get issued automatically.\n\nSupport in rustup will happen separately, but (AFAIK) landing this won't hurt that and we believe the rustup support won't need additional patches.\n\nFCP is mostly because this is expanding our stable surface area, though I personally expect that we could stop issuing these at any point in the future if we felt it wasn't a good idea anymore."
+    },
+    {
+      "id": 692334711,
+      "author": "rfcbot",
+      "created_at": "2020-09-14T21:54:44Z",
+      "updated_at": "2020-09-17T20:39:12Z",
+      "body": "Team member @Mark-Simulacrum has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @BatmanAoD\n* [ ] @Dylan-DPC\n* [x] @Mark-Simulacrum\n* [ ] @XAMPPRocky\n* [x] @cuviper\n* [x] @jonas-schievink\n* [x] @pietroalbini\n* [x] @tmandry\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 694490202,
+      "author": "rfcbot",
+      "created_at": "2020-09-17T20:44:39Z",
+      "updated_at": "2020-09-17T20:44:39Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/76107#issuecomment-692334711). :bell:"
+    },
+    {
+      "id": 699687006,
+      "author": "rfcbot",
+      "created_at": "2020-09-27T20:54:40Z",
+      "updated_at": "2020-09-27T20:54:40Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/76107#issuecomment-692334711), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}

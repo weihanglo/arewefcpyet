@@ -1,0 +1,65 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 63909,
+  "title": "fix nounwind attribute logic",
+  "kind": "pull_request",
+  "state": "closed",
+  "author": "RalfJung",
+  "created_at": "2019-08-26T07:20:49Z",
+  "closed_at": "2019-10-12T17:30:33Z",
+  "labels": [
+    "T-compiler",
+    "T-lang"
+  ],
+  "comments": [
+    {
+      "id": 530970288,
+      "author": "joshtriplett",
+      "created_at": "2019-09-12T19:26:26Z",
+      "updated_at": "2019-09-12T19:26:46Z",
+      "body": "@rfcbot merge\n\nIn the language team meeting, we confirmed that we would like to merge this, to remove the current inconsistency: since we don't abort, we should also stop marking `nounwind`.\n\nWe would like to see progress on RFC 2753, to provide a long-term solution, and when an implementation of RFC 2753 gets merged, we should go back to using `nounwind` *and* aborting on unwind.\n\nMeanwhile, we feel that merging this will actually provide motivation to make that progress, as it removes an optimization opportunity. We would very much like to see that optimization opportunity reclaimed.\n\nNote: using rfcbot for consensus, but if rfcbot completes we'd like to go ahead and merge and beta-nominate this. We will make sure to allow enough time for everyone to either check a box or raise a concern, though.\n\nPlease feel free to use/edit any portion of this message to help with release notes; I'm also happy to help summarize this issue for release notes."
+    },
+    {
+      "id": 530970292,
+      "author": "rfcbot",
+      "created_at": "2019-09-12T19:26:27Z",
+      "updated_at": "2019-09-14T01:06:30Z",
+      "body": "Team member @joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Centril\n* [ ] @Zoxc\n* [ ] @cramertj\n* [ ] @eddyb\n* [x] @estebank\n* [x] @joshtriplett\n* [ ] @michaelwoerister\n* [ ] @nagisa\n* [ ] @nikomatsakis\n* [ ] @oli-obk\n* [ ] @petrochenkov\n* [ ] @pnkfelix\n* [ ] @scottmcm\n* [ ] @varkor\n* [ ] @withoutboats\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 531012251,
+      "author": "nikomatsakis",
+      "created_at": "2019-09-12T21:22:59Z",
+      "updated_at": "2019-09-12T21:22:59Z",
+      "body": "@rfcbot fcp cancel -- I'm canceling the FCP because T-compiler didn't really need to be included. The question here is more of a \"policy\" question."
+    },
+    {
+      "id": 531012253,
+      "author": "rfcbot",
+      "created_at": "2019-09-12T21:23:00Z",
+      "updated_at": "2019-09-12T21:23:00Z",
+      "body": "@nikomatsakis proposal cancelled."
+    },
+    {
+      "id": 531012352,
+      "author": "nikomatsakis",
+      "created_at": "2019-09-12T21:23:19Z",
+      "updated_at": "2019-09-12T21:23:36Z",
+      "body": "@rfcbot merge\n\nIn the language team meeting, we confirmed that we would like to merge this, to remove the current inconsistency: since we don't abort, we should also stop marking nounwind.\n\nWe would like to see progress on RFC 2753, to provide a long-term solution, and when an implementation of RFC 2753 gets merged, we should go back to using nounwind and aborting on unwind.\n\nMeanwhile, we feel that merging this will actually provide motivation to make that progress, as it removes an optimization opportunity. We would very much like to see that optimization opportunity reclaimed.\n\nNote: using rfcbot for consensus, but if rfcbot completes we'd like to go ahead and merge and beta-nominate this. We will make sure to allow enough time for everyone to either check a box or raise a concern, though.\n\nPlease feel free to use/edit any portion of this message to help with release notes; I'm also happy to help summarize this issue for release notes.\n\n-- Text originally by @joshtriplett "
+    },
+    {
+      "id": 531012357,
+      "author": "rfcbot",
+      "created_at": "2019-09-12T21:23:20Z",
+      "updated_at": "2019-10-01T11:55:51Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @Centril\n* [x] @cramertj\n* [x] @eddyb\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n* [x] @withoutboats\n\nConcerns:\n\n* lets-not-increase-de-facto-reliance-meanwhile (https://github.com/rust-lang/rust/pull/63909#issuecomment-531209180)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 531209180,
+      "author": "Centril",
+      "created_at": "2019-09-13T11:58:50Z",
+      "updated_at": "2019-09-13T11:58:50Z",
+      "body": "@rfcbot concern lets-not-increase-de-facto-reliance-meanwhile\n\nI noted in https://github.com/rust-lang/rust/pull/63909#issuecomment-529242998 and in conversations with @joshtriplett (where I also said I'd leave such a concern on FCP-merge...) that:\n\n> Based on recent discussion in [rust-lang/rfcs#2753](https://github.com/rust-lang/rfcs/pull/2753) I think the idea of reaching quick consensus and stabilization on that RFC was overly optimistic. Therefore, I'd like for this to remain UB (i.e. the PR should not land) as I believe a prolonged time within which we don't emit nounwind will just increase reliance on us not doing so.\n\nAlso, situations like `noalias` (although that was due to LLVM bugs) suggests that once we remove these attributes it becomes increasingly hard to readd them.\n\n> I strongly disagree. Landing #62603 and _not_ landing my PR here feels disingenious -- I am aware that that is not your intent, but putting on the hat of a Rust language user, that _is_ the message that would come across to me. The lang team should take a stance and either respect or not respect the existing UB-exploiting code -- whereas right now, we are somewhat respecting it but then not really: landing #62603 indicates \"we respect your use-case\", but then not landing this PR here means we still are happily risking subtle miscompilations in such code. These are very contradicting signals we are sending here, which is no good.\n\nI don't respect the existing UB-exploiting code. I think I've made that clear before that I do not agree with \"people need to do their jobs\" based reasoning. On a social level, I find that objectionable behavior to do so knowingly and it leads to \"tragedy of the commons\" situation. There are differences of opinion on the language which is why there are contradicting signals. What I think we're really agreeing to at the moment is \"keeping the status quo\". I should note that when I FCP-ed https://github.com/rust-lang/rust/issues/58794#issuecomment-471281240, I expected this to be a mere formality.\n\n> The story would be different if there is a big benefit to actually telling LLVM about this bit of Rust-level UB -- but so far, all we have in that regard are claims that the optimization is important, but no data. The perf results for this PR are negative (as in, no perf change); rustc is not the heaviest user of FFI but it does a fair bit of FFI to LLVM so I think this is not an entirely silly benchmark either.\n\n@gnzlbg seems to be of a different opinion re. `noalias` here at least. I would also like to not end up in a situation where we de-facto stabilize the ABI.\n\n> You were also not using performance impact as an argument, making it seem like you want to use miscompilations(*) as a means to \"teach users a lesson\", which I consider one of the worst possible reasons to miscompile code -- _in particular_ because landing #62603 teaches the _opposite_ lesson.\n\nI don't think that not actively facilitating reliance on spec-UB is \"teaching users a lesson\".\n\n> Note that this is not about using UB to disincentivize users to use some feature; you are proposing to _risk actual breakage in the compiled code_. All I want to do is remove that risk. There is no spec change involved here. This PR does not change what is UB in Rust.\n\nWhen you have a single compiler, not-rustc-UB tends to translate into not-spec-UB over time.\n\n> And just to reiterate, I would be totally on board with closing this PR _if_ we re-enable the abort-on-panic shims, and if we do it _for real_ (i.e., let it ride the trains to stable).\n\nThat would be my preference but that option seems foreclosed until we have a stable alternative.\n\n> Meanwhile, we feel that merging this will actually provide motivation to make that progress, as it removes an optimization opportunity. We would very much like to see that optimization opportunity reclaimed.\n\nI disagree with this rationale. First, I think it puts pressure on the wrong people. Second, I think this will contribute to stress and rushing through a sub-optimal solution because time is running out. I don't think either of those are a good idea.\n\n--------------------------\n\nI would not like to spend further language team meeting time discussing this as it seems clear to me that it would not change things and the time is better spent on other things, e.g. figuring out a stable alternative."
+    }
+  ]
+}

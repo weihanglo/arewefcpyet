@@ -1,0 +1,102 @@
+{
+  "repo": "rust-lang/rfcs",
+  "number": 3016,
+  "title": "add const-ub RFC",
+  "kind": "pull_request",
+  "state": "merged",
+  "author": "RalfJung",
+  "created_at": "2020-11-10T08:50:51Z",
+  "closed_at": "2021-05-04T21:34:31Z",
+  "labels": [
+    "T-lang",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 786868437,
+      "author": "nikomatsakis",
+      "created_at": "2021-02-26T20:09:34Z",
+      "updated_at": "2021-02-26T20:09:34Z",
+      "body": "@rfcbot fcp merge\n\nPer @oli-obk's point, I am going to move to merge this RFC, as it has clearly reached the point where it is ready for @rust-lang/lang team folks to review (and we all have action items to do so from our last meeting)."
+    },
+    {
+      "id": 786868457,
+      "author": "rfcbot",
+      "created_at": "2021-02-26T20:09:36Z",
+      "updated_at": "2021-03-16T18:32:34Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @cramertj\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [x] @pnkfelix\n* [x] @scottmcm\n\nConcerns:\n\n* ~~future-compatibility-with-strict-checks~~ resolved by https://github.com/rust-lang/rfcs/pull/3016#issuecomment-789071363\n* why-promise-any (https://github.com/rust-lang/rfcs/pull/3016#issuecomment-789095495)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 786868829,
+      "author": "nikomatsakis",
+      "created_at": "2021-02-26T20:10:25Z",
+      "updated_at": "2021-02-26T20:10:25Z",
+      "body": "@rfcbot concern future-compatibility-with-strict-checks\n\nI would like the Future Direction section to describe the possibility to making *more* kinds of UB required. For example, would it be possible for us to make alignment UB required? I believe so, but I think it should be stated explicitly."
+    },
+    {
+      "id": 789071363,
+      "author": "nikomatsakis",
+      "created_at": "2021-03-02T17:19:30Z",
+      "updated_at": "2021-03-02T17:19:30Z",
+      "body": "@rfcbot resolve future-compatibility-with-strict-checks"
+    },
+    {
+      "id": 789095495,
+      "author": "cramertj",
+      "created_at": "2021-03-02T17:55:44Z",
+      "updated_at": "2021-03-02T17:55:44Z",
+      "body": "@rfcbot concern why-promise-any\n\nI'm curious what the motivation is for guaranteeing that Rust will continue to provide these kinds of UB checks. Providing guarantees for any kind of undefined behavior turns undefined behavior into implementation-defined behavior, and in the case of the two guaranteed errors (dangling pointers and use of poisoned values in logic or control-flow) is completely defined behavior. This limits the kinds of optimizations we can perform in the future. This is mentioned in the drawbacks section:\n\n> To be able to either detect UB or continue evaluation in a well-defined way, CTFE must run on unoptimized code. This means when compiling a const fn in some crate, the unoptimized code needs to be stored... Experiments in rustc showed a severe performance impact on CTFE stress-tests, but no impact on real code except for a slowdown of \"incr-unchanged\"\n\nMy gut reaction is that this is unnecessarily limiting our options, and that we don't gain very much from guaranteeing that we will error on UB. There certainly are benefits to erroring on UB, but they don't feel like guarantees that people should code against. For example, I would feel uncomfortable with a library enforcing some invariant by generating a const use-after-free when that invariant is violated.\n\nWhat specific benefits do users get from guaranteeing that we error on specific kinds of UB, and how do those benefits trade-off against the benefits of offering a more highly-optimized CTFE compiler in the future? Additionally, the two guaranteed errors limit the ability of non-rustc compilers to opt for maximally-fast-but-no-UB-detection CTFE: this feels like an unnecessary limitation to me."
+    },
+    {
+      "id": 794248166,
+      "author": "pnkfelix",
+      "created_at": "2021-03-09T18:07:34Z",
+      "updated_at": "2021-03-09T18:07:34Z",
+      "body": "apart from the nits I posted above with the text itself, I'm overall in favor of the change proposed here.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 814292662,
+      "author": "nikomatsakis",
+      "created_at": "2021-04-06T17:19:15Z",
+      "updated_at": "2021-04-06T17:19:15Z",
+      "body": "@rfcbot cancel\n\nCanceling the FCP because the RFC has been rewritten."
+    },
+    {
+      "id": 814292674,
+      "author": "rfcbot",
+      "created_at": "2021-04-06T17:19:16Z",
+      "updated_at": "2021-04-06T17:19:16Z",
+      "body": "@nikomatsakis proposal cancelled."
+    },
+    {
+      "id": 814293139,
+      "author": "nikomatsakis",
+      "created_at": "2021-04-06T17:19:56Z",
+      "updated_at": "2021-04-06T17:19:56Z",
+      "body": "@rfcbot fcp merge \n\nNot everyone has read this yet (including me, ha!) but I'm going to propose FCP anyway based on the summary of what is in it, and because this has been extensively discussed."
+    },
+    {
+      "id": 814293152,
+      "author": "rfcbot",
+      "created_at": "2021-04-06T17:19:57Z",
+      "updated_at": "2021-04-14T17:23:05Z",
+      "body": "Team member @nikomatsakis has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @cramertj\n* [x] @joshtriplett\n* [x] @nikomatsakis\n* [ ] @pnkfelix\n* [x] @scottmcm\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 819690606,
+      "author": "rfcbot",
+      "created_at": "2021-04-14T17:28:28Z",
+      "updated_at": "2021-04-14T17:28:28Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3016#issuecomment-814293152). :bell:"
+    },
+    {
+      "id": 826127091,
+      "author": "rfcbot",
+      "created_at": "2021-04-24T17:36:24Z",
+      "updated_at": "2021-04-24T17:36:24Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rfcs/pull/3016#issuecomment-814293152), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed.\n\nThe RFC will be merged soon."
+    }
+  ]
+}
