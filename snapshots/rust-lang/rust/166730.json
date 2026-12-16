@@ -17,6 +17,7 @@
     "T-compiler",
     "T-lang",
     "T-rust-analyzer",
+    "T-types",
     "disposition-merge",
     "needs-reference-pr",
     "proposed-final-comment-period"
@@ -33,8 +34,8 @@
       "id": 7561395809,
       "author": "rust-rfcbot",
       "created_at": "2026-12-09T18:21:27Z",
-      "updated_at": "2026-12-09T18:26:42Z",
-      "body": "@traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [ ] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nConcerns:\n\n* wait until the reference PR is up (https://github.com/rust-lang/rust/pull/166730#issuecomment-7561486224)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+      "updated_at": "2026-12-16T16:30:55Z",
+      "body": "@traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [ ] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nConcerns:\n\n* ~~wait until the reference PR is up~~ resolved by https://github.com/rust-lang/rust/pull/166730#issuecomment-7777951253\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
     },
     {
       "id": 7561444590,
@@ -56,6 +57,55 @@
       "created_at": "2026-12-09T18:26:29Z",
       "updated_at": "2026-12-09T18:26:29Z",
       "body": "This narrow, focused change seems reasonable to me. We don't have to evaluate the apparent rationale of \"packed struct might un-align an aligned field in the future\", to agree that if you read an aligned field, get a reference out of it, and then take a reference to the thing that reference points to, that seems fine.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 7777951253,
+      "author": "tmandry",
+      "created_at": "2026-12-16T16:28:20Z",
+      "updated_at": "2026-12-16T16:28:20Z",
+      "body": "Thanks @Jules-Bertholet. The reference change makes sense to me.\n\n@rfcbot resolve wait until the reference PR is up "
+    },
+    {
+      "id": 7777957935,
+      "author": "rust-rfcbot",
+      "created_at": "2026-12-16T16:28:33Z",
+      "updated_at": "2026-12-16T16:28:33Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/166730#issuecomment-7561395809). :bell:"
+    },
+    {
+      "id": 7777991537,
+      "author": "tmandry",
+      "created_at": "2026-12-16T16:29:39Z",
+      "updated_at": "2026-12-16T16:29:39Z",
+      "body": "@jackh726 asked for types to be on the FCP after looking at the implementation, so I'll restart the FCP with types.\n\n@rfcbot fcp cancel"
+    },
+    {
+      "id": 7777993669,
+      "author": "rust-rfcbot",
+      "created_at": "2026-12-16T16:29:43Z",
+      "updated_at": "2026-12-16T16:31:04Z",
+      "body": "@tmandry proposal cancelled."
+    },
+    {
+      "id": 7777996629,
+      "author": "tmandry",
+      "created_at": "2026-12-16T16:29:49Z",
+      "updated_at": "2026-12-16T16:29:49Z",
+      "body": "@rfcbot fcp merge lang,types"
+    },
+    {
+      "id": 7778010683,
+      "author": "rust-rfcbot",
+      "created_at": "2026-12-16T16:30:18Z",
+      "updated_at": "2026-12-16T16:33:11Z",
+      "body": "@tmandry has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @BoxyUwU\n* [ ] @jackh726\n* [x] @joshtriplett\n* [ ] @lcnr\n* [ ] @nikomatsakis\n* [ ] @oli-obk\n* [x] @scottmcm\n* [ ] @spastorino\n* [x] @tmandry\n* [x] @traviscross\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 7778091004,
+      "author": "scottmcm",
+      "created_at": "2026-12-16T16:33:01Z",
+      "updated_at": "2026-12-16T16:33:01Z",
+      "body": "I'll add this to my list of \"reasons we should never again do a feature like this\", but given that we unfortunately have these, it makes sense that capturing should work more specifically for this.\n\n@rfcbot reviewed "
     }
   ]
 }
