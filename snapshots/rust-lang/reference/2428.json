@@ -1,0 +1,75 @@
+{
+  "repo": "rust-lang/reference",
+  "number": 2428,
+  "title": "Document `MaybeUninit<T>` inline assembly operands",
+  "kind": "pull_request",
+  "state": "open",
+  "author": "traviscross",
+  "created_at": "2026-11-28T16:24:27Z",
+  "closed_at": null,
+  "labels": [
+    "I-lang-radar",
+    "S-waiting-on-review",
+    "T-lang",
+    "disposition-merge",
+    "proposed-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 7352071026,
+      "author": "traviscross",
+      "created_at": "2026-12-02T16:31:32Z",
+      "updated_at": "2026-12-02T16:33:04Z",
+      "body": "@rfcbot fcp merge lang\n"
+    },
+    {
+      "id": 7352097841,
+      "author": "traviscross",
+      "created_at": "2026-12-02T16:32:34Z",
+      "updated_at": "2026-12-02T16:32:34Z",
+      "body": "@rfcbot fcp merge lang\n"
+    },
+    {
+      "id": 7352180900,
+      "author": "rust-rfcbot",
+      "created_at": "2026-12-02T16:35:57Z",
+      "updated_at": "2026-12-03T16:08:51Z",
+      "body": "@traviscross has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @joshtriplett\n* [ ] @nikomatsakis\n* [ ] @scottmcm\n* [x] @tmandry\n* [x] @traviscross\n\nConcerns:\n\n* ralfj-byte-type (https://github.com/rust-lang/reference/pull/2428#issuecomment-7384325350)\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/lang-advisors: FCP proposed for lang, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 7353938856,
+      "author": "tmandry",
+      "created_at": "2026-12-02T18:05:56Z",
+      "updated_at": "2026-12-02T18:05:56Z",
+      "body": "@rfcbot reviewed"
+    },
+    {
+      "id": 7354833354,
+      "author": "joshtriplett",
+      "created_at": "2026-12-02T18:35:08Z",
+      "updated_at": "2026-12-02T18:35:08Z",
+      "body": "Per discussion in the @rust-lang/lang meeting today: I do feel we're going to want a byte-oriented or bit-oriented definition at some point, to allow for e.g. SIMD algorithms with a mask register that might handle a partial start or end by passing into / out of assembly a full vector register of which a subset is initialized, and the code on both sides knows how much is initialized.\n\nThe conservative definition here would say that because a byte of the vector register is uninitialized, the whole register gets an arbitrary value.\n\nI think we will want to end up with a definition saying that if a byte of the vector register is uninitialized, *that byte* gets an arbitrary value, but initialized bytes have the values they have.\n\nI think that definition won't end up being a tweak to this one, but rather a different base definition.\n\nAll that said, this seems like a reasonable interim conservative definition, and I'm going to check my box on it so that we can define things incrementally. I just want to register that I think we'll want some further definition work to make a class of fast SIMD algorithms defined behavior.\n\n@rfcbot reviewed"
+    },
+    {
+      "id": 7355042524,
+      "author": "rust-rfcbot",
+      "created_at": "2026-12-02T18:42:53Z",
+      "updated_at": "2026-12-02T18:42:53Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/reference/pull/2428#issuecomment-7352180900). :bell:"
+    },
+    {
+      "id": 7374593673,
+      "author": "RalfJung",
+      "created_at": "2026-12-03T10:00:18Z",
+      "updated_at": "2026-12-03T10:00:18Z",
+      "body": "@rfcbot concern byte-type\nWe have to figure out whether this will even work with the planned byte type migration for `MaybeUninit`.\n(The bot won't listen to me, could a team member echo the request?)"
+    },
+    {
+      "id": 7384325350,
+      "author": "traviscross",
+      "created_at": "2026-12-03T16:08:14Z",
+      "updated_at": "2026-12-03T16:08:14Z",
+      "body": "@rfcbot concern ralfj-byte-type\n\nSee https://github.com/rust-lang/reference/pull/2428#issuecomment-7374431484 and https://github.com/rust-lang/reference/pull/2428#issuecomment-7374593673."
+    }
+  ]
+}

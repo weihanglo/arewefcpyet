@@ -1,0 +1,38 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 165363,
+  "title": "deduplicate `super let` bindings that have the scope of an `if let` guard's scrutinee",
+  "kind": "pull_request",
+  "state": "open",
+  "author": "dianne",
+  "created_at": "2026-11-02T16:45:19Z",
+  "closed_at": null,
+  "labels": [
+    "T-types",
+    "disposition-merge",
+    "proposed-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 7510954124,
+      "author": "oli-obk",
+      "created_at": "2026-12-08T08:29:07Z",
+      "updated_at": "2026-12-08T08:29:07Z",
+      "body": "@rfcbot fcp merge types\n\nThis fixes a bug where we fail to drop temporaries. This is doable without the `super_let` feature gate on stable, due to the fact that `pin!` uses `super_let` internally. It's a very targeted change that directly causes the `super let` binding to be lifted out of the let guard, so any duplicates of the guard use the same binding.\n\nThis is observable, but also very much intentional. If you are using `super_let`, you expect that the binding actually lives at one level above and that there is only one copy of it."
+    },
+    {
+      "id": 7510960107,
+      "author": "rust-rfcbot",
+      "created_at": "2026-12-08T08:29:23Z",
+      "updated_at": "2026-12-15T15:57:04Z",
+      "body": "@oli-obk has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @BoxyUwU\n* [ ] @jackh726\n* [x] @lcnr\n* [x] @oli-obk\n* [ ] @spastorino\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 7741024466,
+      "author": "lcnr",
+      "created_at": "2026-12-15T15:56:57Z",
+      "updated_at": "2026-12-15T15:56:57Z",
+      "body": "haven't reviewed the implementation, but the conceptual thing seems clearly desirable\n\n@rfcbot reviewed"
+    }
+  ]
+}
