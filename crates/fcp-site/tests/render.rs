@@ -427,10 +427,8 @@ fn unresolved_concerns_stay_in_history_after_cancellation() {
         "fcp/rust-lang/cargo/13313/index.html",
     );
     assert!(!html.contains("<h2>Open concerns"));
-    assert!(html.contains(">verify</span>"));
-    assert!(html.contains(
-        r#"raised <span class="chip c-concern">verify</span></div><div class="note">Never resolved.</div>"#
-    ));
+    assert!(html.contains(">verify</a>"));
+    assert!(html.contains(r#">verify</a></div><div class="note">Never resolved.</div>"#));
 }
 
 #[test]
@@ -456,7 +454,7 @@ fn concerns_with_missing_comments_stay_in_history() {
         r#"resolved <span class="chip c-sign">impls</span></div><div class="note">Raised in a comment that is gone.</div>"#
     ));
     assert!(html.contains(
-        r#"raised <span class="chip c-concern">breakage</span></div><div class="note">Resolved later, in a comment that is gone.</div>"#
+        r#">breakage</a></div><div class="note">Resolved later, in a comment that is gone.</div>"#
     ));
 }
 

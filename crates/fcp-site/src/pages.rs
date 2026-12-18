@@ -1222,6 +1222,15 @@ impl<'a> Ctx<'a> {
         let departed = self.ix.departed_reviewers(fcp);
         let chip =
             |class: &str, text: &str| format!(r#"<span class="chip {class}">{}</span>"#, esc(text));
+        // Concern names lead to the comment that raised them, if it is still there.
+        let concern = |class: &str, c: &Concern| match &c.raised {
+            Some(a) => format!(
+                r#"<a class="chip {class}" href="{}">{}</a>"#,
+                esc(&fcp.issue.comment_url(a.comment)),
+                esc(&c.name)
+            ),
+            None => chip(class, &c.name),
+        };
         let mut timeline = vec![(
             fcp.proposed_at,
             Event {
@@ -1254,7 +1263,7 @@ impl<'a> Ctx<'a> {
                         html: format!(
                             "{} raised {}",
                             Self::person_link(&a.by),
-                            chip("c-concern", &c.name)
+                            concern("c-concern", c)
                         ),
                         note,
                         kind: EventKind::Raised,
@@ -1274,7 +1283,7 @@ impl<'a> Ctx<'a> {
                         html: format!(
                             "{} resolved {}",
                             Self::person_link(&a.by),
-                            chip("c-sign", &c.name)
+                            concern("c-sign", c)
                         ),
                         note: c
                             .raised
@@ -1289,10 +1298,13 @@ impl<'a> Ctx<'a> {
         for t in &fcp.transitions {
             let (html, note) = match &t.kind {
                 TransitionKind::Started => ("<strong>Entered FCP</strong>".to_owned(), None),
-                TransitionKind::Reverted { concern } => (
+                TransitionKind::Reverted { concern: name } => (
                     format!(
                         "<strong>Back to review</strong> over {}",
-                        chip("c-concern", concern)
+                        fcp.concerns
+                            .iter()
+                            .find(|c| c.name == *name)
+                            .map_or_else(|| chip("c-concern", name), |c| concern("c-concern", c))
                     ),
                     Some("Inferred: rfcbot posts no comment when this happens."),
                 ),
