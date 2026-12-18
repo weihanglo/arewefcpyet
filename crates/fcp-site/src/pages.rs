@@ -328,7 +328,8 @@ pub(crate) struct FcpDetail {
     pub initiator: Link,
     pub proposed: String,
     pub timeline: Vec<Event>,
-    pub concerns: Vec<ConcernDetail>,
+    /// Concerns with no comment left to date them.
+    pub undated_concerns: Vec<String>,
     waiting: String,
     open: Option<Vec<OpenConcern>>,
     needed: usize,
@@ -367,13 +368,6 @@ impl EventKind {
             EventKind::Pending => "pending",
         }
     }
-}
-
-pub(crate) struct ConcernDetail {
-    pub name: String,
-    pub active: bool,
-    pub raised: String,
-    pub resolved: String,
 }
 
 pub(crate) struct Signoff {
@@ -1245,6 +1239,13 @@ impl<'a> Ctx<'a> {
         )];
         for c in &fcp.concerns {
             if let Some(a) = &c.raised {
+                let note = match c.state {
+                    ConcernState::Resolved { resolution: None } => {
+                        Some("Resolved later, in a comment that is gone.")
+                    }
+                    ConcernState::Active if status != Status::Proposed => Some("Never resolved."),
+                    _ => None,
+                };
                 timeline.push((
                     a.at,
                     Event {
@@ -1255,7 +1256,7 @@ impl<'a> Ctx<'a> {
                             Self::person_link(&a.by),
                             chip("c-concern", &c.name)
                         ),
-                        note: None,
+                        note,
                         kind: EventKind::Raised,
                         current: false,
                     },
@@ -1275,7 +1276,10 @@ impl<'a> Ctx<'a> {
                             Self::person_link(&a.by),
                             chip("c-sign", &c.name)
                         ),
-                        note: None,
+                        note: c
+                            .raised
+                            .is_none()
+                            .then_some("Raised in a comment that is gone."),
                         kind: EventKind::Resolved,
                         current: false,
                     },
@@ -1390,25 +1394,19 @@ impl<'a> Ctx<'a> {
             initiator: person(&fcp.initiator),
             proposed: date(fcp.proposed_at),
             timeline,
-            concerns: fcp
+            undated_concerns: fcp
                 .concerns
                 .iter()
-                .map(|c| ConcernDetail {
-                    name: c.name.clone(),
-                    active: status == Status::Proposed && c.state == ConcernState::Active,
-                    raised: c
-                        .raised
-                        .as_ref()
-                        .map_or_else(|| "—".to_owned(), |a| format!("{} · {}", a.by, date(a.at))),
-                    resolved: match &c.state {
-                        ConcernState::Active if status == Status::Proposed => "open".to_owned(),
-                        ConcernState::Active => "No recorded resolution".to_owned(),
-                        ConcernState::Resolved {
-                            resolution: Some(a),
-                        } => format!("{} · {}", a.by, date(a.at)),
-                        ConcernState::Resolved { resolution: None } => "resolved".to_owned(),
-                    },
+                .filter(|c| {
+                    c.raised.is_none()
+                        && !matches!(
+                            c.state,
+                            ConcernState::Resolved {
+                                resolution: Some(_)
+                            }
+                        )
                 })
+                .map(|c| c.name.clone())
                 .collect(),
             waiting: waiting.join(" and "),
             open: (status == Status::Proposed).then(|| {

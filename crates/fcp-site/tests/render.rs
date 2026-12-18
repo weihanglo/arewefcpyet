@@ -428,7 +428,9 @@ fn unresolved_concerns_stay_in_history_after_cancellation() {
     );
     assert!(!html.contains("<h2>Open concerns"));
     assert!(html.contains(">verify</span>"));
-    assert!(html.contains("No recorded resolution"));
+    assert!(html.contains(
+        r#"raised <span class="chip c-concern">verify</span></div><div class="note">Never resolved.</div>"#
+    ));
 }
 
 #[test]
@@ -450,9 +452,11 @@ fn concerns_with_missing_comments_stay_in_history() {
         render_with(&data, &warnings),
         "fcp/rust-lang/rust/91759/index.html",
     );
-    assert!(html.contains(r#"<span class="chip c-sign">impls</span></td><td>—</td>"#));
     assert!(html.contains(
-        r#"<span class="chip c-sign">breakage</span></td><td>camelid · 2021-12-17</td><td>resolved</td>"#
+        r#"resolved <span class="chip c-sign">impls</span></div><div class="note">Raised in a comment that is gone.</div>"#
+    ));
+    assert!(html.contains(
+        r#"raised <span class="chip c-concern">breakage</span></div><div class="note">Resolved later, in a comment that is gone.</div>"#
     ));
 }
 
@@ -523,6 +527,6 @@ fn concerns_with_no_comments_left_stay_in_history() {
         "fcp/rust-lang/rust/91759/index.html",
     );
     assert!(html.contains(
-        r#"<span class="chip c-sign">anchor formatting</span></td><td>—</td><td>resolved</td>"#
+        r#"Also raised, in comments that are gone: <span class="chip">anchor formatting</span>.</p>"#
     ));
 }

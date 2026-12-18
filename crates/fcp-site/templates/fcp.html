@@ -35,23 +35,8 @@ proposed to {{ f.disposition }} on {{ f.proposed }}{% if !f.team_links.is_empty(
 <li class="{{ e.kind.class() }}"{% if e.current %} aria-current="step"{% endif %}><div class="mono">{% if let Some(u) = e.url %}<a href="{{ u }}">{{ e.when }}</a>{% else %}{{ e.when }}{% endif %}</div><div class="event"><div>{{ e.html|safe }}{% if e.current %} <span class="now">Now</span>{% endif %}</div>{% if let Some(n) = e.note %}<div class="note">{{ n }}</div>{% endif %}</div></li>
 {% endfor %}
 </ol>
+{% if !f.undated_concerns.is_empty() %}<p class="muted">Also raised, in comments that are gone: {% for n in f.undated_concerns %}{% if !loop.first %}, {% endif %}<span class="chip">{{ n }}</span>{% endfor %}.</p>{% endif %}
 </section>
-
-{% if !f.concerns.is_empty() %}
-<section class="history" aria-label="Concerns">
-<h2>Concerns</h2>
-<div class="scroll">
-<table class="t">
-<thead><tr><th scope="col">Concern</th><th scope="col">Raised</th><th scope="col">Resolved</th></tr></thead>
-<tbody>
-{% for c in f.concerns %}
-<tr><td><span class="chip {% if c.active %}c-concern{% else %}c-sign{% endif %}">{{ c.name }}</span></td><td>{{ c.raised }}</td><td>{% if c.active %}<strong>{{ c.resolved }}</strong>{% else %}{{ c.resolved }}{% endif %}</td></tr>
-{% endfor %}
-</tbody>
-</table>
-</div>
-</section>
-{% endif %}
 </div>
 <aside>
 <div class="head"><h2>Sign-offs</h2><strong>{{ f.approved }} / {{ f.signoffs.len() }}</strong></div>
