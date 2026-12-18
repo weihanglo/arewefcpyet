@@ -38,13 +38,6 @@
 </select>
 {% endmacro %}
 
-{% macro participants(names, current) %}
-<select name="person" aria-label="Participant">
-<option value="">All participants</option>
-{% for n in names.iter() %}<option value="{{ n }}"{% if n.as_str().eq_ignore_ascii_case(current) %} selected{% endif %}>@{{ n }}</option>{% endfor %}
-</select>
-{% endmacro %}
-
 {% macro links(root, items) %}
 {% for item in items.iter() %}{% if !loop.first %}, {% endif %}<a href="{{ root }}{{ item.href }}">{{ item.text }}</a>{% endfor %}
 {% endmacro %}

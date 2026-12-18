@@ -325,7 +325,7 @@
     const directory = kind === "teams" || kind === "people";
     const controls = [...view.querySelectorAll("[name]")];
     const fields = Object.fromEntries(controls.map((el) => [el.name, el]));
-    const { team, person, sort, only, roster, inactive } = fields;
+    const { team, sort, only, roster, inactive } = fields;
     const tabs = [...view.querySelectorAll("[data-panel]")];
     const rows = [...view.querySelectorAll("tbody tr")];
     const status = view.querySelector("[role=status]");
@@ -390,7 +390,6 @@
 
     const defaults = new Map(controls.map((el) => [el, el.value]));
     for (const el of controls) {
-      if (kind === "team") continue;
       const value = params.get(el.name);
       if (el.type === "checkbox") el.checked = value === "1";
       else if (value !== null && (!el.options || [...el.options].some((o) => o.value === value))) el.value = value;
@@ -400,19 +399,6 @@
       });
     }
     if (kind === "overview" && !params.has("sort")) sort.value = sortDefault();
-    if (kind === "team") {
-      // Reset navigation menus before leaving so Back shows the original selection.
-      const navigate = (select, href) => {
-        select.value = defaults.get(select);
-        go(href);
-      };
-      const teamPage = () => "teams/" + encodeURIComponent(team.value) + "/";
-      team.onchange = () => navigate(team, team.value ? teamPage() : "teams/");
-      person.onchange = () => {
-        const href = person.value ? "people/" + person.value.toLowerCase() + "/" : team.value ? teamPage() : "people/";
-        navigate(person, href);
-      };
-    }
 
     // A person's current membership and their involvement in older proposals can differ.
     function tasks(row) {
@@ -532,7 +518,7 @@
       setPanel(tab.dataset.panel);
       update();
     };
-    for (const el of view.querySelectorAll(".controls, .search, .tabs, .heading .filters, .order select")) el.hidden = false;
+    for (const el of view.querySelectorAll(".controls, .search, .tabs, .order select")) el.hidden = false;
     const disclosures = [...view.querySelectorAll("details, .more-rows")];
     for (const i of history.state?.expanded || []) {
       const el = disclosures[i];

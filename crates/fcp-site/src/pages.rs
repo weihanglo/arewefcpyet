@@ -134,8 +134,6 @@ struct ReviewGroup {
 
 struct ReviewQueue {
     groups: Vec<ReviewGroup>,
-    teams: Vec<Filter>,
-    participants: Vec<String>,
 }
 
 pub(crate) struct DecisionRow {
@@ -507,16 +505,6 @@ fn participants(fcp: &Fcp) -> impl Iterator<Item = &Login> {
         )
 }
 
-fn participant_names<'a>(fcps: &[&'a Fcp], members: &'a [Login]) -> Vec<String> {
-    fcps.iter()
-        .flat_map(|f| participants(f))
-        .chain(members)
-        .collect::<BTreeSet<_>>()
-        .into_iter()
-        .map(ToString::to_string)
-        .collect()
-}
-
 fn open_concern(fcp: &Fcp, c: &Concern) -> OpenConcern {
     OpenConcern {
         name: c.name.clone(),
@@ -773,7 +761,7 @@ impl<'a> Ctx<'a> {
         }
     }
 
-    fn review_queue(&self, fcps: &[&Fcp], current: Option<&Team>) -> ReviewQueue {
+    fn review_queue(&self, fcps: &[&Fcp]) -> ReviewQueue {
         let mut groups = [
             "Concerns and sign-offs",
             "Concerns only",
@@ -806,14 +794,8 @@ impl<'a> Ctx<'a> {
         groups[4]
             .rows
             .sort_by_key(|r| r.deadline.as_ref().map(|d| d.at));
-        let participants = match current {
-            Some(team) => participant_names(fcps, &team.members),
-            None => participant_names(&self.live, &[]),
-        };
         ReviewQueue {
             groups: groups.into_iter().filter(|g| !g.rows.is_empty()).collect(),
-            teams: self.team_filters(),
-            participants,
         }
     }
 
@@ -833,7 +815,7 @@ impl<'a> Ctx<'a> {
             ping: team.ping.clone(),
             members: team.members.len(),
             unlisted: team.unlisted,
-            queue: self.review_queue(&live, Some(team)),
+            queue: self.review_queue(&live),
             followup: self.followup(&decided),
             decisions: self.decision_rows(&decided[..decided.len().min(RECENT_DECISIONS)]),
             decision_count: decided.len(),
@@ -1181,7 +1163,7 @@ impl<'a> Ctx<'a> {
             .filter(|f| participants(f).any(|l| l.matches(login)))
             .collect();
         let work = self.ix.queue(login);
-        let queue = self.review_queue(&live, None);
+        let queue = self.review_queue(&live);
         PersonPage {
             layout: self.layout("../../", name.clone(), "people"),
             login: login.to_owned(),

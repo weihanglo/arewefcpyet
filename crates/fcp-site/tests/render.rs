@@ -247,11 +247,7 @@ fn pages() {
 
 #[test]
 fn team_filters_include_teams_without_live_proposals() {
-    for path in [
-        "concerns/index.html",
-        "people/index.html",
-        "teams/T-cargo/index.html",
-    ] {
+    for path in ["concerns/index.html", "people/index.html"] {
         assert!(
             page(path).contains(r#"<option value="T-compiler">Compiler</option>"#),
             "missing Compiler filter on {path}"
