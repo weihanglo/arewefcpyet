@@ -344,7 +344,29 @@ pub(crate) struct Event {
     /// Pre-escaped HTML.
     pub html: String,
     pub note: Option<&'static str>,
-    pub dim: bool,
+    pub kind: EventKind,
+    /// The stage a live proposal is in now.
+    pub current: bool,
+}
+
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub(crate) enum EventKind {
+    Stage,
+    Raised,
+    Resolved,
+    /// Still going on, or yet to happen.
+    Pending,
+}
+
+impl EventKind {
+    pub fn class(self) -> &'static str {
+        match self {
+            EventKind::Stage => "stage",
+            EventKind::Raised => "raised",
+            EventKind::Resolved => "resolved",
+            EventKind::Pending => "pending",
+        }
+    }
 }
 
 pub(crate) struct ConcernDetail {
@@ -1217,7 +1239,8 @@ impl<'a> Ctx<'a> {
                     fcp.disposition.as_str()
                 ),
                 note: None,
-                dim: false,
+                kind: EventKind::Stage,
+                current: false,
             },
         )];
         for c in &fcp.concerns {
@@ -1233,7 +1256,8 @@ impl<'a> Ctx<'a> {
                             chip("c-concern", &c.name)
                         ),
                         note: None,
-                        dim: false,
+                        kind: EventKind::Raised,
+                        current: false,
                     },
                 ));
             }
@@ -1252,7 +1276,8 @@ impl<'a> Ctx<'a> {
                             chip("c-sign", &c.name)
                         ),
                         note: None,
-                        dim: true,
+                        kind: EventKind::Resolved,
+                        current: false,
                     },
                 ));
             }
@@ -1284,12 +1309,18 @@ impl<'a> Ctx<'a> {
                     url: None,
                     html,
                     note,
-                    dim: false,
+                    kind: EventKind::Stage,
+                    current: false,
                 },
             ));
         }
         timeline.sort_by_key(|(at, _)| *at);
         let mut timeline: Vec<Event> = timeline.into_iter().map(|(_, e)| e).collect();
+        if matches!(status, Status::Proposed | Status::InFcp { .. })
+            && let Some(e) = timeline.iter_mut().rfind(|e| e.kind == EventKind::Stage)
+        {
+            e.current = true;
+        }
         match status {
             Status::Proposed => timeline.push(Event {
                 when: "now".to_owned(),
@@ -1299,14 +1330,16 @@ impl<'a> Ctx<'a> {
                     thousands(days(fcp.proposed_at, self.now))
                 ),
                 note: None,
-                dim: true,
+                kind: EventKind::Pending,
+                current: false,
             }),
             Status::InFcp { ends_at, .. } => timeline.push(Event {
                 when: date(ends_at),
                 url: None,
                 html: "The comment period ends".to_owned(),
                 note: None,
-                dim: true,
+                kind: EventKind::Pending,
+                current: false,
             }),
             Status::Finished { .. } | Status::Cancelled { .. } => {}
         }

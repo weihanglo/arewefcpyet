@@ -32,7 +32,7 @@ proposed to {{ f.disposition }} on {{ f.proposed }}{% if !f.team_links.is_empty(
 <h2>Timeline</h2>
 <ol class="timeline">
 {% for e in f.timeline %}
-<li{% if e.dim %} class="dim"{% endif %}><div class="mono">{% if let Some(u) = e.url %}<a href="{{ u }}">{{ e.when }}</a>{% else %}{{ e.when }}{% endif %}</div><div><div>{{ e.html|safe }}</div>{% if let Some(n) = e.note %}<div class="note">{{ n }}</div>{% endif %}</div></li>
+<li class="{{ e.kind.class() }}"{% if e.current %} aria-current="step"{% endif %}><div class="mono">{% if let Some(u) = e.url %}<a href="{{ u }}">{{ e.when }}</a>{% else %}{{ e.when }}{% endif %}</div><div class="event"><div>{{ e.html|safe }}{% if e.current %} <span class="now">Now</span>{% endif %}</div>{% if let Some(n) = e.note %}<div class="note">{{ n }}</div>{% endif %}</div></li>
 {% endfor %}
 </ol>
 </section>

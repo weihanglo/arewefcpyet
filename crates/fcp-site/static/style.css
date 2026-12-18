@@ -193,10 +193,22 @@ th[aria-sort=ascending] .sort::after, .reviewers[open] summary > span:first-chil
 .open h2, .open > div { border-bottom: 1px solid var(--line); padding-bottom: 12px; }
 .open > div, .open > p { padding-top: 14px; }
 .history { margin-top: 30px; }
-.timeline { list-style: none; margin: 0; padding: 0; }
-.timeline li { display: grid; grid-template-columns: 130px 1fr; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
-.timeline .dim, .timeline .note { color: var(--muted); }
-.timeline .note { font-size: 14px; }
+.timeline { list-style: none; margin: 14px 0 0; padding: 0; }
+.timeline li { display: grid; grid-template-columns: 92px 1fr; gap: 14px; }
+.timeline .mono { padding-top: 3px; font-size: 13px; text-align: right; color: var(--muted); }
+.timeline .mono a, .timeline .resolved a { color: inherit; }
+.timeline .event { position: relative; margin-left: 7px; padding: 2px 0 16px 20px; border-left: 2px solid var(--line); }
+.timeline li:last-child .event { border-left-color: transparent; }
+.timeline .event::before { content: ""; position: absolute; left: -7px; top: 6px; width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--muted); background: var(--panel); }
+.timeline .stage .event::before { border-color: var(--ink); background: var(--ink); }
+.timeline .raised .event::before { border-color: var(--concern); }
+.timeline .resolved .event::before { left: -5px; top: 8px; width: 8px; height: 8px; }
+.timeline .pending .event::before { border-style: dashed; }
+.timeline [aria-current] .event::before { border-color: var(--accent); background: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent); }
+.timeline [aria-current] .event > div:first-child { font-weight: 600; }
+.timeline .resolved, .timeline .pending, .timeline .note { color: var(--muted); }
+.timeline .note { font-size: 13px; }
+.now { margin-left: 6px; padding: 0 7px; border-radius: 9px; font-size: 11px; font-weight: 600; line-height: 18px; letter-spacing: .03em; text-transform: uppercase; vertical-align: 1px; color: var(--panel); background: var(--accent); }
 
 /* Process charts */
 .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; border-block: 1px solid var(--line); padding-block: 18px; }
@@ -273,7 +285,8 @@ th[aria-sort=ascending] .sort::after, .reviewers[open] summary > span:first-chil
   .concerns [data-label]::before { content: attr(data-label); color: var(--muted); margin-right: 8px; }
   .fcp { grid-template-columns: minmax(0, 1fr); }
   .fcp aside { padding: 0; border: 0; }
-  .timeline li { grid-template-columns: 1fr; gap: 2px; }
+  .timeline li { grid-template-columns: 80px 1fr; gap: 8px; }
+  .timeline .mono { font-size: 12px; }
   .stats { grid-template-columns: 1fr 1fr; }
   .bars :is(.v, .x) { font-size: 10px; }
 }
