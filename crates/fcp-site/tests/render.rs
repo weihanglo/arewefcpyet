@@ -250,7 +250,6 @@ fn team_filters_include_teams_without_live_proposals() {
     for path in [
         "concerns/index.html",
         "people/index.html",
-        "people/epage/index.html",
         "teams/T-cargo/index.html",
     ] {
         assert!(
@@ -258,19 +257,6 @@ fn team_filters_include_teams_without_live_proposals() {
             "missing Compiler filter on {path}"
         );
     }
-}
-
-#[test]
-fn team_queue_person_links_keep_the_team() {
-    let html = page("teams/T-cargo/index.html");
-    let profiles: Vec<_> = html
-        .split(r#"href="../../people/"#)
-        .skip(1)
-        .map(|s| s.split('"').next().unwrap())
-        .filter(|s| !s.is_empty() && !s.starts_with('?'))
-        .collect();
-    assert!(!profiles.is_empty());
-    assert!(profiles.iter().all(|href| href.ends_with("/?team=T-cargo")));
 }
 
 #[test]

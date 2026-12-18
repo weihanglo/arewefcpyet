@@ -1181,14 +1181,7 @@ impl<'a> Ctx<'a> {
             .filter(|f| participants(f).any(|l| l.matches(login)))
             .collect();
         let work = self.ix.queue(login);
-        let mut queue = self.review_queue(&live, None);
-        if !queue
-            .participants
-            .iter()
-            .any(|name| name.eq_ignore_ascii_case(login))
-        {
-            queue.participants.push(login.into());
-        }
+        let queue = self.review_queue(&live, None);
         PersonPage {
             layout: self.layout("../../", name.clone(), "people"),
             login: login.to_owned(),

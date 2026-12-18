@@ -323,7 +323,6 @@
   function setUpList(view) {
     const kind = view.dataset.view;
     const directory = kind === "teams" || kind === "people";
-    const queue = kind === "team" || kind === "person";
     const controls = [...view.querySelectorAll("[name]")];
     const fields = Object.fromEntries(controls.map((el) => [el.name, el]));
     const { team, person, sort, only, roster, inactive } = fields;
@@ -390,10 +389,8 @@
     }
 
     const defaults = new Map(controls.map((el) => [el, el.value]));
-    let linkedTeam = defaults.get(team);
-    const teamQuery = () => team.value ? "?team=" + encodeURIComponent(team.value) : "";
     for (const el of controls) {
-      if (queue && (el === person || kind === "team")) continue;
+      if (kind === "team") continue;
       const value = params.get(el.name);
       if (el.type === "checkbox") el.checked = value === "1";
       else if (value !== null && (!el.options || [...el.options].some((o) => o.value === value))) el.value = value;
@@ -403,17 +400,16 @@
       });
     }
     if (kind === "overview" && !params.has("sort")) sort.value = sortDefault();
-    if (queue) {
+    if (kind === "team") {
       // Reset navigation menus before leaving so Back shows the original selection.
       const navigate = (select, href) => {
         select.value = defaults.get(select);
         go(href);
       };
       const teamPage = () => "teams/" + encodeURIComponent(team.value) + "/";
-      if (kind === "team") team.onchange = () => navigate(team, team.value ? teamPage() : "teams/");
+      team.onchange = () => navigate(team, team.value ? teamPage() : "teams/");
       person.onchange = () => {
-        const href = person.value ? "people/" + person.value.toLowerCase() + "/" + teamQuery()
-          : team.value ? teamPage() : "people/";
+        const href = person.value ? "people/" + person.value.toLowerCase() + "/" : team.value ? teamPage() : "people/";
         navigate(person, href);
       };
     }
@@ -493,11 +489,6 @@
     }
 
     function update() {
-      if (team && team.value !== linkedTeam) {
-        linkedTeam = team.value;
-        const scope = teamQuery();
-        for (const link of view.querySelectorAll("a[data-person]")) link.search = scope;
-      }
       const query = fields.q?.value.trim().toLowerCase().replace(/^@/, "").split(/\s+/) || [];
       if (roster) {
         roster.parentElement.hidden = !team.value;

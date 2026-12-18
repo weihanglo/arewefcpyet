@@ -24,7 +24,7 @@
 <tbody>
 {% for p in people %}
 <tr data-name="{{ p.name }}" data-search="{{ p.login }}" data-teams="{{ p.labels }}" data-involved="{{ p.involved }}"{% if !p.active %} data-inactive{% endif %}>
-<td><a class="title" {% call m::profile(layout.root, p.href, "") %}{% endcall %}>{{ p.name }}</a>
+<td><a class="title" href="{{ layout.root }}{{ p.href }}">{{ p.name }}</a>
 {% if p.name != p.login %}<div class="meta">@{{ p.login }}</div>{% endif %}</td>
 <td>{% if p.teams.is_empty() %}<span class="muted">No listed active team</span>{% else %}{% call m::links(layout.root, p.teams) %}{% endcall %}{% endif %}</td>
 <td>

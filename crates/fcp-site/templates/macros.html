@@ -49,23 +49,19 @@
 {% for item in items.iter() %}{% if !loop.first %}, {% endif %}<a href="{{ root }}{{ item.href }}">{{ item.text }}</a>{% endfor %}
 {% endmacro %}
 
-{% macro profile(root, href, team) -%}
-data-person href="{{ root }}{{ href }}{% if !team.is_empty() %}?team={{ team }}{% endif %}"
-{%- endmacro %}
-
-{% macro concern(root, c, team="") %}
+{% macro concern(root, c) %}
 <strong class="concern"><a href="{{ c.url }}">{{ c.name }}</a></strong>
-{% if let Some(by) = c.by %}<a class="by" {% call profile(root, by.href, team) %}{% endcall %}>@{{ by.text }}</a>{% else %}<span class="by">Unknown reviewer</span>{% endif %}
+{% if let Some(by) = c.by %}<a class="by" href="{{ root }}{{ by.href }}">@{{ by.text }}</a>{% else %}<span class="by">Unknown reviewer</span>{% endif %}
 {% endmacro %}
 
 {% macro check(s) %}
 <i class="box{% if s.approved %} signed{% endif %}{% if s.left %} left{% endif %}" role="img" aria-label="{% if s.approved %}Signed off{% else %}Unchecked{% endif %}"></i>
 {% endmacro %}
 
-{% macro roster(root, list, team="") %}
+{% macro roster(root, list) %}
 <ul class="signoffs">
 {% for s in list.iter() %}
-<li>{% call check(s) %}{% endcall %}<a {% call profile(root, s.href, team) %}{% endcall %}>@{{ s.login }}</a>
+<li>{% call check(s) %}{% endcall %}<a href="{{ root }}{{ s.href }}">@{{ s.login }}</a>
 {% if s.left %}<small>Left the team</small>{% else if s.proposer %}<small>Proposer</small>{% endif %}</li>
 {% endfor %}
 </ul>
@@ -102,18 +98,18 @@ data-person href="{{ root }}{{ href }}{% if !team.is_empty() %}?team={{ team }}{
 <span class="marks" aria-hidden="true">
 {% for s in r.signoffs %}<span{% if s.login.eq_ignore_ascii_case(login) %} class="match"{% endif %} title="@{{ s.login }}{% if s.left %} (left the team){% endif %}">{% call check(s) %}{% endcall %}</span>{% endfor %}
 </span></summary>
-{% call roster(root, r.signoffs, team) %}{% endcall %}
+{% call roster(root, r.signoffs) %}{% endcall %}
 </details>
 {% endif %}
 </td>
 <td>
 {% if let Some(end) = r.deadline %}{% if end.left > 0 %}Ends{% else %}Ended{% endif %} <time>{{ end.date }}</time>
 <i class="ticks" style="--elapsed: {{ end.elapsed }}" role="img" {% if end.left > 0 %}title="{{ end.left }} day{% if end.left != 1 %}s{% endif %} left" aria-label="{{ end.left }} day{% if end.left != 1 %}s{% endif %} left"{% else %}title="Awaiting rfcbot" aria-label="Awaiting rfcbot"{% endif %}></i>
-{% if !overview %}<div class="by">Proposed by <a {% call profile(root, r.initiator.href, team) %}{% endcall %}>@{{ r.initiator.text }}</a></div>{% endif %}
+{% if !overview %}<div class="by">Proposed by <a href="{{ root }}{{ r.initiator.href }}">@{{ r.initiator.text }}</a></div>{% endif %}
 {% else %}
-{% for c in r.concerns %}<div>{% call concern(root, c, team) %}{% endcall %}</div>{% endfor %}
+{% for c in r.concerns %}<div>{% call concern(root, c) %}{% endcall %}</div>{% endfor %}
 {% if r.needed > 0 %}<div>{{ r.needed }} more sign-off{% if r.needed != 1 %}s{% endif %}</div>
-{% if !overview && r.concerns.is_empty() %}<div class="by">{% for s in r.signoffs %}{% if !s.approved && !s.left %}<a {% call profile(root, s.href, team) %}{% endcall %}>@{{ s.login }}</a> {% endif %}{% endfor %}</div>{% endif %}
+{% if !overview && r.concerns.is_empty() %}<div class="by">{% for s in r.signoffs %}{% if !s.approved && !s.left %}<a href="{{ root }}{{ s.href }}">@{{ s.login }}</a> {% endif %}{% endfor %}</div>{% endif %}
 {% else if r.concerns.is_empty() %}Awaiting rfcbot{% endif %}
 {% endif %}
 </td></tr>
