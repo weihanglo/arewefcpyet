@@ -2,7 +2,7 @@ use std::collections::BTreeSet;
 use std::path::Path;
 
 use fcp_ingest::snapshot::IssueSnapshot;
-use fcp_model::{Dataset, Person, Team, Transition, TransitionKind};
+use fcp_model::{ConcernState, Dataset, Person, Team, Transition, TransitionKind};
 use snapbox::{Data, assert_data_eq, str};
 
 /// The ingest fixtures, assembled as the site build does.
@@ -432,6 +432,31 @@ fn unresolved_concerns_stay_in_history_after_cancellation() {
 }
 
 #[test]
+fn concerns_with_missing_comments_stay_in_history() {
+    let (mut data, warnings) = dataset();
+    let proposal = data
+        .fcps
+        .iter_mut()
+        .find(|f| f.issue.number == 91759)
+        .unwrap();
+    for c in &mut proposal.concerns {
+        match c.name.as_str() {
+            "impls" => c.raised = None,
+            "breakage" => c.state = ConcernState::Resolved { resolution: None },
+            _ => {}
+        }
+    }
+    let html = page_from(
+        render_with(&data, &warnings),
+        "fcp/rust-lang/rust/91759/index.html",
+    );
+    assert!(html.contains(r#"<span class="chip c-sign">impls</span></td><td>—</td>"#));
+    assert!(html.contains(
+        r#"<span class="chip c-sign">breakage</span></td><td>camelid · 2021-12-17</td><td>resolved</td>"#
+    ));
+}
+
+#[test]
 fn queue_orders_same_day_deadlines_by_time() {
     let (mut data, warnings) = dataset();
     for (number, start) in [
@@ -476,4 +501,28 @@ fn review_queue_excludes_departed_and_unneeded_signoffs() {
     assert!(!row("ehuss").contains("data-kind=\"review\""));
     assert!(!row("jsha").contains("data-kind=\"review\""));
     assert!(row("jsha").contains("Raised simplify"));
+}
+
+#[test]
+fn concerns_with_no_comments_left_stay_in_history() {
+    let (mut data, warnings) = dataset();
+    let proposal = data
+        .fcps
+        .iter_mut()
+        .find(|f| f.issue.number == 91759)
+        .unwrap();
+    let concern = proposal
+        .concerns
+        .iter_mut()
+        .find(|c| c.name == "anchor formatting")
+        .unwrap();
+    concern.raised = None;
+    concern.state = ConcernState::Resolved { resolution: None };
+    let html = page_from(
+        render_with(&data, &warnings),
+        "fcp/rust-lang/rust/91759/index.html",
+    );
+    assert!(html.contains(
+        r#"<span class="chip c-sign">anchor formatting</span></td><td>—</td><td>resolved</td>"#
+    ));
 }
