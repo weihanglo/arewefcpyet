@@ -158,8 +158,6 @@ pub(crate) struct Link {
 struct Overview {
     layout: Layout,
     rows: Vec<FcpRow>,
-    teams: Vec<Filter>,
-    participants: Vec<String>,
     followup: usize,
 }
 
@@ -755,8 +753,6 @@ impl<'a> Ctx<'a> {
         });
         Overview {
             layout: self.layout("./", "Final comment periods", "overview"),
-            teams: self.team_filters(),
-            participants: participant_names(&self.live, &[]),
             rows,
             followup: self.followup(&self.decided(self.fcps().iter())).len(),
         }

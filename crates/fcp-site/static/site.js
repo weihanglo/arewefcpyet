@@ -399,7 +399,6 @@
       else if (value !== null && (!el.options || [...el.options].some((o) => o.value === value))) el.value = value;
       el.addEventListener(el.type === "search" ? "input" : "change", () => {
         if (el === team && roster) roster.checked = false;
-        if (el === only && only.checked && panel === "running") setPanel("proposed");
         update();
       });
     }
@@ -509,8 +508,7 @@
         if ("inactive" in d && !inactive.checked && !team?.value && !query[0]) return false;
         if (kind === "people" && !tasks(row)) return false;
         if (kind !== "people" && team?.value && !matches(d.teams, team.value)) return false;
-        if (kind === "overview" && !matches(d.people, person.value)) return false;
-        if (only?.checked && (kind === "concerns" ? d.remaining !== "0" : d.concerns === "0")) return false;
+        if (only?.checked && d.remaining !== "0") return false;
         if (!query[0]) return true;
         const text = [d.search, d.teams, d.people, directory ? row.cells[0].textContent : row.textContent,
           kind === "people" ? row.cells[1].textContent : ""].join(" ").toLowerCase();
@@ -541,7 +539,6 @@
 
     for (const tab of tabs) tab.onclick = () => {
       setPanel(tab.dataset.panel);
-      if (kind === "overview" && panel === "running") only.checked = false;
       update();
     };
     for (const el of view.querySelectorAll(".controls, .search, .tabs, .heading .filters, .order select")) el.hidden = false;

@@ -248,7 +248,6 @@ fn pages() {
 #[test]
 fn team_filters_include_teams_without_live_proposals() {
     for path in [
-        "index.html",
         "concerns/index.html",
         "people/index.html",
         "people/epage/index.html",

@@ -12,11 +12,6 @@
 <button data-panel="proposed">Proposed <span></span></button>
 <button data-panel="running">In FCP <span></span></button>
 </div>
-<div class="filters">
-{% call m::teams(teams, "") %}{% endcall %}
-{% call m::participants(participants, "") %}{% endcall %}
-<label><input type="checkbox" name="only"> Open concerns only</label>
-</div>
 </div>
 {% call m::proposals(layout.root, rows, true, "", "") %}{% endcall %}
 <p class="empty"{% if !rows.is_empty() %} hidden{% endif %}>No matching issues.</p>
