@@ -28,16 +28,7 @@ proposed to {{ f.disposition }} on {{ f.proposed }}{% if !f.team_links.is_empty(
 </section>
 {% endif %}
 <a href="{{ f.status_url }}">Open rfcbot status comment</a>
-</div>
-<aside>
-<div class="head"><h2>Sign-offs</h2><strong>{{ f.approved }} / {{ f.signoffs.len() }}</strong></div>
-{% if f.needed > 0 %}<p class="muted">{{ f.needed }} more sign-off{% if f.needed != 1 %}s{% endif %} needed from the {{ f.signoffs.len() - f.approved }} unchecked reviewers.</p>{% endif %}
-{% call m::roster(layout.root, f.signoffs) %}{% endcall %}
-{% if f.frozen_note %}<p class="muted">rfcbot uses the team roster from the day of the proposal.</p>{% endif %}
-</aside>
-</div>
-<details class="history"><summary>Timeline and concern history</summary>
-<section aria-label="Timeline">
+<section class="history" aria-label="Timeline">
 <h2>Timeline</h2>
 <ol class="timeline">
 {% for e in f.timeline %}
@@ -47,7 +38,7 @@ proposed to {{ f.disposition }} on {{ f.proposed }}{% if !f.team_links.is_empty(
 </section>
 
 {% if !f.concerns.is_empty() %}
-<section aria-label="Concerns">
+<section class="history" aria-label="Concerns">
 <h2>Concerns</h2>
 <div class="scroll">
 <table class="t">
@@ -61,7 +52,14 @@ proposed to {{ f.disposition }} on {{ f.proposed }}{% if !f.team_links.is_empty(
 </div>
 </section>
 {% endif %}
-</details>
+</div>
+<aside>
+<div class="head"><h2>Sign-offs</h2><strong>{{ f.approved }} / {{ f.signoffs.len() }}</strong></div>
+{% if f.needed > 0 %}<p class="muted">{{ f.needed }} more sign-off{% if f.needed != 1 %}s{% endif %} needed from the {{ f.signoffs.len() - f.approved }} unchecked reviewers.</p>{% endif %}
+{% call m::roster(layout.root, f.signoffs) %}{% endcall %}
+{% if f.frozen_note %}<p class="muted">rfcbot uses the team roster from the day of the proposal.</p>{% endif %}
+</aside>
+</div>
 </article>
 {% endfor %}
 {% endblock %}
