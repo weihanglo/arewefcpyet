@@ -6,7 +6,7 @@
 {% block content %}
 <div data-view="team" data-origin="{{ name }}">
 <div class="heading">
-<div><h1>{{ name }} review queue</h1><p class="lede">{% if unlisted %}The team API does not list this roster.{% else %}<a href="../../people/?team={{ label }}&amp;roster=1">{{ members }} members</a> | <code>@{{ ping }}</code>{% endif %} | <a href="../../concerns/?team={{ label }}">Team concerns</a> | <a href="../{{ label }}.xml">Atom feed</a></p></div>
+<div><h1>{{ name }} review queue</h1><p class="lede links">{% if unlisted %}The team API does not list this roster.{% else %}<a href="../../people/?team={{ label }}&amp;roster=1">{{ members }} members</a> | <code>@{{ ping }}</code>{% endif %} | <a href="../../concerns/?team={{ label }}">Team concerns</a> | <a href="../{{ label }}.xml">Atom feed</a></p></div>
 <div class="filters" hidden>
 {% call m::teams(queue.teams, label) %}{% endcall %}
 {% call m::participants(queue.participants, "") %}{% endcall %}
