@@ -60,7 +60,6 @@ struct FcpRow {
     signoffs: Vec<Signoff>,
     needed: usize,
     concerns: Vec<OpenConcern>,
-    participants: String,
     initiator: Link,
     proposed_at: i64,
     deadline: Option<Deadline>,
@@ -84,7 +83,6 @@ struct OpenConcern {
 
 struct ConcernRow {
     concern: OpenConcern,
-    owner_name: String,
     by_left: bool,
     fcp: FcpRow,
     blocks: String,
@@ -97,7 +95,6 @@ struct TeamRow {
     label: String,
     members: usize,
     unlisted: bool,
-    search: String,
     proposed: usize,
     in_fcp: usize,
     concerns: usize,
@@ -632,10 +629,6 @@ impl<'a> Ctx<'a> {
                 .active_concerns()
                 .map(|c| open_concern(fcp, c))
                 .collect(),
-            participants: participants(fcp)
-                .map(|l| l.as_str())
-                .collect::<Vec<_>>()
-                .join(" "),
             initiator: person(&fcp.initiator),
             proposed_at: fcp.proposed_at.as_second(),
             deadline: match fcp.status() {
@@ -667,11 +660,6 @@ impl<'a> Ctx<'a> {
         }
         ConcernRow {
             concern: open_concern(fcp, c),
-            owner_name: c
-                .raised
-                .as_ref()
-                .map(|a| self.name(a.by.as_str()))
-                .unwrap_or_default(),
             by_left: c
                 .raised
                 .as_ref()
@@ -712,12 +700,6 @@ impl<'a> Ctx<'a> {
             label: team.label.to_string(),
             members: team.members.len(),
             unlisted: team.unlisted,
-            search: team
-                .members
-                .iter()
-                .map(|l| format!("{l} {}", self.name(l.as_str())))
-                .collect::<Vec<_>>()
-                .join(" "),
             proposed: proposals.len(),
             in_fcp: live.len() - proposals.len(),
             concerns: proposals.iter().map(|f| f.active_concerns().count()).sum(),

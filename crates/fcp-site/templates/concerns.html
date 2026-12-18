@@ -4,7 +4,6 @@
 <div data-view="concerns">
 <div class="heading">
 <div><h1>Open concerns</h1><p class="lede">Only the person who raised a concern can resolve it.</p></div>
-{% call m::search("Search concerns, owners or issues") %}{% endcall %}
 </div>
 <div class="controls" hidden>
 <strong role="status"></strong>
@@ -19,7 +18,7 @@
 <thead><tr><th scope="col">Concern</th><th scope="col">Proposal</th><th scope="col">Team</th><th scope="col" aria-sort="descending">Raised</th><th scope="col">Other blockers</th></tr></thead>
 <tbody>
 {% for r in rows %}
-<tr data-teams="{{ r.fcp.team_labels }}" data-remaining="{{ r.remaining }}" data-search="{{ r.owner_name }}">
+<tr data-teams="{{ r.fcp.team_labels }}" data-remaining="{{ r.remaining }}">
 <td data-sort="{{ r.concern.name }}">{% call m::concern(layout.root, r.concern) %}{% endcall %}{% if r.by_left %} <small>Left the team</small>{% endif %}</td>
 <td><a class="title" href="{{ layout.root }}{{ r.fcp.href }}">{{ r.fcp.title|safe }}</a><div class="meta"><code>{{ r.fcp.issue }}</code></div></td>
 <td data-label="Team">{% call m::links(layout.root, r.fcp.teams) %}{% endcall %}</td>

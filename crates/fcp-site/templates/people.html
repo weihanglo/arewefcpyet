@@ -4,7 +4,6 @@
 <div data-view="people">
 <div class="heading">
 <div><h1>People</h1><p class="lede">Expand a review queue to see the proposals.</p></div>
-{% call m::search("Find a name or login") %}{% endcall %}
 </div>
 <div class="controls" hidden>
 <strong role="status"></strong>
@@ -23,7 +22,7 @@
 <thead><tr><th scope="col">Name</th><th scope="col">Current teams</th><th scope="col">Review queue</th></tr></thead>
 <tbody>
 {% for p in people %}
-<tr data-name="{{ p.name }}" data-search="{{ p.login }}" data-teams="{{ p.labels }}" data-involved="{{ p.involved }}"{% if !p.active %} data-inactive{% endif %}>
+<tr data-name="{{ p.name }}" data-teams="{{ p.labels }}" data-involved="{{ p.involved }}"{% if !p.active %} data-inactive{% endif %}>
 <td><a class="title" href="{{ layout.root }}{{ p.href }}">{{ p.name }}</a>
 {% if p.name != p.login %}<div class="meta">@{{ p.login }}</div>{% endif %}</td>
 <td>{% if p.teams.is_empty() %}<span class="muted">No listed active team</span>{% else %}{% call m::links(layout.root, p.teams) %}{% endcall %}{% endif %}</td>

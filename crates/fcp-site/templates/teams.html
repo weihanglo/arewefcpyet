@@ -9,7 +9,6 @@
 <div data-view="teams">
 <div class="heading">
 <div><h1>Teams</h1><p class="lede">See which proposals need just one sign-off or one concern resolved.</p></div>
-{% call m::search("Find a team or member") %}{% endcall %}
 </div>
 <div class="controls" hidden>
 <strong role="status"></strong>
@@ -26,7 +25,7 @@
 <thead><tr><th scope="col" aria-sort="ascending">Team</th><th scope="col">Review queue</th><th scope="col">One step from FCP</th></tr></thead>
 <tbody>
 {% for t in teams %}
-<tr data-name="{{ t.name }}" data-search="{{ t.label }} {{ t.search }}" data-work="{{ t.proposed }}" data-step="{{ t.close.len() }}"{% if t.proposed + t.in_fcp == 0 %} data-inactive{% endif %}>
+<tr data-name="{{ t.name }}" data-work="{{ t.proposed }}" data-step="{{ t.close.len() }}"{% if t.proposed + t.in_fcp == 0 %} data-inactive{% endif %}>
 <td><a class="title" href="{{ layout.root }}{{ t.href }}">{{ t.name }}</a>
 <div class="meta">{% if t.unlisted %}Roster unavailable{% else %}<a href="../people/?team={{ t.label }}&amp;roster=1">{{ t.members }} member{% if t.members != 1 %}s{% endif %}</a>{% endif %}</div></td>
 <td>{{ t.proposed }} proposal{% if t.proposed != 1 %}s{% endif %}, {{ t.in_fcp }} in FCP

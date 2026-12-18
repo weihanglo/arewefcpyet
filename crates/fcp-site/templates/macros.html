@@ -24,13 +24,6 @@
 </div>
 {% endmacro %}
 
-{% macro search(hint) %}
-<label class="search" hidden>
-<svg viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg>
-<input type="search" name="q" placeholder="{{ hint }}" aria-label="{{ hint }}">
-</label>
-{% endmacro %}
-
 {% macro teams(options, current) %}
 <select name="team" aria-label="Team">
 <option value="">All teams</option>
@@ -73,7 +66,7 @@
 </tr></thead>
 <tbody>
 {% for r in rows.iter() %}
-<tr data-teams="{{ r.team_labels }}" data-people="{{ r.participants }}" data-date="{{ r.proposed_at }}" data-ends="{% if let Some(end) = r.deadline %}{{ end.at.as_second() }}{% endif %}" data-concerns="{{ r.concerns.len() }}" data-need="{{ r.needed }}">
+<tr data-teams="{{ r.team_labels }}" data-date="{{ r.proposed_at }}" data-ends="{% if let Some(end) = r.deadline %}{{ end.at.as_second() }}{% endif %}" data-concerns="{{ r.concerns.len() }}" data-need="{{ r.needed }}">
 <td><div class="subject">
 {% if r.deadline.is_none() %}<svg role="img" aria-label="Proposed" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg>
 {% else %}<svg role="img" aria-label="In FCP" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg>{% endif %}

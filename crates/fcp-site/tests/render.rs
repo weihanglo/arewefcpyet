@@ -411,17 +411,6 @@ fn directories_sort_by_display_name() {
 }
 
 #[test]
-fn concerns_are_searchable_by_owner_name() {
-    let (mut data, warnings) = dataset();
-    data.people.push(Person {
-        login: "epage".into(),
-        name: Some("Ed Page".into()),
-    });
-    let html = page_from(render_with(&data, &warnings), "concerns/index.html");
-    assert!(html.contains(r#"data-search="Ed Page""#));
-}
-
-#[test]
 fn unresolved_concerns_stay_in_history_after_cancellation() {
     let (mut data, warnings) = dataset();
     let proposal = data
@@ -475,7 +464,7 @@ fn queue_orders_same_day_deadlines_by_time() {
 fn review_queue_excludes_departed_and_unneeded_signoffs() {
     let html = page("people/index.html");
     let row = |login: &str| {
-        html.split(&format!("data-search=\"{login}\""))
+        html.split(&format!("href=\"../people/{login}/\""))
             .nth(1)
             .unwrap()
             .split("</tr>")

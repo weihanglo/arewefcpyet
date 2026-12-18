@@ -475,21 +475,16 @@
     }
 
     function update() {
-      const query = fields.q?.value.trim().toLowerCase().replace(/^@/, "").split(/\s+/) || [];
       if (roster) {
         roster.parentElement.hidden = !team.value;
         inactive.parentElement.hidden = !!team.value;
       }
       const filtered = rows.filter((row) => {
         const d = row.dataset;
-        if ("inactive" in d && !inactive.checked && !team?.value && !query[0]) return false;
+        if ("inactive" in d && !inactive.checked && !team?.value) return false;
         if (kind === "people" && !tasks(row)) return false;
         if (kind !== "people" && team?.value && !matches(d.teams, team.value)) return false;
-        if (only?.checked && d.remaining !== "0") return false;
-        if (!query[0]) return true;
-        const text = [d.search, d.teams, d.people, directory ? row.cells[0].textContent : row.textContent,
-          kind === "people" ? row.cells[1].textContent : ""].join(" ").toLowerCase();
-        return query.every((word) => text.includes(word));
+        return !(only?.checked && d.remaining !== "0");
       });
       for (const tab of tabs) {
         tab.setAttribute("aria-pressed", panel === tab.dataset.panel);
@@ -518,7 +513,7 @@
       setPanel(tab.dataset.panel);
       update();
     };
-    for (const el of view.querySelectorAll(".controls, .search, .tabs, .order select")) el.hidden = false;
+    for (const el of view.querySelectorAll(".controls, .tabs, .order select")) el.hidden = false;
     const disclosures = [...view.querySelectorAll("details, .more-rows")];
     for (const i of history.state?.expanded || []) {
       const el = disclosures[i];
