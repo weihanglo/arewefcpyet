@@ -6,7 +6,7 @@
 {% block content %}
 <div data-view="team" data-origin="{{ name }}">
 <div class="heading">
-<h1>{{ name }} review queue</h1>
+<div><h1>{{ name }} review queue</h1><p class="lede">{% if unlisted %}The team API does not list this roster.{% else %}<a href="../../people/?team={{ label }}&amp;roster=1">{{ members }} members</a> | <code>@{{ ping }}</code>{% endif %} | <a href="../../concerns/?team={{ label }}">Team concerns</a> | <a href="../{{ label }}.xml">Atom feed</a></p></div>
 <div class="filters" hidden>
 {% call m::teams(queue.teams, label) %}{% endcall %}
 {% call m::participants(queue.participants, "") %}{% endcall %}
@@ -14,7 +14,6 @@
 </div>
 {% call m::queue(layout.root, queue, label, "") %}{% endcall %}
 </div>
-<p class="lede">{% if unlisted %}The team API does not list this roster.{% else %}<a href="../../people/?team={{ label }}&amp;roster=1">{{ members }} members</a> | <code>@{{ ping }}</code>{% endif %} | <a href="../../concerns/?team={{ label }}">Team concerns</a> | <a href="../{{ label }}.xml">Atom feed</a></p>
 <section aria-labelledby="followup">
 <h2 id="followup">Finished, issue still open</h2>
 {% if followup.is_empty() %}<p class="empty">Every decision has been carried out.</p>{% else %}{% call m::decisions(layout.root, followup) %}{% endcall %}{% endif %}

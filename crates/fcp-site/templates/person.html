@@ -6,7 +6,7 @@
 {% block content %}
 <div data-view="person" data-origin="@{{ login }}">
 <div class="heading">
-<h1>{{ name }}</h1>
+<div><h1>{{ name }}</h1><p class="lede">{% if !teams.is_empty() %}{% call m::links(layout.root, teams) %}{% endcall %} | {% endif %}<a href="https://github.com/{{ login }}">GitHub</a> | <a href="{{ feed }}">Atom feed</a> | {{ decided }} past proposals decided</p></div>
 <div class="filters" hidden>
 {% call m::teams(queue.teams, "") %}{% endcall %}
 {% call m::participants(queue.participants, login) %}{% endcall %}
@@ -15,5 +15,4 @@
 <p class="lede">@{{ login }} can sign off on {{ reviews }} proposal{% if reviews != 1 %}s{% endif %} and has {{ concerns }} open concern{% if concerns != 1 %}s{% endif %} across all teams.</p>
 {% call m::queue(layout.root, queue, "", login) %}{% endcall %}
 </div>
-<p class="lede">{% if !teams.is_empty() %}{% call m::links(layout.root, teams) %}{% endcall %} | {% endif %}<a href="https://github.com/{{ login }}">GitHub</a> | <a href="{{ feed }}">Atom feed</a> | {{ decided }} past proposals decided</p>
 {% endblock %}
