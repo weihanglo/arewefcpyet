@@ -334,7 +334,7 @@ pub(crate) fn render(data: &Dataset, now: Timestamp) -> anyhow::Result<Vec<Page>
         page("", ctx.overview())?,
         page("concerns/", ctx.concerns_page())?,
         page("followup/", ctx.followup_page())?,
-        page("process/", ctx.process_page("../"))?,
+        page("stats/", ctx.process_page("../"))?,
         // Keep the previously shared URL working without adding it to navigation.
         Page {
             path: "process.html".into(),

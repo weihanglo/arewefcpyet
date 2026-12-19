@@ -67,7 +67,7 @@ fn page_list() {
 index.html
 concerns/index.html
 followup/index.html
-process/index.html
+stats/index.html
 process.html
 lab/index.html
 about/index.html
@@ -234,7 +234,7 @@ fn pages() {
     for name in [
         "index.html",
         "concerns/index.html",
-        "process/index.html",
+        "stats/index.html",
         "lab/index.html",
         "teams/T-cargo/index.html",
         "people/epage/index.html",
