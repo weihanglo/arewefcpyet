@@ -348,7 +348,7 @@
     svg.addEventListener("pointerleave", () => (cross.style.display = "none"));
   }
 
-  // One team picked across a page's charts, kept in the URL as #team=.
+  // One team picked across a page's charts.
   const picks = [...document.querySelectorAll("[data-team-pick] input")];
   const teamed = charts.filter((chart) => chart.querySelector("[data-team]"));
   if (picks.length || teamed.length) {
@@ -363,9 +363,7 @@
         }
         chart.classList.toggle("has-pick", picked);
       }
-      history.replaceState(history.state, "", team ? "#team=" + encodeURIComponent(team) : location.pathname + location.search);
     };
-    const fromHash = () => decodeURIComponent(/^#team=(.+)$/.exec(location.hash)?.[1] ?? "");
     for (const input of picks) input.addEventListener("change", () => pickTeam(input.value));
     for (const chart of teamed) {
       chart.classList.add("has-teams");
@@ -375,10 +373,6 @@
         pickTeam(row.classList.contains("picked") ? "" : row.dataset.team);
       });
     }
-    addEventListener("hashchange", () => {
-      if (location.hash.startsWith("#team=")) pickTeam(fromHash());
-    });
-    if (fromHash()) pickTeam(fromHash());
   }
 
   // The week chart is in UTC; offer the reader's own time zone, to the hour.
