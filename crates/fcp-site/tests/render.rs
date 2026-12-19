@@ -69,6 +69,7 @@ concerns/index.html
 followup/index.html
 process/index.html
 process.html
+lab/index.html
 about/index.html
 teams/index.html
 people/index.html

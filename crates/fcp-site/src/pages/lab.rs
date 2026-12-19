@@ -1,0 +1,32 @@
+//! Every chart, including those still being tried out.
+
+use askama::Template;
+
+use super::charts::{Flow, Heat, ThenNow, Tide, Waiting, Years, then_now};
+use super::{Ctx, Layout};
+
+#[derive(Template)]
+#[template(path = "lab.html")]
+pub(crate) struct LabPage {
+    pub layout: Layout,
+    pub flow: Option<Flow>,
+    pub waiting: Waiting,
+    pub tide: Option<Tide>,
+    pub years: Option<Years>,
+    pub heat: Option<Heat>,
+    pub teams: ThenNow,
+}
+
+impl Ctx<'_> {
+    pub(super) fn lab_page(&self) -> LabPage {
+        LabPage {
+            layout: self.layout("../", "Chart lab", ""),
+            flow: self.flow(),
+            waiting: self.waiting(),
+            tide: self.tide(),
+            years: self.years(),
+            heat: self.heat(),
+            teams: then_now(self.team_measures()),
+        }
+    }
+}
