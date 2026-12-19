@@ -342,6 +342,23 @@ pub(crate) struct Segment {
     pub title: String,
 }
 
+/// Each year's outcome mix, in columns as wide as the year was busy.
+pub(crate) struct Mekko {
+    pub frame: Frame,
+    pub label: String,
+    pub y_ticks: Vec<Tick>,
+    pub columns: Vec<MekkoColumn>,
+}
+
+pub(crate) struct MekkoColumn {
+    pub few: bool,
+    pub segments: Vec<Segment>,
+    /// The share closed or postponed, above the column.
+    pub share: Option<Mark>,
+    /// Shortened, or left out, where the column is narrow.
+    pub year: Option<Mark>,
+}
+
 /// How an FCP ended, bottom to top in a stack.
 #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 enum Decided {
@@ -1162,6 +1179,93 @@ fn values(m: &Measures) -> Values {
         share(m.reverted),
         share(m.rejected),
     ]
+}
+
+impl Ctx<'_> {
+    pub(super) fn mekko(&self) -> Option<Mekko> {
+        let counts = by_year(self.fcps().iter());
+        let (&first, &last) = (counts.keys().next()?, counts.keys().next_back()?);
+        let total: usize = counts.values().flatten().sum();
+        let frame = Frame::new(1000, 300, [24.0, 10.0, 28.0, 44.0]);
+        let y = frame.y((0.0, 1.0));
+        let gap = 3.0;
+        let usable = frame.plot_width() - gap * (counts.len() - 1) as f64;
+        let mut x = frame.edges[0];
+        let columns: Vec<MekkoColumn> = counts
+            .iter()
+            .map(|(&year, c)| {
+                let n: usize = c.iter().sum();
+                let width = n as f64 / total as f64 * usable;
+                let mid = x + width / 2.0;
+                let mut below = 0;
+                let segments = Decided::ALL
+                    .iter()
+                    .zip(c)
+                    .filter(|(_, k)| **k > 0)
+                    .map(|(d, &k)| {
+                        let share = |k: usize| k as f64 / n as f64;
+                        let (y0, y1) = (y.at(share(below)), y.at(share(below + k)));
+                        below += k;
+                        Segment {
+                            x: px(x),
+                            y: px(y1),
+                            width: px(width),
+                            height: px((y0 - y1 - 1.5).max(0.8)),
+                            class: d.class(),
+                            title: format!(
+                                "{year}: {k} {} of {n} ({})",
+                                d.name(),
+                                percent(share(k))
+                            ),
+                        }
+                    })
+                    .collect();
+                let few = n < SHARE_FROM;
+                let column = MekkoColumn {
+                    few,
+                    segments,
+                    share: (!few && width > 30.0).then(|| Mark {
+                        x: px(mid),
+                        y: px(y.at(1.0) - 8.0),
+                        label: percent(rejected(c) as f64 / n as f64),
+                    }),
+                    year: (width > 24.0).then(|| Mark {
+                        x: px(mid),
+                        y: frame.below.clone(),
+                        label: if width > 40.0 {
+                            year.to_string()
+                        } else {
+                            format!("’{:02}", year % 100)
+                        },
+                    }),
+                };
+                x += width + gap;
+                column
+            })
+            .collect();
+        Some(Mekko {
+            label: format!(
+                "The outcome mix of FCPs decided each year, {first} to {last}, in columns as wide as the number decided: {}",
+                counts
+                    .iter()
+                    .map(|(year, c)| format!(
+                        "{year} {} decided, {} closed or postponed",
+                        c.iter().sum::<usize>(),
+                        rejected(c)
+                    ))
+                    .collect::<Vec<_>>()
+                    .join(", ")
+            ),
+            y_ticks: (0..=4)
+                .map(|i| {
+                    let s = f64::from(i) / 4.0;
+                    Tick::new(y.at(s), percent(s))
+                })
+                .collect(),
+            frame,
+            columns,
+        })
+    }
 }
 
 /// Lays out teams that decided an FCP in the last 12 months, busiest first.

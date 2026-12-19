@@ -183,3 +183,14 @@
 </svg>
 </div>
 {% endmacro %}
+
+{% macro mekko(m) %}
+<div class="legend"><span><i class="swatch n-merge"></i>merged</span><span><i class="swatch n-early"></i>closed early</span><span><i class="swatch n-postpone"></i>postponed</span><span><i class="swatch n-close"></i>closed</span></div>
+<div class="hscroll">
+<svg class="viz years mekko" viewBox="0 0 {{ m.frame.width }} {{ m.frame.height }}" role="img" aria-label="{{ m.label }}">
+{% for k in m.y_ticks %}<text x="{{ m.frame.beside }}" y="{{ k.pos }}" dy="4" text-anchor="end">{{ k.label }}</text>{% endfor %}
+{% for col in m.columns %}<g{% if col.few %} class="few"{% endif %}>{% for s in col.segments %}<rect class="{{ s.class }}" x="{{ s.x }}" y="{{ s.y }}" width="{{ s.width }}" height="{{ s.height }}"><title>{{ s.title }}</title></rect>{% endfor %}{% if let Some(t) = col.share %}<text class="lbl" x="{{ t.x }}" y="{{ t.y }}" text-anchor="middle">{{ t.label }}</text>{% endif %}{% if let Some(t) = col.year %}<text x="{{ t.x }}" y="{{ t.y }}" text-anchor="middle">{{ t.label }}</text>{% endif %}</g>
+{% endfor %}
+</svg>
+</div>
+{% endmacro %}

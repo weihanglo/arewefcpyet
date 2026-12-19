@@ -94,4 +94,12 @@
 <p class="muted">Each team over the last 12 months: across, the median days from proposal to the 10-day clock; up, the share that started with every box ticked. Bubble area is how many were decided; faded teams decided fewer than 10. Two measures at once invite reading a link between them that may not be there.</p>
 {% call c::quad(layout.root, quad) %}{% endcall %}
 </section>
+{% if let Some(m) = mekko %}
+
+<section aria-labelledby="mekko-h">
+<h2 id="mekko-h">Volume and mix by year</h2>
+<p class="muted">Each year is a column as wide as the number of FCPs decided that year, split by outcome; the share closed or postponed sits on top.</p>
+{% call c::mekko(m) %}{% endcall %}
+</section>
+{% endif %}
 {% endblock %}
