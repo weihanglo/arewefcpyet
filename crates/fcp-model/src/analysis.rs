@@ -29,8 +29,12 @@ pub enum Status {
     Finished {
         at: Timestamp,
     },
-    /// Cancelled by command, or dropped because the issue closed.
+    /// Cancelled by command, or dropped because the issue closed before the comment period.
     Cancelled {
+        at: Timestamp,
+    },
+    /// The issue closed during the comment period, so rfcbot never finished it.
+    ClosedEarly {
         at: Timestamp,
     },
 }
@@ -76,16 +80,18 @@ impl Fcp {
     pub fn status(&self) -> Status {
         self.transitions
             .iter()
-            .fold(Status::Proposed, |_, t| match t.kind {
+            .fold(Status::Proposed, |status, t| match t.kind {
                 TransitionKind::Started => Status::InFcp {
                     started_at: t.at,
                     ends_at: t.at + COMMENT_PERIOD,
                 },
                 TransitionKind::Reverted { .. } => Status::Proposed,
                 TransitionKind::Finished => Status::Finished { at: t.at },
-                TransitionKind::Cancelled { .. } | TransitionKind::IssueClosed => {
-                    Status::Cancelled { at: t.at }
-                }
+                TransitionKind::Cancelled { .. } => Status::Cancelled { at: t.at },
+                TransitionKind::IssueClosed => match status {
+                    Status::InFcp { .. } => Status::ClosedEarly { at: t.at },
+                    _ => Status::Cancelled { at: t.at },
+                },
             })
     }
 
@@ -155,7 +161,9 @@ impl Fcp {
             Status::Finished { .. } if issue_state == IssueState::Open => {
                 vec![WaitingOn::Followup]
             }
-            Status::Finished { .. } | Status::Cancelled { .. } => Vec::new(),
+            Status::Finished { .. } | Status::Cancelled { .. } | Status::ClosedEarly { .. } => {
+                Vec::new()
+            }
         }
     }
 }

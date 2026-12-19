@@ -529,6 +529,7 @@ impl<'a> Ctx<'a> {
             Status::InFcp { .. } => Chip::new("c-fcp", "in FCP"),
             Status::Finished { .. } => Chip::new("c-done", "finished"),
             Status::Cancelled { .. } => Chip::new("c-sign", "cancelled"),
+            Status::ClosedEarly { .. } => Chip::new("c-done", "closed early"),
         }
     }
 
@@ -1117,6 +1118,11 @@ impl<'a> Ctx<'a> {
                     format!("<strong>Cancelled</strong> by {}", Self::person_link(by)),
                     None,
                 ),
+                TransitionKind::IssueClosed if matches!(status, Status::ClosedEarly { .. }) => (
+                    "<strong>Closed early</strong>: the issue was closed during the comment period"
+                        .to_owned(),
+                    Some("Inferred: rfcbot never finishes an FCP once its issue closes."),
+                ),
                 TransitionKind::IssueClosed => (
                     "<strong>Dropped</strong>: the issue was closed".to_owned(),
                     Some("Inferred: rfcbot cancels silently when an issue closes."),
@@ -1161,7 +1167,7 @@ impl<'a> Ctx<'a> {
                 kind: EventKind::Pending,
                 current: false,
             }),
-            Status::Finished { .. } | Status::Cancelled { .. } => {}
+            Status::Finished { .. } | Status::Cancelled { .. } | Status::ClosedEarly { .. } => {}
         }
 
         let mut waiting = Vec::new();
@@ -1185,6 +1191,9 @@ impl<'a> Ctx<'a> {
                     Status::Proposed => "Waiting for rfcbot to start the comment period.",
                     Status::Finished { .. } => "The comment period has finished.",
                     Status::Cancelled { .. } => "This FCP was cancelled.",
+                    Status::ClosedEarly { .. } => {
+                        "The issue was closed before the comment period ended, so rfcbot never finished it."
+                    }
                     Status::InFcp { .. } => unreachable!(),
                 }
                 .into(),
@@ -1198,6 +1207,7 @@ impl<'a> Ctx<'a> {
                 Status::InFcp { .. } => "In FCP",
                 Status::Finished { .. } => "Finished",
                 Status::Cancelled { .. } => "Cancelled",
+                Status::ClosedEarly { .. } => "Closed early",
             },
             disposition: fcp.disposition.as_str(),
             reverted: Self::is_reverted(fcp),

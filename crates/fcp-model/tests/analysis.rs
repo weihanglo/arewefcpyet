@@ -123,7 +123,7 @@ fn status_follows_last_transition() {
                 transition("2026-01-05T00:00:00Z", Started),
                 transition("2026-01-08T00:00:00Z", IssueClosed),
             ],
-            Status::Cancelled {
+            Status::ClosedEarly {
                 at: at("2026-01-08T00:00:00Z"),
             },
         ),
