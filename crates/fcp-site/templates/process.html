@@ -8,7 +8,7 @@
 </div>
 
 <section aria-label="All teams, last 12 months" class="stats">
-<div class="stat"><div class="k">Decided</div><div class="v">{{ overall.decided }}</div><div class="s">since {{ since }}</div></div>
+<div class="stat"><div class="k">Decided</div><div class="v">{{ overall.decided }}</div><div class="s">comment periods ended since {{ since }}</div></div>
 <div class="stat"><div class="k">Days to start</div><div class="v">{{ overall.wait }}</div><div class="s">median, from proposal to the 10-day clock</div></div>
 <div class="stat"><div class="k">Every box ticked</div><div class="v">{{ overall.unanimous }}</div><div class="s">{{ overall.unanimous_of }} started unanimous</div></div>
 <div class="stat"><div class="k">Sent back</div><div class="v">{{ overall.reverted }}</div><div class="s">{{ overall.reverted_of }} got a concern during the 10 days</div></div>
@@ -17,7 +17,7 @@
 {% if let Some(f) = flow %}
 <section aria-labelledby="flow">
 <h2 id="flow">Where every proposal ends up</h2>
-<p class="muted">Every FCP from proposal to outcome, and whether its issue was closed after the decision. {{ f.reverted }} were sent back by a concern at least once on the way.</p>
+<p class="muted">Every FCP from proposal to outcome, and whether its issue was closed after the decision. Closed early means the issue was closed, usually by merging the PR, while the 10-day clock ran; rfcbot never finishes such an FCP. {{ f.reverted }} were sent back by a concern at least once on the way.</p>
 {% call c::flow(f) %}{% endcall %}
 </section>
 {% endif %}
@@ -31,7 +31,7 @@
 {% if let Some(t) = tide %}
 <section aria-labelledby="tide">
 <h2 id="tide">How many are in flight</h2>
-<p class="muted">Live FCPs each week, collecting sign-offs or in the 10-day clock.</p>
+<p class="muted">Live FCPs each week, collecting sign-offs or in the 10-day clock. The number more than doubled during 2023 and has stayed there: more proposals each year, and more of them waiting months, or over a year, for sign-offs.</p>
 {% call c::tide(t) %}{% endcall %}
 </section>
 {% endif %}
@@ -52,23 +52,16 @@
 
 <section aria-labelledby="teams">
 <h2 id="teams">Teams, then and now</h2>
-<p class="muted">Every team that decided an FCP since {{ since }}, on six measures. A solid dot is the last 12 months; a ring is all time, so the stem shows which way a team moved. Teams with fewer than 10 are faded, since a few FCPs swing these numbers a lot, and the scales come from the others: a faded value off the scale sits at its edge. Days use a compressed scale.</p>
+<p class="muted">Every team that decided an FCP since {{ since }}, on six measures. A solid dot is the last 12 months; a ring is all time, so the stem shows which way a team moved. Teams with fewer than 10 are faded, since a few FCPs swing these numbers a lot, and the scales come from the others: a faded value off the scale sits at its edge. Days use a compressed scale. Only FCPs whose comment period ran out count, and an FCP for several teams counts for each.</p>
 {% call c::then_now(layout.root, teams) %}{% endcall %}
+<ul class="measures muted">
+<li><b>Days open before</b> runs from the issue or PR opening to the proposal. For a tracking issue, that is how long the feature waited for its stabilization FCP. Issues that never got an FCP are not here, so this understates how long proposals wait.</li>
+<li><b>Days to start</b> runs from the proposal to the first start of the comment period: waiting for sign-offs, and for concerns to be resolved.</li>
+<li><b>Days to close after</b> runs from the end of the comment period to the issue being merged or closed, over issues closed so far.</li>
+<li><b>Every box ticked</b> reads the checkboxes as rfcbot last wrote them, which it stops updating once the comment period starts. Otherwise rfcbot starts with up to two boxes unticked.</li>
+<li><b>Sent back</b> is inferred from when a concern was raised, since rfcbot posts nothing when it happens.</li>
+</ul>
 </section>
 
-<section class="prose">
-<h2>How to read this</h2>
-<ul>
-<li>The flow, the waiting curve and the in-flight chart cover every FCP. The figures at the top and the team comparison cover only FCPs whose comment period ran out; cancelled and live ones do not count. An FCP for several teams counts for each.</li>
-<li>Closed early means the issue was closed, usually by merging the PR, while the 10-day clock ran. rfcbot never finishes such an FCP. The yearly chart counts it as decided; the figures at the top and the team comparison, which need the clock to run out, leave it out.</li>
-<li>The waiting curve is a survival curve: a proposal cancelled or still waiting counts as waiting until it drops out, so proposals that never started do not hide long waits.</li>
-<li>The number in flight more than doubled during 2023 and has stayed there: more proposals each year, and more of them waiting months, or over a year, for sign-offs.</li>
-<li>Days open before runs from the issue or PR opening to the proposal. For a tracking issue, that is how long the feature waited for its stabilization FCP. Issues that never got an FCP are not here, so this understates how long proposals wait.</li>
-<li>Days to start runs from the proposal to the first start of the comment period: waiting for sign-offs, and for concerns to be resolved.</li>
-<li>Days to close after runs from the end of the comment period to the issue being merged or closed, over issues closed so far.</li>
-<li>Every box ticked reads the checkboxes as rfcbot last wrote them, which it stops updating once the comment period starts. Otherwise rfcbot starts with up to two boxes unticked.</li>
-<li>Sent back is inferred from when a concern was raised, since rfcbot posts nothing when it happens.</li>
-</ul>
-<p>More charts of the same data, some still being tried out, are in the <a href="{{ layout.root }}lab/">chart lab</a>.</p>
-</section>
+<p class="muted">More charts of the same data, some still being tried out, are in the <a href="{{ layout.root }}lab/">chart lab</a>.</p>
 {% endblock %}
