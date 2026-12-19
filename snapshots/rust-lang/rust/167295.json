@@ -1,0 +1,50 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 167295,
+  "title": "std: Map `ENOPROTOOPT` and `WSAENOPROTOOPT` to `Unsupported` rather than `Uncategorized`",
+  "kind": "pull_request",
+  "state": "open",
+  "author": "joshtriplett",
+  "created_at": "2026-12-08T22:11:19Z",
+  "closed_at": null,
+  "labels": [
+    "A-io",
+    "A-networking",
+    "O-windows",
+    "S-waiting-on-review",
+    "T-libs",
+    "disposition-merge",
+    "finished-final-comment-period",
+    "to-announce"
+  ],
+  "comments": [
+    {
+      "id": 7532903795,
+      "author": "joshtriplett",
+      "created_at": "2026-12-08T22:12:39Z",
+      "updated_at": "2026-12-08T22:12:39Z",
+      "body": "FCPing for libs (@rust-lang/libs-ping), since IIRC moving an error out of `Uncategorized` represents a stable guarantee.\n\n@rfcbot merge libs"
+    },
+    {
+      "id": 7532905399,
+      "author": "rust-rfcbot",
+      "created_at": "2026-12-08T22:12:43Z",
+      "updated_at": "2026-12-10T15:59:47Z",
+      "body": "@joshtriplett has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [x] @ChrisDenton\n* [x] @Mark-Simulacrum\n* [x] @dtolnay\n* [x] @joshtriplett\n* [x] @nia-e\n* [x] @the8472\n* [x] @thomcc\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\ncc @rust-lang/libs-ping: FCP proposed for libs, please feel free to register concerns.\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    },
+    {
+      "id": 7534510779,
+      "author": "rust-rfcbot",
+      "created_at": "2026-12-08T23:22:50Z",
+      "updated_at": "2026-12-08T23:22:50Z",
+      "body": ":bell: **This is now entering its final comment period**, as per the [review above](https://github.com/rust-lang/rust/pull/167295#issuecomment-7532905399). :bell:"
+    },
+    {
+      "id": 7856186098,
+      "author": "rust-rfcbot",
+      "created_at": "2026-12-18T23:22:56Z",
+      "updated_at": "2026-12-18T23:22:56Z",
+      "body": "The final comment period, with a disposition to **merge**, as per the [review above](https://github.com/rust-lang/rust/pull/167295#issuecomment-7532905399), is now **complete**.\n\nAs the automated representative of the governance process, I would like to thank the author for their work and everyone else who contributed."
+    }
+  ]
+}
