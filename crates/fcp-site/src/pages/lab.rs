@@ -3,8 +3,8 @@
 use askama::Template;
 
 use super::charts::{
-    BarTable, Blocking, Dots, Flow, Heat, Journey, Streaks, ThenNow, Tide, Waiting, Week, Years,
-    bar_table, journey, then_now,
+    BarTable, Blocking, Dots, Flow, Heat, Journey, Quad, Streaks, ThenNow, Tide, Waiting, Week,
+    Years, bar_table, journey, quad, then_now,
 };
 use super::{Ctx, Layout};
 
@@ -24,6 +24,7 @@ pub(crate) struct LabPage {
     pub streaks: Streaks,
     pub journey: Journey,
     pub bar_table: BarTable,
+    pub quad: Quad,
 }
 
 impl Ctx<'_> {
@@ -32,6 +33,7 @@ impl Ctx<'_> {
         LabPage {
             journey: journey(&teams),
             bar_table: bar_table(&teams),
+            quad: quad(&teams),
             layout: self.layout("../", "Chart lab", ""),
             flow: self.flow(),
             waiting: self.waiting(),

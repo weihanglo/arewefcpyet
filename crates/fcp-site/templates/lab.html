@@ -88,4 +88,10 @@
 <p class="muted">The numbers for the last 12 months, each with a bar on its column's scale; a tick marks the all-time value. Days are medians. Faded teams decided fewer than 10, and the scales come from the others.</p>
 {% call c::bar_table(layout.root, bar_table) %}{% endcall %}
 </section>
+
+<section aria-labelledby="quad-h">
+<h2 id="quad-h">Speed against consensus</h2>
+<p class="muted">Each team over the last 12 months: across, the median days from proposal to the 10-day clock; up, the share that started with every box ticked. Bubble area is how many were decided; faded teams decided fewer than 10. Two measures at once invite reading a link between them that may not be there.</p>
+{% call c::quad(layout.root, quad) %}{% endcall %}
+</section>
 {% endblock %}

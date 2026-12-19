@@ -292,6 +292,27 @@ pub(crate) struct BarCell {
     pub then: Option<(String, String)>,
 }
 
+/// Teams by how fast they start against how often every box is ticked.
+pub(crate) struct Quad {
+    pub frame: Frame,
+    pub x_ticks: Vec<Tick>,
+    pub y_ticks: Vec<Tick>,
+    pub bubbles: Vec<Bubble>,
+}
+
+pub(crate) struct Bubble {
+    pub label: String,
+    pub name: String,
+    pub href: String,
+    pub few: bool,
+    pub cx: String,
+    pub cy: String,
+    pub r: String,
+    pub text_x: String,
+    pub text_y: String,
+    pub title: String,
+}
+
 const WEEKDAYS: [&str; 7] = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
 /// What each year decided, stacked by outcome.
@@ -1392,6 +1413,72 @@ pub(super) fn bar_table(teams: &[TeamMeasures<'_>]) -> BarTable {
                 }
             })
             .collect(),
+    }
+}
+
+/// Teams that decided an FCP in the last 12 months, the busiest drawn first.
+pub(super) fn quad(teams: &[TeamMeasures<'_>]) -> Quad {
+    let few = |t: &TeamMeasures<'_>| t.now.decided < SHARE_FROM;
+    let mut rows: Vec<(&TeamMeasures<'_>, f64, f64)> = teams
+        .iter()
+        .filter(|t| t.now.decided > 0)
+        .filter_map(|t| {
+            let v = values(&t.now);
+            Some((t, v[1]?, v[3]?))
+        })
+        .collect();
+    rows.sort_by_key(|r| std::cmp::Reverse(r.0.now.decided));
+    // Faded teams would stretch the scales; theirs sit at the edge instead.
+    let big = || rows.iter().filter(|(t, _, _)| !few(t));
+    let slowest = big().map(|r| r.1).fold(1.0, f64::max);
+    let top = ((big().map(|r| r.2).fold(0.0, f64::max) + 0.06) * 10.0).ceil() / 10.0;
+    let frame = Frame::new(1000, 440, [40.0, 150.0, 36.0, 56.0]);
+    // Inset, so bubbles at zero clear the axis labels.
+    let x = Scale::symlog((0.0, slowest), (frame.edges[0] + 16.0, frame.edges[1]));
+    let y = frame.y((0.0, top));
+    Quad {
+        x_ticks: [
+            (0.0, "same day"),
+            (1.0, "1 day"),
+            (7.0, "1 week"),
+            (30.0, "1 month"),
+        ]
+        .into_iter()
+        .filter(|(d, _)| *d <= slowest)
+        .map(|(d, l)| Tick::new(x.at(d), l))
+        .collect(),
+        y_ticks: (0..=(top * 10.0).round() as u32)
+            .map(|i| {
+                let s = f64::from(i) / 10.0;
+                Tick::new(y.at(s), percent(s))
+            })
+            .collect(),
+        bubbles: rows
+            .into_iter()
+            .map(|(t, start, ticked)| {
+                let r = 4.0 + (t.now.decided as f64).sqrt() * 1.2;
+                let (cx, cy) = (x.at(start), y.at(ticked));
+                Bubble {
+                    label: t.label.to_owned(),
+                    name: t.name.to_owned(),
+                    href: team_path(t.label),
+                    few: few(t),
+                    cx: px(cx),
+                    cy: px(cy),
+                    r: px(r),
+                    text_x: px(cx + r + 4.0),
+                    text_y: px(cy + 4.0),
+                    title: format!(
+                        "{}: {} to start, {} with every box ticked, {} decided",
+                        t.name,
+                        day_count(start as i64),
+                        percent(ticked),
+                        t.now.decided
+                    ),
+                }
+            })
+            .collect(),
+        frame,
     }
 }
 

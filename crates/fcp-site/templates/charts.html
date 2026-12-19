@@ -170,3 +170,16 @@
 </table>
 </div>
 {% endmacro %}
+
+{% macro quad(root, q) %}
+<div class="hscroll">
+<svg class="viz quad" viewBox="0 0 {{ q.frame.width }} {{ q.frame.height }}" role="img" aria-label="Teams by median days to start and share with every box ticked">
+{% for k in q.x_ticks %}<line class="grid" x1="{{ k.pos }}" x2="{{ k.pos }}" y1="{{ q.frame.top }}" y2="{{ q.frame.bottom }}"/><text x="{{ k.pos }}" y="{{ q.frame.below }}" text-anchor="middle">{{ k.label }}</text>{% endfor %}
+{% for k in q.y_ticks %}<line class="grid" x1="{{ q.frame.left }}" x2="{{ q.frame.right }}" y1="{{ k.pos }}" y2="{{ k.pos }}"/><text x="{{ q.frame.beside }}" y="{{ k.pos }}" dy="4" text-anchor="end">{{ k.label }}</text>{% endfor %}
+<text x="{{ q.frame.right }}" y="{{ q.frame.height - 4 }}" text-anchor="end">median days to start →</text>
+<text x="8" y="18">every box ticked ↑</text>
+{% for b in q.bubbles %}<a href="{{ root }}{{ b.href }}"><g class="bub{% if b.few %} few{% endif %}" data-team="{{ b.label }}"><circle cx="{{ b.cx }}" cy="{{ b.cy }}" r="{{ b.r }}"/><text class="lbl" x="{{ b.text_x }}" y="{{ b.text_y }}">{{ b.name }}</text><title>{{ b.title }}</title></g></a>
+{% endfor %}
+</svg>
+</div>
+{% endmacro %}
