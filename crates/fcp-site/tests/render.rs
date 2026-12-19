@@ -235,6 +235,7 @@ fn pages() {
         "index.html",
         "concerns/index.html",
         "process/index.html",
+        "lab/index.html",
         "teams/T-cargo/index.html",
         "people/epage/index.html",
         "fcp/rust-lang/rust/91759/index.html",
