@@ -5,7 +5,7 @@
 <div>
 <nav class="crumbs" aria-label="Breadcrumb"><a href="{{ layout.root }}">Overview</a> / How FCPs go</nav>
 <h1>How FCPs go</h1>
-<p class="lede">FCPs whose 10-day comment period ran out: how long they waited before and after, how often every box was ticked, and how often a concern sent them back.</p>
+<p class="lede">Every FCP across rust-lang: where proposals end up, how long they wait for the 10-day clock, how many are in flight, and what each team decided over the years.</p>
 </div>
 
 <section aria-label="All teams, last 12 months" class="stats">
@@ -60,7 +60,10 @@
 <section class="prose">
 <h2>How to read this</h2>
 <ul>
-<li>Only FCPs whose comment period ran out count; cancelled and live ones do not. An FCP for several teams counts for each.</li>
+<li>The flow, the waiting curve and the in-flight chart cover every FCP. The figures at the top and the team comparison cover only FCPs whose comment period ran out; cancelled and live ones do not count. An FCP for several teams counts for each.</li>
+<li>Closed early means the issue was closed, usually by merging the PR, while the 10-day clock ran. rfcbot never finishes such an FCP. The yearly chart counts it as decided; the figures at the top and the team comparison, which need the clock to run out, leave it out.</li>
+<li>The waiting curve is a survival curve: a proposal cancelled or still waiting counts as waiting until it drops out, so proposals that never started do not hide long waits.</li>
+<li>The number in flight more than doubled during 2023 and has stayed there: more proposals each year, and more of them waiting months, or over a year, for sign-offs.</li>
 <li>Days open before runs from the issue or PR opening to the proposal. For a tracking issue, that is how long the feature waited for its stabilization FCP. Issues that never got an FCP are not here, so this understates how long proposals wait.</li>
 <li>Days to start runs from the proposal to the first start of the comment period: waiting for sign-offs, and for concerns to be resolved.</li>
 <li>Days to close after runs from the end of the comment period to the issue being merged or closed, over issues closed so far.</li>
