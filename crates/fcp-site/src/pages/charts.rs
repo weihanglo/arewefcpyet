@@ -8,7 +8,7 @@ use jiff::tz::TimeZone;
 use jiff::{SignedDuration, Timestamp};
 
 use super::process::Measures;
-use super::{Ctx, team_path};
+use super::{Ctx, fcp_path, team_path};
 use crate::chart::{Scale, Tick, points, px, round_up};
 use crate::fmt::{date, thousands};
 
@@ -139,6 +139,36 @@ pub(crate) struct Curve {
     pub half: Option<String>,
     pub note: Mark,
     pub hits: Vec<Hit>,
+}
+
+/// Every FCP as a dot: when it was proposed, and how long it waited for the clock.
+pub(crate) struct Dots {
+    pub frame: Frame,
+    pub label: String,
+    pub y_ticks: Vec<Tick>,
+    pub x_ticks: Vec<Tick>,
+    /// Where each year starts.
+    pub year_lines: Vec<String>,
+    pub dots: Vec<Dot>,
+    /// Each year's median, as steps.
+    pub median: String,
+    pub median_marks: Vec<Mark>,
+    pub teams: Vec<SwitchTeam>,
+    pub switch_css: String,
+}
+
+pub(crate) struct Dot {
+    pub href: String,
+    pub class: String,
+    pub cx: String,
+    pub cy: String,
+    pub title: String,
+}
+
+pub(crate) struct SwitchTeam {
+    pub id: String,
+    pub name: String,
+    pub fcps: usize,
 }
 
 /// What each year decided, stacked by outcome.
@@ -1138,6 +1168,174 @@ fn heat_class(share: f64) -> &'static str {
         s if s < 0.15 => "h2",
         s if s < 0.30 => "h3",
         _ => "h4",
+    }
+}
+
+impl Ctx<'_> {
+    pub(super) fn dots(&self) -> Option<Dots> {
+        let first = self.fcps().iter().map(|f| f.proposed_at).min()?;
+        let year_start = |year: i16| {
+            TimeZone::UTC
+                .to_timestamp(jiff::civil::date(year, 1, 1).at(0, 0, 0, 0))
+                .ok()
+        };
+        let (first_year, last_year) = (
+            TimeZone::UTC.to_datetime(first).year(),
+            TimeZone::UTC.to_datetime(self.now).year(),
+        );
+        let start = year_start(first_year)?;
+        let end = self.now + SignedDuration::from_hours(18 * 24);
+        let frame = Frame::new(1000, 440, [14.0, 16.0, 28.0, 56.0]);
+        let x = frame.x((start.as_second() as f64, end.as_second() as f64));
+        let at = |t: Timestamp| x.at(t.as_second() as f64);
+        let lowest = 0.2;
+        let y = Scale::log((lowest, 3000.0), (frame.edges[3], frame.edges[2]));
+        let days = |d: SignedDuration| d.as_secs_f64() / DAY;
+
+        let dots = {
+            let mut fcps: Vec<&Fcp> = self.fcps().iter().collect();
+            fcps.sort_by_key(|f| f.proposed_at);
+            fcps.into_iter()
+                .map(|f| {
+                    let wait = f.wait(self.now);
+                    let waited = span(days(wait.waited));
+                    let (class, what) = match f.status() {
+                        Status::Finished { .. } => (
+                            Decided::of(f).map_or("d-gone", |(_, d)| d.class()),
+                            match f.disposition {
+                                Disposition::Merge => "merged",
+                                Disposition::Close => "closed",
+                                Disposition::Postpone => "postponed",
+                            },
+                        ),
+                        Status::ClosedEarly { .. } => ("n-early", "closed early"),
+                        Status::InFcp { .. } => ("d-live", "comment period running"),
+                        Status::Proposed if wait.started => ("d-live", "sent back, waiting again"),
+                        Status::Proposed => ("d-live", "still collecting sign-offs"),
+                        Status::Cancelled { .. } if wait.started => {
+                            ("d-gone", "cancelled after starting")
+                        }
+                        Status::Cancelled { .. } => ("d-gone", "cancelled before starting"),
+                    };
+                    let label = if wait.started {
+                        format!("{waited} to start")
+                    } else if f.status().is_live() {
+                        format!("waiting {waited} so far")
+                    } else {
+                        format!("ended after {waited}")
+                    };
+                    let teams: Vec<String> =
+                        f.teams.iter().map(|t| self.team_name(t.as_str())).collect();
+                    let title = self.issue(&f.issue).map_or("", |i| i.title.as_str());
+                    Dot {
+                        href: format!("{}#fcp-{}", fcp_path(&f.issue), f.status_comment.0),
+                        class: std::iter::once(class.to_owned())
+                            .chain(f.teams.iter().map(|t| format!("t-{}", t.as_str())))
+                            .collect::<Vec<_>>()
+                            .join(" "),
+                        cx: px(at(f.proposed_at)),
+                        cy: px(y.at(days(wait.waited).max(lowest))),
+                        title: format!(
+                            "{} {title}\n{} · {label} · {what}",
+                            f.issue,
+                            teams.join(", ")
+                        ),
+                    }
+                })
+                .collect()
+        };
+
+        let mut by_year: BTreeMap<i16, Vec<f64>> = BTreeMap::new();
+        for f in self.fcps() {
+            let wait = f.wait(self.now);
+            if wait.started {
+                let year = TimeZone::UTC.to_datetime(f.proposed_at).year();
+                by_year.entry(year).or_default().push(days(wait.waited));
+            }
+        }
+        let medians: Vec<(i16, f64)> = by_year
+            .into_iter()
+            .map(|(year, mut ds)| {
+                ds.sort_by(f64::total_cmp);
+                (year, ds[ds.len() / 2])
+            })
+            .collect();
+        let median = medians
+            .iter()
+            .filter_map(|&(year, m)| {
+                let to = year_start(year + 1).map_or(end, |t| t.min(self.now));
+                Some(format!(
+                    "M{},{}H{}",
+                    px(at(year_start(year)?)),
+                    px(y.at(m.max(lowest))),
+                    px(at(to))
+                ))
+            })
+            .collect();
+        let median_marks = [medians.first(), medians.last()]
+            .into_iter()
+            .flatten()
+            .filter_map(|&(year, m)| {
+                Some(Mark {
+                    x: px(at(year_start(year)?) + 4.0),
+                    y: px(y.at(m.max(lowest)) - 6.0),
+                    label: format!("median {}", span(m)),
+                })
+            })
+            .collect();
+
+        let teams: Vec<SwitchTeam> = self
+            .switch_teams()
+            .into_iter()
+            .map(|t| SwitchTeam {
+                id: t.label.as_str().to_owned(),
+                name: t.name.clone(),
+                fcps: self.ix.fcps_of_team(t.label.as_str()).count(),
+            })
+            .collect();
+        let switch_css = teams
+            .iter()
+            .map(|t| {
+                format!(
+                    "#dots:has(#dots-{0}:checked) .dots a:not(.t-{0}){{opacity:.06}}",
+                    t.id
+                )
+            })
+            .collect();
+        Some(Dots {
+            label: format!(
+                "Every one of {} FCPs as a dot: when it was proposed, and how long until its comment period started",
+                thousands(self.fcps().len() as i64)
+            ),
+            y_ticks: [
+                (lowest, "at once"),
+                (1.0, "1 day"),
+                (7.0, "1 week"),
+                (30.0, "1 month"),
+                (182.0, "6 months"),
+                (365.0, "1 year"),
+                (1095.0, "3 years"),
+            ]
+            .into_iter()
+            .map(|(d, l)| Tick::new(y.at(d), l))
+            .collect(),
+            x_ticks: (first_year..=last_year)
+                .filter_map(|year| {
+                    let mid = at(year_start(year)?)
+                        + (at(year_start(year + 1)?) - at(year_start(year)?)) / 2.0;
+                    (mid < frame.edges[1]).then(|| Tick::new(mid, year.to_string()))
+                })
+                .collect(),
+            year_lines: (first_year..=last_year)
+                .filter_map(|year| Some(px(at(year_start(year)?))))
+                .collect(),
+            frame,
+            dots,
+            median,
+            median_marks,
+            teams,
+            switch_css,
+        })
     }
 }
 

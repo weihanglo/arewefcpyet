@@ -48,4 +48,14 @@
 <p class="muted">A solid dot is the last 12 months; a ring is all time. Teams with fewer than 10 are faded.</p>
 {% call c::then_now(layout.root, teams) %}{% endcall %}
 </section>
+
+<h2 class="lab-group">Still being tried</h2>
+
+{% if let Some(d) = dots %}
+<section aria-labelledby="dots-h" id="dots">
+<h2 id="dots-h">Every FCP, one dot each</h2>
+<p class="muted">Across, when it was proposed; up, how long until its 10-day clock started, on a log scale. The ink line is each year's median. Live ones float up the right edge as they wait; click a dot to open its FCP.</p>
+{% call c::dots(layout.root, d) %}{% endcall %}
+</section>
+{% endif %}
 {% endblock %}

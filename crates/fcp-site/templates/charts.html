@@ -90,3 +90,24 @@
 </svg>
 </div>
 {% endmacro %}
+
+{% macro dots(root, d) %}
+<div class="pick" role="radiogroup" aria-label="Team" data-team-pick>
+<label><input type="radio" name="dots-team" value="" checked> All teams</label>
+{% for t in d.teams %}<label><input type="radio" name="dots-team" value="{{ t.id }}" id="dots-{{ t.id }}"> {{ t.name }} <span class="muted">{{ t.fcps }}</span></label>
+{% endfor %}
+</div>
+<style>{{ d.switch_css }}</style>
+<div class="legend"><span><i class="swatch n-merge"></i>merged</span><span><i class="swatch n-early"></i>closed early</span><span><i class="swatch n-postpone"></i>postponed</span><span><i class="swatch n-close"></i>closed</span><span><i class="swatch ring live"></i>live now</span><span><i class="swatch ring"></i>cancelled</span></div>
+<div class="hscroll">
+<svg class="viz dotfield" viewBox="0 0 {{ d.frame.width }} {{ d.frame.height }}" role="img" aria-label="{{ d.label }}">
+{% for k in d.y_ticks %}<line class="grid" x1="{{ d.frame.left }}" x2="{{ d.frame.right }}" y1="{{ k.pos }}" y2="{{ k.pos }}"/><text x="{{ d.frame.beside }}" y="{{ k.pos }}" dy="4" text-anchor="end">{{ k.label }}</text>
+{% endfor %}
+{% for x in d.year_lines %}<line class="grid" x1="{{ x }}" x2="{{ x }}" y1="{{ d.frame.top }}" y2="{{ d.frame.bottom }}"/>{% endfor %}
+{% for k in d.x_ticks %}<text x="{{ k.pos }}" y="{{ d.frame.below }}" text-anchor="middle">{{ k.label }}</text>{% endfor %}
+<g class="dots">{% for p in d.dots %}<a href="{{ root }}{{ p.href }}" class="{{ p.class }}"><circle cx="{{ p.cx }}" cy="{{ p.cy }}" r="2.6"><title>{{ p.title }}</title></circle></a>{% endfor %}</g>
+<path class="median" d="{{ d.median }}"/>
+{% for m in d.median_marks %}<text class="lbl" x="{{ m.x }}" y="{{ m.y }}">{{ m.label }}</text>{% endfor %}
+</svg>
+</div>
+{% endmacro %}
