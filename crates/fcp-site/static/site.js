@@ -287,6 +287,41 @@
   const view = document.querySelector("[data-view]");
   if (view) setUpList(view);
 
+  // Charts carry native tooltips; show them at once instead of after the browser's delay.
+  const charts = [...document.querySelectorAll(".viz, table.heat")];
+  if (charts.length) {
+    for (const chart of charts) {
+      for (const title of chart.querySelectorAll("title")) {
+        title.parentElement.dataset.tip = title.textContent;
+        title.remove();
+      }
+      for (const el of chart.querySelectorAll("[title]")) {
+        el.dataset.tip = el.title;
+        el.removeAttribute("title");
+      }
+    }
+    const tip = document.createElement("div");
+    tip.className = "tip";
+    tip.hidden = true;
+    document.body.append(tip);
+    const show = (event) => {
+      const el = event.target.closest?.("[data-tip]");
+      if (!el || !charts.some((chart) => chart.contains(el))) {
+        tip.hidden = true;
+        return;
+      }
+      tip.textContent = el.dataset.tip;
+      tip.hidden = false;
+      const { width, height } = tip.getBoundingClientRect();
+      const below = event.clientY + 18 + height < innerHeight;
+      tip.style.left = Math.max(8, Math.min(event.clientX + 14, innerWidth - width - 8)) + "px";
+      tip.style.top = (below ? event.clientY + 18 : event.clientY - height - 12) + "px";
+    };
+    document.addEventListener("pointermove", show);
+    document.addEventListener("pointerdown", show);
+    addEventListener("scroll", () => (tip.hidden = true), { passive: true });
+  }
+
   // Remember the list URL, including filters, without adding it to shared issue links.
   const back = document.querySelector("[data-back]");
   if (back && document.referrer) {
