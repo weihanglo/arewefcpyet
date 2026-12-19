@@ -138,6 +138,44 @@ fn status_follows_last_transition() {
 }
 
 #[test]
+fn status_at_replays_transitions_up_to_then() {
+    use TransitionKind::*;
+    let f = fcp(
+        vec![],
+        vec![],
+        vec![
+            transition("2026-01-05T00:00:00Z", Started),
+            transition(
+                "2026-01-07T00:00:00Z",
+                Reverted {
+                    concern: "x".into(),
+                },
+            ),
+            transition("2026-01-09T00:00:00Z", Started),
+            transition("2026-01-19T01:00:00Z", Finished),
+        ],
+    );
+    let at = |s| f.status_at(ts(s));
+    assert_eq!(at("2025-12-31T00:00:00Z"), None);
+    assert_eq!(at("2026-01-01T00:00:00Z"), Some(Status::Proposed));
+    assert_eq!(
+        at("2026-01-06T00:00:00Z"),
+        Some(Status::InFcp {
+            started_at: ts("2026-01-05T00:00:00Z"),
+            ends_at: ts("2026-01-15T00:00:00Z"),
+        })
+    );
+    assert_eq!(at("2026-01-08T00:00:00Z"), Some(Status::Proposed));
+    assert_eq!(
+        at("2026-01-20T00:00:00Z"),
+        Some(Status::Finished {
+            at: ts("2026-01-19T01:00:00Z"),
+        })
+    );
+    assert_eq!(f.started_at(), Some(ts("2026-01-05T00:00:00Z")));
+}
+
+#[test]
 fn outcome_only_for_finished_fcps() {
     use TransitionKind::*;
     let unfinished = [
