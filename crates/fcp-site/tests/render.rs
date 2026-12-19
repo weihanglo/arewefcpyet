@@ -68,7 +68,6 @@ index.html
 concerns/index.html
 followup/index.html
 stats/index.html
-process.html
 about/index.html
 teams/index.html
 people/index.html
