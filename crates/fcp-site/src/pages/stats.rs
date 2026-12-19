@@ -13,6 +13,20 @@ use super::charts::{
 use super::{Ctx, Layout};
 use crate::fmt::{date, days};
 
+mod filters {
+    /// A heading's anchor: its words, lowercased and joined by hyphens.
+    #[askama::filter_fn]
+    pub fn slug(title: impl ToString, _: &dyn askama::Values) -> askama::Result<String> {
+        Ok(title
+            .to_string()
+            .to_lowercase()
+            .split(|c: char| !c.is_alphanumeric())
+            .filter(|word| !word.is_empty())
+            .collect::<Vec<_>>()
+            .join("-"))
+    }
+}
+
 #[derive(Template)]
 #[template(path = "stats.html")]
 pub(crate) struct StatsPage {

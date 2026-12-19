@@ -108,3 +108,8 @@
 {% endfor %}
 <p class="empty" {% if !queue.groups.is_empty() %}hidden{% endif %}>No matching proposals.</p>
 {% endmacro %}
+
+{% macro heading(level, title) %}
+{% let id = title|slug %}
+<h{{ level }} id="{{ id }}">{{ title }} <a class="anchor" href="#{{ id }}" aria-label="Link to {{ title }}">#</a></h{{ level }}>
+{% endmacro %}

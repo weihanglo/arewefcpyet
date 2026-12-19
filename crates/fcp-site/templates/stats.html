@@ -15,43 +15,45 @@
 </section>
 
 {% if let Some(f) = flow %}
-<section aria-labelledby="flow">
-<h2 id="flow">Where every proposal ends up</h2>
+<section>
+{% call m::heading(2, "Where every proposal ends up") %}{% endcall %}
 <p class="muted">Every FCP from proposal to outcome, and whether its issue was closed after the decision. Closed early means the issue was closed, usually by merging the PR, while the 10-day clock ran; rfcbot never finishes such an FCP. {{ f.reverted }} were sent back by a concern at least once on the way.</p>
 {% call c::flow(f) %}{% endcall %}
 </section>
 {% endif %}
 
-<section aria-labelledby="wait-h" id="wait">
-<h2 id="wait-h">How long until the clock starts</h2>
+<section id="wait">
+{% call m::heading(2, "How long until the clock starts") %}{% endcall %}
 <p class="muted">Of the proposals made, the share still collecting sign-offs after a while. Proposals cancelled or still waiting count until they drop out. The grey line is all teams.</p>
 {% call c::waiting(waiting) %}{% endcall %}
 </section>
 
 {% if let Some(t) = tide %}
-<section aria-labelledby="tide">
-<h2 id="tide">How many are in flight</h2>
+<section>
+{% call m::heading(2, "How many are in flight") %}{% endcall %}
 <p class="muted">Live FCPs each week, collecting sign-offs or in the 10-day clock. The number more than doubled during 2023 and has stayed there: more proposals each year, and more of them waiting months, or over a year, for sign-offs.</p>
 {% call c::tide(t) %}{% endcall %}
 </section>
 {% endif %}
 
-<section aria-labelledby="years">
-<h2 id="years">What they decided, by year</h2>
+<section>
+{% call m::heading(2, "What they decided, by year") %}{% endcall %}
 <p class="muted">All teams, by the year the comment period ended or the issue closed during it. Cancelled FCPs decided nothing and are left out.</p>
 {% if let Some(y) = years %}
 {% call c::years(y) %}{% endcall %}
 {% endif %}
 <p class="muted">The label on each year is the share closed or postponed. Rejections through FCP only: proposals turned down earlier, or closed without an FCP, are not counted. Years with fewer than 10 decided are faded and unlabelled.</p>
-<h3>By team</h3>
+<section>
+{% call m::heading(3, "By team") %}{% endcall %}
 <p class="muted">The share closed or postponed, for every team that decided an FCP. An outlined cell had fewer than 10 decided, too few for a share; the number after each name is its total.</p>
 {% if let Some(h) = heat %}
 {% call c::heat(layout.root, h) %}{% endcall %}
 {% endif %}
 </section>
+</section>
 
-<section aria-labelledby="teams">
-<h2 id="teams">Teams, then and now</h2>
+<section>
+{% call m::heading(2, "Teams, then and now") %}{% endcall %}
 <p class="muted">Every team that decided an FCP since {{ since }}, on six measures. A solid dot is the last 12 months; a ring is all time, so the stem shows which way a team moved. Teams with fewer than 10 are faded, since a few FCPs swing these numbers a lot, and the scales come from the others: a faded value off the scale sits at its edge. Days use a compressed scale. Only FCPs whose comment period ran out count, and an FCP for several teams counts for each.</p>
 {% call c::then_now(layout.root, teams) %}{% endcall %}
 <ul class="measures muted">
@@ -65,88 +67,88 @@
 
 <h2 class="chart-group">More charts</h2>
 
-<section aria-labelledby="cost-h">
-<h2 id="cost-h">What a concern costs</h2>
+<section>
+{% call m::heading(2, "What a concern costs") %}{% endcall %}
 <p class="muted">Of the proposals made, the share still collecting sign-offs after a while, split by whether a concern was raised before the clock started. Proposals cancelled or still waiting count until they drop out. Concerns land on harder proposals, so this shows the gap, not what a concern alone causes.</p>
 {% call c::concern_cost(concern_cost) %}{% endcall %}
 </section>
 
 {% if let Some(r) = ridges %}
-<section aria-labelledby="ridges-h">
-<h2 id="ridges-h">How the wait spread out</h2>
+<section>
+{% call m::heading(2, "How the wait spread out") %}{% endcall %}
 <p class="muted">For each year's proposals, how long those that started waited for the clock, on a log scale; the tick is the median. Ridges show the shape a single median hides: whether everything slowed down, or a long tail grew. On the right, how many were proposed and the share that never started. The latest year is still filling in: proposals waiting now are not here yet.</p>
 {% call c::ridges(r) %}{% endcall %}
 </section>
 {% endif %}
 
 {% if let Some(d) = dots %}
-<section aria-labelledby="dots-h" id="dots">
-<h2 id="dots-h">Every FCP, one dot each</h2>
+<section>
+{% call m::heading(2, "Every FCP, one dot each") %}{% endcall %}
 <p class="muted">Across, when it was proposed; up, how long until its 10-day clock started, on a log scale. The ink line is each year's median. Live ones float up the right edge as they wait; click a dot to open its FCP.</p>
 {% call c::dots(layout.root, d) %}{% endcall %}
 </section>
 {% endif %}
 
-<section aria-labelledby="streaks-h">
-<h2 id="streaks-h">The year in streaks</h2>
+<section>
+{% call m::heading(2, "The year in streaks") %}{% endcall %}
 <p class="muted">Every FCP proposed in the last 12 months ({{ streaks.rows.len() }}), one per row, oldest at the top: a thin grey line while it collected sign-offs, then a thick one for the 10-day clock, coloured by what was decided. Long grey tails are proposals stuck before the clock.</p>
 {% call c::streaks(layout.root, streaks) %}{% endcall %}
 </section>
 
 {% if let Some(s) = spiral %}
-<section aria-labelledby="spiral-h">
-<h2 id="spiral-h">A spiral of proposals</h2>
+<section>
+{% call m::heading(2, "A spiral of proposals") %}{% endcall %}
 <p class="muted">Every week since the first FCP, along a spiral that turns once a year: January at the top, the oldest year in the middle. The thicker the line, the more FCPs were proposed that week. Holidays thin out at the same spot each turn; busy years thicken a whole ring.</p>
 {% call c::spiral(s) %}{% endcall %}
 </section>
 {% endif %}
 
-<section aria-labelledby="train-h">
-<h2 id="train-h">The release train</h2>
+<section>
+{% call m::heading(2, "The release train") %}{% endcall %}
 <p class="muted">Rust ships a release every six weeks, on a Thursday. Each wedge is a day of that cycle, from release day at the top, clockwise; its length is how many FCPs were proposed, or had their last box ticked, on that day of a cycle, over every cycle so far. The dashed ring is an even spread, and each week's share is printed beside it. Weekends, lighter, dip every week; a pull towards the release would show as one week standing out. FCPs finish ten days after the clock starts, so finishes are the right clock turned by ten days.</p>
 {% call c::train(train) %}{% endcall %}
 </section>
 
-<section aria-labelledby="week-h" id="week">
-<h2 id="week-h">When Rust reviews</h2>
+<section id="week">
+{% call m::heading(2, "When Rust reviews") %}{% endcall %}
 <p class="muted">rfcbot moments by weekday and hour, in <span class="week-zone">UTC</span>. The last box ticked is when the comment period started.</p>
 {% call c::week(week) %}{% endcall %}
 </section>
 
 {% if let Some(m) = mekko %}
-<section aria-labelledby="mekko-h">
-<h2 id="mekko-h">Volume and mix by year</h2>
+<section>
+{% call m::heading(2, "Volume and mix by year") %}{% endcall %}
 <p class="muted">Each year is a column as wide as the number of FCPs decided that year, split by outcome; the share closed or postponed sits on top.</p>
 {% call c::mekko(m) %}{% endcall %}
 </section>
 {% endif %}
 
-<section aria-labelledby="journey-h">
-<h2 id="journey-h">Where the time goes</h2>
+<section>
+{% call m::heading(2, "Where the time goes") %}{% endcall %}
 <p class="muted">A typical proposal's life by team over the last 12 months, from the issue opening to it being merged or closed: the median of each stage, end to end. A sum of medians is not the median total, so read the length as typical, not exact. Faded teams decided fewer than 10; the last number is how many.</p>
 {% call c::journey(layout.root, journey) %}{% endcall %}
 </section>
 
-<section aria-labelledby="bars-h">
-<h2 id="bars-h">The team table, with bars</h2>
+<section>
+{% call m::heading(2, "The team table, with bars") %}{% endcall %}
 <p class="muted">The numbers for the last 12 months, each with a bar on its column's scale; a tick marks the all-time value. Days are medians. Faded teams decided fewer than 10, and the scales come from the others.</p>
 {% call c::bar_table(layout.root, bar_table) %}{% endcall %}
 </section>
 
-<section aria-labelledby="quad-h">
-<h2 id="quad-h">Speed against consensus</h2>
+<section>
+{% call m::heading(2, "Speed against consensus") %}{% endcall %}
 <p class="muted">Each team over the last 12 months: across, the median days from proposal to the 10-day clock; up, the share that started with every box ticked. Bubble area is how many were decided; faded teams decided fewer than 10. Two measures at once invite reading a link between them that may not be there.</p>
 {% call c::quad(layout.root, quad) %}{% endcall %}
 </section>
 
-<section aria-labelledby="blocking-h">
-<h2 id="blocking-h">How long concerns block</h2>
+<section>
+{% call m::heading(2, "How long concerns block") %}{% endcall %}
 <p class="muted">{{ blocking.raised }} concerns, by how long they took to resolve, and how long the {{ blocking.open }} still open on live FCPs have waited. Concerns left on FCPs that ended are not counted as open.{% if let Some(h) = blocking.half %} Half are resolved within {{ h }}.{% endif %}</p>
 {% call c::blocking(blocking) %}{% endcall %}
 </section>
 
-<section aria-labelledby="ranks-h">
-<h2 id="ranks-h">Who keeps FCPs moving</h2>
+<section>
+{% call m::heading(2, "Who keeps FCPs moving") %}{% endcall %}
 <p class="muted">The ten people who did the most of each part of the work since {{ ranks.since }}. Boxes ticked counts FCPs proposed in that time where the box reads ticked.</p>
 {% call c::ranks(layout.root, ranks) %}{% endcall %}
 </section>
