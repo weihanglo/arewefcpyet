@@ -271,6 +271,27 @@ pub(crate) struct Stretch {
     pub title: String,
 }
 
+/// The team table for the last 12 months, with a bar in every cell.
+pub(crate) struct BarTable {
+    pub heads: Vec<&'static str>,
+    pub rows: Vec<BarRow>,
+}
+
+pub(crate) struct BarRow {
+    pub label: String,
+    pub name: String,
+    pub href: String,
+    pub few: bool,
+    pub cells: Vec<BarCell>,
+}
+
+pub(crate) struct BarCell {
+    pub text: String,
+    pub width: String,
+    /// Where the all-time value sits, and what it is.
+    pub then: Option<(String, String)>,
+}
+
 const WEEKDAYS: [&str; 7] = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
 /// What each year decided, stacked by outcome.
@@ -1308,6 +1329,67 @@ pub(super) fn journey(teams: &[TeamMeasures<'_>]) -> Journey {
                         title: format!("{}: {} {what}", t.name, day_count(days)),
                     })
                     .collect(),
+            })
+            .collect(),
+    }
+}
+
+/// Teams that decided an FCP in the last 12 months, busiest first.
+pub(super) fn bar_table(teams: &[TeamMeasures<'_>]) -> BarTable {
+    let mut rows: Vec<&TeamMeasures<'_>> = teams.iter().filter(|t| t.now.decided > 0).collect();
+    rows.sort_by(|a, b| (b.now.decided, a.name).cmp(&(a.now.decided, b.name)));
+    let few = |t: &TeamMeasures<'_>| t.now.decided < SHARE_FROM;
+    // Faded teams would stretch the scales; theirs stop at the edge instead.
+    let big = || rows.iter().filter(|t| !few(t));
+    let most_decided = big().map(|t| t.now.decided).max().unwrap_or(1).max(1) as f64;
+    let tops: Vec<f64> = (0..MEASURES.len())
+        .map(|j| {
+            big()
+                .flat_map(|t| [values(&t.now)[j], values(&t.then)[j]])
+                .flatten()
+                .fold(0.0, f64::max)
+        })
+        .collect();
+    let width = |v: f64, top: f64| {
+        format!(
+            "{:.1}%",
+            if top > 0.0 {
+                (v / top).min(1.0) * 100.0
+            } else {
+                0.0
+            }
+        )
+    };
+    BarTable {
+        heads: std::iter::once("Decided")
+            .chain(MEASURES.iter().map(|(name, _)| *name))
+            .collect(),
+        rows: rows
+            .iter()
+            .map(|t| {
+                let (now, then) = (values(&t.now), values(&t.then));
+                let show = |v: f64, unit: Unit| match unit {
+                    Unit::Days => format!("{v:.0}"),
+                    Unit::Share => percent(v),
+                };
+                let decided = BarCell {
+                    text: t.now.decided.to_string(),
+                    width: width(t.now.decided as f64, most_decided),
+                    then: None,
+                };
+                let cells = MEASURES.iter().enumerate().map(|(j, (_, unit))| BarCell {
+                    text: now[j].map_or("–".to_owned(), |v| show(v, *unit)),
+                    width: width(now[j].unwrap_or(0.0), tops[j]),
+                    then: then[j]
+                        .map(|v| (width(v, tops[j]), format!("all time {}", show(v, *unit)))),
+                });
+                BarRow {
+                    label: t.label.to_owned(),
+                    name: t.name.to_owned(),
+                    href: team_path(t.label),
+                    few: few(t),
+                    cells: std::iter::once(decided).chain(cells).collect(),
+                }
             })
             .collect(),
     }

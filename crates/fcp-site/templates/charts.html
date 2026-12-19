@@ -158,3 +158,15 @@
 {% endfor %}
 </div>
 {% endmacro %}
+
+{% macro bar_table(root, b) %}
+<div class="scroll">
+<table class="t bars-table" style="min-width: 900px">
+<thead><tr><th scope="col">Team</th>{% for h in b.heads %}<th scope="col">{{ h }}</th>{% endfor %}</tr></thead>
+<tbody>
+{% for r in b.rows %}<tr data-team="{{ r.label }}"{% if r.few %} class="few"{% endif %}><th scope="row"><a href="{{ root }}{{ r.href }}">{{ r.name }}</a></th>{% for c in r.cells %}<td><span class="mono">{{ c.text }}</span><span class="cb"><i style="width: {{ c.width }}"></i>{% if let Some((left, title)) = c.then %}<b style="left: {{ left }}" title="{{ title }}"></b>{% endif %}</span></td>{% endfor %}</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% endmacro %}
