@@ -118,6 +118,15 @@ fn status_follows_last_transition() {
                 at: at("2026-01-03T00:00:00Z"),
             },
         ),
+        (
+            vec![
+                transition("2026-01-05T00:00:00Z", Started),
+                transition("2026-01-08T00:00:00Z", IssueClosed),
+            ],
+            Status::Cancelled {
+                at: at("2026-01-08T00:00:00Z"),
+            },
+        ),
     ];
     for (transitions, expected) in cases {
         assert_eq!(
