@@ -140,3 +140,13 @@
 <p class="muted">The most repeated concern names. Most are one-offs written for the FCP at hand.</p>
 <div class="names">{% for (name, n) in b.names %}<span style="--n: {{ n }}" title="{{ n }} concerns named {{ name }}">{{ name }} <b>×{{ n }}</b></span>{% endfor %}</div>
 {% endmacro %}
+
+{% macro streaks(root, s) %}
+<div class="hscroll">
+<svg class="viz streaks" viewBox="0 0 {{ s.width }} {{ s.height }}" role="img" aria-label="Each FCP proposed in the last 12 months as a streak: waiting for sign-offs, then the 10-day clock">
+{% for m in s.months %}<line class="grid" x1="{{ m.pos }}" x2="{{ m.pos }}" y1="{{ s.top }}" y2="{{ s.bottom }}"/><text x="{{ m.pos }}" dx="3" y="12">{{ m.label }}</text>{% endfor %}
+{% for r in s.rows %}<a href="{{ root }}{{ r.href }}"><g class="row">{% for l in r.lines %}<line class="{{ l.class }}" x1="{{ l.x1 }}" x2="{{ l.x2 }}" y1="{{ r.y }}" y2="{{ r.y }}"/>{% endfor %}<rect class="hit" x="{{ r.hit_x }}" y="{{ r.hit_y }}" width="{{ r.hit_width }}" height="2.2"/><title>{{ r.title }}</title></g></a>{% endfor %}
+<line class="today" x1="{{ s.today }}" x2="{{ s.today }}" y1="{{ s.top }}" y2="{{ s.bottom }}"/>
+</svg>
+</div>
+{% endmacro %}

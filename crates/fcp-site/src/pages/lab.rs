@@ -2,7 +2,9 @@
 
 use askama::Template;
 
-use super::charts::{Blocking, Dots, Flow, Heat, ThenNow, Tide, Waiting, Week, Years, then_now};
+use super::charts::{
+    Blocking, Dots, Flow, Heat, Streaks, ThenNow, Tide, Waiting, Week, Years, then_now,
+};
 use super::{Ctx, Layout};
 
 #[derive(Template)]
@@ -18,6 +20,7 @@ pub(crate) struct LabPage {
     pub dots: Option<Dots>,
     pub week: Week,
     pub blocking: Blocking,
+    pub streaks: Streaks,
 }
 
 impl Ctx<'_> {
@@ -33,6 +36,7 @@ impl Ctx<'_> {
             dots: self.dots(),
             week: self.week(),
             blocking: self.blocking(),
+            streaks: self.streaks(),
         }
     }
 }

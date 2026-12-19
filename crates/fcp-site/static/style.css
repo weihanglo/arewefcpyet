@@ -315,6 +315,14 @@ th[aria-sort=ascending] .sort::after, .reviewers[open] summary > span:first-chil
 .b-open { background: var(--concern); }
 .names { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .names span { border: 1px solid var(--line); border-radius: 6px; padding: 3px 9px; font-size: clamp(12px, calc(12px + var(--n) * .5px), 28px); }
+.streaks line { stroke-linecap: butt; }
+.streaks .s-wait { stroke: var(--edge); stroke-width: .7; opacity: .7; }
+.streaks :is(.n-merge, .n-early, .n-close, .n-postpone, .s-gone, .s-live) { stroke: var(--c, var(--edge)); stroke-width: 1.8; }
+.streaks .s-gone { opacity: .5; }
+.streaks .s-live { --c: var(--c-live); }
+.streaks .today { stroke: var(--ink); stroke-dasharray: 3 3; }
+.streaks .hit { fill: transparent; }
+.streaks .row:hover .hit { fill: color-mix(in srgb, var(--ink) 18%, transparent); }
 button.tz { border: 1px solid var(--line); border-radius: 999px; padding: 2px 12px; background: var(--panel); color: var(--ink); font: inherit; font-size: 13px; cursor: pointer; }
 .w0 { --w: 8%; }
 .w1 { --w: 25%; }

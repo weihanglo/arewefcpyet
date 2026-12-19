@@ -223,6 +223,33 @@ pub(crate) struct BlockRow {
     pub open_width: String,
 }
 
+/// Every FCP proposed in the last 12 months, one row each.
+pub(crate) struct Streaks {
+    pub width: u32,
+    pub height: u32,
+    pub top: String,
+    pub bottom: String,
+    pub months: Vec<Tick>,
+    pub today: String,
+    pub rows: Vec<Streak>,
+}
+
+pub(crate) struct Streak {
+    pub href: String,
+    pub y: String,
+    pub lines: Vec<StreakLine>,
+    pub hit_x: String,
+    pub hit_y: String,
+    pub hit_width: String,
+    pub title: String,
+}
+
+pub(crate) struct StreakLine {
+    pub x1: String,
+    pub x2: String,
+    pub class: &'static str,
+}
+
 const WEEKDAYS: [&str; 7] = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
 /// What each year decided, stacked by outcome.
@@ -1574,6 +1601,121 @@ impl Ctx<'_> {
                 })
                 .collect(),
             names,
+        }
+    }
+}
+
+/// Spans an FCP spent collecting sign-offs (`false`) or in the clock (`true`).
+fn periods(f: &Fcp, now: Timestamp) -> Vec<(bool, Timestamp, Timestamp)> {
+    let mut out = Vec::new();
+    let mut open = Some((false, f.proposed_at));
+    for t in &f.transitions {
+        let next = match t.kind {
+            TransitionKind::Started => Some(true),
+            TransitionKind::Reverted { .. } => Some(false),
+            TransitionKind::Finished
+            | TransitionKind::Cancelled { .. }
+            | TransitionKind::IssueClosed => None,
+        };
+        if let Some((clock, from)) = open {
+            out.push((clock, from, t.at));
+        }
+        open = next.map(|clock| (clock, t.at));
+    }
+    if let Some((clock, from)) = open {
+        out.push((clock, from, now));
+    }
+    out
+}
+
+impl Ctx<'_> {
+    pub(super) fn streaks(&self) -> Streaks {
+        let since = self.now - SignedDuration::from_hours(365 * 24);
+        let mut fcps: Vec<&Fcp> = self
+            .fcps()
+            .iter()
+            .filter(|f| f.proposed_at >= since)
+            .collect();
+        fcps.sort_by_key(|f| f.proposed_at);
+        let (width, pitch, top) = (1000.0, 2.2, 22.0);
+        let height = top + fcps.len() as f64 * pitch + 10.0;
+        let x = Scale::linear(
+            (since.as_second() as f64, self.now.as_second() as f64),
+            (10.0, width - 10.0),
+        );
+        let at = |t: Timestamp| x.at(t.as_second() as f64);
+        let start = TimeZone::UTC.to_datetime(since).date();
+        let months = (1..=12)
+            .filter_map(|m| {
+                let first = start
+                    .first_of_month()
+                    .checked_add(jiff::Span::new().months(m))
+                    .ok()?;
+                let t = TimeZone::UTC.to_timestamp(first.at(0, 0, 0, 0)).ok()?;
+                (t <= self.now).then(|| Tick::new(at(t), first.strftime("%b").to_string()))
+            })
+            .collect();
+        let rows = fcps
+            .iter()
+            .enumerate()
+            .map(|(i, f)| {
+                let y = top + i as f64 * pitch;
+                let status = f.status();
+                let settled = match status {
+                    Status::Finished { .. } | Status::ClosedEarly { .. } => {
+                        Decided::of(f).map_or("s-gone", |(_, d)| d.class())
+                    }
+                    Status::Cancelled { .. } => "s-gone",
+                    Status::Proposed | Status::InFcp { .. } => "s-live",
+                };
+                let lines = periods(f, self.now)
+                    .into_iter()
+                    .map(|(clock, from, to)| StreakLine {
+                        x1: px(at(from)),
+                        x2: px(at(to).max(at(from) + 1.0)),
+                        class: if clock { settled } else { "s-wait" },
+                    })
+                    .collect();
+                let wait = f.wait(self.now);
+                let waited = span(wait.waited.as_secs_f64() / DAY);
+                let state = match status {
+                    Status::Proposed => "collecting sign-offs",
+                    Status::InFcp { .. } => "in the 10-day clock",
+                    Status::Finished { .. } => "finished",
+                    Status::ClosedEarly { .. } => "closed early",
+                    Status::Cancelled { .. } => "cancelled",
+                };
+                let teams: Vec<String> =
+                    f.teams.iter().map(|t| self.team_name(t.as_str())).collect();
+                Streak {
+                    href: format!("{}#fcp-{}", fcp_path(&f.issue), f.status_comment.0),
+                    y: px(y),
+                    lines,
+                    hit_x: px(at(f.proposed_at)),
+                    hit_y: px(y - pitch / 2.0),
+                    hit_width: px(width - 10.0 - at(f.proposed_at)),
+                    title: format!(
+                        "{} {}\n{} · {waited} {} · {state}",
+                        f.issue,
+                        self.issue(&f.issue).map_or("", |i| i.title.as_str()),
+                        teams.join(", "),
+                        if wait.started {
+                            "to start"
+                        } else {
+                            "without starting"
+                        },
+                    ),
+                }
+            })
+            .collect();
+        Streaks {
+            width: width as u32,
+            height: height as u32,
+            top: px(top - 4.0),
+            bottom: px(height - 6.0),
+            months,
+            today: px(at(self.now)),
+            rows,
         }
     }
 }

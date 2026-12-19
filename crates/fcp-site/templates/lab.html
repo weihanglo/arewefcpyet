@@ -70,4 +70,10 @@
 <p class="muted">{{ blocking.raised }} concerns, by how long they took to resolve, and how long the {{ blocking.open }} still open on live FCPs have waited. Concerns left on FCPs that ended are not counted as open.{% if let Some(h) = blocking.half %} Half are resolved within {{ h }}.{% endif %}</p>
 {% call c::blocking(blocking) %}{% endcall %}
 </section>
+
+<section aria-labelledby="streaks-h">
+<h2 id="streaks-h">The year in streaks</h2>
+<p class="muted">Every FCP proposed in the last 12 months ({{ streaks.rows.len() }}), one per row, oldest at the top: a thin grey line while it collected sign-offs, then a thick one for the 10-day clock, coloured by what was decided. Long grey tails are proposals stuck before the clock.</p>
+{% call c::streaks(layout.root, streaks) %}{% endcall %}
+</section>
 {% endblock %}
