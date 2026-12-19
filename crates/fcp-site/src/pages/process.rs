@@ -8,7 +8,7 @@ use fcp_model::{Disposition, Fcp, Team};
 use jiff::tz::TimeZone;
 use jiff::{SignedDuration, Timestamp};
 
-use super::charts::{Flow, Tide};
+use super::charts::{Flow, Tide, Waiting};
 use super::{Ctx, Layout, team_path};
 use crate::fmt::{date, days};
 
@@ -30,6 +30,7 @@ pub(crate) struct ProcessPage {
     pub trends: Vec<TeamTrend>,
     pub tide: Option<Tide>,
     pub flow: Option<Flow>,
+    pub waiting: Waiting,
 }
 
 pub(crate) struct TeamTrend {
@@ -164,6 +165,7 @@ impl<'a> Ctx<'a> {
             trends,
             tide: self.tide(),
             flow: self.flow(),
+            waiting: self.waiting(),
         }
     }
 

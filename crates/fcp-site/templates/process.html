@@ -23,6 +23,12 @@
 </section>
 {% endif %}
 
+<section aria-labelledby="wait-h" id="wait">
+<h2 id="wait-h">How long until the clock starts</h2>
+<p class="muted">Of the proposals made, the share still collecting sign-offs after a while. Proposals cancelled or still waiting count until they drop out. The grey line is all teams.</p>
+{% call c::waiting(waiting) %}{% endcall %}
+</section>
+
 {% if let Some(t) = tide %}
 <section aria-labelledby="tide">
 <h2 id="tide">How many are in flight</h2>

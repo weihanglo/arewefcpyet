@@ -2,7 +2,7 @@
 
 use std::collections::BTreeMap;
 
-use fcp_model::analysis::Status;
+use fcp_model::analysis::{Status, Wait, still_waiting};
 use fcp_model::{Disposition, IssueState, TransitionKind};
 use jiff::tz::TimeZone;
 use jiff::{SignedDuration, Timestamp};
@@ -18,6 +18,7 @@ pub(crate) struct Frame {
     pub left: String,
     pub right: String,
     pub top: String,
+    pub bottom: String,
     pub plot_height: String,
     /// Where x-axis labels sit.
     pub below: String,
@@ -35,6 +36,7 @@ impl Frame {
             left: px(left),
             right: px(w - right),
             top: px(top),
+            bottom: px(h - bottom),
             plot_height: px(h - top - bottom),
             below: px(h - bottom + 18.0),
             beside: px(left - 6.0),
@@ -50,6 +52,10 @@ impl Frame {
     /// Bottom to top up the plot.
     fn y(&self, domain: (f64, f64)) -> Scale {
         Scale::linear(domain, (self.edges[3], self.edges[2]))
+    }
+
+    fn log_x(&self, domain: (f64, f64)) -> Scale {
+        Scale::log(domain, (self.edges[0], self.edges[1]))
     }
 
     fn plot_width(&self) -> f64 {
@@ -112,7 +118,32 @@ pub(crate) struct Node {
     pub label_y: String,
 }
 
+/// The share of proposals still collecting sign-offs, by time since proposal.
+pub(crate) struct Waiting {
+    pub frame: Frame,
+    pub y_ticks: Vec<Tick>,
+    pub x_ticks: Vec<Tick>,
+    pub all: Curve,
+    pub teams: Vec<Curve>,
+    /// Shows the picked team's curve without JavaScript.
+    pub switch_css: String,
+}
+
+pub(crate) struct Curve {
+    pub id: String,
+    pub name: String,
+    pub points: String,
+    /// When half had started, if they have.
+    pub half: Option<String>,
+    pub note: Mark,
+    pub hits: Vec<Hit>,
+}
+
+/// Teams with fewer FCPs get no switch or curve of their own.
+const SWITCH_FROM: usize = 10;
+
 const WEEK: SignedDuration = SignedDuration::from_hours(7 * 24);
+const DAY: f64 = 86_400.0;
 
 /// Stages of the flow, column by column.
 #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
@@ -460,6 +491,165 @@ impl Ctx<'_> {
             bands,
             nodes: out_nodes,
         })
+    }
+}
+
+impl Ctx<'_> {
+    pub(super) fn waiting(&self) -> Waiting {
+        // Every 15% from six hours, smooth enough for a curve.
+        let grid: Vec<f64> = std::iter::successors(Some(0.25), |d| Some(d * 1.15))
+            .take_while(|&d| d <= 3650.0)
+            .collect();
+        let hover = [
+            (1.0, "1 day"),
+            (3.0, "3 days"),
+            (7.0, "1 week"),
+            (14.0, "2 weeks"),
+            (30.0, "1 month"),
+            (61.0, "2 months"),
+            (91.0, "3 months"),
+            (182.0, "6 months"),
+            (365.0, "1 year"),
+            (730.0, "2 years"),
+            (1095.0, "3 years"),
+            (1826.0, "5 years"),
+        ];
+        let frame = Frame::new(1000, 320, [14.0, 20.0, 28.0, 44.0]);
+        let x = frame.log_x((grid[0], 3650.0));
+        let y = frame.y((0.0, 1.0));
+        let after = |days: &[f64]| -> Vec<SignedDuration> {
+            days.iter()
+                .map(|d| SignedDuration::from_secs_f64(d * DAY))
+                .collect()
+        };
+        let (grid_after, hover_after) = (after(&grid), after(&hover.map(|(d, _)| d)));
+        // Each hover target reaches halfway, in log terms, to its neighbours.
+        let edges: Vec<f64> = std::iter::once(grid[0])
+            .chain(hover.windows(2).map(|w| (w[0].0 * w[1].0).sqrt()))
+            .chain([3650.0])
+            .collect();
+        let all_waits: Vec<Wait> = self.fcps().iter().map(|f| f.wait(self.now)).collect();
+        let all_hover = still_waiting(&all_waits, &hover_after);
+        let curve = |id: &str, name: &str, waits: &[Wait]| {
+            let shares = still_waiting(waits, &grid_after);
+            let on_hover = still_waiting(waits, &hover_after);
+            let half = grid
+                .iter()
+                .zip(&shares)
+                .find(|(_, s)| **s <= 0.5)
+                .map(|(d, _)| *d);
+            let six_months = 182.0;
+            let at_six = still_waiting(waits, &after(&[six_months]))[0];
+            // Teams are told apart by how many still wait at six months, all teams by its median.
+            let note = match half {
+                Some(d) if id.is_empty() => Mark {
+                    x: px(x.at(d) + 6.0),
+                    y: px(y.at(0.5) - 6.0),
+                    label: format!("all teams: half start within {}", span(d)),
+                },
+                _ => Mark {
+                    x: px(x.at(six_months) + 6.0),
+                    y: px(y.at(at_six) - 8.0),
+                    label: format!("{} still waiting after 6 months", percent(at_six)),
+                },
+            };
+            let hits = hover
+                .iter()
+                .zip(&on_hover)
+                .zip(&all_hover)
+                .zip(edges.windows(2))
+                .map(|((((_, label), share), all), edge)| {
+                    let compare = if id.is_empty() {
+                        String::new()
+                    } else {
+                        format!(" (all teams {})", percent(*all))
+                    };
+                    Hit {
+                        x: px(x.at(edge[0])),
+                        width: px(x.at(edge[1]) - x.at(edge[0])),
+                        ys: px(y.at(*share)),
+                        title: format!(
+                            "{name}: {} still waiting after {label}{compare}",
+                            percent(*share)
+                        ),
+                    }
+                })
+                .collect();
+            Curve {
+                id: id.to_owned(),
+                name: name.to_owned(),
+                points: points(grid.iter().zip(&shares).map(|(d, s)| (x.at(*d), y.at(*s)))),
+                half: half.map(span),
+                note,
+                hits,
+            }
+        };
+        let all = curve("", "All teams", &all_waits);
+        let mut teams: Vec<(usize, Curve)> = self
+            .ix
+            .data
+            .teams
+            .iter()
+            .filter_map(|t| {
+                let label = t.label.as_str();
+                let waits: Vec<Wait> = self
+                    .ix
+                    .fcps_of_team(label)
+                    .map(|f| f.wait(self.now))
+                    .collect();
+                (waits.len() >= SWITCH_FROM).then(|| (waits.len(), curve(label, &t.name, &waits)))
+            })
+            .collect();
+        teams.sort_by_key(|(n, _)| std::cmp::Reverse(*n));
+        let teams: Vec<Curve> = teams.into_iter().map(|(_, c)| c).collect();
+        let switch_css = teams
+            .iter()
+            .map(|c| {
+                format!(
+                    "#wait:has(#wait-{0}:checked) .t-{0}{{display:inline}}",
+                    c.id
+                )
+            })
+            .collect();
+        Waiting {
+            y_ticks: [0.0, 0.25, 0.5, 0.75, 1.0]
+                .into_iter()
+                .map(|s| Tick::new(y.at(s), percent(s)))
+                .collect(),
+            x_ticks: [
+                (1.0, "1 day"),
+                (7.0, "1 week"),
+                (30.0, "1 month"),
+                (182.0, "6 months"),
+                (365.0, "1 year"),
+                (1095.0, "3 years"),
+            ]
+            .into_iter()
+            .map(|(d, label)| Tick::new(x.at(d), label))
+            .collect(),
+            frame,
+            all,
+            teams,
+            switch_css,
+        }
+    }
+}
+
+fn percent(share: f64) -> String {
+    format!("{:.0}%", share * 100.0)
+}
+
+/// A wait in days, in the coarsest unit that keeps it readable.
+fn span(days: f64) -> String {
+    let unit = |n: f64, one: &str| {
+        let n = n.round() as i64;
+        format!("{n} {one}{}", if n == 1 { "" } else { "s" })
+    };
+    match days {
+        d if d < 1.0 => "under a day".to_owned(),
+        d if d < 60.0 => unit(d, "day"),
+        d if d < 730.0 => unit(d / 30.44, "month"),
+        d => unit(d / 365.25, "year"),
     }
 }
 

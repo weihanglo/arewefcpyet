@@ -3,20 +3,40 @@
 /// Maps a domain onto a range, clamping values outside the domain to its ends.
 #[derive(Debug, Clone, Copy)]
 pub(crate) struct Scale {
+    log: bool,
     domain: (f64, f64),
     range: (f64, f64),
 }
 
 impl Scale {
     pub(crate) fn linear(domain: (f64, f64), range: (f64, f64)) -> Self {
-        Self { domain, range }
+        Self {
+            log: false,
+            domain,
+            range,
+        }
+    }
+
+    /// The domain must be positive.
+    pub(crate) fn log(domain: (f64, f64), range: (f64, f64)) -> Self {
+        Self {
+            log: true,
+            domain,
+            range,
+        }
     }
 
     pub(crate) fn at(&self, v: f64) -> f64 {
+        let f = |x: f64| if self.log { x.log10() } else { x };
         let (d0, d1) = self.domain;
         let (r0, r1) = self.range;
         let v = v.clamp(d0.min(d1), d0.max(d1));
-        let t = if d1 == d0 { 0.0 } else { (v - d0) / (d1 - d0) };
+        let span = f(d1) - f(d0);
+        let t = if span == 0.0 {
+            0.0
+        } else {
+            (f(v) - f(d0)) / span
+        };
         r0 + t * (r1 - r0)
     }
 }

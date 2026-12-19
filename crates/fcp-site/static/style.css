@@ -247,6 +247,17 @@ th[aria-sort=ascending] .sort::after, .reviewers[open] summary > span:first-chil
 .k-wait { fill: color-mix(in srgb, var(--edge) 45%, transparent); background: color-mix(in srgb, var(--edge) 45%, transparent); }
 .k-fcp { fill: var(--accent); background: var(--accent); }
 .tide .outline { fill: none; stroke: var(--edge); }
+.pick { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+.pick label { border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; font-size: 13px; cursor: pointer; user-select: none; }
+.pick input { position: absolute; opacity: 0; pointer-events: none; }
+.pick label:has(input:checked) { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.pick label:has(input:checked) .muted { color: inherit; opacity: .75; }
+.pick label:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.still-waiting polyline { fill: none; stroke-width: 2; }
+.still-waiting .all polyline { stroke: var(--edge); }
+.still-waiting .team { display: none; }
+.still-waiting .team polyline { stroke: var(--accent); stroke-width: 2.5; }
+#wait:has(.pick input:not([value=""]):checked) .all .lbl { display: none; }
 .flow .band { opacity: .55; transition: opacity .15s; }
 .flow:has(.band:hover) .band { opacity: .15; }
 .flow .band:hover { opacity: .9; }
