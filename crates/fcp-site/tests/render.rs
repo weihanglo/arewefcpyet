@@ -69,7 +69,6 @@ concerns/index.html
 followup/index.html
 stats/index.html
 process.html
-lab/index.html
 about/index.html
 teams/index.html
 people/index.html
@@ -235,7 +234,6 @@ fn pages() {
         "index.html",
         "concerns/index.html",
         "stats/index.html",
-        "lab/index.html",
         "teams/T-cargo/index.html",
         "people/epage/index.html",
         "fcp/rust-lang/rust/91759/index.html",

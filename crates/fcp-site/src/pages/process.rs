@@ -1,4 +1,4 @@
-//! How FCPs went: by team, and by year.
+//! The stats page: how FCPs go, in charts.
 
 use askama::Template;
 use fcp_model::analysis::Outcome;

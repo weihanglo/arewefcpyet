@@ -1,4 +1,4 @@
-//! Charts shared by the process page and the lab.
+//! Charts for the stats page.
 
 use std::collections::BTreeMap;
 
