@@ -204,6 +204,25 @@ pub(crate) struct WeekCell {
     pub title: String,
 }
 
+/// How long concerns took to resolve, and how long open ones have waited.
+pub(crate) struct Blocking {
+    pub raised: String,
+    pub open: usize,
+    /// When half had been resolved.
+    pub half: Option<String>,
+    pub rows: Vec<BlockRow>,
+    /// The most repeated names, and how often.
+    pub names: Vec<(String, usize)>,
+}
+
+pub(crate) struct BlockRow {
+    pub span: &'static str,
+    pub resolved: usize,
+    pub resolved_width: String,
+    pub open: usize,
+    pub open_width: String,
+}
+
 const WEEKDAYS: [&str; 7] = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
 /// What each year decided, stacked by outcome.
@@ -1477,6 +1496,84 @@ impl Ctx<'_> {
             left,
             top,
             cell,
+        }
+    }
+}
+
+impl Ctx<'_> {
+    pub(super) fn blocking(&self) -> Blocking {
+        const SPANS: [(f64, &str); 7] = [
+            (1.0, "under a day"),
+            (7.0, "1–7 days"),
+            (30.0, "1–4 weeks"),
+            (91.0, "1–3 months"),
+            (365.0, "3–12 months"),
+            (1095.0, "1–3 years"),
+            (f64::INFINITY, "3 years or more"),
+        ];
+        let bucket = |d: f64| {
+            SPANS
+                .iter()
+                .position(|(below, _)| d < *below)
+                .unwrap_or(SPANS.len() - 1)
+        };
+        let days = |from: Timestamp, to: Timestamp| to.duration_since(from).as_secs_f64() / DAY;
+        let (mut resolved, mut open) = ([0usize; 7], [0usize; 7]);
+        let mut resolved_days = Vec::new();
+        let mut raised = 0;
+        let mut names: BTreeMap<String, usize> = BTreeMap::new();
+        for f in self.fcps() {
+            for c in &f.concerns {
+                let name = c.name.trim().to_lowercase();
+                if !name.is_empty() {
+                    *names.entry(name).or_default() += 1;
+                }
+                let Some(r) = &c.raised else { continue };
+                raised += 1;
+                match &c.state {
+                    ConcernState::Resolved {
+                        resolution: Some(a),
+                    } => {
+                        let d = days(r.at, a.at);
+                        resolved_days.push(d);
+                        resolved[bucket(d)] += 1;
+                    }
+                    // Concerns left on an FCP that ended block nothing.
+                    ConcernState::Active if f.status().is_live() => {
+                        open[bucket(days(r.at, self.now))] += 1
+                    }
+                    _ => {}
+                }
+            }
+        }
+        resolved_days.sort_by(f64::total_cmp);
+        let top = resolved
+            .iter()
+            .chain(&open)
+            .copied()
+            .max()
+            .unwrap_or(0)
+            .max(1);
+        let width = |n: usize| format!("{:.1}%", n as f64 / top as f64 * 100.0);
+        let mut names: Vec<(String, usize)> = names.into_iter().collect();
+        names.sort_by(|a, b| b.1.cmp(&a.1).then_with(|| a.0.cmp(&b.0)));
+        names.truncate(24);
+        Blocking {
+            raised: thousands(raised as i64),
+            open: open.iter().sum(),
+            half: resolved_days.get(resolved_days.len() / 2).map(|d| span(*d)),
+            rows: SPANS
+                .iter()
+                .enumerate()
+                .map(|(i, (_, span))| BlockRow {
+                    span,
+                    resolved: resolved[i],
+                    resolved_width: width(resolved[i]),
+                    open: open[i],
+                    open_width: width(open[i]),
+                })
+                .collect(),
+            names,
         }
     }
 }

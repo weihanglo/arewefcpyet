@@ -306,6 +306,15 @@ th[aria-sort=ascending] .sort::after, .reviewers[open] summary > span:first-chil
 #week:has(#week-proposed:checked) .k-proposed, #week:has(#week-started:checked) .k-started,
 #week:has(#week-raised:checked) .k-raised, #week:has(#week-resolved:checked) .k-resolved { display: block; }
 .week rect:hover { stroke: var(--ink); stroke-width: 2; }
+.hist { display: grid; gap: 4px; max-width: 820px; margin: 12px 0; }
+.hrow { display: grid; grid-template-columns: 110px 1fr 44px 1fr 44px; gap: 8px; align-items: center; font-size: 13px; }
+.hrow.head { color: var(--muted); }
+.hb { height: 14px; }
+.hb i { display: block; height: 100%; min-width: 1px; border-radius: 0 4px 4px 0; }
+.b-res { background: var(--c-merge); }
+.b-open { background: var(--concern); }
+.names { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.names span { border: 1px solid var(--line); border-radius: 6px; padding: 3px 9px; font-size: clamp(12px, calc(12px + var(--n) * .5px), 28px); }
 button.tz { border: 1px solid var(--line); border-radius: 999px; padding: 2px 12px; background: var(--panel); color: var(--ink); font: inherit; font-size: 13px; cursor: pointer; }
 .w0 { --w: 8%; }
 .w1 { --w: 25%; }
