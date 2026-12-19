@@ -222,3 +222,14 @@
 </svg>
 </div>
 {% endmacro %}
+
+{% macro ridges(r) %}
+<div class="hscroll">
+<svg class="viz ridges" viewBox="0 0 {{ r.frame.width }} {{ r.frame.height }}" role="img" aria-label="Days to start for each year's proposals, as ridgelines{% for w in r.rows %}; {{ w.title }}{% endfor %}">
+{% for t in r.x_ticks %}<line class="grid" x1="{{ t.pos }}" x2="{{ t.pos }}" y1="0" y2="{{ r.frame.bottom }}"/><text x="{{ t.pos }}" y="{{ r.frame.below }}" text-anchor="middle">{{ t.label }}</text>
+{% endfor %}
+{% for w in r.rows %}<g class="ridge"><polygon points="{{ w.area }}"/>{% if let Some(m) = w.median %}<line class="med" x1="{{ m }}" x2="{{ m }}" y1="{{ w.base }}" y2="{{ w.tick_top }}"/>{% endif %}<text x="{{ r.frame.beside }}" y="{{ w.base }}" dy="-3" text-anchor="end">{{ w.year }}</text><text class="note" x="{{ r.frame.right }}" dx="10" y="{{ w.base }}" dy="-3">{{ w.note }}</text><title>{{ w.title }}</title></g>
+{% endfor %}
+</svg>
+</div>
+{% endmacro %}

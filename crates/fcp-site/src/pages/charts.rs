@@ -416,6 +416,24 @@ pub(crate) struct CostCurve {
     pub note: Option<Mark>,
 }
 
+/// How long proposals took to start, spread out year by year.
+pub(crate) struct Ridges {
+    pub frame: Frame,
+    pub x_ticks: Vec<Tick>,
+    pub rows: Vec<Ridge>,
+}
+
+pub(crate) struct Ridge {
+    pub year: i16,
+    pub base: String,
+    pub area: String,
+    pub median: Option<String>,
+    /// Where the median tick ends above the baseline.
+    pub tick_top: String,
+    pub note: String,
+    pub title: String,
+}
+
 /// How an FCP ended, bottom to top in a stack.
 #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 enum Decided {
@@ -1094,6 +1112,119 @@ impl Ctx<'_> {
             curves,
             hits,
         }
+    }
+}
+
+/// The value of a sampled curve at `days`, from the nearest sample.
+fn curve_at(at: &[f64], curve: &[f64], days: f64) -> f64 {
+    let i = at.partition_point(|a| *a < days).min(curve.len() - 1);
+    curve[i]
+}
+
+impl Ctx<'_> {
+    pub(super) fn ridges(&self) -> Option<Ridges> {
+        const SAMPLES: usize = 160;
+        // Fast starts run from seconds to hours, so the scale starts at a minute.
+        let (low, high) = (1.0 / 1440.0_f64, 3650.0_f64);
+        // Kernel width in decades: narrow enough to keep a week apart from a month.
+        let width = 0.15;
+        // Per proposal year: days to start of those that started, and how many never did.
+        let mut years: BTreeMap<i16, (Vec<f64>, usize)> = BTreeMap::new();
+        for f in self.fcps() {
+            let year = TimeZone::UTC.to_datetime(f.proposed_at).year();
+            let wait = f.wait(self.now);
+            let entry = years.entry(year).or_default();
+            if wait.started {
+                entry.0.push(wait.waited.as_secs_f64() / DAY);
+            } else {
+                entry.1 += 1;
+            }
+        }
+        let at: Vec<f64> = (0..SAMPLES)
+            .map(|i| low * (high / low).powf(i as f64 / (SAMPLES - 1) as f64))
+            .collect();
+        let density = |days: &[f64]| -> Vec<f64> {
+            let logs: Vec<f64> = days.iter().map(|d| d.clamp(low, high).log10()).collect();
+            let norm = (logs.len().max(1) as f64) * width * std::f64::consts::TAU.sqrt();
+            at.iter()
+                .map(|x| {
+                    let x = x.log10();
+                    logs.iter()
+                        .map(|l| (-0.5 * ((x - l) / width).powi(2)).exp())
+                        .sum::<f64>()
+                        / norm
+                })
+                .collect()
+        };
+        let curves: Vec<(i16, Vec<f64>)> = years
+            .iter()
+            .map(|(&y, (days, _))| (y, density(days)))
+            .collect();
+        // Small years would set a spiky scale; theirs is capped instead.
+        let top = curves
+            .iter()
+            .filter(|(year, _)| years[year].0.len() >= 100)
+            .flat_map(|(_, c)| c.iter().copied())
+            .fold(0.0, f64::max)
+            .max(f64::EPSILON);
+        let (pitch, reach) = (34.0, 46.0);
+        let frame = Frame::new(
+            1000,
+            (reach + pitch * curves.len() as f64 + 30.0) as u32,
+            [reach, 170.0, 28.0, 56.0],
+        );
+        let x = frame.log_x((low, high));
+        let rows = curves
+            .iter()
+            .enumerate()
+            .map(|(i, (year, curve))| {
+                let base = reach + pitch * (i as f64 + 1.0);
+                let lift = |v: f64| base - (v / top).min(1.15) * reach;
+                let (days, never) = &years[year];
+                let mut sorted = days.clone();
+                sorted.sort_by(f64::total_cmp);
+                let median = sorted.get(sorted.len() / 2).copied();
+                let total = days.len() + never;
+                Ridge {
+                    year: *year,
+                    base: px(base),
+                    area: points(
+                        std::iter::once((x.at(low), base))
+                            .chain(at.iter().zip(curve).map(|(d, v)| (x.at(*d), lift(*v))))
+                            .chain([(x.at(high), base)]),
+                    ),
+                    median: median.map(|d| px(x.at(d))),
+                    // The tick rises to the ridge, so the year below hides only its foot.
+                    tick_top: px(median.map_or(base, |d| lift(curve_at(&at, curve, d)))),
+                    note: format!(
+                        "{} · {} never started",
+                        thousands(total as i64),
+                        percent(*never as f64 / total.max(1) as f64)
+                    ),
+                    title: format!(
+                        "{year}: {} proposed, {} started{}",
+                        total,
+                        days.len(),
+                        median.map_or(String::new(), |d| format!(", half within {}", span(d)))
+                    ),
+                }
+            })
+            .collect::<Vec<_>>();
+        (!rows.is_empty()).then(|| Ridges {
+            x_ticks: [
+                (1.0 / 1440.0, "1 minute"),
+                (1.0 / 24.0, "1 hour"),
+                (1.0, "1 day"),
+                (7.0, "1 week"),
+                (30.0, "1 month"),
+                (365.0, "1 year"),
+            ]
+            .into_iter()
+            .map(|(d, label)| Tick::new(x.at(d), label))
+            .collect(),
+            frame,
+            rows,
+        })
     }
 }
 

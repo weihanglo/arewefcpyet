@@ -114,4 +114,12 @@
 <p class="muted">Of the proposals made, the share still collecting sign-offs after a while, split by whether a concern was raised before the clock started. Proposals cancelled or still waiting count until they drop out. Concerns land on harder proposals, so this shows the gap, not what a concern alone causes.</p>
 {% call c::concern_cost(concern_cost) %}{% endcall %}
 </section>
+{% if let Some(r) = ridges %}
+
+<section aria-labelledby="ridges-h">
+<h2 id="ridges-h">How the wait spread out</h2>
+<p class="muted">For each year's proposals, how long those that started waited for the clock, on a log scale; the tick is the median. Ridges show the shape a single median hides: whether everything slowed down, or a long tail grew. On the right, how many were proposed and the share that never started. The latest year is still filling in: proposals waiting now are not here yet.</p>
+{% call c::ridges(r) %}{% endcall %}
+</section>
+{% endif %}
 {% endblock %}

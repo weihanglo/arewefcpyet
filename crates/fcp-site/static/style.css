@@ -356,6 +356,10 @@ th[aria-sort=ascending] .sort::after, .reviewers[open] summary > span:first-chil
 .cost .clear polyline { stroke: var(--edge); stroke-width: 2.5; }
 .swatch.met { background: var(--concern); }
 .swatch.clear { background: var(--edge); }
+.ridges polygon { fill: color-mix(in srgb, var(--accent) 22%, var(--bg)); stroke: var(--accent); stroke-width: 1.2; stroke-linejoin: round; }
+.ridges .ridge:hover polygon { fill: color-mix(in srgb, var(--accent) 45%, var(--bg)); }
+.ridges .med { stroke: var(--ink); stroke-width: 2; }
+.ridges .note { fill: var(--muted); }
 button.tz { border: 1px solid var(--line); border-radius: 999px; padding: 2px 12px; background: var(--panel); color: var(--ink); font: inherit; font-size: 13px; cursor: pointer; }
 .w0 { --w: 8%; }
 .w1 { --w: 25%; }
