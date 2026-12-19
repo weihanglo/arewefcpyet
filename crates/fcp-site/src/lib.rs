@@ -2,6 +2,7 @@
 //!
 //! Rendering is pure: the same dataset and clock give the same pages.
 
+mod chart;
 mod feed;
 mod fmt;
 mod pages;

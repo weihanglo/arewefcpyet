@@ -8,6 +8,7 @@ use fcp_model::{Disposition, Fcp, Team};
 use jiff::tz::TimeZone;
 use jiff::{SignedDuration, Timestamp};
 
+use super::charts::Tide;
 use super::{Ctx, Layout, team_path};
 use crate::fmt::{date, days};
 
@@ -27,6 +28,7 @@ pub(crate) struct ProcessPage {
     pub years: Vec<YearRow>,
     /// Large teams, on a shared scale.
     pub trends: Vec<TeamTrend>,
+    pub tide: Option<Tide>,
 }
 
 pub(crate) struct TeamTrend {
@@ -159,6 +161,7 @@ impl<'a> Ctx<'a> {
             all_time: by_team(Timestamp::MIN),
             years,
             trends,
+            tide: self.tide(),
         }
     }
 

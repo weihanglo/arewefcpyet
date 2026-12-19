@@ -3,6 +3,7 @@
 //! Everything a template prints is formatted here,
 //! so templates only arrange it.
 
+mod charts;
 mod process;
 
 use std::collections::{BTreeMap, BTreeSet};

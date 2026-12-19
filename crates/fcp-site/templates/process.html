@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% import "macros.html" as m %}
+{% import "charts.html" as c %}
 {% block content %}
 <div>
 <nav class="crumbs" aria-label="Breadcrumb"><a href="{{ layout.root }}">Overview</a> / How FCPs go</nav>
@@ -13,6 +14,14 @@
 <div class="stat"><div class="k">Every box ticked</div><div class="v">{{ overall.unanimous }}</div><div class="s">{{ overall.unanimous_of }} started unanimous</div></div>
 <div class="stat"><div class="k">Sent back</div><div class="v">{{ overall.reverted }}</div><div class="s">{{ overall.reverted_of }} got a concern during the 10 days</div></div>
 </section>
+
+{% if let Some(t) = tide %}
+<section aria-labelledby="tide">
+<h2 id="tide">How many are in flight</h2>
+<p class="muted">Live FCPs each week, collecting sign-offs or in the 10-day clock.</p>
+{% call c::tide(t) %}{% endcall %}
+</section>
+{% endif %}
 
 <section aria-labelledby="years">
 <h2 id="years">What they decided, by year</h2>

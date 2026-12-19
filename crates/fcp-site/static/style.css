@@ -229,6 +229,18 @@ th[aria-sort=ascending] .sort::after, .reviewers[open] summary > span:first-chil
 .chart.mini figcaption .muted { font-weight: 400; font-size: 13px; }
 .chart.mini .bars { margin: 8px 0 0; }
 .chart.mini .p { height: 72px; }
+.viz { display: block; width: 100%; height: auto; margin: 8px 0; overflow: visible; }
+.viz text { font-size: 11px; fill: var(--muted); }
+.viz .lbl { font-size: 12px; fill: var(--ink); }
+.viz .grid { stroke: var(--line); }
+.viz .mark { fill: var(--ink); stroke: var(--bg); stroke-width: 2; }
+.viz .hits rect { fill: transparent; }
+.viz .hits rect:hover { fill: color-mix(in srgb, var(--ink) 12%, transparent); }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; color: var(--muted); }
+.legend .swatch { display: inline-block; width: 12px; height: 12px; margin-right: 6px; border-radius: 3px; vertical-align: -1px; }
+.k-wait { fill: color-mix(in srgb, var(--edge) 45%, transparent); background: color-mix(in srgb, var(--edge) 45%, transparent); }
+.k-fcp { fill: var(--accent); background: var(--accent); }
+.tide .outline { fill: none; stroke: var(--edge); }
 .more > summary { cursor: pointer; font-size: 14px; color: var(--link); margin: 8px 0; }
 
 @media (max-width: 1120px) {

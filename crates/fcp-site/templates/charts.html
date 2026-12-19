@@ -1,0 +1,15 @@
+{% macro tide(t) %}
+<div class="legend"><span><i class="swatch k-wait"></i>collecting sign-offs</span><span><i class="swatch k-fcp"></i>in the 10-day clock</span></div>
+<svg class="viz tide" viewBox="0 0 {{ t.frame.width }} {{ t.frame.height }}" role="img" aria-label="{{ t.label }}">
+{% for k in t.y_ticks %}<line class="grid" x1="{{ t.frame.left }}" x2="{{ t.frame.right }}" y1="{{ k.pos }}" y2="{{ k.pos }}"/><text x="{{ t.frame.beside }}" y="{{ k.pos }}" dy="4" text-anchor="end">{{ k.label }}</text>
+{% endfor %}
+{% for k in t.x_ticks %}<text x="{{ k.pos }}" y="{{ t.frame.below }}" text-anchor="middle">{{ k.label }}</text>
+{% endfor %}
+<polygon class="k-wait" points="{{ t.waiting }}"/>
+<polygon class="k-fcp" points="{{ t.in_fcp }}"/>
+<polyline class="outline" points="{{ t.outline }}"/>
+{% for m in t.marks %}<circle class="mark" cx="{{ m.x }}" cy="{{ m.y }}" r="4"/><text class="lbl" x="{{ m.x }}" y="{{ m.y }}" dx="-8" dy="-10" text-anchor="end">{{ m.label }}</text>
+{% endfor %}
+<g class="hits">{% for w in t.weeks %}<rect x="{{ w.x }}" y="{{ t.frame.top }}" width="{{ w.width }}" height="{{ t.frame.plot_height }}" data-ys="{{ w.ys }}"><title>{{ w.title }}</title></rect>{% endfor %}</g>
+</svg>
+{% endmacro %}
