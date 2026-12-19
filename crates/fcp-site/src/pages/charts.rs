@@ -84,10 +84,11 @@ pub(crate) struct Mark {
     pub label: String,
 }
 
-/// A hover target spanning the plot's height, with the y of each series at its x.
+/// A hover target spanning the plot's height, with the y of each series at `cx`.
 pub(crate) struct Hit {
     pub x: String,
     pub width: String,
+    pub cx: String,
     pub ys: String,
     pub title: String,
 }
@@ -448,6 +449,7 @@ impl Ctx<'_> {
                 Hit {
                     x: px(at(t) - width / 2.0),
                     width: px(width),
+                    cx: px(at(t)),
                     ys: format!("{} {}", px(tops[i].1), px(fcp_line[i].1)),
                     title: format!(
                         "{when}: {} collecting sign-offs, {} in the 10-day clock",
@@ -714,7 +716,7 @@ impl Ctx<'_> {
                 .zip(&on_hover)
                 .zip(&all_hover)
                 .zip(edges.windows(2))
-                .map(|((((_, label), share), all), edge)| {
+                .map(|((((days, label), share), all), edge)| {
                     let compare = if id.is_empty() {
                         String::new()
                     } else {
@@ -723,6 +725,7 @@ impl Ctx<'_> {
                     Hit {
                         x: px(x.at(edge[0])),
                         width: px(x.at(edge[1]) - x.at(edge[0])),
+                        cx: px(x.at(*days)),
                         ys: px(y.at(*share)),
                         title: format!(
                             "{name}: {} still waiting after {label}{compare}",

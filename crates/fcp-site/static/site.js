@@ -322,6 +322,32 @@
     addEventListener("scroll", () => (tip.hidden = true), { passive: true });
   }
 
+  // Line charts: follow the pointer with a rule, and a dot on each line.
+  const svgNs = "http://www.w3.org/2000/svg";
+  const svgEl = (name, attrs) => {
+    const el = document.createElementNS(svgNs, name);
+    for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+    return el;
+  };
+  for (const svg of document.querySelectorAll("svg.viz:has([data-ys])")) {
+    const cross = svgEl("g", { class: "cross" });
+    cross.style.display = "none";
+    svg.append(cross);
+    svg.addEventListener("pointerover", (event) => {
+      const hit = event.target.closest("[data-ys]");
+      if (!hit) return;
+      const x = hit.dataset.x;
+      const top = Number(hit.getAttribute("y"));
+      const bottom = top + Number(hit.getAttribute("height"));
+      cross.replaceChildren(
+        svgEl("line", { x1: x, x2: x, y1: top, y2: bottom }),
+        ...hit.dataset.ys.split(" ").map((y) => svgEl("circle", { cx: x, cy: y, r: 4 })),
+      );
+      cross.style.display = "";
+    });
+    svg.addEventListener("pointerleave", () => (cross.style.display = "none"));
+  }
+
   // Remember the list URL, including filters, without adding it to shared issue links.
   const back = document.querySelector("[data-back]");
   if (back && document.referrer) {
