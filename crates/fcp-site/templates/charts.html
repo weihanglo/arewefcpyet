@@ -13,3 +13,14 @@
 <g class="hits">{% for w in t.weeks %}<rect x="{{ w.x }}" y="{{ t.frame.top }}" width="{{ w.width }}" height="{{ t.frame.plot_height }}" data-ys="{{ w.ys }}"><title>{{ w.title }}</title></rect>{% endfor %}</g>
 </svg>
 {% endmacro %}
+
+{% macro flow(f) %}
+<div class="hscroll">
+<svg class="viz flow" style="min-width: 720px" viewBox="0 0 {{ f.width }} {{ f.height }}" role="img" aria-label="{{ f.label }}">
+{% for b in f.bands %}<path class="band {{ b.class }}" d="{{ b.d }}"><title>{{ b.title }}</title></path>
+{% endfor %}
+{% for n in f.nodes %}<rect class="{{ n.class }}" x="{{ n.x }}" y="{{ n.y }}" width="14" height="{{ n.height }}"><title>{{ n.name }}: {{ n.count }}</title></rect><text class="lbl" x="{{ n.label_x }}" y="{{ n.label_y }}">{{ n.name }} <tspan>{{ n.count }}</tspan></text>
+{% endfor %}
+</svg>
+</div>
+{% endmacro %}

@@ -15,6 +15,14 @@
 <div class="stat"><div class="k">Sent back</div><div class="v">{{ overall.reverted }}</div><div class="s">{{ overall.reverted_of }} got a concern during the 10 days</div></div>
 </section>
 
+{% if let Some(f) = flow %}
+<section aria-labelledby="flow">
+<h2 id="flow">Where every proposal ends up</h2>
+<p class="muted">Every FCP from proposal to outcome, and whether its issue was closed after the decision. {{ f.reverted }} were sent back by a concern at least once on the way.</p>
+{% call c::flow(f) %}{% endcall %}
+</section>
+{% endif %}
+
 {% if let Some(t) = tide %}
 <section aria-labelledby="tide">
 <h2 id="tide">How many are in flight</h2>

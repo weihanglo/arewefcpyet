@@ -1,12 +1,15 @@
 //! Charts shared by the process page and the lab.
 
+use std::collections::BTreeMap;
+
 use fcp_model::analysis::Status;
+use fcp_model::{Disposition, IssueState, TransitionKind};
 use jiff::tz::TimeZone;
 use jiff::{SignedDuration, Timestamp};
 
 use super::Ctx;
 use crate::chart::{Scale, Tick, points, px, round_up};
-use crate::fmt::date;
+use crate::fmt::{date, thousands};
 
 /// The plot area inside a chart's viewBox.
 pub(crate) struct Frame {
@@ -82,7 +85,107 @@ pub(crate) struct Hit {
     pub title: String,
 }
 
+/// Every FCP from proposal to outcome, as bands between stages.
+pub(crate) struct Flow {
+    pub width: u32,
+    pub height: u32,
+    pub label: String,
+    pub reverted: usize,
+    pub bands: Vec<Band>,
+    pub nodes: Vec<Node>,
+}
+
+pub(crate) struct Band {
+    pub d: String,
+    pub class: &'static str,
+    pub title: String,
+}
+
+pub(crate) struct Node {
+    pub x: String,
+    pub y: String,
+    pub height: String,
+    pub class: &'static str,
+    pub name: &'static str,
+    pub count: String,
+    pub label_x: String,
+    pub label_y: String,
+}
+
 const WEEK: SignedDuration = SignedDuration::from_hours(7 * 24);
+
+/// Stages of the flow, column by column.
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+enum Stage {
+    Proposed,
+    Started,
+    ClosedBefore,
+    CancelledBefore,
+    Waiting,
+    Merged,
+    Closed,
+    Postponed,
+    ClosedEarly,
+    CancelledAfter,
+    InFcp,
+    SentBack,
+    IssueClosed,
+    IssueOpen,
+}
+
+impl Stage {
+    const COLUMNS: [&'static [Stage]; 4] = [
+        &[Stage::Proposed],
+        &[
+            Stage::Started,
+            Stage::ClosedBefore,
+            Stage::CancelledBefore,
+            Stage::Waiting,
+        ],
+        &[
+            Stage::Merged,
+            Stage::Closed,
+            Stage::Postponed,
+            Stage::ClosedEarly,
+            Stage::CancelledAfter,
+            Stage::InFcp,
+            Stage::SentBack,
+        ],
+        &[Stage::IssueClosed, Stage::IssueOpen],
+    ];
+
+    fn name(self) -> &'static str {
+        match self {
+            Stage::Proposed => "Proposed",
+            Stage::Started => "Clock started",
+            Stage::ClosedBefore => "Issue closed before starting",
+            Stage::CancelledBefore => "Cancelled before starting",
+            Stage::Waiting => "Still collecting sign-offs",
+            Stage::Merged => "Merged",
+            Stage::Closed => "Closed",
+            Stage::Postponed => "Postponed",
+            Stage::ClosedEarly => "Issue closed during the clock",
+            Stage::CancelledAfter => "Cancelled after starting",
+            Stage::InFcp => "In the clock now",
+            Stage::SentBack => "Sent back, waiting again",
+            Stage::IssueClosed => "Issue closed",
+            Stage::IssueOpen => "Decided, issue still open",
+        }
+    }
+
+    fn class(self) -> &'static str {
+        match self {
+            Stage::Proposed | Stage::Started | Stage::IssueClosed => "n-all",
+            Stage::ClosedBefore | Stage::CancelledBefore | Stage::CancelledAfter => "n-gone",
+            Stage::Waiting | Stage::InFcp | Stage::SentBack => "n-live",
+            Stage::Merged => "n-merge",
+            Stage::Closed => "n-close",
+            Stage::Postponed => "n-postpone",
+            Stage::ClosedEarly => "n-early",
+            Stage::IssueOpen => "n-follow",
+        }
+    }
+}
 
 impl Ctx<'_> {
     pub(super) fn tide(&self) -> Option<Tide> {
@@ -194,6 +297,168 @@ impl Ctx<'_> {
             outline: points(tops),
             marks,
             weeks,
+        })
+    }
+}
+
+impl Ctx<'_> {
+    pub(super) fn flow(&self) -> Option<Flow> {
+        let mut paths: Vec<Vec<Stage>> = Vec::new();
+        for f in self.fcps() {
+            let mut path = vec![Stage::Proposed];
+            let status = f.status();
+            let closed_issue =
+                f.transitions.last().map(|t| &t.kind) == Some(&TransitionKind::IssueClosed);
+            // A few FCPs finished without rfcbot's start comment.
+            let started = f.started_at().is_some() || matches!(status, Status::Finished { .. });
+            if !started {
+                path.push(match status {
+                    Status::Cancelled { .. } if closed_issue => Stage::ClosedBefore,
+                    Status::Cancelled { .. } => Stage::CancelledBefore,
+                    _ => Stage::Waiting,
+                });
+            } else {
+                path.push(Stage::Started);
+                path.push(match status {
+                    Status::Finished { .. } => match f.disposition {
+                        Disposition::Merge => Stage::Merged,
+                        Disposition::Close => Stage::Closed,
+                        Disposition::Postpone => Stage::Postponed,
+                    },
+                    Status::ClosedEarly { .. } => Stage::ClosedEarly,
+                    Status::Cancelled { .. } => Stage::CancelledAfter,
+                    Status::InFcp { .. } => Stage::InFcp,
+                    Status::Proposed => Stage::SentBack,
+                });
+                if matches!(status, Status::Finished { .. }) {
+                    let open = self
+                        .ix
+                        .issue(&f.issue)
+                        .is_some_and(|i| i.state == IssueState::Open);
+                    path.push(if open {
+                        Stage::IssueOpen
+                    } else {
+                        Stage::IssueClosed
+                    });
+                }
+            }
+            paths.push(path);
+        }
+        let total = paths.len();
+        if total == 0 {
+            return None;
+        }
+        let mut nodes: BTreeMap<Stage, usize> = Default::default();
+        let mut links: BTreeMap<(Stage, Stage), usize> = Default::default();
+        for path in &paths {
+            for s in path {
+                *nodes.entry(*s).or_default() += 1;
+            }
+            for w in path.windows(2) {
+                *links.entry((w[0], w[1])).or_default() += 1;
+            }
+        }
+
+        let (width, height, top, gap, node_w) = (1000u32, 460.0, 10.0, 18.0, 14.0);
+        let columns = [10.0, 280.0, 550.0, 800.0];
+        let scale = (height - 2.0 * top - gap * 6.0) / total as f64;
+        // Top of each node, and how far its outgoing and incoming bands have stacked.
+        let mut place: BTreeMap<Stage, (f64, f64, f64, f64)> = Default::default();
+        let mut out_nodes = Vec::new();
+        for (col, stages) in Stage::COLUMNS.iter().enumerate() {
+            let mut y = top;
+            for &stage in *stages {
+                let Some(&n) = nodes.get(&stage) else {
+                    continue;
+                };
+                let h = (n as f64 * scale).max(1.5);
+                let x = columns[col];
+                place.insert(stage, (x, y, 0.0, 0.0));
+                out_nodes.push(Node {
+                    x: px(x),
+                    y: px(y),
+                    height: px(h),
+                    class: stage.class(),
+                    name: stage.name(),
+                    count: thousands(n as i64),
+                    label_x: px(x + node_w + 6.0),
+                    label_y: px(y + (h / 2.0).min(12.0) + 4.0),
+                });
+                y += h + gap;
+            }
+        }
+        let mut bands = Vec::new();
+        for (&(a, b), &n) in &links {
+            let h = (n as f64 * scale).max(1.0);
+            let (xa, ya) = {
+                let p = place.get_mut(&a)?;
+                let at = (p.0 + node_w, p.1 + p.2);
+                p.2 += h;
+                at
+            };
+            let (xb, yb) = {
+                let p = place.get_mut(&b)?;
+                let at = (p.0, p.1 + p.3);
+                p.3 += h;
+                at
+            };
+            let xm = (xa + xb) / 2.0;
+            let from = nodes[&a];
+            bands.push(Band {
+                d: format!(
+                    "M{},{} C{},{} {},{} {},{} L{},{} C{},{} {},{} {},{} Z",
+                    px(xa),
+                    px(ya),
+                    px(xm),
+                    px(ya),
+                    px(xm),
+                    px(yb),
+                    px(xb),
+                    px(yb),
+                    px(xb),
+                    px(yb + h),
+                    px(xm),
+                    px(yb + h),
+                    px(xm),
+                    px(ya + h),
+                    px(xa),
+                    px(ya + h),
+                ),
+                class: b.class(),
+                title: format!(
+                    "{} → {}: {} ({}% of {})",
+                    a.name(),
+                    b.name(),
+                    thousands(n as i64),
+                    (n * 100 + from / 2) / from,
+                    thousands(from as i64),
+                ),
+            });
+        }
+        let reverted = self
+            .fcps()
+            .iter()
+            .filter(|f| {
+                f.transitions
+                    .iter()
+                    .any(|t| matches!(t.kind, TransitionKind::Reverted { .. }))
+            })
+            .count();
+        Some(Flow {
+            width,
+            height: height as u32,
+            label: format!(
+                "Where all {} FCPs ended up: {} merged, {} still live",
+                thousands(total as i64),
+                thousands(nodes.get(&Stage::Merged).copied().unwrap_or(0) as i64),
+                [Stage::Waiting, Stage::InFcp, Stage::SentBack]
+                    .iter()
+                    .filter_map(|s| nodes.get(s))
+                    .sum::<usize>(),
+            ),
+            reverted,
+            bands,
+            nodes: out_nodes,
         })
     }
 }

@@ -19,6 +19,10 @@
   --nav: var(--ink);
   --bar: var(--panel);
   --rule: var(--accent);
+  --c-merge: light-dark(#00806a, #3d96c8);
+  --c-close: light-dark(#942e14, #d9742c);
+  --c-postpone: var(--edge);
+  --c-live: var(--ink);
 }
 :root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"] { color-scheme: dark; }
@@ -35,6 +39,7 @@
   --ok: light-dark(#326337, #9bd68f);
   --concern: light-dark(#983b0e, #ffba83);
   --edge: light-dark(#878982, #727d76);
+  --c-close: light-dark(#983b0e, #d9742c);
   --display: 'Fira Sans', sans-serif;
   --weight: 600;
   --nav: #f9f7ec;
@@ -229,6 +234,7 @@ th[aria-sort=ascending] .sort::after, .reviewers[open] summary > span:first-chil
 .chart.mini figcaption .muted { font-weight: 400; font-size: 13px; }
 .chart.mini .bars { margin: 8px 0 0; }
 .chart.mini .p { height: 72px; }
+.hscroll { overflow-x: auto; }
 .viz { display: block; width: 100%; height: auto; margin: 8px 0; overflow: visible; }
 .viz text { font-size: 11px; fill: var(--muted); }
 .viz .lbl { font-size: 12px; fill: var(--ink); }
@@ -241,6 +247,18 @@ th[aria-sort=ascending] .sort::after, .reviewers[open] summary > span:first-chil
 .k-wait { fill: color-mix(in srgb, var(--edge) 45%, transparent); background: color-mix(in srgb, var(--edge) 45%, transparent); }
 .k-fcp { fill: var(--accent); background: var(--accent); }
 .tide .outline { fill: none; stroke: var(--edge); }
+.flow .band { opacity: .55; transition: opacity .15s; }
+.flow:has(.band:hover) .band { opacity: .15; }
+.flow .band:hover { opacity: .9; }
+.flow tspan { fill: var(--muted); }
+.n-all { fill: var(--edge); }
+.n-gone { fill: color-mix(in srgb, var(--edge) 50%, transparent); }
+.n-live { fill: var(--c-live); }
+.n-merge { fill: var(--c-merge); }
+.n-early { fill: color-mix(in srgb, var(--c-merge) 45%, transparent); }
+.n-close { fill: var(--c-close); }
+.n-postpone { fill: var(--c-postpone); }
+.n-follow { fill: var(--concern); }
 .more > summary { cursor: pointer; font-size: 14px; color: var(--link); margin: 8px 0; }
 
 @media (max-width: 1120px) {

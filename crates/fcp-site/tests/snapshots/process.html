@@ -56,6 +56,43 @@
 </section>
 
 
+<section aria-labelledby="flow">
+<h2 id="flow">Where every proposal ends up</h2>
+<p class="muted">Every FCP from proposal to outcome, and whether its issue was closed after the decision. 1 were sent back by a concern at least once on the way.</p>
+
+<div class="hscroll">
+<svg class="viz flow" style="min-width: 720px" viewBox="0 0 1000 460" role="img" aria-label="Where all 13 FCPs ended up: 6 merged, 4 still live">
+<path class="band n-all" d="M24.0,10.0 C152.0,10.0 152.0,10.0 280.0,10.0 L280.0,265.4 C152.0,265.4 152.0,265.4 24.0,265.4 Z"><title>Proposed → Clock started: 10 (77% of 13)</title></path>
+<path class="band n-gone" d="M24.0,265.4 C152.0,265.4 152.0,283.4 280.0,283.4 L280.0,308.9 C152.0,308.9 152.0,290.9 24.0,290.9 Z"><title>Proposed → Issue closed before starting: 1 (8% of 13)</title></path>
+<path class="band n-gone" d="M24.0,290.9 C152.0,290.9 152.0,326.9 280.0,326.9 L280.0,352.5 C152.0,352.5 152.0,316.5 24.0,316.5 Z"><title>Proposed → Cancelled before starting: 1 (8% of 13)</title></path>
+<path class="band n-live" d="M24.0,316.5 C152.0,316.5 152.0,370.5 280.0,370.5 L280.0,396.0 C152.0,396.0 152.0,342.0 24.0,342.0 Z"><title>Proposed → Still collecting sign-offs: 1 (8% of 13)</title></path>
+<path class="band n-merge" d="M294.0,10.0 C422.0,10.0 422.0,10.0 550.0,10.0 L550.0,163.2 C422.0,163.2 422.0,163.2 294.0,163.2 Z"><title>Clock started → Merged: 6 (60% of 10)</title></path>
+<path class="band n-close" d="M294.0,163.2 C422.0,163.2 422.0,181.2 550.0,181.2 L550.0,206.8 C422.0,206.8 422.0,188.8 294.0,188.8 Z"><title>Clock started → Closed: 1 (10% of 10)</title></path>
+<path class="band n-live" d="M294.0,188.8 C422.0,188.8 422.0,224.8 550.0,224.8 L550.0,275.8 C422.0,275.8 422.0,239.8 294.0,239.8 Z"><title>Clock started → In the clock now: 2 (20% of 10)</title></path>
+<path class="band n-live" d="M294.0,239.8 C422.0,239.8 422.0,293.8 550.0,293.8 L550.0,319.4 C422.0,319.4 422.0,265.4 294.0,265.4 Z"><title>Clock started → Sent back, waiting again: 1 (10% of 10)</title></path>
+<path class="band n-all" d="M564.0,10.0 C682.0,10.0 682.0,10.0 800.0,10.0 L800.0,86.6 C682.0,86.6 682.0,86.6 564.0,86.6 Z"><title>Merged → Issue closed: 3 (50% of 6)</title></path>
+<path class="band n-follow" d="M564.0,86.6 C682.0,86.6 682.0,130.2 800.0,130.2 L800.0,206.8 C682.0,206.8 682.0,163.2 564.0,163.2 Z"><title>Merged → Decided, issue still open: 3 (50% of 6)</title></path>
+<path class="band n-all" d="M564.0,181.2 C682.0,181.2 682.0,86.6 800.0,86.6 L800.0,112.2 C682.0,112.2 682.0,206.8 564.0,206.8 Z"><title>Closed → Issue closed: 1 (100% of 1)</title></path>
+
+<rect class="n-all" x="10.0" y="10.0" width="14" height="332.0"><title>Proposed: 13</title></rect><text class="lbl" x="30.0" y="26.0">Proposed <tspan>13</tspan></text>
+<rect class="n-all" x="280.0" y="10.0" width="14" height="255.4"><title>Clock started: 10</title></rect><text class="lbl" x="300.0" y="26.0">Clock started <tspan>10</tspan></text>
+<rect class="n-gone" x="280.0" y="283.4" width="14" height="25.5"><title>Issue closed before starting: 1</title></rect><text class="lbl" x="300.0" y="299.4">Issue closed before starting <tspan>1</tspan></text>
+<rect class="n-gone" x="280.0" y="326.9" width="14" height="25.5"><title>Cancelled before starting: 1</title></rect><text class="lbl" x="300.0" y="342.9">Cancelled before starting <tspan>1</tspan></text>
+<rect class="n-live" x="280.0" y="370.5" width="14" height="25.5"><title>Still collecting sign-offs: 1</title></rect><text class="lbl" x="300.0" y="386.5">Still collecting sign-offs <tspan>1</tspan></text>
+<rect class="n-merge" x="550.0" y="10.0" width="14" height="153.2"><title>Merged: 6</title></rect><text class="lbl" x="570.0" y="26.0">Merged <tspan>6</tspan></text>
+<rect class="n-close" x="550.0" y="181.2" width="14" height="25.5"><title>Closed: 1</title></rect><text class="lbl" x="570.0" y="197.2">Closed <tspan>1</tspan></text>
+<rect class="n-live" x="550.0" y="224.8" width="14" height="51.1"><title>In the clock now: 2</title></rect><text class="lbl" x="570.0" y="240.8">In the clock now <tspan>2</tspan></text>
+<rect class="n-live" x="550.0" y="293.8" width="14" height="25.5"><title>Sent back, waiting again: 1</title></rect><text class="lbl" x="570.0" y="309.8">Sent back, waiting again <tspan>1</tspan></text>
+<rect class="n-all" x="800.0" y="10.0" width="14" height="102.2"><title>Issue closed: 4</title></rect><text class="lbl" x="820.0" y="26.0">Issue closed <tspan>4</tspan></text>
+<rect class="n-follow" x="800.0" y="130.2" width="14" height="76.6"><title>Decided, issue still open: 3</title></rect><text class="lbl" x="820.0" y="146.2">Decided, issue still open <tspan>3</tspan></text>
+
+</svg>
+</div>
+
+</section>
+
+
+
 <section aria-labelledby="tide">
 <h2 id="tide">How many are in flight</h2>
 <p class="muted">Live FCPs each week, collecting sign-offs or in the 10-day clock.</p>
