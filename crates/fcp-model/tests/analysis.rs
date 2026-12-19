@@ -1,9 +1,11 @@
-use fcp_model::analysis::{Index, Outcome, Status, WaitingOn, approvals_needed};
+use fcp_model::analysis::{
+    Index, Outcome, Status, Wait, WaitingOn, approvals_needed, still_waiting,
+};
 use fcp_model::{
     Action, CommentId, Concern, ConcernState, Dataset, Disposition, Fcp, Issue, IssueKind,
     IssueRef, IssueState, Login, Person, Review, Team, TeamsSource, Transition, TransitionKind,
 };
-use jiff::Timestamp;
+use jiff::{SignedDuration, Timestamp};
 use snapbox::{assert_data_eq, str};
 
 fn ts(s: &str) -> Timestamp {
@@ -173,6 +175,57 @@ fn status_at_replays_transitions_up_to_then() {
         })
     );
     assert_eq!(f.started_at(), Some(ts("2026-01-05T00:00:00Z")));
+}
+
+#[test]
+fn wait_ends_at_start_or_whatever_ended_it() {
+    use TransitionKind::*;
+    let now = ts("2026-02-01T00:00:00Z");
+    let wait = |transitions| fcp(vec![], vec![], transitions).wait(now);
+    let days = |d: i64| SignedDuration::from_hours(d * 24);
+    assert_eq!(
+        wait(vec![
+            transition("2026-01-05T00:00:00Z", Started),
+            transition(
+                "2026-01-07T00:00:00Z",
+                Reverted {
+                    concern: "x".into()
+                }
+            ),
+            transition("2026-01-09T00:00:00Z", Started),
+        ]),
+        Wait {
+            waited: days(4),
+            started: true
+        }
+    );
+    assert_eq!(
+        wait(vec![transition("2026-01-03T00:00:00Z", IssueClosed)]),
+        Wait {
+            waited: days(2),
+            started: false
+        }
+    );
+    assert_eq!(
+        wait(vec![]),
+        Wait {
+            waited: days(31),
+            started: false
+        }
+    );
+}
+
+#[test]
+fn still_waiting_counts_unstarted_waits_until_they_end() {
+    let days = |d: i64| SignedDuration::from_hours(d * 24);
+    let w = |d, started| Wait {
+        waited: days(d),
+        started,
+    };
+    let waits = [w(3, true), w(1, true), w(2, false), w(4, true)];
+    let after: Vec<_> = (0..=4).map(days).collect();
+    assert_eq!(still_waiting(&waits, &after), [1.0, 0.75, 0.75, 0.375, 0.0]);
+    assert_eq!(still_waiting(&[], &after), [1.0; 5]);
 }
 
 #[test]
