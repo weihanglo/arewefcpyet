@@ -1,21 +1,13 @@
 //! How FCPs went: by team, and by year.
 
-use std::collections::BTreeMap;
-
 use askama::Template;
 use fcp_model::analysis::Outcome;
-use fcp_model::{Disposition, Fcp, Team};
-use jiff::tz::TimeZone;
+use fcp_model::{Disposition, Fcp};
 use jiff::{SignedDuration, Timestamp};
 
-use super::charts::{Flow, Tide, Waiting, Years};
+use super::charts::{Flow, Heat, Tide, Waiting, Years};
 use super::{Ctx, Layout, team_path};
 use crate::fmt::{date, days};
-
-/// Fewer FCPs in a year than this make its share too noisy to chart.
-const CHARTED_FROM: usize = 10;
-/// Teams with fewer finished FCPs get no chart of their own.
-const TREND_FROM: usize = 100;
 
 #[derive(Template)]
 #[template(path = "process.html")]
@@ -25,30 +17,11 @@ pub(crate) struct ProcessPage {
     pub overall: ProcessRow,
     pub recent: Vec<ProcessRow>,
     pub all_time: Vec<ProcessRow>,
-    /// Large teams, on a shared scale.
-    pub trends: Vec<TeamTrend>,
     pub tide: Option<Tide>,
     pub flow: Option<Flow>,
     pub waiting: Waiting,
     pub years: Option<Years>,
-}
-
-pub(crate) struct TeamTrend {
-    pub name: String,
-    pub href: String,
-    /// `36% in 2017 → 1% in 2026`, from the first and last charted years.
-    pub summary: String,
-    pub years: Vec<YearRow>,
-}
-
-/// FCPs whose comment period ended in one year, by disposition.
-pub(crate) struct YearRow {
-    pub year: i16,
-    /// Closed or postponed.
-    pub rejected: Share,
-    pub charted: bool,
-    /// Bar height, in percent of the chart, so the tallest bar leaves room for its label.
-    pub height: u8,
+    pub heat: Option<Heat>,
 }
 
 pub(crate) struct Share {
@@ -114,53 +87,17 @@ impl<'a> Ctx<'a> {
             rows
         };
         let overall = finished(&mut self.fcps().iter(), since);
-        let counts = year_counts(&finished(&mut self.fcps().iter(), Timestamp::MIN));
-        let span: Vec<i16> = match (counts.keys().next(), counts.keys().next_back()) {
-            (Some(&first), Some(&last)) => (first..=last).collect(),
-            _ => Vec::new(),
-        };
-        let mut large: Vec<(&Team, BTreeMap<i16, Counts>, usize)> = self
-            .ix
-            .data
-            .teams
-            .iter()
-            .filter_map(|t| {
-                let fcps = finished(&mut self.ix.fcps_of_team(t.label.as_str()), Timestamp::MIN);
-                (fcps.len() >= TREND_FROM).then(|| (t, year_counts(&fcps), fcps.len()))
-            })
-            .collect();
-        large.sort_by_key(|(_, _, n)| std::cmp::Reverse(*n));
-        let shared = max_share(large.iter().flat_map(|(_, c, _)| c.values()));
-        let trends = large
-            .into_iter()
-            .map(|(t, c, _)| {
-                let years = year_rows(&c, &span, shared);
-                let point = |y: &YearRow| format!("{} in {}", y.rejected.percent, y.year);
-                let mut charted = years.iter().filter(|y| y.charted);
-                let summary = match (charted.next(), charted.next_back()) {
-                    (Some(a), Some(b)) => format!("{} → {}", point(a), point(b)),
-                    (Some(a), None) => point(a),
-                    _ => String::new(),
-                };
-                TeamTrend {
-                    name: t.name.clone(),
-                    href: team_path(t.label.as_str()),
-                    summary,
-                    years,
-                }
-            })
-            .collect();
         ProcessPage {
             layout: self.layout(root, "How FCPs go", ""),
             since: date(since),
             overall: self.process_row("All teams".into(), String::new(), String::new(), &overall),
             recent: by_team(since),
             all_time: by_team(Timestamp::MIN),
-            trends,
             tide: self.tide(),
             flow: self.flow(),
             waiting: self.waiting(),
             years: self.years(),
+            heat: self.heat(),
         }
     }
 
@@ -217,62 +154,6 @@ impl<'a> Ctx<'a> {
 fn median(mut xs: Vec<i64>) -> Option<i64> {
     xs.sort_unstable();
     xs.get(xs.len() / 2).copied()
-}
-
-/// Merged, closed and postponed.
-type Counts = [usize; 3];
-
-fn year_counts(fcps: &[(&Fcp, Outcome)]) -> BTreeMap<i16, Counts> {
-    let mut years: BTreeMap<i16, Counts> = BTreeMap::new();
-    for (f, o) in fcps {
-        let year = TimeZone::UTC.to_datetime(o.finished_at).year();
-        let i = match f.disposition {
-            Disposition::Merge => 0,
-            Disposition::Close => 1,
-            Disposition::Postpone => 2,
-        };
-        years.entry(year).or_default()[i] += 1;
-    }
-    years
-}
-
-fn rejected([merge, close, postpone]: Counts) -> f64 {
-    match merge + close + postpone {
-        0 => 0.0,
-        n => (close + postpone) as f64 / n as f64,
-    }
-}
-
-fn charted(counts: Counts) -> bool {
-    counts.iter().sum::<usize>() >= CHARTED_FROM
-}
-
-/// The largest charted share, which the tallest bar shows.
-fn max_share<'c>(counts: impl Iterator<Item = &'c Counts>) -> f64 {
-    counts
-        .copied()
-        .filter(|&c| charted(c))
-        .map(rejected)
-        .fold(0.0, f64::max)
-}
-
-/// One row for every year in `span`, so charts sharing it line up.
-fn year_rows(counts: &BTreeMap<i16, Counts>, span: &[i16], max: f64) -> Vec<YearRow> {
-    span.iter()
-        .map(|&year| {
-            let counts @ [merge, close, postpone] = counts.get(&year).copied().unwrap_or_default();
-            YearRow {
-                year,
-                rejected: Share::new(close + postpone, merge + close + postpone),
-                charted: charted(counts),
-                height: if max > 0.0 {
-                    (rejected(counts) / max * 85.0).round() as u8
-                } else {
-                    0
-                },
-            }
-        })
-        .collect()
 }
 
 fn percent(k: usize, n: usize) -> String {

@@ -7,7 +7,7 @@ use fcp_model::{Disposition, Fcp, IssueState, TransitionKind};
 use jiff::tz::TimeZone;
 use jiff::{SignedDuration, Timestamp};
 
-use super::Ctx;
+use super::{Ctx, team_path};
 use crate::chart::{Scale, Tick, points, px, round_up};
 use crate::fmt::{date, thousands};
 
@@ -221,6 +221,31 @@ impl Decided {
     fn rejected(self) -> bool {
         matches!(self, Decided::Postponed | Decided::Closed)
     }
+}
+
+/// The share closed or postponed, for every team and year.
+pub(crate) struct Heat {
+    /// Two-digit years.
+    pub years: Vec<String>,
+    pub rows: Vec<HeatRow>,
+}
+
+pub(crate) struct HeatRow {
+    /// `None` for all teams.
+    pub team: Option<String>,
+    pub href: String,
+    pub name: String,
+    pub decided: usize,
+    pub few: bool,
+    pub cells: Vec<Option<HeatCell>>,
+    /// Across all years.
+    pub share: String,
+}
+
+pub(crate) struct HeatCell {
+    pub class: &'static str,
+    pub share: String,
+    pub title: String,
 }
 
 /// Fewer decided in a year than this make its share too noisy to show.
@@ -722,12 +747,94 @@ impl Ctx<'_> {
     }
 }
 
+type Tally = [usize; 4];
+
+fn by_year<'a>(fcps: impl Iterator<Item = &'a Fcp>) -> BTreeMap<i16, Tally> {
+    let mut counts: BTreeMap<i16, Tally> = BTreeMap::new();
+    for (year, decided) in fcps.filter_map(Decided::of) {
+        counts.entry(year).or_default()[decided as usize] += 1;
+    }
+    counts
+}
+
+fn rejected(c: &Tally) -> usize {
+    Decided::ALL
+        .iter()
+        .zip(c)
+        .filter(|(d, _)| d.rejected())
+        .map(|(_, k)| k)
+        .sum()
+}
+
 impl Ctx<'_> {
+    pub(super) fn heat(&self) -> Option<Heat> {
+        let all = by_year(self.fcps().iter());
+        let (&first, &last) = (all.keys().next()?, all.keys().next_back()?);
+        let row = |team: Option<(&str, &str)>, counts: BTreeMap<i16, Tally>| {
+            let name = team.map_or("All teams", |(_, name)| name);
+            let total = counts.values().fold(Tally::default(), |mut t, c| {
+                t.iter_mut().zip(c).for_each(|(t, c)| *t += c);
+                t
+            });
+            let decided: usize = total.iter().sum();
+            let cells = (first..=last)
+                .map(|year| {
+                    let c = counts.get(&year)?;
+                    let n: usize = c.iter().sum();
+                    let k = rejected(c);
+                    let share = k as f64 / n as f64;
+                    Some(HeatCell {
+                        class: if n < SHARE_FROM {
+                            "few"
+                        } else {
+                            heat_class(share)
+                        },
+                        share: if n < SHARE_FROM {
+                            format!("{k} of {n}")
+                        } else {
+                            percent(share)
+                        },
+                        title: format!(
+                            "{name}, {year}: {k} of {n} closed or postponed ({})",
+                            percent(share)
+                        ),
+                    })
+                })
+                .collect();
+            HeatRow {
+                team: team.map(|(label, _)| label.to_owned()),
+                href: team.map(|(label, _)| team_path(label)).unwrap_or_default(),
+                name: name.to_owned(),
+                decided,
+                few: decided < SHARE_FROM,
+                cells,
+                share: if decided < SHARE_FROM {
+                    "–".to_owned()
+                } else {
+                    percent(rejected(&total) as f64 / decided as f64)
+                },
+            }
+        };
+        let mut teams: Vec<HeatRow> = self
+            .ix
+            .data
+            .teams
+            .iter()
+            .map(|t| {
+                let label = t.label.as_str();
+                row(Some((label, &t.name)), by_year(self.ix.fcps_of_team(label)))
+            })
+            .filter(|r| r.decided > 0)
+            .collect();
+        teams.sort_by(|a, b| b.decided.cmp(&a.decided).then_with(|| a.name.cmp(&b.name)));
+        Some(Heat {
+            years: (first..=last).map(|y| format!("{:02}", y % 100)).collect(),
+            rows: std::iter::once(row(None, all)).chain(teams).collect(),
+        })
+    }
+
     pub(super) fn years(&self) -> Option<Years> {
-        let mut counts: BTreeMap<i16, [usize; 4]> = BTreeMap::new();
-        for (year, decided) in self.fcps().iter().filter_map(Decided::of) {
-            counts.entry(year).or_default()[decided as usize] += 1;
-        }
+        let counts = by_year(self.fcps().iter());
         let (&first, &last) = (counts.keys().next()?, counts.keys().next_back()?);
         let top = round_up(counts.values().map(|c| c.iter().sum()).max()?, 100);
         let frame = Frame::new(1000, 310, [20.0, 10.0, 28.0, 44.0]);
@@ -762,12 +869,6 @@ impl Ctx<'_> {
                         }
                     })
                     .collect();
-                let rejected: usize = Decided::ALL
-                    .iter()
-                    .zip(c)
-                    .filter(|(d, _)| d.rejected())
-                    .map(|(_, k)| k)
-                    .sum();
                 let few = n < SHARE_FROM;
                 YearColumn {
                     year,
@@ -777,7 +878,7 @@ impl Ctx<'_> {
                     share: (!few).then(|| Mark {
                         x: px(mid),
                         y: px(y.at(n as f64) - 8.0),
-                        label: percent(rejected as f64 / n as f64),
+                        label: percent(rejected(&c) as f64 / n as f64),
                     }),
                 }
             })
@@ -798,6 +899,17 @@ impl Ctx<'_> {
             frame,
             columns,
         })
+    }
+}
+
+/// Steps of the share closed or postponed, as in the legend.
+fn heat_class(share: f64) -> &'static str {
+    match share {
+        0.0 => "h0",
+        s if s < 0.05 => "h1",
+        s if s < 0.15 => "h2",
+        s if s < 0.30 => "h3",
+        _ => "h4",
     }
 }
 

@@ -56,3 +56,16 @@
 {% endfor %}
 </svg>
 {% endmacro %}
+
+{% macro heat(root, h) %}
+<div class="legend"><span><i class="swatch h0"></i>none</span><span><i class="swatch h1"></i>under 5%</span><span><i class="swatch h2"></i>5–15%</span><span><i class="swatch h3"></i>15–30%</span><span><i class="swatch h4"></i>30% or more</span><span><i class="swatch few"></i>fewer than 10</span></div>
+<div class="hscroll">
+<table class="heat">
+<thead><tr><th scope="col">Team</th>{% for y in h.years %}<th scope="col">’{{ y }}</th>{% endfor %}<th scope="col">All</th></tr></thead>
+<tbody>
+{% for r in h.rows %}<tr{% if let Some(t) = r.team %} data-team="{{ t }}"{% if r.few %} class="few-row"{% endif %}{% else %} class="total"{% endif %}><th scope="row">{% if r.href.is_empty() %}{{ r.name }}{% else %}<a href="{{ root }}{{ r.href }}">{{ r.name }}</a>{% endif %} <span class="muted">{{ r.decided }}</span></th>{% for c in r.cells %}<td>{% if let Some(c) = c %}<i class="{{ c.class }}" title="{{ c.title }}"><span class="vh">{{ c.share }}</span></i>{% endif %}</td>{% endfor %}<td class="mono">{{ r.share }}</td></tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% endmacro %}
