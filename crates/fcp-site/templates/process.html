@@ -39,29 +39,11 @@
 
 <section aria-labelledby="years">
 <h2 id="years">What they decided, by year</h2>
-<p class="muted">All teams, by the year the comment period ended. Cancelled FCPs decided nothing and are left out.</p>
-<figure class="chart">
-<figcaption>Closed or postponed, as a share of the FCPs that finished each year</figcaption>
-<div class="bars" role="img" aria-label="Closed or postponed, by year: {% for y in years %}{{ y.year }} {{ y.rejected.percent }}{% if !loop.last %}, {% endif %}{% endfor %}">
-{% for y in years %}
-<div class="col" title="{{ y.year }}: {{ y.rejected.of }} closed or postponed"><div class="p">{% if y.charted %}<span class="v">{{ y.rejected.percent }}</span><span class="bar" style="height: {{ y.height }}%"></span>{% endif %}</div><span class="x">{{ y.year }}</span></div>
-{% endfor %}
-</div>
-<p class="muted">Rejections through FCP only: proposals turned down earlier, or closed without an FCP, are not counted. Years with fewer than 10 finished FCPs are left blank.</p>
-</figure>
-<details class="more">
-<summary>Show the numbers</summary>
-<div class="scroll">
-<table class="t" style="min-width: 480px">
-<thead><tr><th scope="col">Year</th><th scope="col">Decided</th><th scope="col">Merge</th><th scope="col">Close</th><th scope="col">Postpone</th></tr></thead>
-<tbody>
-{% for y in years %}
-<tr><th scope="row" class="mono">{{ y.year }}</th><td class="mono">{{ y.decided }}</td><td class="mono" title="{{ y.merge.of }}">{{ y.merge.percent }}</td><td class="mono" title="{{ y.close.of }}">{{ y.close.percent }}</td><td class="mono" title="{{ y.postpone.of }}">{{ y.postpone.percent }}</td></tr>
-{% endfor %}
-</tbody>
-</table>
-</div>
-</details>
+<p class="muted">All teams, by the year the comment period ended or the issue closed during it. Cancelled FCPs decided nothing and are left out.</p>
+{% if let Some(y) = years %}
+{% call c::years(y) %}{% endcall %}
+{% endif %}
+<p class="muted">The label on each year is the share closed or postponed. Rejections through FCP only: proposals turned down earlier, or closed without an FCP, are not counted. Years with fewer than 10 decided are faded and unlabelled.</p>
 {% if !trends.is_empty() %}
 <h3>By team</h3>
 <p class="muted">Teams with 100 or more finished FCPs, on one scale.</p>

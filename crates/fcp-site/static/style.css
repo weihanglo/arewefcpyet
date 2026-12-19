@@ -262,14 +262,18 @@ th[aria-sort=ascending] .sort::after, .reviewers[open] summary > span:first-chil
 .flow:has(.band:hover) .band { opacity: .15; }
 .flow .band:hover { opacity: .9; }
 .flow tspan { fill: var(--muted); }
-.n-all { fill: var(--edge); }
-.n-gone { fill: color-mix(in srgb, var(--edge) 50%, transparent); }
-.n-live { fill: var(--c-live); }
-.n-merge { fill: var(--c-merge); }
-.n-early { fill: color-mix(in srgb, var(--c-merge) 45%, transparent); }
-.n-close { fill: var(--c-close); }
-.n-postpone { fill: var(--c-postpone); }
-.n-follow { fill: var(--concern); }
+.n-all { --c: var(--edge); }
+.n-gone { --c: color-mix(in srgb, var(--edge) 50%, transparent); }
+.n-live { --c: var(--c-live); }
+.n-merge { --c: var(--c-merge); }
+.n-early { --c: color-mix(in srgb, var(--c-merge) 45%, transparent); }
+.n-close { --c: var(--c-close); }
+.n-postpone { --c: var(--c-postpone); }
+.n-follow { --c: var(--concern); }
+:is(.n-all, .n-gone, .n-live, .n-merge, .n-early, .n-close, .n-postpone, .n-follow) { fill: var(--c); }
+.swatch:is(.n-all, .n-gone, .n-live, .n-merge, .n-early, .n-close, .n-postpone, .n-follow) { background: var(--c); }
+.viz .few { opacity: .35; }
+.years rect:hover { stroke: var(--ink); stroke-width: 1.5; }
 .more > summary { cursor: pointer; font-size: 14px; color: var(--link); margin: 8px 0; }
 
 @media (max-width: 1120px) {

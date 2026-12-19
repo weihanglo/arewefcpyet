@@ -3,7 +3,7 @@
 use std::collections::BTreeMap;
 
 use fcp_model::analysis::{Status, Wait, still_waiting};
-use fcp_model::{Disposition, IssueState, TransitionKind};
+use fcp_model::{Disposition, Fcp, IssueState, TransitionKind};
 use jiff::tz::TimeZone;
 use jiff::{SignedDuration, Timestamp};
 
@@ -138,6 +138,93 @@ pub(crate) struct Curve {
     pub note: Mark,
     pub hits: Vec<Hit>,
 }
+
+/// What each year decided, stacked by outcome.
+pub(crate) struct Years {
+    pub frame: Frame,
+    pub label: String,
+    pub y_ticks: Vec<Tick>,
+    pub columns: Vec<YearColumn>,
+}
+
+pub(crate) struct YearColumn {
+    pub year: i16,
+    pub mid: String,
+    /// Too few to read a share from.
+    pub few: bool,
+    pub segments: Vec<Segment>,
+    /// The share closed or postponed, above the column.
+    pub share: Option<Mark>,
+}
+
+pub(crate) struct Segment {
+    pub x: String,
+    pub y: String,
+    pub width: String,
+    pub height: String,
+    pub class: &'static str,
+    pub title: String,
+}
+
+/// How an FCP ended, bottom to top in a stack.
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+enum Decided {
+    Merged,
+    ClosedEarly,
+    Postponed,
+    Closed,
+}
+
+impl Decided {
+    const ALL: [Decided; 4] = [
+        Decided::Merged,
+        Decided::ClosedEarly,
+        Decided::Postponed,
+        Decided::Closed,
+    ];
+
+    /// The year it was decided in, and how; `None` if it decided nothing yet.
+    fn of(f: &Fcp) -> Option<(i16, Decided)> {
+        let (at, decided) = match f.status() {
+            Status::Finished { at } => (
+                at,
+                match f.disposition {
+                    Disposition::Merge => Decided::Merged,
+                    Disposition::Postpone => Decided::Postponed,
+                    Disposition::Close => Decided::Closed,
+                },
+            ),
+            Status::ClosedEarly { at } => (at, Decided::ClosedEarly),
+            Status::Proposed | Status::InFcp { .. } | Status::Cancelled { .. } => return None,
+        };
+        Some((TimeZone::UTC.to_datetime(at).year(), decided))
+    }
+
+    fn name(self) -> &'static str {
+        match self {
+            Decided::Merged => "merged",
+            Decided::ClosedEarly => "closed early",
+            Decided::Postponed => "postponed",
+            Decided::Closed => "closed",
+        }
+    }
+
+    fn class(self) -> &'static str {
+        match self {
+            Decided::Merged => "n-merge",
+            Decided::ClosedEarly => "n-early",
+            Decided::Postponed => "n-postpone",
+            Decided::Closed => "n-close",
+        }
+    }
+
+    fn rejected(self) -> bool {
+        matches!(self, Decided::Postponed | Decided::Closed)
+    }
+}
+
+/// Fewer decided in a year than this make its share too noisy to show.
+const SHARE_FROM: usize = 10;
 
 /// Teams with fewer FCPs get no switch or curve of their own.
 const SWITCH_FROM: usize = 10;
@@ -632,6 +719,85 @@ impl Ctx<'_> {
             teams,
             switch_css,
         }
+    }
+}
+
+impl Ctx<'_> {
+    pub(super) fn years(&self) -> Option<Years> {
+        let mut counts: BTreeMap<i16, [usize; 4]> = BTreeMap::new();
+        for (year, decided) in self.fcps().iter().filter_map(Decided::of) {
+            counts.entry(year).or_default()[decided as usize] += 1;
+        }
+        let (&first, &last) = (counts.keys().next()?, counts.keys().next_back()?);
+        let top = round_up(counts.values().map(|c| c.iter().sum()).max()?, 100);
+        let frame = Frame::new(1000, 310, [20.0, 10.0, 28.0, 44.0]);
+        let y = frame.y((0.0, top as f64));
+        let slot = frame.plot_width() / f64::from(last - first + 1);
+        let width = slot * 0.62;
+        let columns = (first..=last)
+            .map(|year| {
+                let c = counts.get(&year).copied().unwrap_or_default();
+                let n: usize = c.iter().sum();
+                let mid = frame.edges[0] + slot * (f64::from(year - first) + 0.5);
+                let mut below = 0;
+                let segments = Decided::ALL
+                    .iter()
+                    .zip(c)
+                    .filter(|(_, k)| *k > 0)
+                    .map(|(d, k)| {
+                        let (y0, y1) = (y.at(below as f64), y.at((below + k) as f64));
+                        below += k;
+                        Segment {
+                            x: px(mid - width / 2.0),
+                            y: px(y1),
+                            width: px(width),
+                            // A hairline of background between segments.
+                            height: px((y0 - y1 - 1.5).max(0.8)),
+                            class: d.class(),
+                            title: format!(
+                                "{year}: {k} {} of {n} ({})",
+                                d.name(),
+                                percent(k as f64 / n as f64)
+                            ),
+                        }
+                    })
+                    .collect();
+                let rejected: usize = Decided::ALL
+                    .iter()
+                    .zip(c)
+                    .filter(|(d, _)| d.rejected())
+                    .map(|(_, k)| k)
+                    .sum();
+                let few = n < SHARE_FROM;
+                YearColumn {
+                    year,
+                    mid: px(mid),
+                    few,
+                    segments,
+                    share: (!few).then(|| Mark {
+                        x: px(mid),
+                        y: px(y.at(n as f64) - 8.0),
+                        label: percent(rejected as f64 / n as f64),
+                    }),
+                }
+            })
+            .collect::<Vec<_>>();
+        Some(Years {
+            label: format!(
+                "FCPs decided each year by outcome, {first} to {last}; the share closed or postponed: {}",
+                columns
+                    .iter()
+                    .filter_map(|c| Some(format!("{} {}", c.year, c.share.as_ref()?.label)))
+                    .collect::<Vec<_>>()
+                    .join(", ")
+            ),
+            y_ticks: (0..=top)
+                .step_by(100)
+                .map(|v| Tick::new(y.at(v as f64), v.to_string()))
+                .collect(),
+            frame,
+            columns,
+        })
     }
 }
 

@@ -8,7 +8,7 @@ use fcp_model::{Disposition, Fcp, Team};
 use jiff::tz::TimeZone;
 use jiff::{SignedDuration, Timestamp};
 
-use super::charts::{Flow, Tide, Waiting};
+use super::charts::{Flow, Tide, Waiting, Years};
 use super::{Ctx, Layout, team_path};
 use crate::fmt::{date, days};
 
@@ -25,12 +25,12 @@ pub(crate) struct ProcessPage {
     pub overall: ProcessRow,
     pub recent: Vec<ProcessRow>,
     pub all_time: Vec<ProcessRow>,
-    pub years: Vec<YearRow>,
     /// Large teams, on a shared scale.
     pub trends: Vec<TeamTrend>,
     pub tide: Option<Tide>,
     pub flow: Option<Flow>,
     pub waiting: Waiting,
+    pub years: Option<Years>,
 }
 
 pub(crate) struct TeamTrend {
@@ -44,10 +44,6 @@ pub(crate) struct TeamTrend {
 /// FCPs whose comment period ended in one year, by disposition.
 pub(crate) struct YearRow {
     pub year: i16,
-    pub decided: usize,
-    pub merge: Share,
-    pub close: Share,
-    pub postpone: Share,
     /// Closed or postponed.
     pub rejected: Share,
     pub charted: bool,
@@ -123,7 +119,6 @@ impl<'a> Ctx<'a> {
             (Some(&first), Some(&last)) => (first..=last).collect(),
             _ => Vec::new(),
         };
-        let years = year_rows(&counts, &span, max_share(counts.values()));
         let mut large: Vec<(&Team, BTreeMap<i16, Counts>, usize)> = self
             .ix
             .data
@@ -161,11 +156,11 @@ impl<'a> Ctx<'a> {
             overall: self.process_row("All teams".into(), String::new(), String::new(), &overall),
             recent: by_team(since),
             all_time: by_team(Timestamp::MIN),
-            years,
             trends,
             tide: self.tide(),
             flow: self.flow(),
             waiting: self.waiting(),
+            years: self.years(),
         }
     }
 
@@ -266,14 +261,9 @@ fn year_rows(counts: &BTreeMap<i16, Counts>, span: &[i16], max: f64) -> Vec<Year
     span.iter()
         .map(|&year| {
             let counts @ [merge, close, postpone] = counts.get(&year).copied().unwrap_or_default();
-            let n = merge + close + postpone;
             YearRow {
                 year,
-                decided: n,
-                merge: Share::new(merge, n),
-                close: Share::new(close, n),
-                postpone: Share::new(postpone, n),
-                rejected: Share::new(close + postpone, n),
+                rejected: Share::new(close + postpone, merge + close + postpone),
                 charted: charted(counts),
                 height: if max > 0.0 {
                     (rejected(counts) / max * 85.0).round() as u8

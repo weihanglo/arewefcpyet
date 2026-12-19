@@ -46,3 +46,13 @@
 {% macro curve(frame, c, class) %}
 <g class="{{ class }}"><polyline points="{{ c.points }}"/><text class="lbl" x="{{ c.note.x }}" y="{{ c.note.y }}">{{ c.note.label }}</text><g class="hits">{% for h in c.hits %}<rect x="{{ h.x }}" y="{{ frame.top }}" width="{{ h.width }}" height="{{ frame.plot_height }}" data-ys="{{ h.ys }}"><title>{{ h.title }}</title></rect>{% endfor %}</g></g>
 {% endmacro %}
+
+{% macro years(y) %}
+<div class="legend"><span><i class="swatch n-merge"></i>merged</span><span><i class="swatch n-early"></i>closed early</span><span><i class="swatch n-postpone"></i>postponed</span><span><i class="swatch n-close"></i>closed</span></div>
+<svg class="viz years" viewBox="0 0 {{ y.frame.width }} {{ y.frame.height }}" role="img" aria-label="{{ y.label }}">
+{% for k in y.y_ticks %}<line class="grid" x1="{{ y.frame.left }}" x2="{{ y.frame.right }}" y1="{{ k.pos }}" y2="{{ k.pos }}"/><text x="{{ y.frame.beside }}" y="{{ k.pos }}" dy="4" text-anchor="end">{{ k.label }}</text>
+{% endfor %}
+{% for col in y.columns %}<g{% if col.few %} class="few"{% endif %}>{% for s in col.segments %}<rect class="{{ s.class }}" x="{{ s.x }}" y="{{ s.y }}" width="{{ s.width }}" height="{{ s.height }}"><title>{{ s.title }}</title></rect>{% endfor %}{% if let Some(m) = col.share %}<text class="lbl" x="{{ m.x }}" y="{{ m.y }}" text-anchor="middle">{{ m.label }}</text>{% endif %}<text x="{{ col.mid }}" y="{{ y.frame.below }}" text-anchor="middle">{{ col.year }}</text></g>
+{% endfor %}
+</svg>
+{% endmacro %}
