@@ -5,7 +5,11 @@ use fcp_model::analysis::Outcome;
 use fcp_model::{Disposition, Fcp};
 use jiff::{SignedDuration, Timestamp};
 
-use super::charts::{Flow, Heat, TeamMeasures, ThenNow, Tide, Waiting, Years, then_now};
+use super::charts::{
+    BarTable, Blocking, ConcernCost, Dots, Flow, Heat, Journey, Mekko, Quad, Ranks, Ridges, Spiral,
+    Streaks, TeamMeasures, ThenNow, Tide, Train, Waiting, Week, Years, bar_table, journey, quad,
+    then_now,
+};
 use super::{Ctx, Layout};
 use crate::fmt::{date, days};
 
@@ -21,6 +25,19 @@ pub(crate) struct ProcessPage {
     pub waiting: Waiting,
     pub years: Option<Years>,
     pub heat: Option<Heat>,
+    pub concern_cost: ConcernCost,
+    pub ridges: Option<Ridges>,
+    pub dots: Option<Dots>,
+    pub streaks: Streaks,
+    pub spiral: Option<Spiral>,
+    pub train: Train,
+    pub week: Week,
+    pub mekko: Option<Mekko>,
+    pub journey: Journey,
+    pub bar_table: BarTable,
+    pub quad: Quad,
+    pub blocking: Blocking,
+    pub ranks: Ranks,
 }
 
 /// All teams in the last 12 months, formatted.
@@ -54,6 +71,7 @@ impl<'a> Ctx<'a> {
     pub(super) fn process_page(&self, root: &'static str) -> ProcessPage {
         let since = self.year_ago();
         let overall = self.measures(&finished(self.fcps().iter(), since));
+        let teams = self.team_measures();
         ProcessPage {
             layout: self.layout(root, "How FCPs go", ""),
             since: date(since),
@@ -65,12 +83,25 @@ impl<'a> Ctx<'a> {
                 reverted: percent(overall.reverted, overall.decided),
                 reverted_of: format!("{} of {}", overall.reverted, overall.decided),
             },
-            teams: then_now(self.team_measures()),
+            journey: journey(&teams),
+            bar_table: bar_table(&teams),
+            quad: quad(&teams),
+            teams: then_now(teams),
             tide: self.tide(),
             flow: self.flow(),
             waiting: self.waiting(),
             years: self.years(),
             heat: self.heat(),
+            concern_cost: self.concern_cost(),
+            ridges: self.ridges(),
+            dots: self.dots(),
+            streaks: self.streaks(),
+            spiral: self.spiral(),
+            train: self.train(),
+            week: self.week(),
+            mekko: self.mekko(),
+            blocking: self.blocking(),
+            ranks: self.ranks(),
         }
     }
 
