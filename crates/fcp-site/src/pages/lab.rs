@@ -3,8 +3,8 @@
 use askama::Template;
 
 use super::charts::{
-    BarTable, Blocking, ConcernCost, Dots, Flow, Heat, Journey, Mekko, Quad, Ridges, Streaks,
-    ThenNow, Tide, Train, Waiting, Week, Years, bar_table, journey, quad, then_now,
+    BarTable, Blocking, ConcernCost, Dots, Flow, Heat, Journey, Mekko, Quad, Ridges, Spiral,
+    Streaks, ThenNow, Tide, Train, Waiting, Week, Years, bar_table, journey, quad, then_now,
 };
 use super::{Ctx, Layout};
 
@@ -29,6 +29,7 @@ pub(crate) struct LabPage {
     pub train: Train,
     pub concern_cost: ConcernCost,
     pub ridges: Option<Ridges>,
+    pub spiral: Option<Spiral>,
 }
 
 impl Ctx<'_> {
@@ -42,6 +43,7 @@ impl Ctx<'_> {
             train: self.train(),
             concern_cost: self.concern_cost(),
             ridges: self.ridges(),
+            spiral: self.spiral(),
             layout: self.layout("../", "Chart lab", ""),
             flow: self.flow(),
             waiting: self.waiting(),

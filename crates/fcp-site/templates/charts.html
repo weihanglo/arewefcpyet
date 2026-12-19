@@ -233,3 +233,15 @@
 </svg>
 </div>
 {% endmacro %}
+
+{% macro spiral(s) %}
+<div class="hscroll">
+<svg class="viz spiral" viewBox="0 0 {{ s.width }} {{ s.height }}" role="img" aria-label="FCPs proposed each week along a yearly spiral; busiest weeks: {{ s.busiest|join(", ") }}">
+{% for m in s.months %}<text x="{{ m.x }}" y="{{ m.y }}" text-anchor="middle">{{ m.label }}</text>{% endfor %}
+{% for w in s.weeks %}<polyline points="{{ w.points }}" stroke-width="{{ w.width }}"><title>{{ w.title }}</title></polyline>{% endfor %}
+{% for y in s.years %}<text class="yr" x="{{ y.x }}" y="{{ y.y }}" text-anchor="end">{{ y.label }}</text>{% endfor %}
+<g class="key" transform="translate(800 280)"><text class="lbl" y="0">Proposed a week</text>{% for (n, w) in s.key %}<line x1="0" x2="60" y1="{{ 26 + loop.index0 * 30 }}" y2="{{ 26 + loop.index0 * 30 }}" stroke-width="{{ w }}"/><text x="72" y="{{ 30 + loop.index0 * 30 }}">{{ n }}</text>{% endfor %}
+<text class="lbl" y="150">Busiest weeks</text>{% for b in s.busiest %}<text y="{{ 172 + loop.index0 * 18 }}">{{ b }}</text>{% endfor %}</g>
+</svg>
+</div>
+{% endmacro %}

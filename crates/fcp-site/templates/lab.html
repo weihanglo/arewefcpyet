@@ -122,4 +122,12 @@
 {% call c::ridges(r) %}{% endcall %}
 </section>
 {% endif %}
+{% if let Some(s) = spiral %}
+
+<section aria-labelledby="spiral-h">
+<h2 id="spiral-h">A spiral of proposals</h2>
+<p class="muted">Every week since the first FCP, along a spiral that turns once a year: January at the top, the oldest year in the middle. The thicker the line, the more FCPs were proposed that week. Holidays thin out at the same spot each turn; busy years thicken a whole ring.</p>
+{% call c::spiral(s) %}{% endcall %}
+</section>
+{% endif %}
 {% endblock %}

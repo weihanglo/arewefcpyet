@@ -434,6 +434,25 @@ pub(crate) struct Ridge {
     pub title: String,
 }
 
+/// Proposals week by week along a spiral, one turn a year.
+pub(crate) struct Spiral {
+    pub width: u32,
+    pub height: u32,
+    pub weeks: Vec<SpiralWeek>,
+    pub months: Vec<Mark>,
+    pub years: Vec<Mark>,
+    /// Sample strokes for the key.
+    pub key: Vec<(String, String)>,
+    /// The busiest weeks, busiest first.
+    pub busiest: Vec<String>,
+}
+
+pub(crate) struct SpiralWeek {
+    pub points: String,
+    pub width: String,
+    pub title: String,
+}
+
 /// How an FCP ended, bottom to top in a stack.
 #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 enum Decided {
@@ -1224,6 +1243,89 @@ impl Ctx<'_> {
             .collect(),
             frame,
             rows,
+        })
+    }
+}
+
+impl Ctx<'_> {
+    pub(super) fn spiral(&self) -> Option<Spiral> {
+        let mut counts: BTreeMap<Timestamp, usize> = BTreeMap::new();
+        for f in self.fcps() {
+            *counts.entry(monday(f.proposed_at)).or_default() += 1;
+        }
+        let (&first, &last) = (counts.keys().next()?, counts.keys().next_back()?);
+        let first_year = TimeZone::UTC.to_datetime(first).year();
+        let origin = TimeZone::UTC
+            .to_timestamp(jiff::civil::date(first_year, 1, 1).at(0, 0, 0, 0))
+            .ok()?;
+        let busiest = counts.values().copied().max()?;
+        let (cx, cy, r0, pitch, widest) = (380.0, 380.0, 40.0, 26.0, 20.0);
+        let year = 365.2425 * DAY;
+        let point = |t: Timestamp| {
+            let turns = t.duration_since(origin).as_secs_f64() / year;
+            let (a, r) = (turns * std::f64::consts::TAU, r0 + pitch * turns);
+            (cx + r * a.sin(), cy - r * a.cos())
+        };
+        let stroke = |n: usize| 0.8 + n as f64 / busiest as f64 * (widest - 0.8);
+        let weeks = std::iter::successors(Some(first), |w| {
+            Some(*w + SignedDuration::from_hours(7 * 24))
+        })
+        .take_while(|w| *w <= last)
+        .map(|week| {
+            let n = counts.get(&week).copied().unwrap_or(0);
+            SpiralWeek {
+                points: points((0..=4).map(|i| {
+                    point(week + SignedDuration::from_secs_f64(f64::from(i) * 7.0 * DAY / 4.0))
+                })),
+                width: px(stroke(n)),
+                title: format!("Week of {}: {n} proposed", date(week)),
+            }
+        })
+        .collect();
+        let turns = last.duration_since(origin).as_secs_f64() / year;
+        let outer = r0 + pitch * turns + widest / 2.0 + 14.0;
+        let months = [
+            "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
+        ]
+        .iter()
+        .enumerate()
+        .map(|(m, name)| {
+            let a = (m as f64 + 0.5) / 12.0 * std::f64::consts::TAU;
+            Mark {
+                x: px(cx + outer * a.sin()),
+                y: px(cy - outer * a.cos() + 4.0),
+                label: (*name).to_owned(),
+            }
+        })
+        .collect();
+        let last_year = TimeZone::UTC.to_datetime(last).year();
+        let years = (first_year..=last_year)
+            .map(|y| {
+                let r = r0 + pitch * f64::from(y - first_year);
+                Mark {
+                    x: px(cx - 4.0),
+                    y: px(cy - r + 4.0),
+                    label: y.to_string(),
+                }
+            })
+            .collect();
+        let mut ranked: Vec<(&Timestamp, &usize)> = counts.iter().collect();
+        ranked.sort_by(|a, b| b.1.cmp(a.1).then(a.0.cmp(b.0)));
+        Some(Spiral {
+            width: 1000,
+            height: 760,
+            weeks,
+            months,
+            years,
+            key: [1, busiest / 2, busiest]
+                .into_iter()
+                .map(|n| (n.to_string(), px(stroke(n))))
+                .collect(),
+            busiest: ranked
+                .iter()
+                .take(5)
+                .map(|(w, n)| format!("{}: {n}", date(**w)))
+                .collect(),
         })
     }
 }
