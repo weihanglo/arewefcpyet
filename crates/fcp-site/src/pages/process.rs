@@ -5,8 +5,8 @@ use fcp_model::analysis::Outcome;
 use fcp_model::{Disposition, Fcp};
 use jiff::{SignedDuration, Timestamp};
 
-use super::charts::{Flow, Heat, Tide, Waiting, Years};
-use super::{Ctx, Layout, team_path};
+use super::charts::{Flow, Heat, TeamMeasures, ThenNow, Tide, Waiting, Years, then_now};
+use super::{Ctx, Layout};
 use crate::fmt::{date, days};
 
 #[derive(Template)]
@@ -14,9 +14,8 @@ use crate::fmt::{date, days};
 pub(crate) struct ProcessPage {
     pub layout: Layout,
     pub since: String,
-    pub overall: ProcessRow,
-    pub recent: Vec<ProcessRow>,
-    pub all_time: Vec<ProcessRow>,
+    pub overall: Overall,
+    pub teams: ThenNow,
     pub tide: Option<Tide>,
     pub flow: Option<Flow>,
     pub waiting: Waiting,
@@ -24,39 +23,15 @@ pub(crate) struct ProcessPage {
     pub heat: Option<Heat>,
 }
 
-pub(crate) struct Share {
-    pub percent: String,
-    pub of: String,
-}
-
-impl Share {
-    fn new(k: usize, n: usize) -> Self {
-        Self {
-            percent: percent(k, n),
-            of: format!("{k} of {n}"),
-        }
-    }
-}
-
-/// Finished FCPs of one team, or of all of them.
-pub(crate) struct ProcessRow {
-    pub name: String,
-    pub href: String,
-    pub label: String,
+/// All teams in the last 12 months, formatted.
+pub(crate) struct Overall {
     pub decided: usize,
-    /// Median whole days from the issue's opening to the proposal.
-    pub before: String,
     /// Median whole days from proposal to the comment period's first start.
     pub wait: i64,
-    /// Median whole days from the comment period's end to the issue closing,
-    /// over issues already closed.
-    pub after: String,
     pub unanimous: String,
     pub unanimous_of: String,
     pub reverted: String,
     pub reverted_of: String,
-    /// Closed or postponed.
-    pub rejected: Share,
 }
 
 /// What a set of finished FCPs went through.
@@ -83,62 +58,45 @@ impl<'a> Ctx<'a> {
                 .filter(|(_, o)| o.finished_at >= from)
                 .collect::<Vec<_>>()
         };
-        let by_team = |from: Timestamp| {
-            let mut rows: Vec<ProcessRow> = self
-                .ix
-                .data
-                .teams
-                .iter()
-                .filter_map(|t| {
-                    let label = t.label.as_str();
-                    let fcps = finished(&mut self.ix.fcps_of_team(label), from);
-                    (!fcps.is_empty()).then(|| {
-                        self.process_row(t.name.clone(), team_path(label), label.to_owned(), &fcps)
-                    })
-                })
-                .collect();
-            rows.sort_by(|a, b| {
-                (b.decided, a.name.to_lowercase()).cmp(&(a.decided, b.name.to_lowercase()))
-            });
-            rows
-        };
-        let overall = finished(&mut self.fcps().iter(), since);
+        let teams = self
+            .ix
+            .data
+            .teams
+            .iter()
+            .map(|t| {
+                let label = t.label.as_str();
+                let all_time = finished(&mut self.ix.fcps_of_team(label), Timestamp::MIN);
+                let recent: Vec<_> = all_time
+                    .iter()
+                    .filter(|(_, o)| o.finished_at >= since)
+                    .copied()
+                    .collect();
+                TeamMeasures {
+                    label,
+                    name: &t.name,
+                    now: self.measures(&recent),
+                    then: self.measures(&all_time),
+                }
+            })
+            .collect();
+        let overall = self.measures(&finished(&mut self.fcps().iter(), since));
         ProcessPage {
             layout: self.layout(root, "How FCPs go", ""),
             since: date(since),
-            overall: self.process_row("All teams".into(), String::new(), String::new(), &overall),
-            recent: by_team(since),
-            all_time: by_team(Timestamp::MIN),
+            overall: Overall {
+                decided: overall.decided,
+                wait: overall.wait.unwrap_or_default(),
+                unanimous: percent(overall.unanimous, overall.decided),
+                unanimous_of: format!("{} of {}", overall.unanimous, overall.decided),
+                reverted: percent(overall.reverted, overall.decided),
+                reverted_of: format!("{} of {}", overall.reverted, overall.decided),
+            },
+            teams: then_now(teams),
             tide: self.tide(),
             flow: self.flow(),
             waiting: self.waiting(),
             years: self.years(),
             heat: self.heat(),
-        }
-    }
-
-    fn process_row(
-        &self,
-        name: String,
-        href: String,
-        label: String,
-        fcps: &[(&Fcp, Outcome)],
-    ) -> ProcessRow {
-        let m = self.measures(fcps);
-        let n = m.decided;
-        ProcessRow {
-            name,
-            href,
-            label,
-            decided: n,
-            before: m.before.map_or("—".to_owned(), |d| d.to_string()),
-            wait: m.wait.unwrap_or_default(),
-            after: m.after.map_or("—".to_owned(), |d| d.to_string()),
-            unanimous: percent(m.unanimous, n),
-            unanimous_of: format!("{} of {n}", m.unanimous),
-            reverted: percent(m.reverted, n),
-            reverted_of: format!("{} of {n}", m.reverted),
-            rejected: Share::new(m.rejected, n),
         }
     }
 

@@ -51,14 +51,10 @@
 {% endif %}
 </section>
 
-<section aria-labelledby="recent">
-<h2 id="recent">By team, last 12 months</h2>
-{% call m::process(layout.root, recent) %}{% endcall %}
-</section>
-
-<section aria-labelledby="all">
-<h2 id="all">By team, all time</h2>
-{% call m::process(layout.root, all_time) %}{% endcall %}
+<section aria-labelledby="teams">
+<h2 id="teams">Teams, then and now</h2>
+<p class="muted">Every team that decided an FCP since {{ since }}, on six measures. A solid dot is the last 12 months; a ring is all time, so the stem shows which way a team moved. Teams with fewer than 10 are faded, since a few FCPs swing these numbers a lot, and the scales come from the others: a faded value off the scale sits at its edge. Days use a compressed scale.</p>
+{% call c::then_now(layout.root, teams) %}{% endcall %}
 </section>
 
 <section class="prose">

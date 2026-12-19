@@ -7,6 +7,7 @@ use fcp_model::{Disposition, Fcp, IssueState, TransitionKind};
 use jiff::tz::TimeZone;
 use jiff::{SignedDuration, Timestamp};
 
+use super::process::Measures;
 use super::{Ctx, team_path};
 use crate::chart::{Scale, Tick, points, px, round_up};
 use crate::fmt::{date, thousands};
@@ -246,6 +247,49 @@ pub(crate) struct HeatCell {
     pub class: &'static str,
     pub share: String,
     pub title: String,
+}
+
+/// Each team on six measures, the last 12 months against all time.
+pub(crate) struct ThenNow {
+    pub width: u32,
+    pub height: u32,
+    pub grid_top: String,
+    pub grid_bottom: String,
+    pub panels: Vec<Panel>,
+    pub rows: Vec<TeamRow>,
+}
+
+pub(crate) struct Panel {
+    pub x: String,
+    pub title: &'static str,
+    pub ticks: Vec<Tick>,
+}
+
+pub(crate) struct TeamRow {
+    pub label: String,
+    pub name: String,
+    pub href: String,
+    pub decided: usize,
+    pub few: bool,
+    pub band: String,
+    pub y: String,
+    pub text_y: String,
+    pub pairs: Vec<Pair>,
+}
+
+pub(crate) struct Pair {
+    pub now: Option<String>,
+    pub then: Option<String>,
+    pub hit_x: String,
+    pub title: String,
+}
+
+/// One team's measures, as `then_now` charts them.
+pub(crate) struct TeamMeasures<'a> {
+    pub label: &'a str,
+    pub name: &'a str,
+    pub now: Measures,
+    pub then: Measures,
 }
 
 /// Fewer decided in a year than this make its share too noisy to show.
@@ -900,6 +944,177 @@ impl Ctx<'_> {
             columns,
         })
     }
+}
+
+/// Lays out teams that decided an FCP in the last 12 months, busiest first.
+pub(super) fn then_now(mut teams: Vec<TeamMeasures<'_>>) -> ThenNow {
+    #[derive(Clone, Copy)]
+    enum Unit {
+        Days,
+        Share,
+    }
+    const MEASURES: [(&str, Unit); 6] = [
+        ("Days open before", Unit::Days),
+        ("Days to start", Unit::Days),
+        ("Days to close after", Unit::Days),
+        ("Every box ticked", Unit::Share),
+        ("Sent back", Unit::Share),
+        ("Closed or postponed", Unit::Share),
+    ];
+    type Values = [Option<f64>; MEASURES.len()];
+    let values = |m: &Measures| -> Values {
+        let share = |k: usize| (m.decided > 0).then(|| k as f64 / m.decided as f64);
+        let days = |d: Option<i64>| d.map(|d| d as f64);
+        [
+            days(m.before),
+            days(m.wait),
+            days(m.after),
+            share(m.unanimous),
+            share(m.reverted),
+            share(m.rejected),
+        ]
+    };
+    teams.retain(|t| t.now.decided > 0);
+    teams.sort_by(|a, b| {
+        b.now
+            .decided
+            .cmp(&a.now.decided)
+            .then_with(|| a.name.cmp(b.name))
+    });
+
+    let (label_w, panel_w, gap, row_h, top) = (170.0, 120.0, 30.0, 24.0, 40.0);
+    let width = label_w + MEASURES.len() as f64 * (panel_w + gap);
+    let height = top + teams.len() as f64 * row_h + 10.0;
+    let few = |t: &TeamMeasures<'_>| t.now.decided < SHARE_FROM;
+    let rows_values: Vec<(Values, Values)> = teams
+        .iter()
+        .map(|t| (values(&t.now), values(&t.then)))
+        .collect();
+    let scales: Vec<(f64, Scale)> = MEASURES
+        .iter()
+        .enumerate()
+        .map(|(j, (_, unit))| {
+            let x0 = label_w + j as f64 * (panel_w + gap);
+            // Faded teams would stretch the scale; they sit at its edge instead.
+            let hi = teams
+                .iter()
+                .zip(&rows_values)
+                .filter(|(t, _)| !few(t))
+                .flat_map(|(_, (now, then))| [now[j], then[j]])
+                .flatten()
+                .fold(0.0, f64::max);
+            let scale = match unit {
+                Unit::Days => Scale::symlog((0.0, hi.max(1.0)), (x0, x0 + panel_w)),
+                Unit::Share => Scale::linear((0.0, hi.max(0.1)), (x0, x0 + panel_w)),
+            };
+            (hi, scale)
+        })
+        .collect();
+    let panels = MEASURES
+        .iter()
+        .zip(&scales)
+        .enumerate()
+        .map(|(j, ((title, unit), (hi, scale)))| {
+            let x0 = label_w + j as f64 * (panel_w + gap);
+            let marks: Vec<(f64, String)> = match unit {
+                Unit::Days => [
+                    (0.0, "0"),
+                    (1.0, "1d"),
+                    (7.0, "1w"),
+                    (30.0, "1m"),
+                    (180.0, "6m"),
+                    (720.0, "2y"),
+                ]
+                .into_iter()
+                .filter(|(d, _)| *d <= *hi)
+                .map(|(d, l)| (d, l.to_owned()))
+                .collect(),
+                Unit::Share => {
+                    let hi = hi.max(0.1);
+                    [0.0, hi / 2.0, hi]
+                        .into_iter()
+                        .map(|s| (s, percent(s)))
+                        .collect()
+                }
+            };
+            let ticks = marks
+                .into_iter()
+                .map(|(v, label)| {
+                    let x = scale.at(v);
+                    let mut tick = Tick::new(x, label);
+                    tick.anchor = if x < x0 + 6.0 {
+                        "start"
+                    } else if x > x0 + panel_w - 14.0 {
+                        "end"
+                    } else {
+                        "middle"
+                    };
+                    tick
+                })
+                .collect();
+            Panel {
+                x: px(x0),
+                title,
+                ticks,
+            }
+        })
+        .collect();
+    let rows = teams
+        .iter()
+        .zip(&rows_values)
+        .enumerate()
+        .map(|(i, (t, (now, then)))| {
+            let y = top + i as f64 * row_h + row_h / 2.0;
+            let pairs = MEASURES
+                .iter()
+                .zip(&scales)
+                .enumerate()
+                .map(|(j, ((title, unit), (_, scale)))| {
+                    let show = |v: Option<f64>| {
+                        v.map_or("n/a".to_owned(), |v| match unit {
+                            Unit::Days => day_count(v as i64),
+                            Unit::Share => percent(v),
+                        })
+                    };
+                    Pair {
+                        now: now[j].map(|v| px(scale.at(v))),
+                        then: then[j].map(|v| px(scale.at(v))),
+                        hit_x: px(label_w + j as f64 * (panel_w + gap) - 4.0),
+                        title: format!(
+                            "{}, {}: {} in the last 12 months, {} all time",
+                            t.name,
+                            title.to_lowercase(),
+                            show(now[j]),
+                            show(then[j])
+                        ),
+                    }
+                })
+                .collect();
+            TeamRow {
+                label: t.label.to_owned(),
+                name: t.name.to_owned(),
+                href: team_path(t.label),
+                decided: t.now.decided,
+                few: few(t),
+                band: px(y - row_h / 2.0),
+                y: px(y),
+                text_y: px(y + 4.0),
+                pairs,
+            }
+        })
+        .collect();
+    ThenNow {
+        width: width as u32,
+        height: height as u32,
+        grid_top: px(top - 4.0),
+        grid_bottom: px(height - 8.0),
+        panels,
+        rows,
+    }
+}
+
+fn day_count(d: i64) -> String {
+    format!("{d} day{}", if d == 1 { "" } else { "s" })
 }
 
 /// Steps of the share closed or postponed, as in the legend.

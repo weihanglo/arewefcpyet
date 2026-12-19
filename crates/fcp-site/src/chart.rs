@@ -3,15 +3,23 @@
 /// Maps a domain onto a range, clamping values outside the domain to its ends.
 #[derive(Debug, Clone, Copy)]
 pub(crate) struct Scale {
-    log: bool,
+    kind: Kind,
     domain: (f64, f64),
     range: (f64, f64),
+}
+
+#[derive(Debug, Clone, Copy)]
+enum Kind {
+    Linear,
+    Log,
+    /// `log10(1 + v)`: log-like, but defined at zero.
+    SymLog,
 }
 
 impl Scale {
     pub(crate) fn linear(domain: (f64, f64), range: (f64, f64)) -> Self {
         Self {
-            log: false,
+            kind: Kind::Linear,
             domain,
             range,
         }
@@ -20,14 +28,27 @@ impl Scale {
     /// The domain must be positive.
     pub(crate) fn log(domain: (f64, f64), range: (f64, f64)) -> Self {
         Self {
-            log: true,
+            kind: Kind::Log,
+            domain,
+            range,
+        }
+    }
+
+    /// The domain must not be negative.
+    pub(crate) fn symlog(domain: (f64, f64), range: (f64, f64)) -> Self {
+        Self {
+            kind: Kind::SymLog,
             domain,
             range,
         }
     }
 
     pub(crate) fn at(&self, v: f64) -> f64 {
-        let f = |x: f64| if self.log { x.log10() } else { x };
+        let f = |x: f64| match self.kind {
+            Kind::Linear => x,
+            Kind::Log => x.log10(),
+            Kind::SymLog => x.ln_1p() / std::f64::consts::LN_10,
+        };
         let (d0, d1) = self.domain;
         let (r0, r1) = self.range;
         let v = v.clamp(d0.min(d1), d0.max(d1));
@@ -63,6 +84,8 @@ pub(crate) fn round_up(max: usize, step: usize) -> usize {
 pub(crate) struct Tick {
     pub pos: String,
     pub label: String,
+    /// `text-anchor`, for labels along a horizontal axis.
+    pub anchor: &'static str,
 }
 
 impl Tick {
@@ -70,6 +93,7 @@ impl Tick {
         Self {
             pos: px(pos),
             label: label.into(),
+            anchor: "middle",
         }
     }
 }

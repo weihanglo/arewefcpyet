@@ -69,3 +69,18 @@
 </table>
 </div>
 {% endmacro %}
+
+{% macro then_now(root, t) %}
+<div class="legend"><span><i class="swatch dot-now"></i>last 12 months</span><span><i class="swatch ring"></i>all time</span></div>
+<div class="hscroll">
+<svg class="viz then-now" style="min-width: 760px" viewBox="0 0 {{ t.width }} {{ t.height }}" role="img" aria-label="Each team, the last 12 months against all time, on six measures">
+{% for r in t.rows %}<rect class="band" x="0" y="{{ r.band }}" width="{{ t.width }}" height="24"/>
+{% endfor %}
+<text x="162" y="32" text-anchor="end">decided</text>
+{% for p in t.panels %}<text class="lbl h" x="{{ p.x }}" y="14">{{ p.title }}</text>{% for k in p.ticks %}<line class="grid" x1="{{ k.pos }}" x2="{{ k.pos }}" y1="{{ t.grid_top }}" y2="{{ t.grid_bottom }}"/><text x="{{ k.pos }}" y="32" text-anchor="{{ k.anchor }}">{{ k.label }}</text>{% endfor %}
+{% endfor %}
+{% for r in t.rows %}<g data-team="{{ r.label }}"{% if r.few %} class="few"{% endif %}><a href="{{ root }}{{ r.href }}"><text class="lbl" x="0" y="{{ r.text_y }}">{{ r.name }}</text></a><text x="162" y="{{ r.text_y }}" text-anchor="end">{{ r.decided }}</text>{% for p in r.pairs %}<g class="pair"><title>{{ p.title }}</title>{% if let (Some(a), Some(b)) = (p.then.as_ref(), p.now.as_ref()) %}<line class="stem" x1="{{ a }}" x2="{{ b }}" y1="{{ r.y }}" y2="{{ r.y }}"/>{% endif %}{% if let Some(x) = p.then %}<circle class="then" cx="{{ x }}" cy="{{ r.y }}" r="4"/>{% endif %}{% if let Some(x) = p.now %}<circle class="now" cx="{{ x }}" cy="{{ r.y }}" r="4.5"/>{% endif %}<rect class="hit" x="{{ p.hit_x }}" y="{{ r.band }}" width="128" height="24"/></g>{% endfor %}</g>
+{% endfor %}
+</svg>
+</div>
+{% endmacro %}

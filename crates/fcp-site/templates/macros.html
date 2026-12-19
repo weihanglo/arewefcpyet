@@ -11,19 +11,6 @@
 </div>
 {% endmacro %}
 
-{% macro process(root, rows) %}
-<div class="scroll">
-<table class="t" style="min-width: 800px">
-<thead><tr><th scope="col" style="width: 26%">Team</th><th scope="col">Decided</th><th scope="col">Median days open before</th><th scope="col">Median days to start</th><th scope="col">Median days to close after</th><th scope="col">Every box ticked</th><th scope="col">Sent back</th><th scope="col">Closed or postponed</th></tr></thead>
-<tbody>
-{% for r in rows.iter() %}
-<tr><th scope="row"><a href="{{ root }}{{ r.href }}">{{ r.name }}</a> <span class="mono muted">{{ r.label }}</span></th><td class="mono">{{ r.decided }}</td><td class="mono">{{ r.before }}</td><td class="mono">{{ r.wait }}</td><td class="mono">{{ r.after }}</td><td class="mono" title="{{ r.unanimous_of }}">{{ r.unanimous }}</td><td class="mono" title="{{ r.reverted_of }}">{{ r.reverted }}</td><td class="mono" title="{{ r.rejected.of }}">{{ r.rejected.percent }}</td></tr>
-{% endfor %}
-</tbody>
-</table>
-</div>
-{% endmacro %}
-
 {% macro teams(options, current) %}
 <select name="team" aria-label="Team">
 <option value="">All teams</option>
