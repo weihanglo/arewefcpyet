@@ -76,6 +76,14 @@ pub enum WaitingOn<'a> {
     Followup,
 }
 
+/// How long an FCP waited for its comment period to start.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Wait {
+    pub waited: SignedDuration,
+    /// `false` if the wait ended another way: cancelled, issue closed, or still waiting.
+    pub started: bool,
+}
+
 impl Fcp {
     pub fn status(&self) -> Status {
         status_after(self.transitions.iter())
@@ -93,6 +101,22 @@ impl Fcp {
             .iter()
             .find(|t| t.kind == TransitionKind::Started)
             .map(|t| t.at)
+    }
+
+    /// `now` ends the wait of an FCP still collecting sign-offs.
+    pub fn wait(&self, now: Timestamp) -> Wait {
+        let (until, started) = match (self.started_at(), self.status()) {
+            (Some(at), _) => (at, true),
+            (
+                None,
+                Status::Finished { at } | Status::Cancelled { at } | Status::ClosedEarly { at },
+            ) => (at, false),
+            (None, Status::Proposed | Status::InFcp { .. }) => (now, false),
+        };
+        Wait {
+            waited: until.duration_since(self.proposed_at),
+            started,
+        }
     }
 
     /// `None` unless the FCP finished its comment period.
@@ -321,4 +345,27 @@ fn status_after<'t>(transitions: impl Iterator<Item = &'t Transition>) -> Status
             _ => Status::Cancelled { at: t.at },
         },
     })
+}
+
+/// The share of `waits` still waiting after each of `after`, which must ascend.
+///
+/// A wait that ended without starting counts until it ended
+/// (the Kaplan–Meier estimate).
+pub fn still_waiting(waits: &[Wait], after: &[SignedDuration]) -> Vec<f64> {
+    let mut waits = waits.to_vec();
+    waits.sort_by_key(|w| w.waited);
+    let mut rest = waits.as_slice();
+    let mut share = 1.0;
+    after
+        .iter()
+        .map(|&t| {
+            while let Some(first) = rest.first().filter(|w| w.waited <= t) {
+                let tied = rest.iter().take_while(|w| w.waited == first.waited).count();
+                let started = rest[..tied].iter().filter(|w| w.started).count();
+                share *= 1.0 - started as f64 / rest.len() as f64;
+                rest = &rest[tied..];
+            }
+            share
+        })
+        .collect()
 }
