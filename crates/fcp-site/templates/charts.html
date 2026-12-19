@@ -1,5 +1,6 @@
 {% macro tide(t) %}
 <div class="legend"><span><i class="swatch k-wait"></i>collecting sign-offs</span><span><i class="swatch k-fcp"></i>in the 10-day clock</span></div>
+<div class="hscroll">
 <svg class="viz tide" viewBox="0 0 {{ t.frame.width }} {{ t.frame.height }}" role="img" aria-label="{{ t.label }}">
 {% for k in t.y_ticks %}<line class="grid" x1="{{ t.frame.left }}" x2="{{ t.frame.right }}" y1="{{ k.pos }}" y2="{{ k.pos }}"/><text x="{{ t.frame.beside }}" y="{{ k.pos }}" dy="4" text-anchor="end">{{ k.label }}</text>
 {% endfor %}
@@ -12,11 +13,12 @@
 {% endfor %}
 <g class="hits">{% for w in t.weeks %}<rect x="{{ w.x }}" y="{{ t.frame.top }}" width="{{ w.width }}" height="{{ t.frame.plot_height }}" data-ys="{{ w.ys }}"><title>{{ w.title }}</title></rect>{% endfor %}</g>
 </svg>
+</div>
 {% endmacro %}
 
 {% macro flow(f) %}
 <div class="hscroll">
-<svg class="viz flow" style="min-width: 720px" viewBox="0 0 {{ f.width }} {{ f.height }}" role="img" aria-label="{{ f.label }}">
+<svg class="viz flow" viewBox="0 0 {{ f.width }} {{ f.height }}" role="img" aria-label="{{ f.label }}">
 {% for b in f.bands %}<path class="band {{ b.class }}" d="{{ b.d }}"><title>{{ b.title }}</title></path>
 {% endfor %}
 {% for n in f.nodes %}<rect class="{{ n.class }}" x="{{ n.x }}" y="{{ n.y }}" width="14" height="{{ n.height }}"><title>{{ n.name }}: {{ n.count }}</title></rect><text class="lbl" x="{{ n.label_x }}" y="{{ n.label_y }}">{{ n.name }} <tspan>{{ n.count }}</tspan></text>
@@ -32,6 +34,7 @@
 {% endfor %}
 </div>
 <style>{{ w.switch_css }}</style>
+<div class="hscroll">
 <svg class="viz still-waiting" viewBox="0 0 {{ w.frame.width }} {{ w.frame.height }}" role="img" aria-label="Share of proposals still collecting sign-offs, by time since proposal: {{ w.all.note.label }}">
 {% for k in w.y_ticks %}<line class="grid" x1="{{ w.frame.left }}" x2="{{ w.frame.right }}" y1="{{ k.pos }}" y2="{{ k.pos }}"/><text x="{{ w.frame.beside }}" y="{{ k.pos }}" dy="4" text-anchor="end">{{ k.label }}</text>
 {% endfor %}
@@ -41,6 +44,7 @@
 {% for c in w.teams %}{% call curve(w.frame, c, "team t-" ~ c.id) %}{% endcall %}
 {% endfor %}
 </svg>
+</div>
 {% endmacro %}
 
 {% macro curve(frame, c, class) %}
@@ -49,12 +53,14 @@
 
 {% macro years(y) %}
 <div class="legend"><span><i class="swatch n-merge"></i>merged</span><span><i class="swatch n-early"></i>closed early</span><span><i class="swatch n-postpone"></i>postponed</span><span><i class="swatch n-close"></i>closed</span></div>
+<div class="hscroll">
 <svg class="viz years" viewBox="0 0 {{ y.frame.width }} {{ y.frame.height }}" role="img" aria-label="{{ y.label }}">
 {% for k in y.y_ticks %}<line class="grid" x1="{{ y.frame.left }}" x2="{{ y.frame.right }}" y1="{{ k.pos }}" y2="{{ k.pos }}"/><text x="{{ y.frame.beside }}" y="{{ k.pos }}" dy="4" text-anchor="end">{{ k.label }}</text>
 {% endfor %}
 {% for col in y.columns %}<g{% if col.few %} class="few"{% endif %}>{% for s in col.segments %}<rect class="{{ s.class }}" x="{{ s.x }}" y="{{ s.y }}" width="{{ s.width }}" height="{{ s.height }}"><title>{{ s.title }}</title></rect>{% endfor %}{% if let Some(m) = col.share %}<text class="lbl" x="{{ m.x }}" y="{{ m.y }}" text-anchor="middle">{{ m.label }}</text>{% endif %}<text x="{{ col.mid }}" y="{{ y.frame.below }}" text-anchor="middle">{{ col.year }}</text></g>
 {% endfor %}
 </svg>
+</div>
 {% endmacro %}
 
 {% macro heat(root, h) %}
@@ -73,7 +79,7 @@
 {% macro then_now(root, t) %}
 <div class="legend"><span><i class="swatch dot-now"></i>last 12 months</span><span><i class="swatch ring"></i>all time</span></div>
 <div class="hscroll">
-<svg class="viz then-now" style="min-width: 760px" viewBox="0 0 {{ t.width }} {{ t.height }}" role="img" aria-label="Each team, the last 12 months against all time, on six measures">
+<svg class="viz then-now" viewBox="0 0 {{ t.width }} {{ t.height }}" role="img" aria-label="Each team, the last 12 months against all time, on six measures">
 {% for r in t.rows %}<rect class="band" x="0" y="{{ r.band }}" width="{{ t.width }}" height="24"/>
 {% endfor %}
 <text x="162" y="32" text-anchor="end">decided</text>
