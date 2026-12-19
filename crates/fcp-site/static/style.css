@@ -261,6 +261,10 @@ th[aria-sort=ascending] .sort::after, .reviewers[open] summary > span:first-chil
 :is(.n-all, .n-gone, .n-live, .n-merge, .n-early, .n-close, .n-postpone, .n-follow) { fill: var(--c); }
 .swatch:is(.n-all, .n-gone, .n-live, .n-merge, .n-early, .n-close, .n-postpone, .n-follow) { background: var(--c); }
 .viz .few { opacity: .35; }
+.has-teams [data-team] { cursor: pointer; }
+.has-pick [data-team]:not(.picked) { opacity: .3; }
+.viz .picked { opacity: 1; }
+.heat tr.picked th, .then-now .picked .lbl { font-weight: 600; }
 .years rect:hover { stroke: var(--ink); stroke-width: 1.5; }
 .heat { width: auto; border-collapse: separate; border-spacing: 3px; font-size: 13px; }
 .heat th { font-weight: 400; color: var(--muted); text-align: center; padding: 0 2px; vertical-align: middle; }

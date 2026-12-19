@@ -348,6 +348,39 @@
     svg.addEventListener("pointerleave", () => (cross.style.display = "none"));
   }
 
+  // One team picked across a page's charts, kept in the URL as #team=.
+  const picks = [...document.querySelectorAll("[data-team-pick] input")];
+  const teamed = charts.filter((chart) => chart.querySelector("[data-team]"));
+  if (picks.length || teamed.length) {
+    const pickTeam = (team) => {
+      const known = picks.some((input) => input.value === team);
+      for (const input of picks) input.checked = input.value === (known ? team : "");
+      for (const chart of teamed) {
+        let picked = false;
+        for (const el of chart.querySelectorAll("[data-team]")) {
+          el.classList.toggle("picked", el.dataset.team === team);
+          picked ||= el.dataset.team === team;
+        }
+        chart.classList.toggle("has-pick", picked);
+      }
+      history.replaceState(history.state, "", team ? "#team=" + encodeURIComponent(team) : location.pathname + location.search);
+    };
+    const fromHash = () => decodeURIComponent(/^#team=(.+)$/.exec(location.hash)?.[1] ?? "");
+    for (const input of picks) input.addEventListener("change", () => pickTeam(input.value));
+    for (const chart of teamed) {
+      chart.classList.add("has-teams");
+      chart.addEventListener("click", (event) => {
+        const row = event.target.closest("[data-team]");
+        if (!row || event.target.closest("a")) return;
+        pickTeam(row.classList.contains("picked") ? "" : row.dataset.team);
+      });
+    }
+    addEventListener("hashchange", () => {
+      if (location.hash.startsWith("#team=")) pickTeam(fromHash());
+    });
+    if (fromHash()) pickTeam(fromHash());
+  }
+
   // Remember the list URL, including filters, without adding it to shared issue links.
   const back = document.querySelector("[data-back]");
   if (back && document.referrer) {

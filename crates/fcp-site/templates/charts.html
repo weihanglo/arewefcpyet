@@ -28,7 +28,7 @@
 {% endmacro %}
 
 {% macro waiting(w) %}
-<div class="pick" role="radiogroup" aria-label="Team">
+<div class="pick" role="radiogroup" aria-label="Team" data-team-pick>
 <label><input type="radio" name="wait-team" value="" checked> All teams</label>
 {% for c in w.teams %}<label><input type="radio" name="wait-team" value="{{ c.id }}" id="wait-{{ c.id }}"> {{ c.name }}{% if let Some(h) = c.half %} <span class="muted">· half in {{ h }}</span>{% endif %}</label>
 {% endfor %}
