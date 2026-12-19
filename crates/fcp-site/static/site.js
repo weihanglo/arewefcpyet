@@ -448,10 +448,6 @@
     const status = view.querySelector("[role=status]");
     const empty = view.querySelector(".empty");
     const params = new URLSearchParams(location.search);
-    if (kind === "concerns" && location.hash.startsWith("#team=") && !params.has("team")) {
-      params.set("team", location.hash.slice(6));
-      history.replaceState(history.state, "", location.pathname + "?" + params);
-    }
     const headers = [...view.querySelectorAll("thead th")];
     const groups = [...view.querySelectorAll("section.group")];
     const cmp = new Intl.Collator("en", { sensitivity: "base", numeric: true });
