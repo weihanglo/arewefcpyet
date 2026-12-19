@@ -59,6 +59,22 @@ pub(crate) struct ProcessRow {
     pub rejected: Share,
 }
 
+/// What a set of finished FCPs went through.
+pub(crate) struct Measures {
+    pub decided: usize,
+    /// Median whole days from the issue's opening to the proposal.
+    pub before: Option<i64>,
+    /// Median whole days from proposal to the comment period's first start.
+    pub wait: Option<i64>,
+    /// Median whole days from the comment period's end to the issue closing,
+    /// over issues already closed.
+    pub after: Option<i64>,
+    pub unanimous: usize,
+    pub reverted: usize,
+    /// Closed or postponed.
+    pub rejected: usize,
+}
+
 impl<'a> Ctx<'a> {
     pub(super) fn process_page(&self, root: &'static str) -> ProcessPage {
         let since = self.now - SignedDuration::from_hours(365 * 24);
@@ -108,7 +124,25 @@ impl<'a> Ctx<'a> {
         label: String,
         fcps: &[(&Fcp, Outcome)],
     ) -> ProcessRow {
-        let n = fcps.len();
+        let m = self.measures(fcps);
+        let n = m.decided;
+        ProcessRow {
+            name,
+            href,
+            label,
+            decided: n,
+            before: m.before.map_or("—".to_owned(), |d| d.to_string()),
+            wait: m.wait.unwrap_or_default(),
+            after: m.after.map_or("—".to_owned(), |d| d.to_string()),
+            unanimous: percent(m.unanimous, n),
+            unanimous_of: format!("{} of {n}", m.unanimous),
+            reverted: percent(m.reverted, n),
+            reverted_of: format!("{} of {n}", m.reverted),
+            rejected: Share::new(m.rejected, n),
+        }
+    }
+
+    fn measures(&self, fcps: &[(&Fcp, Outcome)]) -> Measures {
         let issues = || {
             fcps.iter()
                 .filter_map(|(f, o)| Some((f, o, self.ix.issue(&f.issue)?)))
@@ -133,19 +167,14 @@ impl<'a> Ctx<'a> {
             .iter()
             .filter(|(f, _)| f.disposition != Disposition::Merge)
             .count();
-        ProcessRow {
-            name,
-            href,
-            label,
-            decided: n,
-            before: median(before).map_or("—".to_owned(), |d| d.to_string()),
-            wait: median(wait).unwrap_or_default(),
-            after: median(after).map_or("—".to_owned(), |d| d.to_string()),
-            unanimous: percent(unanimous, n),
-            unanimous_of: format!("{unanimous} of {n}"),
-            reverted: percent(reverted, n),
-            reverted_of: format!("{reverted} of {n}"),
-            rejected: Share::new(rejected, n),
+        Measures {
+            decided: fcps.len(),
+            before: median(before),
+            wait: median(wait),
+            after: median(after),
+            unanimous,
+            reverted,
+            rejected,
         }
     }
 }
