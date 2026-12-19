@@ -52,20 +52,43 @@ pub(crate) struct Measures {
 
 impl<'a> Ctx<'a> {
     pub(super) fn process_page(&self, root: &'static str) -> ProcessPage {
-        let since = self.now - SignedDuration::from_hours(365 * 24);
-        let finished = |fcps: &mut dyn Iterator<Item = &'a Fcp>, from: Timestamp| {
-            fcps.filter_map(|f| f.outcome().map(|o| (f, o)))
-                .filter(|(_, o)| o.finished_at >= from)
-                .collect::<Vec<_>>()
-        };
-        let teams = self
-            .ix
+        let since = self.year_ago();
+        let overall = self.measures(&finished(self.fcps().iter(), since));
+        ProcessPage {
+            layout: self.layout(root, "How FCPs go", ""),
+            since: date(since),
+            overall: Overall {
+                decided: overall.decided,
+                wait: overall.wait.unwrap_or_default(),
+                unanimous: percent(overall.unanimous, overall.decided),
+                unanimous_of: format!("{} of {}", overall.unanimous, overall.decided),
+                reverted: percent(overall.reverted, overall.decided),
+                reverted_of: format!("{} of {}", overall.reverted, overall.decided),
+            },
+            teams: then_now(self.team_measures()),
+            tide: self.tide(),
+            flow: self.flow(),
+            waiting: self.waiting(),
+            years: self.years(),
+            heat: self.heat(),
+        }
+    }
+
+    /// Where the last 12 months start.
+    fn year_ago(&self) -> Timestamp {
+        self.now - SignedDuration::from_hours(365 * 24)
+    }
+
+    /// Every team, in the last 12 months and all time.
+    pub(super) fn team_measures(&self) -> Vec<TeamMeasures<'a>> {
+        let since = self.year_ago();
+        self.ix
             .data
             .teams
             .iter()
             .map(|t| {
                 let label = t.label.as_str();
-                let all_time = finished(&mut self.ix.fcps_of_team(label), Timestamp::MIN);
+                let all_time = finished(self.ix.fcps_of_team(label), Timestamp::MIN);
                 let recent: Vec<_> = all_time
                     .iter()
                     .filter(|(_, o)| o.finished_at >= since)
@@ -78,26 +101,7 @@ impl<'a> Ctx<'a> {
                     then: self.measures(&all_time),
                 }
             })
-            .collect();
-        let overall = self.measures(&finished(&mut self.fcps().iter(), since));
-        ProcessPage {
-            layout: self.layout(root, "How FCPs go", ""),
-            since: date(since),
-            overall: Overall {
-                decided: overall.decided,
-                wait: overall.wait.unwrap_or_default(),
-                unanimous: percent(overall.unanimous, overall.decided),
-                unanimous_of: format!("{} of {}", overall.unanimous, overall.decided),
-                reverted: percent(overall.reverted, overall.decided),
-                reverted_of: format!("{} of {}", overall.reverted, overall.decided),
-            },
-            teams: then_now(teams),
-            tide: self.tide(),
-            flow: self.flow(),
-            waiting: self.waiting(),
-            years: self.years(),
-            heat: self.heat(),
-        }
+            .collect()
     }
 
     fn measures(&self, fcps: &[(&Fcp, Outcome)]) -> Measures {
@@ -135,6 +139,13 @@ impl<'a> Ctx<'a> {
             rejected,
         }
     }
+}
+
+/// FCPs whose comment period ran out at `from` or later.
+fn finished<'a>(fcps: impl Iterator<Item = &'a Fcp>, from: Timestamp) -> Vec<(&'a Fcp, Outcome)> {
+    fcps.filter_map(|f| f.outcome().map(|o| (f, o)))
+        .filter(|(_, o)| o.finished_at >= from)
+        .collect()
 }
 
 /// The upper median.
