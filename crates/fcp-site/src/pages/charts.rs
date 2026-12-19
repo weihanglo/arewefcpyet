@@ -398,6 +398,24 @@ pub(crate) struct Spoke {
     pub value: String,
 }
 
+/// Waiting curves for proposals that met a concern before the clock, and those that did not.
+pub(crate) struct ConcernCost {
+    pub frame: Frame,
+    pub y_ticks: Vec<Tick>,
+    pub x_ticks: Vec<Tick>,
+    pub curves: Vec<CostCurve>,
+    pub hits: Vec<Hit>,
+}
+
+pub(crate) struct CostCurve {
+    pub class: &'static str,
+    pub name: &'static str,
+    pub count: String,
+    pub points: String,
+    pub half: Option<String>,
+    pub note: Option<Mark>,
+}
+
 /// How an FCP ended, bottom to top in a stack.
 #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 enum Decided {
@@ -993,6 +1011,88 @@ impl<'a> Ctx<'a> {
             all,
             teams,
             switch_css,
+        }
+    }
+}
+
+impl Ctx<'_> {
+    pub(super) fn concern_cost(&self) -> ConcernCost {
+        let (grid, edges) = (wait_grid(), wait_hover_edges());
+        let frame = Frame::new(1000, 320, [14.0, 20.0, 28.0, 44.0]);
+        let x = frame.log_x((grid[0], 3650.0));
+        let y = frame.y((0.0, 1.0));
+        let (grid_after, hover_after) = (after(&grid), after(&WAIT_HOVER.map(|(d, _)| d)));
+        let (mut met, mut clear) = (Vec::new(), Vec::new());
+        for f in self.fcps() {
+            let wait = f.wait(self.now);
+            let ended = f.proposed_at + wait.waited;
+            // Untimed concerns cannot be placed before or after the clock.
+            let blocked = f
+                .concerns
+                .iter()
+                .any(|c| c.raised.as_ref().is_some_and(|r| r.at <= ended));
+            if blocked { &mut met } else { &mut clear }.push(wait);
+        }
+        let groups = [
+            ("met", "with a concern", &met),
+            ("clear", "without", &clear),
+        ];
+        let curves = groups
+            .iter()
+            .map(|(class, name, waits)| {
+                let shares = still_waiting(waits, &grid_after);
+                let half = grid
+                    .iter()
+                    .zip(&shares)
+                    .find(|(_, s)| **s <= 0.5)
+                    .map(|(d, _)| *d);
+                CostCurve {
+                    class,
+                    name,
+                    count: thousands(waits.len() as i64),
+                    points: points(grid.iter().zip(&shares).map(|(d, s)| (x.at(*d), y.at(*s)))),
+                    half: half.map(span),
+                    note: half.map(|d| Mark {
+                        x: px(x.at(d) + 6.0),
+                        y: px(y.at(0.5) - 6.0),
+                        label: format!("{name}: half start within {}", span(d)),
+                    }),
+                }
+            })
+            .collect();
+        let on_hover: Vec<Vec<f64>> = groups
+            .iter()
+            .map(|(_, _, w)| still_waiting(w, &hover_after))
+            .collect();
+        let hits = WAIT_HOVER
+            .iter()
+            .enumerate()
+            .zip(edges.windows(2))
+            .map(|((i, (days, label)), edge)| Hit {
+                x: px(x.at(edge[0])),
+                width: px(x.at(edge[1]) - x.at(edge[0])),
+                cx: px(x.at(*days)),
+                ys: on_hover
+                    .iter()
+                    .map(|s| px(y.at(s[i])))
+                    .collect::<Vec<_>>()
+                    .join(" "),
+                title: format!(
+                    "Still waiting after {label}:\n{} with a concern\n{} without",
+                    percent(on_hover[0][i]),
+                    percent(on_hover[1][i])
+                ),
+            })
+            .collect();
+        ConcernCost {
+            y_ticks: [0.0, 0.25, 0.5, 0.75, 1.0]
+                .into_iter()
+                .map(|s| Tick::new(y.at(s), percent(s)))
+                .collect(),
+            x_ticks: wait_ticks(&x),
+            frame,
+            curves,
+            hits,
         }
     }
 }

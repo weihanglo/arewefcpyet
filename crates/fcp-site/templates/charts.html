@@ -207,3 +207,18 @@
 </svg>
 </div>
 {% endmacro %}
+
+{% macro concern_cost(k) %}
+<div class="legend">{% for c in k.curves %}<span><i class="swatch {{ c.class }}"></i>{{ c.name }} ({{ c.count }})</span>{% endfor %}</div>
+<div class="hscroll">
+<svg class="viz still-waiting cost" viewBox="0 0 {{ k.frame.width }} {{ k.frame.height }}" role="img" aria-label="Share of proposals still collecting sign-offs, with and without a concern before the clock{% for c in k.curves %}{% if let Some(h) = c.half %}; {{ c.name }}: half start within {{ h }}{% endif %}{% endfor %}">
+{% for t in k.y_ticks %}<line class="grid" x1="{{ k.frame.left }}" x2="{{ k.frame.right }}" y1="{{ t.pos }}" y2="{{ t.pos }}"/><text x="{{ k.frame.beside }}" y="{{ t.pos }}" dy="4" text-anchor="end">{{ t.label }}</text>
+{% endfor %}
+{% for t in k.x_ticks %}<line class="grid" x1="{{ t.pos }}" x2="{{ t.pos }}" y1="{{ k.frame.top }}" y2="{{ k.frame.bottom }}"/><text x="{{ t.pos }}" y="{{ k.frame.below }}" text-anchor="middle">{{ t.label }}</text>
+{% endfor %}
+{% for c in k.curves %}<g class="{{ c.class }}"><polyline points="{{ c.points }}"/>{% if let Some(n) = c.note %}<text class="lbl" x="{{ n.x }}" y="{{ n.y }}">{{ n.label }}</text>{% endif %}</g>
+{% endfor %}
+<g class="hits">{% for h in k.hits %}<rect x="{{ h.x }}" y="{{ k.frame.top }}" width="{{ h.width }}" height="{{ k.frame.plot_height }}" data-x="{{ h.cx }}" data-ys="{{ h.ys }}"><title>{{ h.title }}</title></rect>{% endfor %}</g>
+</svg>
+</div>
+{% endmacro %}

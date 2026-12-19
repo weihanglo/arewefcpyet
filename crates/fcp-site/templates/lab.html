@@ -108,4 +108,10 @@
 <p class="muted">Rust ships a release every six weeks, on a Thursday. Each wedge is a day of that cycle, from release day at the top, clockwise; its length is how many FCPs were proposed, or had their last box ticked, on that day of a cycle, over every cycle so far. The dashed ring is an even spread, and each week's share is printed beside it. Weekends, lighter, dip every week; a pull towards the release would show as one week standing out. FCPs finish ten days after the clock starts, so finishes are the right clock turned by ten days.</p>
 {% call c::train(train) %}{% endcall %}
 </section>
+
+<section aria-labelledby="cost-h">
+<h2 id="cost-h">What a concern costs</h2>
+<p class="muted">Of the proposals made, the share still collecting sign-offs after a while, split by whether a concern was raised before the clock started. Proposals cancelled or still waiting count until they drop out. Concerns land on harder proposals, so this shows the gap, not what a concern alone causes.</p>
+{% call c::concern_cost(concern_cost) %}{% endcall %}
+</section>
 {% endblock %}
