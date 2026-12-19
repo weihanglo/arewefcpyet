@@ -3,7 +3,7 @@
 use std::collections::BTreeMap;
 
 use fcp_model::analysis::{Status, Wait, still_waiting};
-use fcp_model::{Disposition, Fcp, IssueState, TransitionKind};
+use fcp_model::{Disposition, Fcp, IssueState, Team, TransitionKind};
 use jiff::tz::TimeZone;
 use jiff::{SignedDuration, Timestamp};
 
@@ -652,7 +652,21 @@ impl Ctx<'_> {
     }
 }
 
-impl Ctx<'_> {
+impl<'a> Ctx<'a> {
+    /// Teams a chart can switch to, busiest first.
+    fn switch_teams(&self) -> Vec<&'a Team> {
+        let mut teams: Vec<(usize, &Team)> = self
+            .ix
+            .data
+            .teams
+            .iter()
+            .map(|t| (self.ix.fcps_of_team(t.label.as_str()).count(), t))
+            .filter(|(n, _)| *n >= SWITCH_FROM)
+            .collect();
+        teams.sort_by_key(|(n, _)| std::cmp::Reverse(*n));
+        teams.into_iter().map(|(_, t)| t).collect()
+    }
+
     pub(super) fn waiting(&self) -> Waiting {
         // Every 15% from six hours, smooth enough for a curve.
         let grid: Vec<f64> = std::iter::successors(Some(0.25), |d| Some(d * 1.15))
@@ -744,23 +758,19 @@ impl Ctx<'_> {
             }
         };
         let all = curve("", "All teams", &all_waits);
-        let mut teams: Vec<(usize, Curve)> = self
-            .ix
-            .data
-            .teams
-            .iter()
-            .filter_map(|t| {
+        let teams: Vec<Curve> = self
+            .switch_teams()
+            .into_iter()
+            .map(|t| {
                 let label = t.label.as_str();
                 let waits: Vec<Wait> = self
                     .ix
                     .fcps_of_team(label)
                     .map(|f| f.wait(self.now))
                     .collect();
-                (waits.len() >= SWITCH_FROM).then(|| (waits.len(), curve(label, &t.name, &waits)))
+                curve(label, &t.name, &waits)
             })
             .collect();
-        teams.sort_by_key(|(n, _)| std::cmp::Reverse(*n));
-        let teams: Vec<Curve> = teams.into_iter().map(|(_, c)| c).collect();
         let switch_css = teams
             .iter()
             .map(|c| {
