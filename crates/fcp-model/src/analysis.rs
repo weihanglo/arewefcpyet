@@ -6,7 +6,7 @@ use jiff::{SignedDuration, Timestamp};
 
 use crate::{
     CommentId, Concern, ConcernState, Dataset, Fcp, Issue, IssueRef, IssueState, Login, Person,
-    Team, TransitionKind,
+    Team, Transition, TransitionKind,
 };
 
 /// How long the comment period lasts.
@@ -78,21 +78,21 @@ pub enum WaitingOn<'a> {
 
 impl Fcp {
     pub fn status(&self) -> Status {
+        status_after(self.transitions.iter())
+    }
+
+    /// The status at `at`, or `None` before the proposal.
+    pub fn status_at(&self, at: Timestamp) -> Option<Status> {
+        (self.proposed_at <= at)
+            .then(|| status_after(self.transitions.iter().filter(|t| t.at <= at)))
+    }
+
+    /// When the comment period first started.
+    pub fn started_at(&self) -> Option<Timestamp> {
         self.transitions
             .iter()
-            .fold(Status::Proposed, |status, t| match t.kind {
-                TransitionKind::Started => Status::InFcp {
-                    started_at: t.at,
-                    ends_at: t.at + COMMENT_PERIOD,
-                },
-                TransitionKind::Reverted { .. } => Status::Proposed,
-                TransitionKind::Finished => Status::Finished { at: t.at },
-                TransitionKind::Cancelled { .. } => Status::Cancelled { at: t.at },
-                TransitionKind::IssueClosed => match status {
-                    Status::InFcp { .. } => Status::ClosedEarly { at: t.at },
-                    _ => Status::Cancelled { at: t.at },
-                },
-            })
+            .find(|t| t.kind == TransitionKind::Started)
+            .map(|t| t.at)
     }
 
     /// `None` unless the FCP finished its comment period.
@@ -100,11 +100,7 @@ impl Fcp {
         let Status::Finished { at } = self.status() else {
             return None;
         };
-        let started_at = self
-            .transitions
-            .iter()
-            .find(|t| t.kind == TransitionKind::Started)?
-            .at;
+        let started_at = self.started_at()?;
         Some(Outcome {
             started_at,
             finished_at: at,
@@ -309,4 +305,20 @@ impl<'a> Index<'a> {
             .filter(|r| self.has_left(fcp, r))
             .collect()
     }
+}
+
+fn status_after<'t>(transitions: impl Iterator<Item = &'t Transition>) -> Status {
+    transitions.fold(Status::Proposed, |status, t| match t.kind {
+        TransitionKind::Started => Status::InFcp {
+            started_at: t.at,
+            ends_at: t.at + COMMENT_PERIOD,
+        },
+        TransitionKind::Reverted { .. } => Status::Proposed,
+        TransitionKind::Finished => Status::Finished { at: t.at },
+        TransitionKind::Cancelled { .. } => Status::Cancelled { at: t.at },
+        TransitionKind::IssueClosed => match status {
+            Status::InFcp { .. } => Status::ClosedEarly { at: t.at },
+            _ => Status::Cancelled { at: t.at },
+        },
+    })
 }
