@@ -4,7 +4,7 @@
 //! so templates only arrange it.
 
 mod charts;
-mod process;
+mod stats;
 
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -333,7 +333,7 @@ pub(crate) fn render(data: &Dataset, now: Timestamp) -> anyhow::Result<Vec<Page>
         page("", ctx.overview())?,
         page("concerns/", ctx.concerns_page())?,
         page("followup/", ctx.followup_page())?,
-        page("stats/", ctx.process_page("../"))?,
+        page("stats/", ctx.stats_page())?,
         page(
             "about/",
             AboutPage {

@@ -7,7 +7,7 @@ use fcp_model::{ConcernState, Disposition, Fcp, IssueState, Team, TransitionKind
 use jiff::tz::TimeZone;
 use jiff::{SignedDuration, Timestamp};
 
-use super::process::Measures;
+use super::stats::Measures;
 use super::{Ctx, fcp_path, person_path, team_path};
 use crate::chart::{Scale, Tick, points, px, round_up};
 use crate::fmt::{date, thousands};

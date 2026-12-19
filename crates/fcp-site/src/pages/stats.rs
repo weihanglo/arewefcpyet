@@ -14,8 +14,8 @@ use super::{Ctx, Layout};
 use crate::fmt::{date, days};
 
 #[derive(Template)]
-#[template(path = "process.html")]
-pub(crate) struct ProcessPage {
+#[template(path = "stats.html")]
+pub(crate) struct StatsPage {
     pub layout: Layout,
     pub since: String,
     pub overall: Overall,
@@ -68,12 +68,12 @@ pub(crate) struct Measures {
 }
 
 impl<'a> Ctx<'a> {
-    pub(super) fn process_page(&self, root: &'static str) -> ProcessPage {
+    pub(super) fn stats_page(&self) -> StatsPage {
         let since = self.year_ago();
         let overall = self.measures(&finished(self.fcps().iter(), since));
         let teams = self.team_measures();
-        ProcessPage {
-            layout: self.layout(root, "How FCPs go", ""),
+        StatsPage {
+            layout: self.layout("../", "How FCPs go", ""),
             since: date(since),
             overall: Overall {
                 decided: overall.decided,
