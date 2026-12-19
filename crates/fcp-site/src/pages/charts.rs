@@ -1091,34 +1091,39 @@ impl Ctx<'_> {
     }
 }
 
+#[derive(Clone, Copy)]
+enum Unit {
+    Days,
+    Share,
+}
+
+/// What the team charts compare, in the order `values` gives them.
+const MEASURES: [(&str, Unit); 6] = [
+    ("Days open before", Unit::Days),
+    ("Days to start", Unit::Days),
+    ("Days to close after", Unit::Days),
+    ("Every box ticked", Unit::Share),
+    ("Sent back", Unit::Share),
+    ("Closed or postponed", Unit::Share),
+];
+
+type Values = [Option<f64>; MEASURES.len()];
+
+fn values(m: &Measures) -> Values {
+    let share = |k: usize| (m.decided > 0).then(|| k as f64 / m.decided as f64);
+    let days = |d: Option<i64>| d.map(|d| d as f64);
+    [
+        days(m.before),
+        days(m.wait),
+        days(m.after),
+        share(m.unanimous),
+        share(m.reverted),
+        share(m.rejected),
+    ]
+}
+
 /// Lays out teams that decided an FCP in the last 12 months, busiest first.
 pub(super) fn then_now(mut teams: Vec<TeamMeasures<'_>>) -> ThenNow {
-    #[derive(Clone, Copy)]
-    enum Unit {
-        Days,
-        Share,
-    }
-    const MEASURES: [(&str, Unit); 6] = [
-        ("Days open before", Unit::Days),
-        ("Days to start", Unit::Days),
-        ("Days to close after", Unit::Days),
-        ("Every box ticked", Unit::Share),
-        ("Sent back", Unit::Share),
-        ("Closed or postponed", Unit::Share),
-    ];
-    type Values = [Option<f64>; MEASURES.len()];
-    let values = |m: &Measures| -> Values {
-        let share = |k: usize| (m.decided > 0).then(|| k as f64 / m.decided as f64);
-        let days = |d: Option<i64>| d.map(|d| d as f64);
-        [
-            days(m.before),
-            days(m.wait),
-            days(m.after),
-            share(m.unanimous),
-            share(m.reverted),
-            share(m.rejected),
-        ]
-    };
     teams.retain(|t| t.now.decided > 0);
     teams.sort_by(|a, b| {
         b.now
