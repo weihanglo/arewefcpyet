@@ -898,38 +898,11 @@ impl<'a> Ctx<'a> {
     }
 
     pub(super) fn waiting(&self) -> Waiting {
-        // Every 15% from six hours, smooth enough for a curve.
-        let grid: Vec<f64> = std::iter::successors(Some(0.25), |d| Some(d * 1.15))
-            .take_while(|&d| d <= 3650.0)
-            .collect();
-        let hover = [
-            (1.0, "1 day"),
-            (3.0, "3 days"),
-            (7.0, "1 week"),
-            (14.0, "2 weeks"),
-            (30.0, "1 month"),
-            (61.0, "2 months"),
-            (91.0, "3 months"),
-            (182.0, "6 months"),
-            (365.0, "1 year"),
-            (730.0, "2 years"),
-            (1095.0, "3 years"),
-            (1826.0, "5 years"),
-        ];
+        let (grid, hover, edges) = (wait_grid(), WAIT_HOVER, wait_hover_edges());
         let frame = Frame::new(1000, 320, [14.0, 20.0, 28.0, 44.0]);
         let x = frame.log_x((grid[0], 3650.0));
         let y = frame.y((0.0, 1.0));
-        let after = |days: &[f64]| -> Vec<SignedDuration> {
-            days.iter()
-                .map(|d| SignedDuration::from_secs_f64(d * DAY))
-                .collect()
-        };
         let (grid_after, hover_after) = (after(&grid), after(&hover.map(|(d, _)| d)));
-        // Each hover target reaches halfway, in log terms, to its neighbours.
-        let edges: Vec<f64> = std::iter::once(grid[0])
-            .chain(hover.windows(2).map(|w| (w[0].0 * w[1].0).sqrt()))
-            .chain([3650.0])
-            .collect();
         let all_waits: Vec<Wait> = self.fcps().iter().map(|f| f.wait(self.now)).collect();
         let all_hover = still_waiting(&all_waits, &hover_after);
         let curve = |id: &str, name: &str, waits: &[Wait]| {
@@ -1015,23 +988,64 @@ impl<'a> Ctx<'a> {
                 .into_iter()
                 .map(|s| Tick::new(y.at(s), percent(s)))
                 .collect(),
-            x_ticks: [
-                (1.0, "1 day"),
-                (7.0, "1 week"),
-                (30.0, "1 month"),
-                (182.0, "6 months"),
-                (365.0, "1 year"),
-                (1095.0, "3 years"),
-            ]
-            .into_iter()
-            .map(|(d, label)| Tick::new(x.at(d), label))
-            .collect(),
+            x_ticks: wait_ticks(&x),
             frame,
             all,
             teams,
             switch_css,
         }
     }
+}
+
+/// Days a waiting curve is sampled at: every 15% from six hours, smooth enough for a curve.
+fn wait_grid() -> Vec<f64> {
+    std::iter::successors(Some(0.25), |d| Some(d * 1.15))
+        .take_while(|&d| d <= 3650.0)
+        .collect()
+}
+
+/// Days a waiting curve can be read at on hover.
+const WAIT_HOVER: [(f64, &str); 12] = [
+    (1.0, "1 day"),
+    (3.0, "3 days"),
+    (7.0, "1 week"),
+    (14.0, "2 weeks"),
+    (30.0, "1 month"),
+    (61.0, "2 months"),
+    (91.0, "3 months"),
+    (182.0, "6 months"),
+    (365.0, "1 year"),
+    (730.0, "2 years"),
+    (1095.0, "3 years"),
+    (1826.0, "5 years"),
+];
+
+/// Where hover targets meet: halfway, in log terms, between neighbours.
+fn wait_hover_edges() -> Vec<f64> {
+    std::iter::once(0.25)
+        .chain(WAIT_HOVER.windows(2).map(|w| (w[0].0 * w[1].0).sqrt()))
+        .chain([3650.0])
+        .collect()
+}
+
+fn wait_ticks(x: &Scale) -> Vec<Tick> {
+    [
+        (1.0, "1 day"),
+        (7.0, "1 week"),
+        (30.0, "1 month"),
+        (182.0, "6 months"),
+        (365.0, "1 year"),
+        (1095.0, "3 years"),
+    ]
+    .into_iter()
+    .map(|(d, label)| Tick::new(x.at(d), label))
+    .collect()
+}
+
+fn after(days: &[f64]) -> Vec<SignedDuration> {
+    days.iter()
+        .map(|d| SignedDuration::from_secs_f64(d * DAY))
+        .collect()
 }
 
 type Tally = [usize; 4];
