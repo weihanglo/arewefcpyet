@@ -250,6 +250,27 @@ pub(crate) struct StreakLine {
     pub class: &'static str,
 }
 
+/// A typical proposal's life by team, medians of each stage end to end.
+pub(crate) struct Journey {
+    pub rows: Vec<JourneyRow>,
+}
+
+pub(crate) struct JourneyRow {
+    pub label: String,
+    pub name: String,
+    pub href: String,
+    pub few: bool,
+    pub decided: usize,
+    pub total: i64,
+    pub stages: Vec<Stretch>,
+}
+
+pub(crate) struct Stretch {
+    pub class: &'static str,
+    pub width: String,
+    pub title: String,
+}
+
 const WEEKDAYS: [&str; 7] = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
 /// What each year decided, stacked by outcome.
@@ -1234,6 +1255,56 @@ pub(super) fn then_now(mut teams: Vec<TeamMeasures<'_>>) -> ThenNow {
         grid_bottom: px(height - 8.0),
         panels,
         rows,
+    }
+}
+
+/// Teams that decided an FCP in the last 12 months, longest journey first, faded teams last.
+pub(super) fn journey(teams: &[TeamMeasures<'_>]) -> Journey {
+    const STAGES: [(&str, &str); 4] = [
+        ("st-before", "open before the proposal"),
+        ("st-start", "collecting sign-offs"),
+        ("st-clock", "the 10-day clock"),
+        ("st-after", "to merge or close"),
+    ];
+    let mut rows: Vec<(&TeamMeasures<'_>, [i64; 4])> = teams
+        .iter()
+        .filter_map(|t| {
+            let m = &t.now;
+            Some((t, [m.before?, m.wait?, 10, m.after.unwrap_or(0)]))
+        })
+        .collect();
+    let total = |d: &[i64; 4]| d.iter().sum::<i64>();
+    let few = |t: &TeamMeasures<'_>| t.now.decided < SHARE_FROM;
+    rows.sort_by(|a, b| (few(a.0), total(&b.1), a.0.name).cmp(&(few(b.0), total(&a.1), b.0.name)));
+    // Faded teams would stretch the scale; theirs run off the edge instead.
+    let top = rows
+        .iter()
+        .filter(|(t, _)| !few(t))
+        .map(|(_, d)| total(d))
+        .max()
+        .unwrap_or(1)
+        .max(1) as f64;
+    Journey {
+        rows: rows
+            .into_iter()
+            .map(|(t, d)| JourneyRow {
+                label: t.label.to_owned(),
+                name: t.name.to_owned(),
+                href: team_path(t.label),
+                few: few(t),
+                decided: t.now.decided,
+                total: total(&d),
+                stages: STAGES
+                    .iter()
+                    .zip(d)
+                    .map(|((class, what), days)| Stretch {
+                        class,
+                        width: format!("{:.2}%", days as f64 / top * 100.0),
+                        title: format!("{}: {} {what}", t.name, day_count(days)),
+                    })
+                    .collect(),
+            })
+            .collect(),
     }
 }
 

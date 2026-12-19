@@ -323,6 +323,18 @@ th[aria-sort=ascending] .sort::after, .reviewers[open] summary > span:first-chil
 .streaks .today { stroke: var(--ink); stroke-dasharray: 3 3; }
 .streaks .hit { fill: transparent; }
 .streaks .row:hover .hit { fill: color-mix(in srgb, var(--ink) 18%, transparent); }
+.journey { display: grid; gap: 6px; max-width: 900px; margin: 12px 0; }
+.jrow { display: grid; grid-template-columns: 150px 1fr 80px; gap: 10px; align-items: center; font-size: 14px; }
+.jrow.few { opacity: .4; }
+.jbar { display: flex; gap: 2px; height: 16px; overflow: hidden; }
+.jbar i { display: block; flex-shrink: 0; height: 100%; min-width: 2px; }
+.jbar i:first-child { border-radius: 4px 0 0 4px; }
+.jbar i:last-child { border-radius: 0 4px 4px 0; }
+.st-before { background: color-mix(in srgb, var(--edge) 35%, transparent); }
+.st-start { background: var(--edge); }
+.st-clock { background: var(--accent); }
+.st-after { background: color-mix(in srgb, var(--accent) 45%, transparent); }
+.journey.has-pick .jrow.picked { opacity: 1; }
 button.tz { border: 1px solid var(--line); border-radius: 999px; padding: 2px 12px; background: var(--panel); color: var(--ink); font: inherit; font-size: 13px; cursor: pointer; }
 .w0 { --w: 8%; }
 .w1 { --w: 25%; }

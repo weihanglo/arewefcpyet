@@ -76,4 +76,10 @@
 <p class="muted">Every FCP proposed in the last 12 months ({{ streaks.rows.len() }}), one per row, oldest at the top: a thin grey line while it collected sign-offs, then a thick one for the 10-day clock, coloured by what was decided. Long grey tails are proposals stuck before the clock.</p>
 {% call c::streaks(layout.root, streaks) %}{% endcall %}
 </section>
+
+<section aria-labelledby="journey-h">
+<h2 id="journey-h">Where the time goes</h2>
+<p class="muted">A typical proposal's life by team over the last 12 months, from the issue opening to it being merged or closed: the median of each stage, end to end. A sum of medians is not the median total, so read the length as typical, not exact. Faded teams decided fewer than 10; the last number is how many.</p>
+{% call c::journey(layout.root, journey) %}{% endcall %}
+</section>
 {% endblock %}

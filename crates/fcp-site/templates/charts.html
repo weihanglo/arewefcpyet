@@ -150,3 +150,11 @@
 </svg>
 </div>
 {% endmacro %}
+
+{% macro journey(root, j) %}
+<div class="legend"><span><i class="swatch st-before"></i>open before the proposal</span><span><i class="swatch st-start"></i>collecting sign-offs</span><span><i class="swatch st-clock"></i>the 10-day clock</span><span><i class="swatch st-after"></i>to merge or close</span></div>
+<div class="journey">
+{% for r in j.rows %}<div class="jrow{% if r.few %} few{% endif %}" data-team="{{ r.label }}"><a href="{{ root }}{{ r.href }}">{{ r.name }}</a><span class="jbar">{% for s in r.stages %}<i class="{{ s.class }}" style="width: {{ s.width }}" title="{{ s.title }}"></i>{% endfor %}</span><span class="mono muted">{{ r.total }}d · {{ r.decided }}</span></div>
+{% endfor %}
+</div>
+{% endmacro %}

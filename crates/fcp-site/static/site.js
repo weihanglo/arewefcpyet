@@ -288,7 +288,7 @@
   if (view) setUpList(view);
 
   // Charts carry native tooltips; show them at once instead of after the browser's delay.
-  const charts = [...document.querySelectorAll(".viz, table.heat")];
+  const charts = [...document.querySelectorAll(".viz, table.heat, .journey, .hist")];
   if (charts.length) {
     for (const chart of charts) {
       for (const title of chart.querySelectorAll("title")) {

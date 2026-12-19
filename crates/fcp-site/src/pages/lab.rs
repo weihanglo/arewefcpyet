@@ -3,7 +3,8 @@
 use askama::Template;
 
 use super::charts::{
-    Blocking, Dots, Flow, Heat, Streaks, ThenNow, Tide, Waiting, Week, Years, then_now,
+    Blocking, Dots, Flow, Heat, Journey, Streaks, ThenNow, Tide, Waiting, Week, Years, journey,
+    then_now,
 };
 use super::{Ctx, Layout};
 
@@ -21,18 +22,21 @@ pub(crate) struct LabPage {
     pub week: Week,
     pub blocking: Blocking,
     pub streaks: Streaks,
+    pub journey: Journey,
 }
 
 impl Ctx<'_> {
     pub(super) fn lab_page(&self) -> LabPage {
+        let teams = self.team_measures();
         LabPage {
+            journey: journey(&teams),
             layout: self.layout("../", "Chart lab", ""),
             flow: self.flow(),
             waiting: self.waiting(),
             tide: self.tide(),
             years: self.years(),
             heat: self.heat(),
-            teams: then_now(self.team_measures()),
+            teams: then_now(teams),
             dots: self.dots(),
             week: self.week(),
             blocking: self.blocking(),
