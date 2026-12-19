@@ -8,7 +8,7 @@ use jiff::tz::TimeZone;
 use jiff::{SignedDuration, Timestamp};
 
 use super::process::Measures;
-use super::{Ctx, fcp_path, team_path};
+use super::{Ctx, fcp_path, person_path, team_path};
 use crate::chart::{Scale, Tick, points, px, round_up};
 use crate::fmt::{date, thousands};
 
@@ -449,6 +449,25 @@ pub(crate) struct Spiral {
 
 pub(crate) struct SpiralWeek {
     pub points: String,
+    pub width: String,
+    pub title: String,
+}
+
+/// Who did the most of each part of the work in the last 12 months.
+pub(crate) struct Ranks {
+    pub since: String,
+    pub lists: Vec<RankList>,
+}
+
+pub(crate) struct RankList {
+    pub name: &'static str,
+    pub rows: Vec<RankRow>,
+}
+
+pub(crate) struct RankRow {
+    pub login: String,
+    pub href: String,
+    pub count: usize,
     pub width: String,
     pub title: String,
 }
@@ -1327,6 +1346,75 @@ impl Ctx<'_> {
                 .map(|(w, n)| format!("{}: {n}", date(**w)))
                 .collect(),
         })
+    }
+}
+
+impl Ctx<'_> {
+    pub(super) fn ranks(&self) -> Ranks {
+        const TOP: usize = 10;
+        let since = self.now - SignedDuration::from_hours(365 * 24);
+        let mut tallies: [(&'static str, &'static str, BTreeMap<&str, usize>); 4] = [
+            ("FCPs proposed", "proposed", BTreeMap::new()),
+            ("Boxes ticked", "ticked a box on", BTreeMap::new()),
+            ("Concerns raised", "raised", BTreeMap::new()),
+            ("Concerns resolved", "resolved", BTreeMap::new()),
+        ];
+        for f in self.fcps() {
+            if f.proposed_at >= since {
+                *tallies[0].2.entry(f.initiator.as_str()).or_default() += 1;
+                for r in f.reviews.iter().filter(|r| r.approved) {
+                    *tallies[1].2.entry(r.reviewer.as_str()).or_default() += 1;
+                }
+            }
+            for c in &f.concerns {
+                if let Some(r) = c.raised.as_ref().filter(|r| r.at >= since) {
+                    *tallies[2].2.entry(r.by.as_str()).or_default() += 1;
+                }
+                if let ConcernState::Resolved {
+                    resolution: Some(a),
+                } = &c.state
+                    && a.at >= since
+                {
+                    *tallies[3].2.entry(a.by.as_str()).or_default() += 1;
+                }
+            }
+        }
+        let lists = tallies
+            .into_iter()
+            .map(|(name, verb, tally)| {
+                let mut ranked: Vec<(&str, usize)> = tally.into_iter().collect();
+                ranked.sort_by(|a, b| b.1.cmp(&a.1).then(a.0.cmp(b.0)));
+                ranked.truncate(TOP);
+                let most = ranked.first().map_or(1, |r| r.1).max(1);
+                RankList {
+                    name,
+                    rows: ranked
+                        .into_iter()
+                        .map(|(login, count)| RankRow {
+                            login: login.to_owned(),
+                            href: person_path(login),
+                            count,
+                            width: format!("{:.1}%", count as f64 / most as f64 * 100.0),
+                            title: format!(
+                                "{login} {verb} {count} {}",
+                                match (verb, count) {
+                                    ("ticked a box on", 1) => "FCP",
+                                    ("ticked a box on", _) => "FCPs",
+                                    ("proposed", 1) => "FCP",
+                                    ("proposed", _) => "FCPs",
+                                    (_, 1) => "concern",
+                                    _ => "concerns",
+                                }
+                            ),
+                        })
+                        .collect(),
+                }
+            })
+            .collect();
+        Ranks {
+            since: date(since),
+            lists,
+        }
     }
 }
 

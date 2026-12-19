@@ -130,4 +130,10 @@
 {% call c::spiral(s) %}{% endcall %}
 </section>
 {% endif %}
+
+<section aria-labelledby="ranks-h">
+<h2 id="ranks-h">Who keeps FCPs moving</h2>
+<p class="muted">The ten people who did the most of each part of the work since {{ ranks.since }}. Boxes ticked counts FCPs proposed in that time where the box reads ticked.</p>
+{% call c::ranks(layout.root, ranks) %}{% endcall %}
+</section>
 {% endblock %}

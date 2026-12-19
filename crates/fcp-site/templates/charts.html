@@ -245,3 +245,12 @@
 </svg>
 </div>
 {% endmacro %}
+
+{% macro ranks(root, r) %}
+<div class="ranks">
+{% for l in r.lists %}<div class="rank"><h3>{{ l.name }}</h3>
+<ol>{% for p in l.rows %}<li title="{{ p.title }}"><a href="{{ root }}{{ p.href }}">{{ p.login }}</a><span class="rb"><i style="width: {{ p.width }}"></i></span><span class="mono muted">{{ p.count }}</span></li>{% endfor %}</ol>
+</div>
+{% endfor %}
+</div>
+{% endmacro %}

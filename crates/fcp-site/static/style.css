@@ -363,6 +363,14 @@ th[aria-sort=ascending] .sort::after, .reviewers[open] summary > span:first-chil
 .spiral polyline, .spiral .key line { fill: none; stroke: var(--accent); stroke-linecap: butt; stroke-linejoin: round; }
 .spiral polyline:hover { stroke: var(--ink); }
 .spiral .yr { fill: var(--muted); font-size: 11px; paint-order: stroke; stroke: var(--bg); stroke-width: 3px; }
+.ranks { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px 28px; margin: 12px 0; }
+.rank h3 { margin: 0 0 6px; font-size: 15px; }
+.rank ol { margin: 0; padding: 0; list-style: none; counter-reset: rank; display: grid; gap: 4px; font-size: 14px; }
+.rank li { counter-increment: rank; display: grid; grid-template-columns: 1.4em minmax(0, 9em) 1fr 32px; gap: 8px; align-items: center; }
+.rank li::before { content: counter(rank); color: var(--muted); font-variant-numeric: tabular-nums; text-align: right; }
+.rank li a { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rank .rb { height: 10px; }
+.rank .rb i { display: block; height: 100%; background: var(--accent); border-radius: 0 3px 3px 0; }
 button.tz { border: 1px solid var(--line); border-radius: 999px; padding: 2px 12px; background: var(--panel); color: var(--ink); font: inherit; font-size: 13px; cursor: pointer; }
 .w0 { --w: 8%; }
 .w1 { --w: 25%; }
