@@ -359,6 +359,45 @@ pub(crate) struct MekkoColumn {
     pub year: Option<Mark>,
 }
 
+/// FCPs by day of Rust's six-week release cycle, one clock face per moment.
+pub(crate) struct Train {
+    pub width: u32,
+    pub height: u32,
+    pub clocks: Vec<Clock>,
+}
+
+pub(crate) struct Clock {
+    pub name: &'static str,
+    pub total: String,
+    pub cx: String,
+    pub cy: String,
+    /// Where the total sits under the name.
+    pub total_y: String,
+    pub wedges: Vec<Wedge>,
+    /// The radius of an even spread.
+    pub even: String,
+    pub weeks: Vec<Spoke>,
+}
+
+pub(crate) struct Wedge {
+    pub path: String,
+    pub class: &'static str,
+    pub title: String,
+}
+
+/// A line out from the centre, with a label past its end.
+pub(crate) struct Spoke {
+    pub x1: String,
+    pub y1: String,
+    pub x2: String,
+    pub y2: String,
+    pub x: String,
+    pub y: String,
+    pub anchor: &'static str,
+    pub name: String,
+    pub value: String,
+}
+
 /// How an FCP ended, bottom to top in a stack.
 #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 enum Decided {
@@ -1265,6 +1304,127 @@ impl Ctx<'_> {
             frame,
             columns,
         })
+    }
+}
+
+/// Stable releases have shipped every six weeks, on the dot, since 1.3.
+const RELEASE_CYCLE: i64 = 42;
+
+/// The day of the release cycle `at` falls on, 0 being release day.
+fn cycle_day(at: Timestamp) -> usize {
+    // 1.87.0, ten years to the day after 1.0.
+    let release = Timestamp::constant(1_747_267_200, 0);
+    at.duration_since(release)
+        .as_secs()
+        .div_euclid(86_400)
+        .rem_euclid(RELEASE_CYCLE) as usize
+}
+
+fn by_cycle_day(at: impl Iterator<Item = Timestamp>) -> [usize; RELEASE_CYCLE as usize] {
+    let mut days = [0; RELEASE_CYCLE as usize];
+    for t in at {
+        days[cycle_day(t)] += 1;
+    }
+    days
+}
+
+impl Ctx<'_> {
+    pub(super) fn train(&self) -> Train {
+        let proposed = self.fcps().iter().map(|f| f.proposed_at);
+        // Finishing is rfcbot's ten days later, so the last box ticked is the human moment.
+        let started = self.fcps().iter().filter_map(|f| f.started_at());
+        let moments = [
+            ("Proposed", "proposed", by_cycle_day(proposed)),
+            ("Clock started", "started", by_cycle_day(started)),
+        ];
+        let (width, height, r0, r1) = (1000.0, 440.0, 50.0, 150.0);
+        // Each clock against its own even spread, so the dashed rings line up.
+        let ratio = |days: &[usize], d: usize| {
+            let total: usize = days.iter().sum();
+            days[d] as f64 * days.len() as f64 / total.max(1) as f64
+        };
+        let top = moments
+            .iter()
+            .flat_map(|(_, _, days)| (0..days.len()).map(move |d| ratio(days, d)))
+            .fold(1.0, f64::max);
+        let radius = |r: f64| r0 + r / top * (r1 - r0);
+        let turn = |d: f64| d / RELEASE_CYCLE as f64 * std::f64::consts::TAU;
+        let clocks = moments
+            .iter()
+            .enumerate()
+            .map(|(i, (name, verb, days))| {
+                let (cx, cy) = (width / 4.0 * (1 + 2 * i) as f64, height / 2.0 + 8.0);
+                let at = |a: f64, r: f64| (cx + r * a.sin(), cy - r * a.cos());
+                let total: usize = days.iter().sum();
+                let wedges = days
+                    .iter()
+                    .enumerate()
+                    .map(|(d, &n)| {
+                        let (a0, a1) = (turn(d as f64) + 0.006, turn(d as f64 + 1.0) - 0.006);
+                        let r = radius(ratio(days, d));
+                        let (p0, p1, p2, p3) = (at(a0, r0), at(a0, r), at(a1, r), at(a1, r0));
+                        // Release day is a Thursday.
+                        let weekday = WEEKDAYS[(3 + d) % 7];
+                        let when = if d == 0 {
+                            format!("Release day ({weekday})")
+                        } else {
+                            format!("Day {d} after a release ({weekday})")
+                        };
+                        Wedge {
+                            path: format!(
+                                "M{} {}L{} {}A{r:.1} {r:.1} 0 0 1 {} {}L{} {}A{r0} {r0} 0 0 0 {} {}Z",
+                                px(p0.0),
+                                px(p0.1),
+                                px(p1.0),
+                                px(p1.1),
+                                px(p2.0),
+                                px(p2.1),
+                                px(p3.0),
+                                px(p3.1),
+                                px(p0.0),
+                                px(p0.1)
+                            ),
+                            class: if matches!(weekday, "Sat" | "Sun") { "weekend" } else { "" },
+                            title: format!("{when}: {n} {verb} ({:.1}%)", n as f64 / total.max(1) as f64 * 100.0),
+                        }
+                    })
+                    .collect();
+                let weeks = (0..6)
+                    .map(|w| {
+                        let (inner, outer) = (at(turn(7.0 * w as f64), r0 - 4.0), at(turn(7.0 * w as f64), r1 + 6.0));
+                        let mid = turn(7.0 * w as f64 + 3.5);
+                        let (lx, ly) = at(mid, r1 + 16.0);
+                        let share: usize = days[7 * w..7 * w + 7].iter().sum();
+                        Spoke {
+                            x1: px(inner.0),
+                            y1: px(inner.1),
+                            x2: px(outer.0),
+                            y2: px(outer.1),
+                            x: px(lx),
+                            y: px(ly - 2.0),
+                            anchor: if mid < std::f64::consts::PI { "start" } else { "end" },
+                            name: format!("week {}", w + 1),
+                            value: format!("{:.1}%", share as f64 / total.max(1) as f64 * 100.0),
+                        }
+                    })
+                    .collect();
+                Clock {
+                    name,
+                    total: thousands(total as i64),
+                    cx: px(cx),
+                    cy: px(cy),
+                    total_y: px(cy + 16.0),
+                    wedges,
+                    even: px(radius(1.0)),
+                    weeks,
+                }
+            })
+            .collect();
+        Train {
+            width: width as u32,
+            height: height as u32,
+            clocks,
+        }
     }
 }
 

@@ -194,3 +194,16 @@
 </svg>
 </div>
 {% endmacro %}
+
+{% macro train(t) %}
+<div class="hscroll">
+<svg class="viz train" viewBox="0 0 {{ t.width }} {{ t.height }}" role="img" aria-label="FCPs proposed, and clocks started, by day of the six-week release cycle">
+{% for k in t.clocks %}<g>
+{% for w in k.weeks %}<line class="spoke" x1="{{ w.x1 }}" y1="{{ w.y1 }}" x2="{{ w.x2 }}" y2="{{ w.y2 }}"/><text x="{{ w.x }}" y="{{ w.y }}" text-anchor="{{ w.anchor }}">{{ w.name }}<tspan x="{{ w.x }}" dy="14" class="muted-num">{{ w.value }}</tspan></text>{% endfor %}
+{% for w in k.wedges %}<path{% if !w.class.is_empty() %} class="{{ w.class }}"{% endif %} d="{{ w.path }}"><title>{{ w.title }}</title></path>{% endfor %}
+<circle class="even" cx="{{ k.cx }}" cy="{{ k.cy }}" r="{{ k.even }}"/>
+<text class="lbl" x="{{ k.cx }}" y="{{ k.cy }}" text-anchor="middle">{{ k.name }}</text><text x="{{ k.cx }}" y="{{ k.total_y }}" text-anchor="middle">{{ k.total }}</text>
+</g>{% endfor %}
+</svg>
+</div>
+{% endmacro %}
