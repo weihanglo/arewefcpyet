@@ -381,6 +381,35 @@
     if (fromHash()) pickTeam(fromHash());
   }
 
+  // The week chart is in UTC; offer the reader's own time zone, to the hour.
+  const zoneButton = document.querySelector("button.tz");
+  const shift = Math.round(-new Date().getTimezoneOffset() / 60);
+  if (zoneButton && shift !== 0) {
+    const days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+    const zone = Intl.DateTimeFormat().resolvedOptions().timeZone || "your time zone";
+    let local = false;
+    zoneButton.hidden = false;
+    zoneButton.addEventListener("click", () => {
+      local = !local;
+      const by = local ? shift : 0;
+      for (const svg of document.querySelectorAll("svg.week")) {
+        const [left, top, cell] = ["left", "top", "cell"].map((k) => Number(svg.dataset[k]));
+        for (const rect of svg.querySelectorAll("rect[data-day]")) {
+          const at = (((Number(rect.dataset.day) * 24 + Number(rect.dataset.hour) + by) % 168) + 168) % 168;
+          const [day, hour] = [Math.floor(at / 24), at % 24];
+          rect.setAttribute("x", left + hour * cell + 1);
+          rect.setAttribute("y", top + day * cell + 1);
+          const hh = String(hour).padStart(2, "0");
+          const tip = `${days[day]} ${hh}:00–${hh}:59 ${local ? zone : "UTC"}: ${rect.dataset.count} ${svg.dataset.what}`;
+          if (rect.dataset.tip !== undefined) rect.dataset.tip = tip;
+          else rect.querySelector("title").textContent = tip;
+        }
+      }
+      for (const el of document.querySelectorAll(".week-zone")) el.textContent = local ? zone : "UTC";
+      zoneButton.textContent = local ? "Show in UTC" : "Show in my time zone";
+    });
+  }
+
   // Remember the list URL, including filters, without adding it to shared issue links.
   const back = document.querySelector("[data-back]");
   if (back && document.referrer) {

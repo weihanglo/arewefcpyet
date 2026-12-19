@@ -58,4 +58,10 @@
 {% call c::dots(layout.root, d) %}{% endcall %}
 </section>
 {% endif %}
+
+<section aria-labelledby="week-h" id="week">
+<h2 id="week-h">When Rust reviews</h2>
+<p class="muted">rfcbot moments by weekday and hour, in <span class="week-zone">UTC</span>. The last box ticked is when the comment period started.</p>
+{% call c::week(week) %}{% endcall %}
+</section>
 {% endblock %}

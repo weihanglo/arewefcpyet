@@ -3,7 +3,7 @@
 use std::collections::BTreeMap;
 
 use fcp_model::analysis::{Status, Wait, still_waiting};
-use fcp_model::{Disposition, Fcp, IssueState, Team, TransitionKind};
+use fcp_model::{ConcernState, Disposition, Fcp, IssueState, Team, TransitionKind};
 use jiff::tz::TimeZone;
 use jiff::{SignedDuration, Timestamp};
 
@@ -170,6 +170,41 @@ pub(crate) struct SwitchTeam {
     pub name: String,
     pub fcps: usize,
 }
+
+/// rfcbot moments by weekday and hour, in UTC.
+pub(crate) struct Week {
+    pub width: u32,
+    pub height: u32,
+    /// Where the grid starts, and each cell's size, for the time zone script.
+    pub left: u32,
+    pub top: u32,
+    pub cell: u32,
+    pub hours: Vec<Tick>,
+    pub days: Vec<Tick>,
+    pub kinds: Vec<WeekKind>,
+}
+
+pub(crate) struct WeekKind {
+    pub id: &'static str,
+    pub name: &'static str,
+    /// Lowercase, for running text.
+    pub what: &'static str,
+    pub count: String,
+    pub cells: Vec<WeekCell>,
+    pub note: String,
+}
+
+pub(crate) struct WeekCell {
+    pub x: u32,
+    pub y: u32,
+    pub day: usize,
+    pub hour: usize,
+    pub count: usize,
+    pub class: &'static str,
+    pub title: String,
+}
+
+const WEEKDAYS: [&str; 7] = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
 /// What each year decided, stacked by outcome.
 pub(crate) struct Years {
@@ -1336,6 +1371,113 @@ impl Ctx<'_> {
             teams,
             switch_css,
         })
+    }
+}
+
+impl Ctx<'_> {
+    pub(super) fn week(&self) -> Week {
+        let fcps = self.fcps();
+        let started = fcps.iter().flat_map(|f| {
+            f.transitions
+                .iter()
+                .filter(|t| t.kind == TransitionKind::Started)
+                .map(|t| t.at)
+        });
+        let concerns = || fcps.iter().flat_map(|f| &f.concerns);
+        let raised = concerns().filter_map(|c| c.raised.as_ref().map(|a| a.at));
+        let resolved = concerns().filter_map(|c| match &c.state {
+            ConcernState::Resolved { resolution } => resolution.as_ref().map(|a| a.at),
+            ConcernState::Active => None,
+        });
+        let (left, top, cell) = (44, 18, 30);
+        let kind = |id, name, what, times: Vec<Timestamp>| {
+            let mut grid = [[0usize; 24]; 7];
+            for t in &times {
+                let dt = TimeZone::UTC.to_datetime(*t);
+                grid[dt.weekday().to_monday_zero_offset() as usize][dt.hour() as usize] += 1;
+            }
+            let mut flat: Vec<usize> = grid.iter().flatten().copied().collect();
+            flat.sort_unstable();
+            let steps = [0.2, 0.4, 0.6, 0.8].map(|q| flat[(flat.len() as f64 * q) as usize]);
+            let mut cells = Vec::new();
+            for (day, row) in grid.iter().enumerate() {
+                for (hour, &count) in row.iter().enumerate() {
+                    cells.push(WeekCell {
+                        x: left + hour as u32 * cell + 1,
+                        y: top + day as u32 * cell + 1,
+                        day,
+                        hour,
+                        count,
+                        class: ["w0", "w1", "w2", "w3", "w4"]
+                            [steps.iter().filter(|s| count > **s).count()],
+                        title: format!(
+                            "{} {hour:02}:00–{hour:02}:59 UTC: {count} {what}",
+                            WEEKDAYS[day]
+                        ),
+                    });
+                }
+            }
+            let busiest = cells.iter().max_by_key(|c| c.count);
+            let weekend: usize = grid[5].iter().chain(&grid[6]).sum();
+            let note = busiest.map_or_else(String::new, |b| {
+                format!(
+                    "Busiest: {} {:02}:00 UTC. Weekends: {} of {what}.",
+                    WEEKDAYS[b.day],
+                    b.hour,
+                    percent(weekend as f64 / times.len().max(1) as f64)
+                )
+            });
+            WeekKind {
+                id,
+                name,
+                what,
+                count: thousands(times.len() as i64),
+                cells,
+                note,
+            }
+        };
+        Week {
+            width: left + 24 * cell + 4,
+            height: top + 7 * cell + 4,
+            hours: (0..24)
+                .step_by(3)
+                .map(|h| Tick::new(f64::from(left + h * cell + cell / 2), format!("{h:02}")))
+                .collect(),
+            days: WEEKDAYS
+                .iter()
+                .enumerate()
+                .map(|(d, name)| Tick::new(f64::from(top + d as u32 * cell + cell / 2 + 4), *name))
+                .collect(),
+            kinds: vec![
+                kind(
+                    "proposed",
+                    "Proposals",
+                    "proposals",
+                    fcps.iter().map(|f| f.proposed_at).collect(),
+                ),
+                kind(
+                    "started",
+                    "Last box ticked",
+                    "comment periods started",
+                    started.collect(),
+                ),
+                kind(
+                    "raised",
+                    "Concerns raised",
+                    "concerns raised",
+                    raised.collect(),
+                ),
+                kind(
+                    "resolved",
+                    "Concerns resolved",
+                    "concerns resolved",
+                    resolved.collect(),
+                ),
+            ],
+            left,
+            top,
+            cell,
+        }
     }
 }
 

@@ -111,3 +111,21 @@
 </svg>
 </div>
 {% endmacro %}
+
+{% macro week(w) %}
+<div class="pick" role="radiogroup" aria-label="Event">
+{% for k in w.kinds %}<label><input type="radio" name="week-kind" id="week-{{ k.id }}"{% if loop.first %} checked{% endif %}> {{ k.name }} <span class="muted">{{ k.count }}</span></label>
+{% endfor %}
+</div>
+<div class="legend"><span>fewer</span><i class="swatch w0"></i><i class="swatch w1"></i><i class="swatch w2"></i><i class="swatch w3"></i><i class="swatch w4"></i><span>more</span></div>
+{% for k in w.kinds %}<div class="hscroll k-{{ k.id }}">
+<svg class="viz week" style="max-width: {{ w.width }}px" viewBox="0 0 {{ w.width }} {{ w.height }}" role="img" aria-label="{{ k.name }} by weekday and hour, UTC" data-left="{{ w.left }}" data-top="{{ w.top }}" data-cell="{{ w.cell }}" data-what="{{ k.what }}">
+{% for h in w.hours %}<text x="{{ h.pos }}" y="12" text-anchor="middle">{{ h.label }}</text>{% endfor %}
+{% for d in w.days %}<text x="{{ w.left - 8 }}" y="{{ d.pos }}" text-anchor="end">{{ d.label }}</text>{% endfor %}
+{% for c in k.cells %}<rect class="{{ c.class }}" x="{{ c.x }}" y="{{ c.y }}" width="{{ w.cell - 2 }}" height="{{ w.cell - 2 }}" rx="3" data-day="{{ c.day }}" data-hour="{{ c.hour }}" data-count="{{ c.count }}"><title>{{ c.title }}</title></rect>{% endfor %}
+</svg>
+</div>
+<p class="muted k-{{ k.id }}">{{ k.note }}</p>
+{% endfor %}
+<p><button class="tz" type="button" hidden>Show in my time zone</button></p>
+{% endmacro %}
