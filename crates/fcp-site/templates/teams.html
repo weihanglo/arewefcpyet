@@ -33,9 +33,7 @@
 <td>
 {% if let Some(first) = t.close.first() %}
 {% call next(layout.root, first) %}{% endcall %}
-{% if t.close.len() > 1 %}<details><summary>{{ t.close.len() - 1 }} more proposal{% if t.close.len() != 2 %}s{% endif %}</summary>
-{% for f in t.close.iter().skip(1) %}{% call next(layout.root, f) %}{% endcall %}{% endfor %}
-</details>{% endif %}
+{% if t.close.len() > 1 %}<div class="more muted">{{ t.close.len() - 1 }} more proposal{% if t.close.len() != 2 %}s{% endif %}</div>{% endif %}
 {% else %}<span class="muted">None</span>{% endif %}
 </td></tr>
 {% endfor %}
