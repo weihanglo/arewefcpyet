@@ -29,17 +29,11 @@
 <td>
 <span class="muted"{% if !p.tasks.is_empty() %} hidden{% endif %}>No pending actions</span>
 {% if !p.tasks.is_empty() %}
-<details><summary>
+<span data-tasks="{{ p.tasks }}">
 {% if p.reviews > 0 %}{{ p.reviews }} review{% if p.reviews != 1 %}s{% endif %}{% endif %}
 {% if p.concerns > 0 %}{% if p.reviews > 0 %} / {% endif %}{{ p.concerns }} concern{% if p.concerns != 1 %}s{% endif %}{% endif %}
 {% if p.proposed > 0 %}{% if p.reviews + p.concerns > 0 %} / {% endif %}{{ p.proposed }} proposal{% if p.proposed != 1 %}s{% endif %}{% endif %}
-</summary>
-{% for task in p.tasks %}
-<div class="step" data-kind="{{ task.kind }}" data-teams="{{ task.teams }}">
-<div class="muted">{{ task.action }}</div><a href="{{ layout.root }}{{ task.href }}"><code>{{ task.issue }}</code></a> {{ task.title|safe }}
-</div>
-{% endfor %}
-</details>
+</span>
 {% endif %}
 </td></tr>
 {% endfor %}

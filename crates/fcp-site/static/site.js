@@ -522,20 +522,20 @@
       const scope = team.value;
       if (!matches(row.dataset.teams, scope) && (roster.checked || !matches(row.dataset.involved, scope))) return false;
       const counts = { review: 0, owns: 0, author: 0 };
-      const details = row.querySelector("details");
-      if (details) {
-        for (const task of details.querySelectorAll("[data-kind]")) {
-          task.hidden = !matches(task.dataset.teams, scope);
-          if (!task.hidden) counts[task.dataset.kind]++;
+      const summary = row.querySelector("[data-tasks]");
+      if (summary) {
+        for (const task of summary.dataset.tasks.split(";")) {
+          const [kind, teams] = task.split(":");
+          if (matches(teams, scope)) counts[kind]++;
         }
         const labels = [
           counts.review && count(counts.review, "review"),
           counts.owns && count(counts.owns, "concern"),
           counts.author && count(counts.author, "proposal"),
         ].filter(Boolean);
-        details.hidden = !labels.length;
-        details.previousElementSibling.hidden = !!labels.length;
-        details.querySelector("summary").textContent = labels.join(" / ");
+        summary.hidden = !labels.length;
+        summary.previousElementSibling.hidden = !!labels.length;
+        summary.textContent = labels.join(" / ");
       }
       row.dataset.work = counts.review + counts.owns;
       return !fields.role.value || counts[fields.role.value] > 0;

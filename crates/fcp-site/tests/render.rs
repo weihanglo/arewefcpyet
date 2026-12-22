@@ -496,11 +496,17 @@ fn review_queue_excludes_departed_and_unneeded_signoffs() {
             .next()
             .unwrap()
     };
-    assert!(row("epage").contains("data-kind=\"review\""));
-    assert!(row("epage").contains("Raised verify"));
-    assert!(!row("ehuss").contains("data-kind=\"review\""));
-    assert!(!row("jsha").contains("data-kind=\"review\""));
-    assert!(row("jsha").contains("Raised simplify"));
+    let tasks = |login: &str| {
+        row(login)
+            .split("data-tasks=\"")
+            .nth(1)
+            .map_or("", |s| s.split('"').next().unwrap())
+    };
+    assert!(tasks("epage").contains("review:"));
+    assert!(tasks("epage").contains("owns:"));
+    assert!(!tasks("ehuss").contains("review:"));
+    assert!(!tasks("jsha").contains("review:"));
+    assert!(tasks("jsha").contains("owns:"));
 }
 
 #[test]

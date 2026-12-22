@@ -99,15 +99,6 @@ struct TeamRow {
     close: Vec<FcpRow>,
 }
 
-struct Task {
-    issue: String,
-    title: String,
-    href: String,
-    teams: String,
-    action: String,
-    kind: &'static str,
-}
-
 struct PersonRow {
     href: String,
     name: String,
@@ -116,7 +107,9 @@ struct PersonRow {
     labels: String,
     involved: String,
     active: bool,
-    tasks: Vec<Task>,
+    /// `kind:teams` for each pending action, joined by `;`,
+    /// so the directory's team filter can recount them.
+    tasks: String,
     reviews: usize,
     concerns: usize,
     proposed: usize,
@@ -850,34 +843,23 @@ impl<'a> Ctx<'a> {
                 continue;
             }
             involved.extend(f.teams.iter().map(|t| t.as_str()));
-            let mut task = |kind, action| {
-                tasks.push(Task {
-                    issue: short_issue(&f.issue),
-                    title: self
-                        .issue(&f.issue)
-                        .map_or_else(String::new, |i| title_html(&i.title)),
-                    href: fcp_path(&f.issue),
-                    teams: labels(f),
-                    kind,
-                    action,
-                })
-            };
+            let mut task = |kind: &str| tasks.push(format!("{kind}:{}", labels(f)));
             if f.status() == Status::Proposed {
                 if self.can_review(f, id) {
                     reviews += 1;
-                    task("review", "Can sign off".into());
+                    task("review");
                 }
-                for c in f
+                for _ in f
                     .active_concerns()
                     .filter(|c| c.raised.as_ref().is_some_and(|a| a.by == *login))
                 {
                     concerns += 1;
-                    task("owns", format!("Raised {}", c.name));
+                    task("owns");
                 }
             }
             if f.initiator == *login {
                 proposed += 1;
-                task("author", "Proposed".into());
+                task("author");
             }
         }
         PersonRow {
@@ -898,7 +880,7 @@ impl<'a> Ctx<'a> {
                     .iter()
                     .any(|t| active.contains(t.label.as_str())),
             involved: involved.into_iter().collect::<Vec<_>>().join(" "),
-            tasks,
+            tasks: tasks.join(";"),
             reviews,
             concerns,
             proposed,
