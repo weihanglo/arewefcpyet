@@ -117,6 +117,7 @@ struct PersonRow {
 
 struct ReviewGroup {
     name: &'static str,
+    note: &'static str,
     rows: Vec<FcpRow>,
 }
 
@@ -670,14 +671,24 @@ impl<'a> Ctx<'a> {
 
     fn review_queue(&self, fcps: &[&Fcp]) -> ReviewQueue {
         let mut groups = [
-            "Concerns and sign-offs",
-            "Concerns only",
-            "Sign-offs only",
-            "Ready for FCP",
-            "In FCP",
+            (
+                "Concerns and sign-offs",
+                "Open concerns block it, and it still needs sign-offs.",
+            ),
+            ("Concerns only", "Signed off, but open concerns block it."),
+            (
+                "Sign-offs only",
+                "No open concerns; it still needs sign-offs.",
+            ),
+            (
+                "Ready for FCP",
+                "Signed off with no open concerns; waiting for rfcbot to start the comment period.",
+            ),
+            ("In FCP", "In the 10-day comment period."),
         ]
-        .map(|name| ReviewGroup {
+        .map(|(name, note)| ReviewGroup {
             name,
+            note,
             rows: Vec::new(),
         });
         for f in fcps {
