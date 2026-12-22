@@ -451,7 +451,7 @@
     const headers = [...view.querySelectorAll("thead th")];
     const groups = [...view.querySelectorAll("section.group")];
     // Outside the view, so sorting and filtering leave its rows alone.
-    const followupList = kind === "overview" ? document.getElementById("followup") : null;
+    const followupList = kind === "overview" ? document.getElementById("followup").closest("section") : null;
     const followupCount = followupList?.querySelectorAll("tbody tr").length ?? 0;
     const cmp = new Intl.Collator("en", { sensitivity: "base", numeric: true });
     const matches = (values, value) => !value || values.toLowerCase().split(" ").includes(value.toLowerCase());
