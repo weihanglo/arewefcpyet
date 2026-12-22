@@ -151,7 +151,7 @@ pub(crate) struct Link {
 struct Overview {
     layout: Layout,
     rows: Vec<FcpRow>,
-    followup: usize,
+    followup: Vec<DecisionRow>,
 }
 
 #[derive(Template)]
@@ -664,7 +664,7 @@ impl<'a> Ctx<'a> {
         Overview {
             layout: self.layout("./", "Final comment periods", "overview"),
             rows,
-            followup: self.followup(&self.decided(self.fcps().iter())).len(),
+            followup: self.followup(&self.decided(self.fcps().iter())),
         }
     }
 

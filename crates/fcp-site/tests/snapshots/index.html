@@ -51,6 +51,7 @@
 <button data-panel="all">All <span></span></button>
 <button data-panel="proposed">Proposed <span></span></button>
 <button data-panel="running">In FCP <span></span></button>
+<button data-panel="followup">Follow-up <span></span></button>
 </div>
 </div>
 
@@ -414,7 +415,28 @@ Ends <time>2026-12-19</time>
 
 <p class="empty" hidden>No matching issues.</p>
 </div>
-<p><a href="followup/">Finished FCPs with open issues (3)</a></p>
+<section id="followup" aria-labelledby="followup-h">
+<h2 id="followup-h">Awaiting follow-up <small>3</small></h2>
+
+<p class="muted">The FCP finished, but its issue is still open: it still needs merging, closing or other follow-up.</p>
+
+<div class="scroll">
+<table class="t" style="min-width: 640px">
+<thead><tr><th scope="col" style="width: 16%">Issue</th><th scope="col">Title</th><th scope="col" style="width: 10%">To</th><th scope="col" style="width: 14%">Finished</th></tr></thead>
+<tbody>
+
+<tr><td class="mono"><a href="./fcp/rust-lang/rust/35428/">rust#35428</a></td><td>Add <code>is_empty</code> function to <code>ExactSizeIterator</code></td><td><span class="chip c-sign">merge</span></td><td class="mono" data-sort="1479778729">2016-11-22</td></tr>
+
+<tr><td class="mono"><a href="./fcp/rust-lang/rust/146939/">rust#146939</a></td><td>Tracking Issue (take 2) for <code>more_float_constants</code></td><td><span class="chip c-sign">merge</span></td><td class="mono" data-sort="1761319016">2025-10-24</td></tr>
+
+<tr><td class="mono"><a href="./fcp/rust-lang/rust/136306/">rust#136306</a></td><td>Tracking Issue for NEON fp16 intrinsics</td><td><span class="chip c-sign">merge</span></td><td class="mono" data-sort="1761406232">2025-10-25</td></tr>
+
+</tbody>
+</table>
+</div>
+
+
+</section>
 
 </main>
 <footer>

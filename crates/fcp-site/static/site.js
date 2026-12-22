@@ -450,6 +450,9 @@
     const params = new URLSearchParams(location.search);
     const headers = [...view.querySelectorAll("thead th")];
     const groups = [...view.querySelectorAll("section.group")];
+    // Outside the view, so sorting and filtering leave its rows alone.
+    const followupList = kind === "overview" ? document.getElementById("followup") : null;
+    const followupCount = followupList?.querySelectorAll("tbody tr").length ?? 0;
     const cmp = new Intl.Collator("en", { sensitivity: "base", numeric: true });
     const matches = (values, value) => !value || values.toLowerCase().split(" ").includes(value.toLowerCase());
     const count = (n, singular, plural = singular + "s") => n + " " + (n === 1 ? singular : plural);
@@ -460,12 +463,13 @@
         case "proposed": return !d.ends;
         case "sign": return Number(d.need) > 0;
         case "concern": return Number(d.concerns) > 0;
+        case "followup": return false;
         default: return true;
       }
     };
     let panel = tabs.find((tab) => tab.dataset.panel === params.get("panel"))?.dataset.panel || "all";
     // Each overview tab has its own default order; a reader's own choice survives switching tabs.
-    const tabSort = { all: "soon", proposed: "new", running: "soon" };
+    const tabSort = { all: "soon", proposed: "new", running: "soon", followup: "soon" };
     const sortDefault = () => (kind === "overview" ? tabSort[panel] : defaults.get(sort));
     const setPanel = (next) => {
       if (kind === "overview" && (sort.value === tabSort[panel] || next === "running")) sort.value = tabSort[next];
@@ -585,7 +589,8 @@
       });
       for (const tab of tabs) {
         tab.setAttribute("aria-pressed", panel === tab.dataset.panel);
-        tab.querySelector("span").textContent = filtered.filter((r) => panelMatches(r, tab.dataset.panel)).length;
+        const extra = tab.dataset.panel === "all" || tab.dataset.panel === "followup" ? followupCount : 0;
+        tab.querySelector("span").textContent = filtered.filter((r) => panelMatches(r, tab.dataset.panel)).length + extra;
       }
       const shown = new Set(filtered.filter((r) => panelMatches(r, panel)));
       for (const row of rows) row.hidden = !shown.has(row);
@@ -595,7 +600,11 @@
         status.textContent = { teams: count(n, "team"), people: count(n, "person", "people"),
           concerns: count(n, "concern"), overview: count(n, "issue") }[kind];
       }
-      empty.hidden = shown.size > 0;
+      empty.hidden = shown.size > 0 || panel === "followup";
+      if (followupList) {
+        followupList.hidden = panel !== "all" && panel !== "followup";
+        view.querySelector(".frame").hidden = panel === "followup";
+      }
       for (const group of groups) showGroup(group);
       const next = new URLSearchParams();
       for (const el of controls) {

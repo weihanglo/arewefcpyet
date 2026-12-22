@@ -10,10 +10,17 @@
 <button data-panel="all">All <span></span></button>
 <button data-panel="proposed">Proposed <span></span></button>
 <button data-panel="running">In FCP <span></span></button>
+<button data-panel="followup">Follow-up <span></span></button>
 </div>
 </div>
 {% call m::proposals(layout.root, rows, true, "", "") %}{% endcall %}
 <p class="empty"{% if !rows.is_empty() %} hidden{% endif %}>No matching issues.</p>
 </div>
-<p><a href="followup/">Finished FCPs with open issues ({{ followup }})</a></p>
+<section id="followup" aria-labelledby="followup-h">
+<h2 id="followup-h">Awaiting follow-up <small>{{ followup.len() }}</small></h2>
+{% if followup.is_empty() %}<p class="empty">Every decision has been carried out.</p>{% else %}
+<p class="muted">The FCP finished, but its issue is still open: it still needs merging, closing or other follow-up.</p>
+{% call m::decisions(layout.root, followup) %}{% endcall %}
+{% endif %}
+</section>
 {% endblock %}
