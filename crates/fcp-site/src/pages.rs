@@ -192,13 +192,6 @@ pub(crate) struct AboutPage {
 }
 
 #[derive(Template)]
-#[template(path = "followup.html")]
-pub(crate) struct FollowupPage {
-    pub layout: Layout,
-    pub rows: Vec<DecisionRow>,
-}
-
-#[derive(Template)]
 #[template(path = "concerns.html")]
 pub(crate) struct ConcernsPage {
     pub layout: Layout,
@@ -332,7 +325,6 @@ pub(crate) fn render(data: &Dataset, now: Timestamp) -> anyhow::Result<Vec<Page>
     let mut pages = vec![
         page("", ctx.overview())?,
         page("concerns/", ctx.concerns_page())?,
-        page("followup/", ctx.followup_page())?,
         page("stats/", ctx.stats_page())?,
         page(
             "about/",
@@ -749,14 +741,6 @@ impl<'a> Ctx<'a> {
             layout: self.layout("../../../", format!("{} decisions", team.name), "teams"),
             name: team.name.clone(),
             decisions: self.decision_rows(&self.decided(self.ix.fcps_of_team(team.label.as_str()))),
-        }
-    }
-
-    fn followup_page(&self) -> FollowupPage {
-        let decided = self.decided(self.fcps().iter());
-        FollowupPage {
-            layout: self.layout("../", "Finished, issue still open", "overview"),
-            rows: self.followup(&decided),
         }
     }
 

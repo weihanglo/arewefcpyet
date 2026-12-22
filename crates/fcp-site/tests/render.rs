@@ -66,7 +66,6 @@ fn page_list() {
         str![[r#"
 index.html
 concerns/index.html
-followup/index.html
 stats/index.html
 about/index.html
 teams/index.html

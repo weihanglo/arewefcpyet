@@ -411,7 +411,7 @@
     const base = new URL(root, location.href);
     if (from.origin === base.origin && from.pathname.startsWith(base.pathname)) {
       const [section, name] = from.pathname.slice(base.pathname.length).split("/");
-      const sections = { "": "Overview", teams: "Teams", people: "People", concerns: "Concerns", followup: "Follow-up" };
+      const sections = { "": "Overview", teams: "Teams", people: "People", concerns: "Concerns" };
       if (Object.hasOwn(sections, section)) {
         back.href = from.href;
         back.textContent = sections[section];
