@@ -103,7 +103,6 @@
 <section class="group">
 <h2>{{ g.name }} <small>{{ g.rows.len() }}</small></h2>
 {% call proposals(root, g.rows, false, team, login) %}{% endcall %}
-<button class="more-rows" aria-expanded="false" hidden>Show all</button>
 </section>
 {% endfor %}
 <p class="empty" {% if !queue.groups.is_empty() %}hidden{% endif %}>No matching proposals.</p>

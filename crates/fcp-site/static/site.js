@@ -566,25 +566,9 @@
     }
 
     function showGroup(group) {
-      const more = group.querySelector(".more-rows");
       const visible = [...group.querySelectorAll("tbody tr")].filter((r) => !r.hidden);
       group.hidden = !visible.length;
       group.querySelector("small").textContent = visible.length;
-      more.hidden = visible.length <= 4;
-      const extra = visible.slice(3);
-      const fold = () => {
-        const expanded = more.getAttribute("aria-expanded") === "true";
-        more.textContent = expanded ? "Show fewer" : "Show all " + visible.length;
-        extra.forEach((r) => r.hidden = !more.hidden && !expanded);
-      };
-      more.onclick = () => {
-        const expand = more.getAttribute("aria-expanded") !== "true";
-        more.setAttribute("aria-expanded", expand);
-        fold();
-        if (expand) extra[0].querySelector("a.title").focus();
-        else more.scrollIntoView({ block: "nearest" });
-      };
-      fold();
     }
 
     function update() {
@@ -627,17 +611,15 @@
       update();
     };
     for (const el of view.querySelectorAll(".controls, .tabs, .order select")) el.hidden = false;
-    const disclosures = [...view.querySelectorAll("details, .more-rows")];
+    const disclosures = [...view.querySelectorAll("details")];
     for (const i of history.state?.expanded || []) {
-      const el = disclosures[i];
-      if (el?.matches("details")) el.open = true;
-      else el?.setAttribute("aria-expanded", "true");
+      if (disclosures[i]) disclosures[i].open = true;
     }
     update();
     document.addEventListener("click", (event) => {
       const link = event.target.closest("a");
       if (!link || !link.href.startsWith(new URL(root + "fcp/", location.href).href)) return;
-      const expanded = disclosures.flatMap((el, i) => el.open || el.getAttribute("aria-expanded") === "true" ? [i] : []);
+      const expanded = disclosures.flatMap((el, i) => el.open ? [i] : []);
       history.replaceState({ expanded }, "");
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       const label = view.dataset.origin || document.querySelector(".nav [aria-current]").firstChild.textContent.trim();
