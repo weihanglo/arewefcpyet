@@ -11,7 +11,7 @@
 {% call m::queue(layout.root, queue, label, "") %}{% endcall %}
 </div>
 <section aria-labelledby="followup">
-<h2 id="followup">Finished, issue still open</h2>
+<h2 id="followup">Awaiting follow-up</h2>
 {% if followup.is_empty() %}<p class="empty">Every decision has been carried out.</p>{% else %}{% call m::decisions(layout.root, followup) %}{% endcall %}{% endif %}
 </section>
 <section aria-labelledby="decided">
