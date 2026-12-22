@@ -11,14 +11,14 @@
 {% call m::queue(layout.root, queue, label, "") %}{% endcall %}
 </div>
 <section aria-labelledby="followup">
-<h2 id="followup">Awaiting follow-up <small>{{ followup.len() }}</small></h2>
+<h2 id="followup" class="sticky">Awaiting follow-up <small>{{ followup.len() }}</small></h2>
 {% if followup.is_empty() %}<p class="empty">Every decision has been carried out.</p>{% else %}
 <p class="muted">The FCP finished, but its issue is still open: it still needs merging, closing or other follow-up.</p>
 {% call m::decisions(layout.root, followup) %}{% endcall %}
 {% endif %}
 </section>
 <section aria-labelledby="decided">
-<h2 id="decided">Decisions <small>{{ decision_count }}</small></h2>
+<h2 id="decided" class="sticky">Decisions <small>{{ decision_count }}</small></h2>
 {% if decisions.is_empty() %}<p class="empty">No finished FCPs yet.</p>{% else %}
 <p class="muted">FCPs this team finished.</p>
 {% call m::decisions(layout.root, decisions) %}{% endcall %}

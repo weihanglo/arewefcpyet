@@ -101,7 +101,7 @@
 </div>
 {% for g in queue.groups.iter() %}
 <section class="group">
-<h2>{{ g.name }} <small>{{ g.rows.len() }}</small></h2>
+<h2 class="sticky">{{ g.name }} <small>{{ g.rows.len() }}</small></h2>
 <p class="muted note">{{ g.note }}</p>
 {% call proposals(root, g.rows, false, team, login) %}{% endcall %}
 </section>

@@ -344,7 +344,7 @@ fn relative_links_resolve() {
 fn followup_order() {
     let page = page("teams/T-libs/index.html");
     let section = page
-        .split(r#"<h2 id="followup">"#)
+        .split(r#"id="followup""#)
         .nth(1)
         .and_then(|s| s.split("</section>").next())
         .expect("a follow-up section");

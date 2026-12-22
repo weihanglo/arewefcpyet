@@ -17,7 +17,7 @@
 <p class="empty"{% if !rows.is_empty() %} hidden{% endif %}>No matching issues.</p>
 </div>
 <section id="followup" aria-labelledby="followup-h">
-<h2 id="followup-h">Awaiting follow-up <small>{{ followup.len() }}</small></h2>
+<h2 id="followup-h" class="sticky">Awaiting follow-up <small>{{ followup.len() }}</small></h2>
 {% if followup.is_empty() %}<p class="empty">Every decision has been carried out.</p>{% else %}
 <p class="muted">The FCP finished, but its issue is still open: it still needs merging, closing or other follow-up.</p>
 {% call m::decisions(layout.root, followup) %}{% endcall %}
