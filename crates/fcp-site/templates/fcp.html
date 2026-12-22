@@ -4,7 +4,7 @@
 <div>
 <nav class="crumbs" aria-label="Breadcrumb"><a href="{{ layout.root }}" data-back>Overview</a> / <code aria-current="page">{{ issue }}</code></nav>
 <h1>{{ title|safe }}</h1>
-{% if fcps.len() > 1 %}<p class="muted">{{ fcps.len() }} FCPs, newest first</p>{% endif %}
+{% if fcps.len() > 1 %}<p class="muted">{{ fcps.len() }} FCPs</p>{% endif %}
 </div>
 {% for f in fcps %}
 <article id="{{ f.anchor }}">

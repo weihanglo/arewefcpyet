@@ -4,7 +4,7 @@
 <div>
 <nav class="crumbs" aria-label="Breadcrumb"><a href="{{ layout.root }}">Overview</a> / <a href="../../">Teams</a> / <a href="../">{{ name }}</a> / Decisions</nav>
 <h1>{{ name }} decisions <span class="muted" style="font-size: 24px">{{ decisions.len() }}</span></h1>
-<p class="lede">Every FCP this team finished, newest first.</p>
+<p class="lede">Every FCP this team finished.</p>
 </div>
 {% if decisions.is_empty() %}<p class="empty">No finished FCPs yet.</p>{% else %}
 {% call m::decisions(layout.root, decisions) %}{% endcall %}
