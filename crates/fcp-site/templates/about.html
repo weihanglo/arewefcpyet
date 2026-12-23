@@ -7,6 +7,7 @@
 <section class="prose">
 <h2>Where the data comes from</h2>
 <p>Every hour, a job snapshots the issues and pull requests rfcbot has commented on across rust-lang, rust-lang-nursery and rust-lang-deprecated, plus team rosters from the <a href="https://team-api.infra.rust-lang.org/v1/rfcbot.json">team API</a>. The site is rebuilt from those snapshots after each run. It reconstructs each FCP from rfcbot's own comments, so rfcbot remains the source of truth.</p>
+<p>The whole dataset is in <a href="{{ layout.root }}dataset.json">dataset.json</a>.</p>
 </section>
 <section class="prose">
 <h2>Known gaps</h2>
@@ -29,9 +30,5 @@
 <li>A person's feed, linked from their page, covers FCPs they proposed or have a box on. Subscribe to your own to hear when your sign-off is wanted.</li>
 </ul>
 <p>Each entry is one event: an FCP proposed, a concern raised or resolved, the comment period starting, being sent back or finishing, or a proposal cancelled or its issue closed early. Feeds keep the latest 50 events and update after each hourly run.</p>
-</section>
-<section class="prose">
-<h2>Using the data</h2>
-<p>The whole dataset is in <a href="{{ layout.root }}dataset.json">dataset.json</a>. The source is on <a href="https://github.com/weihanglo/arewefcpyet">GitHub</a>.</p>
 </section>
 {% endblock %}
