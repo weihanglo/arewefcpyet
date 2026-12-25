@@ -1,0 +1,36 @@
+{
+  "repo": "rust-lang/rust",
+  "number": 167852,
+  "title": "Consider parent outlives bounds for opaques in MIR typeck",
+  "kind": "pull_request",
+  "state": "open",
+  "author": "jackh726",
+  "created_at": "2026-12-18T22:58:17Z",
+  "closed_at": null,
+  "labels": [
+    "A-compiletest",
+    "A-testsuite",
+    "S-waiting-on-review",
+    "T-bootstrap",
+    "T-types",
+    "disposition-merge",
+    "llm-assisted",
+    "proposed-final-comment-period"
+  ],
+  "comments": [
+    {
+      "id": 8055415430,
+      "author": "jackh726",
+      "created_at": "2026-12-25T04:04:37Z",
+      "updated_at": "2026-12-25T04:04:37Z",
+      "body": "Okay, I'm feeling pretty solid about the changes here. This PR fixes the same fundamental issue as #166951, while avoiding *most* of the known regressions.\n\n@rfcbot merge types\n\n## Background\n\nSo, in Polonius Alpha, we propagate loans in a location-sensitive manner. Unlike NLL, we propagate loans *between* regions at specific points only (those where we register a region outlives constraint).\n\n```rust\ntrait Tr<'x, 'y> {\n    fn cast(value: &'y String) -> &'x String;\n}\nimpl<'x, 'y: 'x> Tr<'x, 'y> for () {\n    fn cast(value: &'y String) -> &'x String { value }\n}\n\nfn cast<'a, 'b, T: Tr<'a, 'b>>(_: Option<&T>, value: &'b String) -> &'a String { T::cast(value) }\nfn make<'a, 'b>(_: &'a &'b ()) -> impl Tr<'a, 'b> { () }\n\nfn check() {\n    let value = ();\n    let reference = &value;\n    let string = String::from(\"hello\");\n\n    let mut type_link = None;\n    if false {\n        let item = make(&reference);\n        type_link = Some(&item);\n        type_link = None;\n    }\n\n    let reference: &'static String = cast(type_link, &string);\n}\n```\n\nIn the above example, the call to `cast` uses `T = make::{opaque}<'?0, '?1>` where `make::{opaque}<'?0, '?1>: Tr<'?0, '?1>`. Of course, for that to hold `'?1: '?0` must hold. And, when we create the opaque in the call to `make`, it does! The key is that we need to make sure that holds while the opaque is live.\n\nNote: the reason that Polonius does not catch this error *but NLL does* is that NLL region constraints are \"global\", but reassignment to `type_link` at the end of the `false` branch effectively means that the regions become \"unrelated\" again. The relevants regions are live everywhere relevant, but loans don't propagate across that reassignment (as they shouldn't - there are no live loans after the reassignment).\n\n## Prior candidate fix\n\nArguably the most correct way to enforce that constraint is to enforce the constraints present when *creating* the opaque. Importantly, this is not a *new* idea: #142239 shows that we really do need to enforce these to avoid unsoundness (even with NLL).\n\nUnfortunately, *simply* adding the opaque parent's outlives constraints to the opaque itself is problematic.\n\nFirst, in #166951, before submitting, I found that having an RPITIT behind a reference leads to a cycle when trying to normalize:\n\n```rust\ntrait Iced {\n    fn get<'a>(&'a self) -> &'a impl Sized;\n}\n```\n\nHere, we *can't* make the synthesized GAT include the implied bound `type opaque_gat<'a> where <Self as Iced>::opaque_gat<'a>: 'a`. I [previously just skipped these](https://github.com/rust-lang/rust/pull/166951/changes#diff-96a49e86971f0a924141662229844af5b79257a188f7d457f1719e358e595ab8) and that seemed to worked fine, even if a bit hacky.\n\nSecond, and what caused #166951 to be reverted, is that adding these extra bounds exposes other issues in the compiler where we lose implied bounds (for example, the notorius higher-ranked `Send` bug). It's *really* digging into the several different cases that broke; the key thing to know is that the fix itself *was principally correct* and is likely something we want to try again to do one day (after fixing the things that prevented it) in order to (mostly) fix #142239.\n\n## Current approach\n\nRather than enforcing the opaque parent's outlives constraints *anytime* we e.g. check for WF of the opaque, the current PR takes a more targeted approach: only consider them *during MIR typechecking*. This means that we still register the constraints for Polonius, but don't run into trouble in HIR typeck.\n\nThis does still result in two crater regressions (the crater run had ~14, but after fixing the ICE and manually checking, only two remain) to `fav_core` and `orx-concurrent-iter`. I am heavily inclined to just accept the breakage:\n- Both releases that break are ~2 years old\n- Minor variations to the minimizations already don't work (see `implied-bounds/projection-equality-outlives.rs`)\n- I don't see alternative *principled* way to fix the underlying borrowck issue\n- Targeted fixes here are really ugly and likely have bigger fallout\n\nWe probably *do* want the minimizations to eventually compiler, but fixing them properly is very out of scope.\n\n"
+    },
+    {
+      "id": 8055416357,
+      "author": "rust-rfcbot",
+      "created_at": "2026-12-25T04:04:40Z",
+      "updated_at": "2026-12-25T04:04:43Z",
+      "body": "@jackh726 has proposed to merge this. The next step is review by the rest of the tagged team members:\n\n* [ ] @BoxyUwU\n* [ ] @adwinwhite\n* [x] @jackh726\n* [ ] @lcnr\n* [ ] @oli-obk\n* [ ] @spastorino\n\nNo concerns currently listed.\n\nOnce a majority of reviewers approve (and at most 2 approvals are outstanding), this will enter its final comment period. If you spot a major issue that hasn't been raised at any point in this process, please speak up!\n\nSee [this document](https://github.com/rust-lang/rfcbot-rs/blob/master/README.md) for info about what commands tagged team members can give me."
+    }
+  ]
+}
